@@ -1,0 +1,29 @@
+# Inventário dos sistemas — baseline 0.1.0
+
+O inventário abaixo registra sistemas identificados pelos arquivos, não garante funcionamento em runtime.
+
+| Área | Arquivos / diretórios de referência |
+|---|---|
+| Licantropia | decisions/mythos_werewolf_decisions.txt; events/werewolf_challenge.txt; common/scripted_effects/mythos_combat.txt |
+| Vampiros e dragões | decisions/mythos_vampire_decisions.txt; decisions/mythos_dragon_decisions.txt; common/traits/mythos_traits.txt |
+| Outras criaturas e magia | decisions/mythos_magic_decisions.txt; mythos_zombie_decisions.txt; events/mythos_events.txt; eventos de caçadores |
+| Traits e genética | common/traits/{00_traits,PlusTraits,mythos_traits,mythos_purity_traits,mythos_sickly_traits}.txt |
+| Bloodlines | common/bloodlines/mythos_bloodlines.txt; events/mythos_bloodline_events.txt; banking_events.txt; definições vanilla expandidas |
+| Combate pessoal | common/scripted_effects/01_scripted_effects_duels.txt; events/chivalry_duel_events.txt; challenges sobrenaturais |
+| Ordens e guildas | common/societies/chivalry_socities.txt; mythos_societies.txt; decisões e eventos chivalry |
+| Comércio | common/trade_routes/Flogi's Techmod Trade Routes.txt (nove rotas adicionais) |
+| Exércitos | common/combat_tactics/{00_combat_tactics,mythos_tactics}.txt; special_troops/mythos_troops.txt; retinue_subunits/ |
+| Reinos, governos e leis | common/governments/; common/laws/; decisions/mythos_government_decisions.txt; events/rdu_events.txt |
+| Economia e construções | common/buildings/; common/technology.txt; events/banking_events.txt |
+| Artefatos | common/artifacts/; common/artifact_spawns/; events/mta_artifacts_events.txt |
+| Religiões e cultura | common/religions/; common/religion_features/; common/cultures/; common/religion_modifiers/ |
+| Ambientação | VIET_*.txt; history/; localisation/; interface/; gfx/; map/ |
+| Eventos globais | common/on_actions/mythos_on_actions.txt e on_actions dos componentes integrados |
+
+## Fonte e integridade
+
+- Arquivo fornecido: Mythological Enhancement.zip (conteúdo RAR5, apesar da extensão).
+- SHA-256 do arquivo original: `7d00988f4d13a9ae0c37dc7856df8006ae704cfa4d1a9a085166200537cab9f9`.
+- 4.869 arquivos; 1.162.962.368 bytes extraídos. Maiores grupos: gfx (4.084), common (234), history (155), interface (145), events (119), localisation (74), decisions (34) e map (22).
+- O manifesto de importação contém tamanho e hash por arquivo da árvore original.
+- CK2 vanilla e Vanilla Enhancement são usados apenas como referências locais; não fazem parte desta importação.
