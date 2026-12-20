@@ -243,13 +243,7 @@ decisions = {
 			NOT = {
 				any_owned_bloodline = { has_bloodline_flag = werewolf_noble }
 			}
-			NOT = { # There can be only one bloodline
-				any_character = {
-					any_bloodline = {
-						bloodline = BL_werewolf_nobility
-					}
-				}
-			}
+			NOT = { has_global_flag = werewolf_highborn_exists } # There can be only one bloodline. Flag kept by WEREWOLF.103 and WEREWOLF.106
 		}
 		allow = {
 			OR = {
