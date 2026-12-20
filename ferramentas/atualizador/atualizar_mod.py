@@ -2,8 +2,9 @@
 """Atualizador do Mythological Enhancement - CleanSlate.
 
 Compara a pasta do mod no seu PC com a versao publicada no GitHub e baixa
-somente os arquivos que mudaram. Arquivos que sairam do mod sao removidos
-(apenas os que o proprio atualizador instalou). Python 3.8+ sem dependencias.
+somente os arquivos que mudaram. Confere o conteudo de todos os arquivos a cada
+execucao, porque no multiplayer todos precisam ter o mod identico. O que estiver
+sobrando na pasta do mod vai para uma pasta de backup. Python 3.8+ sem dependencias.
 
 Uso: coloque o atualizador na pasta "mod" do CK2 e rode. Ou informe a pasta:
     atualizar_mod.py "C:/Users/Voce/Documents/Paradox Interactive/Crusader Kings II/mod"
@@ -84,6 +85,30 @@ def via_zip(commit, alvo, prefixo):
     return arquivos
 
 
+def guardar_sobras(base, alvo, novos):
+    """Tira da pasta do mod tudo que nao faz parte da versao publicada.
+
+    O jogo le qualquer arquivo que estiver ali, entao uma sobra de versao antiga
+    deixa o mod diferente do dos outros jogadores. Nada e apagado: vai para o backup.
+    """
+    esperados = {os.path.normcase(os.path.join(*rel.split("/"))) for rel in novos}
+    esperados.add(os.path.normcase(MANIFESTO))
+    sobras = []
+    for pasta, _, nomes in os.walk(alvo):
+        for nome in nomes:
+            rel = os.path.relpath(os.path.join(pasta, nome), alvo)
+            if os.path.normcase(rel) not in esperados:
+                sobras.append(rel)
+    if not sobras:
+        return
+    backup = os.path.join(base, NOME_PASTA + " - sobras", time.strftime("%Y-%m-%d %H%M%S"))
+    for rel in sobras:
+        destino = os.path.join(backup, rel)
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        shutil.move(os.path.join(alvo, rel), destino)
+    print("%d arquivos que nao sao desta versao foram movidos para: %s" % (len(sobras), backup))
+
+
 def main():
     base = pasta_mod_ck2()
     alvo = os.path.join(base, NOME_PASTA)
@@ -96,27 +121,27 @@ def main():
             antigo = json.load(f)
 
     commit = json.loads(baixar(API + "/commits/" + RAMO))["sha"]
-    if antigo.get("commit") == commit:
-        print("O mod ja esta na versao mais recente (%s)." % commit[:7])
-        return
     prefixo = PASTA_NO_REPO.strip("/") + "/" if PASTA_NO_REPO.strip("/") else ""
+    mesma_versao = antigo.get("commit") == commit and antigo.get("arquivos")
     try:
         arvore = json.loads(baixar(API + "/git/trees/%s?recursive=1" % commit))
         if arvore.get("truncated"):
             raise RuntimeError("arvore truncada")
-    except Exception:
-        novos = via_zip(commit, alvo, prefixo)
-    else:
         remoto = {i["path"][len(prefixo):]: i["sha"] for i in arvore["tree"]
                   if i["type"] == "blob" and i["path"].startswith(prefixo)}
-        descritor = [i for i in arvore["tree"] if i["path"] == DESCRITOR_NO_REPO]
+        descritor = any(i["path"] == DESCRITOR_NO_REPO for i in arvore["tree"])
+    except Exception:
+        # API limitada: na mesma versao, o manifesto ja diz o hash certo de cada arquivo.
+        remoto, descritor = (antigo["arquivos"], True) if mesma_versao else (None, False)
+    if not remoto:
+        novos = via_zip(commit, alvo, prefixo)
+    else:
 
         print("Conferindo %d arquivos..." % len(remoto))
         faltam = []
         for rel, sha in remoto.items():
             p = os.path.join(alvo, *rel.split("/"))
-            if not (os.path.isfile(p) and (antigo.get("arquivos", {}).get(rel) == sha and
-                    antigo.get("tamanhos", {}).get(rel) == os.path.getsize(p) or sha_blob(p) == sha)):
+            if not (os.path.isfile(p) and sha_blob(p) == sha):
                 faltam.append(rel)
         print("%d arquivos para baixar." % len(faltam))
 
@@ -138,20 +163,11 @@ def main():
             gravar(os.path.join(base, os.path.basename(DESCRITOR_NO_REPO)),
                    baixar("%s/%s/%s" % (RAW, commit, urllib.parse.quote(DESCRITOR_NO_REPO))))
 
-    # Remove so o que o atualizador instalou antes e que saiu do mod.
-    for rel in set(antigo.get("arquivos", {})) - set(novos):
-        p = os.path.join(alvo, *rel.split("/"))
-        if os.path.isfile(p):
-            os.remove(p)
-            print("  removido: " + rel)
-    tamanhos = {}
-    for rel in novos:
-        p = os.path.join(alvo, *rel.split("/"))
-        if os.path.isfile(p):
-            tamanhos[rel] = os.path.getsize(p)
+    guardar_sobras(base, alvo, novos)
     with open(caminho_manifesto, "w", encoding="utf-8") as f:
-        json.dump({"commit": commit, "arquivos": novos, "tamanhos": tamanhos}, f)
-    print("Pronto! Mod atualizado para a versao %s." % commit[:7])
+        json.dump({"commit": commit, "arquivos": novos}, f)
+    print("Pronto! %d arquivos conferidos. Versao do mod: %s" % (len(novos), commit[:7]))
+    print("No multiplayer, todos precisam ver essa mesma versao aqui antes de jogar.")
 
 
 if __name__ == "__main__":
