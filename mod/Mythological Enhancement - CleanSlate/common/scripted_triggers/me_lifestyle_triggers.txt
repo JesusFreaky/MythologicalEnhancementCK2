@@ -1,0 +1,143 @@
+# Mythological Enhancement: limite de 3 estilos de vida por personagem.
+# Para mudar o limite, troque os numeros destes tres primeiros gatilhos e o texto fewer_than_3_lifestyle_traits_tt.
+
+# Estudante de magia que ainda nao terminou o caminho: a ultima vaga fica guardada para ele.
+is_reserving_magic_lifestyle_trigger = {
+	has_lifestyle_magic_trigger = no
+	OR = {
+		has_minor_title = title_mage_apprentice
+		AND = {
+			has_focus = focus_magic
+			OR = {
+				has_character_modifier = studying_conjuration
+				has_character_modifier = studying_herbalism
+				has_character_modifier = studying_alchemy
+				has_character_modifier = studying_sorcery
+				has_character_modifier = studying_necromancy
+			}
+		}
+	}
+}
+
+# Ha vaga para mais um estilo de vida comum
+has_lifestyle_room_trigger = {
+	OR = {
+		lifestyle_traits < 2
+		AND = {
+			lifestyle_traits < 3
+			is_reserving_magic_lifestyle_trigger = no
+		}
+	}
+}
+
+# Summoner, Alchemist, Enchanter, Herbalist e Necromancer: so um por personagem
+can_gain_lifestyle_magic_trigger = {
+	lifestyle_traits < 3
+	has_lifestyle_magic_trigger = no
+}
+
+can_gain_lifestyle_administrator_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = administrator }
+}
+
+can_gain_lifestyle_architect_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = architect }
+}
+
+can_gain_lifestyle_celibate_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOR = {
+		trait = celibate
+		trait = hedonist
+		trait = master_seducer
+		trait = master_seductress
+	}
+}
+
+can_gain_lifestyle_duelist_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = duelist }
+}
+
+can_gain_lifestyle_game_master_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = game_master }
+}
+
+can_gain_lifestyle_gardener_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = gardener }
+}
+
+can_gain_lifestyle_hedonist_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOR = {
+		trait = hedonist
+		trait = celibate
+	}
+}
+
+can_gain_lifestyle_hunter_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = hunter }
+}
+
+can_gain_lifestyle_impaler_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = impaler }
+}
+
+can_gain_lifestyle_master_schemer_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = master_schemer }
+}
+
+can_gain_lifestyle_master_seducer_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOR = {
+		trait = master_seducer
+		trait = master_seductress
+		trait = celibate
+	}
+}
+
+can_gain_lifestyle_master_seductress_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOR = {
+		trait = master_seductress
+		trait = master_seducer
+		trait = celibate
+	}
+}
+
+can_gain_lifestyle_monster_hunter_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = monster_hunter }
+}
+
+can_gain_lifestyle_mystic_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = mystic }
+}
+
+can_gain_lifestyle_scholar_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = scholar }
+}
+
+can_gain_lifestyle_socializer_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = socializer }
+}
+
+can_gain_lifestyle_strategist_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = strategist }
+}
+
+can_gain_lifestyle_theologian_trigger = {
+	has_lifestyle_room_trigger = yes
+	NOT = { trait = theologian }
+}

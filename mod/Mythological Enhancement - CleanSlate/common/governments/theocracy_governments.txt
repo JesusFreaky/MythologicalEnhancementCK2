@@ -1,0 +1,41 @@
+theocracy_governments = {
+
+	theocracy_government = {
+		preferred_holdings = { TEMPLE }
+		allowed_holdings = { TEMPLE CASTLE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		free_revoke_on_governments_religion = { tribal_government draconic_tribal_government }
+		accepts_liege_governments = { feudal_government muslim_feudal_government republic_government merchant_republic_government draconic_merchant_republic_government draconic_governorship draconic_theocracy_government draconic_feudal_government draconic_tribal_government blood_court_government monastic_feudal_government chinese_imperial_government }
+		frame_suffix = "_theocracy"
+		title_prefix = "temple_"
+		color = { 220 220 220 }
+		potential = {
+			theocratic_government_potential_trigger = yes
+			NAND = {
+				OR = {
+					religion = draconic_pagan
+					religion = draconic_pagan_reformed
+				}
+				OR = {
+					capital_holding = { title = b_lejre }
+					capital_holding = { title = b_canterbury }
+					capital_holding = { title = b_wyszogrod }
+					capital_holding = { title = b_whithorn }
+					capital_holding = { title = b_uppsala }
+					controls_religion = yes
+				}
+			}
+			OR = {
+				NOT = { trait = zombie }
+				liege = { government = draconic_theocracy_government }
+				liege = { government = theocracy_government }
+			}
+		}
+		allow = { theocratic_government_allow_trigger = yes }
+		can_be_granted_kingdoms_and_empires_by_other_government = no
+		can_build_tribal = no
+		can_create_kingdoms = no
+		have_gender_laws = no
+		capital_move_delay = 600
+	}
+}

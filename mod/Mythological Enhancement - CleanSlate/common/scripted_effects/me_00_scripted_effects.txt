@@ -1,0 +1,228 @@
+# Mythological Enhancement: blocos novos de common/scripted_effects/00_scripted_effects.txt
+
+set_new_character_race = {
+	if = {
+		limit = { graphical_culture = dragongfx }
+		add_trait = dragon
+	}
+	else_if = {
+		limit = { graphical_culture = demongfx }
+		add_trait = demon_trait
+	}
+	else_if = {
+		limit = { graphical_culture = etherealgfx }
+		add_trait = ethereal_trait
+	}
+	else_if = {
+		limit = { graphical_culture = horsegfx }
+		add_trait = horse
+	}
+	else_if = {
+		limit = { graphical_culture = catgfx }
+		add_trait = cat
+	}
+	if = {
+		limit = {
+			ROOT = { trait = mythos_giant }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+			}
+		}
+		add_trait = mythos_giant
+	}
+	else_if = {
+		limit = {
+			ROOT = { trait = half_giant }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+			}
+		}
+		random_list = {
+			2 = { add_trait = mythos_giant }
+			1 = { add_trait = half_giant }
+			2 = {}
+		}
+	}
+	else_if = {
+		limit = {
+			culture = jotunn
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+			}
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+			}
+		}
+		random_list = {
+			1 = { add_trait = mythos_giant }
+			2 = { add_trait = half_giant }
+			17 = {}
+		}
+	}
+	if = {
+		limit = {
+			ROOT = { trait = werewolf }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+				trait = mythos_giant
+				trait = half_giant
+			}
+		}
+		random = {
+			chance = 3
+			add_trait = werewolf
+			add_trait = secret_werewolf
+			set_variable = { which = control value = 5 }
+		}
+	}
+	else_if = {
+		limit = {
+			ROOT = { trait = vampire }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+				trait = mythos_giant
+				trait = half_giant
+			}
+		}
+		random = {
+			chance = 3
+			add_trait = vampire
+			# TODO: Add secret vampire
+		}
+	}
+	if = {
+		limit = {
+			ROOT = { trait = zombie }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+				trait = mythos_giant
+				trait = half_giant
+				trait = werewolf
+				trait = vampire
+			}
+		}
+		random = {
+			chance = 70
+			add_trait = zombie
+			set_graphical_culture = undead_revenant
+			set_undead_culture = yes
+			religion = the_damned
+		}
+	}
+	if = {
+		limit = {
+			ROOT = { trait = zombie }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				#trait = cat
+				trait = mythos_giant
+				trait = half_giant
+				trait = werewolf
+				trait = vampire
+				trait = zombie
+			}
+		}
+		random = {
+			chance = 40
+			add_trait = mummy
+		}
+	}
+	if = {
+		limit = {
+			ROOT = { trait = djinn }
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+				trait = mythos_giant
+				trait = half_giant
+				trait = werewolf
+				trait = vampire
+				trait = zombie
+				trait = mummy
+			}
+		}
+		random = {
+			chance = 50
+			add_trait = djinn
+		}
+	}
+	if = {
+		limit = {
+			ROOT = {
+				OR = { 
+					trait = dragon
+					trait = dragonborn
+					culture = draconic
+					religion = draconic_pagan
+					religion = draconic_pagan_reformed
+				}
+			}
+			NOR = {
+				trait = dragon
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+				trait = mythos_giant
+				trait = half_giant
+				trait = werewolf
+				trait = vampire
+				trait = zombie
+				trait = mummy
+				trait = djinn
+			}
+		}
+		random_list = {
+			1 = { add_trait = dragon }
+			1 = { add_trait = dragonborn }
+			3 = { }
+		}
+	}
+	if = {
+		limit = {
+			ROOT = { trait = monster_hunter }
+			NOR = {
+				can_gain_lifestyle_monster_hunter_trigger = no
+				trait = dragon
+				trait = dragonborn
+				trait = demon_trait
+				trait = ethereal_trait
+				trait = cat
+				trait = mythos_giant
+				trait = half_giant
+				trait = werewolf
+				trait = vampire
+				trait = zombie
+				trait = mummy
+				trait = djinn
+			}
+		}
+		random = {
+			chance = 10
+			add_trait = monster_hunter
+		}
+	}
+	set_character_flag = checked_race
+}

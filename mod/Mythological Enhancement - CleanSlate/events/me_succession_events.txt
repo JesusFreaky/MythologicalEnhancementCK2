@@ -1,0 +1,50 @@
+# Mythological Enhancement: titulos que ficarem com gavelkind passam para primogenitura
+namespace = MESUC
+
+character_event = {
+	id = MESUC.1
+
+	hide_window = yes
+	is_triggered_only = yes # on_startup, on_yearly_pulse
+
+	only_rulers = yes
+
+	trigger = {
+		NOR = {
+			has_global_flag = shattered_succession_gavelkind
+			has_global_flag = shattered_succession_elective_gavelkind
+		}
+
+		any_demesne_title = {
+			title = succ_law_title
+
+			OR = {
+				has_law = succ_gavelkind
+				has_law = succ_elective_gavelkind
+			}
+
+			is_law_potential = succ_primogeniture
+		}
+	}
+
+	immediate = {
+		any_demesne_title = {
+			limit = {
+				title = succ_law_title
+
+				OR = {
+					has_law = succ_gavelkind
+					has_law = succ_elective_gavelkind
+				}
+
+				is_law_potential = succ_primogeniture
+			}
+
+			add_law = {
+				law = succ_primogeniture
+				cooldown = no
+				opinion_effect = no
+			}
+		}
+	}
+}

@@ -1,0 +1,299 @@
+# Nomes dos deuses quando uma religiao do ME e reformada com certas doutrinas
+mythos_reformation_god_names_effect = {
+	if = { 
+		limit = {
+			has_dlc = "Holy Fury" 
+			religion = draconic_pagan_reformed
+			OR = { 
+				has_religion_feature = religion_matriarchal
+				has_religion_feature = religion_patriarchal
+				has_religion_feature = religion_dogmatic
+			}
+		}
+		remove_god_names = yes
+		remove_evil_god_names = yes
+		if = { 
+			limit = {
+				NOR = {
+					has_religion_feature = religion_matriarchal
+					has_religion_feature = religion_patriarchal
+				}
+			}
+			set_high_god_name = GOD_DRAGON_TIAMAT
+			add_god_name = GOD_DRAGON_TIAMAT
+			add_evil_god_name = SIGURD
+			add_evil_god_name = ST_GEORGE
+			add_evil_god_name = RAGNAR
+			add_evil_god_name = BEOWULF
+			add_evil_god_name = ENKI
+			add_evil_god_name = GOD_MARDUK
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_patriarchal
+			}
+			set_high_god_name = GOD_DRAGON_ABZU
+			add_god_name = GOD_DRAGON_ABZU
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = GOD_DRAGON_NIDHOGG 
+				add_god_name = GOD_DRAGON_JORMUNGANDR 
+				add_god_name = GOD_DRAGON_FAFNIR 
+				add_god_name = GOD_DRAGON_LANDVAETTUR 
+				add_god_name = GOD_DRAGON_WAWEL 
+				add_god_name = GOD_DRAGON_ZIRNITA
+				add_god_name = GOD_DRAGON_DEWI 
+			}
+			add_evil_god_name = SIGURD
+			add_evil_god_name = ST_GEORGE
+			add_evil_god_name = RAGNAR
+			add_evil_god_name = BEOWULF
+			add_evil_god_name = ENKI
+			add_evil_god_name = GOD_MARDUK
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_matriarchal
+			}
+			set_high_god_name = GOD_DRAGON_TIAMAT
+			add_god_name = GOD_DRAGON_TIAMAT
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = GOD_DRAGON_PYTHON 
+				add_god_name = GOD_DRAGON_ECHIDNA
+				add_god_name = GOD_DRAGON_KAMPE
+				add_god_name = GOD_DRAGON_DELPHYNE
+				add_god_name = GOD_DRAGON_SYBARIS
+			}
+			add_evil_god_name = SIGURD
+			add_evil_god_name = ST_GEORGE
+			add_evil_god_name = RAGNAR
+			add_evil_god_name = BEOWULF
+			add_evil_god_name = ENKI
+			add_evil_god_name = GOD_MARDUK
+		}
+	}
+	if = { 
+		limit = {
+			has_dlc = "Holy Fury" 
+			religion = druidic_reformed
+			OR = { 
+				has_religion_feature = religion_matriarchal
+				has_religion_feature = religion_patriarchal
+				has_religion_feature = religion_dogmatic
+			}
+		}
+		remove_god_names = yes
+		remove_evil_god_names = yes
+		if = { 
+			limit = {
+				NOR = {
+					has_religion_feature = religion_matriarchal
+					has_religion_feature = religion_patriarchal
+				}
+			}
+			set_high_god_name = GOD_LLEU
+			add_god_name = GOD_LLEU
+			add_evil_god_name = GOD_BALOR
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_patriarchal
+			}
+			set_high_god_name = GOD_LLEU
+			add_god_name = GOD_LLEU
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = GOD_BELI 
+				add_god_name = GOD_MANAWYDAN 
+				add_god_name = GOD_AMANAETH 
+				add_god_name = GOD_SKY 
+				add_god_name = GOD_CERNUNNOS
+				add_god_name = GOD_ESUS 
+				add_god_name = GOD_TOUTATIS 
+				add_god_name = GOD_THE_DAGDA 
+			}
+			add_evil_god_name = GOD_BALOR
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_matriarchal
+			}
+			set_high_god_name = GOD_EARTH
+			add_god_name = GOD_EARTH
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = GOD_RHIANNON
+				add_god_name = GOD_AINE
+				add_god_name = GOD_LIBAN
+				add_god_name = GOD_DIANANN
+				add_god_name = GOD_BODB
+			}
+			add_evil_god_name = GOD_BALOR
+		}
+	}
+	if = { 
+		limit = {
+			has_dlc = "Holy Fury" 
+			religion = kemetic_pagan_reformed
+			OR = { 
+				has_religion_feature = religion_matriarchal
+				has_religion_feature = religion_patriarchal
+				has_religion_feature = religion_dogmatic
+			}
+		}
+		remove_god_names = yes
+		remove_evil_god_names = yes
+		if = { 
+			limit = {
+				NOR = {
+					has_religion_feature = religion_matriarchal
+					has_religion_feature = religion_patriarchal
+				}
+			}
+			set_high_god_name = GOD_RA
+			add_god_name = GOD_RA
+			add_evil_god_name = GOD_SET
+			add_evil_god_name = GOD_AM-HEH
+			add_evil_god_name = GOD_APEP
+			add_evil_god_name = GOD_BA-PEF
+			add_evil_god_name = GOD_KEK
+			add_evil_god_name = GOD_KAUKET
+			add_evil_god_name = GOD_NU
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_patriarchal
+			}
+			set_high_god_name = GOD_RA
+			add_god_name = GOD_RA
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = GOD_ANUBIS 
+				add_god_name = GOD_IMHOTEP 
+				add_god_name = GOD_AMUN 
+				add_god_name = GOD_ATEN 
+				add_god_name = GOD_HAPI
+				add_god_name = GOD_HORUS 
+				add_god_name = GOD_OSIRIS 
+				add_god_name = GOD_PTAH
+				add_god_name = GOD_THOTH 
+			}
+			add_evil_god_name = GOD_SET
+			add_evil_god_name = GOD_AM-HEH
+			add_evil_god_name = GOD_APEP
+			add_evil_god_name = GOD_BA-PEF
+			add_evil_god_name = GOD_KEK
+			add_evil_god_name = GOD_KAUKET
+			add_evil_god_name = GOD_NU
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_matriarchal
+			}
+			set_high_god_name = GOD_ISIS
+			add_god_name = GOD_ISIS
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = GOD_BAST
+				add_god_name = GOD_MAAT
+				add_god_name = GOD_NUT
+				add_god_name = GOD_SEKHMET
+				add_god_name = GOD_HATHOR
+			}
+			add_evil_god_name = GOD_SET
+			add_evil_god_name = GOD_AM-HEH
+			add_evil_god_name = GOD_APEP
+			add_evil_god_name = GOD_BA-PEF
+			add_evil_god_name = GOD_KEK
+			add_evil_god_name = GOD_KAUKET
+			add_evil_god_name = GOD_NU
+		}
+	}
+	if = { 
+		limit = {
+			has_dlc = "Holy Fury" 
+			religion = jotnar_reformed
+			OR = { 
+				has_religion_feature = religion_matriarchal
+				has_religion_feature = religion_patriarchal
+				has_religion_feature = religion_dogmatic
+			}
+		}
+		remove_god_names = yes
+		remove_evil_god_names = yes
+		if = { 
+			limit = {
+				NOR = {
+					has_religion_feature = religion_matriarchal
+					has_religion_feature = religion_patriarchal
+				}
+			}
+			set_high_god_name = GOD_YMIR
+			add_god_name = GOD_YMIR
+			add_evil_god_name = GOD_THOR
+			add_evil_god_name = GOD_THE_THUNDERER
+			add_evil_god_name = GOD_ODIN
+			add_evil_god_name = GOD_FREY
+			add_evil_god_name = GOD_TYR
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_patriarchal
+			}
+			set_high_god_name = GOD_YMIR
+			add_god_name = GOD_YMIR
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = LOKI 
+				add_god_name = FENRIR 
+				add_god_name = JORMUNGANDR 
+				add_god_name = GOD_BERGELMIR 
+				add_god_name = GOD_THHRIVALDI
+				add_god_name = GOD_MIMIR 
+				add_god_name = GOD_VAFTHRUDNIR 
+				add_god_name = GOD_FARBAUTI
+			}
+			add_evil_god_name = GOD_THOR
+			add_evil_god_name = GOD_THE_THUNDERER
+			add_evil_god_name = GOD_ODIN
+			add_evil_god_name = GOD_FREY
+			add_evil_god_name = GOD_TYR
+		}
+		if = { 
+			limit = {
+				has_religion_feature = religion_matriarchal
+			}
+			set_high_god_name = GOD_LAUFEY
+			add_god_name = GOD_LAUFEY
+			if = { 
+				limit = {
+					NOT = { has_religion_feature = religion_dogmatic }
+				}
+				add_god_name = HEL
+				add_god_name = GOD_SKADI
+				add_god_name = GOD_GERDR
+				add_god_name = GOD_LAUFEY
+			}
+			add_evil_god_name = GOD_THOR
+			add_evil_god_name = GOD_THE_THUNDERER
+			add_evil_god_name = GOD_ODIN
+			add_evil_god_name = GOD_FREY
+			add_evil_god_name = GOD_TYR
+		}
+	}
+}

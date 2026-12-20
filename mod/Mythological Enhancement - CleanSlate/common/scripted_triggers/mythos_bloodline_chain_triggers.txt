@@ -1,0 +1,95 @@
+# Cadeia de linhagens: um personagem pode fundar uma linhagem de cada caminho.
+# Um caminho so fica bloqueado se o personagem ja tem uma linhagem ativa do mesmo caminho.
+# As linhagens hibridas ocupam os dois caminhos que combinam.
+
+owns_murder_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_murder
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_war_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_war
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_peace_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_peace
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_builder_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_builder
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_rule_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_rule
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_family_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_family
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_technology_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_technology
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_faith_path_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = path_faith
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_created_bloodline_trigger = {
+	any_owned_bloodline = {
+		has_bloodline_flag = created_bloodline
+		bloodline_is_active_for = PREV
+	}
+}
+
+owns_every_path_trigger = {
+	owns_murder_path_trigger = yes
+	owns_war_path_trigger = yes
+	owns_peace_path_trigger = yes
+	owns_builder_path_trigger = yes
+	owns_rule_path_trigger = yes
+	owns_family_path_trigger = yes
+	owns_technology_path_trigger = yes
+	owns_faith_path_trigger = yes
+}
+
+# A IA continua com uma linhagem criada so, para o numero de linhagens nao crescer sem fim
+can_gain_family_path_trigger = {
+	trigger_if = {
+		limit = { ai = yes }
+		owns_created_bloodline_trigger = no
+	}
+	trigger_else = { owns_family_path_trigger = no }
+}
+
+# A IA continua com uma linhagem criada so, para o numero de linhagens nao crescer sem fim
+can_gain_rule_path_trigger = {
+	trigger_if = {
+		limit = { ai = yes }
+		owns_created_bloodline_trigger = no
+	}
+	trigger_else = { owns_rule_path_trigger = no }
+}

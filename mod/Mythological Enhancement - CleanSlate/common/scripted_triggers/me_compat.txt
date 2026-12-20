@@ -1,0 +1,321 @@
+# Definicoes do jogo original que o CleanSlate removeu e o Mythological Enhancement usa
+
+has_disease_trigger = {
+	OR = {
+		trait = consumption
+		trait = slow_fever
+		trait = camp_fever
+		trait = bubonic_plague
+		trait = measles
+		trait = smallpox
+		trait = aztec_disease
+		trait = great_pox
+		trait = flu
+		trait = dysentery
+		trait = gout
+		trait = food_poisoning
+		trait = rabies
+		trait = cancer
+		trait = pneumonic
+
+		trait = dancing_plague
+		trait = scurvy
+		trait = ill
+		trait = leper
+		trait = lovers_pox
+	}
+}
+
+attacted_to_root_trigger = {
+	#Returns yes when scoped character is attracted to ROOT, based on sex
+	OR = {
+		AND = {
+			ROOT = { is_female = yes }
+			prefers_men_trigger = no
+		}
+		AND = {
+			ROOT = { is_female = no }
+			prefers_men_trigger = yes
+		}
+	}
+}
+
+true_religion_bon_trigger = {
+	true_religion = bon_pagan
+}
+
+true_religion_bon_reformed_trigger = {
+	true_religion = bon_pagan_reformed
+}
+
+true_religion_hindu_trigger = {
+	true_religion = hindu
+}
+
+true_religion_jain_trigger = {
+	true_religion = jain
+}
+
+true_religion_norse_pagan_trigger = {
+	true_religion = norse_pagan
+}
+
+true_religion_norse_pagan_reformed_trigger = {
+	true_religion = norse_pagan_reformed
+}
+
+true_religion_baltic_pagan_trigger = {
+	true_religion = baltic_pagan
+}
+
+true_religion_baltic_pagan_reformed_trigger = {
+	true_religion = baltic_pagan_reformed
+}
+
+true_religion_finnish_pagan_trigger = {
+	true_religion = finnish_pagan
+}
+
+true_religion_finnish_pagan_reformed_trigger = {
+	true_religion = finnish_pagan_reformed
+}
+
+true_religion_slavic_pagan_trigger = {
+	true_religion = slavic_pagan
+}
+
+true_religion_slavic_pagan_reformed_trigger = {
+	true_religion = slavic_pagan_reformed
+}
+
+true_religion_tengri_pagan_trigger = {
+	true_religion = tengri_pagan
+}
+
+true_religion_tengri_pagan_reformed_trigger = {
+	true_religion = tengri_pagan_reformed
+}
+
+true_religion_aztec_trigger = {
+	true_religion = aztec_pagan
+}
+
+true_religion_aztec_reformed_trigger = {
+	true_religion = aztec_pagan_reformed
+}
+
+true_religion_west_african_pagan_trigger = {
+	true_religion = west_african_pagan
+}
+
+true_religion_west_african_pagan_reformed_trigger = {
+	true_religion = west_african_pagan_reformed
+}
+
+true_religion_hellenic_pagan_trigger = {
+	true_religion = hellenic_pagan
+}
+
+true_religion_hellenic_pagan_reformed_trigger = {
+	true_religion = hellenic_pagan_reformed
+}
+
+is_secret_religious_society_member_trigger = {
+	society_member_of = secret_religious_cult
+}
+
+has_prevs_secret_religion_truly_trigger = {
+	secret_religion = { target = PREV target_type = true }
+}
+
+this_has_super_cool_nickname_trigger = {
+	OR = { 
+		has_nickname = nick_haardraade
+		has_nickname = nick_lodbrok
+		has_nickname = nick_the_boneless
+		has_nickname = nick_bluetooth
+		has_nickname = nick_snake_in_the_eye
+		has_nickname = nick_fairhair
+		has_nickname = nick_whiteshirt
+		has_nickname = nick_the_saoshyant
+		has_nickname = nick_hardeknud
+		has_nickname = nick_the_world_burner
+		has_nickname = nick_the_vatican_prince
+		has_nickname = nick_the_vatican_princess
+		has_nickname = nick_the_pale_prince
+		has_nickname = nick_the_leechlord
+		has_nickname = nick_the_black_boar
+		has_nickname = nick_the_apostate
+		has_nickname = nick_the_hawk_of_quarysh
+		has_nickname = nick_the_submissive 			
+		has_nickname = nick_the_deliverer			
+		has_nickname = nick_the_purified			
+		has_nickname = nick_the_illuminated		
+		has_nickname = nick_the_exalted			
+		has_nickname = nick_the_awoken 			
+		has_nickname = nick_the_bleeding_eyes		
+		has_nickname = nick_the_sky_rider			
+		has_nickname = nick_the_civilized 
+		has_nickname = nick_the_missionary 		
+		has_nickname = nick_the_proselytizer 		
+		has_nickname = nick_the_adjudicator	 	
+		has_nickname = nick_the_enlightened				
+		has_nickname = nick_the_waking_teacher 	
+		has_nickname = nick_the_whirling_spell	
+		has_nickname = nick_the_horse_shepherd	
+		has_nickname = nick_the_educator 	
+		has_nickname = nick_the_white_raven
+		has_nickname = nick_the_salt_snake
+		has_nickname = nick_the_salt_viper
+		has_nickname = nick_the_siren
+		has_nickname = nick_the_wyrm
+		has_nickname = nick_the_fury
+		has_nickname = nick_the_stormforged
+		has_nickname = nick_the_tempest_of_capital
+		has_nickname = the_panther_head 
+		has_nickname = the_thunderbolt 
+		has_nickname = the_whirlwind 
+		has_nickname = the_black_whirlwind 
+		has_nickname = the_winged_tiger 
+		has_nickname = the_turbulent_river_dragon 
+		has_nickname = the_ferocious_giant 
+		has_nickname = the_prodigy 
+		has_nickname = nick_of_the_nine_hostages 
+		has_nickname = nick_gods_torturer 
+		has_nickname = nick_gods_hedonist 
+		has_nickname = nick_gods_cannibal 
+		has_nickname = nick_gods_drunkard
+		has_nickname = nick_papal_lover  
+		has_nickname = nick_gods_seducer 
+		has_nickname = nick_the_red_storm
+		has_nickname = nick_the_scarlet_hands
+		has_nickname = nick_the_blood_monger
+		has_nickname = nick_the_black_skull
+		has_nickname = nick_the_heart_eater
+		has_nickname = nick_the_slaughterer
+		has_nickname = nick_the_spirit_stalker
+		has_nickname = nick_the_soul_flayer
+		has_nickname = nick_the_crimson_reaper
+		has_nickname = nick_the_dreaded
+		has_nickname = nick_the_chest_buster
+		has_nickname = nick_the_angel_of_location
+		has_nickname = nick_the_chosen_of_gabriel
+		has_nickname = nick_the_page_of_lord
+		has_nickname = nick_the_maid_of_virgin
+		has_nickname = nick_the_messenger_of_christ
+		has_nickname = nick_the_deaths_child
+		has_nickname = nick_the_snakeling
+		has_nickname = nick_the_little_spider
+		has_nickname = nick_the_eerie
+		has_nickname = nick_the_little_nightmare
+		has_nickname = nick_the_ripper
+		has_nickname = nick_the_black_widow
+		has_nickname = nick_the_ferrante
+		has_nickname = nick_the_iron_heart
+		has_nickname = nick_the_pale_spider
+		has_nickname = nick_the_grim_mistress
+		has_nickname = nick_the_young_eagle
+		has_nickname = nick_the_green_warrior
+		has_nickname = nick_the_warrior_child
+		has_nickname = nick_the_young_conqueror
+		has_nickname = nick_the_white_knight 
+		has_nickname = nick_the_virago
+		has_nickname = nick_the_bloodhound
+		has_nickname = nick_the_warrior_philosopher
+		has_nickname = nick_the_angel
+		has_nickname = nick_the_pure
+		has_nickname = nick_the_celestial
+		has_nickname = nick_the_radiant
+		has_nickname = nick_the_innocent
+		has_nickname = nick_the_peace_maker
+		has_nickname = nick_the_munificent
+		has_nickname = nick_the_architect
+		has_nickname = nick_the_castellan
+		has_nickname = nick_the_carpenter
+		has_nickname = nick_the_grandiose
+		has_nickname = nick_the_griffin
+		has_nickname = nick_the_compassionate
+		has_nickname = nick_the_founder
+		has_nickname = nick_the_bloodlime
+		has_nickname = nick_the_patron_of_arts
+		has_nickname = nick_the_bastion_of_capital
+		has_nickname = nick_the_holy_mason
+		has_nickname = nick_the_grand_patriarch
+		has_nickname = nick_the_grand_matriarch
+		has_nickname = nick_the_philosopher
+		has_nickname = nick_the_theologian
+		has_nickname = nick_the_zealot
+		has_nickname = nick_the_benevolent
+	}
+}
+
+check_if_crusader_trigger = {
+	conditional_tooltip = {
+		trigger = {
+			ROOT = {
+				OR = {
+					religion = catholic
+					religion = fraticelli
+				}
+				OR = {
+					has_pledged_crusade_participation = yes
+					any_war = {
+						using_cb = new_crusade
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = crusade_invalidate_other_wars_TT
+
+			NOR = {
+				AND = {
+					ROOT = {
+						religion = catholic
+						has_pledged_crusade_participation = yes
+					}
+					catholic = {
+						OR = {
+							is_preparing_crusade = yes
+							ROOT = {
+								any_war = {
+									using_cb = new_crusade
+								}
+							}
+						}
+					}
+					FROM = {
+						religion = catholic
+						OR = {
+							has_landed_title = k_papal_state
+							has_pledged_crusade_participation = yes
+						}
+					}
+				}
+				AND = {
+					ROOT = {
+						religion = fraticelli
+						has_pledged_crusade_participation = yes
+					}
+					fraticelli = {
+						OR = {
+							is_preparing_crusade = yes
+							ROOT = {
+								any_war = {
+									using_cb = new_crusade
+								}
+							}
+						}
+					}
+					FROM = {
+						religion = fraticelli
+						OR = {
+							has_landed_title = d_fraticelli
+							has_pledged_crusade_participation = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}

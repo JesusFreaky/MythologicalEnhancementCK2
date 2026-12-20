@@ -1,0 +1,36 @@
+namespace = rollevents
+
+narrative_event = {
+	id = rollevents.1
+	   
+	only_playable = yes
+	hide_window = yes
+	
+	mean_time_to_happen = { 
+		days = 12 
+	}
+	   
+	trigger = {
+		OR = {
+			trait = age_2
+			trait = age_5
+			trait = age_10
+			trait = age_15
+			trait = age_25
+			trait = age_50
+			trait = age_100
+			trait = age_1000
+		}
+	}
+	   
+	immediate = {
+		remove_trait = age_2
+		remove_trait = age_5
+		remove_trait = age_10
+		remove_trait = age_15
+		remove_trait = age_25
+		remove_trait = age_50
+		remove_trait = age_100
+		remove_trait = age_1000
+	}
+}

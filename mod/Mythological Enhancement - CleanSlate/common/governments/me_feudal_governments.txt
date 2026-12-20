@@ -1,0 +1,332 @@
+# Mythological Enhancement: blocos novos de common/governments/feudal_governments.txt
+
+feudal_governments = {
+blood_court_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = { 
+			CASTLE 
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = { # Will not get the wrong government type penalty for tribes of the same culture
+			TRIBAL
+		}
+		accepts_liege_governments = { # Gets the wrong religion modifier instead
+			feudal_government
+			muslim_feudal_government
+			draconic_feudal_government
+			monastic_feudal_government
+			chinese_imperial_government
+			blood_court_government
+		}
+		free_revoke_on_governments_religion = { # Tribal vassals of other religions can have their titles revoked for free
+			tribal_government
+			draconic_tribal_government
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			culture = vampire_culture
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				has_religion_feature = religion_temporal_head
+				AND = {
+					OR = {
+						religion = norse_pagan_reformed
+						religion = jotnar_reformed
+						religion = satanist
+					}
+					has_religion_features = no # Old saves, and campaigns without HF, need the Fylkirate to continue working
+				}
+			}
+			NAND = {
+				culture = draconic
+				OR = {
+					trait = dragon
+					trait = dragonborn
+				}
+				religion_group = pagan_group
+			}
+			NAND = { 
+				culture_group = tibetan_group
+				OR = {
+					religion = bon_pagan
+					religion = bon_pagan_reformed
+					religion = buddhist
+				}
+				higher_tier_than = BARON
+			}
+			NAND = { 
+				tier = EMPEROR
+				primary_title = { has_title_flag = pretender_chinese_empire }
+				OR = {
+					culture_group = chinese_group
+					culture = khitan
+					culture = tangut
+					culture = jurchen
+					has_character_flag = chinese_imperial_government_preserve
+				}
+			}
+			OR = {
+				NOT = { trait = zombie }
+				liege = { government = blood_court_government }
+			}
+			is_patrician = no
+		}
+		
+		color = { 201 65 87 }
+		
+		dukes_called_kings = yes
+		barons_need_dynasty = yes
+
+		can_build_tribal = no
+		
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			draconic_tribal_government
+		}
+		capital_move_delay = 600
+
+		## Modifiers
+		court_size_modifier = 10
+	}
+
+draconic_feudal_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = { 
+			CASTLE 
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = { # Will not get the wrong government type penalty for tribes of the same culture
+			TRIBAL
+		}
+		accepts_liege_governments = { # Gets the wrong religion modifier instead
+			muslim_feudal_government
+			draconic_feudal_government
+			monastic_feudal_government
+			chinese_imperial_government
+			blood_court_government
+		}
+		free_revoke_on_governments_religion = { # Tribal vassals of other religions can have their titles revoked for free
+			tribal_government
+			draconic_tribal_government
+		}
+		title_prefix = "tyrant_"
+		potential = {
+			culture = draconic
+			OR = {
+				trait = dragon
+				trait = dragonborn
+				religion = draconic_pagan
+				religion = draconic_pagan_reformed
+			}
+			OR = {
+				controls_religion = no
+				has_religion_feature = religion_temporal_head
+				AND = {
+					religion = draconic_pagan_reformed
+					has_religion_features = no # Old saves, and campaigns without HF, need the Fylkirate to continue working
+				}
+			}
+			religion_group = pagan_group
+			OR = {
+				NOT = { trait = zombie }
+				liege = { government = draconic_feudal_government }
+			}
+			is_patrician = no
+		}
+		color = { 249 230 127 }
+		
+		allow_looting = yes
+		uses_prestige_for_law_change = yes
+		dukes_called_kings = yes
+		barons_need_dynasty = yes
+
+		can_build_tribal = no
+		
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			draconic_tribal_government
+		}
+		capital_move_delay = 600
+
+		## Modifiers
+		court_size_modifier = 10
+	}
+
+zombie_horde = {
+		# Now feudal to avoid bugs they had with their nomad implementation
+		preferred_holdings = { CITY }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			TEMPLE
+			TRIBAL
+			FORT
+		}
+		accepts_liege_governments  = {
+			zombie_horde
+		}
+		no_vassal_tax = {
+			zombie_horde
+		}
+		forced_contract = {
+			feudal_government
+			muslim_feudal_government
+			theocracy_government
+			merchant_republic_government
+			draconic_merchant_republic_government
+			republic_government
+			tribal_government
+			draconic_governorship
+			draconic_theocracy_government
+			draconic_feudal_government
+			draconic_tribal_government
+			blood_court_government
+			monastic_feudal_government
+			chinese_imperial_government
+		}
+		ignore_in_vassal_limit_calculation = {
+			zombie_horde
+			# zombie_horde_no_HL
+		}
+		vassal_call_to_arms = {
+			zombie_horde
+		}
+		potential = {
+			trait = zombie
+			OR = {
+				independent = yes
+				liege = { government = zombie_horde }
+			}
+		}
+		
+		unit_home_modifier = {
+			supply_limit = 5 # Supply limit modifier for Nomads in Nomad lands
+		}
+		
+		color = { 20 20 20 }
+		
+		uses_piety_for_law_change = yes
+		allow_title_revokation = yes
+		ignores_de_jure_laws = yes
+		can_build_holdings = no
+		can_build_forts = no
+		can_build_hospitals = no
+		can_build_temple = no
+		can_demand_religious_conversion = no
+		can_imprison_without_reason = yes
+		can_revoke_without_reason = yes
+		free_retract_vassalage = yes
+		free_levies_in_offensive_war = yes
+		can_be_granted_kingdoms_and_empires_by_other_government = no
+		
+		vassal_limit = -10
+		commander_limit = -4
+		capital_move_delay = 120
+	}
+
+	draconic_theocratic_feudal_government = {
+	preferred_holdings = { CASTLE TEMPLE }
+	
+	allowed_holdings = { 
+				CASTLE 
+				TEMPLE
+				FORT
+				HOSPITAL
+			}
+	
+	allowed_holdings_culture = { # Will not get the wrong government type penalty for tribes of the same culture
+				TRIBAL
+			}
+	
+	accepts_liege_governments = { # Gets the wrong religion modifier instead
+				muslim_feudal_government
+				theocracy_government
+				feudal_government
+				blood_court_government
+				chinese_imperial_government
+				draconic_feudal_government
+			}
+	
+	free_revoke_on_governments_religion = { # Tribal vassals of other religions can have their titles revoked for free
+				tribal_government
+				draconic_tribal_government
+			}
+	
+	frame_suffix = "_monastic_feudal"
+	
+	title_prefix = "longdragon_"
+	
+	potential = {
+				OR = {
+					controls_religion = no
+					religion_group = muslim
+					has_religion_feature = religion_temporal_head
+					AND = {
+						OR = {
+							religion = norse_pagan_reformed
+							religion = jotnar_reformed
+							religion = satanist
+						}
+						has_religion_features = no # Old saves, and campaigns without HF, need the Fylkirate to continue working
+					}
+				}
+				NOT = { is_government_potential = roman_imperial_government }
+				NOT = { is_government_potential = order_government }
+				AND = { 
+					culture_group = dragon_culture_group
+					OR = {
+						religion = bon_pagan
+						religion = bon_pagan_reformed
+						religion = buddhist
+						religion = taoist
+					}
+					higher_tier_than = BARON
+				}
+				NAND = { 
+					tier = EMPEROR
+					primary_title = { has_title_flag = pretender_chinese_empire }
+					OR = {
+						culture_group = chinese_group
+						culture_group = dragon_culture_group
+						culture = khitan
+						culture = tangut
+						culture = jurchen
+						has_character_flag = chinese_imperial_government_preserve
+					}
+				}
+				NOT = {
+					OR = {
+						religion = draconic_pagan
+						religion = draconic_pagan_reformed
+					}
+				}
+				OR = {
+					NOT = { trait = zombie }
+					liege = { government = draconic_theocratic_feudal_government }
+				}
+				is_patrician = no
+			}
+	
+	color = { 207 145 90 }
+	
+	uses_piety_for_law_change = yes
+	
+	dukes_called_kings = yes
+	
+	barons_need_dynasty = yes
+	
+	can_build_tribal = no
+	
+	ignore_in_vassal_limit_calculation = {
+				tribal_government
+			}
+	
+	capital_move_delay = 600
+	
+	court_size_modifier = 10
+	}
+}

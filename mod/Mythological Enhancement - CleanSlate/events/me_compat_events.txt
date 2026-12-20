@@ -1,0 +1,251 @@
+# Eventos que o CleanSlate removeu e o Mythological Enhancement ainda chama
+
+namespace = SoA
+namespace = WoL
+
+character_event = {
+	id = WoL.102
+	title = EVTTITLE_WOL_102
+	desc = EVTDESC_WOL_102
+	picture = GFX_evt_lovers
+	border = GFX_event_normal_frame_intrigue
+	
+	capable_only = yes
+	prisoner = no
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+			save_event_target_as = target_seduced
+		}
+		save_event_target_as = target_seducer
+		set_character_flag = seduction_confirmed
+	}
+	
+	option = {
+		name = EVTOPTA_WOL_102
+		ai_chance = {
+			factor = 100
+		}
+		character_event = { id = WoL.110 days = 20 random = 20 tooltip = EVTTOOLTIP_WoL_110 }
+#		log = "WoL.102: [Root.GetTitledName] begins seduction of [From.GetTitledName]"
+	}
+	option = {
+		name = EVTOPTB_WOL_102
+		ai_chance = {
+			factor = 0
+		}
+		hidden_tooltip = {
+			remove_opinion = {
+				who = FROM
+				modifier = opinion_seducing
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WoL.104
+	title = EVTTITLE_WOL_100
+	desc = EVTDESC_WOL_104
+	picture = GFX_evt_lovers
+	border = GFX_event_normal_frame_intrigue
+	
+	capable_only = yes
+	prisoner = no
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+			save_event_target_as = target_seduced
+		}
+		save_event_target_as = target_seducer
+		set_character_flag = seduction_confirmed
+	}
+	
+	option = {
+		name = EVTOPTA_WOL_104
+		ai_chance = {
+			factor = 100
+		}
+		character_event = { id = WoL.110 days = 20 random = 20 tooltip = EVTTOOLTIP_WoL_110 }
+#		log = "WoL.104: [Root.GetTitledName] begins seduction of [From.GetTitledName]"
+	}
+	option = {
+		name = EVTOPTB_WOL_104
+		ai_chance = {
+			factor = 0
+		}
+		hidden_tooltip = {
+			remove_opinion = {
+				who = FROM
+				modifier = opinion_seducing
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WoL.103
+	title = EVTTITLE_WOL_100
+	desc = EVTDESC_WOL_103
+	picture = GFX_evt_lovers
+	border = GFX_event_normal_frame_intrigue
+	
+	capable_only = yes
+	prisoner = no
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+			save_event_target_as = target_seduced
+		}
+		save_event_target_as = target_seducer
+		set_character_flag = seduction_confirmed
+	}
+	
+	option = {
+		name = EVTOPTA_WOL_103
+		ai_chance = {
+			factor = 100
+		}
+		character_event = { id = WoL.110 days = 20 random = 20 tooltip = EVTTOOLTIP_WoL_110 }
+#		log = "WoL.103: [Root.GetTitledName] begins seduction of [From.GetTitledName]"
+	}
+	option = {
+		name = EVTOPTB_WOL_103
+		ai_chance = {
+			factor = 0
+		}
+		hidden_tooltip = {
+			remove_opinion = {
+				who = FROM
+				modifier = opinion_seducing
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WoL.101
+	title = EVTTITLE_WOL_100
+	desc = EVTDESC_WOL_101
+	picture = GFX_evt_lovers
+	border = GFX_event_normal_frame_intrigue
+	
+	capable_only = yes
+	prisoner = no
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		FROM = {
+			save_event_target_as = target_seduced
+		}
+		save_event_target_as = target_seducer
+		set_character_flag = seduction_confirmed
+	}
+	
+	option = {
+		name = EVTOPTA_WOL_101
+		ai_chance = {
+			factor = 100
+		}
+		trigger = {
+			NOT = { is_older_than = FROM }
+		}
+		character_event = { id = WoL.110 days = 20 random = 20 tooltip = EVTTOOLTIP_WoL_110 }
+#		log = "WoL.101: [Root.GetTitledName] begins seduction of [From.GetTitledName]"
+	}
+	option = {
+		name = EVTOPTB_WOL_101
+		ai_chance = {
+			factor = 100
+		}
+		trigger = {
+			is_older_than = FROM
+		}
+		character_event = { id = WoL.110 days = 20 random = 20 tooltip = EVTTOOLTIP_WoL_110 }
+#		log = "WoL.101: [Root.GetTitledName] begins seduction of [From.GetTitledName]"
+	}
+	option = {
+		name = EVTOPTC_WOL_101
+		ai_chance = {
+			factor = 0
+		}
+		hidden_tooltip = {
+			remove_opinion = {
+				who = FROM
+				modifier = opinion_seducing
+			}
+		}
+	}
+}
+
+character_event = {
+	id = SoA.2864
+	hide_window = yes
+
+	is_triggered_only = yes
+	
+	immediate = {
+		if = {
+			limit = {
+				has_minor_title = title_commander
+			}
+			remove_title = title_commander
+		}
+		if = {
+			limit = {
+				has_minor_title = title_appointed_regent
+			}
+			remove_title = title_appointed_regent
+		}
+		if = {
+			limit = {
+				has_minor_title = title_patrician_heir
+			}
+			remove_title = title_patrician_heir
+		}
+		clear_wealth = event_target:order_target
+		spouse = {
+			remove_spouse = spouse
+			character_event = { id = SoA.2863 }
+		}
+		move_character = event_target:order_target
+		add_trait = celibate
+		end_inaccessibility_effect = yes #removes in_hiding or in_seclusion
+	}
+}
+
+character_event = {
+	id = WoL.6329
+
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_focus = focus_scholarship
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_regent = yes
+					in_command = yes
+					has_character_flag = do_not_disturb
+				}
+			}
+			repeat_event = { id = WoL.6329 days = 30 } # Fire again with no scope changes
+			break = yes
+		}
+		character_event = { id = WoL.6330 }
+	}
+}

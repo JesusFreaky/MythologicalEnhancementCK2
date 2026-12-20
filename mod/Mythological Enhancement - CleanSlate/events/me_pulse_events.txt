@@ -1,0 +1,502 @@
+# Sorteio anual dos eventos de provincia do VIET.
+# Antes, cada um era checado em todas as provincias a cada 20 dias. Os pesos mantem a frequencia media original.
+namespace = mepulse
+
+# Governante: agenda um sorteio para cada condado proprio, espalhado pelo ano
+character_event = {
+	id = mepulse.1
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+
+	immediate = {
+		any_demesne_province = {
+			province_event = { id = mepulse.2 days = 1 random = 350 }
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+# Condado: sorteia no maximo um evento. O gatilho de cada evento continua valendo
+province_event = {
+	id = mepulse.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			93605 = { }
+			67 = {
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.7692
+			NOR = {
+				region = world_middle_east
+				region = world_persia
+			}
+		}
+				province_event = { id = VIETnam.178 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8006 }
+			}
+			83 = {
+				province_event = { id = VIETmisc.8007 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.3333
+			owner = {
+				is_nomadic = yes
+			}
+		}
+				province_event = { id = VIETmisc.8008 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.6667
+			OR = {
+				terrain = steppe
+				terrain = arctic
+			}
+		}
+				modifier = {
+			factor = 1.1111
+			owner = {
+				OR = {
+					is_patrician = yes
+					is_merchant_republic = yes
+				}
+			}
+		}
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.6667
+			owner = {
+				OR = {
+					is_nomadic = yes
+					is_tribal = yes
+				}
+			}
+		}
+				province_event = { id = VIETmisc.8009 }
+			}
+			104 = {
+				modifier = {
+			factor = 0.8333
+			terrain = arctic
+		}
+				province_event = { id = VIETmisc.8010 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.8011 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.6667
+			OR = {
+				terrain = steppe
+				terrain = arctic
+			}
+		}
+				province_event = { id = VIETmisc.8028 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.7692
+			NOR = {
+				region = world_middle_east
+				region = world_persia
+				region = world_asia_minor
+			}
+		}
+				province_event = { id = VIETmisc.8049 }
+			}
+			69 = {
+				province_event = { id = VIETmisc.8061 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.8696
+			owner = {
+				NOT = { trait = mahayana_buddhist }
+			}
+		}
+				modifier = { 
+			factor = 0.5
+			NOT = {
+				region = world_india
+			}
+			offmap_china = {
+				NOR = {
+					has_status = china_civil_war
+					has_status = china_plague
+					has_status = china_mongol_invasion
+					has_status = china_jurchen_invasion
+					has_status = china_unrest
+				}			
+			}
+		}
+				province_event = { id = VIETmisc.8075 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.8093 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.8094 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8101 }
+			}
+			83 = {
+				province_event = { id = VIETmisc.8106 }
+			}
+			69 = {
+				province_event = { id = VIETmisc.8107 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.6667
+			owner = {
+				OR = {
+					is_tribal = yes
+					is_nomadic = yes
+				}
+			}
+		}
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8140 }
+			}
+			83 = {
+				province_event = { id = VIETmisc.8191 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.8207 }
+			}
+			104 = {
+				modifier = {
+			factor = 0.6667
+			OR = {
+				terrain = steppe
+				terrain = arctic
+			}
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.6667
+			owner = {
+				OR = {
+					is_nomadic = yes
+					is_tribal = yes
+				}
+			}
+		}
+				province_event = { id = VIETmisc.8282 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.6667
+			NOT = {
+				terrain = forest
+			}
+		}
+				province_event = { id = VIETmisc.8288 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.6667
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.6667
+			owner = {
+				OR = {
+					is_nomadic = yes
+					is_tribal = yes
+				}
+			}
+		}
+				province_event = { id = VIETmisc.8292 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8314 }
+			}
+			94 = {
+				province_event = { id = VIETmisc.8315 }
+			}
+			104 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				modifier = {
+			factor = 0.5
+			OR = {
+				region = world_europe_west_brittania
+				region = world_europe_west_germania
+			}
+		}
+				province_event = { id = VIETmisc.8321 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.8324 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.8325 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8336 }
+			}
+			55 = {
+				province_event = { id = VIETmisc.8351 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8370 }
+			}
+			104 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8371 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8389 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8390 }
+			}
+			69 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8391 }
+			}
+			104 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8392 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.8333
+			NOT = { num_of_max_settlements = 5 }
+		}
+				modifier = {
+			factor = 0.9091
+			NOT = { num_of_max_settlements = 3 }
+		}
+				province_event = { id = VIETmisc.8393 }
+			}
+			69 = {
+				province_event = { id = VIETmisc.8394 }
+			}
+			83 = {
+				modifier = {
+			factor = 0.7692
+			region = world_europe_west_brittania
+		}
+				modifier = {
+			factor = 0.7692
+			NOR = {
+				culture_group = north_germanic
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+				province_event = { id = VIETmisc.8395 }
+			}
+			83 = {
+				province_event = { id = VIETmisc.8396 }
+			}
+			69 = {
+				province_event = { id = VIETmisc.8450 }
+			}
+			67 = {
+				province_event = { id = VIETmisc.2152 }
+			}
+			553 = {
+				province_event = { id = VIETmisc.2153 }
+			}
+			1650 = {
+				province_event = { id = VIETmisc.2159 }
+			}
+			55 = {
+				province_event = { id = VIETmisc.2241 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.2308 }
+			}
+			104 = {
+				province_event = { id = VIETmisc.2309 }
+			}
+			104 = {
+				modifier = {
+			factor = 0.3333
+			OR = {
+				terrain = desert
+				terrain = steppe
+			}
+		}
+				province_event = { id = VIETScarboroughFair.2 }
+			}
+			104 = {
+				modifier = {
+			owner = {
+				war = yes
+			}
+			factor = 1.25
+		}
+				province_event = { id = VIETScarboroughFair.3 }
+			}
+			83 = {
+				modifier = {
+			OR = {
+				culture_group = serindian 
+				culture = tocharian
+				culture = sogdian
+				culture = saka
+				port = yes
+			}
+			factor = 1.0526
+		}
+				province_event = { id = VIETScarboroughFair.29 }
+			}
+			83 = {
+				province_event = { id = VIETScarboroughFair.30 }
+			}
+			83 = {
+				province_event = { id = VIETScarboroughFair.31 }
+			}
+			55 = {
+				province_event = { id = VIETScarboroughFair.47 }
+			}
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
