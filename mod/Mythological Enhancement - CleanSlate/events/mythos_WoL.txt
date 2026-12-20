@@ -4697,7 +4697,7 @@ character_event = {
 			factor = 100
 			modifier = {
 				factor = 3
-				region = world_persia
+				region = world_middle_east_persia
 			}
 		}
 	}
@@ -17613,11 +17613,11 @@ character_event = {
 				}
 				modifier = {
 					factor = 2
-					capital_scope = { region = world_persia }
+					capital_scope = { region = world_middle_east_persia }
 				}
 				modifier = {
 					factor = 3
-					location = { region = world_persia }
+					location = { region = world_middle_east_persia }
 				}
 				modifier = {
 					factor = 2
@@ -18962,10 +18962,6 @@ character_event = {
 			else_if = {
 				limit = { trait = great_pox }
 				remove_trait = great_pox
-			}
-			else_if = {
-				limit = { has_character_modifier = minor_disease_herpes }
-				remove_character_modifier = minor_disease_herpes
 			}
 		}
 		FROM = { character_event = { id = MYTH_WoL.228 } }
@@ -20398,13 +20394,13 @@ character_event = {
 		name = EVTOPTAMYTH_WoL.248
 		add_trait = necromancer
 		random_realm_province = {
-			spawn_disease = tuberculosis
+			spawn_disease = consumption
 		}
 		random_realm_province = {
-			spawn_disease = typhoid_fever
+			spawn_disease = slow_fever
 		}
 		random_realm_province = {
-			spawn_disease = typhus
+			spawn_disease = camp_fever
 		}
 		random_realm_province = {
 			spawn_disease = measles
@@ -22066,19 +22062,19 @@ character_event = {
 				capital_scope = {
 					random_list = {
 						1 = {
-							spawn_disease = tuberculosis
+							spawn_disease = consumption
 						}
 						1 = {
-							spawn_disease = typhoid_fever
+							spawn_disease = slow_fever
 						}
 						1 = {
-							spawn_disease = typhus
+							spawn_disease = camp_fever
 						}
 						1 = {
 							spawn_disease = measles
 						}
 						1 = {
-							spawn_disease = small_pox
+							spawn_disease = smallpox
 						}
 					}
 				}
@@ -22772,7 +22768,7 @@ character_event = {
 				}
 				if = {
 					limit = {
-						disease = tuberculosis
+						disease = consumption
 						ROOT = {
 							NOR = {
 								has_character_flag = immune_consumption
@@ -22790,7 +22786,7 @@ character_event = {
 				}
 				else_if = {
 					limit = {
-						disease = typhoid_fever
+						disease = slow_fever
 						ROOT = {
 							NOR = {
 								has_character_flag = immune_slow_fever
@@ -22808,7 +22804,7 @@ character_event = {
 				}
 				else_if = {
 					limit = {
-						disease = typhus
+						disease = camp_fever
 						ROOT = {
 							NOR = {
 								has_character_flag = immune_camp_fever
@@ -22880,7 +22876,7 @@ character_event = {
 				}
 				else_if = {
 					limit = {
-						disease = small_pox
+						disease = smallpox
 						ROOT = {
 							NOR = {
 								has_character_flag = immune_smallpox

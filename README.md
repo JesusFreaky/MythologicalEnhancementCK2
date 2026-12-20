@@ -34,9 +34,8 @@ O descritor auxiliar utiliza uma pasta extraída; o `descriptor.mod` original pe
 
 ## Desenvolvimento
 
-- `main`: referência estável/versionada; nenhuma alteração experimental direta.
-- `develop`: integração de correções revisadas.
-- `fix/*` e `feature/*`: alterações de escopo isolado, via pull request.
+- `main`: versão publicada, que os jogadores baixam pelo atualizador. Recebe `develop` só quando o Arthur aprova.
+- `develop`: onde todo o trabalho acontece, com commits diretos.
 - `v0.1.0`: tag reservada ao commit da baseline completa original; não marcar apenas documentação.
 
 Consulte [Roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [problemas conhecidos](KNOWN_ISSUES.md), [testes](TESTING.md), [sistemas](SYSTEMS.md), [créditos](CREDITS.md) e [diretrizes](AGENTS.md).
