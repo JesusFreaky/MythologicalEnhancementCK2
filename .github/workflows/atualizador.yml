@@ -1,0 +1,31 @@
+name: Gerar atualizador (.exe)
+
+# Gera o AtualizarMod.exe no Windows e publica na release "atualizador".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ferramentas/atualizador/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller==6.11.1
+      - run: pyinstaller --onefile --console --name AtualizarMod ferramentas/atualizador/atualizar_mod.py
+      - name: Publicar na release "atualizador"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release view atualizador >/dev/null 2>&1 || \
+            gh release create atualizador --title "Atualizador do mod" \
+              --notes "Baixe o AtualizarMod.exe, coloque na pasta mod do CK2 e rode sempre que quiser atualizar."
+          gh release upload atualizador dist/AtualizarMod.exe --clobber
