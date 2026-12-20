@@ -1,0 +1,265 @@
+namespace = PIER
+
+character_event = {
+	id = PIER.1
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		ROOT = {
+			character_event = { id = TGF.3320 days = 1}
+		}
+	}
+}
+
+
+# Viking score for commanders
+character_event = {
+	id = PIER.2
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = {
+			location = {
+				ROOT = {
+					any_army = {
+						limit = {
+							location = {
+								province = FROM
+							}
+						}
+						any_unit_leader = {
+							limit = {
+								NOT = {
+									character = ROOT
+								}
+							}
+							character_event = { id = TGF.3323 }
+							character_event = { id = TGF.3320 }
+							character_event = { id = TGF.3321 }
+							character_event = { id = TGF.3322 }
+							narrative_event = { id = HF.23212 }
+							narrative_event = { id = PIER.3 }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+
+# Clone of HF.23212 for charcters who already have a viking bloodline
+narrative_event = {
+	id = PIER.3
+	title = EVTTITLE23212
+	desc = {
+		trigger = {
+			is_female = no
+			is_alternate_start = no
+			OR = {
+				religion = norse_pagan 
+				religion = norse_pagan_reformed
+			}
+		}
+		text = EVTDESCAHF23212
+	}
+	desc = {
+		trigger = {
+			is_female = yes
+			is_alternate_start = no
+			OR = {
+				religion = norse_pagan 
+				religion = norse_pagan_reformed
+			}
+		}
+		text = EVTDESCBHF23212
+	}
+	desc = {
+		trigger = {
+			OR = {
+				is_alternate_start = yes
+				NOR = {
+					religion = norse_pagan 
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+		text = EVTDESCCHF23212
+	}
+	picture = { 
+		trigger = { is_female = no } 
+		picture = GFX_evt_vikings_arriving_oldgods
+	}
+	picture = { 
+		trigger = { is_female = yes } 
+		picture = GFX_evt_norse_tempest
+	}
+	border = GFX_event_narrative_frame_war
+	sound = bloodline_added
+	
+	is_triggered_only = yes
+
+	has_dlc = "Holy Fury"
+
+	trigger = {
+		check_variable = { which = viking_raids value = 200 }
+		OR = { 
+			trait = sea_king
+			trait = sea_queen
+		}
+		any_owned_bloodline = { # Already has a Viking bloodline.
+		 	has_bloodline_flag = bloodline_historical_norse
+		}
+		NOT = { 
+			any_owned_bloodline = { # Not already has this bloodline.
+				has_bloodline_flag = more_raiders_bloodline
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTAHF23212
+		add_blood_splatter_effect = yes #Dramatic effect.
+		hidden_tooltip = { 
+			if = { 
+				limit = { this_has_super_cool_nickname_trigger = no }
+				random_list = { 
+					20 = { 
+						trigger = { age = 50 }
+						give_nickname = nick_the_white_raven 
+					} 
+					20 = { 
+						trigger = { is_female = no }
+						give_nickname = nick_the_salt_snake 
+					} 
+					20 = { 
+						trigger = { is_female = yes }
+						give_nickname = nick_the_salt_viper 
+					} 
+					20 = { 
+						trigger = { is_female = yes is_attractive_trigger = yes }
+						give_nickname = nick_the_siren 
+					} 
+					20 = { 
+						trigger = { is_female = no }
+						give_nickname = nick_the_wyrm 
+					} 
+					20 = { 
+						trigger = { is_female = yes is_unattractive_trigger = yes }
+						give_nickname = nick_the_fury 
+					} 
+					20 = { 
+						trigger = { is_female = no }
+						give_nickname = nick_the_sea_devil 
+					} 
+					10 = { 
+						give_nickname = nick_the_stormforged 
+					} 
+					10 = { 
+						give_nickname = nick_the_tempest_of_capital 
+					} 
+				}
+			}
+		}
+		if = { 
+			limit = { is_female = no }
+			create_bloodline = {
+				type = sea_king_bloodline
+			}
+			set_bloodline_founder_religion_flag_effect = yes
+			if = { 
+				limit = { OR = { religion = norse_pagan religion  = norse_pagan_reformed } }
+				new_bloodline = {
+					set_description = "sea_king_bloodline_viking_desc"
+					random_list = { 
+						20 = { set_name = sea_king_bloodline_viking_a } #Randomize names to avoid too much repetition.
+						20 = { set_name = sea_king_bloodline_viking_b }
+						20 = { set_name = sea_king_bloodline_viking_c }
+						20 = { set_name = sea_king_bloodline_viking_d } 
+					}
+				}		
+			}
+			if = { 
+				limit = { NOR = { religion = norse_pagan religion  = norse_pagan_reformed } }
+				new_bloodline = {
+					set_description = "sea_king_bloodline_pirate_desc"
+					random_list = { 
+						20 = { set_name = sea_king_bloodline_pirate_a } #Randomize names to avoid too much repetition.
+						20 = { set_name = sea_king_bloodline_pirate_b }
+						20 = { set_name = sea_king_bloodline_pirate_c }
+						20 = { set_name = sea_king_bloodline_pirate_d } 
+					}
+				}		
+			}	
+		}
+		if = { 
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = sea_queen_bloodline
+			}
+			set_bloodline_founder_religion_flag_effect = yes
+			if = { 
+				limit = { OR = { religion = norse_pagan religion  = norse_pagan_reformed } }
+				new_bloodline = {
+					set_description = "sea_king_bloodline_viking_desc"
+					random_list = { 
+						20 = { set_name = sea_queen_bloodline_viking_a } #Randomize names to avoid too much repetition.
+						20 = { set_name = sea_queen_bloodline_viking_b }
+						20 = { set_name = sea_queen_bloodline_viking_c }
+						20 = { set_name = sea_queen_bloodline_viking_d } 
+					}
+				}		
+			}
+			if = { 
+				limit = { NOR = { religion = norse_pagan religion  = norse_pagan_reformed } }
+				new_bloodline = {
+					set_description = "sea_king_bloodline_pirate_desc"
+					random_list = { 
+						20 = { set_name = sea_queen_bloodline_pirate_a } #Randomize names to avoid too much repetition.
+						20 = { set_name = sea_queen_bloodline_pirate_b }
+						20 = { set_name = sea_queen_bloodline_pirate_c }
+						20 = { set_name = sea_queen_bloodline_pirate_d } 
+					}
+				}		
+			}		
+		}
+		hidden_tooltip = { 
+			if = { 
+				limit = { 
+					NOR = { 
+						trait = african_tattoo_1
+						trait = african_tattoo_2
+						trait = african_tattoo_3
+						trait = african_tattoo_4
+						trait = african_tattoo_5
+						trait = african_tattoo_6
+						trait = african_tattoo_7
+						trait = african_tattoo_8
+						trait = slavic_tattoo_1
+						trait = slavic_tattoo_2
+						trait = slavic_tattoo_3
+						trait = slavic_tattoo_4
+						trait = slavic_tattoo_5
+						trait = slavic_tattoo_6
+						trait = norse_tattoo_1
+						trait = norse_tattoo_2
+						trait = norse_tattoo_3
+						trait = norse_tattoo_4
+						trait = norse_tattoo_5
+						trait = norse_tattoo_6
+					} 
+				}
+				add_trait = norse_tattoo_4		
+			}
+			any_player = { 
+				limit = { NOT = { character = ROOT } is_within_diplo_range = ROOT } 
+				narrative_event = { id = HF.23213 } 
+			}
+		}
+	}
+}
+

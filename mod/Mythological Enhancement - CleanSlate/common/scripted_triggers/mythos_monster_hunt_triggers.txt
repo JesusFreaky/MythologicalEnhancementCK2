@@ -1,0 +1,149 @@
+# Vampiro ou lobisomem ainda escondido que o conselheiro pode descobrir
+# Escopo: o suspeito. ROOT e o conselheiro que caca hereges, PREV e o liege dele
+# Saber exigido: 16 no normal, 13 com mais descobertas, 19 com menos. Cai para cacadores e monstros conhecidos
+hidden_monster_suspect_trigger = {
+	prisoner = no
+
+	OR = {
+		AND = {
+			trait = vampire
+			NOT = { trait = known_vampire }
+
+			ROOT = {
+				NOR = {
+					trait = vampire
+					culture = vampire_culture
+				}
+			}
+
+			PREV = {
+				NOR = {
+					trait = known_vampire
+					culture = vampire_culture
+				}
+			}
+		}
+
+		AND = {
+			trait = werewolf
+			NOT = { trait = known_werewolf }
+
+			ROOT = {
+				NOR = {
+					trait = werewolf
+					culture = werewolf_culture
+				}
+			}
+
+			PREV = {
+				NOR = {
+					trait = known_werewolf
+					culture = werewolf_culture
+				}
+			}
+		}
+	}
+
+	NOR = {
+		character = ROOT
+		character = PREV
+		same_society_as = ROOT
+		same_society_as = PREV
+	}
+
+	OR = {
+		ROOT = { monster_hunt_learning_trigger = yes }
+
+		AND = {
+			OR = {
+				has_character_modifier = known_monster
+				ROOT = { trait = monster_hunter }
+			}
+
+			ROOT = { monster_hunt_learning_lower_trigger = yes }
+		}
+
+		AND = {
+			has_character_modifier = known_monster
+
+			ROOT = {
+				trait = monster_hunter
+				monster_hunt_learning_lowest_trigger = yes
+			}
+		}
+	}
+}
+
+monster_hunt_learning_trigger = {
+	trigger_if = {
+		limit = { has_game_rule = { name = secrecy value = more } }
+		learning >= 13
+	}
+	trigger_else_if = {
+		limit = { has_game_rule = { name = secrecy value = fewer } }
+		learning >= 19
+	}
+	trigger_else = { learning >= 16 }
+}
+
+monster_hunt_learning_lower_trigger = {
+	trigger_if = {
+		limit = { has_game_rule = { name = secrecy value = more } }
+		learning >= 9
+	}
+	trigger_else_if = {
+		limit = { has_game_rule = { name = secrecy value = fewer } }
+		learning >= 15
+	}
+	trigger_else = { learning >= 12 }
+}
+
+monster_hunt_learning_lowest_trigger = {
+	trigger_if = {
+		limit = { has_game_rule = { name = secrecy value = more } }
+		learning >= 6
+	}
+	trigger_else_if = {
+		limit = { has_game_rule = { name = secrecy value = fewer } }
+		learning >= 12
+	}
+	trigger_else = { learning >= 9 }
+}
+
+# Provincia que se revolta contra um monstro no poder (MONSTER.1 e 4) em vez das revoltas comuns
+province_revolts_against_monster_trigger = {
+	OR = {
+		owner = { is_monster_to_root = yes }
+
+		owner = {
+			top_liege = { is_monster_to_root = yes }
+		}
+
+		AND = {
+			OR = {
+				owner = {
+					has_instances_of_character_modifier = {
+						modifier = known_monster
+						amount = 3
+					}
+				}
+
+				owner = {
+					top_liege = {
+						has_instances_of_character_modifier = {
+							modifier = known_monster
+							amount = 3
+						}
+					}
+				}
+			}
+
+			NOR = {
+				culture = werewolf_culture
+				culture = vampire_culture
+				culture_group = undead_culture_group
+				religion = satanist
+			}
+		}
+	}
+}

@@ -1,0 +1,41 @@
+# Definicoes do jogo original que o CleanSlate removeu e o Mythological Enhancement usa
+
+remove_selection_of_ingredients_effect = { # limpa a escolha de ingredientes
+	hidden_effect = {
+		clear_event_target = selected_ingredient_1
+		clear_event_target = selected_ingredient_2
+	}
+}
+
+fire_haruspicy_event_effect = {
+	hidden_tooltip = { #Divination.
+		if = {
+			limit = { 
+				attacker = { 
+					OR = { 
+						religion = hellenic_pagan 
+						religion = hellenic_pagan_reformed
+						has_religion_feature = religion_haruspicy 
+					} 
+				} 
+			}
+			attacker = {  
+				character_event = { id = HF.23005 }
+			}
+		}
+		if = {
+			limit = { 
+				defender = { 
+					OR = { 
+						religion = hellenic_pagan 
+						religion = hellenic_pagan_reformed
+						has_religion_feature = religion_haruspicy 
+					} 
+				} 
+			}
+			defender = {  
+				character_event = { id = HF.23005 }
+			}
+		}
+	}
+}

@@ -1,0 +1,136 @@
+# Faz a provincia virar herege. Nas religioes do ME a heresia depende do que ja surgiu no mundo
+mythos_become_heretic_effect = {
+	if = {
+		limit = { religion = norse_pagan_reformed }
+
+		random_list = {
+			1 = {
+				religion = norse_pagan
+			}
+
+			1 = {
+				trigger = {
+					jotnar_influence_trigger = yes
+				}
+
+				religion = jotnar
+			}
+
+			1 = {
+				trigger = {
+					has_global_flag = jotnar_reformation
+					jotnar_influence_trigger = yes
+				}
+
+				religion = jotnar_reformed
+			}
+		}
+	}
+	else_if = {
+		limit = { religion = norse_pagan }
+
+		random_list = {
+			1 = {
+				trigger = {
+					has_global_flag = norse_reformation
+				}
+
+				religion = norse_pagan_reformed
+			}
+
+			1 = {
+				trigger = {
+					jotnar_influence_trigger = yes
+				}
+
+				religion = jotnar
+			}
+
+			1 = {
+				trigger = {
+					has_global_flag = jotnar_reformation
+					jotnar_influence_trigger = yes
+				}
+
+				religion = jotnar_reformed
+			}
+		}
+	}
+	else_if = {
+		limit = { religion = jotnar_reformed }
+
+		random_list = {
+			1 = {
+				religion = norse_pagan
+			}
+
+			1 = {
+				trigger = {
+					has_global_flag = norse_reformation
+				}
+
+				religion = norse_pagan_reformed
+			}
+
+			1 = {
+				religion = jotnar
+			}
+		}
+	}
+	else_if = {
+		limit = { religion = jotnar }
+
+		random_list = {
+			1 = {
+				religion = norse_pagan
+			}
+
+			1 = {
+				trigger = {
+					has_global_flag = norse_reformation
+				}
+
+				religion = norse_pagan_reformed
+			}
+
+			1 = {
+				trigger = {
+					has_global_flag = jotnar_reformation
+				}
+
+				religion = jotnar_reformed
+			}
+		}
+	}
+	else_if = {
+		limit = { religion = kemetic_pagan }
+
+		random_list = {
+			1 = {
+				trigger = {
+					has_global_flag = kemetic_reformation
+				}
+
+				religion = kemetic_pagan_reformed
+			}
+
+			1 = {
+				trigger = {
+					atenist_can_rise_trigger = yes
+				}
+
+				religion = atenist
+			}
+		}
+	}
+	else = { become_heretic = yes }
+
+	if = {
+		limit = {
+			religion = atenist
+			NOT = { has_global_flag = atenist_revived }
+		}
+
+		set_global_flag = atenist_revived
+	}
+}

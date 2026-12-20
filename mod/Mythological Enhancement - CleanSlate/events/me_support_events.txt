@@ -1,0 +1,2241 @@
+# Eventos de apoio do Mythological que o CleanSlate nao tem
+namespace = mesupport
+
+# Nascimento: bencaos, maldicoes e venenos que a magia deixou na mae
+# ROOT e o bebe
+character_event = {
+	id = mesupport.1
+	hide_window = yes
+	is_triggered_only = yes # on_birth
+
+	trigger = {
+		mother = {
+			OR = {
+				has_character_flag = baby_cursed_body
+				has_character_flag = baby_cursed_mouth
+				has_character_flag = baby_cursed_legs
+				has_character_flag = baby_cursed_mind
+				has_character_flag = baby_cursed_muscles
+				has_character_flag = baby_cursed_appearance
+				has_character_flag = baby_cursed_size
+				has_character_flag = baby_poisoned_frail
+				has_character_flag = baby_poisoned_weak
+				has_character_flag = baby_poisoned_dull
+				has_character_flag = baby_poisoned_slow
+				has_character_flag = baby_poisoned_quailfooted
+				has_character_flag = baby_poisoned_clubfooted
+				has_character_flag = baby_poisoned_sickly
+				has_character_flag = baby_poisoned_craven
+				has_character_flag = baby_poisoned_slothful
+				has_character_flag = baby_poisoned_magic
+				has_character_flag = baby_blessed_strength
+				has_character_flag = baby_blessed_mind
+				has_character_flag = baby_blessed_beauty
+				has_character_flag = baby_blessed_health
+				has_character_flag = baby_prevent_sickly
+				has_character_flag = baby_all_traits
+				has_character_flag = baby_patient
+				has_character_flag = baby_brave
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_body }
+			}
+			mother = { clr_character_flag = baby_cursed_body }
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					add_trait = twisted
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = curse_1
+								has_character_flag = curse_2
+								has_character_flag = curse_3
+								has_character_flag = curse_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = twisted
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = curse_4 }
+					}
+					remove_trait = twisted
+					add_trait = hunchback
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_mouth }
+			}
+			mother = { clr_character_flag = baby_cursed_mouth }
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					add_trait = cleft_lip
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = curse_1
+								has_character_flag = curse_2
+								has_character_flag = curse_3
+								has_character_flag = curse_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = cleft_lip
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = curse_4 }
+					}
+					random_list = {
+						3 = {
+							remove_trait = cleft_lip
+							add_trait = harelip
+						}
+						1 = { add_trait = stutter }
+						1 = { add_trait = lisp }
+					}
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_legs }
+			}
+			mother = { clr_character_flag = baby_cursed_legs }
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					add_trait = quailfooted
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = curse_1
+								has_character_flag = curse_2
+								has_character_flag = curse_3
+								has_character_flag = curse_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = quailfooted
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = curse_4 }
+					}
+					remove_trait = quailfooted
+					add_trait = clubfooted
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_mind }
+			}
+			mother = { clr_character_flag = baby_cursed_mind }
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					if = {
+						limit = { trait = genius }
+						remove_trait = genius
+						add_trait = quick
+					}
+					else_if = {
+						limit = { trait = quick }
+						remove_trait = quick
+					}
+					else_if = {
+						limit = { trait = shrewd }
+						remove_trait = shrewd
+					}
+					else_if = {
+						limit = { trait = dull }
+						remove_trait = dull
+						add_trait = imbecile
+					}
+					else_if = {
+						limit = { trait = slow }
+						remove_trait = slow
+						add_trait = imbecile
+					}
+					else_if = {
+						limit = {
+							NOT = { trait = imbecile }
+						}
+						add_trait = dull
+					}
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = curse_1
+								has_character_flag = curse_2
+								has_character_flag = curse_3
+								has_character_flag = curse_4
+							}
+						}
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = curse_4 }
+					}
+					if = {
+						limit = { trait = genius }
+						remove_trait = genius
+						add_trait = shrewd
+					}
+					else_if = {
+						limit = { trait = quick }
+						remove_trait = quick
+					}
+					else_if = {
+						limit = { trait = shrewd }
+						remove_trait = shrewd
+					}
+					else_if = {
+						limit = { trait = dull }
+						remove_trait = dull
+						add_trait = imbecile
+					}
+					else_if = {
+						limit = { trait = slow }
+						remove_trait = slow
+						add_trait = imbecile
+					}
+					else_if = {
+						limit = {
+							NOT = { trait = imbecile }
+						}
+						add_trait = slow
+					}
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_muscles }
+			}
+			mother = { clr_character_flag = baby_cursed_muscles }
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					if = {
+						limit = { trait = strong }
+						remove_trait = strong
+					}
+					else_if = {
+						limit = { trait = brawny }
+						remove_trait = brawny
+					}
+					else_if = {
+						limit = { trait = sturdy }
+						remove_trait = sturdy
+					}
+					else_if = {
+						limit = {
+							NOR = {
+								trait = frail
+								trait = weak
+							}
+						}
+						add_trait = frail
+					}
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = curse_1
+								has_character_flag = curse_2
+								has_character_flag = curse_3
+								has_character_flag = curse_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = frail
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = curse_4 }
+					}
+					if = {
+						limit = { trait = strong }
+						remove_trait = strong
+					}
+					else_if = {
+						limit = { trait = sturdy }
+						remove_trait = sturdy
+					}
+					else_if = {
+						limit = { trait = brawny }
+						remove_trait = brawny
+					}
+					else = {
+						remove_trait = frail
+						add_trait = weak
+					}
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_appearance }
+			}
+			mother = { clr_character_flag = baby_cursed_appearance }
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					if = {
+						limit = { trait = attractive }
+						remove_trait = attractive
+					}
+					else_if = {
+						limit = { trait = groomed }
+						remove_trait = groomed
+					}
+					else_if = {
+						limit = {
+							NOR = {
+								trait = ugly
+								trait = uncouth
+							}
+						}
+						add_trait = uncouth
+					}
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = curse_1
+								has_character_flag = curse_2
+								has_character_flag = curse_3
+								has_character_flag = curse_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = uncouth
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = curse_4 }
+					}
+					if = {
+						limit = { trait = attractive }
+						remove_trait = attractive
+					}
+					else_if = {
+						limit = { trait = groomed }
+						remove_trait = groomed
+					}
+					else = {
+						remove_trait = uncouth
+						add_trait = ugly
+					}
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_cursed_size }
+				NOR = {
+					trait = giant
+					trait = mythos_giant
+					trait = dwarf
+				}
+			}
+			mother = { clr_character_flag = baby_cursed_size }
+			random_list = {
+				25 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					add_trait = giant
+				}
+				25 = {
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = curse_1 }
+					}
+					modifier = {
+						factor = 1.4
+						mother = { has_character_flag = curse_2 }
+					}
+					modifier = {
+						factor = 1.5
+						mother = { has_character_flag = curse_3 }
+					}
+					modifier = {
+						factor = 1.6
+						mother = { has_character_flag = curse_4 }
+					}
+					add_trait = dwarf
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_frail }
+			}
+			clr_character_flag = baby_poisoned_frail
+			if = {
+				limit = { trait = strong }
+				remove_trait = strong
+			}
+			else_if = {
+				limit = { trait = brawny }
+				remove_trait = brawny
+			}
+			else_if = {
+				limit = { trait = sturdy }
+				remove_trait = sturdy
+			}
+			else_if = {
+				limit = {
+					NOR = {
+						trait = weak
+						trait = frail
+					}
+				}
+				add_trait = frail
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_weak }
+			}
+			clr_character_flag = baby_poisoned_weak
+			if = {
+				limit = { trait = strong }
+				remove_trait = strong
+			}
+			else_if = {
+				limit = { trait = brawny }
+				remove_trait = brawny
+			}
+			else_if = {
+				limit = { trait = sturdy }
+				remove_trait = sturdy
+			}
+			else_if = {
+				limit = {
+					NOR = {
+						trait = weak
+						trait = frail
+					}
+				}
+				add_trait = weak
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_dull }
+			}
+			clr_character_flag = baby_poisoned_dull
+			if = {
+				limit = { trait = genius }
+				remove_trait = genius
+				add_trait = quick
+			}
+			else_if = {
+				limit = { trait = quick }
+				remove_trait = quick
+			}
+			else_if = {
+				limit = { trait = shrewd }
+				remove_trait = shrewd
+			}
+			else_if = {
+				limit = {
+					NOR = {
+						trait = dull
+						trait = slow
+						trait = imbecile
+					}
+				}
+				add_trait = dull
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_slow }
+			}
+			clr_character_flag = baby_poisoned_slow
+			if = {
+				limit = { trait = genius }
+				remove_trait = genius
+				add_trait = quick
+			}
+			else_if = {
+				limit = { trait = quick }
+				remove_trait = quick
+			}
+			else_if = {
+				limit = { trait = shrewd }
+				remove_trait = shrewd
+			}
+			else_if = {
+				limit = { trait = slow }
+				remove_trait = slow
+				add_trait = imbecile
+			}
+			else = {
+				remove_trait = dull
+				add_trait = slow
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_quailfooted }
+			}
+			clr_character_flag = baby_poisoned_quailfooted
+			if = {
+				limit = {
+					NOR = {
+						trait = quailfooted
+						trait = clubfooted
+					}
+				}
+				add_trait = quailfooted
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_clubfooted }
+			}
+			clr_character_flag = baby_poisoned_clubfooted
+			if = {
+				limit = {
+					NOT = { trait = clubfooted }
+				}
+				remove_trait = quailfooted
+				add_trait = clubfooted
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_sickly }
+			}
+			clr_character_flag = baby_poisoned_sickly
+			if = {
+				limit = {
+					NOT = { trait = sickly }
+				}
+				add_trait = sickly
+				update_sickly_trait = yes
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_craven }
+			}
+			clr_character_flag = baby_poisoned_sickly
+			add_trait = craven
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_slothful }
+			}
+			clr_character_flag = baby_poisoned_sickly
+			add_trait = slothful
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_poisoned_magic }
+			}
+			clr_character_flag = baby_poisoned_magic
+			remove_trait = magic_heritage
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_blessed_strength }
+			}
+			mother = { clr_character_flag = baby_blessed_strength }
+			random_list = {
+				45 = {
+					if = {
+						limit = { trait = weak }
+						remove_trait = weak
+					}
+					else_if = {
+						limit = { trait = frail }
+						remove_trait = frail
+					}
+					else_if = {
+						limit = {
+							NOT = { trait = strong }
+						}
+						random_list = {
+							1 = {
+								trigger = {
+									NOT = { trait = brawny }
+								}
+								add_trait = brawny
+							}
+							1 = {
+								trigger = {
+									NOT = { trait = sturdy }
+								}
+								add_trait = sturdy
+							}
+						}
+					}
+					else = { add_trait = sturdy }
+				}
+				5 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = bless_1
+								has_character_flag = bless_2
+								has_character_flag = bless_3
+								has_character_flag = bless_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = brawny
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = bless_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = bless_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = bless_4 }
+					}
+					if = {
+						limit = { trait = weak }
+						remove_trait = weak
+					}
+					else_if = {
+						limit = { trait = brawny }
+						remove_trait = brawny
+						add_trait = strong
+					}
+					else_if = {
+						limit = { trait = strong }
+						add_trait = sturdy
+					}
+					else = { add_trait = strong }
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_blessed_mind }
+			}
+			mother = { clr_character_flag = baby_blessed_mind }
+			random_list = {
+				45 = {
+					if = {
+						limit = { trait = imbecile }
+						remove_trait = imbecile
+						add_trait = slow
+					}
+					else_if = {
+						limit = { trait = slow }
+						remove_trait = slow
+					}
+					else_if = {
+						limit = { trait = dull }
+						remove_trait = dull
+					}
+					else_if = {
+						limit = {
+							NOR = {
+								trait = genius
+								trait = quick
+								trait = shrewd
+							}
+						}
+						add_trait = shrewd
+					}
+				}
+				5 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = bless_1
+								has_character_flag = bless_2
+								has_character_flag = bless_3
+								has_character_flag = bless_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = brawny
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = bless_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = bless_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = bless_4 }
+					}
+					if = {
+						limit = { trait = imbecile }
+						remove_trait = imbecile
+						add_trait = slow
+					}
+					else_if = {
+						limit = { trait = slow }
+						remove_trait = slow
+					}
+					else_if = {
+						limit = { trait = dull }
+						remove_trait = dull
+					}
+					else_if = {
+						limit = { trait = quick }
+						remove_trait = quick
+						add_trait = genius
+					}
+					else_if = {
+						limit = { trait = shrewd }
+						remove_trait = shrewd
+						add_trait = quick
+					}
+					else_if = {
+						limit = {
+							NOR = {
+								trait = genius
+								trait = quick
+								trait = shrewd
+							}
+						}
+						add_trait = quick
+					}
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_blessed_beauty }
+			}
+			mother = { clr_character_flag = baby_blessed_beauty }
+			random_list = {
+				45 = {
+					if = {
+						limit = { trait = ugly }
+						remove_trait = ugly
+					}
+					else_if = {
+						limit = { trait = uncouth }
+						remove_trait = uncouth
+					}
+					else_if = {
+						limit = {
+							NOR = {
+								trait = attractive
+								trait = groomed
+							}
+						}
+						add_trait = groomed
+					}
+				}
+				5 = {
+					modifier = {
+						factor = 0
+						mother = {
+							NOR = {
+								has_character_flag = bless_1
+								has_character_flag = bless_2
+								has_character_flag = bless_3
+								has_character_flag = bless_4
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						trait = brawny
+					}
+					modifier = {
+						factor = 1.2
+						mother = { has_character_flag = bless_2 }
+					}
+					modifier = {
+						factor = 2
+						mother = { has_character_flag = bless_3 }
+					}
+					modifier = {
+						factor = 3
+						mother = { has_character_flag = bless_4 }
+					}
+					if = {
+						limit = { trait = ugly }
+						remove_trait = ugly
+					}
+					else_if = {
+						limit = { trait = uncouth }
+						remove_trait = uncouth
+					}
+					else_if = {
+						limit = { trait = groomed }
+						remove_trait = groomed
+						add_trait = attractive
+					}
+					else_if = {
+						limit = {
+							NOT = { trait = attractive }
+						}
+						add_trait = attractive
+					}
+				}
+				50 = { }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = can_bless_health }
+			}
+			mother = { clr_character_flag = can_bless_health }
+			random_list = {
+				1 = {
+					trigger = { trait = clubfooted }
+					remove_trait = clubfooted
+				}
+				1 = {
+					trigger = { trait = quailfooted }
+					remove_trait = quailfooted
+				}
+				1 = {
+					trigger = { trait = dwarf }
+					remove_trait = dwarf
+				}
+				1 = {
+					trigger = { trait = harelip }
+					remove_trait = harelip
+				}
+				1 = {
+					trigger = { trait = cleft_lip }
+					remove_trait = cleft_lip
+				}
+				1 = {
+					trigger = { trait = hunchback }
+					remove_trait = hunchback
+				}
+				1 = {
+					trigger = { trait = twisted }
+					remove_trait = twisted
+				}
+				1 = {
+					trigger = { trait = imbecile }
+					remove_trait = imbecile
+					add_trait = slow
+				}
+				1 = {
+					trigger = { trait = inbred }
+					remove_trait = inbred
+				}
+				1 = {
+					trigger = { trait = lisp }
+					remove_trait = lisp
+				}
+				1 = {
+					trigger = { trait = slow }
+					remove_trait = slow
+				}
+				1 = {
+					trigger = { trait = dull }
+					remove_trait = dull
+				}
+				1 = {
+					trigger = { trait = stutter }
+					remove_trait = stutter
+				}
+				1 = {
+					trigger = { trait = ugly }
+					remove_trait = ugly
+				}
+				1 = {
+					trigger = { trait = uncouth }
+					remove_trait = uncouth
+				}
+				1 = {
+					trigger = { trait = weak }
+					remove_trait = weak
+				}
+				1 = {
+					trigger = { trait = frail }
+					remove_trait = frail
+				}
+				1 = {
+					trigger = { trait = giant }
+					remove_trait = giant
+				}
+				1 = {
+					trigger = { trait = sickly }
+					remove_trait = sickly
+				}
+				1 = { add_trait = sturdy }
+			}
+			mother = {
+				clr_character_flag = bless_1
+				clr_character_flag = bless_2
+				clr_character_flag = bless_3
+				clr_character_flag = bless_4
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_prevent_sickly }
+			}
+			mother = { clr_character_flag = baby_prevent_sickly }
+			if = {
+				limit = { is_sickly = yes }
+				remove_sickly = yes
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_all_traits }
+			}
+			mother = { clr_character_flag = baby_all_traits }
+			random = {
+				chance = 35
+				if = {
+					limit = { trait = ugly }
+					remove_trait = ugly
+				}
+				else_if = {
+					limit = { trait = uncouth }
+					remove_trait = uncouth
+				}
+				else = {
+					remove_trait = groomed
+					add_trait = attractive
+				}
+			}
+			random = {
+				chance = 35
+				if = {
+					limit = { trait = imbecile }
+					remove_trait = imbecile
+					add_trait = slow
+				}
+				else_if = {
+					limit = {
+						OR = {
+							trait = slow
+							trait = dull
+						}
+					}
+					remove_trait = slow
+					remove_trait = dull
+				}
+				else_if = {
+					limit = {
+						OR = {
+							trait = quick
+							trait = shrewd
+						}
+					}
+					remove_trait = quick
+					remove_trait = shrewd
+					add_trait = genius
+				}
+				else_if = {
+					limit = {
+						NOT = { trait = genius }
+					}
+					add_trait = quick
+				}
+			}
+			random = {
+				chance = 35
+				if = {
+					limit = { trait = weak }
+					remove_trait = weak
+				}
+				else_if = {
+					limit = { trait = frail }
+					remove_trait = frail
+				}
+				else = {
+					remove_trait = brawny
+					add_trait = strong
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_patient }
+			}
+			mother = { clr_character_flag = baby_patient }
+			add_trait = patient
+		}
+
+		if = {
+			limit = {
+				mother = { has_character_flag = baby_brave }
+			}
+			mother = { clr_character_flag = baby_brave }
+			add_trait = brave
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+# Reforma religiosa: marcadores e coroas usados pelo conteudo do Mythological
+# ROOT e quem reformou
+character_event = {
+	id = mesupport.2
+	hide_window = yes
+	is_triggered_only = yes # on_reform_religion
+
+	immediate = {
+		if = {
+			limit = { religion = norse_pagan_reformed }
+			set_global_flag = norse_reformation
+		}
+
+		if = {
+			limit = { religion = tengri_pagan_reformed }
+			set_global_flag = tengri_reformation
+		}
+
+		if = {
+			limit = { religion = baltic_pagan_reformed }
+			set_global_flag = baltic_reformation
+		}
+
+		if = {
+			limit = { religion = finnish_pagan_reformed }
+			set_global_flag = finnish_reformation
+		}
+
+		if = {
+			limit = { religion = aztec_pagan_reformed }
+			set_global_flag = aztec_reformation
+		}
+
+		if = {
+			limit = { religion = slavic_pagan_reformed }
+			set_global_flag = slavic_reformation
+		}
+
+		if = {
+			limit = { religion = west_african_pagan_reformed }
+			set_global_flag = west_african_reformation
+		}
+
+		if = {
+			limit = { religion = zun_pagan_reformed }
+			set_global_flag = zun_reformation
+		}
+
+		if = {
+			limit = { religion = bon_pagan_reformed }
+			set_global_flag = bon_reformation
+		}
+
+		if = {
+			limit = { religion = hellenic_pagan_reformed }
+			set_global_flag = hellenic_reformation
+		}
+
+		if = {
+			limit = { religion = draconic_pagan_reformed }
+			set_global_flag = draconic_reformation
+			set_global_flag = draconic_pagan_reformation # nome usado pelos eventos de dragao
+			draconic_pagan = { set_flag = has_been_reformed }
+		}
+
+		if = {
+			limit = { religion = druidic_reformed }
+			set_global_flag = druidic_reformation
+			druidic = { set_flag = has_been_reformed }
+			d_galatian_company = { religion = druidic_reformed }
+			d_helvetic_company = { religion = druidic_reformed }
+			d_brennus_ambaxtoi = { religion = druidic_reformed }
+		}
+
+		if = {
+			limit = { religion = jotnar_reformed }
+			set_global_flag = jotnar_reformation
+			jotnar = { set_flag = has_been_reformed }
+		}
+
+		if = {
+			limit = { religion = kemetic_pagan_reformed }
+			set_global_flag = kemetic_reformation
+			kemetic_pagan = { set_flag = has_been_reformed }
+		}
+
+		if = {
+			limit = {
+				religion = draconic_pagan_reformed
+				has_religion_feature = religion_temporal_head
+			}
+			add_artifact = crown_draconic_fylkir
+		}
+
+		if = {
+			limit = {
+				religion = druidic_reformed
+				has_religion_feature = religion_temporal_head
+			}
+			add_artifact = crown_celtic_fylkir
+		}
+
+		if = {
+			limit = {
+				religion = kemetic_pagan_reformed
+				has_religion_feature = religion_temporal_head
+			}
+			add_artifact = crown_kemetic_fylkir
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+# mesupport.3 - Magos e herbalistas agem sobre a gravidez (parte de HFP.20556 do ME). ROOT e a mae
+character_event = {
+	id = mesupport.3
+
+	is_triggered_only = yes
+	hide_window = yes
+
+	immediate = {
+		# Mago inimigo
+		random_list = {
+			1 = {
+				trigger = {
+					is_landed = yes
+					current_heir = {
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+						NOT = { is_child_of = ROOT }
+					}
+				}
+
+				current_heir = {
+					save_event_target_as = evil_sorcerer
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						is_landed = yes
+						current_heir = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOR = {
+								character = ROOT
+								is_child_of = ROOT
+							}
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						is_landed = yes
+						current_heir = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOR = {
+								character = ROOT
+								is_child_of = ROOT
+							}
+						}
+					}
+
+					current_heir = {
+						save_event_target_as = evil_sorcerer
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_rival = {
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+				}
+
+				random_rival = {
+					limit = {
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+
+					save_event_target_as = evil_sorcerer
+				}
+			}
+
+			1 = {
+				trigger = {
+					father_of_unborn = {
+						any_rival = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOR = {
+								character = ROOT
+								any_spouse = { character = ROOT }
+							}
+						}
+					}
+				}
+
+				father_of_unborn = {
+					random_rival = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOR = {
+								character = ROOT
+								any_spouse = { character = ROOT }
+							}
+						}
+
+						save_event_target_as = evil_sorcerer
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_rival = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOT = { character = ROOT }
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_rival = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOT = { character = ROOT }
+						}
+					}
+
+					random_rival = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOT = { character = ROOT }
+						}
+
+						save_event_target_as = evil_sorcerer
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_spouse = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOT = { character = ROOT }
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_spouse = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOT = { character = ROOT }
+						}
+					}
+
+					random_spouse = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+							NOT = { character = ROOT }
+						}
+
+						save_event_target_as = evil_sorcerer
+					}
+				}
+			}
+		}
+
+		# Herbalista inimigo
+		random_list = {
+			1 = {
+				trigger = {
+					is_landed = yes
+					current_heir = {
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+						same_realm = ROOT
+						NOT = { is_child_of = ROOT }
+					}
+				}
+
+				current_heir = {
+					save_event_target_as = evil_herbalist
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						is_landed = yes
+						current_heir = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOR = {
+								character = ROOT
+								is_child_of = ROOT
+							}
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						is_landed = yes
+						current_heir = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOR = {
+								character = ROOT
+								is_child_of = ROOT
+							}
+						}
+					}
+
+					current_heir = {
+						save_event_target_as = evil_herbalist
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_rival = {
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+						same_realm = ROOT
+					}
+				}
+
+				random_rival = {
+					limit = {
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+						same_realm = ROOT
+					}
+
+					save_event_target_as = evil_herbalist
+				}
+			}
+
+			1 = {
+				trigger = {
+					father_of_unborn = {
+						any_rival = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOR = {
+								character = ROOT
+								any_spouse = { character = ROOT }
+							}
+						}
+					}
+				}
+
+				father_of_unborn = {
+					random_rival = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOR = {
+								character = ROOT
+								any_spouse = { character = ROOT }
+							}
+						}
+
+						save_event_target_as = evil_herbalist
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_rival = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOT = { character = ROOT }
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_rival = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOT = { character = ROOT }
+						}
+					}
+
+					random_rival = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOT = { character = ROOT }
+						}
+
+						save_event_target_as = evil_herbalist
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_spouse = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOT = { character = ROOT }
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_spouse = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOT = { character = ROOT }
+						}
+					}
+
+					random_spouse = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+							same_realm = ROOT
+							NOT = { character = ROOT }
+						}
+
+						save_event_target_as = evil_herbalist
+					}
+				}
+			}
+		}
+
+		# Mago aliado
+		random_list = {
+			1 = {
+				trigger = {
+					any_courtier_or_vassal = {
+						has_minor_title = title_court_physician
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+				}
+
+				random_courtier_or_vassal = {
+					limit = {
+						has_minor_title = title_court_physician
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+
+					save_event_target_as = good_sorcerer
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_courtier_or_vassal = {
+							has_minor_title = title_court_physician
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_courtier_or_vassal = {
+							has_minor_title = title_court_physician
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+					}
+
+					random_courtier_or_vassal = {
+						limit = {
+							has_minor_title = title_court_physician
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+
+						save_event_target_as = good_sorcerer
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_friend = {
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+				}
+
+				random_friend = {
+					limit = {
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+
+					save_event_target_as = good_sorcerer
+				}
+			}
+
+			1 = {
+				trigger = {
+					father_of_unborn = {
+						is_adult = yes
+						is_incapable = no
+						trait = enchanter
+					}
+				}
+
+				father_of_unborn = {
+					save_event_target_as = good_sorcerer
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_friend = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_friend = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+					}
+
+					random_friend = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+
+						save_event_target_as = good_sorcerer
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					father_of_unborn = {
+						any_friend = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+					}
+				}
+
+				father_of_unborn = {
+					random_friend = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = enchanter
+						}
+
+						save_event_target_as = good_sorcerer
+					}
+				}
+			}
+		}
+
+		# Herbalista aliado
+		random_list = {
+			1 = {
+				trigger = {
+					any_courtier_or_vassal = {
+						has_minor_title = title_court_physician
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+					}
+				}
+
+				random_courtier_or_vassal = {
+					limit = {
+						has_minor_title = title_court_physician
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+					}
+
+					save_event_target_as = good_herbalist
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_courtier_or_vassal = {
+							has_minor_title = title_court_physician
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_courtier_or_vassal = {
+							has_minor_title = title_court_physician
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+					}
+
+					random_courtier_or_vassal = {
+						limit = {
+							has_minor_title = title_court_physician
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+
+						save_event_target_as = good_herbalist
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_friend = {
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+					}
+				}
+
+				random_friend = {
+					limit = {
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+					}
+
+					save_event_target_as = good_herbalist
+				}
+			}
+
+			1 = {
+				trigger = {
+					father_of_unborn = {
+						is_adult = yes
+						is_incapable = no
+						trait = herbalist
+						has_any_ingredient = yes
+					}
+				}
+
+				father_of_unborn = {
+					save_event_target_as = good_herbalist
+				}
+			}
+
+			1 = {
+				trigger = {
+					any_spouse = {
+						any_friend = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+					}
+				}
+
+				random_spouse = {
+					limit = {
+						any_friend = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+					}
+
+					random_friend = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+
+						save_event_target_as = good_herbalist
+					}
+				}
+			}
+
+			1 = {
+				trigger = {
+					father_of_unborn = {
+						any_friend = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+					}
+				}
+
+				father_of_unborn = {
+					random_friend = {
+						limit = {
+							is_adult = yes
+							is_incapable = no
+							trait = herbalist
+							has_any_ingredient = yes
+						}
+
+						save_event_target_as = good_herbalist
+					}
+				}
+			}
+		}
+
+		random_list = {
+			5 = {
+				trigger = { event_target:evil_sorcerer = { is_alive = yes } }
+
+				additive_opinion_modifier = {
+					factor = -0.2
+					who = ROOT
+					this = event_target:evil_sorcerer
+				}
+
+				mult_modifier = {
+					factor = 1.5
+					event_target:evil_sorcerer = { is_foe = ROOT }
+				}
+
+				mult_modifier = { # Um novo bebe pode tirar a heranca dele
+					factor = 2
+
+					OR = {
+						current_heir = { character = event_target:evil_sorcerer }
+						any_spouse = { current_heir = { character = event_target:evil_sorcerer } }
+					}
+				}
+
+				mult_modifier = {
+					factor = 1.3
+					event_target:evil_sorcerer = { trait = paranoid }
+				}
+
+				event_target:evil_sorcerer = {
+					character_event = {
+						id = MYTHMORE.63
+						days = 40
+						random = 10
+					}
+				}
+			}
+
+			5 = {
+				trigger = { event_target:evil_herbalist = { is_alive = yes } }
+
+				additive_opinion_modifier = {
+					factor = -0.2
+					who = ROOT
+					this = event_target:evil_herbalist
+				}
+
+				mult_modifier = {
+					factor = 1.5
+					event_target:evil_herbalist = { is_foe = ROOT }
+				}
+
+				mult_modifier = { # Um novo bebe pode tirar a heranca dele
+					factor = 2
+
+					OR = {
+						current_heir = { character = event_target:evil_herbalist }
+						any_spouse = { current_heir = { character = event_target:evil_herbalist } }
+					}
+				}
+
+				mult_modifier = {
+					factor = 1.3
+					event_target:evil_herbalist = { trait = paranoid }
+				}
+
+				event_target:evil_herbalist = {
+					character_event = {
+						id = MYTHMORE.64
+						days = 40
+						random = 10
+					}
+				}
+			}
+
+			4 = {
+				trigger = { event_target:good_sorcerer = { is_alive = yes } }
+
+				additive_opinion_modifier = {
+					factor = 0.1
+					who = ROOT
+					this = event_target:good_sorcerer
+				}
+
+				mult_modifier = {
+					factor = 1.2
+
+					OR = {
+						father_of_unborn = { character = event_target:good_sorcerer }
+						any_spouse = { character = event_target:good_sorcerer }
+					}
+				}
+
+				event_target:good_sorcerer = {
+					character_event = {
+						id = MYTHMORE.65
+						days = 40
+						random = 10
+					}
+				}
+			}
+
+			5 = {
+				trigger = { event_target:good_herbalist = { is_alive = yes } }
+
+				additive_opinion_modifier = {
+					factor = 0.1
+					who = ROOT
+					this = event_target:good_herbalist
+				}
+
+				mult_modifier = {
+					factor = 1.2
+
+					OR = {
+						father_of_unborn = { character = event_target:good_herbalist }
+						any_spouse = { character = event_target:good_herbalist }
+					}
+				}
+
+				event_target:good_herbalist = {
+					character_event = {
+						id = MYTHMORE.66
+						days = 40
+						random = 10
+					}
+				}
+			}
+
+			90 = { # Nada acontece
+				mult_modifier = {
+					factor = 0.5
+					num_of_children < 1
+				}
+
+				mult_modifier = {
+					factor = 1.75
+					num_of_children >= 3
+				}
+
+				mult_modifier = {
+					factor = 2
+					num_of_children >= 4
+				}
+
+				mult_modifier = {
+					factor = 3
+					num_of_children >= 5
+				}
+			}
+		}
+	}
+}

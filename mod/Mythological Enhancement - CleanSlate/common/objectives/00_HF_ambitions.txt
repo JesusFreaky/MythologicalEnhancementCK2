@@ -1,0 +1,408 @@
+# Supported types:
+# character, spouse, rivals, friends, liege_titles, vassal_titles, realm_titles, realm_characters, realm_characters_plus, independent_rulers
+
+###############
+# AMBITIONS
+###############
+
+# Create a treasury
+obj_create_treasury = {
+	type = character
+
+	potential = {
+		has_dlc = "Holy Fury"
+		is_playable = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+
+		NOR = {
+			has_character_flag = created_treasury
+
+			any_artifact = {
+				quality >= 2
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = create_treasury_condition_tooltip
+
+			any_artifact = {
+				count >= 3
+				quality >= 2
+			}
+		}
+	}
+
+	effect = {
+		change_stewardship = 1
+		set_character_flag = created_treasury
+
+		add_character_modifier = {
+			name = impressive_treasury
+			years = 5
+		}
+	}
+
+	abort = {
+		is_incapable = yes
+	}
+
+	chance = {
+		factor = 1
+	}
+}
+
+obj_make_friends = {
+	type = character
+
+	potential = {
+		has_dlc = "Holy Fury"
+		is_playable = yes
+		is_adult = yes
+		num_of_friends < 1
+		is_incapable = no
+		is_inaccessible_trigger = no
+
+		NOR = {
+			has_character_flag = made_friends
+			trait = shy
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_make_friends_condition_tooltip
+			num_of_friends >= 1
+		}
+	}
+
+	effect = {
+		change_diplomacy = 1
+		set_character_flag = made_friends
+
+		add_character_modifier = {
+			name = popular_modifier
+			years = 5
+		}
+	}
+
+	abort = {
+		is_incapable = yes
+	}
+
+	chance = {
+		factor = 1
+	}
+}
+
+obj_forge_bloodline = {
+	type = character
+	can_cancel = no
+	potential = {
+		has_dlc = "Holy Fury"
+		is_landed = yes
+		is_playable = yes
+		higher_real_tier_than = COUNT
+		age >= 6
+		is_incapable = no
+		NOT = { trait = content }
+		trigger_if = {
+			limit = { ai = yes }
+			owns_created_bloodline_trigger = no
+		}
+		trigger_else = { owns_every_path_trigger = no }
+		trigger_if = {
+			limit = { ai = yes }
+			NOT = {
+				any_owned_bloodline = {
+					has_bloodline_flag = historical_bloodline
+					bloodline_is_active_for = PREV
+				}
+			}
+		}
+		# +5000 prestige for each Forge Bloodline this character has completed
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 1 } }
+			prestige >= 10000
+		}
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 2 } }
+			prestige >= 15000
+		}
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 3 } }
+			prestige >= 20000
+		}
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 4 } }
+			prestige >= 25000
+		}
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 5 } }
+			prestige >= 30000
+		}
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 6 } }
+			prestige >= 35000
+		}
+		trigger_if = {
+			limit = { check_variable = { which = forged_bloodlines_count value >= 7 } }
+			prestige >= 40000
+		}
+		trigger_if = {
+			limit = { has_dynasty_flag = flag_dynasty_forged_bloodline }
+			trigger_if = {
+				limit = { is_adult = no }
+				prestige >= 15000
+				OR = {
+					trait = willful
+					trait = proud
+					trait = ambitious
+					trait = quick
+					trait = genius
+				}
+			}
+			trigger_else = { prestige >= 20000 }
+		}
+		trigger_else = {
+			trigger_if = {
+				limit = { is_adult = no }
+				prestige >= 2500
+				OR = {
+					trait = willful
+					trait = proud
+					trait = ambitious
+					trait = quick
+					trait = genius
+				}
+			}
+			trigger_else = { prestige >= 5000 }
+		}
+	}
+	creation_effect = {
+		clr_character_flag = flag_bloodline_path_forged
+		clr_character_flag = flag_had_bloodline_before_ambition
+		clr_character_flag = flag_about_to_murder_bloodline
+		clr_character_flag = flag_about_to_war_bloodline
+		clr_character_flag = flag_about_to_builder_bloodline
+		clr_character_flag = flag_forge_bloodline_was_child
+		clear_delayed_event = { id = HF.24020 }
+		clear_delayed_event = { id = HF.24052 }
+		if = {
+			limit = { owns_created_bloodline_trigger = yes }
+			set_character_flag = flag_had_bloodline_before_ambition
+		}
+		if = {
+			limit = { age < 12 }
+			set_character_flag = flag_forge_bloodline_was_child
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = bloodline_murdered_people
+					value < 1
+				}
+			}
+			set_variable = {
+				which = bloodline_murdered_people
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = bloodline_won_wars
+					value < 1
+				}
+			}
+			set_variable = {
+				which = bloodline_won_wars
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = bloodline_built_holdings
+					value < 1
+				}
+			}
+			set_variable = {
+				which = bloodline_built_holdings
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = bloodline_built_cities
+					value < 1
+				}
+			}
+			set_variable = {
+				which = bloodline_built_cities
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = bloodline_built_castles
+					value < 1
+				}
+			}
+			set_variable = {
+				which = bloodline_built_castles
+				value = 0
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = bloodline_built_temples
+					value < 1
+				}
+			}
+			set_variable = {
+				which = bloodline_built_temples
+				value = 0
+			}
+		}
+		if = {
+			limit = { owns_murder_path_trigger = no 
+				check_variable = {
+					which = bloodline_murdered_people
+					value >= 30
+				}
+			}
+			set_character_flag = flag_about_to_murder_bloodline
+			character_event = {
+				id = HF.24025
+				days = 25
+				random = 25
+			}
+		}
+		else_if = {
+			limit = { owns_war_path_trigger = no 
+				check_variable = {
+					which = bloodline_won_wars
+					value >= 15
+				}
+			}
+			set_character_flag = flag_about_to_war_bloodline
+			character_event = {
+				id = HF.24031
+				days = 25
+				random = 25
+			}
+		}
+		else_if = {
+			limit = { owns_builder_path_trigger = no 
+				check_variable = {
+					which = bloodline_built_holdings
+					value >= 24
+				}
+			}
+			set_character_flag = flag_about_to_builder_bloodline
+			narrative_event = {
+				id = HF.24047
+				days = 25
+				random = 25
+			}
+		}
+		else_if = {
+			limit = { owns_builder_path_trigger = no 
+				check_variable = {
+					which = bloodline_built_cities
+					value >= 10
+				}
+			}
+			set_character_flag = flag_about_to_builder_bloodline
+			narrative_event = {
+				id = HF.24042
+				days = 25
+				random = 25
+			}
+		}
+		else_if = {
+			limit = { owns_builder_path_trigger = no 
+				check_variable = {
+					which = bloodline_built_castles
+					value >= 10
+				}
+			}
+			set_character_flag = flag_about_to_builder_bloodline
+			narrative_event = {
+				id = HF.24043
+				days = 25
+				random = 25
+			}
+		}
+		else_if = {
+			limit = { owns_builder_path_trigger = no 
+				check_variable = {
+					which = bloodline_built_temples
+					value >= 10
+				}
+			}
+			set_character_flag = flag_about_to_builder_bloodline
+			narrative_event = {
+				id = HF.24044
+				days = 25
+				random = 25
+			}
+		}
+		else_if = {
+			limit = {
+				higher_real_tier_than = DUKE
+				ai = no
+			}
+			character_event = {
+				id = HF.24052
+				days = 800
+				random = 800
+			}
+		}
+		set_variable = {
+			which = bloodline_peaceful_years
+			value = 0
+		}
+		character_event = {
+			id = HF.24020
+			days = 365
+		}
+	}
+	success = {
+		custom_tooltip = {
+			text = obj_forge_bloodline_condition_tooltip
+			OR = {
+				has_character_flag = flag_bloodline_path_forged
+				AND = {
+					NOT = { has_character_flag = flag_had_bloodline_before_ambition }
+					owns_created_bloodline_trigger = yes
+				}
+			}
+		}
+	}
+	effect = {
+		prestige = 1000
+		hidden_effect = { change_variable = { which = forged_bloodlines_count value = 1 } }
+	}
+	abort = { is_incapable = yes }
+	abort_effect = { prestige = -1000 }
+	chance = {
+		factor = 10
+		trigger = {
+			trait = ambitious
+			NOR = {
+				any_player = { dynasty = ROOT }
+				any_owned_bloodline = {
+					founder = { character = ROOT }
+				}
+			}
+		}
+	}
+}

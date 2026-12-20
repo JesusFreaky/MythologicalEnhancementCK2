@@ -1,0 +1,110 @@
+# Heresias das religioes do Mythological Enhancement. Escopo: provincia
+
+# O culto de Aton so renasce com Asyut e tres locais sagrados nas maos da velha fe
+atenist_can_rise_trigger = {
+	OR = {
+		has_global_flag = atenist_revived
+
+		AND = {
+			c_asyut = {
+				location = {
+					OR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+						religion = atenist
+					}
+				}
+			}
+
+			OR = {
+				atenist = { num_of_holy_sites >= 3 }
+
+				AND = {
+					kemetic_pagan_reformed = { num_of_holy_sites >= 1 }
+					atenist = { num_of_holy_sites >= 2 }
+				}
+
+				AND = {
+					kemetic_pagan_reformed = { num_of_holy_sites >= 2 }
+					atenist = { num_of_holy_sites >= 1 }
+				}
+
+				kemetic_pagan_reformed = { num_of_holy_sites >= 3 }
+
+				AND = {
+					kemetic_pagan = { num_of_holy_sites >= 1 }
+					atenist = { num_of_holy_sites >= 2 }
+				}
+
+				AND = {
+					kemetic_pagan = { num_of_holy_sites >= 1 }
+					kemetic_pagan_reformed = { num_of_holy_sites >= 1 }
+					atenist = { num_of_holy_sites >= 1 }
+				}
+
+				AND = {
+					kemetic_pagan = { num_of_holy_sites >= 1 }
+					kemetic_pagan_reformed = { num_of_holy_sites >= 2 }
+				}
+
+				AND = {
+					kemetic_pagan = { num_of_holy_sites >= 2 }
+					atenist = { num_of_holy_sites >= 1 }
+				}
+
+				AND = {
+					kemetic_pagan = { num_of_holy_sites >= 2 }
+					kemetic_pagan_reformed = { num_of_holy_sites >= 1 }
+				}
+
+				kemetic_pagan = { num_of_holy_sites >= 3 }
+			}
+		}
+	}
+}
+
+# Ha gigantes ou fieis de Jotnar por perto
+jotnar_influence_trigger = {
+	OR = {
+		culture = jotunn
+
+		owner = {
+			OR = {
+				trait = giant
+				religion = jotnar
+				religion = jotnar_reformed
+			}
+		}
+
+		any_neighbor_province = {
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+			}
+		}
+	}
+}
+
+mythos_heresy_possible_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				religion = kemetic_pagan
+				religion = kemetic_pagan_reformed
+			}
+		}
+
+		OR = {
+			has_global_flag = kemetic_reformation
+			atenist_can_rise_trigger = yes
+		}
+	}
+	trigger_else_if = {
+		limit = { religion = norse_pagan }
+
+		OR = {
+			has_global_flag = norse_reformation
+			jotnar_influence_trigger = yes
+		}
+	}
+}
