@@ -25,6 +25,14 @@ arabic = {
 		founder_named_dynasties = yes
 
 		modifier = djinni_culture_modifier
+		character_modifier = {
+			archers_defensive = 0.05
+			light_infantry_defensive = 0.05
+			global_tradevalue_mult = 0.1
+			add_piety_modifier = 0.05
+			max_attrition = 0.05
+			tech_growth_modifier_culture = 0.1
+		}
 	}
 }
 
@@ -53,7 +61,16 @@ east_african = {
 			Samira Suhaila Tawaret Taweret Titi Thuriya Zara Zahra_Zahra
 		}
 
-		modifier = default_culture_modifier
+		modifier = old_egyptian_culture_modifier
+		character_modifier = {
+			add_piety_modifier = 0.1
+			church_opinion = 5
+			local_build_cost_modifier = -0.05
+			tech_growth_modifier_culture = 0.1
+			camel_cavalry_defensive = 0.05
+			global_revolt_risk = -0.005
+			fertility = -0.1
+		}
 	}
 }
 
@@ -151,6 +168,14 @@ north_germanic = {
 		mother_name_chance = 0
 
 		modifier = giant_culture_modifier
+		character_modifier = {
+			heavy_infantry_defensive = 0.1
+			light_infantry_defensive = 0.05
+			land_morale = 0.05
+			fort_level = 0.25
+			galleys_perc = 0.1
+			culture_flex = -0.05
+		}
 	}
 
 	swedish = {
@@ -297,6 +322,15 @@ dragon_culture_group = {
 		allow_looting = yes
 		
 		modifier = dragon_culture_modifier
+		character_modifier = {
+			land_morale = 0.05
+			add_prestige_modifier = 0.1
+			tax_income = 1
+			fort_level = 0.25
+			global_revolt_risk = -0.005
+			vassal_opinion = -5
+			fertility = -0.1
+		}
 	}
 }
 
@@ -343,6 +377,16 @@ monster_culture_group = {
 		mother_name_chance = 5
 
 		modifier = vampire_culture_modifier
+		character_modifier = {
+			murder_plot_power_modifier = 0.1
+			plot_discovery_chance = 0.05
+			light_cavalry_offensive = 0.05
+			light_cavalry_defensive = 0.05
+			disease_defence = 0.1
+			global_tax_modifier = 0.025
+			general_opinion = -5
+			church_opinion = -3
+		}
 	}
 	werewolf_culture = {
 		graphical_cultures = { ugricgfx }
@@ -364,6 +408,15 @@ monster_culture_group = {
 		from_dynasty_prefix = "iš "
 
 		modifier = werewolf_culture_modifier
+		character_modifier = {
+			light_infantry_offensive = 0.1
+			light_infantry_defensive = 0.05
+			land_morale = 0.05
+			levy_reinforce_rate = 0.05
+			max_attrition = 0.05
+			fertility = 0.1
+			global_tradevalue_mult = -0.05
+		}
 	}
 }
 
@@ -413,6 +466,15 @@ supernatural_culture_group = {
 		}
 		
 		modifier = demon_culture_modifier
+		character_modifier = {
+			land_morale = 0.05
+			siege_speed = 0.1
+			retinuesize_perc = 0.025
+			pikemen_offensive = 0.05
+			disease_defence = 0.1
+			general_opinion = -5
+			church_opinion = -3
+		}
 	}
 	ethereal_culture = {
 		graphical_cultures = { etherealgfx }
@@ -431,6 +493,15 @@ supernatural_culture_group = {
 		}
 		
 		modifier = ethereal_culture_modifier
+		character_modifier = {
+			garrison_size = 0.1
+			fort_level = 0.25
+			tech_growth_modifier_culture = 0.1
+			disease_defence = 0.1
+			land_organisation = 0.025
+			global_supply_limit = 0.1
+			culture_flex = 0.05
+		}
 	}
 }
 
@@ -567,5 +638,15 @@ undead_culture_group = {
 		mother_name_chance = 5
 		
 		modifier = undead_revenant_culture_modifier
+		character_modifier = {
+			zombie_troops_offensive = 0.05
+			zombie_troops_defensive = 0.05
+			light_infantry_defensive = 0.05
+			levy_reinforce_rate = 0.075
+			global_supply_limit = 0.1
+			disease_defence = 0.1
+			fertility = -0.1
+			general_opinion = -5
+		}
 	}
 }
