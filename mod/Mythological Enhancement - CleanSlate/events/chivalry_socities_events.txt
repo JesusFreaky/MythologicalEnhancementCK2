@@ -5689,7 +5689,7 @@ character_event = {
 			modifier = {
 				factor = 2
 				OR = {
-					is_friend = yes
+					is_friend = FROM
 					dynasty = from
 				}
 			}
@@ -6476,7 +6476,7 @@ character_event = {
 			modifier = {
 				factor = 2
 				OR = {
-					is_friend = yes
+					is_friend = FROM
 					dynasty = from
 				}
 			}
@@ -19307,7 +19307,7 @@ character_event = { #Holy
 		hidden_tooltip = {
 			set_defacto_liege = event_target:chivalry_merc_liege
 		}
-		clr_title_flag = chivalry_merc_title
+		primary_title = { clr_title_flag = chivalry_merc_title }
 		if = {
 			limit = {
 				is_holyorder_societies_trigger = yes
@@ -19565,7 +19565,7 @@ character_event = {
 		hidden_tooltip = {
 			set_defacto_liege = event_target:chivalry_merc_liege
 		}
-		clr_title_flag = chivalry_holy_title
+		primary_title = { clr_title_flag = chivalry_holy_title }
 		if = {
 			limit = {
 				is_fighter_societies_trigger = yes
@@ -19741,7 +19741,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					has_landed_title = d_chivalry_holy__true
+					has_landed_title = d_chivalry_holy_cloak_true
 				
 				}
 				d_chivalry_holy_cloak_true = { unsafe_destroy_landed_title = THIS }
@@ -19755,7 +19755,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					has_landed_title = d_chivalry_holy__true
+					has_landed_title = d_chivalry_holy_hound_true
 				
 				}
 				d_chivalry_holy_hound_true = { unsafe_destroy_landed_title = THIS }
@@ -23126,7 +23126,7 @@ character_event = {
 	}
 	option = { #Nickname
 		name = EVTOPTB_CHI_420
-		give_nickname = chivalry_champion_nick
+		give_nickname = nick_chivalry_champion
 		sound_effect = bloodline_added
 		trigger_switch = {
 			on_trigger = society_member_of
