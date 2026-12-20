@@ -16,5 +16,5 @@ Quem tem Python pode rodar `atualizar_mod.py` direto, com o mesmo efeito.
 - Usa 2 chamadas à API do GitHub por execução; se a API estiver limitada, baixa o pacote completo.
 
 ## Para o Arthur (publicar uma versão)
-Trabalhe e faça commits em `develop`. Quando uma versão estiver pronta para os amigos, abra um PR de `develop` para `main` e faça o merge.
+Todo o trabalho vai direto em `develop`. Quando uma versão estiver pronta para os amigos, abra um PR de `develop` para `main` e faça o merge.
 O `.exe` é gerado sozinho pelo GitHub Actions quando o atualizador muda em `main`, ou manualmente em Actions > "Gerar atualizador (.exe)" > Run workflow.

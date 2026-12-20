@@ -8,7 +8,7 @@
 ## Baseline e versionamento
 - v0.1.0 deve ser preservada byte a byte; não regravar encodings, normalizar EOL, renomear, remover backups originais ou sobrescrever assets.
 - A árvore importada fica em `mod/Mythological Enhancement/`. O descritor externo é auxiliar; não alterar o descriptor.mod original na baseline.
-- main é a referência aprovada; desenvolver em develop e branches fix/* ou feature/*; não fazer force-push ou reescrever tags.
+- Só dois ramos: develop (trabalho, commits diretos) e main (versão que os jogadores baixam pelo atualizador). Não criar ramos por correção. main só recebe develop quando o Arthur pedir ("publica"). Não fazer force-push ou reescrever tags.
 - Uma correção por objetivo, commits pequenos e explicados. Não alterar mecânicas não relacionadas.
 - Não publicar arquivos do CK2 original, saves, logs, credenciais ou ZIPs de referência. Não incluir conteúdo adicional sem autorização.
 
