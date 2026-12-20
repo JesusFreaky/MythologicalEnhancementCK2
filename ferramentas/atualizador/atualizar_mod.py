@@ -72,9 +72,12 @@ def via_zip(commit, alvo, prefixo):
     arquivos = {}
     for info in z.infolist():
         rel = info.filename.split("/", 1)[1] if "/" in info.filename else ""
-        if info.is_dir() or not rel.startswith(prefixo):
+        if info.is_dir() or not (rel.startswith(prefixo) or rel == DESCRITOR_NO_REPO):
             continue
         dados = z.read(info)
+        if rel == DESCRITOR_NO_REPO:
+            gravar(os.path.join(os.path.dirname(alvo), os.path.basename(rel)), dados)
+            continue
         local = rel[len(prefixo):]
         gravar(os.path.join(alvo, *local.split("/")), dados)
         arquivos[local] = hashlib.sha1(b"blob %d\0" % len(dados) + dados).hexdigest()
