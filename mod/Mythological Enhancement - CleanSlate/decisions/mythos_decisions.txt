@@ -219,6 +219,7 @@ decisions = {
 				text = tt_create_bank_200
 				hidden_tooltip = {
 					add_trait = banker
+					set_global_flag = banker_exists
 					set_variable = { which = bank_total value = 200 }
 				}
 			}
@@ -291,6 +292,7 @@ decisions = {
 			custom_tooltip = {
 				text = tt_nearby_banker
 				hidden_tooltip = {
+					has_global_flag = banker_exists # Cheap check before the scan. Flag kept by create_bank, BANK.27 and WEREWOLF.106
 					any_playable_ruler = {
 						trait = banker
 						ROOT = { capital_scope = { NOT = { distance = { who = PREV value = 300 } } } }

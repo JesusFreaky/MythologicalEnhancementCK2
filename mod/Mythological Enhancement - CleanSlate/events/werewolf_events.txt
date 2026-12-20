@@ -5284,6 +5284,7 @@ character_event = {
 		create_bloodline = {
 			type = BL_werewolf_nobility
 		}
+		hidden_tooltip = { set_global_flag = werewolf_highborn_exists }
 	}
 }
 
@@ -5665,6 +5666,52 @@ character_event = {
 				}
 			}
 			ROOT = { add_consort = PREV }
+		}
+	}
+}
+
+# WEREWOLF.106 - Once a year and on startup (players only): refresh flags read by decisions,
+# so the decision screen does not have to scan every character in the world
+character_event = {
+	id = WEREWOLF.106
+	hide_window = yes
+	is_triggered_only = yes
+	
+	ai = no
+	
+	immediate = {
+		# Read by found_highborn_family_werewolf
+		if = {
+			limit = {
+				any_character = {
+					any_bloodline = {
+						bloodline = BL_werewolf_nobility
+					}
+				}
+			}
+			set_global_flag = werewolf_highborn_exists
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_character = {
+						any_bloodline = {
+							bloodline = BL_werewolf_nobility
+						}
+					}
+				}
+			}
+			clr_global_flag = werewolf_highborn_exists
+		}
+		
+		# Read by borrow_from_bank
+		if = {
+			limit = { any_character = { trait = banker } }
+			set_global_flag = banker_exists
+		}
+		if = {
+			limit = { NOT = { any_character = { trait = banker } } }
+			clr_global_flag = banker_exists
 		}
 	}
 }
