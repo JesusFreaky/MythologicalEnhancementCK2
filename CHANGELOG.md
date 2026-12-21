@@ -61,6 +61,8 @@
 
 - Textos, etapa 3: nas cadeias de magia, vampiros, lobisomens e peregrinação dracônica, as opções com efeito escondido importante agora avisam (segredo revelado, presságio ou poção aleatória, sociedade secreta exposta, perda de controle do lobisomem).
 
+- Lycans: os 12 ducados dos duques lobisomens agora são inteiros de cultura lycan, e não só o condado da capital.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
