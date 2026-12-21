@@ -157,171 +157,11 @@
 	}
 }
 
-268295 = {
-	name=Æthelinda
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	female = yes
-	748.3.1 = {
-		birth="718.3.1"
-		effect = { set_character_flag = checked_race }
-	}
-	860.2.2 = {
-		death=yes
-	}
-}
-268296 = {
-	name="Cuélebre"
-	dynasty=1049007
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	trait="veteran_wizard"
-	trait="greedy"
-	trait="just"
-	trait="diligent"
-	trait="proud"
-	trait="magic_heritage"
-	711.4.5 = {
-		birth="711.4.5"
-		effect = { set_character_flag = checked_race }
-	}
-	764.1.1 = { add_spouse = 268295 }
-	821.1.1 = {
-		death=yes
-	}
-}
-268297 = {
-	name="Melusine"
-	religion="draconic_pagan"
-	culture="greek"
-	trait="dragon"
-	female=yes
-	820.7.2 = {
-		birth="820.7.2"
-		effect = {
-			set_graphical_culture=draconic
-			set_character_flag = checked_race
-		}
-	}
-	838.1.1 = {
-		add_spouse=268298
-	}
-	870.3.3 = {
-		death=yes
-	}
-}
-268298 = {
-	name="Bisterne"
-	dynasty=1049007
-	father=268296
-	mother=268295
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	trait="magic_heritage"
-	799.3.12 = {
-		birth="799.3.12"
-		effect = { set_character_flag = checked_race }
-	}
-	838.1.1 = {
-		add_spouse=268297
-	}
-	867.1.1 = {
-		death = yes
-	}
-}
-268299 = {
-	name="Rugarth"
-	dna = bcedirmbfcy
-	dynasty=1049007
-	father=268298
-	mother=268297
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	trait="greedy"
-	trait="envious"
-	trait="just"
-	trait="gregarious"
-	trait="scholar"
-	trait="midas_touched"
-	trait="magic_heritage"
-	martial=7
-	diplomacy=6
-	stewardship=9
-	839.12.1 = {
-		birth="839.12.1"
-		effect = { set_character_flag = checked_race }
-	}
-	856.2.5 = {
-		add_spouse = 268301
-	}
-	866.1.1 = {
-		effect = {
-			opinion = {
-				modifier = in_non_aggression_pact
-				years = 15
-				who = 144000
-			}
-			reverse_opinion = {
-				modifier = in_non_aggression_pact
-				years = 15
-				who = 144000
-			}
-		}
-	}
-	960.5.3 = {
-		death = yes
-	}
-}
-268300 = {
-	name="Alagor"
-	dynasty=1049007
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	trait="quick"
-	trait="just"
-	trait="magic_heritage"
-	father=268299
-	mother=268301
-	866.3.1 = {
-		birth="866.3.1"
-		effect = { set_character_flag = checked_race }
-	}
-	906.5.1={
-		add_spouse=268322
-	}
-	990.3.2 = {
-		death = yes
-	}
-}
-268301 = {
-	name="Berinil"
-	female=yes
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	trait="attractive"
-	trait="gregarious"
-	trait="deceitful"
-	trait="master_seductress"
-	trait="grey_eminence"
-	840.3.1 = {
-		birth="840.3.1"
-		effect = { set_character_flag = checked_race }
-	}
-	1000.1.2 = {
-		death = yes
-	}
-}
 268302 = {
 	name="Davakonus" #Archetypical dragon tyrant. Intended to serve as a rival for any hellenic players.
 	dna=gccabhaahhh #He and his dynasty were Kellen's pet project, as part of the "Nemesis" system that was never implemented.
 	dynasty=1049229
-	#real_father=268298 #Too cheesy.
+	# #Too cheesy.
 	religion="draconic_pagan"
 	culture="draconic"
 	trait="bastard"
@@ -351,22 +191,22 @@
 	840.3.1 = {
 		trait="cynical"
 		trait="wroth"
-		add_claim="d_sicily"
+		
 		trait="cruel"
 	}
 	895.6.1={
-		add_claim="c_malta"
+		
 	}
 	909.1.1={
-		remove_claim="c_malta"
+		
 		trait="scarred"
 	}
 	1127.1.1 = {
 		trait="lunatic"
-		add_claim="c_malta"
+		
 	}
 	1130.12.25={
-		add_claim="k_sicily"
+		
 		trait="envious"
 	}
 	1216.1.1 = {
@@ -375,27 +215,7 @@
 	}
 		
 	1302.8.31 = {
-		add_claim="k_naples"
-	}
-}
-268303 = {
-	name = "Edelène"
-	dna = bcedirmbfcy
-	religion="draconic_pagan"
-	culture="norman"
-	trait="lustful"
-	trait="master_seductress"
-	trait="attractive"
-	female = yes
-	734.2.21 = {
-		birth="934.2.21"
-		effect = {
-			dynasty = none
-			set_character_flag = checked_race
-		}
-	}
-	751.5.15 = {
-		death = { death_reason = death_dragon killer = 268302 }
+		
 	}
 }
 268304 = {
@@ -403,7 +223,7 @@
 	dna = gcadbhahb
 	dynasty=1049229
 	father=268302
-	mother=268303
+	
 	religion="draconic_pagan"
 	culture="norman"
 	trait="legit_bastard"
@@ -492,372 +312,6 @@
 	}
 	905.1.1 = {
 		death=yes
-	}
-}
-268322 = {
-	name = "Ofnir"
-	dynasty = 0
-	female = yes
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	890.3.3={
-		birth=890.3.3
-		employer=268299
-		effect = { set_character_flag = checked_race }
-	}
-	906.5.1={
-		add_spouse=268300
-	}
-	1020.1.2={
-		death=yes
-	}
-}
-268323={
-	name=Algarond
-	dynasty=1049007
-	female = no
-	religion="draconic_pagan"
-	culture="draconic"
-	trait="dragon"
-	trait="quick"
-	trait=arbitrary
-	trait=slothful
-	father=268300
-	mother=268322
-	907.2.2={
-		birth=907.2.2
-		effect = { set_character_flag = checked_race }
-	}
-	926.9.3={
-		add_spouse=268324
-	}
-	1040.6.7={
-		death = { death_reason = death_murder killer = 268325 }
-	}
-}
-268324={
-	name = Lambton
-	female = yes
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	910.9.3 = {
-		birth = "910.9.3"
-		effect = {
-			set_graphical_culture = draconic
-			set_character_flag = checked_race
-		}
-		culture = irish
-	}
-	926.9.3={
-		add_spouse=268323
-	}
-	1040.6.7={
-		death = { death_reason = death_murder killer = 268325 }
-	}
-}
-268325={
-	name="Cuélebre"
-	dynasty=1049007
-	female=no
-	father=268323
-	mother=268324
-	religion=draconic_pagan
-	culture=draconic
-	trait=dragon
-	trait=wroth
-	trait=tough_soldier
-	trait=deceitful
-	950.4.14={
-		birth=950.4.14
-		effect = { set_character_flag = checked_race }
-	}
-	976.1.9={
-		add_spouse=268326
-	}
-	1040.6.7={
-		add_trait = kinslayer
-	}
-	1047.1.1={
-		death = { death_reason = death_battle }
-	}
-}
-268326={
-	name=Boglyn
-	female=yes
-	religion = draconic_pagan
-	culture = draconic
-	employer=268299
-	trait = dragon
-	trait = shy
-	trait = craven
-	trait = trusting
-	960.1.8={
-		birth=960.1.8
-		effect = { set_character_flag = checked_race }
-	}
-	976.1.9={
-		add_spouse=268325
-	}
-	1047.1.3={
-		death = yes
-	}
-}
-268327={
-	name=Ilsgat
-	female=no
-	dynasty=1049007
-	father=268325
-	mother=268326
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	trait = shy
-	trait = trusting
-	trait = honest
-	trait = content
-	trait = kind
-	trait = charismatic_negotiator
-	dna="cb0000ad0b0"
-	properties="b0000000000000"
-	1020.3.7={
-		birth=1020.3.7
-		effect = { set_character_flag = checked_race }
-	}
-	1110.4.2={
-		death=yes
-	}
-}
-268328={
-	name=Elsbet
-	female=yes
-	dynasty=1049007
-	father=268325
-	mother=268326
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	trait = scholarly_theologian
-	trait = theologian
-	trait = greedy
-	trait = diligent
-	1026.4.4={
-		birth=1026.4.4
-		effect = { set_character_flag = checked_race }
-	}
-	1140.3.6={
-		death=yes
-	}
-}
-268329={
-	name=Algarond
-	female=no
-	dynasty=1049007
-	father=268325
-	mother=268326
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	trait = intricate_webweaver
-	trait = deceitful
-	trait = charitable
-	trait = paranoid
-	1040.1.6={
-		birth=1040.1.6
-		effect = { set_character_flag = checked_race }
-	}
-	1066.7.1={
-		add_spouse=268330
-	}
-	1101.3.2={
-		add_spouse=268331
-	}
-	1173.3.3={
-		death=yes
-	}
-}
-268330={
-	name=Brigda
-	female=yes
-	dynasty=1049101
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1050.6.12={
-		birth=1050.6.12
-		effect = { set_character_flag = checked_race }
-	}
-	1066.7.1={
-		add_spouse=268329
-	}
-	1100.4.5={
-		death=yes
-	}
-}
-268331={
-	name=Graoully
-	female=yes
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1059.3.3={
-		birth=1059.3.3
-		effect = { set_character_flag = checked_race }
-	}
-	1101.3.2={
-		add_spouse=268329
-	}
-	1186.10.24={
-		death=yes
-	}
-}
-268332={
-	name=Lindwyr
-	female=yes
-	dynasty=1049007
-	father=268329
-	mother=268330
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1068.1.1={
-		birth=1068.1.1
-		effect = { set_character_flag = checked_race }
-	}
-	1201.3.17={
-		death=yes
-	}
-}
-268333={
-	name=Stoor
-	female=no
-	dynasty=1049007
-	father=268329
-	mother=268331
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1106.10.3={
-		birth=1106.10.3
-		effect = { set_character_flag = checked_race }
-	}
-	1123.3.1={
-		add_spouse=268334
-	}
-	1229.10.1={
-		death=yes
-	}
-}
-268334={
-	name=Lagarfljótsormurinn
-	female=yes
-	dynasty=0
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1105.9.20={
-		birth=1105.9.20
-		effect = { set_character_flag = checked_race }
-	}
-	1123.3.1={
-		add_spouse=268333
-	}
-	1250.1.8={
-		death=yes
-	}
-}
-268335={
-	name=Longwitton
-	female=no
-	dynasty=1049007
-	father=268333
-	mother=268334
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	trait = tough_soldier
-	1140.3.8={
-		birth=1140.3.8
-		effect = { set_character_flag = checked_race }
-	}
-	1217.4.23={
-		effect={remove_trait=tough_soldier}
-		add_trait=skilled_tactician
-		add_trait=one_eyed
-	}
-	1282.4.7={
-		death = yes
-	}
-}
-268336={
-	name=Guivres
-	female=yes
-	dynasty=0
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1180.11.17={
-		birth=1180.11.17
-		effect = {
-			set_graphical_culture = draconic
-			set_character_flag = checked_race
-		}
-		culture = french
-	}
-	1200.1.1={
-		add_spouse=268335
-	}
-	1312.3.6={
-		death=yes
-	}
-}
-268337={
-	name=Thevetat
-	female=no
-	dynasty=1049007
-	father=268335
-	mother=268336
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1230.3.6={
-		birth=1230.3.6
-		effect = { set_character_flag = checked_race }
-	}
-	1380.4.7={
-		death=yes
-	}
-}
-268338={
-	name=Zomok
-	female=yes
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1241.5.19={
-		birth=1241.5.19
-		effect = { set_character_flag = checked_race }
-	}
-	1257.3.12={
-		add_spouse=268337
-	}
-	1369.4.3={
-		death = yes
-	}
-}
-268339={
-	name=Zmey
-	female=no
-	dynasty=1049007
-	father=268337
-	mother=268338
-	religion = draconic_pagan
-	culture = draconic
-	trait = dragon
-	1320.4.4={
-		birth=1320.4.4
-		effect = { set_character_flag = checked_race }
 	}
 }
 268365 = {
@@ -1820,6 +1274,21 @@
 	}
 	1269.1.1={
 		death=yes
+	}
+	1174.1.1={
+		employer=205530
+	}
+	1194.12.1={
+		employer=205532
+	}
+	1222.8.2={
+		employer=127002
+	}
+	1249.9.27={
+		employer=127001
+	}
+	1251.5.23={
+		employer=127000
 	}
 }
 268439={
@@ -2824,6 +2293,15 @@
 	931.1.1={
 		death=yes
 	}
+	859.1.1={
+		employer=159505
+	}
+	864.1.1={
+		employer=159506
+	}
+	866.1.1={
+		employer=159508
+	}
 }
 268465={
 	name=Balor
@@ -2939,74 +2417,6 @@
 		add_trait=disfigured
 	}
 	1320.1.1={
-		death=yes
-	}
-}
-
-268470={
-	name = Tarasque
-	female = no
-	dynasty = 1049428
-	culture = draconic
-	religion = draconic_pagan
-	diplomacy=4
-	martial=7
-	stewardship=6
-	intrigue=5
-	learning=3
-	trait = dragon
-	trait = brilliant_strategist
-	trait = strategist
-	trait = adventurer
-	trait = mountain_expert
-	trait = battlefield_terrain_master
-	trait = ambitious
-	trait = greedy
-	trait = proud
-	trait = stubborn
-	trait = zealous
-	dna="ea0000bc000"
-	properties="00000000000000"
-	1310.1.1={
-		birth = yes
-		effect = { set_character_flag = checked_race }
-	}
-	1337.1.1={
-		effect = {
-			spawn_unit={
-				province = 562
-				home = 747
-				owner = ROOT
-				troops = {
-					dragon_cavalry = { 300 300 }
-				}
-				maintenance = no
-			}
-		}
-	}
-}
-268471={
-	name = Apalala
-	female = no
-	dynasty = 1049429
-	culture = draconic
-	religion = draconic_pagan
-	trait = dragon
-	trait = kshatriya
-	trait = arcane_master
-	trait = wroth
-	trait = temperate
-	trait = longdragon
-	dna="fb0000aa0a0"
-	properties="k0000000000000"
-	728.1.1={
-		birth=yes
-		effect = { set_character_flag = checked_race }
-	}
-	750.1.1={
-		religion=buddhist #hello buddha
-	}
-	952.1.1={
 		death=yes
 	}
 }
@@ -5712,104 +5122,101 @@
 			set_character_flag = lone_vampire
 		}
 	}
-	766.1.1={
-		employer=70004
+	769.1.1={
+		employer=190514
 	}
-	768.1.1={
-		employer=70012
+	790.1.1={
+		employer=168130
 	}
-	773.1.1={
-		employer=70118
+	806.1.1={
+		employer=168079
 	}
-	783.1.1={
-		employer=70116
+	816.10.28={
+		employer=167791
 	}
-	788.1.1={
-		employer=70013
+	835.1.1={
+		employer=163063
 	}
-	791.1.1={
-		employer=70006
+	844.5.1={
+		employer=73784
 	}
-	842.3.20={
-		employer=70015
+	850.1.1={
+		employer=127006
 	}
-	850.2.1={
-		employer=70017
+	852.1.1={
+		employer=40230
 	}
-	866.5.27={
-		employer=70019
+	865.4.16={
+		employer=127007
 	}
-	900.1.1={
-		employer=70030
+	874.8.1={
+		employer=40232
 	}
-	925.7.1={
-		employer=70064
+	918.6.17={
+		employer=40234
 	}
-	926.1.1={
-		employer=70023
+	924.1.1={
+		employer=330
 	}
-	931.6.1={
-		employer=70024
+	944.1.1={
+		employer=127008
 	}
-	936.1.1={
-		employer=70029
+	979.1.1={
+		employer=332
 	}
-	951.1.5={
-		employer=108600
+	1037.9.1={
+		employer=334
 	}
-	956.11.13={
-		employer=70026
+	1060.1.1={
+		employer=336
 	}
-	958.1.1={
-		employer=70029
+	1094.1.1={
+		employer=338
 	}
-	960.1.1={
-		employer=70026
+	1096.10.1={
+		employer=223671
 	}
-	966.1.1={
-		employer=108610
+	1112.4.21={
+		employer=223673
 	}
-	984.1.1={
-		employer=108590
+	1148.4.16={
+		employer=205530
 	}
-	999.9.1={
-		employer=108570
+	1194.12.1={
+		employer=205532
 	}
-	1028.8.7={
-		employer=70075
+	1222.8.2={
+		employer=127002
 	}
-	1037.9.4={
-		employer=107510
+	1249.9.27={
+		employer=127001
 	}
-	1054.1.1={
-		employer=108510
+	1251.5.23={
+		employer=127000
 	}
-	1077.1.1={
-		employer=108512
+	1271.8.21={
+		employer=455528
 	}
-	1085.1.1={
-		employer=108514
+	1285.10.5={
+		employer=455526
 	}
-	1108.5.1={
-		employer=72701
+	1314.11.29={
+		employer=455836
 	}
-	1137.1.1={
-		employer=72731
+	1316.6.5={
+		employer=70137
 	}
-	1186.1.1={
-		employer=72758
+	1316.11.19={
+		employer=455509
 	}
-	1218.1.1={
-		employer=72760
+	1322.1.3={
+		employer=455414
 	}
-	1286.10.25={
-		employer=72769
+	1328.2.1={
+		employer=455500
 	}
-	1300.1.1={
-		employer=72773
-	}
-	1334.1.1={
-		employer=457510
+	1336.12.1={
+		employer=455540
 	}
 }
 268593={
@@ -9218,5 +8625,5755 @@
 	}
 	760.1.1={
 		employer=268645
+	}
+}
+
+# Iberia draconica: um dragao por ducado, os mesmos em todas as datas, e as casas Dragonborn das quatro republicas
+268471={
+	name="Apalala"
+	dynasty=1049429
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=brilliant_strategist
+	trait=longdragon
+	trait=wroth
+	trait=temperate
+	trait=ambitious
+	immortal_age=40
+	410.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268647={
+	name="Kundrav"
+	dynasty=1049429
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268471
+	520.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268471
+	}
+}
+268470={
+	name="Tarasque"
+	dynasty=1049428
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=brilliant_strategist
+	trait=heldragon
+	trait=proud
+	trait=stubborn
+	trait=ambitious
+	immortal_age=40
+	352.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268648={
+	name="Dahhak"
+	dynasty=1049428
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268470
+	462.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268470
+	}
+}
+268649={
+	name="Rugarth"
+	dynasty=1049481
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=heldragon
+	trait=brave
+	trait=just
+	trait=ambitious
+	immortal_age=40
+	540.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268650={
+	name="Kalinth"
+	dynasty=1049481
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268649
+	650.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268649
+	}
+}
+268651={
+	name="Cuélebre"
+	dynasty=1049482
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=brilliant_strategist
+	trait=heldragon
+	trait=greedy
+	trait=patient
+	trait=brave
+	immortal_age=40
+	498.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268652={
+	name="Kilgharrah"
+	dynasty=1049482
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268651
+	608.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268651
+	}
+}
+268653={
+	name="Bisterne"
+	dynasty=1049483
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=heldragon
+	trait=proud
+	trait=wroth
+	trait=diligent
+	immortal_age=40
+	566.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268654={
+	name="Celneth"
+	dynasty=1049483
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268653
+	676.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268653
+	}
+}
+268655={
+	name="Alagor"
+	dynasty=1049484
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=heldragon
+	trait=brave
+	trait=honest
+	trait=stubborn
+	immortal_age=40
+	521.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268656={
+	name="Relkor"
+	dynasty=1049484
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268655
+	631.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268655
+	}
+}
+268657={
+	name="Ofnir"
+	dynasty=1049485
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=longdragon
+	trait=deceitful
+	trait=patient
+	trait=ambitious
+	immortal_age=40
+	577.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268658={
+	name="Yorgle"
+	dynasty=1049485
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268657
+	687.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268657
+	}
+}
+268659={
+	name="Zmey"
+	dynasty=1049486
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=heldragon
+	trait=cruel
+	trait=brave
+	trait=wroth
+	immortal_age=40
+	489.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268660={
+	name="Zigarun"
+	dynasty=1049486
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268659
+	599.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268659
+	}
+}
+268661={
+	name="Lindwyr"
+	dynasty=1049487
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=brilliant_strategist
+	trait=longdragon
+	trait=just
+	trait=diligent
+	trait=ambitious
+	immortal_age=40
+	533.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268662={
+	name="Medoth"
+	dynasty=1049487
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268661
+	643.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268661
+	}
+}
+268663={
+	name="Melusine"
+	female=yes
+	dynasty=1049488
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=longdragon
+	trait=kind
+	trait=patient
+	trait=ambitious
+	immortal_age=40
+	601.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268664={
+	name="Tismet"
+	female=yes
+	dynasty=1049488
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	mother=268663
+	711.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268663
+	}
+}
+268665={
+	name="Herensuge"
+	female=yes
+	dynasty=1049489
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=brilliant_strategist
+	trait=heldragon
+	trait=cruel
+	trait=brave
+	trait=stubborn
+	immortal_age=40
+	470.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268666={
+	name="Verash"
+	female=yes
+	dynasty=1049489
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	mother=268665
+	580.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268665
+	}
+}
+268667={
+	name="Coca"
+	dynasty=1049490
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=heldragon
+	trait=envious
+	trait=greedy
+	trait=brave
+	immortal_age=40
+	555.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268668={
+	name="Grundle"
+	dynasty=1049490
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268667
+	665.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268667
+	}
+}
+268669={
+	name="Drac"
+	dynasty=1049491
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=longdragon
+	trait=greedy
+	trait=cynical
+	trait=patient
+	immortal_age=40
+	588.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268670={
+	name="Rhindle"
+	dynasty=1049491
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268669
+	698.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268669
+	}
+}
+268671={
+	name="Guivre"
+	dynasty=1049492
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=heldragon
+	trait=wroth
+	trait=brave
+	trait=ambitious
+	immortal_age=40
+	512.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268672={
+	name="Tavurth"
+	dynasty=1049492
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=ambitious
+	immortal_age=25
+	father=268671
+	622.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	760.1.1={
+		employer=268671
+	}
+}
+268673={
+	name="Balor"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	731.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	825.1.1={
+		death=yes
+	}
+}
+268674={
+	name="Thevetat"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268673
+	818.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	912.1.1={
+		death=yes
+	}
+}
+268675={
+	name="Kundrav"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268674
+	893.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	983.1.1={
+		death=yes
+	}
+}
+268676={
+	name="Scatha"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268675
+	963.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1050.1.1={
+		death=yes
+	}
+}
+268677={
+	name="Dreng"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268676
+	1028.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1118.1.1={
+		death=yes
+	}
+}
+268678={
+	name="Keleth"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268677
+	1093.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1178.1.1={
+		death=yes
+	}
+}
+268679={
+	name="Relkor"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268678
+	1153.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1230.1.1={
+		death=yes
+	}
+}
+268680={
+	name="Rhindle"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268679
+	1198.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1288.1.1={
+		death=yes
+	}
+}
+268681={
+	name="Rishtu"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268680
+	1253.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1341.1.1={
+		death=yes
+	}
+}
+268682={
+	name="Draca"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268681
+	1298.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1390.1.1={
+		death=yes
+	}
+}
+268683={
+	name="Ordwyga"
+	dynasty=1049493
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268682
+	1360.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1458.1.1={
+		death=yes
+	}
+}
+268684={
+	name="Bessonth"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	732.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	826.1.1={
+		death=yes
+	}
+}
+268685={
+	name="Erfolg"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268684
+	819.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	913.1.1={
+		death=yes
+	}
+}
+268686={
+	name="Dahhak"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268685
+	894.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	984.1.1={
+		death=yes
+	}
+}
+268687={
+	name="Sinach"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268686
+	964.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1051.1.1={
+		death=yes
+	}
+}
+268688={
+	name="Bladesian"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268687
+	1029.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1119.1.1={
+		death=yes
+	}
+}
+268689={
+	name="Medoth"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268688
+	1094.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1179.1.1={
+		death=yes
+	}
+}
+268690={
+	name="Balor"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268689
+	1154.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1231.1.1={
+		death=yes
+	}
+}
+268691={
+	name="Thevetat"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268690
+	1199.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1289.1.1={
+		death=yes
+	}
+}
+268692={
+	name="Kundrav"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268691
+	1254.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1342.1.1={
+		death=yes
+	}
+}
+268693={
+	name="Scatha"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268692
+	1299.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1391.1.1={
+		death=yes
+	}
+}
+268694={
+	name="Dreng"
+	dynasty=1049494
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268693
+	1361.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1459.1.1={
+		death=yes
+	}
+}
+268695={
+	name="Mirsoth"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	733.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	827.1.1={
+		death=yes
+	}
+}
+268696={
+	name="Malian"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268695
+	820.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	914.1.1={
+		death=yes
+	}
+}
+268697={
+	name="Yorgle"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268696
+	895.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	985.1.1={
+		death=yes
+	}
+}
+268698={
+	name="Zigarun"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268697
+	965.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1052.1.1={
+		death=yes
+	}
+}
+268699={
+	name="Byrne"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268698
+	1030.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1120.1.1={
+		death=yes
+	}
+}
+268700={
+	name="Handspor"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268699
+	1095.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1180.1.1={
+		death=yes
+	}
+}
+268701={
+	name="Bessonth"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268700
+	1155.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1232.1.1={
+		death=yes
+	}
+}
+268702={
+	name="Erfolg"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268701
+	1200.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1290.1.1={
+		death=yes
+	}
+}
+268703={
+	name="Dahhak"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268702
+	1255.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1343.1.1={
+		death=yes
+	}
+}
+268704={
+	name="Sinach"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268703
+	1300.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1392.1.1={
+		death=yes
+	}
+}
+268705={
+	name="Bladesian"
+	dynasty=1049495
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268704
+	1362.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1460.1.1={
+		death=yes
+	}
+}
+268706={
+	name="Celneth"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	734.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	828.1.1={
+		death=yes
+	}
+}
+268707={
+	name="Beriel"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268706
+	821.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	915.1.1={
+		death=yes
+	}
+}
+268708={
+	name="Grundle"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268707
+	896.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	986.1.1={
+		death=yes
+	}
+}
+268709={
+	name="Asdeev"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268708
+	966.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1053.1.1={
+		death=yes
+	}
+}
+268710={
+	name="Glorund"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268709
+	1031.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1121.1.1={
+		death=yes
+	}
+}
+268711={
+	name="Freca"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268710
+	1096.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1181.1.1={
+		death=yes
+	}
+}
+268712={
+	name="Mirsoth"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268711
+	1156.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1233.1.1={
+		death=yes
+	}
+}
+268713={
+	name="Malian"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268712
+	1201.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1291.1.1={
+		death=yes
+	}
+}
+268714={
+	name="Yorgle"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268713
+	1256.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1344.1.1={
+		death=yes
+	}
+}
+268715={
+	name="Zigarun"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268714
+	1301.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1393.1.1={
+		death=yes
+	}
+}
+268716={
+	name="Byrne"
+	dynasty=1049496
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268715
+	1363.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1461.1.1={
+		death=yes
+	}
+}
+268717={
+	name="Wuldor"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	735.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	829.1.1={
+		death=yes
+	}
+}
+268718={
+	name="Kalinth"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268717
+	822.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	916.1.1={
+		death=yes
+	}
+}
+268719={
+	name="Wruenele"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268718
+	897.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	987.1.1={
+		death=yes
+	}
+}
+268720={
+	name="Ganj"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268719
+	967.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1054.1.1={
+		death=yes
+	}
+}
+268721={
+	name="Cetus"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268720
+	1032.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1122.1.1={
+		death=yes
+	}
+}
+268722={
+	name="Beorn"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268721
+	1097.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1182.1.1={
+		death=yes
+	}
+}
+268723={
+	name="Celneth"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268722
+	1157.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1234.1.1={
+		death=yes
+	}
+}
+268724={
+	name="Beriel"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268723
+	1202.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1292.1.1={
+		death=yes
+	}
+}
+268725={
+	name="Grundle"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268724
+	1257.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1345.1.1={
+		death=yes
+	}
+}
+268726={
+	name="Asdeev"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268725
+	1302.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1394.1.1={
+		death=yes
+	}
+}
+268727={
+	name="Glorund"
+	dynasty=1049497
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268726
+	1364.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1462.1.1={
+		death=yes
+	}
+}
+268728={
+	name="Wylm"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	731.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	825.1.1={
+		death=yes
+	}
+}
+268729={
+	name="Wuldor"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268728
+	818.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	912.1.1={
+		death=yes
+	}
+}
+268730={
+	name="Kalinth"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268729
+	893.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	983.1.1={
+		death=yes
+	}
+}
+268731={
+	name="Wruenele"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268730
+	963.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1050.1.1={
+		death=yes
+	}
+}
+268732={
+	name="Ganj"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268731
+	1028.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1118.1.1={
+		death=yes
+	}
+}
+268733={
+	name="Cetus"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268732
+	1093.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1178.1.1={
+		death=yes
+	}
+}
+268734={
+	name="Beorn"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268733
+	1153.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1230.1.1={
+		death=yes
+	}
+}
+268735={
+	name="Celneth"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268734
+	1198.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1288.1.1={
+		death=yes
+	}
+}
+268736={
+	name="Beriel"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268735
+	1253.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1341.1.1={
+		death=yes
+	}
+}
+268737={
+	name="Grundle"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268736
+	1298.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1390.1.1={
+		death=yes
+	}
+}
+268738={
+	name="Asdeev"
+	dynasty=1049498
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268737
+	1360.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1458.1.1={
+		death=yes
+	}
+}
+268739={
+	name="Draca"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	732.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	826.1.1={
+		death=yes
+	}
+}
+268740={
+	name="Ordwyga"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268739
+	819.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	913.1.1={
+		death=yes
+	}
+}
+268741={
+	name="Beroan"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268740
+	894.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	984.1.1={
+		death=yes
+	}
+}
+268742={
+	name="Tavurth"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268741
+	964.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1051.1.1={
+		death=yes
+	}
+}
+268743={
+	name="Ormr"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268742
+	1029.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1119.1.1={
+		death=yes
+	}
+}
+268744={
+	name="Imgig"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268743
+	1094.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1179.1.1={
+		death=yes
+	}
+}
+268745={
+	name="Wylm"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268744
+	1154.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1231.1.1={
+		death=yes
+	}
+}
+268746={
+	name="Wuldor"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268745
+	1199.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1289.1.1={
+		death=yes
+	}
+}
+268747={
+	name="Kalinth"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268746
+	1254.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1342.1.1={
+		death=yes
+	}
+}
+268748={
+	name="Wruenele"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268747
+	1299.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1391.1.1={
+		death=yes
+	}
+}
+268749={
+	name="Ganj"
+	dynasty=1049499
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268748
+	1361.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1459.1.1={
+		death=yes
+	}
+}
+268750={
+	name="Scatha"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	733.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	827.1.1={
+		death=yes
+	}
+}
+268751={
+	name="Dreng"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268750
+	820.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	914.1.1={
+		death=yes
+	}
+}
+268752={
+	name="Keleth"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268751
+	895.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	985.1.1={
+		death=yes
+	}
+}
+268753={
+	name="Relkor"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268752
+	965.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1052.1.1={
+		death=yes
+	}
+}
+268754={
+	name="Rhindle"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268753
+	1030.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1120.1.1={
+		death=yes
+	}
+}
+268755={
+	name="Rishtu"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268754
+	1095.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1180.1.1={
+		death=yes
+	}
+}
+268756={
+	name="Draca"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268755
+	1155.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1232.1.1={
+		death=yes
+	}
+}
+268757={
+	name="Ordwyga"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268756
+	1200.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1290.1.1={
+		death=yes
+	}
+}
+268758={
+	name="Beroan"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268757
+	1255.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1343.1.1={
+		death=yes
+	}
+}
+268759={
+	name="Tavurth"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268758
+	1300.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1392.1.1={
+		death=yes
+	}
+}
+268760={
+	name="Ormr"
+	dynasty=1049500
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268759
+	1362.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1460.1.1={
+		death=yes
+	}
+}
+268761={
+	name="Sinach"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	734.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	828.1.1={
+		death=yes
+	}
+}
+268762={
+	name="Bladesian"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268761
+	821.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	915.1.1={
+		death=yes
+	}
+}
+268763={
+	name="Medoth"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268762
+	896.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	986.1.1={
+		death=yes
+	}
+}
+268764={
+	name="Balor"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268763
+	966.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1053.1.1={
+		death=yes
+	}
+}
+268765={
+	name="Thevetat"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268764
+	1031.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1121.1.1={
+		death=yes
+	}
+}
+268766={
+	name="Kundrav"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268765
+	1096.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1181.1.1={
+		death=yes
+	}
+}
+268767={
+	name="Scatha"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268766
+	1156.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1233.1.1={
+		death=yes
+	}
+}
+268768={
+	name="Dreng"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268767
+	1201.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1291.1.1={
+		death=yes
+	}
+}
+268769={
+	name="Keleth"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268768
+	1256.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1344.1.1={
+		death=yes
+	}
+}
+268770={
+	name="Relkor"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268769
+	1301.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1393.1.1={
+		death=yes
+	}
+}
+268771={
+	name="Rhindle"
+	dynasty=1049501
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268770
+	1363.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1461.1.1={
+		death=yes
+	}
+}
+268772={
+	name="Zigarun"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	735.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	829.1.1={
+		death=yes
+	}
+}
+268773={
+	name="Byrne"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268772
+	822.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	916.1.1={
+		death=yes
+	}
+}
+268774={
+	name="Handspor"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268773
+	897.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	987.1.1={
+		death=yes
+	}
+}
+268775={
+	name="Bessonth"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268774
+	967.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1054.1.1={
+		death=yes
+	}
+}
+268776={
+	name="Erfolg"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268775
+	1032.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1122.1.1={
+		death=yes
+	}
+}
+268777={
+	name="Dahhak"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268776
+	1097.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1182.1.1={
+		death=yes
+	}
+}
+268778={
+	name="Sinach"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268777
+	1157.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1234.1.1={
+		death=yes
+	}
+}
+268779={
+	name="Bladesian"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268778
+	1202.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1292.1.1={
+		death=yes
+	}
+}
+268780={
+	name="Medoth"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268779
+	1257.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1345.1.1={
+		death=yes
+	}
+}
+268781={
+	name="Balor"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268780
+	1302.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1394.1.1={
+		death=yes
+	}
+}
+268782={
+	name="Thevetat"
+	dynasty=1049502
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268781
+	1364.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1462.1.1={
+		death=yes
+	}
+}
+268783={
+	name="Yorgle"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	731.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	825.1.1={
+		death=yes
+	}
+}
+268784={
+	name="Zigarun"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268783
+	818.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	912.1.1={
+		death=yes
+	}
+}
+268785={
+	name="Byrne"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268784
+	893.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	983.1.1={
+		death=yes
+	}
+}
+268786={
+	name="Handspor"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268785
+	963.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1050.1.1={
+		death=yes
+	}
+}
+268787={
+	name="Bessonth"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268786
+	1028.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1118.1.1={
+		death=yes
+	}
+}
+268788={
+	name="Erfolg"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268787
+	1093.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1178.1.1={
+		death=yes
+	}
+}
+268789={
+	name="Dahhak"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268788
+	1153.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1230.1.1={
+		death=yes
+	}
+}
+268790={
+	name="Sinach"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268789
+	1198.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1288.1.1={
+		death=yes
+	}
+}
+268791={
+	name="Bladesian"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268790
+	1253.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1341.1.1={
+		death=yes
+	}
+}
+268792={
+	name="Medoth"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268791
+	1298.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1390.1.1={
+		death=yes
+	}
+}
+268793={
+	name="Balor"
+	dynasty=1049503
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268792
+	1360.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1458.1.1={
+		death=yes
+	}
+}
+268794={
+	name="Grundle"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	732.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	826.1.1={
+		death=yes
+	}
+}
+268795={
+	name="Asdeev"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268794
+	819.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	913.1.1={
+		death=yes
+	}
+}
+268796={
+	name="Glorund"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268795
+	894.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	984.1.1={
+		death=yes
+	}
+}
+268797={
+	name="Freca"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268796
+	964.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1051.1.1={
+		death=yes
+	}
+}
+268798={
+	name="Mirsoth"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268797
+	1029.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1119.1.1={
+		death=yes
+	}
+}
+268799={
+	name="Malian"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268798
+	1094.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1179.1.1={
+		death=yes
+	}
+}
+268800={
+	name="Yorgle"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268799
+	1154.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1231.1.1={
+		death=yes
+	}
+}
+268801={
+	name="Zigarun"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268800
+	1199.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1289.1.1={
+		death=yes
+	}
+}
+268802={
+	name="Byrne"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268801
+	1254.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1342.1.1={
+		death=yes
+	}
+}
+268803={
+	name="Handspor"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268802
+	1299.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1391.1.1={
+		death=yes
+	}
+}
+268804={
+	name="Bessonth"
+	dynasty=1049504
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268803
+	1361.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1459.1.1={
+		death=yes
+	}
+}
+268805={
+	name="Wruenele"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	733.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	827.1.1={
+		death=yes
+	}
+}
+268806={
+	name="Ganj"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268805
+	820.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	914.1.1={
+		death=yes
+	}
+}
+268807={
+	name="Cetus"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268806
+	895.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	985.1.1={
+		death=yes
+	}
+}
+268808={
+	name="Beorn"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268807
+	965.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1052.1.1={
+		death=yes
+	}
+}
+268809={
+	name="Celneth"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268808
+	1030.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1120.1.1={
+		death=yes
+	}
+}
+268810={
+	name="Beriel"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268809
+	1095.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1180.1.1={
+		death=yes
+	}
+}
+268811={
+	name="Grundle"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268810
+	1155.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1232.1.1={
+		death=yes
+	}
+}
+268812={
+	name="Asdeev"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268811
+	1200.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1290.1.1={
+		death=yes
+	}
+}
+268813={
+	name="Glorund"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268812
+	1255.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1343.1.1={
+		death=yes
+	}
+}
+268814={
+	name="Freca"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268813
+	1300.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1392.1.1={
+		death=yes
+	}
+}
+268815={
+	name="Mirsoth"
+	dynasty=1049505
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268814
+	1362.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1460.1.1={
+		death=yes
+	}
+}
+268816={
+	name="Tavurth"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	734.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	828.1.1={
+		death=yes
+	}
+}
+268817={
+	name="Ormr"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268816
+	821.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	915.1.1={
+		death=yes
+	}
+}
+268818={
+	name="Imgig"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268817
+	896.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	986.1.1={
+		death=yes
+	}
+}
+268819={
+	name="Wylm"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268818
+	966.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1053.1.1={
+		death=yes
+	}
+}
+268820={
+	name="Wuldor"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268819
+	1031.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1121.1.1={
+		death=yes
+	}
+}
+268821={
+	name="Kalinth"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268820
+	1096.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1181.1.1={
+		death=yes
+	}
+}
+268822={
+	name="Wruenele"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268821
+	1156.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1233.1.1={
+		death=yes
+	}
+}
+268823={
+	name="Ganj"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268822
+	1201.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1291.1.1={
+		death=yes
+	}
+}
+268824={
+	name="Cetus"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268823
+	1256.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1344.1.1={
+		death=yes
+	}
+}
+268825={
+	name="Beorn"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268824
+	1301.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1393.1.1={
+		death=yes
+	}
+}
+268826={
+	name="Celneth"
+	dynasty=1049506
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268825
+	1363.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1461.1.1={
+		death=yes
+	}
+}
+268827={
+	name="Relkor"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	735.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	829.1.1={
+		death=yes
+	}
+}
+268828={
+	name="Rhindle"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268827
+	822.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	916.1.1={
+		death=yes
+	}
+}
+268829={
+	name="Rishtu"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268828
+	897.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	987.1.1={
+		death=yes
+	}
+}
+268830={
+	name="Draca"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268829
+	967.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1054.1.1={
+		death=yes
+	}
+}
+268831={
+	name="Ordwyga"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268830
+	1032.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1122.1.1={
+		death=yes
+	}
+}
+268832={
+	name="Beroan"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268831
+	1097.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1182.1.1={
+		death=yes
+	}
+}
+268833={
+	name="Tavurth"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268832
+	1157.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1234.1.1={
+		death=yes
+	}
+}
+268834={
+	name="Ormr"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268833
+	1202.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1292.1.1={
+		death=yes
+	}
+}
+268835={
+	name="Imgig"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268834
+	1257.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1345.1.1={
+		death=yes
+	}
+}
+268836={
+	name="Wylm"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268835
+	1302.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1394.1.1={
+		death=yes
+	}
+}
+268837={
+	name="Wuldor"
+	dynasty=1049507
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268836
+	1364.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1462.1.1={
+		death=yes
+	}
+}
+268838={
+	name="Keleth"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	731.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	825.1.1={
+		death=yes
+	}
+}
+268839={
+	name="Relkor"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268838
+	818.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	912.1.1={
+		death=yes
+	}
+}
+268840={
+	name="Rhindle"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268839
+	893.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	983.1.1={
+		death=yes
+	}
+}
+268841={
+	name="Rishtu"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268840
+	963.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1050.1.1={
+		death=yes
+	}
+}
+268842={
+	name="Draca"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268841
+	1028.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1118.1.1={
+		death=yes
+	}
+}
+268843={
+	name="Ordwyga"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268842
+	1093.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1178.1.1={
+		death=yes
+	}
+}
+268844={
+	name="Beroan"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=greedy
+	trait=diligent
+	father=268843
+	1153.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1230.1.1={
+		death=yes
+	}
+}
+268845={
+	name="Tavurth"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=patient
+	trait=shrewd
+	father=268844
+	1198.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1288.1.1={
+		death=yes
+	}
+}
+268846={
+	name="Ormr"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=brave
+	trait=just
+	father=268845
+	1253.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1341.1.1={
+		death=yes
+	}
+}
+268847={
+	name="Imgig"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=deceitful
+	trait=proud
+	father=268846
+	1298.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1390.1.1={
+		death=yes
+	}
+}
+268848={
+	name="Wylm"
+	dynasty=1049508
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=midas_touched
+	trait=ambitious
+	trait=gregarious
+	father=268847
+	1360.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1458.1.1={
+		death=yes
+	}
+}
+268849={
+	name="Medoth"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	732.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	826.1.1={
+		death=yes
+	}
+}
+268850={
+	name="Balor"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268849
+	819.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	913.1.1={
+		death=yes
+	}
+}
+268851={
+	name="Thevetat"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268850
+	894.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	984.1.1={
+		death=yes
+	}
+}
+268852={
+	name="Kundrav"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268851
+	964.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1051.1.1={
+		death=yes
+	}
+}
+268853={
+	name="Scatha"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268852
+	1029.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1119.1.1={
+		death=yes
+	}
+}
+268854={
+	name="Dreng"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268853
+	1094.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1179.1.1={
+		death=yes
+	}
+}
+268855={
+	name="Keleth"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268854
+	1154.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1231.1.1={
+		death=yes
+	}
+}
+268856={
+	name="Relkor"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268855
+	1199.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1289.1.1={
+		death=yes
+	}
+}
+268857={
+	name="Rhindle"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268856
+	1254.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1342.1.1={
+		death=yes
+	}
+}
+268858={
+	name="Rishtu"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268857
+	1299.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1391.1.1={
+		death=yes
+	}
+}
+268859={
+	name="Draca"
+	dynasty=1049509
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268858
+	1361.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1459.1.1={
+		death=yes
+	}
+}
+268860={
+	name="Handspor"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	733.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	827.1.1={
+		death=yes
+	}
+}
+268861={
+	name="Bessonth"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268860
+	820.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	914.1.1={
+		death=yes
+	}
+}
+268862={
+	name="Erfolg"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268861
+	895.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	985.1.1={
+		death=yes
+	}
+}
+268863={
+	name="Dahhak"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268862
+	965.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1052.1.1={
+		death=yes
+	}
+}
+268864={
+	name="Sinach"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268863
+	1030.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1120.1.1={
+		death=yes
+	}
+}
+268865={
+	name="Bladesian"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268864
+	1095.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1180.1.1={
+		death=yes
+	}
+}
+268866={
+	name="Medoth"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268865
+	1155.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1232.1.1={
+		death=yes
+	}
+}
+268867={
+	name="Balor"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268866
+	1200.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1290.1.1={
+		death=yes
+	}
+}
+268868={
+	name="Thevetat"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268867
+	1255.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1343.1.1={
+		death=yes
+	}
+}
+268869={
+	name="Kundrav"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268868
+	1300.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1392.1.1={
+		death=yes
+	}
+}
+268870={
+	name="Scatha"
+	dynasty=1049510
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268869
+	1362.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1460.1.1={
+		death=yes
+	}
+}
+268871={
+	name="Freca"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	734.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	828.1.1={
+		death=yes
+	}
+}
+268872={
+	name="Mirsoth"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268871
+	821.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	915.1.1={
+		death=yes
+	}
+}
+268873={
+	name="Malian"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268872
+	896.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	986.1.1={
+		death=yes
+	}
+}
+268874={
+	name="Yorgle"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268873
+	966.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1053.1.1={
+		death=yes
+	}
+}
+268875={
+	name="Zigarun"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268874
+	1031.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1121.1.1={
+		death=yes
+	}
+}
+268876={
+	name="Byrne"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268875
+	1096.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1181.1.1={
+		death=yes
+	}
+}
+268877={
+	name="Handspor"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268876
+	1156.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1233.1.1={
+		death=yes
+	}
+}
+268878={
+	name="Bessonth"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268877
+	1201.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1291.1.1={
+		death=yes
+	}
+}
+268879={
+	name="Erfolg"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268878
+	1256.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1344.1.1={
+		death=yes
+	}
+}
+268880={
+	name="Dahhak"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268879
+	1301.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1393.1.1={
+		death=yes
+	}
+}
+268881={
+	name="Sinach"
+	dynasty=1049511
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268880
+	1363.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1461.1.1={
+		death=yes
+	}
+}
+268882={
+	name="Beorn"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	735.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	829.1.1={
+		death=yes
+	}
+}
+268883={
+	name="Celneth"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268882
+	822.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	916.1.1={
+		death=yes
+	}
+}
+268884={
+	name="Beriel"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268883
+	897.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	987.1.1={
+		death=yes
+	}
+}
+268885={
+	name="Grundle"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268884
+	967.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1054.1.1={
+		death=yes
+	}
+}
+268886={
+	name="Asdeev"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268885
+	1032.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1122.1.1={
+		death=yes
+	}
+}
+268887={
+	name="Glorund"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268886
+	1097.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1182.1.1={
+		death=yes
+	}
+}
+268888={
+	name="Freca"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=ambitious
+	trait=gregarious
+	father=268887
+	1157.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1234.1.1={
+		death=yes
+	}
+}
+268889={
+	name="Mirsoth"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=greedy
+	trait=diligent
+	father=268888
+	1202.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1292.1.1={
+		death=yes
+	}
+}
+268890={
+	name="Malian"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=patient
+	trait=shrewd
+	father=268889
+	1257.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1345.1.1={
+		death=yes
+	}
+}
+268891={
+	name="Yorgle"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=brave
+	trait=just
+	father=268890
+	1302.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1394.1.1={
+		death=yes
+	}
+}
+268892={
+	name="Zigarun"
+	dynasty=1049512
+	religion=draconic_pagan
+	culture=draconic
+	martial=5
+	diplomacy=8
+	stewardship=10
+	intrigue=6
+	learning=6
+	trait=dragonborn
+	trait=fortune_builder
+	trait=deceitful
+	trait=proud
+	father=268891
+	1364.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1462.1.1={
+		death=yes
+	}
+}
+268893={
+	name="Uldred"
+	dynasty=1049513
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=stubborn
+	immortal_age=35
+	610.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268894={
+	name="Vouivre"
+	dynasty=1049514
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=stubborn
+	immortal_age=35
+	619.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+268895={
+	name="Fjordrak"
+	dynasty=1049515
+	religion=draconic_pagan
+	culture=draconic
+	martial=9
+	diplomacy=5
+	stewardship=8
+	intrigue=6
+	learning=6
+	trait=dragon
+	trait=skilled_tactician
+	trait=brave
+	trait=stubborn
+	immortal_age=35
+	628.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
 	}
 }

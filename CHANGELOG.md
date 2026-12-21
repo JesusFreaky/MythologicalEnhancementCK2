@@ -22,6 +22,11 @@
 - Os dragões de Kola e as casas de mercadores dragões ligadas a eles saíram de todas as datas. Os dragões das Ilhas Faroé e os outros continuam.
 - Tipos de gigante: Frost, Fire, Forest (era Hill) e Desert (novo). Todo gigante recebe um tipo sorteado, com mais chance de herdar o dos pais, e o jogador pode escolher o seu uma vez pela decisão Choose My Giant Kind.
 - Jotunheim: cada condado tem a capital e mais 2 espaços para construir, e começa com tecnologia 1/1/1. Os governantes são gigantes muito antigos, Powerful e Skilled Tactician. Gigantes de cultura Jotunn só entram em sociedades marciais se forem reis ou imperadores.
+- **Ibéria dracônica**, em todas as datas: 15 ducados com um lorde dragão imortal cada, de até 4 condados, e 4 repúblicas de Dragonborn (Sevilla, Valencia, Barcelona e Porto), com 5 famílias cada. Cultura, religião e centros religiosos dracônicos ficam ali.
+- Os governantes históricos da Ibéria e suas famílias (cerca de 4.250 personagens) saíram dos arquivos. Os dragões das Ilhas Faroé, de Malta, do Punjab e de Mentese também saíram de lá, e essas terras voltaram aos donos históricos.
+- O centro religioso sunita de Córdoba foi para Kairouan e o católico de Santiago para Touraine. As duas religiões começam com +10 de autoridade moral por 100 anos.
+- A França controlada pela IA começa em trégua com os dragões da Ibéria, renovada durante a campanha.
+- Ferragut foi para a corte de Fez, e os vampiros Guaxa e Arnald para a corte de Toulouse.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
