@@ -1,5 +1,62 @@
 # Changelog
 
+## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
+
+- Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
+- Nova decisão Invite Diplomat to Court: 15 de prestígio mais o mesmo ouro do Noble.
+- Promote Commander, Holy Man, Holy Woman, Noble e Diplomat: quem chega tem educação da área no nível 2 ou maior e dois traços úteis.
+- Custos: Commander 15 de prestígio (era 25) e o mesmo ouro; Holy Man e Holy Woman 10 de ouro e 15 de piedade (eram 25 de piedade); Noble passa a custar também 15 de prestígio.
+- Todos os contratados por essas decisões, inclusive a débutante, vêm sempre com Content e Trusting, sem Ambitious nem Paranoid.
+- Nova decisão Invite Spy to Court, no mesmo molde e custo da Diplomat, com 3 pontos extras de Intrigue para compensar Content e Trusting.
+- Necrontyr: a região do Mali vira zona morta desde 769 e em todas as datas. São 8 lordes mortos-vivos imortais, um por ducado, sem condes, todos com claim no império. Os 25 condados são undead_revenant e the_damned. Império, reinos, ducados e condados têm nomes novos.
+- Mortos-vivos no history só em Necrontyr: Puri, Trinkitat, Bryansk, Ravenna, Bjarmia e vizinhos voltam aos donos do CleanSlate.
+- Enquanto ninguém tiver o império de Necrontyr, os lordes da IA não declaram guerra a vivos nem espalham praga por conta própria. Quem for rei com 15 dos 25 condados recebe o império.
+- Herdeiro vivo de um governante morto-vivo da religião Damned também se torna morto-vivo.
+- Yuari e Dyamare deixam de ser vassalos de Songhay no history.
+- Lichdom, etapa 1: novo traço Lich e novo governo Lichdom, jogável, para mortos-vivos conscientes. Usa as construções, os impostos e o conselho normais; leis custam Mana. A Undead Horde continua como era.
+- Os 8 lordes de Necrontyr agora são liches e podem ser escolhidos no começo do jogo. A trava da IA reconhece liches.
+- O traço Lich aparece no Ruler Designer sem custo. No início do jogo o personagem recebe a religião Damned, a cultura morta-viva e o governo Lichdom.
+- Nova decisão Raise Crypt Heir: 250 de Mana e 50 de ouro por um herdeiro lich da mesma dinastia, um por vez, com 20 anos entre um e outro. Ele vem como Veteran Wizard e Necromancer.
+- Os 8 lordes são Arcane Master e Necromancer (eram Tough Soldier). Lich dá 3 de Mana por mês, e Necromancer passa a dar 1 (antes tirava 1), para todos os necromantes.
+- Família gerada no começo do jogo: a esposa de um lich também é lich, e ele não recebe filhos vivos.
+- Lich: +8 Learning, +5 Intrigue, +20 de combate pessoal e -75 de opinião de outras religiões.
+- Lichdom, etapa 2: Ritual of Lichdom, para necromantes com Learning 18 (1.000 de Mana e 500 de ouro; 60% lich, 25% ferido, 15% morte).
+- Egito Kemetic: Ramesses independente com os ducados de Alexandria e Cairo (8 condados Kemetic e Old Egyptian) em todas as datas de início. Os três vassalos vivos têm linhagens próprias até o fim do jogo.
+- Vlad Draculesti independente em todas as datas de início, com Transilvânia e Muntênia (7 condados Vlach), governo Blood Court e três condes vampiros. Severin volta à linhagem original.
+- Vlad nasce no ano 1 e tem Arcane Master, Skilled Tactician, Prodigy e Powerful.
+- Conteúdo próprio do Vlad e da Casa de Drácula: Forest of the Impaled, linhagem House of Dracula, Castelo de Bran em 3 etapas, caminho em 3 passos até o Nocturne Imperium e Brides of Dracula.
+- Textos de Lichdom, Eternal Dynasty e Vampiros refeitos: explicam requisitos, efeitos e o próximo passo de cada caminho, com cores.
+- Vampiros ficam mais fortes com a idade, em 5 níveis: Fledgling (menos de 50 anos), Blooded (50), Elder (100), Ancient (150) e Primordial (250). O traço troca sozinho uma vez por ano e fica escondido se o vampiro é secreto.
+- Corrigido: a fome dos vampiros pulava do nível 0 direto para o 2.
+- Ramesses e Vlad aparecem na tela de todas as datas. O reino do Egito tem sede em El-Malhalla em 867 e 936, no lugar do Cairo.
+- Eternal Dynasty: novo governo jogável para múmias. +15% de renda, construção 15% mais barata e rápida, +25% de guarnição, +5 de opinião dos vassalos, +2 de Piety por mês e -15% de tropas.
+- Embalm Successor: por 250 de Piety e 150 de ouro, a cada 5 anos, um Kemetic adulto pode virar múmia (75%; 25% morre) e entrar na dinastia como filho. Máximo de 4 filhos múmia; se o alvo recusar, o custo volta.
+- Bênçãos de Rá, Osíris, Anúbis e Thoth: 200 de Piety, 10 anos, uma por vez.
+- Awaken the Ushabti: por 100 de Piety, a cada 5 anos, o faraó atacado ergue uma guarda de pedra na capital (4.000 para duque, 6.500 para rei, 9.000 para imperador). Some na paz.
+- Pharaoh's Pyramid: obra pessoal do faraó em 4 etapas (500, 1.000, 2.000 e 3.500 de ouro, com Piety a partir da segunda; 18 anos de obra), com bônus permanente crescente. Completa, o Embalm passa a ter 90% de chance.
+- Maldições da Tumba: quem toma ou saqueia um assentamento de um faraó tem 35% de chance de sofrer uma de 4 maldições por 5 anos. O faraó atacado pode usar Curse the Invader (200 de Piety), e a vítima encerra a maldição com Return the Grave Goods (200 de ouro e 100 de prestígio).
+- Corrigida a dinastia de Ramesses, que era a de uma casa indiana.
+- Cultura Old Egyptian com lista nova de nomes: 153 masculinos e 81 femininos, todos do Egito antigo.
+- Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos). Raise Undead deixa de aparecer para liches.
+- Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.
+- Egito de Ramesses: começa também com o ducado de Damietta, em todas as datas (Tinnis fica com a linhagem de Meritneith).
+- Reis do Egito: têm o ducado de Aswan como sede em todas as datas; em 769, Yazid também tem o ducado da Cirenaica como vassalo.
+- Ramesses: Prodigy e Powerful, conselho completo de cinco múmias com educação máxima e a rainha Nefertari, múmia de outra dinastia, com Midas Touched, Prodigy e Powerful.
+- Egípcios antigos gerados pelo jogo têm casas egípcias; antes saía "Smith".
+- Religiões kemetic podem entrar na sociedade Hermética.
+- Necrontyr: cada lorde começa com claims em todos os ducados e condados dos outros sete.
+- Tropas revenant: ataque 0,75/3/1,5 (era 0,1/1/0,1), defesa 1,5/2/1 (era 1/1/0) e moral 40 (era 100). Vale também para as hordas de zumbis.
+- Raise Champion: o campeão vem sempre com Organizer, que anula os 20% de lentidão do traço Revenant.
+- Vampiros: Mircea virou guerreiro, Ruxandra pura intriga; as três noivas e a esposa inicial de Vlad vêm com educação máxima, traços congênitos e virtudes.
+- Ícones próprios para as 26 decisões de kemetics, mortos-vivos e Vlad, e ícone novo da Blood Court.
+- Terras de Vlad (Transilvânia e Muntênia), em todas as datas: tecnologia acima dos vizinhos, inclusive a Bulgária, e abaixo de Constantinopla; muralhas, fortaleza e quartéis já construídos nos sete condados.
+- Mapa: voltam a aparecer os brasões de condado, ducado, reino e império das religiões do Mythological (kemetic, atenist, satanist, the damned, draconic, jotnar e druidic).
+- Duelos: chances do Less Random Deadly Duels (Dragatus), em que quem é muito superior não morre por azar, e counters entre criaturas: Monster Hunter contra monstros (+60) e deuses de outra fé (+40), God/Demi-god contra mortos-vivos e demônios (+25), Lich contra vampiros e zumbis (+30), Zealous com 500 de piedade contra Lich, zumbi e demônio (+25) e Dragonborn contra dragões (+30). O Monster Hunter passa de 100 para 40 de combate pessoal.
+- Monster Hunter: gigantes, liches e outras criaturas não recebem mais o traço em eventos; antes ele apagava o traço da criatura.
+- Traços: revisão geral dos textos do Mythological e dos traços da comunidade, com o que cada um faz, como conseguir ou evoluir, herança e riscos. O nível 9 de Control dos lobisomens passa a se chamar New Moon.
+- Tabaristan em 769: independente, com Gurgan e governado por Gilgamesh, um gigante zoroastriano de 16 anos da linhagem própria Nephilim Descendant, casado com Azarmidokht, e com 15 anos de trégua com os Abássidas.
+- Cabeça da Medusa: o bônus de moral cai de 30% para 10%.
+
 ## Volta das datas originais (20/12/2026)
 
 - Removido o bookmark The Age of Monsters (1000.1.1). Naquela data, muitos condados tinham como dono um personagem já morto, e o jogo trocava o governante ao abrir.

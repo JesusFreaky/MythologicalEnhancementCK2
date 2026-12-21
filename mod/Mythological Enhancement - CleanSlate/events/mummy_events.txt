@@ -126,7 +126,7 @@ province_event = {
 		set_global_flag = ramesses_reborn
 		create_character = {
 			random_traits = no
-			dynasty = 1043002
+			dynasty = 1049002
 			name = "Ramesses"
 			culture = old_egyptian
 			religion = kemetic_pagan
@@ -311,5 +311,364 @@ character_event = {
 	option = {
 		name ="EVTOPTA_MUMMY.5"
 		give_nickname = nick_ozymandias
+	}
+}
+
+# Mumia com terras sempre usa o governo Eternal Dynasty
+character_event = {
+	id = MUMMY.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		trait = mummy
+		is_landed = yes
+		is_patrician = no
+		mercenary = no
+		holy_order = no
+		NOT = { government = eternal_dynasty_government }
+	}
+
+	immediate = {
+		set_government_type = eternal_dynasty_government
+	}
+}
+
+# Embalsamar: o alvo recebe a oferta (FROMFROM e o farao)
+letter_event = {
+	id = MUMMY.10
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.10
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.10
+		custom_tooltip = { text = embalm_accept_tt }
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.2
+				NOT = { opinion = { who = FROMFROM value = 0 } }
+			}
+			modifier = {
+				factor = 2
+				opinion = { who = FROMFROM value = 50 }
+			}
+			modifier = {
+				factor = 2
+				OR = { trait = ambitious trait = zealous trait = brave }
+			}
+			modifier = {
+				factor = 0.4
+				trait = craven
+			}
+		}
+		hidden_tooltip = {
+			random_list = {
+				75 = {
+					modifier = {
+						factor = 3 # 90% com a Piramide completa
+						FROMFROM = { has_character_modifier = pharaoh_pyramid_4 }
+					}
+					FROMFROM = { letter_event = { id = MUMMY.11 days = 14 } }
+				}
+				25 = { FROMFROM = { letter_event = { id = MUMMY.12 days = 14 } } }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_MUMMY.10
+		ai_chance = { factor = 2 }
+		hidden_tooltip = {
+			FROMFROM = { letter_event = { id = MUMMY.13 days = 7 } }
+		}
+	}
+}
+
+# Embalsamar: sucesso (ROOT e o farao, FROM e o alvo)
+letter_event = {
+	id = MUMMY.11
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.11
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.11
+		custom_tooltip = { text = embalm_success_tt }
+		hidden_tooltip = {
+			FROM = {
+				opinion = { modifier = opinion_embalmed who = ROOT years = 700 }
+				# Conjuge vira mumia, mas nao filho
+				if = {
+					limit = {
+						NOR = {
+							is_married = ROOT
+							is_consort = ROOT
+						}
+					}
+					if = {
+						limit = { NOT = { dynasty = ROOT } }
+						dynasty = ROOT
+					}
+					if = {
+						limit = { NOT = { is_child_of = ROOT } }
+						if = {
+							limit = { ROOT = { is_female = yes } }
+							set_mother = ROOT
+							set_real_father = 0
+							set_father = 0
+						}
+						else = {
+							set_father = ROOT
+							set_real_father = ROOT
+							set_mother = 0
+						}
+					}
+				}
+				become_mummy_effect = yes
+				recalc_succession = yes
+			}
+			recalc_succession = yes
+		}
+	}
+}
+
+# Embalsamar: falha
+letter_event = {
+	id = MUMMY.12
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.12
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.12
+		FROM = { death = { death_reason = death_accident } }
+	}
+}
+
+# Embalsamar: recusa, devolve o custo
+letter_event = {
+	id = MUMMY.13
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.13
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.13
+		piety = 250
+		wealth = 150
+		hidden_tooltip = { clr_character_flag = embalmed_recently }
+	}
+}
+
+# Piramide do Farao: fim de cada etapa
+character_event = {
+	id = MUMMY.21
+	title = EVTNAME_MUMMY.21
+	desc = EVTDESC_MUMMY.21
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.21
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+		}
+		add_character_modifier = { name = pharaoh_pyramid_1 duration = -1 }
+	}
+}
+
+character_event = {
+	id = MUMMY.22
+	title = EVTNAME_MUMMY.22
+	desc = EVTDESC_MUMMY.22
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.22
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+			remove_character_modifier = pharaoh_pyramid_1
+		}
+		add_character_modifier = { name = pharaoh_pyramid_2 duration = -1 }
+	}
+}
+
+character_event = {
+	id = MUMMY.23
+	title = EVTNAME_MUMMY.23
+	desc = EVTDESC_MUMMY.23
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.23
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+			remove_character_modifier = pharaoh_pyramid_2
+		}
+		add_character_modifier = { name = pharaoh_pyramid_3 duration = -1 }
+	}
+}
+
+character_event = {
+	id = MUMMY.24
+	title = EVTNAME_MUMMY.24
+	desc = EVTDESC_MUMMY.24
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.24
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+			remove_character_modifier = pharaoh_pyramid_3
+		}
+		add_character_modifier = { name = pharaoh_pyramid_4 duration = -1 }
+	}
+}
+
+
+# Maldicao da Tumba
+# Tomou um assentamento do farao em guerra (ROOT e o vencedor, FROM o titulo)
+character_event = {
+	id = MUMMY.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		can_be_tomb_cursed_trigger = yes
+		FROM = {
+			holder_scope = {
+				OR = {
+					AND = { trait = mummy government = eternal_dynasty_government war_with = ROOT }
+					top_liege = { trait = mummy government = eternal_dynasty_government war_with = ROOT }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 35
+			tomb_curse_effect = yes
+		}
+	}
+}
+
+# Saqueou e queimou um assentamento do farao
+character_event = {
+	id = MUMMY.31
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		can_be_tomb_cursed_trigger = yes
+		FROM = {
+			holder_scope = {
+				OR = {
+					AND = { trait = mummy government = eternal_dynasty_government }
+					top_liege = { trait = mummy government = eternal_dynasty_government }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 35
+			tomb_curse_effect = yes
+		}
+	}
+}
+
+character_event = {
+	id = MUMMY.32
+	title = EVTNAME_MUMMY.32
+	desc = EVTDESC_MUMMY.32
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.32
+		add_character_modifier = { name = tomb_curse_locusts duration = 1825 }
+	}
+}
+
+character_event = {
+	id = MUMMY.33
+	title = EVTNAME_MUMMY.33
+	desc = EVTDESC_MUMMY.33
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.33
+		add_character_modifier = { name = tomb_curse_sleepless duration = 1825 }
+	}
+}
+
+character_event = {
+	id = MUMMY.34
+	title = EVTNAME_MUMMY.34
+	desc = EVTDESC_MUMMY.34
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.34
+		add_character_modifier = { name = tomb_curse_sands duration = 1825 }
+	}
+}
+
+character_event = {
+	id = MUMMY.35
+	title = EVTNAME_MUMMY.35
+	desc = EVTDESC_MUMMY.35
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.35
+		add_character_modifier = { name = tomb_curse_barren_house duration = 1825 }
 	}
 }

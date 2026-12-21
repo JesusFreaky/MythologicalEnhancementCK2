@@ -1,0 +1,31 @@
+namespace = TABARISTAN
+# Mythological Enhancement: Tabaristan zoroastriano em 769
+
+# TABARISTAN.1 - Tregua inicial de 15 anos com o Imperio Abassida
+character_event = {
+	id = TABARISTAN.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268589
+		independent = yes
+		NOT = { year = 770 }
+		NOT = { has_character_flag = abbasid_truce_given }
+	}
+
+	immediate = {
+		set_character_flag = abbasid_truce_given
+		e_arabia = {
+			holder_scope = {
+				if = {
+					limit = { NOT = { character = ROOT } }
+					set_truce = { who = ROOT years = 15 }
+					ROOT = {
+						set_truce = { who = PREV years = 15 }
+					}
+				}
+			}
+		}
+	}
+}

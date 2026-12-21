@@ -4,11 +4,16 @@ on_startup = {
 		MESUC.1			# Primogeniture instead of gavelkind
 		MYTH.56			# Update Virtues/Vices
 		VAMPIRE.155		# Assign missing blood court titles
+		VAMPIRE.207		# Vampire age traits
+		VLAD.1			# House of Dracula
+		TABARISTAN.1	# Tregua com os Abassidas em 769
 		SPECIES.12		# Set Djinn natural magic
 		#ZOMBIE.10		# Zombie corpse gain control event
 		DRAGON.169		# Recalculate draconic tribute succession effect
 		SPECIES.15		# Set bloodlines for gods
 		ZOMBIE.37		# Force zombies to use zombie government
+		ZOMBIE.43		# Lich rulers use Lichdom
+		MUMMY.6			# Mummy rulers use Eternal Dynasty
 		WEREWOLF.106	# Refresh flags read by decisions (players only)
 	}
 }
@@ -26,7 +31,10 @@ on_yearly_pulse = {
 		ZOMBIE.22		# Living culture returns
 		ZOMBIE.24		# Living religion returns
 		ZOMBIE.26		# Undead religious county conversion
+		ZOMBIE.42		# Heirs of undead lords rise as undead
 		ZOMBIE.37		# Force zombie government
+		ZOMBIE.43		# Lich rulers use Lichdom
+		MUMMY.6			# Mummy rulers use Eternal Dynasty
 		MUMMY.5			# Ramesis reborn
 		MYTH.34 		# Force Zeus to use seduction
 		SPECIES.4		# Species-based infertility
@@ -42,6 +50,7 @@ on_yearly_pulse = {
 		MONSTER.20		# Chance for province modifiers for known monsters.
 		#MONSTER.25		# Remove inappropriate province modifiers
 		VAMPIRE.155		# Assign missing blood court titles
+		VAMPIRE.207		# Vampire age traits
 		DRAGON.150		# Add dragon rivals
 		GIANT.1			# Handle giant size
 		SPECIES.12		# Set Djinn natural magic
@@ -312,6 +321,14 @@ on_siege_over_winner = {
 	events = {
 		MONSTER.3		# Monster hunters take county capital
 		ZOMBIE.16		# Undead take county capital
+		MUMMY.30		# Tomb Curse on whoever takes a Pharaoh's holding
+	}
+}
+
+# ROOT is the owner of the looting unit, FROM is the looted holding title
+on_loot_settlement = {
+	events = {
+		MUMMY.31		# Tomb Curse on whoever loots a Pharaoh's holding
 	}
 }
 
@@ -328,6 +345,8 @@ on_chronicle_owner_change = {
 	events = {
 		WEREWOLF.95		# Set initial werewolf control
 		MYTHMORE.39		# Fix Ruler Designer Immortality
+		ZOMBIE.43		# Lich rulers use Lichdom
+		MUMMY.6			# Mummy rulers use Eternal Dynasty
 		SPECIES.14		# With Holy Fury, replace Blood of the Gods
 	}
 }
@@ -344,6 +363,8 @@ on_chronicle_start = {
 		SPECIES.11		# Set subrace on eligable giants
 		MYTHMORE.39		# Fix Ruler Designer Immortality
 		ZOMBIE.37		# Force zombies to be Fuedal
+		ZOMBIE.43		# Lich rulers use Lichdom
+		MUMMY.6			# Mummy rulers use Eternal Dynasty
 		SPECIES.14		# With Holy Fury, replace Blood of the Gods
 		SPECIES.15		# Set bloodlines for gods
 		MYTHMORE.61		# Set up eternal flames

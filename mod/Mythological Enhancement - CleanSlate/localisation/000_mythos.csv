@@ -288,7 +288,7 @@ targetted_borrow_from_bank_desc;Borrow from this character's bank;;;;;;;;;;;;;;
 tt_bank_has_money;Bank is not out of money;;;;;;;;;;;;;;
 tt_contact_selected_banker;Contact the banker;;;;;;;;;;;;;;
 raise_undead;Raise Undead;;;;;;;;;;;;;;
-raise_undead_desc;Resurrect someone as a [Root.GetRevenantTerm] to serve you.;;;;;;;;;;;;;;
+raise_undead_desc;Resurrect someone as a [Root.GetRevenantTerm] commander bound to §Gobey§! you.\nA §YLich§! uses §YRaise Champion§! instead.;;;;;;;;;;;;;;
 control_undead;Control Undead;;;;;;;;;;;;;;
 control_undead_desc;Attempt to take control of this undead creature, forcing it into obedience;;;;;;;;;;;;;;
 tt_not_already_controlled;[Root.GetBestName] is not already under someone's control;;;;;;;;;;;;;;
@@ -424,7 +424,7 @@ medical_supplies_desc;This character has a stash of emergency medical supplied t
 philosopher_stone;The Philosopher's Stone;;;;;;;;;;;;;x;
 philosopher_stone_desc;This character has found the legendary Philosopher's Stone. Not only does the substance facilitate transmutation, but it extends the life of its holder greatly.;;;;;;;;;;;;;x;
 philosopher_stone_trait;The Philosopher's Stone;;;;;;;;;;;;;x;
-philosopher_stone_trait_desc;This character has found the legendary Philosopher's Stonegranting eternal life;;;;;;;;;;;;;x;
+philosopher_stone_trait_desc;Holds the legendary Philosopher's Stone, and so §Gnever ages§!.\n§RIf the Stone passes to someone else, this gift goes with it.§!;;;;;;;;;;;;;x;
 eternal_torch;Eternal Torch;;;;;;;;;;;;;;
 eternal_torch_desc;A torch holding fire from one of the Eternal Flames;;;;;;;;;;;;;;
 holy_coin;Holy Coin;;;;;;;;;;;;;;
@@ -970,13 +970,13 @@ tooltip_druidic_battle_trance_cooldown;Has NOT recently enhanced their mobility;
 tooltip_druidic_mobility;Augment you mobility for a limited amount of time;;;;;;;;;;;;;;
 druidic_mobility;Enhanced Mobility;;;;;;;;;;;;;;
 draconic_leader;Flame Warrior;;;;;;;;;;;;;;
-draconic_leader_desc;This character is used to leading powerful dragons into combat;;;;;;;;;;;;;;
+draconic_leader_desc;Leads powerful dragons into battle.\n§YHow:§! learned in the warrior lodge of the faith. Works when leading troops.;;;;;;;;;;;;;;
 kemetic_leader;Desert Sword;;;;;;;;;;;;;;
-kemetic_leader_desc;This character is used to fighting in flood plains of great rivers;;;;;;;;;;;;;;
+kemetic_leader_desc;Fights best on the flood plains and deserts of great rivers.\n§YHow:§! learned in the warrior lodge of the faith. Works when leading troops.;;;;;;;;;;;;;;
 druidic_leader;Wood Walker;;;;;;;;;;;;;;
-druidic_leader_desc;This character is used to fighting in light woodlands;;;;;;;;;;;;;;
+druidic_leader_desc;Moves quickly through light woodlands.\n§YHow:§! learned in the warrior lodge of the faith. Works when leading troops.;;;;;;;;;;;;;;
 jotnar_leader;Rimebreaker;;;;;;;;;;;;;;
-jotnar_leader_desc;This character is used to leading fierce giants and berserkers in the mountains;;;;;;;;;;;;;;
+jotnar_leader_desc;Leads giants and berserkers through the mountains.\n§YHow:§! learned in the warrior lodge of the faith. Works when leading troops.;;;;;;;;;;;;;;
 tt_no_other_special_troop;No other building produces special troops;;;;;;;;;;;;;;
 ca_vampire_citadel_1;Citadel;;;;;;;;;;;;;x;
 ca_vampire_citadel_1_desc;The citadel is the highest and strongest part of the castle system, a worthy place for the vampire aristocracy to live in.;;;;;;;;;;;;;x;
@@ -3142,3 +3142,335 @@ gluttony_demon_tt;The demon stays for 10 years and ruins the prosperity of your 
 wrath_demon_tt;The demon stays for 10 years and may kill a member of your court every year. Your spouse and close family are safe.;;;;;;;;;;;;;x
 greed_demon_tt;The demon stays for 10 years and steals a tenth of your gold every year.;;;;;;;;;;;;;x
 fewer_than_3_lifestyle_traits_tt;Has room for another lifestyle trait (the limit is 3, and a student of magic keeps the last place for the magic path);;;;;;;;;;;;;x
+employ_diplomat;Invite Diplomat to Court;;;;;;;;;;;;;x
+employ_diplomat_desc;Invite a well-spoken envoy to court, to aid with matters of diplomacy.;;;;;;;;;;;;;x
+employ_spy;Invite Spy to Court;;;;;;;;;;;;;x
+employ_spy_desc;Invite a discreet informant to court, to aid with matters of intrigue.;;;;;;;;;;;;;x
+# Necrontyr
+e_mali;Necrontyr;;;;;;;;;;;;;x
+e_mali_adj;Necrontyri;;;;;;;;;;;;;x
+k_ghana;Khemrath;;;;;;;;;;;;;x
+k_ghana_adj;Khemrathi;;;;;;;;;;;;;x
+k_mali;Malakhar;;;;;;;;;;;;;x
+k_mali_adj;Malakhari;;;;;;;;;;;;;x
+k_songhay;Songharoth;;;;;;;;;;;;;x
+k_songhay_adj;Songharothi;;;;;;;;;;;;;x
+necrontyr_lord;Lord of Necrontyr;;;;;;;;;;;;;x
+necrontyr_lord_desc;One of the eight deathless lords who divide the dead land of Necrontyr between them.;;;;;;;;;;;;;x
+d_ghana;Khemmor;;;;;;;;;;;;;x
+d_ghana_adj;Khemmori;;;;;;;;;;;;;x
+PROV1695;Djennath;;;;;;;;;;;;;x
+c_djenne;Djennath;;;;;;;;;;;;;x
+c_djenne_adj;Djennathi;;;;;;;;;;;;;x
+PROV1698;Vagadur;;;;;;;;;;;;;x
+c_wagadu;Vagadur;;;;;;;;;;;;;x
+c_wagadu_adj;Vagaduri;;;;;;;;;;;;;x
+PROV1696;Memnath;;;;;;;;;;;;;x
+c_mema;Memnath;;;;;;;;;;;;;x
+c_mema_adj;Memnathi;;;;;;;;;;;;;x
+PROV1697;Sossuth;;;;;;;;;;;;;x
+c_soso;Sossuth;;;;;;;;;;;;;x
+c_soso_adj;Sossuthi;;;;;;;;;;;;;x
+d_tagant;Taghul;;;;;;;;;;;;;x
+d_tagant_adj;Taghulic;;;;;;;;;;;;;x
+PROV1691;Audaghast;;;;;;;;;;;;;x
+c_aoudaghost;Audaghast;;;;;;;;;;;;;x
+c_aoudaghost_adj;Audaghasti;;;;;;;;;;;;;x
+PROV1690;Taghandur;;;;;;;;;;;;;x
+c_tagant;Taghandur;;;;;;;;;;;;;x
+c_tagant_adj;Taghanduri;;;;;;;;;;;;;x
+d_timbuktu;Thimbarak;;;;;;;;;;;;;x
+d_timbuktu_adj;Thimbaraki;;;;;;;;;;;;;x
+PROV1693;Arakhuan;;;;;;;;;;;;;x
+c_araouane;Arakhuan;;;;;;;;;;;;;x
+c_araouane_adj;Arakhuani;;;;;;;;;;;;;x
+PROV1692;Valathar;;;;;;;;;;;;;x
+c_oualata;Valathar;;;;;;;;;;;;;x
+c_oualata_adj;Valathari;;;;;;;;;;;;;x
+PROV1694;Thimbukhar;;;;;;;;;;;;;x
+c_timbuktu;Thimbukhar;;;;;;;;;;;;;x
+c_timbuktu_adj;Thimbukhari;;;;;;;;;;;;;x
+d_manding;Mandrakh;;;;;;;;;;;;;x
+d_manding_adj;Mandrakhi;;;;;;;;;;;;;x
+PROV1703;Burakh;;;;;;;;;;;;;x
+c_bure;Burakh;;;;;;;;;;;;;x
+c_bure_adj;Burakhi;;;;;;;;;;;;;x
+PROV1704;Dodraghul;;;;;;;;;;;;;x
+c_dodugu;Dodraghul;;;;;;;;;;;;;x
+c_dodugu_adj;Dodraghuli;;;;;;;;;;;;;x
+PROV1702;Khirith;;;;;;;;;;;;;x
+c_kiri;Khirith;;;;;;;;;;;;;x
+c_kiri_adj;Khirithi;;;;;;;;;;;;;x
+PROV1705;Nihanakh;;;;;;;;;;;;;x
+c_niani;Nihanakh;;;;;;;;;;;;;x
+c_niani_adj;Nihanakhi;;;;;;;;;;;;;x
+d_bambuk;Bhambrul;;;;;;;;;;;;;x
+d_bambuk_adj;Bhambruli;;;;;;;;;;;;;x
+PROV1701;Bambukhar;;;;;;;;;;;;;x
+c_bambuk;Bambukhar;;;;;;;;;;;;;x
+c_bambuk_adj;Bambukhari;;;;;;;;;;;;;x
+PROV1699;Diaphuneth;;;;;;;;;;;;;x
+c_diafunu;Diaphuneth;;;;;;;;;;;;;x
+c_diafunu_adj;Diaphunethi;;;;;;;;;;;;;x
+PROV1700;Khantorak;;;;;;;;;;;;;x
+c_kantor;Khantorak;;;;;;;;;;;;;x
+c_kantor_adj;Khantoraki;;;;;;;;;;;;;x
+d_yatenga;Yathengar;;;;;;;;;;;;;x
+d_yatenga_adj;Yathengari;;;;;;;;;;;;;x
+PROV1706;Bodhulass;;;;;;;;;;;;;x
+c_bobo_dyulasso;Bodhulass;;;;;;;;;;;;;x
+c_bobo_dyulasso_adj;Bodhulassi;;;;;;;;;;;;;x
+PROV1707;Ughadur;;;;;;;;;;;;;x
+c_wagadougou;Ughadur;;;;;;;;;;;;;x
+c_wagadougou_adj;Ughaduri;;;;;;;;;;;;;x
+PROV1708;Yathenkar;;;;;;;;;;;;;x
+c_yatenga;Yathenkar;;;;;;;;;;;;;x
+c_yatenga_adj;Yathenkari;;;;;;;;;;;;;x
+d_gurma;Ghurmoth;;;;;;;;;;;;;x
+d_gurma_adj;Ghurmothi;;;;;;;;;;;;;x
+PROV1713;Dendrakh;;;;;;;;;;;;;x
+c_dendi;Dendrakh;;;;;;;;;;;;;x
+c_dendi_adj;Dendrakhi;;;;;;;;;;;;;x
+PROV1714;Gurmakhar;;;;;;;;;;;;;x
+c_gurma;Gurmakhar;;;;;;;;;;;;;x
+c_gurma_adj;Gurmakhari;;;;;;;;;;;;;x
+d_songhay;Songhaal;;;;;;;;;;;;;x
+d_songhay_adj;Songhaali;;;;;;;;;;;;;x
+PROV1711;Ghaoth;;;;;;;;;;;;;x
+c_gao;Ghaoth;;;;;;;;;;;;;x
+c_gao_adj;Ghaothi;;;;;;;;;;;;;x
+PROV1709;Khurumbal;;;;;;;;;;;;;x
+c_kurumba;Khurumbal;;;;;;;;;;;;;x
+c_kurumba_adj;Khurumbali;;;;;;;;;;;;;x
+PROV1712;Songhural;;;;;;;;;;;;;x
+c_songhay;Songhural;;;;;;;;;;;;;x
+c_songhay_adj;Songhurali;;;;;;;;;;;;;x
+PROV1710;Thadmekkar;;;;;;;;;;;;;x
+c_tadmekka;Thadmekkar;;;;;;;;;;;;;x
+c_tadmekka_adj;Thadmekkari;;;;;;;;;;;;;x
+lich;Lich;;;;;;;;;;;;;x
+lich_desc;A Lich §Gnever ages§!, but has §Rno natural children§!.\n§YHeirs:§! use §YRaise Crypt Heir§!.\n§YPower:§! spend §YMana§! on undead troops, Champions and corrupted counties.\n§YDuels:§! §G+30§! against vampires and zombies. §RWeak to hunters, gods and the devout.§!;;;;;;;;;;;;;x
+lichdom_government;Lichdom;;;;;;;;;;;;;x
+lichdom_government_desc;A realm ruled by a §YLich§!. It works like a feudal realm, but laws and dark arts cost §YMana§!.\n§YFirst:§! use §YRaise Crypt Heir§! to get an heir.\n§YThen:§! raise §YChampions§! and undead troops, and §YCorrupt§! your counties.;;;;;;;;;;;;;x
+gov_lichdom;Lichdom;;;;;;;;;;;;;x
+String_Lich_Lord;Lich Lord;;;;;;;;;;;;;x
+raise_crypt_heir;Raise Crypt Heir;;;;;;;;;;;;;x
+raise_crypt_heir_desc;Wake a worthy ancestor and bind them to your blood.\n§YThe only way for a Lich to have an heir.§! Needs §Yno living Lich child§!. Once every §Y20 years§!.;;;;;;;;;;;;;x
+raise_crypt_heir_tt;A §YLich§! of your dynasty rises as your §Gchild§!, already a §YVeteran Wizard§! and §YNecromancer§!.;;;;;;;;;;;;;x
+raise_crypt_heir_cooldown_tt;At least §Y20 years§! since the last Crypt Heir was raised;;;;;;;;;;;;;x
+lich_ritual;Ritual of Lichdom;;;;;;;;;;;;;x
+lich_ritual_desc;Pour your life into a phylactery and rise as a §YLich§!: §Gimmortal§! and stronger in magic.\n§YLast step§! of the path: mage education, Necromancer, Ritual.;;;;;;;;;;;;;x
+lich_ritual_tt;§G60%§!: you become a §YLich§!.\n§Y25%§!: it fails and you are §Rwounded§!.\n§R15%§!: you §Rdie§!.\nA Lich follows the §YDamned§! faith and has §Rno natural children§!.;;;;;;;;;;;;;x
+lich_ritual_success_tt;You become a §YLich§!. If you hold land, your realm becomes a §YLichdom§!.;;;;;;;;;;;;;x
+raise_the_dead;Raise the Dead;;;;;;;;;;;;;x
+raise_the_dead_desc;Call the buried of your capital back to service.\n§G1000§! undead rise at your §Ycapital§!. §GNo upkeep§!, §Rno reinforcement§!. Once every §Y3 years§!.;;;;;;;;;;;;;x
+raise_the_dead_cooldown_tt;At least §Y3 years§! since you last used Raise the Dead;;;;;;;;;;;;;x
+raise_dead_legion;Raise the Legion of the Dead;;;;;;;;;;;;;x
+raise_dead_legion_desc;Empty every grave within reach.\n§G3000§! undead rise at your §Ycapital§!. §GNo upkeep§!, §Rno reinforcement§!. Once every §Y6 years§!.;;;;;;;;;;;;;x
+raise_dead_legion_cooldown_tt;At least §Y6 years§! since you last raised the Legion;;;;;;;;;;;;;x
+raise_dead_champion;Raise Champion;;;;;;;;;;;;;x
+raise_dead_champion_desc;Wake a great warlord from the grave and bind them to command your armies.\nYou can keep up to §Y3§! Champions at a time.;;;;;;;;;;;;;x
+raise_dead_champion_tt;An undead commander with the §Gbest martial education§!, the §GOrganizer§! trait and one random §Ycommand trait§! joins your court, bound to §Gobey§! you.;;;;;;;;;;;;;x
+raise_dead_champion_limit_tt;You have fewer than §Y3§! raised Champions in your court;;;;;;;;;;;;;x
+corrupt_county;Corrupt County;;;;;;;;;;;;;x
+corrupt_county_desc;Drown this county in §YMana§!.\nIt takes §Gyour culture§! and the §YDamned§! faith at once. Only counties you §Yhold yourself§!. Once every §Y3 years§!.;;;;;;;;;;;;;x
+corrupt_county_cooldown_tt;At least §Y3 years§! since you last corrupted a county;;;;;;;;;;;;;x
+EVTNAME_ZOMBIE.44;The Ritual of Lichdom;;;;;;;;;;;;;x
+EVTDESC_ZOMBIE.45;Your heart stops, and nothing ends. The phylactery burns cold in your hands, and for the first time you hear how loud the living are.\n\n§YFirst step:§! use §YRaise Crypt Heir§! to secure an heir, because a Lich has §Rno natural children§!.;;;;;;;;;;;;;x
+EVTOPTA_ZOMBIE.45;Death was only a door.;;;;;;;;;;;;;x
+EVTDESC_ZOMBIE.46;The circle breaks. The phylactery cracks, and the power meant to hold your soul tears through your flesh instead. You live, but only just.\n\nYou can attempt the §YRitual of Lichdom§! again when you can pay its cost.;;;;;;;;;;;;;x
+EVTOPTA_ZOMBIE.46;I will not fail twice.;;;;;;;;;;;;;x
+EVTDESC_ZOMBIE.47;Your soul leaves your body as planned. The phylactery, however, stays empty.;;;;;;;;;;;;;x
+EVTOPTA_ZOMBIE.47;No... not like this...;;;;;;;;;;;;;x
+eternal_dynasty_government;Eternal Dynasty;;;;;;;;;;;;;x
+eternal_dynasty_government_desc;A realm ruled by a §YMummy§!. Rich, well built and loved by its living vassals, but with §Rfewer levies§!.\n§YFirst:§! use §YEmbalm Successor§! to get an heir.\n§YThen:§! keep a §YBlessing§! active and build the §YPyramid§!.;;;;;;;;;;;;;x
+gov_eternal_dynasty;Eternal Dynasty;;;;;;;;;;;;;x
+judgement_of_anubis_tactic;Judgement of Anubis Tactic;;;;;;;;;;;;;x
+opinion_embalmed;Granted Eternity;;;;;;;;;;;;;x
+embalm_successor;Embalm Successor;;;;;;;;;;;;;x
+embalm_successor_desc;Offer eternal life to a faithful adult §YKemetic§! of your court, family or vassals.\n§YThe only way for a Mummy to have heirs.§! Up to §Y4§! living Mummy children.;;;;;;;;;;;;;x
+embalm_successor_tt;They may accept or refuse.\nIf they accept: §G75%§! chance to rise as a §YMummy§! of your dynasty, §R25%§! chance to §Rdie§!. With a complete §YPyramid§!: §G90%§! and §R10%§!.\nIf they refuse, the cost is §Greturned§!.;;;;;;;;;;;;;x
+embalm_cooldown_tt;At least §Y5 years§! since your last embalming;;;;;;;;;;;;;x
+embalm_limit_tt;Fewer than §Y4§! living Mummy children;;;;;;;;;;;;;x
+embalm_accept_tt;§G75%§! chance to rise as a §YMummy§!, §R25%§! chance to §Rdie§!. If the Pharaoh has a complete §YPyramid§!: §G90%§! and §R10%§!.;;;;;;;;;;;;;x
+embalm_success_tt;They rise as a §YMummy§! and join your dynasty as your §Gchild§!. A spouse becomes a Mummy but stays your spouse.;;;;;;;;;;;;;x
+EVTNAME_MUMMY.10;The Rite of Embalming;;;;;;;;;;;;;x
+EVTDESC_MUMMY.10;[FromFrom.GetTitledFirstName] offers you what the old kings kept for themselves. You will be wrapped in linen and wake as a child of [FromFrom.GetHerHis] house. Not everyone wakes.\n\nA §YMummy§! §Gnever ages§!, but has §Rno natural children§!.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.10;Prepare the linen.;;;;;;;;;;;;;x
+EVTOPTB_MUMMY.10;I would rather keep my organs.;;;;;;;;;;;;;x
+EVTDESC_MUMMY.11;The linen moved on the seventieth day. [From.GetFirstName] sat up, asked for water, and then remembered not needing it. Your house has a new child.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.11;Welcome to eternity.;;;;;;;;;;;;;x
+EVTDESC_MUMMY.12;The priests did everything the scrolls ask. [From.GetFirstName] did not wake.\n\nThe rite §Rfailed§!. You can try again with someone else in §Y5 years§!.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.12;Seal the tomb.;;;;;;;;;;;;;x
+EVTDESC_MUMMY.13;[From.GetTitledFirstName] thanks you for the honour and prefers to die only once. The offerings were returned to your treasury.\n\nThe cost was §Greturned§!, and you can make another offer now.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.13;A short life, then.;;;;;;;;;;;;;x
+invoke_blessing_ra;Blessing of Ra;;;;;;;;;;;;;x
+invoke_blessing_ra_desc;Ask the Sun to stand over your armies. §YBest for war.§!\n§G+10%§! land morale and defense. Lasts §Y10 years§!, one blessing at a time.;;;;;;;;;;;;;x
+blessing_of_ra;Blessing of Ra;;;;;;;;;;;;;x
+blessing_of_ra_desc;Your soldiers hold the line under the Sun.\n§YOne blessing at a time.§! Invoking another one replaces this.;;;;;;;;;;;;;x
+invoke_blessing_osiris;Blessing of Osiris;;;;;;;;;;;;;x
+invoke_blessing_osiris_desc;Ask the lord of the harvest to heal the land. §YBest for recovery.§!\n§G+20%§! taxes, less revolt risk, removes devastation. Lasts §Y10 years§!, one blessing at a time.;;;;;;;;;;;;;x
+blessing_of_osiris;Blessing of Osiris;;;;;;;;;;;;;x
+blessing_of_osiris_desc;The land gives more and grumbles less.\n§YOne blessing at a time.§! Invoking another one replaces this.;;;;;;;;;;;;;x
+invoke_blessing_anubis;Blessing of Anubis;;;;;;;;;;;;;x
+invoke_blessing_anubis_desc;Ask the guardian of tombs for judgement. §YBest against the undead.§!\n§G+10%§! land morale, better health and a special battle tactic. Lasts §Y10 years§!, one blessing at a time.;;;;;;;;;;;;;x
+blessing_of_anubis;Blessing of Anubis;;;;;;;;;;;;;x
+blessing_of_anubis_desc;Your commanders can use the §YJudgement of Anubis§! tactic against §Yundead§! enemies.\n§YOne blessing at a time.§! Invoking another one replaces this.;;;;;;;;;;;;;x
+invoke_blessing_thoth;Blessing of Thoth;;;;;;;;;;;;;x
+invoke_blessing_thoth_desc;Ask the scribe of the gods for knowledge. §YBest for peace.§!\n§G+4§! Learning, §G+25%§! technology. Lasts §Y10 years§!, one blessing at a time.;;;;;;;;;;;;;x
+blessing_of_thoth;Blessing of Thoth;;;;;;;;;;;;;x
+blessing_of_thoth_desc;The archives of the old kings are open again.\n§YOne blessing at a time.§! Invoking another one replaces this.;;;;;;;;;;;;;x
+awaken_ushabti;Awaken the Ushabti;;;;;;;;;;;;;x
+awaken_ushabti_desc;The clay servants buried with you answer when called.\nOnly in §Ydefensive wars§!, as the main defender. Once every §Y5 years§!.;;;;;;;;;;;;;x
+awaken_ushabti_tt;Stone guards rise at your §Ycapital§!: §G2000§! for a count, §G4000§! for a duke, §G6500§! for a king, §G9000§! for an emperor.\nThey cost §Gno upkeep§!, do not reinforce, and §Rleave§! when you are at peace.;;;;;;;;;;;;;x
+awaken_ushabti_cooldown_tt;At least §Y5 years§! since the Ushabti last answered;;;;;;;;;;;;;x
+pyramid_under_construction;Pyramid under Construction;;;;;;;;;;;;;x
+pyramid_under_construction_desc;The bonus arrives when the stage is finished. The previous stage keeps working.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_1;Pharaoh's Pyramid: Foundation;;;;;;;;;;;;;x
+build_pharaoh_pyramid_1_desc;Mark the four corners by the stars.\n§YStage 1 of 4.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_1_tt;Ready in §Y3 years§!. Permanent bonus: §G+1§! monthly prestige, §G+5§! vassal opinion.;;;;;;;;;;;;;x
+pharaoh_pyramid_1;Pharaoh's Pyramid: Foundation;;;;;;;;;;;;;x
+pharaoh_pyramid_1_desc;The foundation is level and deep.\n§YStage 1 of 4.§! Next: §YRoyal Chamber§! (§R1000 gold, 200 piety§!, 4 years).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.21;Pharaoh's Pyramid: Foundation;;;;;;;;;;;;;x
+EVTDESC_MUMMY.21;The first course is level. The overseers swear a sheet of papyrus will not pass between the stones, and they have clearly tried.\n\n§YStage 1 of 4 is complete.§! The next one asks for §R1000 gold§! and §R200 piety§!.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.21;Keep building.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_2;Pharaoh's Pyramid: Royal Chamber;;;;;;;;;;;;;x
+build_pharaoh_pyramid_2_desc;Seal a chamber for the king who will never need it.\n§YStage 2 of 4.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_2_tt;Ready in §Y4 years§!. Permanent bonus, replacing the previous stage: §G+2§! monthly prestige, §G+1§! monthly piety, §G+5§! vassal opinion, §G+2§! Learning.;;;;;;;;;;;;;x
+pharaoh_pyramid_2;Pharaoh's Pyramid: Royal Chamber;;;;;;;;;;;;;x
+pharaoh_pyramid_2_desc;The Royal Chamber is sealed.\n§YStage 2 of 4.§! Next: §YWhite Casing§! (§R2000 gold, 400 piety§!, 5 years).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.22;Pharaoh's Pyramid: Royal Chamber;;;;;;;;;;;;;x
+EVTDESC_MUMMY.22;The chamber is finished and the stones above it hold. The priests now pray there every morning in your name.\n\n§YStage 2 of 4 is complete.§! The next one asks for §R2000 gold§! and §R400 piety§!.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.22;A room worthy of me.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_3;Pharaoh's Pyramid: White Casing;;;;;;;;;;;;;x
+build_pharaoh_pyramid_3_desc;Dress the monument in polished limestone.\n§YStage 3 of 4.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_3_tt;Ready in §Y5 years§!. Permanent bonus, replacing the previous stage: §G+3§! monthly prestige, §G+2§! monthly piety, §G+10§! vassal opinion, §G+2§! Learning, §G+1§! demesne size.;;;;;;;;;;;;;x
+pharaoh_pyramid_3;Pharaoh's Pyramid: White Casing;;;;;;;;;;;;;x
+pharaoh_pyramid_3_desc;The White Casing shines across the desert.\n§YStage 3 of 4.§! Next: §YGolden Capstone§! (§R3500 gold, 700 piety§!, 6 years).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.23;Pharaoh's Pyramid: White Casing;;;;;;;;;;;;;x
+EVTDESC_MUMMY.23;The casing is done. At noon the Pyramid is too bright to look at, and travellers steer by it.\n\n§YStage 3 of 4 is complete.§! The last one asks for §R3500 gold§! and §R700 piety§!.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.23;Let them stare.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_4;Pharaoh's Pyramid: Golden Capstone;;;;;;;;;;;;;x
+build_pharaoh_pyramid_4_desc;Set the gilded stone where the Sun touches first.\n§YStage 4 of 4.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_pharaoh_pyramid_4_tt;Ready in §Y6 years§!. Permanent bonus, replacing the previous stage: §G+5§! monthly prestige, §G+3§! monthly piety, §G+15§! vassal opinion, §G+4§! Learning, §G+2§! Stewardship, §G+10%§! land morale, §G+2§! demesne size. §YEmbalming§! succeeds §G90%§! of the time.;;;;;;;;;;;;;x
+pharaoh_pyramid_4;Pharaoh's Pyramid: Golden Capstone;;;;;;;;;;;;;x
+pharaoh_pyramid_4_desc;The Golden Capstone is in place.\n§YStage 4 of 4.§! The Pyramid is §Gcomplete§!, and §YEmbalming§! succeeds §G90%§! of the time.;;;;;;;;;;;;;x
+EVTNAME_MUMMY.24;Pharaoh's Pyramid: Golden Capstone;;;;;;;;;;;;;x
+EVTDESC_MUMMY.24;The capstone is in place. When the first light struck it, the whole city went silent. Your name will outlast the river.\n\n§YAll 4 stages are complete.§! From now on, §YEmbalming§! succeeds §G90%§! of the time.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.24;I will be here to see it.;;;;;;;;;;;;;x
+curse_the_invader;Curse the Invader;;;;;;;;;;;;;x
+curse_the_invader_desc;Speak the name of the one who marches on your tomb.\nOnly in §Ydefensive wars§!, as the main defender. Once every §Y5 years§!.;;;;;;;;;;;;;x
+curse_the_invader_tt;The main attacker suffers one random §YTomb Curse§! for §Y5 years§!: §RLocusts§! (taxes), §RSleepless§! (health), §RSands§! (army) or §RBarren House§! (fertility).;;;;;;;;;;;;;x
+curse_the_invader_target_tt;The leading attacker can be cursed: not §YKemetic§!, not a §YMummy§!, not already cursed, and did not return grave goods in the last §Y5 years§!;;;;;;;;;;;;;x
+curse_the_invader_cooldown_tt;At least §Y5 years§! since your last curse;;;;;;;;;;;;;x
+return_grave_goods;Return the Grave Goods;;;;;;;;;;;;;x
+return_grave_goods_desc;Send back what was taken from the tomb, with an apology and something extra.\nEnds a §YTomb Curse§! early. Otherwise it lasts 5 years.;;;;;;;;;;;;;x
+return_grave_goods_tt;§GLifts§! the Tomb Curse. You §Gcannot be cursed again§! for §Y5 years§!.;;;;;;;;;;;;;x
+tomb_curse_locusts;Curse of the Locusts;;;;;;;;;;;;;x
+tomb_curse_locusts_desc;The harvest feeds something else.\nLasts §R5 years§!. To end it now, use the decision §YReturn the Grave Goods§! (200 gold, 100 prestige).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.32;Curse of the Locusts;;;;;;;;;;;;;x
+EVTDESC_MUMMY.32;The granaries are full of wings. Every road out of your land carries the same news: the harvest is gone, and the locusts came from the direction of the tomb.\n\nA §YMummy§! has cursed you for §R5 years§!. The decision §YReturn the Grave Goods§! ends it early.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.32;Burn the fields.;;;;;;;;;;;;;x
+tomb_curse_sleepless;Curse of the Sleepless;;;;;;;;;;;;;x
+tomb_curse_sleepless_desc;Someone stands at the foot of the bed.\nLasts §R5 years§!. To end it now, use the decision §YReturn the Grave Goods§! (200 gold, 100 prestige).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.33;Curse of the Sleepless;;;;;;;;;;;;;x
+EVTDESC_MUMMY.33;Every night the same figure stands at the foot of your bed, wrapped in linen, asking for something in a language you do not speak. You are beginning to understand it.\n\nA §YMummy§! has cursed you for §R5 years§!. The decision §YReturn the Grave Goods§! ends it early.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.33;I need more candles.;;;;;;;;;;;;;x
+tomb_curse_sands;Curse of the Sands;;;;;;;;;;;;;x
+tomb_curse_sands_desc;Your soldiers are afraid of the desert.\nLasts §R5 years§!. To end it now, use the decision §YReturn the Grave Goods§! (200 gold, 100 prestige).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.34;Curse of the Sands;;;;;;;;;;;;;x
+EVTDESC_MUMMY.34;Your men find sand in the bread, in the wells and in their lungs. Those who touched the tomb are the first to desert, and they do not go home.\n\nA §YMummy§! has cursed you for §R5 years§!. The decision §YReturn the Grave Goods§! ends it early.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.34;Hold the line!;;;;;;;;;;;;;x
+tomb_curse_barren_house;Curse of the Barren House;;;;;;;;;;;;;x
+tomb_curse_barren_house_desc;The cradle stays empty.\nLasts §R5 years§!. To end it now, use the decision §YReturn the Grave Goods§! (200 gold, 100 prestige).;;;;;;;;;;;;;x
+EVTNAME_MUMMY.35;Curse of the Barren House;;;;;;;;;;;;;x
+EVTDESC_MUMMY.35;The midwives no longer look you in the eye. Somebody has carved a row of small coffins above your chamber door, and nobody saw who did it.\n\nA §YMummy§! has cursed you for §R5 years§!. The decision §YReturn the Grave Goods§! ends it early.;;;;;;;;;;;;;x
+EVTOPTA_MUMMY.35;Take that thing down!;;;;;;;;;;;;;x
+vampire_age_1;Fledgling Vampire;;;;;;;;;;;;;x
+vampire_age_1_desc;Death is still new to this vampire.\n§YVampire age 1 of 5.§! Next: §YBlooded§! at §G50§! years.;;;;;;;;;;;;;x
+vampire_age_2;Blooded Vampire;;;;;;;;;;;;;x
+vampire_age_2_desc;Decades of hunting have taught this vampire what [Root.GetSheHe] is.\n§YVampire age 2 of 5.§! Next: §YElder§! at §G100§! years.;;;;;;;;;;;;;x
+vampire_age_3;Elder Vampire;;;;;;;;;;;;;x
+vampire_age_3_desc;This vampire has outlived everyone who knew [Root.GetHerHim] as a mortal.\n§YVampire age 3 of 5.§! Next: §YAncient§! at §G150§! years.;;;;;;;;;;;;;x
+vampire_age_4;Ancient Vampire;;;;;;;;;;;;;x
+vampire_age_4_desc;Generations of mortals have turned to dust while this vampire watched.\n§YVampire age 4 of 5.§! Next: §YPrimordial§! at §G250§! years.;;;;;;;;;;;;;x
+vampire_age_5;Primordial Vampire;;;;;;;;;;;;;x
+vampire_age_5_desc;Even other vampires lower their voices when this one enters the room.\n§YVampire age 5 of 5.§!;;;;;;;;;;;;;x
+EVTDESC_VAMPIRE.208;I woke at dusk and the night felt different. The years have settled in my blood, and it has grown thicker and darker for them.\n\nYou reach a new and §Gstronger§! §Yvampire age§!.;;;;;;;;;;;;;x
+EVTOPTA_VAMPIRE.208;Time is on my side.;;;;;;;;;;;;;x
+BL_house_of_dracula;House of Dracula;;;;;;;;;;;;;x
+BL_house_of_dracula_desc;The blood of [Root.GetBestName] is given at night, and never taken back.\n§YTo join:§! be turned by a member. §RChildren do not inherit it.§!\n§YIndependent members§! can use the decisions of the House.;;;;;;;;;;;;;x
+bran_castle_under_construction;Bran Castle Under Construction;;;;;;;;;;;;;x
+bran_castle_under_construction_desc;The bonus arrives when the stage is finished. The previous stage keeps working.;;;;;;;;;;;;;x
+bran_castle_1;Bran Castle: Watchtower;;;;;;;;;;;;;x
+bran_castle_1_desc;A lone tower watches the mountain pass.\n§YStage 1 of 3.§! Next: §YExpand Bran Castle§! (§R900 gold, 200 prestige§!, 4 years).;;;;;;;;;;;;;x
+bran_castle_2;Bran Castle: Stronghold;;;;;;;;;;;;;x
+bran_castle_2_desc;High walls and hidden stairs guard the master of the house.\n§YStage 2 of 3.§! Next: §YComplete Bran Castle§! (§R2000 gold, 500 prestige§!, 5 years).;;;;;;;;;;;;;x
+bran_castle_3;Bran Castle;;;;;;;;;;;;;x
+bran_castle_3_desc;The greatest fortress of the Carpathians. Few guests are seen leaving it.\n§YStage 3 of 3.§! The castle is §Gcomplete§!.;;;;;;;;;;;;;x
+forest_of_the_impaled;Forest of the Impaled;;;;;;;;;;;;;x
+forest_of_the_impaled_desc;The soldiers have seen what waits for them along the road.\nRaised by an enemy lord of the §YHouse of Dracula§!. It fades §Gby itself§! after 2 years.;;;;;;;;;;;;;x
+crown_of_night;Crown of Night;;;;;;;;;;;;;x
+crown_of_night_desc;The old blood has accepted a king.\n§YLast step:§! found the §YNocturne Imperium§! with §G5000§! prestige instead of §R10000§!.;;;;;;;;;;;;;x
+opinion_forest_of_the_impaled;Raised a Forest of the Impaled;;;;;;;;;;;;;x
+build_bran_castle_1;Build Bran Castle;;;;;;;;;;;;;x
+build_bran_castle_1_desc;Raise a watchtower over the mountain pass.\n§YStage 1 of 3.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_bran_castle_2;Expand Bran Castle;;;;;;;;;;;;;x
+build_bran_castle_2_desc;Turn the tower into a stronghold.\n§YStage 2 of 3.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_bran_castle_3;Complete Bran Castle;;;;;;;;;;;;;x
+build_bran_castle_3_desc;Finish the greatest fortress of the Carpathians.\n§YStage 3 of 3.§! It cannot be captured, but §Ran heir must build their own§!.;;;;;;;;;;;;;x
+build_bran_castle_1_tt;Ready in §Y3 years§!. Permanent bonus: §G+15%§! garrison, §G+10%§! defense against plots, §G+1§! Intrigue.;;;;;;;;;;;;;x
+build_bran_castle_2_tt;Ready in §Y4 years§!. Permanent bonus, replacing the previous stage: §G+30%§! garrison, §G+20%§! defense against plots, §G+10%§! plot discovery, §G+2§! Intrigue.;;;;;;;;;;;;;x
+build_bran_castle_3_tt;Ready in §Y5 years§!. Permanent bonus, replacing the previous stage: §G+50%§! garrison, §G+30%§! defense against plots, §G+20%§! plot discovery, §G+4§! Intrigue, §G+1§! demesne size, §G+2§! monthly prestige.;;;;;;;;;;;;;x
+oath_of_the_night;Swear the Oath of the Night;;;;;;;;;;;;;x
+oath_of_the_night_desc;Swear that a throne of the night shall rise in Targoviste.\n§YStep 1 of 4§! towards the §YNocturne Imperium§!.\n§YNext:§! Gather the Old Blood.;;;;;;;;;;;;;x
+oath_of_the_night_tt;You gain §Gclaims§! on §YSeverin§!, §YCraiova§! and §YTargu Jiu§!. With them you can fight for the §YKingdom of Wallachia§!.;;;;;;;;;;;;;x
+gather_the_old_blood;Gather the Old Blood;;;;;;;;;;;;;x
+gather_the_old_blood_desc;Summon the elders of our kind and show them what we have built.\n§YStep 2 of 4§! towards the §YNocturne Imperium§!.\n§YNext:§! the Crown of Night, as a king.;;;;;;;;;;;;;x
+gather_the_old_blood_tt;You gain §Gclaims§! on the counties of §YMoldavia§!, and your vampire vassals see you as their §Gsire§!.;;;;;;;;;;;;;x
+old_blood_realm_tt;Your realm has at least §Y10 counties§!, vassals included;;;;;;;;;;;;;x
+old_blood_vassals_tt;At least §Y3§! of your vassals are §Yvampire§! counts or higher;;;;;;;;;;;;;x
+claim_crown_of_night;Claim the Crown of Night;;;;;;;;;;;;;x
+claim_crown_of_night_desc;We rule as a king. Now our kin must call us one.\n§YStep 3 of 4§! towards the §YNocturne Imperium§!.\n§YNext:§! Found Vampiric Empire.;;;;;;;;;;;;;x
+claim_crown_of_night_tt;You gain the §YCrown of Night§! for life: §G+5§! vassal opinion, §G+10§! opinion with Vampiric characters, §G+1§! monthly prestige. The §YNocturne Imperium§! now asks for §G5000§! prestige instead of §R10000§!.;;;;;;;;;;;;;x
+crown_of_night_empire_tt;The §YNocturne Imperium§! can now be founded with §G5000§! prestige;;;;;;;;;;;;;x
+nocturne_path_done_tt;Wears the §YCrown of Night§!;;;;;;;;;;;;;x
+call_the_brides;Call the Brides;;;;;;;;;;;;;x
+call_the_brides_desc;Three voices answer from the ruins in the mountains.\nOnly §Ronce§!. They cannot have children: for heirs, use §YOffer to Turn§!.;;;;;;;;;;;;;x
+call_the_brides_tt;In 2 weeks, §YIleana§!, §YZorina§! and §YMirela§! arrive as your §Gconsorts§!. They are vampires, loyal to you, and members of the §YHouse of Dracula§!.;;;;;;;;;;;;;x
+no_consorts_tt;You have no §Yconsorts§!;;;;;;;;;;;;;x
+impale_prisoner;Raise the Forest of the Impaled;;;;;;;;;;;;;x
+impale_prisoner_desc;Let this prisoner stand beside the enemy's road.\nOnly §Yat war§!, on adult prisoners. Not your direct vassals, dynasty or vampires.;;;;;;;;;;;;;x
+impale_prisoner_tt;The prisoner §Rdies§!.\nFor §Y2 years§!, the enemy war leaders lose §G20%§! land morale. Vampire leaders are not affected.\nFor §Y5 years§!, independent neighbors have §R-15§! opinion of you.;;;;;;;;;;;;;x
+impale_prisoner_target_tt;You are at war with an enemy leader who is §Ynot a vampire§!;;;;;;;;;;;;;x
+impale_prisoner_cooldown_tt;At least §Y5 years§! since you last raised the Forest;;;;;;;;;;;;;x
+EVTNAME_VLAD.5;The Forest of the Impaled;;;;;;;;;;;;;x
+EVTDESC_VLAD.5;The scouts came back pale and would not speak at first. Along the road, for as far as they could see, there are stakes, and none of them is empty. By nightfall the whole army had heard of it.\n\nYour armies fight with §R-20%§! land morale for §Y2 years§!.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.5;Keep the men away from that road.;;;;;;;;;;;;;x
+EVTNAME_VLAD.11;The Watchtower of Bran;;;;;;;;;;;;;x
+EVTDESC_VLAD.11;The tower stands on the cliff, and from its highest window one can see both Transylvania and Wallachia. The villagers below have started closing their shutters before sunset.\n\n§YStage 1 of 3 is complete.§! The next one asks for §R900 gold§! and §R200 prestige§!.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.11;It is a beginning.;;;;;;;;;;;;;x
+EVTNAME_VLAD.12;The Stronghold of Bran;;;;;;;;;;;;;x
+EVTDESC_VLAD.12;The walls are finished, and so are the stairs that appear on no drawing. The master mason asked for his payment and for permission to forget the place.\n\n§YStage 2 of 3 is complete.§! The last one asks for §R2000 gold§! and §R500 prestige§!.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.12;He may have both.;;;;;;;;;;;;;x
+EVTNAME_VLAD.13;Bran Castle;;;;;;;;;;;;;x
+EVTDESC_VLAD.13;The last stone is in place. Travellers cross the pass in silence now, looking up at the lit windows and wondering who could be awake at such an hour.\n\n§YAll 3 stages are complete.§!;;;;;;;;;;;;;x
+EVTOPTA_VLAD.13;Welcome to my house.;;;;;;;;;;;;;x
+EVTNAME_VLAD.21;The Oath of the Night;;;;;;;;;;;;;x
+EVTDESC_VLAD.21;We swore it in Targoviste, with no priest and no candle. A throne will rise here that does not fear the passing of years.\n\n§YNext:§! Gather the Old Blood, with §Y2000 prestige§!, §Y10 counties§! and §Y3 vampire vassals§!.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.21;I have all the time in the world.;;;;;;;;;;;;;x
+EVTNAME_VLAD.22;The Old Blood;;;;;;;;;;;;;x
+EVTDESC_VLAD.22;They came one by one, on roads that no one uses. When the night ended, the elders lowered their heads.\n\n§YNext:§! the Crown of Night, as a §Yking§! with §Y3000 prestige§!. Wallachia is the closest kingdom.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.22;Moldavia comes next.;;;;;;;;;;;;;x
+EVTNAME_VLAD.23;The Crown of Night;;;;;;;;;;;;;x
+EVTDESC_VLAD.23;The living crowned us in daylight and by proxy. Tonight our own kin do it properly. Only one title remains, and nobody has ever worn it.\n\n§YLast step:§! §YFound Vampiric Empire§!, now with §G5000§! prestige instead of §R10000§!.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.23;Let the night have its king.;;;;;;;;;;;;;x
+EVTNAME_VLAD.31;The Brides;;;;;;;;;;;;;x
+EVTDESC_VLAD.31;They arrived together, laughing at something none of the servants could hear. Ileana, Zorina and Mirela asked for no rooms with windows. The dogs have been silent since.\n\nThe three join you as §Gconsorts§! and members of the §YHouse of Dracula§!.;;;;;;;;;;;;;x
+EVTOPTA_VLAD.31;This house is yours now.;;;;;;;;;;;;;x
+jude;Jewish Heritage;;;;;;;;;;;;;x
+jude_desc;Raised in the traditions of the Jewish people, always passed from parent to child.;;;;;;;;;;;;;x
+money_lender;Money Lender;;;;;;;;;;;;;x
+money_lender_desc;Lends gold at interest. Good with numbers, but frowned upon by the clergy.;;;;;;;;;;;;;x
+BL_nephilim_descendant;Nephilim Descendant;;;;;;;;;;;;;x
+BL_nephilim_descendant_desc;[Root.GetBestName] carries the blood of the §YNephilim§!, the giants of old, and claims descent from §YGilgamesh§! of Uruk.\n§YInheritance:§! passes from father to child.\n§GZoroastrians§! admire those who carry it.;;;;;;;;;;;;;x

@@ -7,11 +7,11 @@ decisions = {
 			NOT = { government = zombie_horde }
 		}
 		allow = {
-			prestige >= 25
+			prestige >= 15
 			scaled_wealth >= 0.25
 		}
 		effect = {
-			prestige = -25
+			prestige = -15
 			scaled_wealth = -0.25
 			custom_tooltip = {
 				text = promoted_commander_TT
@@ -23,9 +23,13 @@ decisions = {
 						}
 					}
 					random_list = {
-						95 = { spawn_great_commander_effect = yes }
+						95 = {
+							spawn_great_commander_effect = yes
+							event_target:invited_character = { refine_commander_effect = yes loyal_recruit_effect = yes }
+						}
 						5 = {
 							spawn_fantastic_commander_effect = yes
+							event_target:invited_character = { loyal_recruit_effect = yes }
 							new_character = {
 								opinion = {
 									name = opinion_legendary_commander
@@ -36,7 +40,10 @@ decisions = {
 						}
 					}
 				}
-				else = { spawn_good_commander_effect = yes }
+				else = {
+					spawn_good_commander_effect = yes
+					event_target:invited_character = { refine_commander_effect = yes loyal_recruit_effect = yes }
+				}
 			}
 			character_event = { id = NE.1 }
 		}
@@ -50,9 +57,13 @@ decisions = {
 			religion_allows_male_temple_holders = yes
 			NOT = { government = zombie_horde }
 		}
-		allow = { piety >= 25 }
+		allow = {
+			piety >= 15
+			wealth >= 10
+		}
 		effect = {
-			piety = -25
+			piety = -15
+			wealth = -10
 			create_random_priest = {
 				female = no
 				random_traits = yes
@@ -117,6 +128,10 @@ decisions = {
 					add_trait = brahmin
 				}
 				add_religious_traits = yes
+				hidden_effect = {
+					refine_holy_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 			character_event = { id = NE.1 }
@@ -133,11 +148,13 @@ decisions = {
 		}
 
 		allow = {
-			piety >= 25
+			piety >= 15
+			wealth >= 10
 		}
 
 		effect = {
-			piety = -25
+			piety = -15
+			wealth = -10
 
 			create_random_priest = {
 				female = yes
@@ -201,6 +218,10 @@ decisions = {
 				}
 
 				add_religious_traits = yes
+				hidden_effect = {
+					refine_holy_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 
@@ -223,8 +244,12 @@ decisions = {
 			}
 			NOT = { government = zombie_horde }
 		}
-		allow = { scaled_wealth >= 0.25 }
+		allow = {
+			prestige >= 15
+			scaled_wealth >= 0.25
+		}
 		effect = {
+			prestige = -15
 			scaled_wealth = -0.25
 			create_random_steward = {
 				random_traits = yes
@@ -259,6 +284,10 @@ decisions = {
 					add_trait = kshatriya
 				}
 				add_religious_traits = yes
+				hidden_effect = {
+					refine_noble_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 			character_event = { id = NE.1 }
@@ -281,10 +310,12 @@ decisions = {
 		}
 
 		allow = {
+			prestige >= 15
 			scaled_wealth >= 0.25
 		}
 
 		effect = {
+			prestige = -15
 			scaled_wealth = -0.25
 
 			create_random_steward = {
@@ -325,6 +356,10 @@ decisions = {
 				}
 
 				add_religious_traits = yes
+				hidden_effect = {
+					refine_noble_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 
@@ -334,6 +369,186 @@ decisions = {
 		ai_will_do = {
 			factor = 0
 		}
+	}
+
+	employ_diplomat = {
+		ai = no
+		potential = {
+			in_seclusion = no
+			NOT = { government = zombie_horde }
+		}
+		allow = {
+			prestige >= 15
+			scaled_wealth >= 0.25
+		}
+		effect = {
+			prestige = -15
+			scaled_wealth = -0.25
+			if = {
+				limit = { gender_equality_trigger = yes }
+				create_random_diplomat = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = 50
+					attributes = {
+						diplomacy = 8
+						learning = 2
+						stewardship = 2
+						intrigue = 2
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			else_if = {
+				limit = { religion_is_matriarchal_trigger = yes }
+				create_random_diplomat = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = yes
+					attributes = {
+						diplomacy = 8
+						learning = 2
+						stewardship = 2
+						intrigue = 2
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			else = {
+				create_random_diplomat = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = no
+					attributes = {
+						diplomacy = 8
+						learning = 2
+						stewardship = 2
+						intrigue = 2
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			new_character = {
+				remove_trait = slow
+				remove_trait = imbecile
+				remove_trait = dull
+				remove_lifestyle_trait_effect = yes
+				random_list = {
+					35 = { }
+					15 = { change_diplomacy = 2 }
+					10 = { change_diplomacy = 4 }
+					5 = { change_diplomacy = 6 }
+					15 = { add_trait = socializer }
+					15 = { add_trait = poet }
+					5 = { add_trait = shrewd }
+				}
+				if = {
+					limit = { has_dharmic_religion_trigger = yes }
+					add_trait = kshatriya
+				}
+				add_religious_traits = yes
+				hidden_effect = {
+					refine_diplomat_effect = yes
+					loyal_recruit_effect = yes
+				}
+				save_event_target_as = invited_character
+			}
+			character_event = { id = NE.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	employ_spy = {
+		ai = no
+		potential = {
+			in_seclusion = no
+			NOT = { government = zombie_horde }
+		}
+		allow = {
+			prestige >= 15
+			scaled_wealth >= 0.25
+		}
+		effect = {
+			prestige = -15
+			scaled_wealth = -0.25
+			if = {
+				limit = { gender_equality_trigger = yes }
+				create_random_intriguer = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = 50
+					attributes = {
+						diplomacy = 2
+						learning = 2
+						stewardship = 2
+						intrigue = 8
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			else_if = {
+				limit = { religion_is_matriarchal_trigger = yes }
+				create_random_intriguer = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = yes
+					attributes = {
+						diplomacy = 2
+						learning = 2
+						stewardship = 2
+						intrigue = 8
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			else = {
+				create_random_intriguer = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = no
+					attributes = {
+						diplomacy = 2
+						learning = 2
+						stewardship = 2
+						intrigue = 8
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			new_character = {
+				remove_trait = slow
+				remove_trait = imbecile
+				remove_trait = dull
+				remove_lifestyle_trait_effect = yes
+				random_list = {
+					35 = { }
+					15 = { change_intrigue = 2 }
+					10 = { change_intrigue = 4 }
+					5 = { change_intrigue = 6 }
+					15 = { add_trait = master_schemer }
+					15 = { change_intrigue = 1 }
+					5 = { add_trait = shrewd }
+				}
+				if = {
+					limit = { has_dharmic_religion_trigger = yes }
+					add_trait = kshatriya
+				}
+				add_religious_traits = yes
+				hidden_effect = {
+					refine_spy_effect = yes
+					loyal_recruit_effect = yes
+				}
+				save_event_target_as = invited_character
+			}
+			character_event = { id = NE.1 }
+		}
+		ai_will_do = { factor = 0 }
 	}
 
 	present_debutante = {
@@ -363,6 +578,8 @@ decisions = {
 					remove_trait = slow
 					remove_trait = imbecile
 					remove_trait = dull
+					refine_debutante_effect = yes
+					loyal_recruit_effect = yes
 				}
 			}
 

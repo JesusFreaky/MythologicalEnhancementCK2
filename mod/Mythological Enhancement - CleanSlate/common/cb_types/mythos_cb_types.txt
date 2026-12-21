@@ -23,7 +23,7 @@ slay_monster = {
 	can_use = {
 		ROOT = {
 			trait = monster_hunter
-			NOT = { trait = zombie }
+			NOR = { trait = zombie trait = lich }
 		}
 		FROM = {
 			is_monster_to_root = yes
@@ -89,6 +89,7 @@ slay_monster = {
 					primary_title = { title = e_vampire }
 					primary_title = { title = e_werewolf }
 					primary_title = { title = e_zombie }
+					primary_title = { title = e_mali }
 				}
 			}
 		}
@@ -204,6 +205,7 @@ slay_monster = {
 			limit = {
 				can_gain_lifestyle_monster_hunter_trigger = yes
 				NOR = {
+					trait = lich
 					trait = zombie
 					trait = mummy
 					trait = vampire
@@ -1257,7 +1259,7 @@ monster_revolt = {
 								}
 								AND = {
 									NOT = { culture_group = undead_culture_group }
-									FROM = { trait = zombie }
+									FROM = { OR = { trait = zombie trait = lich } }
 								}
 							}
 						}
@@ -1527,7 +1529,7 @@ zombie_uprising = {
 	
 	is_valid = {
 		FROM = {
-			NOT = { trait = zombie }
+			NOR = { trait = zombie trait = lich }
 		}
 	}
 	
@@ -1691,7 +1693,11 @@ feed_on_living = {
 	}
 	can_use = {
 		ROOT = { 
-			government = zombie_horde
+			OR = {
+				government = zombie_horde
+				government = lichdom_government
+			}
+			necrontyr_sealed_trigger = no
 		}
 	}
 	on_add = {
@@ -2075,11 +2081,11 @@ undead_conversion = {
 	
 	can_use = {
 		ROOT = { 
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			culture_group = undead_culture_group
 		}
 		FROM = {
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			culture_group = undead_culture_group
 			NOT = { culture = ROOT }
 		}
@@ -2493,7 +2499,7 @@ show_profane_strength = {
 			}
 			# Worse vs Revenants - nobody cares about zombies vs zombies
 			if = {
-				limit = { FROM = { trait = zombie } }
+				limit = { FROM = { OR = { trait = zombie trait = lich } } }
 				subtract_variable = { which = SPS_war_value value = 2 }
 			}
 		}
@@ -2605,7 +2611,7 @@ show_profane_strength = {
 		}
 		modifier = {
 			factor = 0.5
-			FROM = { trait = zombie }
+			FROM = { OR = { trait = zombie trait = lich } }
 		}
 		modifier = {
 			factor = 3

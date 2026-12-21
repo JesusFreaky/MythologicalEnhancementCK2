@@ -4,7 +4,7 @@ e_mali = {
 
 	capital = 1694 # Timbuktu
 
-	culture = mande
+	culture = undead_revenant
 
 	west_african_pagan_reformed = 500
 
@@ -13,7 +13,10 @@ e_mali = {
 
 		trigger_if = {
 			limit = { ai = yes }
-			culture_group = west_african
+			OR = {
+				culture_group = west_african
+				culture_group = undead_culture_group # Necrontyr
+			}
 		}
 	}
 
@@ -23,7 +26,7 @@ e_mali = {
 
 		capital = 1698 # Wagadu
 
-		culture = mande
+		culture = undead_revenant
 
 		allow = {
 			can_create_kingdom = yes
@@ -194,7 +197,7 @@ e_mali = {
 
 		capital = 1705 # Niani
 
-		culture = mande
+		culture = undead_revenant
 
 		allow = {
 			can_create_kingdom = yes
@@ -373,7 +376,7 @@ e_mali = {
 
 		capital = 1711 # Gao
 
-		culture = mande
+		culture = undead_revenant
 
 		allow = {
 			can_create_kingdom = yes

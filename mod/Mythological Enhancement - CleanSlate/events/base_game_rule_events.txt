@@ -6989,6 +6989,26 @@ character_event = {
 			set_character_flag = recieved_royal_marriage_aid_duty
 
 			if = {
+				limit = { character = 268286 } # Vlad: esposa a altura dele
+
+				create_character = {
+					name = "Elisabeta"
+					age = 24
+					female = yes
+					religion = ROOT
+					culture = ROOT
+					dynasty = actually_culture
+					random_traits = no
+					trait = grey_eminence
+					trait = genius_1
+					trait = strong_1
+					trait = attractive
+					trait = gregarious
+					trait = just
+					trait = diligent
+				}
+			}
+			else_if = {
 				limit = { practical_age >= 44 }
 
 				create_character = {
@@ -7101,6 +7121,14 @@ character_event = {
 
 				# A esposa gerada e da mesma especie
 				if = {
+					limit = { ROOT = { trait = lich } }
+					become_lich_effect = yes
+				}
+				else_if = {
+					limit = { ROOT = { trait = mummy } }
+					become_mummy_effect = yes
+				}
+				else_if = {
 					limit = { ROOT = { trait = dragon } }
 					add_trait = dragon
 				}
@@ -7136,7 +7164,7 @@ character_event = {
 
 		# Then, generate a sort of random amount of children
 		if = {
-			limit = { has_children = no }
+			limit = { has_children = no NOR = { trait = lich trait = mummy } } # Herdeiros: Raise Crypt Heir e Embalm
 
 			if = {
 				limit = { practical_age >= 40 }

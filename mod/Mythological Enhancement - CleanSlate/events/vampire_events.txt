@@ -45,6 +45,7 @@ character_event = {
 				trait = werewolf
 				trait = monster_hunter
 				trait = god
+				trait = lich
 				trait = zombie
 				trait = dragon
 				trait = djinn
@@ -809,6 +810,7 @@ character_event = {
 					OR = {
 						trait = vampire
 						trait = werewolf
+						trait = lich
 						trait = zombie
 						trait = demon_trait
 						trait = ethereal_trait
@@ -1876,7 +1878,7 @@ character_event = {
 		# Diseases from unsafe races
 		if = {
 			limit = {
-				FROMFROM = { trait = zombie }
+				FROMFROM = { OR = { trait = zombie trait = lich } }
 				NOT = {
 					any_owned_bloodline = {
 						has_bloodline_flag = vampire_feed_any
@@ -2366,6 +2368,7 @@ character_event = {
 					trait = ethereal_trait
 					trait = werewolf
 					trait = vampire
+					trait = lich
 					trait = zombie
 					trait = god
 					trait = demi_god
@@ -3191,6 +3194,7 @@ character_event = {
 								trait = werewolf
 								trait = demon_trait
 								trait = ethereal_trait
+								trait = lich
 								trait = zombie
 								trait = mummy
 							}
@@ -4714,6 +4718,7 @@ character_event = {
 			trait = philosopher_stone_trait
 			trait = demon_trait
 			trait = ethereal_trait
+			trait = lich
 			trait = zombie
 			trait = mummy
 		}
@@ -12989,6 +12994,7 @@ character_event = {
 					prisoner = yes
 					NOR = {
 						trait = vampire
+						trait = lich
 						trait = zombie
 						trait = known_werewolf
 						trait = demon_trait
@@ -13201,6 +13207,7 @@ character_event = {
 						prisoner = yes
 						NOR = {
 							trait = vampire
+							trait = lich
 							trait = zombie
 							trait = known_werewolf
 							trait = demon_trait
@@ -13226,6 +13233,7 @@ character_event = {
 						prisoner = yes
 						NOR = {
 							trait = vampire
+							trait = lich
 							trait = zombie
 							trait = known_werewolf
 							trait = demon_trait
@@ -13239,6 +13247,7 @@ character_event = {
 						prisoner = yes
 						NOR = {
 							trait = vampire
+							trait = lich
 							trait = zombie
 							trait = known_werewolf
 							trait = demon_trait
@@ -13279,6 +13288,7 @@ character_event = {
 						prisoner = no
 						NOR = {
 							trait = vampire
+							trait = lich
 							trait = zombie
 							trait = werewolf
 							trait = demon_trait
@@ -15577,5 +15587,108 @@ character_event = {
 				}
 			}
 		}
+	}
+}
+
+# VAMPIRE.207 - Idade dos vampiros (anual e no inicio)
+character_event = {
+	id = VAMPIRE.207
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = vampire_age_1
+			trait = vampire_age_2
+			trait = vampire_age_3
+			trait = vampire_age_4
+			trait = vampire_age_5
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = { NOT = { trait = vampire } }
+			remove_trait = vampire_age_1
+			remove_trait = vampire_age_2
+			remove_trait = vampire_age_3
+			remove_trait = vampire_age_4
+			remove_trait = vampire_age_5
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOR = {
+						trait = vampire_age_1
+						trait = vampire_age_2
+						trait = vampire_age_3
+						trait = vampire_age_4
+						trait = vampire_age_5
+					}
+					AND = {
+						age = 50
+						NOR = {
+							trait = vampire_age_2
+							trait = vampire_age_3
+							trait = vampire_age_4
+							trait = vampire_age_5
+						}
+					}
+					AND = {
+						age = 100
+						NOR = {
+							trait = vampire_age_3
+							trait = vampire_age_4
+							trait = vampire_age_5
+						}
+					}
+					AND = {
+						age = 150
+						NOR = {
+							trait = vampire_age_4
+							trait = vampire_age_5
+						}
+					}
+					AND = {
+						age = 250
+						NOR = {
+							trait = vampire_age_5
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					ai = no
+					OR = {
+						trait = vampire_age_1
+						trait = vampire_age_2
+						trait = vampire_age_3
+						trait = vampire_age_4
+						trait = vampire_age_5
+					}
+				}
+				character_event = { id = VAMPIRE.208 }
+			}
+			else = {
+				set_vampire_age_effect = yes
+			}
+		}
+	}
+}
+
+# VAMPIRE.208 - Jogador vampiro sobe de idade
+character_event = {
+	id = VAMPIRE.208
+	desc = EVTDESC_VAMPIRE.208
+	picture = GFX_evt_lunatic
+	border = GFX_event_normal_frame_intrigue
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTA_VAMPIRE.208
+		set_vampire_age_effect = yes
 	}
 }

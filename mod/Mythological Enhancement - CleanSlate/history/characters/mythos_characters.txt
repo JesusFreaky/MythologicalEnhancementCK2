@@ -25,23 +25,36 @@
 	dna = bcedirmaaay
 	dynasty=1049000
 	religion="satanist"
-	culture="vlach"
+	culture="vampire_culture"
 	trait="vampire"
-	trait="secret_vampire"
+	trait="known_vampire"
 	trait="hunger_0"
 	trait="impaler"
 	trait="patient"
-	trait="quick"
+	trait="genius_1"
+	trait="strong_1"
 	trait="deceitful"
 	trait="proud"
 	trait="cruel"
+	trait="ambitious"
+	trait="arcane_master"
 	trait="skilled_tactician"
-	845.1.1 = {
-		birth="845.1.1"
-		effect = { set_character_flag = checked_race }
-	}
-	866.1.1 = {
+	trait="magic_heritage"
+	immortal_age=32
+	1.1.1 = { # Primeiro dia do calendario do jogo
+		birth="1.1.1"
 		give_nickname = nick_the_impaler
+		effect = {
+			set_character_flag = checked_race
+			set_government_type = blood_court_government
+		}
+	}
+	768.1.1 = {
+		effect = {
+			piety = 300
+			prestige = 500
+			wealth = 300
+		}
 	}
 }
 268287 = {
@@ -98,11 +111,12 @@
 	1.1.1 = {
 		birth="1.1.1"
 		effect = { set_character_flag = checked_race }
-		create_bloodline = {
-			type = BL_ramesis
-		}
 	}
-}	
+	20.1.1 = {
+		death="20.1.1" # Desperta como 268452
+	}
+}
+
 268290 = {
 	name="Rhodric"
 	dna = bcedirmbfcy
@@ -3252,31 +3266,67 @@
 	}
 }
 268446={
+	# Necrontyr: lorde de d_songhay
 	name=Takoi
 	female=no
 	dynasty=1049412
 	religion=the_damned
 	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
-	trait=hunter
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
 	trait=desert_expert
 	trait=wroth
 	trait=arbitrary
 	immortal_age=35
 	720.1.1={
 		birth=720.1.1
-		effect = { 
+		effect = {
 			set_character_flag = checked_race
-			set_government_type = zombie_horde
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
 		}
+	}
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
 	}
 	768.12.31={
 		effect = {
-			set_special_character_title = String_Zombie_King
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
 			spawn_unit = {
 				province = 1711
-				home = 914
+				home = 1711
 				owner = c_268446
 				troops = {
 					zombie_troops = { 1500 1500 }
@@ -3295,50 +3345,73 @@
 			}
 		}
 	}
-	860.1.1={
-		death=yes
-		effect = {
-			any_realm_province = {
-				if = {
-					limit = { has_dlc = Reapers }
-					remove_province_modifier = depopulated_3
-				}
-				else = {
-					remove_province_modifier = devastation_3
-				}
-			}
-		}
-	}
 }
 
 268447={
-	name=K‰‰bas
+	# Necrontyr: lorde de d_ghana
+	name=Nakhtar
 	female=no
 	dynasty=1049413
 	religion=the_damned
 	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
-	trait=duelist
-	trait=winter_soldier
-	trait=brave
-	immortal_age=35
-	811.1.1={
-		birth=831.1.1
-		effect = { 
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
+	trait=inspiring_leader
+	trait=proud
+	trait=stubborn
+	immortal_age=50
+	512.1.1={
+		birth=512.1.1
+		effect = {
 			set_character_flag = checked_race
-			set_government_type = zombie_horde
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
 		}
 	}
-	866.12.31={
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
+	}
+	768.12.31={
 		effect = {
-			set_special_character_title = String_Zombie_King
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
 			spawn_unit = {
-				province = 902
-				home = 396
+				province = 1698
+				home = 1698
 				owner = c_268447
 				troops = {
-					zombie_troops = { 1000 1000 }
+					zombie_troops = { 1500 1500 }
 				}
 				reinforces = no
 				maintenance = no
@@ -3350,20 +3423,6 @@
 				}
 				else = {
 					add_province_modifier = { name = devastation_3 duration = -1 }
-				}
-			}
-		}
-	}
-	880.1.1={
-		death=yes
-		effect = {
-			any_realm_province = {
-				if = {
-					limit = { has_dlc = Reapers }
-					remove_province_modifier = depopulated_3
-				}
-				else = {
-					remove_province_modifier = devastation_3
 				}
 			}
 		}
@@ -3371,33 +3430,71 @@
 }
 
 268448={
-	name=Vikram
+	# Necrontyr: lorde de d_tagant
+	name=Sethrak
 	female=no
 	dynasty=1049414
 	religion=the_damned
 	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
-	trait=battlefield_terrain_master
-	trait=stubborn
-	trait=deceitful
-	immortal_age=40
-	1020.1.1={
-		birth=1020.1.1
-		effect = { 
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
+	trait=desert_expert
+	trait=cruel
+	immortal_age=30
+	598.1.1={
+		birth=598.1.1
+		effect = {
 			set_character_flag = checked_race
-			set_government_type = zombie_horde
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
 		}
 	}
-	1065.12.31={
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
+	}
+	768.12.31={
 		effect = {
-			set_special_character_title = String_Zombie_King
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
 			spawn_unit = {
-				province = 1231
-				home = 1224
+				province = 1691
+				home = 1691
 				owner = c_268448
 				troops = {
-					zombie_troops = { 7000 7000 }
+					zombie_troops = { 1500 1500 }
 				}
 				reinforces = no
 				maintenance = no
@@ -3409,21 +3506,6 @@
 				}
 				else = {
 					add_province_modifier = { name = devastation_3 duration = -1 }
-				}
-			}
-		}
-	}
-	1071.1.1={
-		death=yes
-		effect = {
-			set_special_character_title = String_Zombie_King
-			any_realm_province = {
-				if = {
-					limit = { has_dlc = Reapers }
-					remove_province_modifier = depopulated_3
-				}
-				else = {
-					remove_province_modifier = devastation_3
 				}
 			}
 		}
@@ -3431,32 +3513,71 @@
 }
 
 268449={
-	name=Bani
+	# Necrontyr: lorde de d_timbuktu
+	name=Nefarath
 	female=yes
 	dynasty=1049415
 	religion=the_damned
 	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
 	trait=defensive_leader
-	trait=cruel
-	immortal_age=24
-	1064.1.1={
-		birth=1064.1.1
-		effect = { 
+	trait=deceitful
+	trait=patient
+	immortal_age=28
+	641.1.1={
+		birth=641.1.1
+		effect = {
 			set_character_flag = checked_race
-			set_government_type = zombie_horde
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
 		}
 	}
-	1080.12.31={
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
+	}
+	768.12.31={
 		effect = {
-			set_special_character_title = String_Zombie_King
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
 			spawn_unit = {
-				province = 1582
-				home = 1332
+				province = 1694
+				home = 1694
 				owner = c_268449
 				troops = {
-					zombie_troops = { 3000 3000 }
+					zombie_troops = { 1500 1500 }
 				}
 				reinforces = no
 				maintenance = no
@@ -3468,20 +3589,6 @@
 				}
 				else = {
 					add_province_modifier = { name = devastation_3 duration = -1 }
-				}
-			}
-		}
-	}
-	1111.1.1={
-		death=yes
-		effect = {
-			any_realm_province = {
-				if = {
-					limit = { has_dlc = Reapers }
-					remove_province_modifier = depopulated_3
-				}
-				else = {
-					remove_province_modifier = devastation_3
 				}
 			}
 		}
@@ -3489,33 +3596,70 @@
 }
 
 268450={
-	name=Vasily
+	# Necrontyr: lorde de d_manding
+	name=Mandrukh
 	female=no
 	dynasty=1049416
 	religion=the_damned
 	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
 	trait=direct_leader
 	trait=greedy
 	trait=wroth
-	immortal_age=55
-	1180.1.1={
-		birth=1180.1.1
-		effect = { 
+	immortal_age=45
+	560.1.1={
+		birth=560.1.1
+		effect = {
 			set_character_flag = checked_race
-			set_government_type = zombie_horde
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
 		}
 	}
-	1240.12.31={
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
+	}
+	768.12.31={
 		effect = {
-			set_special_character_title = String_Zombie_King
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
 			spawn_unit = {
-				province = 835
-				home = 576
+				province = 1705
+				home = 1705
 				owner = c_268450
 				troops = {
-					zombie_troops = { 5000 5000 }
+					zombie_troops = { 1500 1500 }
 				}
 				reinforces = no
 				maintenance = no
@@ -3531,47 +3675,73 @@
 			}
 		}
 	}
-	1300.1.1={
-		death=yes
-		effect = {
-			any_realm_province = {
-				if = {
-					limit = { has_dlc = Reapers }
-					remove_province_modifier = depopulated_3
-				}
-				else = {
-					remove_province_modifier = devastation_3
-				}
-			}
-		}
-	}
 }
 
 268451={
-	name=Lemure
+	# Necrontyr: lorde de d_bambuk
+	name=Bhalakir
 	female=no
 	dynasty=1049417
 	religion=the_damned
 	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
-	trait=inspiring_leader
-	1302.11.1={
-		birth=1302.11.1
-		effect = { 
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
+	trait=battlefield_terrain_master
+	trait=envious
+	immortal_age=40
+	677.1.1={
+		birth=677.1.1
+		effect = {
 			set_character_flag = checked_race
-			set_government_type = zombie_horde
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
 		}
 	}
-	1336.12.31={
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
+	}
+	768.12.31={
 		effect = {
-			set_special_character_title = String_Zombie_King
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
 			spawn_unit = {
-				province = 467
-				home = 329
+				province = 1701
+				home = 1701
 				owner = c_268451
 				troops = {
-					zombie_troops = { 8000 8000 }
+					zombie_troops = { 1500 1500 }
 				}
 				reinforces = no
 				maintenance = no
@@ -3591,8 +3761,8 @@
 268452={
 	name = Ramesses
 	female=no
-	dynasty = 1043002
-	culture = egyptian
+	dynasty = 1049002
+	culture = old_egyptian
 	religion = kemetic_pagan
 	martial = 8
 	diplomacy = 4
@@ -3603,19 +3773,31 @@
 	fertility = 0.7
 	trait = brilliant_strategist
 	trait = mummy
-	trait = quick
+	trait = genius_1
+	trait = strong_1
 	trait = proud
 	trait = zealous
 	trait = brave
 	dna="ajibe00ae00"
 	properties="jb00ak00000000"
 	immortal_age=30
-	770.3.13={
+	1.3.13={
 		birth=1.3.13 # Will the game lie for me?
 		give_nickname = nick_ozymandias
+		create_bloodline = {
+			type = BL_ramesis
+		}
 		effect = {
 			set_global_flag = ramesses_reborn
 			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+			set_government_type = eternal_dynasty_government
+		}
+	}
+	768.1.1={
+		effect = {
+			piety = 400
+			wealth = 300
 		}
 	}
 }
@@ -5105,3 +5287,1647 @@
 			add_spouse=268302
 		}
 	}
+268508={
+	# Necrontyr: lorde de d_yatenga
+	name=Yathmosa
+	female=yes
+	dynasty=1049432
+	religion=the_damned
+	culture=undead_revenant
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
+	trait=inspiring_leader
+	trait=cruel
+	trait=brave
+	immortal_age=33
+	633.1.1={
+		birth=633.1.1
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
+		}
+	}
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_gurma
+		add_claim = c_dendi
+		add_claim = c_gurma
+	}
+	768.12.31={
+		effect = {
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
+			spawn_unit = {
+				province = 1708
+				home = 1708
+				owner = c_268508
+				troops = {
+					zombie_troops = { 1500 1500 }
+				}
+				reinforces = no
+				maintenance = no
+			}
+			any_realm_province = {
+				if = {
+					limit = { has_dlc = Reapers }
+					add_province_modifier = { name = depopulated_3 duration = -1 }
+				}
+				else = {
+					add_province_modifier = { name = devastation_3 duration = -1 }
+				}
+			}
+		}
+	}
+}
+268509={
+	# Necrontyr: lorde de d_gurma
+	name=Ghurmekh
+	female=no
+	dynasty=1049433
+	religion=the_damned
+	culture=undead_revenant
+	trait=lich
+	trait=arcane_master
+	trait=necromancer
+	trait=direct_leader
+	trait=arbitrary
+	trait=stubborn
+	immortal_age=55
+	702.1.1={
+		birth=702.1.1
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = lich_ready
+			set_government_type = lichdom_government
+		}
+	}
+	750.1.1={
+		add_claim = e_mali
+		# Terras dos outros sete lordes: uma guerra leva tudo do derrotado
+		add_claim = d_songhay
+		add_claim = c_gao
+		add_claim = c_kurumba
+		add_claim = c_songhay
+		add_claim = c_tadmekka
+		add_claim = d_ghana
+		add_claim = c_djenne
+		add_claim = c_mema
+		add_claim = c_soso
+		add_claim = c_wagadu
+		add_claim = d_tagant
+		add_claim = c_aoudaghost
+		add_claim = c_tagant
+		add_claim = d_timbuktu
+		add_claim = c_araouane
+		add_claim = c_oualata
+		add_claim = c_timbuktu
+		add_claim = d_manding
+		add_claim = c_bure
+		add_claim = c_dodugu
+		add_claim = c_kiri
+		add_claim = c_niani
+		add_claim = d_bambuk
+		add_claim = c_bambuk
+		add_claim = c_diafunu
+		add_claim = c_kantor
+		add_claim = d_yatenga
+		add_claim = c_bobo_dyulasso
+		add_claim = c_wagadougou
+		add_claim = c_yatenga
+	}
+	768.12.31={
+		effect = {
+			piety = 300
+			set_special_character_title = String_Lich_Lord
+			add_character_modifier = { name = necrontyr_lord duration = -1 }
+			spawn_unit = {
+				province = 1714
+				home = 1714
+				owner = c_268509
+				troops = {
+					zombie_troops = { 1500 1500 }
+				}
+				reinforces = no
+				maintenance = no
+			}
+			any_realm_province = {
+				if = {
+					limit = { has_dlc = Reapers }
+					add_province_modifier = { name = depopulated_3 duration = -1 }
+				}
+				else = {
+					add_province_modifier = { name = devastation_3 duration = -1 }
+				}
+			}
+		}
+	}
+}
+# Egito de Ramesses: vassalos vivos
+268510={
+	name=Nebamun
+	female=no
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=grey_eminence
+	trait=diligent
+	trait=honest
+	trait=gregarious
+	731.4.2={
+		birth=731.4.2
+		effect = { set_character_flag = checked_race }
+	}
+	800.1.1={
+		death=800.1.1
+	}
+}
+268511={
+	name=Horemheb
+	female=no
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=brilliant_strategist
+	trait=brave
+	trait=just
+	trait=desert_expert
+	734.8.19={
+		birth=734.8.19
+		effect = { set_character_flag = checked_race }
+	}
+	803.1.1={
+		death=803.1.1
+	}
+}
+268512={
+	name=Meritneith
+	female=yes
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=scholarly_theologian
+	trait=zealous
+	trait=patient
+	trait=temperate
+	738.2.7={
+		birth=738.2.7
+		effect = { set_character_flag = checked_race }
+	}
+	806.1.1={
+		death=806.1.1
+	}
+}
+# Linhagens dos vassalos de Ramesses, ate o fim do jogo
+268520={
+	name=Sennefer
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268510
+	trait=grey_eminence
+	trait=honest
+	trait=shy
+	trait=zealous
+	761.9.17={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	824.1.19={
+		death=yes
+	}
+}
+268521={
+	name=Yuya
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268520
+	trait=skilled_tactician
+	trait=kind
+	trait=gregarious
+	trait=ambitious
+	792.4.2={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	849.5.3={
+		death=yes
+	}
+}
+268522={
+	name=Khnumhotep
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268521
+	trait=brilliant_strategist
+	trait=temperate
+	trait=proud
+	trait=shy
+	826.8.17={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	891.3.8={
+		death=yes
+	}
+}
+268523={
+	name=Intef
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268522
+	trait=scholarly_theologian
+	trait=gregarious
+	trait=temperate
+	858.8.19={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	920.6.21={
+		death=yes
+	}
+}
+268524={
+	name=Merenptah
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268523
+	trait=scholarly_theologian
+	trait=shy
+	trait=honest
+	trait=diligent
+	892.4.15={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	958.4.11={
+		death=yes
+	}
+}
+268525={
+	name=Paser
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268524
+	trait=fortune_builder
+	trait=kind
+	trait=shy
+	trait=charitable
+	924.9.21={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	982.5.8={
+		death=yes
+	}
+}
+268526={
+	name=Menna
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268525
+	trait=charismatic_negotiator
+	trait=gregarious
+	trait=kind
+	trait=diligent
+	958.10.10={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1023.3.5={
+		death=yes
+	}
+}
+268527={
+	name=Harkhuf
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268526
+	trait=scholarly_theologian
+	trait=honest
+	trait=stubborn
+	trait=gregarious
+	990.6.14={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1049.4.1={
+		death=yes
+	}
+}
+268528={
+	name=Ramose
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268527
+	trait=skilled_tactician
+	trait=zealous
+	trait=temperate
+	trait=just
+	1022.2.15={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1084.3.6={
+		death=yes
+	}
+}
+268529={
+	name=Intef
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268528
+	trait=grey_eminence
+	trait=diligent
+	trait=stubborn
+	trait=just
+	1056.6.17={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1115.2.13={
+		death=yes
+	}
+}
+268530={
+	name=Merenptah
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268529
+	trait=fortune_builder
+	trait=trusting
+	trait=shy
+	trait=diligent
+	1089.4.12={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1154.11.12={
+		death=yes
+	}
+}
+268531={
+	name=Nakht
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268530
+	trait=skilled_tactician
+	trait=diligent
+	trait=just
+	trait=charitable
+	1121.5.15={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1182.1.23={
+		death=yes
+	}
+}
+268532={
+	name=Hori
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268531
+	trait=fortune_builder
+	trait=diligent
+	trait=shy
+	trait=ambitious
+	1152.9.23={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1208.1.18={
+		death=yes
+	}
+}
+268533={
+	name=Rekhmire
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268532
+	trait=scholarly_theologian
+	trait=proud
+	trait=zealous
+	trait=just
+	1185.6.21={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1247.8.5={
+		death=yes
+	}
+}
+268534={
+	name=Userhat
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268533
+	trait=skilled_tactician
+	trait=shy
+	trait=honest
+	trait=proud
+	1218.11.16={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1280.5.4={
+		death=yes
+	}
+}
+268535={
+	name=Meryre
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268534
+	trait=brilliant_strategist
+	trait=patient
+	trait=ambitious
+	trait=charitable
+	1248.4.14={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1310.11.16={
+		death=yes
+	}
+}
+268536={
+	name=Seti
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268535
+	trait=skilled_tactician
+	trait=content
+	trait=shy
+	1278.8.13={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1343.7.25={
+		death=yes
+	}
+}
+268537={
+	name=Userhat
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268536
+	trait=brilliant_strategist
+	trait=honest
+	trait=ambitious
+	trait=stubborn
+	1311.5.18={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1369.6.14={
+		death=yes
+	}
+}
+268538={
+	name=Thutmose
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268537
+	trait=brilliant_strategist
+	trait=ambitious
+	trait=charitable
+	trait=proud
+	1343.6.24={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1402.7.5={
+		death=yes
+	}
+}
+268539={
+	name=Weni
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268538
+	trait=scholarly_theologian
+	trait=temperate
+	trait=proud
+	trait=shy
+	1373.10.14={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1436.11.3={
+		death=yes
+	}
+}
+268540={
+	name=Khety
+	dynasty=1049440
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268539
+	trait=scholarly_theologian
+	trait=proud
+	trait=charitable
+	trait=brave
+	1407.3.4={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1471.6.6={
+		death=yes
+	}
+}
+268541={
+	name=Ankhtifi
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268511
+	trait=fortune_builder
+	trait=stubborn
+	trait=charitable
+	trait=ambitious
+	767.5.8={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	833.10.14={
+		death=yes
+	}
+}
+268542={
+	name=Merenptah
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268541
+	trait=brilliant_strategist
+	trait=proud
+	trait=content
+	trait=charitable
+	799.9.14={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	857.5.18={
+		death=yes
+	}
+}
+268543={
+	name=Khaemwaset
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268542
+	trait=grey_eminence
+	trait=just
+	trait=content
+	trait=kind
+	832.12.14={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	895.2.23={
+		death=yes
+	}
+}
+268544={
+	name=Ramose
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268543
+	trait=brilliant_strategist
+	trait=charitable
+	trait=honest
+	trait=shy
+	863.8.4={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	925.1.21={
+		death=yes
+	}
+}
+268545={
+	name=Senenmut
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268544
+	trait=fortune_builder
+	trait=patient
+	trait=trusting
+	trait=diligent
+	895.7.21={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	952.2.21={
+		death=yes
+	}
+}
+268546={
+	name=Khnumhotep
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268545
+	trait=charismatic_negotiator
+	trait=proud
+	trait=diligent
+	trait=charitable
+	927.10.18={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	987.10.9={
+		death=yes
+	}
+}
+268547={
+	name=Rekhmire
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268546
+	trait=skilled_tactician
+	trait=just
+	trait=shy
+	trait=charitable
+	958.11.5={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1018.10.3={
+		death=yes
+	}
+}
+268548={
+	name=Userhat
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268547
+	trait=midas_touched
+	trait=stubborn
+	trait=honest
+	trait=kind
+	989.12.18={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1048.1.8={
+		death=yes
+	}
+}
+268549={
+	name=Khaemwaset
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268548
+	trait=midas_touched
+	trait=kind
+	trait=just
+	trait=ambitious
+	1022.6.15={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1088.6.2={
+		death=yes
+	}
+}
+268550={
+	name=Yuya
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268549
+	trait=brilliant_strategist
+	trait=trusting
+	trait=patient
+	trait=shy
+	1052.5.21={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1112.2.23={
+		death=yes
+	}
+}
+268551={
+	name=Ramose
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268550
+	trait=scholarly_theologian
+	trait=zealous
+	trait=temperate
+	trait=diligent
+	1084.2.10={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1144.6.7={
+		death=yes
+	}
+}
+268552={
+	name=Neferhotep
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268551
+	trait=brilliant_strategist
+	trait=honest
+	trait=stubborn
+	trait=charitable
+	1115.7.9={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1180.6.6={
+		death=yes
+	}
+}
+268553={
+	name=Pahery
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268552
+	trait=scholarly_theologian
+	trait=gregarious
+	trait=trusting
+	trait=honest
+	1149.9.24={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1214.7.1={
+		death=yes
+	}
+}
+268554={
+	name=Meryre
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268553
+	trait=brilliant_strategist
+	trait=gregarious
+	trait=trusting
+	trait=proud
+	1180.10.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1242.2.7={
+		death=yes
+	}
+}
+268555={
+	name=Hori
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268554
+	trait=brilliant_strategist
+	trait=just
+	trait=diligent
+	trait=ambitious
+	1211.9.26={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1277.8.18={
+		death=yes
+	}
+}
+268556={
+	name=Mentuhotep
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268555
+	trait=skilled_tactician
+	trait=ambitious
+	trait=temperate
+	trait=diligent
+	1244.11.18={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1303.1.5={
+		death=yes
+	}
+}
+268557={
+	name=Khety
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268556
+	trait=midas_touched
+	trait=brave
+	trait=honest
+	trait=just
+	1275.2.11={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1340.1.21={
+		death=yes
+	}
+}
+268558={
+	name=Kenamun
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268557
+	trait=grey_eminence
+	trait=stubborn
+	trait=diligent
+	trait=proud
+	1307.12.25={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1369.11.22={
+		death=yes
+	}
+}
+268559={
+	name=Huy
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268558
+	trait=charismatic_negotiator
+	trait=proud
+	trait=charitable
+	trait=temperate
+	1340.7.21={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1400.4.5={
+		death=yes
+	}
+}
+268560={
+	name=Djehuti
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268559
+	trait=fortune_builder
+	trait=trusting
+	trait=patient
+	trait=honest
+	1370.9.12={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1433.5.10={
+		death=yes
+	}
+}
+268561={
+	name=Nakht
+	dynasty=1049441
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268560
+	trait=skilled_tactician
+	trait=gregarious
+	trait=trusting
+	trait=kind
+	1404.6.16={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1470.6.6={
+		death=yes
+	}
+}
+268562={
+	name=Paser
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	mother=268512
+	trait=midas_touched
+	trait=stubborn
+	trait=just
+	trait=proud
+	768.11.27={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	830.3.16={
+		death=yes
+	}
+}
+268563={
+	name=Harkhuf
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268562
+	trait=midas_touched
+	trait=kind
+	trait=content
+	trait=temperate
+	802.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	863.8.26={
+		death=yes
+	}
+}
+268564={
+	name=Huy
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268563
+	trait=skilled_tactician
+	trait=zealous
+	trait=patient
+	trait=brave
+	835.12.4={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	895.2.2={
+		death=yes
+	}
+}
+268565={
+	name=Amenhotep
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268564
+	trait=grey_eminence
+	trait=gregarious
+	trait=ambitious
+	trait=proud
+	865.7.16={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	922.8.25={
+		death=yes
+	}
+}
+268566={
+	name=Ptahhotep
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268565
+	trait=scholarly_theologian
+	trait=shy
+	trait=temperate
+	896.10.27={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	962.11.19={
+		death=yes
+	}
+}
+268567={
+	name=Weni
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268566
+	trait=skilled_tactician
+	trait=honest
+	trait=just
+	trait=brave
+	929.7.3={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	990.9.24={
+		death=yes
+	}
+}
+268568={
+	name=Djehuti
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268567
+	trait=scholarly_theologian
+	trait=ambitious
+	trait=temperate
+	trait=patient
+	960.3.28={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1019.10.27={
+		death=yes
+	}
+}
+268569={
+	name=Thutmose
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268568
+	trait=fortune_builder
+	trait=ambitious
+	trait=honest
+	trait=proud
+	992.8.4={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1052.1.14={
+		death=yes
+	}
+}
+268570={
+	name=Bakenkhonsu
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268569
+	trait=scholarly_theologian
+	trait=charitable
+	trait=honest
+	trait=temperate
+	1022.2.24={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1078.12.14={
+		death=yes
+	}
+}
+268571={
+	name=Seti
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268570
+	trait=brilliant_strategist
+	trait=proud
+	trait=gregarious
+	trait=content
+	1055.2.4={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1113.8.23={
+		death=yes
+	}
+}
+268572={
+	name=Sobekhotep
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268571
+	trait=charismatic_negotiator
+	trait=charitable
+	trait=ambitious
+	trait=gregarious
+	1086.12.9={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1143.3.8={
+		death=yes
+	}
+}
+268573={
+	name=Ptahhotep
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268572
+	trait=brilliant_strategist
+	trait=content
+	trait=kind
+	trait=diligent
+	1118.1.10={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1182.5.28={
+		death=yes
+	}
+}
+268574={
+	name=Paser
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268573
+	trait=midas_touched
+	trait=temperate
+	trait=trusting
+	trait=zealous
+	1152.1.7={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1215.7.5={
+		death=yes
+	}
+}
+268575={
+	name=Ptahhotep
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268574
+	trait=midas_touched
+	trait=trusting
+	trait=zealous
+	trait=ambitious
+	1183.1.5={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1244.5.17={
+		death=yes
+	}
+}
+268576={
+	name=Djehuti
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268575
+	trait=grey_eminence
+	trait=kind
+	trait=proud
+	trait=shy
+	1213.9.20={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1279.6.7={
+		death=yes
+	}
+}
+268577={
+	name=Nebamun
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268576
+	trait=charismatic_negotiator
+	trait=temperate
+	trait=trusting
+	trait=diligent
+	1246.3.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1303.6.7={
+		death=yes
+	}
+}
+268578={
+	name=Sennefer
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268577
+	trait=brilliant_strategist
+	trait=proud
+	trait=stubborn
+	trait=kind
+	1280.9.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1346.12.9={
+		death=yes
+	}
+}
+268579={
+	name=Khety
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268578
+	trait=grey_eminence
+	trait=charitable
+	trait=stubborn
+	trait=trusting
+	1312.7.6={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1372.7.15={
+		death=yes
+	}
+}
+268580={
+	name=Djehuti
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268579
+	trait=midas_touched
+	trait=brave
+	trait=content
+	trait=honest
+	1343.7.13={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1406.9.18={
+		death=yes
+	}
+}
+268581={
+	name=Sennefer
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268580
+	trait=skilled_tactician
+	trait=trusting
+	trait=shy
+	trait=content
+	1376.10.3={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1442.8.21={
+		death=yes
+	}
+}
+268582={
+	name=Rekhmire
+	dynasty=1049442
+	religion=kemetic_pagan
+	culture=old_egyptian
+	father=268581
+	trait=grey_eminence
+	trait=proud
+	trait=charitable
+	trait=content
+	1406.1.4={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1466.6.6={
+		death=yes
+	}
+}
+# Corte de Vlad: condes vampiros em segredo
+268513={
+	name=Mircea
+	female=no
+	dynasty=1049443
+	religion=satanist
+	culture=vampire_culture
+	trait=vampire
+	trait=secret_vampire
+	trait=hunger_0
+	trait=brilliant_strategist
+	trait=strong_1
+	trait=duelist
+	trait=aggressive_leader
+	trait=brave
+	trait=wroth
+	trait=proud
+	immortal_age=38
+	612.10.31={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_government_type = blood_court_government
+		}
+	}
+}
+268514={
+	name=Ruxandra
+	female=yes
+	dynasty=1049444
+	religion=satanist
+	culture=vampire_culture
+	trait=vampire
+	trait=secret_vampire
+	trait=hunger_0
+	trait=elusive_shadow
+	trait=shrewd
+	trait=attractive
+	trait=deceitful
+	trait=cynical
+	trait=envious
+	immortal_age=27
+	655.10.31={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_government_type = blood_court_government
+		}
+	}
+}
+268515={
+	name=Litovoi
+	female=no
+	dynasty=1049445
+	religion=satanist
+	culture=vampire_culture
+	trait=vampire
+	trait=secret_vampire
+	trait=hunger_0
+	trait=brilliant_strategist
+	trait=brave
+	trait=cruel
+	trait=stubborn
+	immortal_age=44
+	580.10.31={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_government_type = blood_court_government
+		}
+	}
+}
+# Rainha e conselho de Ramesses: mumias, valem em todas as datas
+268583={
+	name="Nefertari"
+	female=yes
+	dynasty=1049446
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=mummy
+	trait=midas_touched
+	trait=genius_1
+	trait=strong_1
+	trait=attractive
+	trait=diligent
+	trait=just
+	trait=kind
+	immortal_age=27
+	19.4.2={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+		}
+	}
+	768.1.2={
+		add_spouse=268452
+	}
+}
+268584={
+	name="Paser"
+	female=no
+	dynasty=1049447
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=mummy
+	trait=grey_eminence
+	trait=shrewd
+	trait=gregarious
+	trait=honest
+	trait=just
+	immortal_age=44
+	2.3.11={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+		}
+	}
+	768.1.2={
+		employer=268452
+		effect = {
+			give_job_title = job_chancellor
+		}
+	}
+}
+268585={
+	name="Ameneminet"
+	female=no
+	dynasty=1049448
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=mummy
+	trait=brilliant_strategist
+	trait=brawny
+	trait=brave
+	trait=diligent
+	trait=desert_expert
+	trait=defensive_leader
+	immortal_age=36
+	9.7.20={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+		}
+	}
+	768.1.2={
+		employer=268452
+		effect = {
+			give_job_title = job_marshal
+		}
+	}
+}
+268586={
+	name="Suty"
+	female=no
+	dynasty=1049449
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=mummy
+	trait=midas_touched
+	trait=shrewd
+	trait=diligent
+	trait=temperate
+	trait=honest
+	immortal_age=41
+	5.1.8={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+		}
+	}
+	768.1.2={
+		employer=268452
+		effect = {
+			give_job_title = job_treasurer
+		}
+	}
+}
+268587={
+	name="Asha-hebsed"
+	female=no
+	dynasty=1049450
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=mummy
+	trait=elusive_shadow
+	trait=shrewd
+	trait=patient
+	trait=deceitful
+	trait=cynical
+	immortal_age=33
+	12.11.3={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+		}
+	}
+	768.1.2={
+		employer=268452
+		effect = {
+			give_job_title = job_spymaster
+		}
+	}
+}
+268588={
+	name="Nebwenenef"
+	female=no
+	dynasty=1049451
+	religion=kemetic_pagan
+	culture=old_egyptian
+	trait=mummy
+	trait=mastermind_theologian
+	trait=shrewd
+	trait=zealous
+	trait=temperate
+	trait=patient
+	immortal_age=52
+	1.10.15={
+		birth=yes
+		effect = {
+			set_character_flag = checked_race
+			set_character_flag = mummy_ready
+		}
+	}
+	768.1.2={
+		employer=268452
+		effect = {
+			give_job_title = job_spiritual
+		}
+	}
+}
+# Tabaristan: gigante zoroastriano, herdeiro dos Nephilim, e a ultima princesa Dabuyid
+268589={
+	name="Gilgamesh"
+	female=no
+	dynasty=7331 # Bavandid
+	father=160290
+	religion=zoroastrian
+	culture=persian
+	trait=mythos_giant
+	trait=genius_1
+	trait=strong_1
+	trait=brilliant_strategist
+	trait=inspiring_leader
+	trait=mountain_expert
+	trait=brave
+	trait=ambitious
+	trait=zealous
+	752.12.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+		create_bloodline = {
+			type = BL_nephilim_descendant
+		}
+	}
+	768.12.1={
+		add_trait = size_1
+	}
+	768.12.2={
+		add_spouse=268590
+	}
+	866.12.30={
+		death=yes
+	}
+}
+268590={
+	name="Azarmidokht"
+	female=yes
+	dynasty=214020 # Dabuyid
+	father=216013
+	religion=zoroastrian
+	culture=persian
+	trait=midas_touched
+	trait=genius_1
+	trait=strong_1
+	trait=diligent
+	trait=content
+	trait=trusting
+	752.6.1={
+		birth=yes
+	}
+	768.12.2={
+		add_spouse=268589
+	}
+	820.1.1={
+		death=yes
+	}
+}

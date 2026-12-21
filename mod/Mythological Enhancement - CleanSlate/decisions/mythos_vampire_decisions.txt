@@ -19,7 +19,16 @@ decisions = {
 			trait = known_vampire
 			culture = vampire_culture
 			independent = yes
-			prestige = 10000
+			OR = {
+				prestige = 10000
+				AND = {
+					prestige = 5000
+					custom_tooltip = {
+						text = nocturne_path_done_tt
+						hidden_tooltip = { has_character_flag = nocturne_path_3 }
+					}
+				}
+			}
 			age = 100
 			war = no
 		}
@@ -124,6 +133,7 @@ decisions = {
 				prisoner = yes
 				NOR = {
 					trait = vampire
+					trait = lich
 					trait = zombie
 					trait = known_werewolf
 					trait = demon_trait
@@ -846,6 +856,7 @@ targetted_decisions = {
 				trait = djinn
 				trait = giant
 				trait = god
+				trait = lich
 				trait = zombie
 				character = FROM
 			}
@@ -956,6 +967,7 @@ targetted_decisions = {
 				}
 				NOR = {
 					trait = vampire
+					trait = lich
 					trait = zombie
 					trait = known_werewolf
 					trait = demon_trait
@@ -1123,6 +1135,7 @@ targetted_decisions = {
 					NOR = {
 						trait = vampire
 						trait = werewolf
+						trait = lich
 						trait = zombie
 						trait = demon_trait
 						trait = ethereal_trait
@@ -1243,6 +1256,7 @@ targetted_decisions = {
 				}
 				NOR = {
 					trait = vampire
+					trait = lich
 					trait = zombie
 					trait = known_werewolf
 					trait = demon_trait

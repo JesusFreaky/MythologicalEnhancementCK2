@@ -1071,3 +1071,41 @@ glorious_jotnar_tactic = {
 		factor = 1
 	}
 }
+
+# Bencao de Anubis: so contra mortos-vivos
+judgement_of_anubis_tactic = {
+	days = 12
+	sprite = 7
+	group = advance
+
+	trigger = {
+		phase = melee
+		flank_has_leader = yes
+		leader = {
+			OR = {
+				AND = {
+					has_character_modifier = blessing_of_anubis
+					any_current_enemy = { OR = { trait = zombie trait = lich religion = the_damned } }
+				}
+				liege = {
+					has_character_modifier = blessing_of_anubis
+					any_current_enemy = { OR = { trait = zombie trait = lich religion = the_damned } }
+				}
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	light_infantry_offensive = 1.2
+	heavy_infantry_offensive = 1.2
+	pikemen_offensive = 1.2
+	archers_offensive = 1.2
+	light_cavalry_offensive = 1.2
+	knights_offensive = 1.2
+	light_infantry_defensive = 0.3
+	heavy_infantry_defensive = 0.3
+	pikemen_defensive = 0.3
+}

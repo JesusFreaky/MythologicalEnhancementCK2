@@ -13,7 +13,13 @@ de_jure_laws = {
 		group = crown_authority
 		
 		allow = {
-			owner = { has_landed_title = e_zombie }
+			owner = {
+				trait = zombie
+				OR = {
+					has_landed_title = e_zombie
+					has_landed_title = e_mali
+				}
+			}
 		}
 		potential = {
 			owner = { trait = zombie }

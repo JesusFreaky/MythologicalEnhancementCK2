@@ -1717,6 +1717,7 @@ character_event = {
 			#trait = infertile
 			trait = god
 			trait = immortal
+			trait = lich
 			trait = zombie # Undead should always be infertile
 			trait = mummy
 			trait = known_vampire
@@ -2323,6 +2324,7 @@ character_event = {
 			AND = {
 				is_ruler = yes
 				OR = {
+					trait = lich
 					trait = zombie
 					any_owned_bloodline = { has_bloodline_flag = bank_interest }
 				}
@@ -2355,7 +2357,7 @@ character_event = {
 	immediate = {
 		# Zombies gain troops
 		if = {
-			limit = { trait = zombie }
+			limit = { OR = { trait = zombie trait = lich } }
 			character_event = { id = ZOMBIE.11 }
 		}
 		# New Purity system

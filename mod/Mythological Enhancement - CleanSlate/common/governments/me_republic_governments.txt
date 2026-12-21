@@ -25,6 +25,8 @@ draconic_merchant_republic_government = {
 		frame_suffix = "_merchant_republic"
 		title_prefix = "city_"
 		potential = {
+			NOT = { trait = lich }
+			NOT = { trait = mummy }
 			culture = draconic
 			OR = {
 				controls_religion = no
@@ -130,6 +132,8 @@ draconic_governorship = {
 		frame_suffix = "_republic"
 		title_prefix = "governor_"
 		potential = {
+			NOT = { trait = lich }
+			NOT = { trait = mummy }
 			NAND = {
 				controls_religion = yes
 				NOT = { religion_group = muslim }

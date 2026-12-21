@@ -13,7 +13,7 @@
 - Ruler Designer Unlocked — opções de criação e alteração do personagem/governo.
 - Bloodline Enhance, Roll's Community Traits e componentes de genética — arquivos compartilhados com o Vanilla Enhancement.
 
-O Vanilla Enhancement contém outros mods de referência, incluindo Less Random Deadly Duels e Flogi's Buildings & Technology. Não presumir que todos estejam integrados integralmente no Mythos.
+O Vanilla Enhancement contém outros mods de referência, incluindo Less Random Deadly Duels e Flogi's Buildings & Technology. Não presumir que todos estejam integrados integralmente no Mythos. As chances do Less Random Deadly Duels (Dragatus) foram adaptadas ao sistema de duelos do CleanSlate.
 
 ## Atribuição e redistribuição
 

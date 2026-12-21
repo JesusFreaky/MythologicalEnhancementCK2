@@ -9190,7 +9190,7 @@ upgrade_hunger_trait = {
 		hidden_tooltip = { remove_trait = hunger_0 }
 		add_trait = hunger_1
 	}
-	if = {
+	else_if = {
 		limit = { trait = hunger_1 }
 		hidden_tooltip = { remove_trait = hunger_1 }
 		add_trait = hunger_2
@@ -9226,4 +9226,724 @@ upgrade_hunger_trait = {
 	#	}
 	#}
 }
-	
+
+# Usado so pela decisao present_debutante, no escopo da debutante.
+# Educacao de stewardship nivel 2 ou mais, e tendencia a virtudes.
+refine_debutante_effect = {
+	if = {
+		limit = {
+			NOR = {
+				trait = thrifty_clerk
+				trait = fortune_builder
+				trait = midas_touched
+			}
+		}
+		remove_trait = amateurish_plotter
+		remove_trait = flamboyant_schemer
+		remove_trait = intricate_webweaver
+		remove_trait = elusive_shadow
+		remove_trait = naive_appeaser
+		remove_trait = underhanded_rogue
+		remove_trait = charismatic_negotiator
+		remove_trait = grey_eminence
+		remove_trait = indulgent_wastrel
+		remove_trait = misguided_warrior
+		remove_trait = tough_soldier
+		remove_trait = skilled_tactician
+		remove_trait = brilliant_strategist
+		remove_trait = detached_priest
+		remove_trait = dutiful_cleric
+		remove_trait = scholarly_theologian
+		remove_trait = mastermind_theologian
+		remove_trait = novice_mage
+		remove_trait = eldritch_scholar
+		remove_trait = veteran_wizard
+		remove_trait = arcane_master
+		random_list = {
+			60 = { add_trait = thrifty_clerk }
+			30 = { add_trait = fortune_builder }
+			10 = { add_trait = midas_touched }
+		}
+	}
+
+	# Cada vicio tem 75% de chance de virar a virtude oposta
+	if = {
+		limit = { trait = lustful }
+		random = {
+			chance = 75
+			remove_trait = lustful
+			add_trait = chaste
+		}
+	}
+	if = {
+		limit = { trait = gluttonous }
+		random = {
+			chance = 75
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+	}
+	if = {
+		limit = { trait = greedy }
+		random = {
+			chance = 75
+			remove_trait = greedy
+			add_trait = charitable
+		}
+	}
+	if = {
+		limit = { trait = slothful }
+		random = {
+			chance = 75
+			remove_trait = slothful
+			add_trait = diligent
+		}
+	}
+	if = {
+		limit = { trait = envious NOT = { trait = cruel } }
+		random = {
+			chance = 75
+			remove_trait = envious
+			add_trait = kind
+		}
+	}
+	if = {
+		limit = { trait = wroth }
+		random = {
+			chance = 75
+			remove_trait = wroth
+			add_trait = patient
+		}
+	}
+	if = {
+		limit = { trait = proud }
+		random = {
+			chance = 75
+			remove_trait = proud
+			add_trait = humble
+		}
+	}
+
+	# Mais uma virtude que ela ainda nao tenha
+	random_list = {
+		10 = {
+			trigger = {
+				NOR = {
+					trait = chaste
+					trait = lustful
+				}
+			}
+			add_trait = chaste
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = temperate
+					trait = gluttonous
+				}
+			}
+			add_trait = temperate
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = charitable
+					trait = greedy
+				}
+			}
+			add_trait = charitable
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = diligent
+					trait = slothful
+				}
+			}
+			add_trait = diligent
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = kind
+					trait = envious
+					trait = cruel
+				}
+			}
+			add_trait = kind
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = patient
+					trait = wroth
+				}
+			}
+			add_trait = patient
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = humble
+					trait = proud
+				}
+			}
+			add_trait = humble
+		}
+	}
+}
+
+# Decisoes de contratar para o conselho (employment_decisions.txt), no escopo do contratado.
+# Educacao da area no nivel 2 ou mais e dois tracos uteis; tira o defeito oposto ao traco dado.
+refine_commander_effect = {
+	remove_trait = amateurish_plotter
+	remove_trait = flamboyant_schemer
+	remove_trait = intricate_webweaver
+	remove_trait = elusive_shadow
+	remove_trait = naive_appeaser
+	remove_trait = underhanded_rogue
+	remove_trait = charismatic_negotiator
+	remove_trait = grey_eminence
+	remove_trait = indulgent_wastrel
+	remove_trait = thrifty_clerk
+	remove_trait = fortune_builder
+	remove_trait = midas_touched
+	remove_trait = detached_priest
+	remove_trait = dutiful_cleric
+	remove_trait = scholarly_theologian
+	remove_trait = mastermind_theologian
+	remove_trait = novice_mage
+	remove_trait = eldritch_scholar
+	remove_trait = veteran_wizard
+	remove_trait = arcane_master
+	remove_trait = misguided_warrior
+	if = {
+		limit = {
+			NOR = {
+				trait = tough_soldier
+				trait = skilled_tactician
+				trait = brilliant_strategist
+			}
+		}
+		random_list = {
+			65 = { add_trait = tough_soldier }
+			28 = { add_trait = skilled_tactician }
+			7 = { add_trait = brilliant_strategist }
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = inspiring_leader } }
+			add_trait = inspiring_leader
+		}
+		10 = {
+			trigger = { NOT = { trait = organizer } }
+			add_trait = organizer
+		}
+		10 = {
+			trigger = { NOT = { trait = flanker } }
+			add_trait = flanker
+		}
+		10 = {
+			trigger = { NOT = { trait = siege_leader } }
+			add_trait = siege_leader
+		}
+		10 = {
+			trigger = { NOT = { trait = defensive_leader } }
+			add_trait = defensive_leader
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = brave } }
+			remove_trait = craven
+			add_trait = brave
+		}
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+	}
+}
+
+refine_holy_effect = {
+	remove_trait = amateurish_plotter
+	remove_trait = flamboyant_schemer
+	remove_trait = intricate_webweaver
+	remove_trait = elusive_shadow
+	remove_trait = naive_appeaser
+	remove_trait = underhanded_rogue
+	remove_trait = charismatic_negotiator
+	remove_trait = grey_eminence
+	remove_trait = indulgent_wastrel
+	remove_trait = thrifty_clerk
+	remove_trait = fortune_builder
+	remove_trait = midas_touched
+	remove_trait = misguided_warrior
+	remove_trait = tough_soldier
+	remove_trait = skilled_tactician
+	remove_trait = brilliant_strategist
+	remove_trait = novice_mage
+	remove_trait = detached_priest
+	if = {
+		limit = {
+			NOR = {
+				trait = dutiful_cleric
+				trait = scholarly_theologian
+				trait = mastermind_theologian
+				trait = eldritch_scholar
+				trait = veteran_wizard
+				trait = arcane_master
+			}
+		}
+		random_list = {
+			65 = { add_trait = dutiful_cleric }
+			28 = { add_trait = scholarly_theologian }
+			7 = { add_trait = mastermind_theologian }
+		}
+	}
+	# As maravilhas podem dar uma segunda educacao: fica so a maior
+	if = {
+		limit = { trait = mastermind_theologian }
+		remove_trait = scholarly_theologian
+	}
+	if = {
+		limit = {
+			OR = {
+				trait = scholarly_theologian
+				trait = mastermind_theologian
+			}
+		}
+		remove_trait = dutiful_cleric
+		remove_trait = eldritch_scholar
+		remove_trait = veteran_wizard
+		remove_trait = arcane_master
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = temperate } }
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = humble } }
+			remove_trait = proud
+			add_trait = humble
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = temperate } }
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = humble } }
+			remove_trait = proud
+			add_trait = humble
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+	}
+}
+
+refine_noble_effect = {
+	remove_trait = amateurish_plotter
+	remove_trait = flamboyant_schemer
+	remove_trait = intricate_webweaver
+	remove_trait = elusive_shadow
+	remove_trait = naive_appeaser
+	remove_trait = underhanded_rogue
+	remove_trait = charismatic_negotiator
+	remove_trait = grey_eminence
+	remove_trait = misguided_warrior
+	remove_trait = tough_soldier
+	remove_trait = skilled_tactician
+	remove_trait = brilliant_strategist
+	remove_trait = detached_priest
+	remove_trait = dutiful_cleric
+	remove_trait = scholarly_theologian
+	remove_trait = mastermind_theologian
+	remove_trait = novice_mage
+	remove_trait = eldritch_scholar
+	remove_trait = veteran_wizard
+	remove_trait = arcane_master
+	remove_trait = indulgent_wastrel
+	if = {
+		limit = {
+			NOR = {
+				trait = thrifty_clerk
+				trait = fortune_builder
+				trait = midas_touched
+			}
+		}
+		random_list = {
+			65 = { add_trait = thrifty_clerk }
+			28 = { add_trait = fortune_builder }
+			7 = { add_trait = midas_touched }
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = temperate } }
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = temperate } }
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+	}
+}
+
+refine_diplomat_effect = {
+	remove_trait = amateurish_plotter
+	remove_trait = flamboyant_schemer
+	remove_trait = intricate_webweaver
+	remove_trait = elusive_shadow
+	remove_trait = indulgent_wastrel
+	remove_trait = thrifty_clerk
+	remove_trait = fortune_builder
+	remove_trait = midas_touched
+	remove_trait = misguided_warrior
+	remove_trait = tough_soldier
+	remove_trait = skilled_tactician
+	remove_trait = brilliant_strategist
+	remove_trait = detached_priest
+	remove_trait = dutiful_cleric
+	remove_trait = scholarly_theologian
+	remove_trait = mastermind_theologian
+	remove_trait = novice_mage
+	remove_trait = eldritch_scholar
+	remove_trait = veteran_wizard
+	remove_trait = arcane_master
+	remove_trait = naive_appeaser
+	if = {
+		limit = {
+			NOR = {
+				trait = underhanded_rogue
+				trait = charismatic_negotiator
+				trait = grey_eminence
+			}
+		}
+		random_list = {
+			65 = { add_trait = underhanded_rogue }
+			28 = { add_trait = charismatic_negotiator }
+			7 = { add_trait = grey_eminence }
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = gregarious } }
+			remove_trait = shy
+			add_trait = gregarious
+		}
+		10 = {
+			trigger = { NOT = { trait = honest } }
+			remove_trait = deceitful
+			add_trait = honest
+		}
+		10 = {
+			trigger = { NOT = { trait = kind } }
+			remove_trait = envious
+			remove_trait = cruel
+			add_trait = kind
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+		10 = {
+			trigger = { NOT = { trait = charitable } }
+			remove_trait = greedy
+			add_trait = charitable
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = gregarious } }
+			remove_trait = shy
+			add_trait = gregarious
+		}
+		10 = {
+			trigger = { NOT = { trait = honest } }
+			remove_trait = deceitful
+			add_trait = honest
+		}
+		10 = {
+			trigger = { NOT = { trait = kind } }
+			remove_trait = envious
+			remove_trait = cruel
+			add_trait = kind
+		}
+		10 = {
+			trigger = { NOT = { trait = just } }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+		10 = {
+			trigger = { NOT = { trait = charitable } }
+			remove_trait = greedy
+			add_trait = charitable
+		}
+	}
+}
+
+refine_spy_effect = {
+	remove_trait = naive_appeaser
+	remove_trait = underhanded_rogue
+	remove_trait = charismatic_negotiator
+	remove_trait = grey_eminence
+	remove_trait = indulgent_wastrel
+	remove_trait = thrifty_clerk
+	remove_trait = fortune_builder
+	remove_trait = midas_touched
+	remove_trait = misguided_warrior
+	remove_trait = tough_soldier
+	remove_trait = skilled_tactician
+	remove_trait = brilliant_strategist
+	remove_trait = detached_priest
+	remove_trait = dutiful_cleric
+	remove_trait = scholarly_theologian
+	remove_trait = mastermind_theologian
+	remove_trait = novice_mage
+	remove_trait = eldritch_scholar
+	remove_trait = veteran_wizard
+	remove_trait = arcane_master
+	remove_trait = amateurish_plotter
+	if = {
+		limit = {
+			NOR = {
+				trait = flamboyant_schemer
+				trait = intricate_webweaver
+				trait = elusive_shadow
+			}
+		}
+		random_list = {
+			65 = { add_trait = flamboyant_schemer }
+			28 = { add_trait = intricate_webweaver }
+			7 = { add_trait = elusive_shadow }
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = cynical } }
+			remove_trait = zealous
+			add_trait = cynical
+		}
+	}
+	random_list = {
+		10 = {
+			trigger = { NOT = { trait = patient } }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		10 = {
+			trigger = { NOT = { trait = diligent } }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		10 = {
+			trigger = { NOT = { trait = cynical } }
+			remove_trait = zealous
+			add_trait = cynical
+		}
+	}
+	# Repoe o que Content e Trusting tiram
+	change_intrigue = 3
+}
+
+# Todo contratado por decisao (employment_decisions.txt) vem conformado e confiante.
+loyal_recruit_effect = {
+	remove_trait = ambitious
+	remove_trait = paranoid
+	add_trait = content
+	add_trait = trusting
+}
+
+# Lichdom: transforma o personagem em lich e, se for governante, ajusta o governo
+become_lich_effect = {
+	hidden_effect = {
+		remove_trait = zombie
+		remove_trait = zombie_infection
+		remove_trait = mummy
+		remove_trait = lich
+		add_trait = lich
+		set_graphical_culture = undead_revenant
+		set_undead_culture = yes
+		religion = the_damned
+		set_character_flag = checked_race
+		set_character_flag = lich_ready
+		if = {
+			limit = {
+				is_landed = yes
+				is_patrician = no
+				mercenary = no
+				holy_order = no
+			}
+			set_government_type = lichdom_government
+		}
+	}
+}
+
+# Eternal Dynasty: transforma o personagem em mumia e, se for governante, ajusta o governo
+become_mummy_effect = {
+	hidden_effect = {
+		remove_trait = zombie_infection
+		remove_trait = mummy
+		add_trait = mummy
+		set_character_flag = checked_race
+		set_character_flag = mummy_ready
+		if = {
+			limit = {
+				is_landed = yes
+				is_patrician = no
+				mercenary = no
+				holy_order = no
+			}
+			set_government_type = eternal_dynasty_government
+		}
+	}
+}
+
+# Uma bencao por vez
+clear_kemetic_blessings_effect = {
+	hidden_effect = {
+		remove_character_modifier = blessing_of_ra
+		remove_character_modifier = blessing_of_osiris
+		remove_character_modifier = blessing_of_anubis
+		remove_character_modifier = blessing_of_thoth
+	}
+}
+
+# Sorteia uma das 4 Maldicoes da Tumba para o personagem
+tomb_curse_effect = {
+	random_list = {
+		25 = { character_event = { id = MUMMY.32 } }
+		25 = { character_event = { id = MUMMY.33 } }
+		25 = { character_event = { id = MUMMY.34 } }
+		25 = { character_event = { id = MUMMY.35 } }
+	}
+}
+
+lift_tomb_curse_effect = {
+	hidden_effect = {
+		remove_character_modifier = tomb_curse_locusts
+		remove_character_modifier = tomb_curse_sleepless
+		remove_character_modifier = tomb_curse_sands
+		remove_character_modifier = tomb_curse_barren_house
+	}
+}
+
+# Da ao vampiro o traco de idade certo
+set_vampire_age_effect = {
+	hidden_tooltip = {
+		remove_trait = vampire_age_1
+		remove_trait = vampire_age_2
+		remove_trait = vampire_age_3
+		remove_trait = vampire_age_4
+		remove_trait = vampire_age_5
+	}
+	if = {
+		limit = { age = 250 }
+		add_trait = vampire_age_5
+	}
+	else_if = {
+		limit = { age = 150 }
+		add_trait = vampire_age_4
+	}
+	else_if = {
+		limit = { age = 100 }
+		add_trait = vampire_age_3
+	}
+	else_if = {
+		limit = { age = 50 }
+		add_trait = vampire_age_2
+	}
+	else = {
+		add_trait = vampire_age_1
+	}
+}

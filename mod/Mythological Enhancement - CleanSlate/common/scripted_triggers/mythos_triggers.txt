@@ -39,6 +39,7 @@ has_lifestyle_theology_trigger = {
 is_undead = {
 	OR = {
 		trait = vampire
+		trait = lich
 		trait = zombie
 		trait = mummy
 	}
@@ -601,6 +602,7 @@ race_monster = {
 	OR = {
 		trait = vampire
 		trait = known_werewolf
+		trait = lich
 		trait = zombie
 		trait = mummy
 		trait = demon_trait
@@ -634,6 +636,7 @@ race_disease_immune = {
 		trait = god
 		trait = demon_trait
 		trait = ethereal_trait
+		trait = lich
 		trait = zombie
 		trait = necromancer
 		# Vampires can't get disease normally, but can through feeding
@@ -671,6 +674,7 @@ is_human = {
 		trait = half_giant
 		trait = god
 		trait = demi_god
+		trait = lich
 		trait = zombie
 		trait = djinn
 		trait = mummy
@@ -741,6 +745,7 @@ is_unblemished = {
 		trait = blinded
 		trait = eunuch
 		trait = lovers_pox
+		trait = lich
 		trait = zombie
 	}
 }
@@ -1844,6 +1849,7 @@ inquisitor = {
 
 unsafe_vampire_food = {
 	OR = {
+		trait = lich
 		trait = zombie
 		trait = werewolf
 		trait = vampire
@@ -1875,6 +1881,7 @@ is_monster_to_root = {
 		NOR = {
 			trait = demon_trait
 			trait = ethereal_trait
+			trait = lich
 			trait = zombie
 		}
 	}
@@ -1968,9 +1975,10 @@ is_monster_to_root = {
 			}
 		}
 		AND = {
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			ROOT = {
 				NOR = {
+					trait = lich
 					trait = zombie
 					trait = necromancer
 					society_member_of = the_cold_ones
@@ -2017,7 +2025,7 @@ is_monster_to_root = {
 			trait = djinn
 			trait = mythos_giant
 			trait = half_giant
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			trait = mummy
 			trait = ethereal_trait
 		}
@@ -2029,6 +2037,7 @@ is_monster_to_prev = {
 		NOR = {
 			trait = demon_trait
 			trait = ethereal_trait
+			trait = lich
 			trait = zombie
 		}
 	}
@@ -2041,6 +2050,7 @@ is_monster_to_prev = {
 			trait = necromancer
 			PREV = {
 				NOR = {
+					trait = lich
 					trait = zombie
 					trait = necromancer
 				}
@@ -2121,9 +2131,10 @@ is_monster_to_prev = {
 			}
 		}
 		AND = {
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			PREV = {
 				NOR = {
+					trait = lich
 					trait = zombie
 					society_member_of = the_cold_ones
 					trait = necromancer
@@ -2169,7 +2180,7 @@ is_monster_to_prev = {
 			trait = djinn
 			trait = mythos_giant
 			trait = half_giant
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			trait = mummy
 			trait = ethereal_trait
 		}
@@ -2181,6 +2192,7 @@ is_monster_to_from = {
 		NOR = {
 			trait = demon_trait
 			trait = ethereal_trait
+			trait = lich
 			trait = zombie
 		}
 	}
@@ -2193,6 +2205,7 @@ is_monster_to_from = {
 			trait = necromancer
 			ROOT_FROM = {
 				NOR = {
+					trait = lich
 					trait = zombie
 					trait = necromancer
 				}
@@ -2273,9 +2286,10 @@ is_monster_to_from = {
 			}
 		}
 		AND = {
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			ROOT_FROM = {
 				NOR = {
+					trait = lich
 					trait = zombie
 					society_member_of = the_cold_ones
 					trait = necromancer
@@ -2321,7 +2335,7 @@ is_monster_to_from = {
 			trait = djinn
 			trait = mythos_giant
 			trait = half_giant
-			trait = zombie
+			OR = { trait = zombie trait = lich }
 			trait = mummy
 			trait = ethereal_trait
 		}
@@ -2618,6 +2632,7 @@ has_undead_building_tribal = {
 immune_to_infection = {
 	OR = {
 		trait = god
+		trait = lich
 		trait = zombie
 		trait = demon_trait
 		trait = ethereal_trait
@@ -2793,6 +2808,7 @@ is_infertile = {
 		trait = ethereal_trait
 		trait = celibate
 		trait = eunuch
+		trait = lich
 		trait = zombie
 		trait = mummy
 	}
@@ -3915,4 +3931,70 @@ low_werewolf_turn_resistance = {
 no_werewolf_turn_resistance = {
 	high_werewolf_turn_resistance = no
 	low_werewolf_turn_resistance = no
+}
+
+# Necrontyr: lorde da IA que ainda nao pode atacar nem espalhar praga para fora.
+# A trava abre para sempre quando alguem tiver o imperio (e_mali).
+necrontyr_sealed_trigger = {
+	ai = yes
+	OR = { trait = zombie trait = lich }
+	e_mali = { has_holder = no }
+	capital_scope = { region = custom_necrontyr }
+}
+
+# Lichdom: filho de lich, vivo ou erguido
+lich_parent_trigger = {
+	OR = {
+		father_even_if_dead = { trait = lich }
+		mother_even_if_dead = { trait = lich }
+	}
+}
+
+# Eternal Dynasty
+is_kemetic_faith_trigger = {
+	OR = {
+		religion = kemetic_pagan
+		religion = kemetic_pagan_reformed
+		religion = atenist
+	}
+}
+
+has_kemetic_blessing_trigger = {
+	OR = {
+		has_character_modifier = blessing_of_ra
+		has_character_modifier = blessing_of_osiris
+		has_character_modifier = blessing_of_anubis
+		has_character_modifier = blessing_of_thoth
+	}
+}
+
+# Maldicao da Tumba
+has_tomb_curse_trigger = {
+	OR = {
+		has_character_modifier = tomb_curse_locusts
+		has_character_modifier = tomb_curse_sleepless
+		has_character_modifier = tomb_curse_sands
+		has_character_modifier = tomb_curse_barren_house
+	}
+}
+
+# Quem nao pode receber: mumias, fieis, ja amaldicoados e quem devolveu as oferendas ha pouco
+can_be_tomb_cursed_trigger = {
+	NOT = { trait = mummy }
+	is_kemetic_faith_trigger = no
+	has_tomb_curse_trigger = no
+	OR = {
+		NOT = { has_character_flag = returned_grave_goods }
+		had_character_flag = { flag = returned_grave_goods days = 1825 }
+	}
+}
+
+# Senhor da Casa de Dracula: Vlad, ou um vampiro independente da linhagem dele
+is_lord_of_dracula_trigger = {
+	trait = vampire
+	independent = yes
+	OR = {
+		character = 268286
+		any_owned_bloodline = { has_bloodline_flag = house_of_dracula }
+	}
 }
