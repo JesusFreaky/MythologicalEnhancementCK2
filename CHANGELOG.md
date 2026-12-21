@@ -8,6 +8,11 @@
 - Custos: Commander 15 de prestígio (era 25) e o mesmo ouro; Holy Man e Holy Woman 10 de ouro e 15 de piedade (eram 25 de piedade); Noble passa a custar também 15 de prestígio.
 - Todos os contratados por essas decisões, inclusive a débutante, vêm sempre com Content e Trusting, sem Ambitious nem Paranoid.
 - Nova decisão Invite Spy to Court, no mesmo molde e custo da Diplomat, com 3 pontos extras de Intrigue para compensar Content e Trusting.
+- Necrontyr: a região do Mali vira zona morta desde 769 e em todas as datas. São 8 lordes mortos-vivos imortais, um por ducado, sem condes, todos com claim no império. Os 25 condados são undead_revenant e the_damned. Império, reinos, ducados e condados têm nomes novos.
+- Mortos-vivos no history só em Necrontyr: Puri, Trinkitat, Bryansk, Ravenna, Bjarmia e vizinhos voltam aos donos do CleanSlate.
+- Enquanto ninguém tiver o império de Necrontyr, os lordes da IA não declaram guerra a vivos nem espalham praga por conta própria. Quem for rei com 15 dos 25 condados recebe o império.
+- Herdeiro vivo de um governante morto-vivo da religião Damned também se torna morto-vivo.
+- Yuari e Dyamare deixam de ser vassalos de Songhay no history.
 
 ## Volta das datas originais (20/12/2026)
 

@@ -18,15 +18,32 @@ character_event = {
 		#is_ruler = yes
 		#prisoner = no
 		trait = zombie
-		e_zombie = { has_holder = no }
 		higher_tier_than = DUKE
+		trigger_if = {
+			# Necrontyr: quem tem a capital na zona morta une Necrontyr (15 dos 25 condados)
+			limit = { capital_scope = { region = custom_necrontyr } }
+			e_mali = { has_holder = no }
+			any_realm_province = {
+				count >= 15
+				region = custom_necrontyr
+			}
+		}
+		trigger_else = {
+			e_zombie = { has_holder = no }
+		}
 	}
 	
 	option = {
 		name = "EVTOPTA_ZOMBIE.1"
-		e_zombie = {
-			grant_title = ROOT
-			culture = ROOT
+		if = {
+			limit = { capital_scope = { region = custom_necrontyr } }
+			e_mali = { grant_title = ROOT }
+		}
+		else = {
+			e_zombie = {
+				grant_title = ROOT
+				culture = ROOT
+			}
 		}
 		set_special_character_title = "Archrevenant"
 		
@@ -1251,6 +1268,7 @@ character_event = {
 	
 	trigger = {
 		trait = zombie
+		necrontyr_sealed_trigger = no
 		NOT = {
 			any_demesne_province = {
 				disease = zombie_plague
@@ -1750,5 +1768,27 @@ province_event = {
 				}
 			}
 		}
+	}
+}
+
+# Necrontyr: herdeiro de lorde morto-vivo tambem se ergue como morto-vivo
+character_event = {
+	id = ZOMBIE.42
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	religion = the_damned
+	min_age = 16
+
+	trigger = {
+		culture_group = undead_culture_group
+		is_undead = no
+		NOT = { trait = necromancer }
+	}
+
+	immediate = {
+		add_trait = zombie
+		set_government_type = zombie_horde
 	}
 }

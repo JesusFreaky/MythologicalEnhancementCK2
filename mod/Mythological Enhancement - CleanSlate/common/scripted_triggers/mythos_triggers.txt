@@ -3916,3 +3916,12 @@ no_werewolf_turn_resistance = {
 	high_werewolf_turn_resistance = no
 	low_werewolf_turn_resistance = no
 }
+
+# Necrontyr: lorde da IA que ainda nao pode atacar nem espalhar praga para fora.
+# A trava abre para sempre quando alguem tiver o imperio (e_mali).
+necrontyr_sealed_trigger = {
+	ai = yes
+	trait = zombie
+	e_mali = { has_holder = no }
+	capital_scope = { region = custom_necrontyr }
+}
