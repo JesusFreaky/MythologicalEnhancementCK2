@@ -25,10 +25,11 @@ decisions = {
 					random_list = {
 						95 = {
 							spawn_great_commander_effect = yes
-							event_target:invited_character = { refine_commander_effect = yes }
+							event_target:invited_character = { refine_commander_effect = yes loyal_recruit_effect = yes }
 						}
 						5 = {
 							spawn_fantastic_commander_effect = yes
+							event_target:invited_character = { loyal_recruit_effect = yes }
 							new_character = {
 								opinion = {
 									name = opinion_legendary_commander
@@ -41,7 +42,7 @@ decisions = {
 				}
 				else = {
 					spawn_good_commander_effect = yes
-					event_target:invited_character = { refine_commander_effect = yes }
+					event_target:invited_character = { refine_commander_effect = yes loyal_recruit_effect = yes }
 				}
 			}
 			character_event = { id = NE.1 }
@@ -127,7 +128,10 @@ decisions = {
 					add_trait = brahmin
 				}
 				add_religious_traits = yes
-				hidden_effect = { refine_holy_effect = yes }
+				hidden_effect = {
+					refine_holy_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 			character_event = { id = NE.1 }
@@ -214,7 +218,10 @@ decisions = {
 				}
 
 				add_religious_traits = yes
-				hidden_effect = { refine_holy_effect = yes }
+				hidden_effect = {
+					refine_holy_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 
@@ -277,7 +284,10 @@ decisions = {
 					add_trait = kshatriya
 				}
 				add_religious_traits = yes
-				hidden_effect = { refine_noble_effect = yes }
+				hidden_effect = {
+					refine_noble_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 			character_event = { id = NE.1 }
@@ -346,7 +356,10 @@ decisions = {
 				}
 
 				add_religious_traits = yes
-				hidden_effect = { refine_noble_effect = yes }
+				hidden_effect = {
+					refine_noble_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 
@@ -437,7 +450,10 @@ decisions = {
 					add_trait = kshatriya
 				}
 				add_religious_traits = yes
-				hidden_effect = { refine_diplomat_effect = yes }
+				hidden_effect = {
+					refine_diplomat_effect = yes
+					loyal_recruit_effect = yes
+				}
 				save_event_target_as = invited_character
 			}
 			character_event = { id = NE.1 }
@@ -473,6 +489,7 @@ decisions = {
 					remove_trait = imbecile
 					remove_trait = dull
 					refine_debutante_effect = yes
+					loyal_recruit_effect = yes
 				}
 			}
 
