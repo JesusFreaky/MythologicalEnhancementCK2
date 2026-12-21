@@ -1,5 +1,9 @@
 # Changelog
 
+## Em develop
+
+- Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
+
 ## Volta das datas originais (20/12/2026)
 
 - Removido o bookmark The Age of Monsters (1000.1.1). Naquela data, muitos condados tinham como dono um personagem já morto, e o jogo trocava o governante ao abrir.

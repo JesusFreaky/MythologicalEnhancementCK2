@@ -9226,4 +9226,169 @@ upgrade_hunger_trait = {
 	#	}
 	#}
 }
-	
+
+# Usado so pela decisao present_debutante, no escopo da debutante.
+# Educacao de stewardship nivel 2 ou mais, e tendencia a virtudes.
+refine_debutante_effect = {
+	if = {
+		limit = {
+			NOR = {
+				trait = thrifty_clerk
+				trait = fortune_builder
+				trait = midas_touched
+			}
+		}
+		remove_trait = amateurish_plotter
+		remove_trait = flamboyant_schemer
+		remove_trait = intricate_webweaver
+		remove_trait = elusive_shadow
+		remove_trait = naive_appeaser
+		remove_trait = underhanded_rogue
+		remove_trait = charismatic_negotiator
+		remove_trait = grey_eminence
+		remove_trait = indulgent_wastrel
+		remove_trait = misguided_warrior
+		remove_trait = tough_soldier
+		remove_trait = skilled_tactician
+		remove_trait = brilliant_strategist
+		remove_trait = detached_priest
+		remove_trait = dutiful_cleric
+		remove_trait = scholarly_theologian
+		remove_trait = mastermind_theologian
+		remove_trait = novice_mage
+		remove_trait = eldritch_scholar
+		remove_trait = veteran_wizard
+		remove_trait = arcane_master
+		random_list = {
+			60 = { add_trait = thrifty_clerk }
+			30 = { add_trait = fortune_builder }
+			10 = { add_trait = midas_touched }
+		}
+	}
+
+	# Cada vicio tem 75% de chance de virar a virtude oposta
+	if = {
+		limit = { trait = lustful }
+		random = {
+			chance = 75
+			remove_trait = lustful
+			add_trait = chaste
+		}
+	}
+	if = {
+		limit = { trait = gluttonous }
+		random = {
+			chance = 75
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+	}
+	if = {
+		limit = { trait = greedy }
+		random = {
+			chance = 75
+			remove_trait = greedy
+			add_trait = charitable
+		}
+	}
+	if = {
+		limit = { trait = slothful }
+		random = {
+			chance = 75
+			remove_trait = slothful
+			add_trait = diligent
+		}
+	}
+	if = {
+		limit = { trait = envious NOT = { trait = cruel } }
+		random = {
+			chance = 75
+			remove_trait = envious
+			add_trait = kind
+		}
+	}
+	if = {
+		limit = { trait = wroth }
+		random = {
+			chance = 75
+			remove_trait = wroth
+			add_trait = patient
+		}
+	}
+	if = {
+		limit = { trait = proud }
+		random = {
+			chance = 75
+			remove_trait = proud
+			add_trait = humble
+		}
+	}
+
+	# Mais uma virtude que ela ainda nao tenha
+	random_list = {
+		10 = {
+			trigger = {
+				NOR = {
+					trait = chaste
+					trait = lustful
+				}
+			}
+			add_trait = chaste
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = temperate
+					trait = gluttonous
+				}
+			}
+			add_trait = temperate
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = charitable
+					trait = greedy
+				}
+			}
+			add_trait = charitable
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = diligent
+					trait = slothful
+				}
+			}
+			add_trait = diligent
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = kind
+					trait = envious
+					trait = cruel
+				}
+			}
+			add_trait = kind
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = patient
+					trait = wroth
+				}
+			}
+			add_trait = patient
+		}
+		10 = {
+			trigger = {
+				NOR = {
+					trait = humble
+					trait = proud
+				}
+			}
+			add_trait = humble
+		}
+	}
+}
