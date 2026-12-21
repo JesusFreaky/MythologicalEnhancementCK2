@@ -655,3 +655,155 @@ refuses_the_crown = {
 	child_opinion = -5
 	church_opinion = 5
 }
+
+# Idade dos vampiros: trocados pelo evento VAMPIRE.207, uma vez por ano
+vampire_age_1 = { # menos de 50 anos
+	opposites = {
+		vampire_age_2
+		vampire_age_3
+		vampire_age_4
+		vampire_age_5
+	}
+	potential = {
+		trait = vampire
+	}
+	
+	birth = 0
+	customizer = no
+	ruler_designer_cost = 0
+	hidden_from_others = yes
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = vampire
+			trait = necromancer
+			FROM = { trait = known_vampire }
+		}
+	}
+	
+	combat_rating = 5
+}
+vampire_age_2 = { # 50 anos ou mais
+	opposites = {
+		vampire_age_1
+		vampire_age_3
+		vampire_age_4
+		vampire_age_5
+	}
+	potential = {
+		trait = vampire
+	}
+	
+	birth = 0
+	customizer = no
+	ruler_designer_cost = 0
+	hidden_from_others = yes
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = vampire
+			trait = necromancer
+			FROM = { trait = known_vampire }
+		}
+	}
+	
+	intrigue = 1
+	combat_rating = 10
+}
+vampire_age_3 = { # 100 anos ou mais
+	opposites = {
+		vampire_age_1
+		vampire_age_2
+		vampire_age_4
+		vampire_age_5
+	}
+	potential = {
+		trait = vampire
+	}
+	
+	birth = 0
+	customizer = no
+	ruler_designer_cost = 0
+	hidden_from_others = yes
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = vampire
+			trait = necromancer
+			FROM = { trait = known_vampire }
+		}
+	}
+	
+	intrigue = 2
+	martial = 1
+	combat_rating = 20
+	command_modifier = {
+		damage = 0.05
+	}
+}
+vampire_age_4 = { # 150 anos ou mais
+	opposites = {
+		vampire_age_1
+		vampire_age_2
+		vampire_age_3
+		vampire_age_5
+	}
+	potential = {
+		trait = vampire
+	}
+	
+	birth = 0
+	customizer = no
+	ruler_designer_cost = 0
+	hidden_from_others = yes
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = vampire
+			trait = necromancer
+			FROM = { trait = known_vampire }
+		}
+	}
+	
+	intrigue = 3
+	martial = 2
+	learning = 2
+	combat_rating = 35
+	command_modifier = {
+		damage = 0.1
+	}
+}
+vampire_age_5 = { # 250 anos ou mais
+	opposites = {
+		vampire_age_1
+		vampire_age_2
+		vampire_age_3
+		vampire_age_4
+	}
+	potential = {
+		trait = vampire
+	}
+	
+	birth = 0
+	customizer = no
+	ruler_designer_cost = 0
+	hidden_from_others = yes
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = vampire
+			trait = necromancer
+			FROM = { trait = known_vampire }
+		}
+	}
+	
+	intrigue = 5
+	martial = 4
+	learning = 4
+	combat_rating = 50
+	command_modifier = {
+		damage = 0.15
+		morale_offence = 0.15
+		morale_defence = 0.15
+	}
+}

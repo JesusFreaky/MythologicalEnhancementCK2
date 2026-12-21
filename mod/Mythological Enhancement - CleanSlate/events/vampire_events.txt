@@ -15589,3 +15589,106 @@ character_event = {
 		}
 	}
 }
+
+# VAMPIRE.207 - Idade dos vampiros (anual e no inicio)
+character_event = {
+	id = VAMPIRE.207
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = vampire_age_1
+			trait = vampire_age_2
+			trait = vampire_age_3
+			trait = vampire_age_4
+			trait = vampire_age_5
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = { NOT = { trait = vampire } }
+			remove_trait = vampire_age_1
+			remove_trait = vampire_age_2
+			remove_trait = vampire_age_3
+			remove_trait = vampire_age_4
+			remove_trait = vampire_age_5
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOR = {
+						trait = vampire_age_1
+						trait = vampire_age_2
+						trait = vampire_age_3
+						trait = vampire_age_4
+						trait = vampire_age_5
+					}
+					AND = {
+						age = 50
+						NOR = {
+							trait = vampire_age_2
+							trait = vampire_age_3
+							trait = vampire_age_4
+							trait = vampire_age_5
+						}
+					}
+					AND = {
+						age = 100
+						NOR = {
+							trait = vampire_age_3
+							trait = vampire_age_4
+							trait = vampire_age_5
+						}
+					}
+					AND = {
+						age = 150
+						NOR = {
+							trait = vampire_age_4
+							trait = vampire_age_5
+						}
+					}
+					AND = {
+						age = 250
+						NOR = {
+							trait = vampire_age_5
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					ai = no
+					OR = {
+						trait = vampire_age_1
+						trait = vampire_age_2
+						trait = vampire_age_3
+						trait = vampire_age_4
+						trait = vampire_age_5
+					}
+				}
+				character_event = { id = VAMPIRE.208 }
+			}
+			else = {
+				set_vampire_age_effect = yes
+			}
+		}
+	}
+}
+
+# VAMPIRE.208 - Jogador vampiro sobe de idade
+character_event = {
+	id = VAMPIRE.208
+	desc = EVTDESC_VAMPIRE.208
+	picture = GFX_evt_lunatic
+	border = GFX_event_normal_frame_intrigue
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTA_VAMPIRE.208
+		set_vampire_age_effect = yes
+	}
+}

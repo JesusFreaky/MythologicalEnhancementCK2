@@ -23,6 +23,8 @@
 - Lichdom, etapa 2: Ritual of Lichdom, para necromantes com Learning 18 (1.000 de Mana e 500 de ouro; 60% lich, 25% ferido, 15% morte).
 - Egito Kemetic: Ramesses independente com os ducados de Alexandria e Cairo (8 condados Kemetic e Old Egyptian) em todas as datas de início. Os três vassalos vivos têm linhagens próprias até o fim do jogo.
 - Vlad Draculesti independente em todas as datas de início, com Transilvânia e Muntênia (7 condados Vlach), governo Blood Court e três condes vampiros. Severin volta à linhagem original.
+- Vlad nasce no ano 1 e tem Arcane Master, Skilled Tactician, Prodigy e Powerful.
+- Vampiros ficam mais fortes com a idade, em 5 níveis: Fledgling (menos de 50 anos), Blooded (50), Elder (100), Ancient (150) e Primordial (250). O traço troca sozinho uma vez por ano e fica escondido se o vampiro é secreto.
 - Ramesses e Vlad aparecem na tela de todas as datas. O reino do Egito tem sede em El-Malhalla em 867 e 936, no lugar do Cairo.
 - Eternal Dynasty: novo governo jogável para múmias. +15% de renda, construção 15% mais barata e rápida, +25% de guarnição, +5 de opinião dos vassalos, +2 de Piety por mês e -15% de tropas.
 - Embalm Successor: por 250 de Piety e 150 de ouro, a cada 5 anos, um Kemetic adulto pode virar múmia (75%; 25% morre) e entrar na dinastia como filho. Máximo de 4 filhos múmia; se o alvo recusar, o custo volta.

@@ -9917,3 +9917,33 @@ lift_tomb_curse_effect = {
 		remove_character_modifier = tomb_curse_barren_house
 	}
 }
+
+# Da ao vampiro o traco de idade certo
+set_vampire_age_effect = {
+	hidden_tooltip = {
+		remove_trait = vampire_age_1
+		remove_trait = vampire_age_2
+		remove_trait = vampire_age_3
+		remove_trait = vampire_age_4
+		remove_trait = vampire_age_5
+	}
+	if = {
+		limit = { age = 250 }
+		add_trait = vampire_age_5
+	}
+	else_if = {
+		limit = { age = 150 }
+		add_trait = vampire_age_4
+	}
+	else_if = {
+		limit = { age = 100 }
+		add_trait = vampire_age_3
+	}
+	else_if = {
+		limit = { age = 50 }
+		add_trait = vampire_age_2
+	}
+	else = {
+		add_trait = vampire_age_1
+	}
+}
