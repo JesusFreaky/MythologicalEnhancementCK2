@@ -3967,3 +3967,24 @@ has_kemetic_blessing_trigger = {
 		has_character_modifier = blessing_of_thoth
 	}
 }
+
+# Maldicao da Tumba
+has_tomb_curse_trigger = {
+	OR = {
+		has_character_modifier = tomb_curse_locusts
+		has_character_modifier = tomb_curse_sleepless
+		has_character_modifier = tomb_curse_sands
+		has_character_modifier = tomb_curse_barren_house
+	}
+}
+
+# Quem nao pode receber: mumias, fieis, ja amaldicoados e quem devolveu as oferendas ha pouco
+can_be_tomb_cursed_trigger = {
+	NOT = { trait = mummy }
+	is_kemetic_faith_trigger = no
+	has_tomb_curse_trigger = no
+	OR = {
+		NOT = { has_character_flag = returned_grave_goods }
+		had_character_flag = { flag = returned_grave_goods days = 1825 }
+	}
+}

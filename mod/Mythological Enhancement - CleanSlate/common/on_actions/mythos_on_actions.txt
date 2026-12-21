@@ -317,6 +317,14 @@ on_siege_over_winner = {
 	events = {
 		MONSTER.3		# Monster hunters take county capital
 		ZOMBIE.16		# Undead take county capital
+		MUMMY.30		# Tomb Curse on whoever takes a Pharaoh's holding
+	}
+}
+
+# ROOT is the owner of the looting unit, FROM is the looted holding title
+on_loot_settlement = {
+	events = {
+		MUMMY.31		# Tomb Curse on whoever loots a Pharaoh's holding
 	}
 }
 

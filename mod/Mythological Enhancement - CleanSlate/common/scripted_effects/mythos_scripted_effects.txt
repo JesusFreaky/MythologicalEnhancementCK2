@@ -9898,3 +9898,22 @@ clear_kemetic_blessings_effect = {
 		remove_character_modifier = blessing_of_thoth
 	}
 }
+
+# Sorteia uma das 4 Maldicoes da Tumba para o personagem
+tomb_curse_effect = {
+	random_list = {
+		25 = { character_event = { id = MUMMY.32 } }
+		25 = { character_event = { id = MUMMY.33 } }
+		25 = { character_event = { id = MUMMY.34 } }
+		25 = { character_event = { id = MUMMY.35 } }
+	}
+}
+
+lift_tomb_curse_effect = {
+	hidden_effect = {
+		remove_character_modifier = tomb_curse_locusts
+		remove_character_modifier = tomb_curse_sleepless
+		remove_character_modifier = tomb_curse_sands
+		remove_character_modifier = tomb_curse_barren_house
+	}
+}
