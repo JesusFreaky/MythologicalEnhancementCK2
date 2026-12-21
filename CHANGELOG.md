@@ -25,6 +25,7 @@
 - Eternal Dynasty: novo governo jogável para múmias. +15% de renda, construção 15% mais barata e rápida, +25% de guarnição, +5 de opinião dos vassalos, +2 de Piety por mês e -15% de tropas.
 - Embalm Successor: por 250 de Piety e 150 de ouro, a cada 5 anos, um Kemetic adulto pode virar múmia (75%; 25% morre) e entrar na dinastia como filho. Máximo de 4 filhos múmia; se o alvo recusar, o custo volta.
 - Bênçãos de Rá, Osíris, Anúbis e Thoth: 200 de Piety, 10 anos, uma por vez.
+- Awaken the Ushabti: por 100 de Piety, a cada 5 anos, o faraó atacado ergue uma guarda de pedra na capital (4.000 para duque, 6.500 para rei, 9.000 para imperador). Some na paz.
 - Corrigida a dinastia de Ramesses, que era a de uma casa indiana.
 - Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos). Raise Undead deixa de aparecer para liches.
 - Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.

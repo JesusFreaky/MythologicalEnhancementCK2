@@ -158,6 +158,131 @@ decisions = {
 			}
 		}
 	}
+
+	# Guarda defensiva: so em guerra em que o farao e o defensor principal
+	awaken_ushabti = {
+		only_playable = yes
+		ai_check_interval = 1
+
+		potential = {
+			trait = mummy
+			government = eternal_dynasty_government
+			is_kemetic_faith_trigger = yes
+			war = yes
+		}
+		allow = {
+			piety = 100
+			is_incapable = no
+			prisoner = no
+			is_primary_war_defender = yes
+			custom_tooltip = {
+				text = awaken_ushabti_cooldown_tt
+				OR = {
+					NOT = { has_character_flag = awakened_ushabti }
+					had_character_flag = { flag = awakened_ushabti days = 1825 }
+				}
+			}
+		}
+		effect = {
+			piety = -100
+			custom_tooltip = { text = awaken_ushabti_tt }
+			hidden_effect = {
+				clr_character_flag = awakened_ushabti
+				set_character_flag = awakened_ushabti
+				trigger_switch = {
+					on_trigger = real_tier
+
+					EMPEROR = {
+						capital_scope = {
+							ROOT = {
+								spawn_unit = {
+									province = PREV
+									home = PREV
+									owner = ROOT
+									troops = {
+										golems = { 7000 7000 }
+										archers = { 2000 2000 }
+									}
+									earmark = ushabti_guard
+									reinforces = no
+									maintenance = no
+									merge = yes
+									disband_on_peace = yes
+									cannot_inherit = yes
+								}
+							}
+						}
+					}
+					KING = {
+						capital_scope = {
+							ROOT = {
+								spawn_unit = {
+									province = PREV
+									home = PREV
+									owner = ROOT
+									troops = {
+										golems = { 5000 5000 }
+										archers = { 1500 1500 }
+									}
+									earmark = ushabti_guard
+									reinforces = no
+									maintenance = no
+									merge = yes
+									disband_on_peace = yes
+									cannot_inherit = yes
+								}
+							}
+						}
+					}
+					DUKE = {
+						capital_scope = {
+							ROOT = {
+								spawn_unit = {
+									province = PREV
+									home = PREV
+									owner = ROOT
+									troops = {
+										golems = { 3000 3000 }
+										archers = { 1000 1000 }
+									}
+									earmark = ushabti_guard
+									reinforces = no
+									maintenance = no
+									merge = yes
+									disband_on_peace = yes
+									cannot_inherit = yes
+								}
+							}
+						}
+					}
+					COUNT = {
+						capital_scope = {
+							ROOT = {
+								spawn_unit = {
+									province = PREV
+									home = PREV
+									owner = ROOT
+									troops = {
+										golems = { 1500 1500 }
+										archers = { 500 500 }
+									}
+									earmark = ushabti_guard
+									reinforces = no
+									maintenance = no
+									merge = yes
+									disband_on_peace = yes
+									cannot_inherit = yes
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }
 
 targetted_decisions = {
