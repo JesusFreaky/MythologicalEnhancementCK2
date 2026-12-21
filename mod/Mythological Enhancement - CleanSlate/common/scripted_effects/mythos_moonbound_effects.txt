@@ -1,0 +1,237 @@
+# The Moonbound
+
+# Mais um vampiro abatido: +10 de combate por degrau, ate 5. ROOT/THIS = o lobisomem
+moonbound_vampire_slayer_effect = {
+	if = {
+		limit = { has_character_modifier = vampire_slayer_5 }
+		prestige = 200
+	}
+	else_if = {
+		limit = { has_character_modifier = vampire_slayer_4 }
+		remove_character_modifier = vampire_slayer_4
+		add_character_modifier = { name = vampire_slayer_5 duration = -1 }
+	}
+	else_if = {
+		limit = { has_character_modifier = vampire_slayer_3 }
+		remove_character_modifier = vampire_slayer_3
+		add_character_modifier = { name = vampire_slayer_4 duration = -1 }
+	}
+	else_if = {
+		limit = { has_character_modifier = vampire_slayer_2 }
+		remove_character_modifier = vampire_slayer_2
+		add_character_modifier = { name = vampire_slayer_3 duration = -1 }
+	}
+	else_if = {
+		limit = { has_character_modifier = vampire_slayer_1 }
+		remove_character_modifier = vampire_slayer_1
+		add_character_modifier = { name = vampire_slayer_2 duration = -1 }
+	}
+	else = {
+		add_character_modifier = { name = vampire_slayer_1 duration = -1 }
+	}
+}
+
+# Trial of Fangs: ROOT = desafiante, event_target:moonbound_rival = outro membro. Ninguem morre
+moonbound_trial_effect = {
+	set_variable = { which = moonbound_score value = 0 }
+	export_to_variable = { which = moonbound_score value = combat_rating who = ROOT }
+	export_to_variable = { which = moonbound_score_foe value = combat_rating who = event_target:moonbound_rival }
+	subtract_variable = { which = moonbound_score which = moonbound_score_foe }
+	change_variable = { which = moonbound_score value = 50 }
+	if = {
+		limit = { check_variable = { which = moonbound_score value >= 100 } }
+		random_list = {
+			90 = { character_event = { id = MOONBOUND.12 } }
+			10 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 80 } }
+		random_list = {
+			80 = { character_event = { id = MOONBOUND.12 } }
+			20 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 65 } }
+		random_list = {
+			65 = { character_event = { id = MOONBOUND.12 } }
+			35 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 50 } }
+		random_list = {
+			50 = { character_event = { id = MOONBOUND.12 } }
+			50 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 35 } }
+		random_list = {
+			35 = { character_event = { id = MOONBOUND.12 } }
+			65 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 20 } }
+		random_list = {
+			20 = { character_event = { id = MOONBOUND.12 } }
+			80 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	else = {
+		random_list = {
+			8 = { character_event = { id = MOONBOUND.12 } }
+			92 = { character_event = { id = MOONBOUND.13 } }
+		}
+	}
+	set_variable = { which = moonbound_score value = 0 }
+	set_variable = { which = moonbound_score_foe value = 0 }
+}
+
+# Great Hunt: ROOT = Alpha, event_target:moonbound_prey = vampiro. +15 por parceiro e +25 de Natural Enemies
+moonbound_hunt_effect = {
+	set_variable = { which = moonbound_score value = 0 }
+	export_to_variable = { which = moonbound_score value = combat_rating who = ROOT }
+	export_to_variable = { which = moonbound_score_foe value = combat_rating who = event_target:moonbound_prey }
+	subtract_variable = { which = moonbound_score which = moonbound_score_foe }
+	change_variable = { which = moonbound_score value = 50 }
+	change_variable = { which = moonbound_score value = 25 }
+	society = {
+		any_society_member = {
+			limit = { has_opinion_modifier = { who = ROOT name = moonbound_hunt_partner } }
+			ROOT = { change_variable = { which = moonbound_score value = 15 } }
+		}
+	}
+	if = {
+		limit = { check_variable = { which = moonbound_score value >= 100 } }
+		random_list = {
+			90 = { character_event = { id = MOONBOUND.23 } }
+			10 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 80 } }
+		random_list = {
+			80 = { character_event = { id = MOONBOUND.23 } }
+			20 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 65 } }
+		random_list = {
+			65 = { character_event = { id = MOONBOUND.23 } }
+			35 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 50 } }
+		random_list = {
+			50 = { character_event = { id = MOONBOUND.23 } }
+			50 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 35 } }
+		random_list = {
+			35 = { character_event = { id = MOONBOUND.23 } }
+			65 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = moonbound_score value >= 20 } }
+		random_list = {
+			20 = { character_event = { id = MOONBOUND.23 } }
+			80 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	else = {
+		random_list = {
+			8 = { character_event = { id = MOONBOUND.23 } }
+			92 = { character_event = { id = MOONBOUND.24 } }
+		}
+	}
+	set_variable = { which = moonbound_score value = 0 }
+	set_variable = { which = moonbound_score_foe value = 0 }
+}
+
+moonbound_clear_hunt_effect = {
+	hidden_tooltip = {
+		society = {
+			any_society_member = {
+				limit = { has_opinion_modifier = { who = ROOT name = moonbound_hunt_partner } }
+				remove_opinion = { who = ROOT name = moonbound_hunt_partner }
+			}
+		}
+	}
+}
+
+moonbound_quest_reward_effect = {
+	change_society_currency = 250
+	prestige = 100
+	hidden_tooltip = {
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			days = 1000
+			hidden = yes
+		}
+	}
+}
+
+moonbound_finish_trial_quest_effect = {
+	if = {
+		limit = { has_quest = quest_moonbound_trial }
+		clr_quest = quest_moonbound_trial
+		moonbound_quest_reward_effect = yes
+	}
+}
+
+moonbound_finish_slay_quest_effect = {
+	if = {
+		limit = { has_quest = quest_moonbound_slay }
+		clr_quest = quest_moonbound_slay
+		moonbound_quest_reward_effect = yes
+	}
+}
+
+# Tropas da matilha, maiores com 10 membros ou mais
+moonbound_spawn_pack_effect = {
+	capital_scope = {
+		ROOT = {
+			if = {
+				limit = { society = { num_of_society_members >= 10 } }
+				spawn_unit = {
+					owner = ROOT
+					home = PREV
+					province = PREV
+					disband_on_peace = yes
+					cannot_inherit = yes
+					maintenance_multiplier = 0.25
+					attrition = 1.0
+					troops = {
+						lycan_berzerkers = { 250 250 }
+						light_infantry = { 2000 2000 }
+						archers = { 800 800 }
+					}
+				}
+			}
+			else = {
+				spawn_unit = {
+					owner = ROOT
+					home = PREV
+					province = PREV
+					disband_on_peace = yes
+					cannot_inherit = yes
+					maintenance_multiplier = 0.25
+					attrition = 1.0
+					troops = {
+						lycan_berzerkers = { 125 125 }
+						light_infantry = { 1200 1200 }
+						archers = { 500 500 }
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,17 @@
+# The Moonbound
+# Presa da Great Hunt: so vampiros da IA, nunca jogadores
+moonbound_prey_trigger = {
+	ai = yes
+	trait = vampire
+	is_adult = yes
+}
+
+moonbound_duel_death_trigger = {
+	OR = {
+		death_reason = death_duel
+		death_reason = death_mission_duel
+		death_reason = death_battle_duel
+		death_reason = death_claim_duel_attacker
+		death_reason = death_claim_duel_defender
+	}
+}

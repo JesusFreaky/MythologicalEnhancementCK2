@@ -85,8 +85,18 @@ me_duel_1_dragonborn_dragon_trigger = {
 	}
 }
 
+me_duel_1_werewolf_vampire_trigger = {
+	event_target:combatant_1 = {
+		trait = known_werewolf
+	}
+	event_target:combatant_2 = {
+		trait = known_vampire
+	}
+}
+
 me_duel_1_counters_2_trigger = {
 	OR = {
+		me_duel_1_werewolf_vampire_trigger = yes
 		me_duel_1_hunter_monster_trigger = yes
 		me_duel_1_hunter_god_trigger = yes
 		me_duel_1_god_unholy_trigger = yes
@@ -153,8 +163,18 @@ me_duel_2_dragonborn_dragon_trigger = {
 	}
 }
 
+me_duel_2_werewolf_vampire_trigger = {
+	event_target:combatant_2 = {
+		trait = known_werewolf
+	}
+	event_target:combatant_1 = {
+		trait = known_vampire
+	}
+}
+
 me_duel_2_counters_1_trigger = {
 	OR = {
+		me_duel_2_werewolf_vampire_trigger = yes
 		me_duel_2_hunter_monster_trigger = yes
 		me_duel_2_hunter_god_trigger = yes
 		me_duel_2_god_unholy_trigger = yes
