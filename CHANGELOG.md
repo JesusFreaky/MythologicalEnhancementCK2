@@ -57,6 +57,8 @@
 - Textos, etapa 1: corrigidos textos vazios, chaves sem texto e erros de chave nas bloodlines do Mythos; os nomes gregos dos deuses, títulos helênicos, descrições de traços e textos de morte do Mythos voltam a aparecer (o CleanSlate os encobria); saiu a cadeia VIET 9045 a 9052, que nunca teve texto.
 - Governos dracônicos e a Horda dos Mortos com descrições novas, curtas e com cores; o governo dos dragões do Oriente ganhou nome e descrição (Longdragon Rule).
 
+- Textos, etapa 2: decisões de poções, feitiços em prisioneiros, dragões, ícones, banco e sociedades de cavalaria explicam requisito, custo e efeito; traços de criança doente e líderes de cavalaria explicados.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
