@@ -27,6 +27,9 @@
 - O centro religioso sunita de Córdoba foi para Kairouan e o católico de Santiago para Touraine. As duas religiões começam com +10 de autoridade moral por 100 anos.
 - A França controlada pela IA começa em trégua com os dragões da Ibéria, renovada durante a campanha.
 - Ferragut foi para a corte de Fez, e os vampiros Guaxa e Arnald para a corte de Toulouse.
+- Dragões da Ibéria na tela inicial: Davakonus, Tarasque, Cuélebre e Herensuge em 769, 867, 936 e 1066, e Apalala, Lindwyr e Rugarth em datas próprias. Todos esses, menos Davakonus, ficaram mais fortes.
+- **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Adrianople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
+- Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 

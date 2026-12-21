@@ -1,0 +1,34 @@
+namespace = BIZANCIO
+# BIZANCIO.1 - Em 769, tregua de 15 anos entre o imperador e as terras que sairam do imperio (Sicilia e Sardenha)
+character_event = {
+	id = BIZANCIO.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		character = 70501
+		has_landed_title = e_byzantium
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		d_sicily = {
+			holder_scope = {
+				if = {
+					limit = { independent = yes }
+					set_truce = { who = ROOT years = 15 }
+					ROOT = { set_truce = { who = PREV years = 15 } }
+				}
+			}
+		}
+		d_sardinia = {
+			holder_scope = {
+				if = {
+					limit = { independent = yes }
+					set_truce = { who = ROOT years = 15 }
+					ROOT = { set_truce = { who = PREV years = 15 } }
+				}
+			}
+		}
+	}
+}
