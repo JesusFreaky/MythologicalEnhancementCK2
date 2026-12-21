@@ -1,0 +1,42 @@
+namespace = CHARLEMAGNE
+# Mythological Enhancement: Carlos Magno vence o irmao Carloman
+
+# CHARLEMAGNE.1 - No inicio, tregua entre os irmaos e morte marcada do Carloman (IA) em 4/12/771, como na historia
+character_event = {
+	id = CHARLEMAGNE.1
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_carloman
+
+	trigger = {
+		ai = yes
+		NOT = { year = 772 }
+		is_save_game = no
+		c_6392 = { is_alive = yes }
+	}
+
+	immediate = {
+		c_6392 = {
+			set_truce = { who = ROOT years = 3 }
+			ROOT = { set_truce = { who = PREV years = 3 } }
+		}
+		character_event = { id = CHARLEMAGNE.2 days = 1067 }
+	}
+}
+
+# CHARLEMAGNE.2 - Carloman morre; o CM.1068 do jogo passa as terras dele para Carlos Magno
+character_event = {
+	id = CHARLEMAGNE.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = yes
+		c_6392 = { is_alive = yes }
+	}
+
+	immediate = {
+		death = { death_reason = death_natural }
+	}
+}
