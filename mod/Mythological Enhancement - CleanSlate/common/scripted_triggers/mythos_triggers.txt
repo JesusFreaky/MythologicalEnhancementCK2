@@ -3942,6 +3942,12 @@ necrontyr_sealed_trigger = {
 	capital_scope = { region = custom_necrontyr }
 }
 
+# Vampiros soltos pelo mundo nao transformam ninguem enquanto forem da IA
+vampire_never_turns_trigger = {
+	ai = yes
+	has_character_flag = lone_vampire
+}
+
 # Praga zumbi: gente viva so vira zumbi em reinos com capital em Necrontyr
 zombie_plague_zone_trigger = {
 	top_liege = { capital_scope = { region = custom_necrontyr } }

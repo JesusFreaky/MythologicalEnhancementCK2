@@ -90,7 +90,10 @@ set_new_character_race = {
 	}
 	else_if = {
 		limit = {
-			ROOT = { trait = vampire }
+			ROOT = {
+				trait = vampire
+				vampire_never_turns_trigger = no
+			}
 			NOR = {
 				trait = dragon
 				trait = demon_trait

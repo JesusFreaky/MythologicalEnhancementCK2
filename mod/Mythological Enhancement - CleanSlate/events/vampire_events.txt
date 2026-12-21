@@ -39,6 +39,7 @@ character_event = {
 	
 	trigger = {
 		trait = vampire 
+		vampire_never_turns_trigger = no
 		spouse = {
 			NOR = {
 				trait = vampire
@@ -2528,7 +2529,10 @@ character_event = {
 		# If target is turned, fire an event chain
 		hidden_tooltip = {
 			if = {
-				limit = { has_character_flag = vampire_feed_turn }
+				limit = {
+					has_character_flag = vampire_feed_turn
+					vampire_never_turns_trigger = no
+				}
 				FROMFROM = {
 					character_event = { id = VAMPIRE.149 days = 3 random = 8 }
 				}
