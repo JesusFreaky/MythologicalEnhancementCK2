@@ -9,7 +9,7 @@
 - Ramesses começa com duas educações: Brilliant Strategist e Fortune Builder (stewardship nível 3), e também com Sagacious e Exalted.
 - Reino de Gilgamesh (Gurgan, Tabaristan, Alamut, Daylam, Gilan, Dihistan e Kyzyl-Su): começa com a mesma tecnologia de Baghdad.
 - Nova sociedade secreta The Crimson Court, que só vampiros veem e só vampiros integram: quatro níveis, moeda Blood, Vlad como líder, convite para quem vira vampiro e rapto de personagens da IA abaixo de duque. Vampiros não entram mais nas guildas de guerreiros.
-- Oito vampiros pelo mundo em todas as datas, fortes, mas bem abaixo do Vlad, ambiciosos e com idade de nível 3 a 5: Abhartach (conde de Breifne, Irlanda), Guaxa (Astúrias), Striga (Benevento), Nachzehrer (Bamberg), Glámr (Uppland), Lamia (Tessalônica), Upir (Novgorod) e Ubyr (Itil). Os de idade 4 e 5 têm educação máxima, os de idade 5 têm uma segunda educação nível 2, os de martial são Powerful e os de diplomacy e intrigue são Charming. Enquanto forem da IA, não transformam ninguém em vampiro.
+- Oito vampiros pelo mundo em todas as datas, fortes, mas bem abaixo do Vlad, ambiciosos e com idade de nível 3 a 5: Abhartach (conde de Breifne, Irlanda), Guaxa (Astúrias), Striga (Benevento), Nachzehrer (Bamberg), Glámr (Uppland), Lamia (Tessalônica), Upir (Novgorod) e Ubyr (Itil). Os de idade 4 e 5 têm educação máxima, os de idade 5 têm uma segunda educação nível 2, os de martial são Powerful e os de diplomacy e intrigue são Charming. Striga e Upir são Arcane Master. Enquanto forem da IA, não transformam ninguém em vampiro.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
