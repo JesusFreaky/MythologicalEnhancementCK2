@@ -67,6 +67,8 @@
 
 - Traços: Brave, Charitable e Greedy com texto mais curto; Virtue ou Vice continua no fim da descrição, conforme a religião. Texto do traço God mais claro.
 
+- Carlos Magno: começa com Prodigy, Powerful, Formidable Fighter e Zealous, e já nasce com a bloodline Carolíngia, agora mais forte (+2 Martial, +1 Diplomacy, +15 de combate, opinião de vassalos e católicos, prestígio e menos revolta). Himiltrude é a esposa, com Powerful e Midas Touched, e é mãe de todos os filhos dele. Os bastardos viraram os gêmeos Pepin e Karloman, legítimos, com Prodigy e Powerful.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.

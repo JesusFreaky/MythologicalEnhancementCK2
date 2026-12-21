@@ -12,6 +12,9 @@
 	add_trait = diligent
 	add_trait = brilliant_strategist
 	add_trait = zealous
+	add_trait = genius_1 # Mythological: Prodigy
+	add_trait = strong_1 # Mythological: Powerful
+	add_trait = master_warrior # Mythological: Formidable Fighter
 	disallow_random_traits = yes
 	father = 131722
 	mother = 190429
@@ -21,22 +24,17 @@
 			set_character_flag = is_charlemagne
 			
 		}
+		create_bloodline = { type = charlemagne has_dlc = "Holy Fury" } # Mythological: desde o nascimento
 	}
 	765.1.1 = {
-		effect = {
-			add_lover = 194168 # Himiltrude
-		}
+		add_spouse = 194168 # Mythological: Himiltrude e a esposa
 	}
 	768.9.24 = {
 		add_claim = k_lotharingia
 	}
-	772.1.1 = {
-		add_spouse = 167827
-	}
 	784.1.1 = {
-		add_spouse = 168225
 		give_nickname = nick_the_great
-	create_bloodline = { type = charlemagne has_dlc = "Holy Fury" } }
+	}
 	814.1.2 = {
 		death = yes
 	}
@@ -1654,7 +1652,7 @@
 	religion = catholic
 	culture = frankish
 	father = 6392 #Charlemagne
-	mother = 167827 #HILDEGARD, daughter of GEROLD
+	mother = 194168 #HILDEGARD, daughter of GEROLD
 	773.1.1 = {
 		birth = yes
 	}
@@ -3447,28 +3445,32 @@
 }
 
 194168 = {
-	name = "Himiltrude" # Mother of Pepin 'le Bossu'
+	name = "Himiltrude" # Mythological: esposa de Carlos Magno
 	female = yes
 	religion = catholic
 	culture = frankish
+	add_trait = strong_1
+	add_trait = midas_touched
+	disallow_random_traits = yes
 	742.1.1 = {
 		birth = yes
 	}
-	780.1.1 = {
+	810.1.1 = {
 		death = yes
 	}
 }
 
 194169 = {
-	name = "Amaudru" # Sister of Pepin 'le Bossu'
+	name = "Karloman" # Mythological: gemeo de Pepin, filho de Carlos Magno
 	dynasty = 25061
-	female = yes
 	religion = catholic
 	culture = frankish
-	add_trait = bastard
+	add_trait = genius_1
+	add_trait = strong_1
+	add_trait = twin
 	father = 6392
 	mother = 194168
-	767.1.1 = {
+	766.6.1 = {
 		birth = yes
 	}
 	820.1.1 = {
@@ -3478,7 +3480,7 @@
 
 90094 = {
 	name = "Pepin"
-	# AKA: Pepin 'le Bossu'
+	# Mythological: gemeo, filho de Carlos Magno e Himiltrude
 	dynasty = 25061
 	martial = 5
 	diplomacy = 6
@@ -3486,17 +3488,13 @@
 	stewardship = 5
 	religion = catholic
 	culture = frankish
-	add_trait = hunchback
-	add_trait = patient
-	add_trait = bastard
+	add_trait = genius_1 # Mythological: gemeo de Karloman
+	add_trait = strong_1
+	add_trait = twin
 	father = 6392
 	mother = 194168
-	769.1.1 = {
+	766.6.1 = {
 		birth = yes
-		effect = { set_character_flag = is_pepin_le_bossu }
-	}
-	789.1.1 = {
-		give_nickname = nick_the_hunchback
 	}
 	811.1.2 = {
 		death = yes
