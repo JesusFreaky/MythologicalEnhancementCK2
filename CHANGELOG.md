@@ -59,6 +59,8 @@
 
 - Textos, etapa 2: decisões de poções, feitiços em prisioneiros, dragões, ícones, banco e sociedades de cavalaria explicam requisito, custo e efeito; traços de criança doente e líderes de cavalaria explicados.
 
+- Textos, etapa 3: nas cadeias de magia, vampiros, lobisomens e peregrinação dracônica, as opções com efeito escondido importante agora avisam (segredo revelado, presságio ou poção aleatória, sociedade secreta exposta, perda de controle do lobisomem).
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
