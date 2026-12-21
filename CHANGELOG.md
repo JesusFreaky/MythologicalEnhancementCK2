@@ -65,7 +65,7 @@
 
 - Tabaristan: Gilgamesh começa como vassalo dos Abássidas em 769, e a trégua inicial com o califa foi apagada.
 
-- Traços: 147 traços do jogo base ganharam uma etiqueta colorida na primeira linha (Personality e Childhood em azul, Education em amarelo, Lifestyle em roxo, Health, Illness e Congenital em branco), com Virtue ou Vice ao lado conforme a religião.
+- Traços: 147 traços do jogo base ganharam uma etiqueta colorida na primeira linha (Personality e Childhood em azul, Education em amarelo, Lifestyle em roxo, Health e Illness em laranja, Congenital na cor das bloodlines), com Virtue ou Vice ao lado conforme a religião.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
