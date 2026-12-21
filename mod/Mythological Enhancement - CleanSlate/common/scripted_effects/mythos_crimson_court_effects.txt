@@ -1,0 +1,114 @@
+# The Crimson Court
+
+# O vampiro escondido e descoberto pela propria corte
+crimson_expose_effect = {
+	if = {
+		limit = { trait = secret_vampire }
+		add_trait = known_vampire
+		hidden_tooltip = {
+			remove_character_modifier = known_monster
+			remove_trait = secret_vampire
+			any_courtier_or_vassal = {
+				limit = { is_adult = yes }
+				character_event = { id = VAMPIRE.23 }
+			}
+			if = {
+				limit = { independent = no }
+				liege = { character_event = { id = VAMPIRE.23 } }
+			}
+		}
+	}
+}
+
+crimson_quest_reward_effect = {
+	change_society_currency = 250
+	prestige = 100
+	hidden_tooltip = {
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			days = 1000
+			hidden = yes
+		}
+	}
+}
+
+crimson_finish_captive_quest_effect = {
+	if = {
+		limit = { has_quest = quest_crimson_court_captive }
+		clr_quest = quest_crimson_court_captive
+		crimson_quest_reward_effect = yes
+	}
+}
+
+crimson_finish_raid_quest_effect = {
+	if = {
+		limit = { has_quest = quest_crimson_court_raid }
+		clr_quest = quest_crimson_court_raid
+		crimson_quest_reward_effect = yes
+	}
+}
+
+# Leva um cativo da corte do alvo (event_target:crimson_target)
+crimson_take_captive_effect = {
+	event_target:crimson_target = {
+		random_courtier = {
+			limit = { crimson_captive_trigger = yes }
+			imprison = ROOT
+		}
+	}
+}
+
+# Fim da cacada: esquece os parceiros
+crimson_clear_hunt_effect = {
+	hidden_tooltip = {
+		society = {
+			any_society_member = {
+				limit = { has_opinion_modifier = { who = ROOT name = crimson_hunt_partner } }
+				remove_opinion = { who = ROOT name = crimson_hunt_partner }
+			}
+		}
+	}
+}
+
+# Tropas da Corte, maiores com 10 membros ou mais. ROOT = dono
+crimson_spawn_host_effect = {
+	capital_scope = {
+		ROOT = {
+			if = {
+				limit = { society = { num_of_society_members >= 10 } }
+				spawn_unit = {
+					owner = ROOT
+					home = PREV
+					province = PREV
+					disband_on_peace = yes
+					cannot_inherit = yes
+					maintenance_multiplier = 0.25
+					attrition = 1.0
+					troops = {
+						vampires = { 200 200 }
+						light_infantry = { 2000 2000 }
+						archers = { 1000 1000 }
+						light_cavalry = { 500 500 }
+					}
+				}
+			}
+			else = {
+				spawn_unit = {
+					owner = ROOT
+					home = PREV
+					province = PREV
+					disband_on_peace = yes
+					cannot_inherit = yes
+					maintenance_multiplier = 0.25
+					attrition = 1.0
+					troops = {
+						vampires = { 100 100 }
+						light_infantry = { 1200 1200 }
+						archers = { 600 600 }
+						light_cavalry = { 300 300 }
+					}
+				}
+			}
+		}
+	}
+}

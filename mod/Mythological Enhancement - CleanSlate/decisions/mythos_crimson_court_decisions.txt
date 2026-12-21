@@ -1,0 +1,224 @@
+# The Crimson Court: poderes da sociedade dos vampiros
+# Decisoes com alvo tem ai = no: a IA age pelo pulso bienal (CRIMSON.60), para nao pesar no multiplayer
+targeted_decisions = {
+
+	crimson_blood_gift = {
+		is_in_society = yes
+		ai = no
+
+		from_potential = { society_member_of = the_crimson_court }
+
+		potential = {
+			society_member_of = the_crimson_court
+			NOT = { character = FROM }
+		}
+
+		allow = {
+			NOT = { has_opinion_modifier = { who = FROM name = crimson_blood_gift_opinion } }
+			FROM = {
+				prisoner = no
+				society_currency >= 50
+			}
+		}
+
+		effect = {
+			change_society_currency = 50
+			opinion = { who = FROM name = crimson_blood_gift_opinion years = 10 }
+			FROM = {
+				change_society_currency = -50
+				opinion = { who = ROOT name = crimson_blood_gift_opinion years = 10 }
+			}
+			if = {
+				limit = { ai = no }
+				character_event = { id = CRIMSON.80 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	crimson_summon_kin = {
+		is_in_society = yes
+		only_playable = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = the_crimson_court
+				rank >= 2
+			}
+			is_landed = yes
+		}
+
+		potential = {
+			society_member_of = the_crimson_court
+			ai = yes
+			is_ruler = no
+			NOT = { host = { character = FROM } }
+		}
+
+		allow = {
+			prisoner = no
+			host = { ai = yes }
+			opinion = { who = FROM value >= 0 }
+			FROM = {
+				prisoner = no
+				society_currency >= 300
+			}
+		}
+
+		effect = {
+			FROM = { change_society_currency = -300 }
+			move_character = FROM
+			opinion = { who = FROM name = crimson_blood_gift_opinion years = 10 }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	crimson_raid = {
+		is_in_society = yes
+		only_playable = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = the_crimson_court
+				rank >= 2
+			}
+			is_landed = yes
+			higher_real_tier_than = BARON
+		}
+
+		potential = {
+			crimson_raid_target_trigger = yes
+			NOT = { same_realm = FROM }
+			any_demesne_province = {
+				any_neighbor_province = {
+					has_owner = yes
+					owner = {
+						OR = {
+							character = FROM
+							is_vassal_or_below_of = FROM
+						}
+					}
+				}
+			}
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_incapable = no
+				is_inaccessible_trigger = no
+				society_currency >= 200
+				custom_tooltip = {
+					text = crimson_raid_cooldown_tt
+					NOT = { has_character_modifier = crimson_raid_cooldown }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = crimson_target
+			FROM = {
+				change_society_currency = -200
+				add_character_modifier = { name = crimson_raid_cooldown years = 2 }
+				character_event = { id = CRIMSON.20 days = 15 random = 15 tooltip = crimson_raid_start_tt }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	crimson_night_hunt = {
+		is_in_society = yes
+		only_playable = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = the_crimson_court
+				rank >= 3
+			}
+			is_landed = yes
+			higher_real_tier_than = BARON
+		}
+
+		potential = {
+			crimson_raid_target_trigger = yes
+			NOT = { same_realm = FROM }
+			any_demesne_province = {
+				any_neighbor_province = {
+					has_owner = yes
+					owner = {
+						OR = {
+							character = FROM
+							is_vassal_or_below_of = FROM
+						}
+					}
+				}
+			}
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_incapable = no
+				is_inaccessible_trigger = no
+				society_currency >= 400
+				custom_tooltip = {
+					text = crimson_hunt_cooldown_tt
+					NOT = { has_character_modifier = crimson_hunt_cooldown }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = crimson_target
+			FROM = {
+				change_society_currency = -400
+				add_character_modifier = { name = crimson_hunt_cooldown years = 5 }
+				character_event = { id = CRIMSON.30 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
+
+decisions = {
+
+	crimson_host_of_the_night = {
+		is_in_society = yes
+		only_playable = yes
+		is_mercenary = yes
+		ai_check_interval = 24
+
+		potential = {
+			society_rank = {
+				society = the_crimson_court
+				rank >= 4
+			}
+			is_landed = yes
+		}
+
+		allow = {
+			war = yes
+			prisoner = no
+			society_currency >= 750
+			custom_tooltip = {
+				text = crimson_host_cooldown_tt
+				NOT = { has_character_modifier = crimson_host_cooldown }
+			}
+		}
+
+		effect = {
+			change_society_currency = -750
+			add_character_modifier = { name = crimson_host_cooldown years = 5 }
+			crimson_spawn_host_effect = yes
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+}

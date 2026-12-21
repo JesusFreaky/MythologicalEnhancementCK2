@@ -10,6 +10,7 @@
 - Reino de Gilgamesh (Gurgan, Tabaristan, Alamut, Daylam, Gilan, Dihistan e Kyzyl-Su): começa com a mesma tecnologia de Baghdad.
 - Nova sociedade secreta The Crimson Court, que só vampiros veem e só vampiros integram: quatro níveis, moeda Blood, Vlad como líder, convite para quem vira vampiro e rapto de personagens da IA abaixo de duque. Vampiros não entram mais nas guildas de guerreiros.
 - Oito vampiros pelo mundo em todas as datas, fortes, mas bem abaixo do Vlad, ambiciosos e com idade de nível 3 a 5: Abhartach (conde de Breifne, Irlanda), Guaxa (Astúrias), Striga (Benevento), Nachzehrer (Bamberg), Glámr (Uppland), Lamia (Tessalônica), Upir (Novgorod) e Ubyr (Itil). Os de idade 4 e 5 têm educação máxima, os de idade 5 têm uma segunda educação nível 2, os de martial são Powerful e os de diplomacy e intrigue são Charming. Striga e Upir são Arcane Master. Enquanto forem da IA, não transformam ninguém em vampiro.
+- Crimson Court, etapa 2: Share Blood e Summon Kin para os vampiros terem contato, Crimson Raid (incursão sem guerra), Night Hunt em grupo com convite aos outros jogadores da Corte, Crimson Invasion (guerra por um ducado vizinho com tropas da Corte), Host of the Night, duas missões e três eventos próprios. Incursões e caçadas nunca têm jogadores como alvo.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
