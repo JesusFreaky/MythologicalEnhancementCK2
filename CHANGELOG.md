@@ -25,6 +25,7 @@
 - Vlad Draculesti independente em todas as datas de início, com Transilvânia e Muntênia (7 condados Vlach), governo Blood Court e três condes vampiros. Severin volta à linhagem original.
 - Vlad nasce no ano 1 e tem Arcane Master, Skilled Tactician, Prodigy e Powerful.
 - Conteúdo próprio do Vlad e da Casa de Drácula: Forest of the Impaled, linhagem House of Dracula, Castelo de Bran em 3 etapas, caminho em 3 passos até o Nocturne Imperium e Brides of Dracula.
+- Textos de Lichdom, Eternal Dynasty e Vampiros refeitos: explicam requisitos, efeitos e o próximo passo de cada caminho, com cores.
 - Vampiros ficam mais fortes com a idade, em 5 níveis: Fledgling (menos de 50 anos), Blooded (50), Elder (100), Ancient (150) e Primordial (250). O traço troca sozinho uma vez por ano e fica escondido se o vampiro é secreto.
 - Corrigido: a fome dos vampiros pulava do nível 0 direto para o 2.
 - Ramesses e Vlad aparecem na tela de todas as datas. O reino do Egito tem sede em El-Malhalla em 867 e 936, no lugar do Cairo.
