@@ -367,7 +367,13 @@ letter_event = {
 		}
 		hidden_tooltip = {
 			random_list = {
-				75 = { FROMFROM = { letter_event = { id = MUMMY.11 days = 14 } } }
+				75 = {
+					modifier = {
+						factor = 3 # 90% com a Piramide completa
+						FROMFROM = { has_character_modifier = pharaoh_pyramid_4 }
+					}
+					FROMFROM = { letter_event = { id = MUMMY.11 days = 14 } }
+				}
 				25 = { FROMFROM = { letter_event = { id = MUMMY.12 days = 14 } } }
 			}
 		}
@@ -464,3 +470,92 @@ letter_event = {
 		hidden_tooltip = { clr_character_flag = embalmed_recently }
 	}
 }
+
+# Piramide do Farao: fim de cada etapa
+character_event = {
+	id = MUMMY.21
+	title = EVTNAME_MUMMY.21
+	desc = EVTDESC_MUMMY.21
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.21
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+		}
+		add_character_modifier = { name = pharaoh_pyramid_1 duration = -1 }
+	}
+}
+
+character_event = {
+	id = MUMMY.22
+	title = EVTNAME_MUMMY.22
+	desc = EVTDESC_MUMMY.22
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.22
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+			remove_character_modifier = pharaoh_pyramid_1
+		}
+		add_character_modifier = { name = pharaoh_pyramid_2 duration = -1 }
+	}
+}
+
+character_event = {
+	id = MUMMY.23
+	title = EVTNAME_MUMMY.23
+	desc = EVTDESC_MUMMY.23
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.23
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+			remove_character_modifier = pharaoh_pyramid_2
+		}
+		add_character_modifier = { name = pharaoh_pyramid_3 duration = -1 }
+	}
+}
+
+character_event = {
+	id = MUMMY.24
+	title = EVTNAME_MUMMY.24
+	desc = EVTDESC_MUMMY.24
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mummy
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.24
+		hidden_tooltip = {
+			remove_character_modifier = pyramid_under_construction
+			remove_character_modifier = pharaoh_pyramid_3
+		}
+		add_character_modifier = { name = pharaoh_pyramid_4 duration = -1 }
+	}
+}
+

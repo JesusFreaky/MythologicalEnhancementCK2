@@ -26,6 +26,7 @@
 - Embalm Successor: por 250 de Piety e 150 de ouro, a cada 5 anos, um Kemetic adulto pode virar múmia (75%; 25% morre) e entrar na dinastia como filho. Máximo de 4 filhos múmia; se o alvo recusar, o custo volta.
 - Bênçãos de Rá, Osíris, Anúbis e Thoth: 200 de Piety, 10 anos, uma por vez.
 - Awaken the Ushabti: por 100 de Piety, a cada 5 anos, o faraó atacado ergue uma guarda de pedra na capital (4.000 para duque, 6.500 para rei, 9.000 para imperador). Some na paz.
+- Pharaoh's Pyramid: obra pessoal do faraó em 4 etapas (500, 1.000, 2.000 e 3.500 de ouro, com Piety a partir da segunda; 18 anos de obra), com bônus permanente crescente. Completa, o Embalm passa a ter 90% de chance.
 - Corrigida a dinastia de Ramesses, que era a de uma casa indiana.
 - Cultura Old Egyptian com lista nova de nomes: 153 masculinos e 81 femininos, todos do Egito antigo.
 - Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos). Raise Undead deixa de aparecer para liches.
