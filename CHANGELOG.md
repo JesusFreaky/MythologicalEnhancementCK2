@@ -3,6 +3,9 @@
 ## Em develop
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
+- Nova decisão Invite Diplomat to Court: 15 de prestígio mais o mesmo ouro do Noble.
+- Promote Commander, Holy Man, Holy Woman, Noble e Diplomat: quem chega tem educação da área no nível 2 ou maior e dois traços úteis.
+- Custos: Commander 15 de prestígio (era 25) e o mesmo ouro; Holy Man e Holy Woman 10 de ouro e 15 de piedade (eram 25 de piedade); Noble passa a custar também 15 de prestígio.
 
 ## Volta das datas originais (20/12/2026)
 
