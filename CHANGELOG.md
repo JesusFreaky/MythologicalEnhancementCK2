@@ -52,6 +52,8 @@
 
 - Restos sem uso apagados: dinastias Lanka, Rakshasa, Naga e Vetalas, e os textos do Ravana.
 
+- Bloodlines do Forge Bloodline (38) reforçadas e sem penalidades: guerra com Martial +1 e combate +10; assassinato com Intrigue +1 e trama ou prisão +20 a 25%; paz com Diplomacy +1, vassalos +10 e revolta −5%; construtores com +15% de imposto e obras 20 a 30% mais baratas e rápidas; fé com piedade +0,5; família, tecnologia, benevolente e implacável também mais fortes. Bônus de comando continuam pequenos (5 a 15%).
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
