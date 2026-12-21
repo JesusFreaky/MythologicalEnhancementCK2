@@ -71,6 +71,8 @@
 
 - Carlos Magno x Carloman: em 769 os irmãos começam com trégua de 3 anos, e o Carloman da IA morre em 4/12/771, como na história. As terras dele passam para Carlos Magno.
 
+- França e Lotaríngia em 769: um duque por ducado (até 4 condados; acima disso, um conde sob ele) e cada ducado inteiro em um reino só. Carlos Magno fica só com o ducado de Paris, e o Carloman com a Champagne. A Bretanha começa unida, como ducado vassalo do Carlos. 27 nobres que ficaram sem terra saíram do jogo em 769. Carlos ganha um conselho de especialistas (20 na área e educação máxima), e Gerold é o novo duque de Gelre. As outras datas não mudam.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
