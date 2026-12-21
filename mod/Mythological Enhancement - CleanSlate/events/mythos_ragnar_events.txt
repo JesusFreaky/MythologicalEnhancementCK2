@@ -1,0 +1,27 @@
+namespace = RAGNAR
+# RAGNAR.1 - Em 769, Ragnarr ja comeca na Warrior Lodge nordica, no segundo nivel
+character_event = {
+	id = RAGNAR.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		is_adult = yes
+		religion = norse_pagan
+		is_in_society = no
+		has_dlc = "Holy Fury"
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		join_society = warrior_lodge_norse
+		if = {
+			limit = {
+				society_member_of = warrior_lodge_norse
+				society_rank == 1
+			}
+			society_rank_up = 1
+		}
+	}
+}

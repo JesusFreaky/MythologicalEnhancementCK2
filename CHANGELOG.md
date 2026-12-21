@@ -31,6 +31,7 @@
 - **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Adrianople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
 - Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
 - Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
+- Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder. O ducado de Uppland começa com tecnologia 1/1/1.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
