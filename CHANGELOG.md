@@ -65,6 +65,8 @@
 
 - Tabaristan: Gilgamesh começa como vassalo dos Abássidas em 769, e a trégua inicial com o califa foi apagada.
 
+- Traços: 147 traços do jogo base ganharam uma etiqueta colorida na primeira linha (Personality e Childhood em azul, Education em amarelo, Lifestyle em cinza, Health, Illness e Congenital em branco), com Virtue ou Vice ao lado conforme a religião.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
