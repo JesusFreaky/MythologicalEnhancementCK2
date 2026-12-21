@@ -42,6 +42,7 @@
 - Hermetics refeitos: tecnologia, learning e impostos crescem a cada nível, a moeda por learning dobrou e a penalidade da igreja caiu para -5. Theory Paper a cada 2 anos, Scrying e Horoscope com escolha e efeito na hora, Transmutation (moeda em ouro), Forge Invention (um dos 5 inventos) e Magnum Opus a cada 10 anos, com livros em dobro.
 - Hermetics: laboratório em uma escolha (+1, +3 ou +5 de learning), decisão para pedir missão uma vez por ano. Saíram a missão de invadir laboratório, a de observar o céu, o Gathering of the Minds e os convites para ver estrelas.
 - Alquimia: o bônus de ouro dos Hermetics agora funciona.
+- Limpeza: 146 eventos antigos dos Hermetics que não eram mais usados foram apagados, com os textos deles.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
