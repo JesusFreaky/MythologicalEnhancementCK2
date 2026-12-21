@@ -596,6 +596,10 @@ evaluate_duel_result_score_effect = {
 		change_variable = { which = duel_result_score value = 40 }
 	}
 	if = {
+		limit = { me_duel_1_godslayer_trigger = yes }
+		change_variable = { which = duel_result_score value = 40 }
+	}
+	if = {
 		limit = { me_duel_1_god_unholy_trigger = yes }
 		change_variable = { which = duel_result_score value = 25 }
 	}
@@ -617,6 +621,10 @@ evaluate_duel_result_score_effect = {
 	}
 	if = {
 		limit = { me_duel_2_hunter_god_trigger = yes }
+		change_variable = { which = duel_result_score value = -40 }
+	}
+	if = {
+		limit = { me_duel_2_godslayer_trigger = yes }
 		change_variable = { which = duel_result_score value = -40 }
 	}
 	if = {

@@ -37,8 +37,8 @@
 - Corrigido o poder Warrior's Purity da loja dracônica, que nunca funcionava.
 - Tecnologia da Ibéria dracônica reduzida em todas as datas: abaixo da França e pouco acima dos nórdicos.
 - Jotunheim começa com a mesma tecnologia dos outros nórdicos. Uppland baixa um pouco em 769, para 0,8/0,7/0,7, e segue à frente da região.
-- Hellas em 769: o ducado inteiro (Atheniai, Thebes, Thessalia e Demetrias) é do Leonidas, duque Hellenic, Powerful, Prodigy, Brilliant Strategist e guerreiro nível 2, casado com Gorgo, Powerful e Fortune Builder. População toda Hellenic.
-- Leonidas e Ragnarr começam com o conselho completo, cada conselheiro com a educação máxima do cargo.
+- Hellas em 769: o ducado inteiro (Atheniai, Thebes, Thessalia e Demetrias) é do Kratos, duque Hellenic, Powerful, Blood of the Gods e Brilliant Strategist, viúvo e Kinslayer. Tem a bloodline Ghost of Sparta (vantagem em duelo contra Gods e Demigods) e as Blades of Chaos (+50 de combate). População toda Hellenic.
+- Kratos e Ragnarr começam com o conselho completo, cada conselheiro com a educação máxima do cargo.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
