@@ -51,6 +51,8 @@
 - Ícones próprios para as 26 decisões de kemetics, mortos-vivos e Vlad, e ícone novo da Blood Court.
 - Terras de Vlad (Transilvânia e Muntênia), em todas as datas: tecnologia acima dos vizinhos, inclusive a Bulgária, e abaixo de Constantinopla; muralhas, fortaleza e quartéis já construídos nos sete condados.
 - Mapa: voltam a aparecer os brasões de condado, ducado, reino e império das religiões do Mythological (kemetic, atenist, satanist, the damned, draconic, jotnar e druidic).
+- Duelos: chances do Less Random Deadly Duels (Dragatus), em que quem é muito superior não morre por azar, e counters entre criaturas: Monster Hunter contra monstros (+60) e deuses de outra fé (+40), God/Demi-god contra mortos-vivos e demônios (+25), Lich contra vampiros e zumbis (+30), Zealous com 500 de piedade contra Lich, zumbi e demônio (+25) e Dragonborn contra dragões (+30). O Monster Hunter passa de 100 para 40 de combate pessoal.
+- Monster Hunter: gigantes, liches e outras criaturas não recebem mais o traço em eventos; antes ele apagava o traço da criatura.
 
 ## Volta das datas originais (20/12/2026)
 

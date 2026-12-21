@@ -1,0 +1,165 @@
+# Mythological: quem tem vantagem contra quem nos duelos.
+# combatant_1 = desafiante, combatant_2 = desafiado. Usado em 01_duel_effects.txt.
+# Vampiro e lobisomem so contam se ja descobertos, para o duelo nao revelar segredo.
+
+me_duel_is_monster_trigger = {
+	OR = {
+		trait = known_vampire
+		trait = known_werewolf
+		trait = lich
+		trait = zombie
+		trait = mummy
+		trait = djinn
+		trait = demon_trait
+		trait = ethereal_trait
+		trait = dragon
+		trait = mythos_giant
+		trait = half_giant
+	}
+}
+
+me_duel_is_unholy_trigger = {
+	OR = {
+		trait = known_vampire
+		trait = lich
+		trait = zombie
+		trait = mummy
+		trait = demon_trait
+	}
+}
+
+me_duel_1_hunter_monster_trigger = {
+	event_target:combatant_1 = {
+		trait = monster_hunter
+	}
+	event_target:combatant_2 = {
+		me_duel_is_monster_trigger = yes
+	}
+}
+
+me_duel_1_hunter_god_trigger = {
+	event_target:combatant_1 = {
+		trait = monster_hunter
+	}
+	event_target:combatant_2 = {
+		OR = { trait = god trait = demi_god }
+		NOT = { religion = event_target:combatant_1 }
+	}
+}
+
+me_duel_1_god_unholy_trigger = {
+	event_target:combatant_1 = {
+		OR = { trait = god trait = demi_god }
+	}
+	event_target:combatant_2 = {
+		me_duel_is_unholy_trigger = yes
+	}
+}
+
+me_duel_1_lich_undead_trigger = {
+	event_target:combatant_1 = {
+		trait = lich
+	}
+	event_target:combatant_2 = {
+		OR = { trait = known_vampire trait = zombie }
+	}
+}
+
+me_duel_1_devout_unholy_trigger = {
+	event_target:combatant_1 = {
+		trait = zealous
+		piety >= 500
+		me_duel_is_unholy_trigger = no
+	}
+	event_target:combatant_2 = {
+		OR = { trait = lich trait = zombie trait = demon_trait }
+	}
+}
+
+me_duel_1_dragonborn_dragon_trigger = {
+	event_target:combatant_1 = {
+		trait = dragonborn
+	}
+	event_target:combatant_2 = {
+		trait = dragon
+	}
+}
+
+me_duel_1_counters_2_trigger = {
+	OR = {
+		me_duel_1_hunter_monster_trigger = yes
+		me_duel_1_hunter_god_trigger = yes
+		me_duel_1_god_unholy_trigger = yes
+		me_duel_1_lich_undead_trigger = yes
+		me_duel_1_devout_unholy_trigger = yes
+		me_duel_1_dragonborn_dragon_trigger = yes
+	}
+}
+
+me_duel_2_hunter_monster_trigger = {
+	event_target:combatant_2 = {
+		trait = monster_hunter
+	}
+	event_target:combatant_1 = {
+		me_duel_is_monster_trigger = yes
+	}
+}
+
+me_duel_2_hunter_god_trigger = {
+	event_target:combatant_2 = {
+		trait = monster_hunter
+	}
+	event_target:combatant_1 = {
+		OR = { trait = god trait = demi_god }
+		NOT = { religion = event_target:combatant_2 }
+	}
+}
+
+me_duel_2_god_unholy_trigger = {
+	event_target:combatant_2 = {
+		OR = { trait = god trait = demi_god }
+	}
+	event_target:combatant_1 = {
+		me_duel_is_unholy_trigger = yes
+	}
+}
+
+me_duel_2_lich_undead_trigger = {
+	event_target:combatant_2 = {
+		trait = lich
+	}
+	event_target:combatant_1 = {
+		OR = { trait = known_vampire trait = zombie }
+	}
+}
+
+me_duel_2_devout_unholy_trigger = {
+	event_target:combatant_2 = {
+		trait = zealous
+		piety >= 500
+		me_duel_is_unholy_trigger = no
+	}
+	event_target:combatant_1 = {
+		OR = { trait = lich trait = zombie trait = demon_trait }
+	}
+}
+
+me_duel_2_dragonborn_dragon_trigger = {
+	event_target:combatant_2 = {
+		trait = dragonborn
+	}
+	event_target:combatant_1 = {
+		trait = dragon
+	}
+}
+
+me_duel_2_counters_1_trigger = {
+	OR = {
+		me_duel_2_hunter_monster_trigger = yes
+		me_duel_2_hunter_god_trigger = yes
+		me_duel_2_god_unholy_trigger = yes
+		me_duel_2_lich_undead_trigger = yes
+		me_duel_2_devout_unholy_trigger = yes
+		me_duel_2_dragonborn_dragon_trigger = yes
+	}
+}

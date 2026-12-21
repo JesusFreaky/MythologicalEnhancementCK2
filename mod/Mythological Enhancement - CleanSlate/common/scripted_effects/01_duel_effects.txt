@@ -577,6 +577,56 @@ evaluate_duel_result_score_effect = {
 		which = duel_result_score # (50 + X)
 		which = combat_rating_combatant_2 # (50 + X) - Y
 	}
+
+	# Mythological: counters entre criaturas (gatilhos em mythos_duel_counter_triggers.txt)
+	if = {
+		limit = { me_duel_1_hunter_monster_trigger = yes }
+		change_variable = { which = duel_result_score value = 60 }
+	}
+	if = {
+		limit = { me_duel_1_hunter_god_trigger = yes }
+		change_variable = { which = duel_result_score value = 40 }
+	}
+	if = {
+		limit = { me_duel_1_god_unholy_trigger = yes }
+		change_variable = { which = duel_result_score value = 25 }
+	}
+	if = {
+		limit = { me_duel_1_lich_undead_trigger = yes }
+		change_variable = { which = duel_result_score value = 30 }
+	}
+	if = {
+		limit = { me_duel_1_devout_unholy_trigger = yes }
+		change_variable = { which = duel_result_score value = 25 }
+	}
+	if = {
+		limit = { me_duel_1_dragonborn_dragon_trigger = yes }
+		change_variable = { which = duel_result_score value = 30 }
+	}
+	if = {
+		limit = { me_duel_2_hunter_monster_trigger = yes }
+		change_variable = { which = duel_result_score value = -60 }
+	}
+	if = {
+		limit = { me_duel_2_hunter_god_trigger = yes }
+		change_variable = { which = duel_result_score value = -40 }
+	}
+	if = {
+		limit = { me_duel_2_god_unholy_trigger = yes }
+		change_variable = { which = duel_result_score value = -25 }
+	}
+	if = {
+		limit = { me_duel_2_lich_undead_trigger = yes }
+		change_variable = { which = duel_result_score value = -30 }
+	}
+	if = {
+		limit = { me_duel_2_devout_unholy_trigger = yes }
+		change_variable = { which = duel_result_score value = -25 }
+	}
+	if = {
+		limit = { me_duel_2_dragonborn_dragon_trigger = yes }
+		change_variable = { which = duel_result_score value = -30 }
+	}
 }
 
 # Used in HFP.10100
@@ -1077,19 +1127,35 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 1
+			# Less Random Deadly Duels: os dois so morrem em luta equilibrada ou com veneno nao descoberto
+			mult_modifier = {
+				factor = 0
+				duel_result_score_decent_trigger = no
+				NAND = {
+					has_character_flag = defender_using_poison@event_target:combatant_1
+					NOT = { has_character_flag = poison_can_fail_against@event_target:combatant_1 }
+					duel_result_score_high_group_trigger = yes
+				}
+				NAND = {
+					has_character_flag = attacker_using_poison@event_target:combatant_2
+					NOT = { has_character_flag = poison_can_fail_against@event_target:combatant_2 }
+					duel_result_score_low_group_trigger = yes
+				}
+			}
+			
+			mult_modifier = {
+				factor = 1.2
 				duel_result_score_decent_trigger = yes # Score: fairly evenly matched
 			}
 
-			additive_modifier = { # Both have highest skill
-				value = 1
+			mult_modifier = { # Both have highest skill
+				factor = 1.2
 				is_the_best_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_best_duelist_trigger = yes }
 			}
 
-			additive_modifier = { # Both have the worst skill
-				value = 5
+			mult_modifier = { # Both have the worst skill
+				factor = 2
 				is_the_worst_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes }
 			}
@@ -1157,43 +1223,56 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 5
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_best_trigger = yes
+				me_duel_2_counters_1_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_best_trigger = yes
+				me_duel_2_counters_1_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 2
 				duel_result_score_low_group_trigger = yes # Score: you were outmatched
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 3
 				duel_result_score_the_worst_trigger = yes # Score: REALLY outmatched
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 4
 				is_bad_duelist_trigger = yes # Skill: bad
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 6
 				is_terrible_duelist_trigger = yes # Skill: terrible
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 8
 				is_the_worst_duelist_trigger = yes # Skill: the worst
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 10
 				has_character_flag = defender_using_poison@event_target:combatant_1 # Defender used poison
 			}
 
-			additive_modifier = {
-				value = -25
+			mult_modifier = {
+				factor = 0.1
 				has_character_flag = poison_can_fail_against@event_target:combatant_1 # Attacker might catch the poison
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 6
 
 				event_target:dueling_weapon_2 = { # Defender is using a *gun*
 					has_artifact_flag = gun
@@ -1246,43 +1325,56 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 5
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 2
 				duel_result_score_high_group_trigger = yes # Score: they were outmatched
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 3
 				duel_result_score_the_best_trigger = yes # Score: REALLY outmatched
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 4
 				event_target:combatant_2 = { is_bad_duelist_trigger = yes } # Their Skill: bad
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 6
 				event_target:combatant_2 = { is_terrible_duelist_trigger = yes } # Their Skill: terrible
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 8
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes } # Their Skill: the worst
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 10
 				has_character_flag = attacker_using_poison@event_target:combatant_2 # Attacker used poison
 			}
 
-			additive_modifier = {
-				value = -25
+			mult_modifier = {
+				factor = 0.1
 				has_character_flag = poison_can_fail_against@event_target:combatant_2 # Defender might catch the poison
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 6
 
 				event_target:dueling_weapon_1 = { # Attacker is using a *gun*
 					has_artifact_flag = gun
@@ -1316,38 +1408,51 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 40
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 5
 				duel_result_score_good_trigger = yes # Score: you did well
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				duel_result_score_great_trigger = yes  # Score: you did great
 			}
 
-			additive_modifier = {
-				value = 80
+			mult_modifier = {
+				factor = 9
 				duel_result_score_fantastic_trigger = yes  # Score: you did fantastic
 			}
 
-			additive_modifier = {
-				value = 100
+			mult_modifier = {
+				factor = 11
 				duel_result_score_the_best_trigger = yes  # Score: you did the best
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				duel_result_score_high_group_trigger = yes  # Score group: over all good (extra bonus)
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 				duelist_skill_is_high_group_trigger = yes # Skill group: high
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 
 				has_character_flag = mock_duel
 
@@ -1373,23 +1478,23 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 							}
 						}
 
-						additive_modifier = {
-							value = 90 # Increased chance if attacker did well
+						mult_modifier = {
+							factor = 10 # Increased chance if attacker did well
 							event_target:combatant_1 = { duel_result_score_high_group_trigger = yes }
 						}
 
-						additive_modifier = {
-							value = 10
+						mult_modifier = {
+							factor = 2
 							event_target:combatant_1 = { is_great_duelist_trigger = yes }
 						}
 
-						additive_modifier = {
-							value = 20
+						mult_modifier = {
+							factor = 3
 							event_target:combatant_1 = { is_fantastic_duelist_trigger = yes }
 						}
 
-						additive_modifier = {
-							value = 30
+						mult_modifier = {
+							factor = 4
 							event_target:combatant_1 = { is_the_best_duelist_trigger = yes }
 						}
 
@@ -1407,24 +1512,24 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 					40 = {
 						set_character_flag = mildly_injured
 
-						additive_modifier = {
+						mult_modifier = {
 							event_target:combatant_1 = { duel_result_score_low_group_trigger = yes }
-							value = 360 # increased chance if attacker did poorly
+							factor = 10 # increased chance if attacker did poorly
 						}
 
-						additive_modifier = {
+						mult_modifier = {
 							event_target:combatant_1 = { is_the_worst_duelist_trigger = yes }
-							value = 120
+							factor = 4
 						}
 
-						additive_modifier = {
+						mult_modifier = {
 							event_target:combatant_1 = { is_terrible_duelist_trigger = yes }
-							value = 80
+							factor = 3
 						}
 
-						additive_modifier = {
+						mult_modifier = {
 							event_target:combatant_1 = { is_bad_duelist_trigger = yes }
-							value = 40
+							factor = 2
 						}
 					}
 				}
@@ -1473,33 +1578,46 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 40
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_best_trigger = yes
+				me_duel_2_counters_1_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_best_trigger = yes
+				me_duel_2_counters_1_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 5
 				duel_result_score_ok_trigger = yes # Score: you did "ok"
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				duel_result_score_bad_trigger = yes # Score: you did poorly
 			}
 
-			additive_modifier = {
-				value = 80
+			mult_modifier = {
+				factor = 9
 				duel_result_score_terrible_trigger = yes # Score: you did terribly
 			}
 
-			additive_modifier = {
-				value = 100
+			mult_modifier = {
+				factor = 11
 				duel_result_score_the_worst_trigger = yes # Score: you did the worst
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				duel_result_score_low_group_trigger = yes # Score group: outmatched (extra malus)
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 				event_target:combatant_2 = { duelist_skill_is_high_group_trigger = yes } # Their Skill group: high
 			}
 
@@ -1517,23 +1635,23 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 						}
 					}
 
-					additive_modifier = {
-						value = 90
+					mult_modifier = {
+						factor = 10
 						duel_result_score_low_group_trigger = yes
 					}
 
-					additive_modifier = {
-						value = 10
+					mult_modifier = {
+						factor = 2
 						event_target:combatant_2 = { is_great_duelist_trigger = yes }
 					}
 
-					additive_modifier = {
-						value = 20
+					mult_modifier = {
+						factor = 3
 						event_target:combatant_2 = { is_fantastic_duelist_trigger = yes }
 					}
 
-					additive_modifier = {
-						value = 30
+					mult_modifier = {
+						factor = 4
 						event_target:combatant_2 = { is_the_best_duelist_trigger = yes }
 					}
 
@@ -1551,23 +1669,23 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				40 = {
 					set_character_flag = mildly_injured
 
-					additive_modifier = {
-						value = 360
+					mult_modifier = {
+						factor = 10
 						duel_result_score_high_group_trigger = yes
 					}
 
-					additive_modifier = {
-						value = 120
+					mult_modifier = {
+						factor = 4
 						event_target:combatant_2 = { is_the_worst_duelist_trigger = yes }
 					}
 
-					additive_modifier = {
-						value = 80
+					mult_modifier = {
+						factor = 3
 						event_target:combatant_2 = { is_terrible_duelist_trigger = yes }
 					}
 
-					additive_modifier = {
-						value = 40
+					mult_modifier = {
+						factor = 2
 						event_target:combatant_2 = { is_bad_duelist_trigger = yes }
 					}
 				}
@@ -1610,31 +1728,41 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 						}
 					}
 
-					any_owned_bloodline = {
-						has_bloodline_flag = bloodline_legendary_warrior
-						bloodline_is_active_for = PREV
+					AND = {
+						any_owned_bloodline = {
+							has_bloodline_flag = bloodline_legendary_warrior
+							bloodline_is_active_for = PREV
+						}
+						event_target:combatant_2 = {
+							NOT = {
+								any_owned_bloodline = {
+									has_bloodline_flag = bloodline_legendary_warrior
+									bloodline_is_active_for = PREV
+								}
+							}
+						}
 					}
 				}
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				is_the_best_duelist_trigger = yes # Skill: the best
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				duelist_skill_is_high_group_trigger = yes # Skill group: high
 				event_target:combatant_2 = { duelist_skill_is_low_group_trigger = yes } # Their Skill group: low
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				duel_result_score_high_group_trigger = yes # Score group: over all good
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				duel_result_score_the_best_trigger = yes # Score: you did the best
 			}
 
@@ -1702,24 +1830,24 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				NOT = { has_character_flag = is_legendary_duel }
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				is_the_worst_duelist_trigger = yes # Skill: the worst
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				duelist_skill_is_low_group_trigger = yes # Skill group: low
 				event_target:combatant_2 = { duelist_skill_is_high_group_trigger = yes } # Their Skill group: high
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				duel_result_score_low_group_trigger = yes # Score group: low (outmatched)
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				duel_result_score_the_worst_trigger = yes # Score: you did the worst
 			}
 
@@ -1777,24 +1905,37 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 5
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 2
 				duel_result_score_high_group_trigger = yes # Score group: low (outmatched)
 			}
 
-			additive_modifier = {
-				value = 5
+			mult_modifier = {
+				factor = 2
 				duel_result_score_decent_trigger = yes # Score: fairly evenly matched
 			}
 
-			additive_modifier = { # Both have highest skill
-				value = 5
+			mult_modifier = { # Both have highest skill
+				factor = 2
 				is_the_best_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_best_duelist_trigger = yes }
 			}
 
-			additive_modifier = { # Both have the worst skill
-				value = 5
+			mult_modifier = { # Both have the worst skill
+				factor = 2
 				is_the_worst_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes }
 			}
@@ -1917,24 +2058,37 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 5
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_best_trigger = yes
+				me_duel_2_counters_1_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_best_trigger = yes
+				me_duel_2_counters_1_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 2
 				duel_result_score_low_group_trigger = yes # Score group: low (outmatched)
 			}
 
-			additive_modifier = {
-				value = 5
+			mult_modifier = {
+				factor = 2
 				duel_result_score_decent_trigger = yes # Score: fairly evenly matched
 			}
 
-			additive_modifier = { # Both have highest skill
-				value = 5
+			mult_modifier = { # Both have highest skill
+				factor = 2
 				is_the_best_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_best_duelist_trigger = yes }
 			}
 
-			additive_modifier = { # Both have the worst skill
-				value = 5
+			mult_modifier = { # Both have the worst skill
+				factor = 2
 				is_the_worst_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes }
 			}
@@ -2043,28 +2197,41 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 5
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 2
 				duel_result_score_high_group_trigger = yes # Score: they were outmatched
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 3
 				duel_result_score_the_best_trigger = yes # Score: REALLY outmatched
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 5
 				event_target:combatant_2 = { is_bad_duelist_trigger = yes } # Their Skill: bad
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 7
 				event_target:combatant_2 = { is_terrible_duelist_trigger = yes } # Their Skill: terrible
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 9
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes } # Their Skill: the worst
 			}
 
@@ -2091,61 +2258,74 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 50
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 6
 				duel_result_score_low_group_trigger = yes # Score: you were outmatched
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 6
 				duel_result_score_the_worst_trigger = yes # Score: REALLY outmatched
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 5
 				is_bad_duelist_trigger = yes # Skill: bad
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				is_terrible_duelist_trigger = yes # Skill: terrible
 			}
 
-			additive_modifier = {
-				value = 80
+			mult_modifier = {
+				factor = 9
 				is_the_worst_duelist_trigger = yes # Skill: the worst
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 				event_target:combatant_2 = { # Relative skill of theirs: they are better than ROOT
 					duelist_skill_compared_to_prev_high_group_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 5
 				event_target:combatant_2 = { # Relative skill of theirs: WAY better
 					is_the_best_dueler_compared_to_prev_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 4
 				event_target:combatant_2 = { # Relative skill of theirs: fantastic
 					is_fantastic_dueler_compared_to_prev_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 				event_target:combatant_2 = { # Relative skill of theirs: great
 					is_great_dueler_compared_to_prev_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				event_target:combatant_2 = { # Relative skill of theirs: good
 					is_good_dueler_compared_to_prev_trigger = yes
 				}
@@ -2193,61 +2373,74 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 50
+			# Less Random Deadly Duels (Dragatus): muito acima na pontuacao = sem este resultado, salvo contra o seu counter
+			mult_modifier = {
+				factor = 0
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = no
+			}
+
+			mult_modifier = {
+				factor = 10
+				duel_result_score_the_worst_trigger = yes
+				me_duel_1_counters_2_trigger = yes
+			}
+
+			mult_modifier = {
+				factor = 6
 				duel_result_score_high_group_trigger = yes # Score: they were outmatched
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				duel_result_score_the_best_trigger = yes # Score: REALLY outmatched
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 5
 				event_target:combatant_2 = { is_bad_duelist_trigger = yes } # Their Skill: bad
 			}
 
-			additive_modifier = {
-				value = 60
+			mult_modifier = {
+				factor = 7
 				event_target:combatant_2 = { is_terrible_duelist_trigger = yes } # Their Skill: terrible
 			}
 
-			additive_modifier = {
-				value = 80
+			mult_modifier = {
+				factor = 9
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes } # Their Skill: the worst
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 				event_target:combatant_2 = { # Relative skill of theirs: they are worse than ROOT
 					duelist_skill_compared_to_prev_low_group_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 40
+			mult_modifier = {
+				factor = 5
 				event_target:combatant_2 = { # Relative skill of theirs: way worse
 					is_the_worst_dueler_compared_to_prev_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 30
+			mult_modifier = {
+				factor = 4
 				event_target:combatant_2 = { # Relative skill of theirs: terrible
 					is_terrible_dueler_compared_to_prev_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 20
+			mult_modifier = {
+				factor = 3
 				event_target:combatant_2 = { # Relative skill of theirs: bad
 					is_bad_dueler_compared_to_prev_trigger = yes
 				}
 			}
 
-			additive_modifier = {
-				value = 10
+			mult_modifier = {
+				factor = 2
 				event_target:combatant_2 = { # Relative skill of theirs: not bad
 					is_ok_dueler_compared_to_prev_trigger = yes
 				}
@@ -2294,19 +2487,35 @@ send_duel_result_event_effect = { # Runs via the attacker/combatant_1
 				}
 			}
 
-			additive_modifier = {
-				value = 1
+			# Less Random Deadly Duels: os dois so morrem em luta equilibrada ou com veneno nao descoberto
+			mult_modifier = {
+				factor = 0
+				duel_result_score_decent_trigger = no
+				NAND = {
+					has_character_flag = defender_using_poison@event_target:combatant_1
+					NOT = { has_character_flag = poison_can_fail_against@event_target:combatant_1 }
+					duel_result_score_high_group_trigger = yes
+				}
+				NAND = {
+					has_character_flag = attacker_using_poison@event_target:combatant_2
+					NOT = { has_character_flag = poison_can_fail_against@event_target:combatant_2 }
+					duel_result_score_low_group_trigger = yes
+				}
+			}
+			
+			mult_modifier = {
+				factor = 2
 				duel_result_score_decent_trigger = yes # Score: fairly evenly matched
 			}
 
-			additive_modifier = { # Both have highest skill
-				value = 1
+			mult_modifier = { # Both have highest skill
+				factor = 2
 				is_the_best_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_best_duelist_trigger = yes }
 			}
 
-			additive_modifier = { # Both have the worst skill
-				value = 5
+			mult_modifier = { # Both have the worst skill
+				factor = 6
 				is_the_worst_duelist_trigger = yes
 				event_target:combatant_2 = { is_the_worst_duelist_trigger = yes }
 			}

@@ -115,6 +115,19 @@ can_gain_lifestyle_master_seductress_trigger = {
 can_gain_lifestyle_monster_hunter_trigger = {
 	has_lifestyle_room_trigger = yes
 	NOT = { trait = monster_hunter }
+	# Tracos opostos: ganhar Monster Hunter apagaria o traco da criatura
+	NOR = {
+		trait = vampire
+		trait = werewolf
+		trait = lich
+		trait = zombie
+		trait = mummy
+		trait = djinn
+		trait = demon_trait
+		trait = ethereal_trait
+		trait = mythos_giant
+		trait = half_giant
+	}
 }
 
 can_gain_lifestyle_mystic_trigger = {
