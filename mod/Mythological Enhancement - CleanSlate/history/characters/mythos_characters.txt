@@ -1545,53 +1545,6 @@
 	}
 }
 
-268448={
-	name=Vikram
-	female=no
-	dynasty=1049414
-	religion=the_damned
-	culture=undead_revenant
-	trait=zombie
-	trait=tough_soldier
-	trait=battlefield_terrain_master
-	trait=stubborn
-	trait=deceitful
-	immortal_age=40
-	954.1.1={
-		birth=954.1.1
-		effect = { 
-			set_character_flag = checked_race
-			set_government_type = zombie_horde
-		}
-	}
-	999.12.31={
-		effect = {
-			set_special_character_title = String_Zombie_King
-			spawn_unit = {
-				province = 1231
-				home = 1224
-				owner = c_268448
-				troops = {
-					zombie_troops = { 7000 7000 }
-				}
-				reinforces = no
-				maintenance = no
-			}
-			any_realm_province = {
-				if = {
-					limit = { has_dlc = Reapers }
-					add_province_modifier = { name = depopulated_3 duration = -1 }
-				}
-				else = {
-					add_province_modifier = { name = devastation_3 duration = -1 }
-				}
-			}
-		}
-	}
-	1005.1.1={
-		death=yes
-	}
-}
 
 268449={
 	name=Bani
@@ -1616,7 +1569,7 @@
 			set_special_character_title = String_Zombie_King
 			spawn_unit = {
 				province = 1582
-				home = 1332
+				home = 1582
 				owner = c_268449
 				troops = {
 					zombie_troops = { 3000 3000 }
@@ -2069,31 +2022,6 @@
 				maintenance = no
 			}
 		}
-	}
-}
-268471={
-	name = Apalala
-	female = no
-	dynasty = 1049429
-	culture = draconic
-	religion = draconic_pagan
-	trait = dragon
-	trait = kshatriya
-	trait = arcane_master
-	trait = wroth
-	trait = temperate
-	trait = longdragon
-	dna="fb0000aa0a0"
-	properties="k0000000000000"
-	728.1.1={
-		birth=yes
-		effect = { set_character_flag = checked_race }
-	}
-	750.1.1={
-		religion=buddhist #hello buddha
-	}
-	952.1.1={
-		death=yes
 	}
 }
 

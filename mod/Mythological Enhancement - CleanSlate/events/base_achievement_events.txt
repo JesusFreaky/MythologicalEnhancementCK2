@@ -321,19 +321,13 @@ character_event = {
 		is_ironman = yes
 
 		OR = {
-			has_landed_title = e_bengal
-			has_landed_title = e_deccan
 			has_landed_title = e_india
-			has_landed_title = e_rajastan
 
 			any_realm_title = {
 				real_tier = KING
 
 				OR = {
-					de_jure_liege = e_bengal
-					de_jure_liege = e_deccan
 					de_jure_liege = e_india
-					de_jure_liege = e_rajastan
 				}
 			}
 		}
@@ -393,19 +387,7 @@ character_event = {
 			}
 		}
 		trigger_else = {
-			has_landed_title = e_rajastan
-
-			e_rajastan = {
-				NOT = {
-					any_de_jure_vassal_title = {
-						real_tier = COUNT
-
-						location = {
-							NOT = { religion_group = muslim }
-						}
-					}
-				}
-			}
+			always = no
 		}
 	}
 
@@ -561,7 +543,6 @@ character_event = {
 		NOT = { has_character_flag = achievement_looking_east_and_west }
 
 		OR = {
-			has_landed_title = e_rajastan
 			has_landed_title = e_india
 		}
 	}
@@ -823,15 +804,15 @@ character_event = {
 			}
 		}
 
-		completely_controls = c_debul
-		completely_controls = c_navasarika
-		completely_controls = c_mahoyadapuram
-		completely_controls = c_vijayawada
-		completely_controls = c_candradvipa
-		completely_controls = c_goa
-		completely_controls = c_cholamandalam
-		completely_controls = c_kataka
-		completely_controls = c_samatata
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
+		always = no
 	}
 
 	mean_time_to_happen = {
@@ -1290,18 +1271,12 @@ character_event = {
 		is_save_game = no
 
 		OR = {
-			has_landed_title = e_rajastan
-			has_landed_title = e_bengal
-			has_landed_title = e_deccan
 			has_landed_title = e_india
 
 			any_realm_title = {
 				real_tier = KING
 
 				OR = {
-					de_jure_liege = e_rajastan
-					de_jure_liege = e_bengal
-					de_jure_liege = e_deccan
 					de_jure_liege = e_india
 				}
 			}
