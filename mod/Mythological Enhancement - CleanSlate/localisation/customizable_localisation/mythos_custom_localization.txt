@@ -8486,7 +8486,10 @@ defined_text = {
 	use_first_valid = yes
 	text = {
 		trigger = {
-			is_in_society = warrior_lodge_draconic
+			OR = {
+				society_member_of = warrior_lodge_draconic
+				society_member_of = the_elder_flight
+			}
 			society_rank >= 3
 			NOT = { trait = dragon }
 		}

@@ -33,6 +33,8 @@
 - Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
 - Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder. O ducado de Uppland começa com tecnologia 1/1/1.
 - As cinco chamas eternas dos dragões saíram do norte e agora ficam nos centros religiosos da Ibéria: Córdoba, Toledo, Barcelona, Lisboa e Santiago. Peregrinação, reacender, destruir, conceder à ordem e apelido seguem os novos lugares.
+- Nova sociedade The Elder Flight, só para dragões e Dragonborn, liderada por Davakonus: impostos, stewardship e poderes de tesouro, medo e fogo (Tribute Flight, Dragon's Dread, Rain of Fire e Elder Host). O nível 4 é só para dragões. A loja The Breath of Fafnir fica para os humanos dracônicos.
+- Corrigido o poder Warrior's Purity da loja dracônica, que nunca funcionava.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 

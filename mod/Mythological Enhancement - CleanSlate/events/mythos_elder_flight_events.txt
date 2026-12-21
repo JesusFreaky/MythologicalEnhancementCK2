@@ -1,0 +1,643 @@
+namespace = FLIGHT
+# Mythological Enhancement: The Elder Flight, a sociedade dos dragoes e Dragonborn
+
+# FLIGHT.1 - Inicio do jogo: a IA e o Davakonus entram, outros jogadores recebem convite
+character_event = {
+	id = FLIGHT.1
+	hide_window = yes
+	is_triggered_only = yes
+	has_dlc = "Mystics"
+
+	trigger = {
+		elder_flight_race_trigger = yes
+		is_adult = yes
+		NOT = { has_global_flag = elder_flight_founded }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					ai = yes
+					character = 268302
+				}
+			}
+			if = {
+				limit = { society_member_of = warrior_lodge_draconic }
+				leave_society = yes
+			}
+			character_event = { id = FLIGHT.2 days = 2 }
+		}
+		else = {
+			character_event = { id = FLIGHT.4 days = 5 }
+		}
+	}
+}
+
+# FLIGHT.2 - Fundacao: Davakonus lidera e os duques dragoes comecam no nivel 2
+character_event = {
+	id = FLIGHT.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		elder_flight_race_trigger = yes
+	}
+
+	immediate = {
+		set_global_flag = elder_flight_founded
+		if = {
+			limit = {
+				is_in_society = no
+				can_join_society = the_elder_flight
+			}
+			join_society = the_elder_flight
+		}
+		if = {
+			limit = {
+				character = 268302
+				society_member_of = the_elder_flight
+				is_society_grandmaster = no
+			}
+			set_society_grandmaster = yes
+		}
+		else_if = {
+			limit = {
+				society_member_of = the_elder_flight
+				society_rank == 1
+				trait = dragon
+				higher_real_tier_than = COUNT
+			}
+			society_rank_up = 1
+		}
+		if = {
+			limit = { ai = no }
+			character_event = { id = FLIGHT.5 days = 1 }
+		}
+	}
+}
+
+# FLIGHT.3 - Pulso anual: novos dragoes e Dragonborn
+character_event = {
+	id = FLIGHT.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	has_dlc = "Mystics"
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		elder_flight_race_trigger = yes
+		is_adult = yes
+		NOT = { society_member_of = the_elder_flight }
+	}
+
+	immediate = {
+		if = {
+			limit = { ai = yes }
+			if = {
+				limit = { is_in_society = no }
+				character_event = { id = FLIGHT.6 days = 2 }
+			}
+			else_if = {
+				limit = { society_member_of = warrior_lodge_draconic }
+				leave_society = yes
+				character_event = { id = FLIGHT.6 days = 2 }
+			}
+		}
+		else_if = {
+			limit = {
+				is_in_society = no
+				NOT = { has_character_flag = elder_flight_invited }
+			}
+			character_event = { id = FLIGHT.4 }
+		}
+	}
+}
+
+character_event = {
+	id = FLIGHT.4
+	title = EVTNAME_FLIGHT.4
+	desc = EVTDESC_FLIGHT.4
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		elder_flight_race_trigger = yes
+		is_in_society = no
+	}
+
+	immediate = {
+		set_character_flag = elder_flight_invited
+	}
+
+	option = {
+		name = EVTOPTA_FLIGHT.4
+		join_society = the_elder_flight
+	}
+
+	option = {
+		name = EVTOPTB_FLIGHT.4
+		custom_tooltip = { text = flight_later_tt }
+	}
+}
+
+character_event = {
+	id = FLIGHT.5
+	title = EVTNAME_FLIGHT.5
+	desc = EVTDESC_FLIGHT.5
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = the_elder_flight
+	}
+
+	option = {
+		name = EVTOPTA_FLIGHT.5
+	}
+}
+
+character_event = {
+	id = FLIGHT.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = yes
+		is_in_society = no
+		can_join_society = the_elder_flight
+	}
+
+	immediate = {
+		join_society = the_elder_flight
+	}
+}
+
+# FLIGHT.7 - O jogador pediu para entrar pela tela de sociedades
+character_event = {
+	id = FLIGHT.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	is_in_society = no
+
+	trigger = {
+		elder_flight_race_trigger = yes
+		interested_in_society = the_elder_flight
+		the_elder_flight = { society_has_members = yes }
+	}
+
+	immediate = {
+		join_society = the_elder_flight
+	}
+}
+
+character_event = {
+	id = FLIGHT.10
+	title = EVTNAME_FLIGHT.10
+	desc = EVTDESC_FLIGHT.10
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+	portrait = FROM
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.10
+		tooltip = {
+			change_society_currency = 50
+			opinion = { who = FROM name = flight_embers_opinion years = 10 }
+		}
+	}
+}
+
+# FLIGHT.20 - Tribute Flight. ROOT = membro, event_target:flight_target = vizinho. 21 vitoria, 22 parcial, 23 derrota, 24 alvo perdido
+character_event = {
+	id = FLIGHT.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = the_elder_flight
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					prisoner = yes
+					is_incapable = yes
+					event_target:flight_target = {
+						OR = {
+							is_alive = no
+							NOT = { flight_target_trigger = yes }
+						}
+					}
+				}
+			}
+			character_event = { id = FLIGHT.24 }
+		}
+		else = {
+			random_list = {
+				60 = {
+					mult_modifier = {
+						factor = 1.3
+						martial >= 15
+					}
+					mult_modifier = {
+						factor = 1.3
+						trait = dragon
+					}
+					mult_modifier = {
+						factor = 0.7
+						event_target:flight_target = { martial >= 15 }
+					}
+					character_event = { id = FLIGHT.21 }
+				}
+				25 = { character_event = { id = FLIGHT.22 } }
+				15 = { character_event = { id = FLIGHT.23 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = FLIGHT.21
+	title = EVTNAME_FLIGHT.21
+	desc = EVTDESC_FLIGHT.21
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+	portrait = event_target:flight_target
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.21
+		event_target:flight_target = {
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 1.0
+				min = 75
+			}
+			opinion = { who = ROOT name = flight_victim_opinion years = 10 }
+		}
+		flight_finish_tribute_quest_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_FLIGHT.21
+		event_target:flight_target = {
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 0.5
+				min = 35
+			}
+			opinion = { who = ROOT name = flight_victim_opinion years = 10 }
+		}
+		change_society_currency = 150
+		prestige = 50
+		flight_finish_tribute_quest_effect = yes
+	}
+}
+
+character_event = {
+	id = FLIGHT.22
+	title = EVTNAME_FLIGHT.22
+	desc = EVTDESC_FLIGHT.22
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+	portrait = event_target:flight_target
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.22
+		event_target:flight_target = {
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 0.35
+				min = 25
+			}
+			opinion = { who = ROOT name = flight_victim_opinion years = 10 }
+		}
+		flight_finish_tribute_quest_effect = yes
+	}
+}
+
+character_event = {
+	id = FLIGHT.23
+	title = EVTNAME_FLIGHT.23
+	desc = EVTDESC_FLIGHT.23
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+	portrait = event_target:flight_target
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.23
+		prestige = -50
+		event_target:flight_target = {
+			opinion = { who = ROOT name = flight_victim_opinion years = 10 }
+		}
+		random = {
+			chance = 40
+			add_trait = wounded
+		}
+	}
+}
+
+character_event = {
+	id = FLIGHT.24
+	title = EVTNAME_FLIGHT.24
+	desc = EVTDESC_FLIGHT.24
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.24
+		change_society_currency = 100
+	}
+}
+
+# FLIGHT.30 - Rain of Fire: 30 quem ataca, 31 jogador atingido
+character_event = {
+	id = FLIGHT.30
+	title = EVTNAME_FLIGHT.30
+	desc = EVTDESC_FLIGHT.30
+	picture = GFX_evt_burning_castle_hf
+	border = GFX_event_normal_frame_war
+	portrait = event_target:flight_target
+
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:flight_target = {
+			capital_holding = {
+				destroy_random_building = THIS
+				destroy_random_building = THIS
+			}
+			capital_scope = {
+				add_province_modifier = { name = flight_burned duration = 1095 }
+			}
+			opinion = { who = ROOT name = flight_victim_opinion years = 10 }
+			if = {
+				limit = { ai = no }
+				character_event = { id = FLIGHT.31 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FLIGHT.30
+		prestige = 100
+		custom_tooltip = { text = flight_rain_done_tt }
+	}
+}
+
+character_event = {
+	id = FLIGHT.31
+	title = EVTNAME_FLIGHT.31
+	desc = EVTDESC_FLIGHT.31
+	picture = GFX_evt_burning_castle_hf
+	border = GFX_event_normal_frame_war
+	portrait = FROM
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.31
+		custom_tooltip = { text = flight_rain_hit_tt }
+	}
+}
+
+# FLIGHT.60 - Pulso bienal, so membros: missoes e eventos do jogador, vida da IA
+character_event = {
+	id = FLIGHT.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = the_elder_flight
+		is_adult = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { ai = no }
+			random_list = {
+				35 = {
+					trigger = {
+						is_landed = yes
+						has_any_quest = no
+						is_society_grandmaster = no
+						society_rank >= 2
+						NOT = { has_character_modifier = quest_cooldown_timer }
+					}
+					society = {
+						leader = { save_event_target_as = flight_elder }
+					}
+					random_list = {
+						50 = { society_quest_event = { id = FLIGHT.61 } }
+						50 = {
+							trigger = { society_rank >= 3 }
+							society_quest_event = { id = FLIGHT.62 }
+						}
+					}
+				}
+				15 = {
+					trigger = { is_landed = yes }
+					character_event = { id = FLIGHT.70 }
+				}
+				15 = {
+					trigger = { is_landed = yes }
+					character_event = { id = FLIGHT.71 }
+				}
+				15 = {
+					trigger = { NOT = { has_character_flag = flight_elder_lesson } }
+					character_event = { id = FLIGHT.72 }
+				}
+				30 = { }
+			}
+		}
+		else = {
+			change_society_currency = 50
+			if = {
+				limit = {
+					is_landed = yes
+					higher_real_tier_than = BARON
+					society_rank >= 2
+					war = no
+				}
+				random_list = {
+					80 = { }
+					15 = {
+						trigger = { NOT = { has_character_modifier = flight_tribute_cooldown } }
+						random_neighbor_independent_ruler = {
+							limit = {
+								flight_target_trigger = yes
+								NOT = { same_realm = ROOT }
+							}
+							save_event_target_as = flight_target
+							ROOT = {
+								add_character_modifier = { name = flight_tribute_cooldown years = 2 }
+								character_event = { id = FLIGHT.20 days = 15 random = 15 }
+							}
+						}
+					}
+					5 = {
+						trigger = {
+							society_rank >= 3
+							NOT = { has_character_modifier = flight_dread_cooldown }
+						}
+						random_neighbor_independent_ruler = {
+							limit = {
+								flight_target_trigger = yes
+								NOT = { same_realm = ROOT }
+								NOT = { has_character_modifier = flight_dreaded }
+							}
+							add_character_modifier = { name = flight_dreaded years = 3 }
+							opinion = { who = ROOT name = flight_victim_opinion years = 10 }
+							ROOT = { add_character_modifier = { name = flight_dread_cooldown years = 5 } }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+society_quest_event = {
+	id = FLIGHT.61
+	desc = EVTDESC_FLIGHT.61
+	border = GFX_event_letter_frame_war
+	portrait = event_target:flight_elder
+
+	is_triggered_only = yes
+
+	option = {
+		name = ACCEPT
+		set_quest = quest_flight_tribute
+	}
+
+	option = {
+		name = DECLINE
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			days = 1000
+			hidden = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = FLIGHT.62
+	desc = EVTDESC_FLIGHT.62
+	border = GFX_event_letter_frame_war
+	portrait = event_target:flight_elder
+
+	is_triggered_only = yes
+
+	option = {
+		name = ACCEPT
+		set_quest = quest_flight_dread
+	}
+
+	option = {
+		name = DECLINE
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			days = 1000
+			hidden = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = FLIGHT.70
+	title = EVTNAME_FLIGHT.70
+	desc = EVTDESC_FLIGHT.70
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.70
+		scaled_wealth = { value = 0.25 min = 20 max = 150 }
+	}
+
+	option = {
+		name = EVTOPTB_FLIGHT.70
+		change_society_currency = 100
+	}
+}
+
+character_event = {
+	id = FLIGHT.71
+	title = EVTNAME_FLIGHT.71
+	desc = EVTDESC_FLIGHT.71
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FLIGHT.71
+		trigger = {
+			wealth >= 50
+		}
+		wealth = -50
+		piety = 75
+		change_society_currency = 50
+	}
+
+	option = {
+		name = EVTOPTB_FLIGHT.71
+		prestige = 50
+	}
+}
+
+character_event = {
+	id = FLIGHT.72
+	title = EVTNAME_FLIGHT.72
+	desc = EVTDESC_FLIGHT.72
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = flight_elder_lesson
+	}
+
+	option = {
+		name = EVTOPTA_FLIGHT.72
+		change_stewardship = 1
+	}
+
+	option = {
+		name = EVTOPTB_FLIGHT.72
+		change_martial = 1
+	}
+
+	option = {
+		name = EVTOPTC_FLIGHT.72
+		change_learning = 1
+	}
+}

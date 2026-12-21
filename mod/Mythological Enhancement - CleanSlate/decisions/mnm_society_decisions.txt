@@ -32,6 +32,14 @@ society_decisions = {
 
 				society_rank < 3
 			}
+			trigger_else_if = { # Mythological: na Elder Flight, so dragoes chegam ao nivel 4
+				limit = {
+					society_member_of = the_elder_flight
+					NOT = { trait = dragon }
+				}
+
+				society_rank < 3
+			}
 			trigger_else = {
 				society_rank < 4
 			}

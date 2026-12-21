@@ -3777,7 +3777,10 @@ character_event = {
 	is_triggered_only = yes
 	
 	trigger = {
-		society_member_of = warrior_lodge_draconic
+		OR = {
+			society_member_of = the_elder_flight
+			society_member_of = warrior_lodge_draconic
+		}
 		society_rank >= 3
 		trait = dragon
 	}
