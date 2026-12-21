@@ -13,6 +13,7 @@
 - Crimson Court, etapa 2: Share Blood e Summon Kin para os vampiros terem contato, Crimson Raid (incursão sem guerra), Night Hunt em grupo com convite aos outros jogadores da Corte, Crimson Invasion (guerra por um ducado vizinho com tropas da Corte), Host of the Night, duas missões e três eventos próprios. Incursões e caçadas nunca têm jogadores como alvo.
 - Retinue vampiro: contratar custa 250 (era 100) e a manutenção é 2,5 vezes maior. Control Undead: vampiros não têm mais essa ação, e ela só funciona em zumbis; saiu o +30 permanente de opinião.
 - Lycans, etapa 1 (769 a 1081): os duques da Lituânia (7 ducados) e de Vladimir (5; Rostov segue russo em 1066 e 1081) são lobisomens revelados, com Brilliant Strategist, Powerful, Brave, Wroth e claims entre si dentro do mesmo reino. Governo novo, Pack Rule, ligado à cultura lobisomem e sem reforma para feudal ou república. Retinue lycan: contratar 300 (era 100) e manutenção 2,4 vezes maior.
+- Todos os lobisomens e vampiros do histórico começam com Trained Fighter (nível 2 de guerreiro, +20 de combate). Vlad começa com Skilled Fighter (nível 3, +40).
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
