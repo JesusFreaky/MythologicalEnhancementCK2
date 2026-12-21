@@ -8,6 +8,7 @@
 - Gilgamesh começa só com Inspiring Leader e Mountain Expert como traços de comandante, sem Battlefield Terrain Master, Flanker ou outros sorteados.
 - Ramesses começa com duas educações: Brilliant Strategist e Fortune Builder (stewardship nível 3), e também com Sagacious e Exalted.
 - Reino de Gilgamesh (Gurgan, Tabaristan, Alamut, Daylam, Gilan, Dihistan e Kyzyl-Su): começa com a mesma tecnologia de Baghdad.
+- Nova sociedade secreta The Crimson Court, que só vampiros veem e só vampiros integram: quatro níveis, moeda Blood, Vlad como líder, convite para quem vira vampiro e rapto de personagens da IA abaixo de duque. Vampiros não entram mais nas guildas de guerreiros.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 

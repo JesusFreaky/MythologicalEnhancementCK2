@@ -1,0 +1,159 @@
+# The Crimson Court - sociedade secreta dos vampiros
+# So aparece e so aceita quem tem o traco vampire. Sem bonus de combate, de proposito.
+# Entrada: eventos CRIMSON (events/mythos_crimson_court_events.txt)
+the_crimson_court = {
+	primary_attribute = intrigue
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	society_rank_up_decision = request_to_rank_up_within_society
+	sound = devil_worshippers_interface
+	society_ranks_gfx = devil_ranks
+	is_secret = yes
+	criminal = no
+	is_religious = no
+	devil_worshipper = no
+	society_influence = no
+	indestructible = yes
+
+	active = {
+		has_dlc = "Mystics"
+	}
+
+	show_society = {
+		trait = vampire
+	}
+
+	can_join_society = {
+		trait = vampire
+		is_adult = yes
+		hidden_trigger = {
+			NOT = { has_character_flag = society_join_block }
+		}
+		trigger_if = {
+			limit = { ai = yes }
+			NOT = {
+				is_society_rank_full = {
+					society = the_crimson_court
+					rank = 1
+				}
+			}
+		}
+	}
+
+	potential = { # Quem deixa de ser vampiro sai
+		trait = vampire
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 20
+		modifier = {
+			is_visible = { trait = vampire }
+			plot_power_modifier = 0.05
+			defensive_plot_power_modifier = 0.05
+		}
+		decisions = { decision_abduct }
+	}
+	society_rank = {
+		level = 2
+		limit = 30
+		startup_limit = 0
+		modifier = {
+			is_visible = { trait = vampire }
+			intrigue = 1
+			plot_power_modifier = 0.10
+			defensive_plot_power_modifier = 0.10
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 12
+		startup_limit = 0
+		modifier = {
+			is_visible = { trait = vampire }
+			intrigue = 2
+			plot_power_modifier = 0.15
+			defensive_plot_power_modifier = 0.15
+			monthly_character_prestige = 0.5
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 3
+		startup_limit = 0
+		modifier = {
+			is_visible = { trait = vampire }
+			intrigue = 3
+			plot_power_modifier = 0.20
+			defensive_plot_power_modifier = 0.20
+			monthly_character_prestige = 1
+		}
+	}
+
+	monthly_currency_gain = {
+		name = currency_name_the_crimson_court
+		per_attribute = {
+			name = intrigue
+			value = 0.5
+		}
+		has_trait = {
+			trait = master_schemer
+			value = 3
+		}
+		has_trait = {
+			trait = elusive_shadow
+			value = 3
+		}
+		has_trait = {
+			trait = impaler
+			value = 2
+		}
+		has_trait = {
+			trait = master_seducer
+			value = 2
+		}
+		has_trait = {
+			trait = master_seductress
+			value = 2
+		}
+		has_trait = {
+			trait = deceitful
+			value = 1
+		}
+		has_trait = {
+			trait = ambitious
+			value = 1
+		}
+		has_trait = {
+			trait = patient
+			value = 1
+		}
+		has_trait = {
+			trait = cruel
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 5
+		}
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		mult_modifier = { # Vlad
+			factor = 1000
+			character = 268286
+		}
+	}
+
+	startup_populate = {
+		trigger = {
+			trait = vampire
+			is_adult = yes
+			is_in_society = no
+		}
+	}
+}
