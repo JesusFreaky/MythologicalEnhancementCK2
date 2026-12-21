@@ -39,6 +39,16 @@
 - Cultura Old Egyptian com lista nova de nomes: 153 masculinos e 81 femininos, todos do Egito antigo.
 - Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos). Raise Undead deixa de aparecer para liches.
 - Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.
+- Egito de Ramesses: começa também com o ducado de Damietta, em todas as datas (Tinnis fica com a linhagem de Meritneith).
+- Reis do Egito: têm o ducado de Aswan como sede em todas as datas; em 769, Yazid também tem o ducado da Cirenaica como vassalo.
+- Ramesses: Prodigy e Powerful, conselho completo de cinco múmias com educação máxima e a rainha Nefertari, múmia de outra dinastia, com Midas Touched, Prodigy e Powerful.
+- Egípcios antigos gerados pelo jogo têm casas egípcias; antes saía "Smith".
+- Religiões kemetic podem entrar na sociedade Hermética.
+- Necrontyr: cada lorde começa com claims em todos os ducados e condados dos outros sete.
+- Tropas revenant: ataque 0,75/3/1,5 (era 0,1/1/0,1), defesa 1,5/2/1 (era 1/1/0) e moral 40 (era 100). Vale também para as hordas de zumbis.
+- Raise Champion: o campeão vem sempre com Organizer, que anula os 20% de lentidão do traço Revenant.
+- Vampiros: Mircea virou guerreiro, Ruxandra pura intriga; as três noivas e a esposa inicial de Vlad vêm com educação máxima, traços congênitos e virtudes.
+- Ícones próprios para as 26 decisões de kemetics, mortos-vivos e Vlad, e ícone novo da Blood Court.
 
 ## Volta das datas originais (20/12/2026)
 

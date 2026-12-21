@@ -6989,6 +6989,26 @@ character_event = {
 			set_character_flag = recieved_royal_marriage_aid_duty
 
 			if = {
+				limit = { character = 268286 } # Vlad: esposa a altura dele
+
+				create_character = {
+					name = "Elisabeta"
+					age = 24
+					female = yes
+					religion = ROOT
+					culture = ROOT
+					dynasty = actually_culture
+					random_traits = no
+					trait = grey_eminence
+					trait = genius_1
+					trait = strong_1
+					trait = attractive
+					trait = gregarious
+					trait = just
+					trait = diligent
+				}
+			}
+			else_if = {
 				limit = { practical_age >= 44 }
 
 				create_character = {
