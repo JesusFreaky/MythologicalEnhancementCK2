@@ -25,6 +25,7 @@ blood_court_government = {
 		}
 		potential = {
 			NOT = { trait = lich }
+			NOT = { trait = mummy }
 			has_dlc = "Zeus"
 			higher_tier_than = BARON
 			culture = vampire_culture
@@ -117,6 +118,7 @@ draconic_feudal_government = {
 		title_prefix = "tyrant_"
 		potential = {
 			NOT = { trait = lich }
+			NOT = { trait = mummy }
 			culture = draconic
 			OR = {
 				trait = dragon
@@ -199,6 +201,61 @@ lichdom_government = {
 		can_demand_religious_conversion = no
 
 		capital_move_delay = 600
+	}
+
+# Eternal Dynasty: farao mumia com vassalos vivos
+eternal_dynasty_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			TEMPLE
+			TRIBAL
+			FORT
+			HOSPITAL
+		}
+		accepts_liege_governments = {
+			feudal_government
+			muslim_feudal_government
+			monastic_feudal_government
+			chinese_imperial_government
+			draconic_feudal_government
+			blood_court_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			draconic_tribal_government
+		}
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			draconic_tribal_government
+		}
+		potential = {
+			trait = mummy
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+		}
+
+		color = { 214 168 48 }
+
+		dukes_called_kings = yes
+		uses_piety_for_law_change = yes
+		can_build_tribal = no
+		free_retract_vassalage = yes
+		can_demand_religious_conversion = no
+
+		capital_move_delay = 600
+
+		# Constroi e administra muito bem, mas convoca pouca gente
+		character_modifier = {
+			global_tax_modifier = 0.15
+			build_cost_modifier = -0.15
+			build_time_modifier = -0.15
+			garrison_size = 0.25
+			vassal_opinion = 5
+			monthly_character_piety = 2
+			levy_size = -0.15
+		}
 	}
 
 zombie_horde = {
@@ -309,6 +366,7 @@ zombie_horde = {
 	
 	potential = {
 				NOT = { trait = lich }
+				NOT = { trait = mummy }
 				OR = {
 					controls_religion = no
 					religion_group = muslim

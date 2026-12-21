@@ -126,7 +126,7 @@ province_event = {
 		set_global_flag = ramesses_reborn
 		create_character = {
 			random_traits = no
-			dynasty = 1043002
+			dynasty = 1049002
 			name = "Ramesses"
 			culture = old_egyptian
 			religion = kemetic_pagan
@@ -311,5 +311,156 @@ character_event = {
 	option = {
 		name ="EVTOPTA_MUMMY.5"
 		give_nickname = nick_ozymandias
+	}
+}
+
+# Mumia com terras sempre usa o governo Eternal Dynasty
+character_event = {
+	id = MUMMY.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		trait = mummy
+		is_landed = yes
+		is_patrician = no
+		mercenary = no
+		holy_order = no
+		NOT = { government = eternal_dynasty_government }
+	}
+
+	immediate = {
+		set_government_type = eternal_dynasty_government
+	}
+}
+
+# Embalsamar: o alvo recebe a oferta (FROMFROM e o farao)
+letter_event = {
+	id = MUMMY.10
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.10
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.10
+		custom_tooltip = { text = embalm_accept_tt }
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.2
+				NOT = { opinion = { who = FROMFROM value = 0 } }
+			}
+			modifier = {
+				factor = 2
+				opinion = { who = FROMFROM value = 50 }
+			}
+			modifier = {
+				factor = 2
+				OR = { trait = ambitious trait = zealous trait = brave }
+			}
+			modifier = {
+				factor = 0.4
+				trait = craven
+			}
+		}
+		hidden_tooltip = {
+			random_list = {
+				75 = { FROMFROM = { letter_event = { id = MUMMY.11 days = 14 } } }
+				25 = { FROMFROM = { letter_event = { id = MUMMY.12 days = 14 } } }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_MUMMY.10
+		ai_chance = { factor = 2 }
+		hidden_tooltip = {
+			FROMFROM = { letter_event = { id = MUMMY.13 days = 7 } }
+		}
+	}
+}
+
+# Embalsamar: sucesso (ROOT e o farao, FROM e o alvo)
+letter_event = {
+	id = MUMMY.11
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.11
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.11
+		custom_tooltip = { text = embalm_success_tt }
+		hidden_tooltip = {
+			FROM = {
+				opinion = { modifier = opinion_embalmed who = ROOT years = 700 }
+				# Conjuge vira mumia, mas nao filho
+				if = {
+					limit = {
+						NOR = {
+							is_married = ROOT
+							is_consort = ROOT
+						}
+					}
+					if = {
+						limit = { NOT = { dynasty = ROOT } }
+						dynasty = ROOT
+					}
+					if = {
+						limit = { NOT = { is_child_of = ROOT } }
+						if = {
+							limit = { ROOT = { is_female = yes } }
+							set_mother = ROOT
+							set_real_father = 0
+							set_father = 0
+						}
+						else = {
+							set_father = ROOT
+							set_real_father = ROOT
+							set_mother = 0
+						}
+					}
+				}
+				become_mummy_effect = yes
+				recalc_succession = yes
+			}
+			recalc_succession = yes
+		}
+	}
+}
+
+# Embalsamar: falha
+letter_event = {
+	id = MUMMY.12
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.12
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_MUMMY.12
+		FROM = { death = { death_reason = death_accident } }
+	}
+}
+
+# Embalsamar: recusa, devolve o custo
+letter_event = {
+	id = MUMMY.13
+	title = EVTNAME_MUMMY.10
+	desc = EVTDESC_MUMMY.13
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MUMMY.13
+		piety = 250
+		wealth = 150
+		hidden_tooltip = { clr_character_flag = embalmed_recently }
 	}
 }

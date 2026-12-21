@@ -7105,6 +7105,10 @@ character_event = {
 					become_lich_effect = yes
 				}
 				else_if = {
+					limit = { ROOT = { trait = mummy } }
+					become_mummy_effect = yes
+				}
+				else_if = {
 					limit = { ROOT = { trait = dragon } }
 					add_trait = dragon
 				}
@@ -7140,7 +7144,7 @@ character_event = {
 
 		# Then, generate a sort of random amount of children
 		if = {
-			limit = { has_children = no NOT = { trait = lich } } # Herdeiro de lich vem de Raise Crypt Heir
+			limit = { has_children = no NOR = { trait = lich trait = mummy } } # Herdeiros: Raise Crypt Heir e Embalm
 
 			if = {
 				limit = { practical_age >= 40 }

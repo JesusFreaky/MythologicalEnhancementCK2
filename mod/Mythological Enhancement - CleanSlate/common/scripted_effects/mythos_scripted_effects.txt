@@ -9868,3 +9868,33 @@ become_lich_effect = {
 		}
 	}
 }
+
+# Eternal Dynasty: transforma o personagem em mumia e, se for governante, ajusta o governo
+become_mummy_effect = {
+	hidden_effect = {
+		remove_trait = zombie_infection
+		remove_trait = mummy
+		add_trait = mummy
+		set_character_flag = checked_race
+		set_character_flag = mummy_ready
+		if = {
+			limit = {
+				is_landed = yes
+				is_patrician = no
+				mercenary = no
+				holy_order = no
+			}
+			set_government_type = eternal_dynasty_government
+		}
+	}
+}
+
+# Uma bencao por vez
+clear_kemetic_blessings_effect = {
+	hidden_effect = {
+		remove_character_modifier = blessing_of_ra
+		remove_character_modifier = blessing_of_osiris
+		remove_character_modifier = blessing_of_anubis
+		remove_character_modifier = blessing_of_thoth
+	}
+}

@@ -21,6 +21,11 @@
 - Família gerada no começo do jogo: a esposa de um lich também é lich, e ele não recebe filhos vivos.
 - Lich: +8 Learning, +5 Intrigue, +20 de combate pessoal e -75 de opinião de outras religiões.
 - Lichdom, etapa 2: Ritual of Lichdom, para necromantes com Learning 18 (1.000 de Mana e 500 de ouro; 60% lich, 25% ferido, 15% morte).
+- Egito Kemetic: em 769 Ramesses começa independente, com os ducados de Alexandria e Cairo (8 condados Kemetic e Old Egyptian) e três vassalos vivos. A partir de 866 o Egito volta ao history original, com Ramesses em Giza.
+- Eternal Dynasty: novo governo jogável para múmias. +15% de renda, construção 15% mais barata e rápida, +25% de guarnição, +5 de opinião dos vassalos, +2 de Piety por mês e -15% de tropas.
+- Embalm Successor: por 250 de Piety e 150 de ouro, a cada 5 anos, um Kemetic adulto pode virar múmia (75%; 25% morre) e entrar na dinastia como filho. Máximo de 4 filhos múmia; se o alvo recusar, o custo volta.
+- Bênçãos de Rá, Osíris, Anúbis e Thoth: 200 de Piety, 10 anos, uma por vez.
+- Corrigida a dinastia de Ramesses, que era a de uma casa indiana.
 - Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos). Raise Undead deixa de aparecer para liches.
 - Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.
 

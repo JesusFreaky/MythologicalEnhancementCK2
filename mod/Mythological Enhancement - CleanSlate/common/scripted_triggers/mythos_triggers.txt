@@ -3949,3 +3949,21 @@ lich_parent_trigger = {
 		mother_even_if_dead = { trait = lich }
 	}
 }
+
+# Eternal Dynasty
+is_kemetic_faith_trigger = {
+	OR = {
+		religion = kemetic_pagan
+		religion = kemetic_pagan_reformed
+		religion = atenist
+	}
+}
+
+has_kemetic_blessing_trigger = {
+	OR = {
+		has_character_modifier = blessing_of_ra
+		has_character_modifier = blessing_of_osiris
+		has_character_modifier = blessing_of_anubis
+		has_character_modifier = blessing_of_thoth
+	}
+}

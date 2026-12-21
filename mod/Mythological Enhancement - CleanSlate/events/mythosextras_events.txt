@@ -1030,7 +1030,7 @@ character_event = {
 			trait = vampire
 			trait = zombie
 			AND = { trait = lich NOT = { has_character_flag = lich_ready } }
-			trait = mummy
+			AND = { trait = mummy NOT = { has_character_flag = mummy_ready } }
 			trait = djinn
 			# Demon and Ethereal aren't playable. Can't start with Philosopher's Stone
 		}
@@ -1070,9 +1070,8 @@ character_event = {
 			abdicate = yes # Not playable
 		}
 		if = {
-			limit = { trait = mummy }
-			remove_trait = mummy
-			add_trait = mummy
+			limit = { trait = mummy NOT = { has_character_flag = mummy_ready } }
+			become_mummy_effect = yes
 		}
 		if = {
 			limit = { trait = djinn }
