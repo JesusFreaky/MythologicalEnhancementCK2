@@ -1829,3 +1829,61 @@ character_event = {
 		set_government_type = lichdom_government
 	}
 }
+
+# Lichdom: resultado do ritual
+character_event = {
+	id = ZOMBIE.44
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			60 = { character_event = { id = ZOMBIE.45 } }
+			25 = { character_event = { id = ZOMBIE.46 } }
+			15 = { character_event = { id = ZOMBIE.47 } }
+		}
+	}
+}
+
+character_event = {
+	id = ZOMBIE.45
+	title = EVTNAME_ZOMBIE.44
+	desc = EVTDESC_ZOMBIE.45
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ZOMBIE.45
+		custom_tooltip = { text = lich_ritual_success_tt }
+		become_lich_effect = yes
+	}
+}
+
+character_event = {
+	id = ZOMBIE.46
+	title = EVTNAME_ZOMBIE.44
+	desc = EVTDESC_ZOMBIE.46
+	picture = GFX_evt_illness
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ZOMBIE.46
+		add_wounded_effect = yes
+	}
+}
+
+character_event = {
+	id = ZOMBIE.47
+	title = EVTNAME_ZOMBIE.44
+	desc = EVTDESC_ZOMBIE.47
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ZOMBIE.47
+		death = { death_reason = death_accident }
+	}
+}
