@@ -21,7 +21,7 @@
 - Família gerada no começo do jogo: a esposa de um lich também é lich, e ele não recebe filhos vivos.
 - Lich: +8 Learning, +5 Intrigue, +20 de combate pessoal e -75 de opinião de outras religiões.
 - Lichdom, etapa 2: Ritual of Lichdom, para necromantes com Learning 18 (1.000 de Mana e 500 de ouro; 60% lich, 25% ferido, 15% morte).
-- Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos).
+- Decisões de Mana do lich: Raise the Dead (200 por 1.000 zumbis, 3 anos), Raise the Legion of the Dead (500 por 3.000, 6 anos), Raise Champion (200, até 3 na corte) e Corrupt County (300, 3 anos). Raise Undead deixa de aparecer para liches.
 - Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.
 
 ## Volta das datas originais (20/12/2026)
