@@ -15,6 +15,7 @@
 - Lycans, etapa 1 (769 a 1081): os duques da Lituânia (7 ducados) e de Vladimir (5; Rostov segue russo em 1066 e 1081) são lobisomens revelados, com Brilliant Strategist, Powerful, Brave, Wroth e claims entre si dentro do mesmo reino. Governo novo, Pack Rule, ligado à cultura lobisomem e sem reforma para feudal ou república. Retinue lycan: contratar 300 (era 100) e manutenção 2,4 vezes maior.
 - Todos os lobisomens e vampiros do histórico começam com nível de guerreiro: lobisomens com Trained Fighter (nível 2, +20 de combate), vampiros com Skilled Fighter (nível 3, +40) e Vlad com Formidable Fighter (nível 4, +60).
 - The Moonbound, sociedade secreta só para lobisomens: +5, +10, +15 e +20 de combate por nível, Howl, Trial of Fangs (duelo sem morte), Call the Pack (tropas lycans), Great Hunt contra vampiros da IA e Blood Moon (+40 de combate por um ano). Cada vampiro morto em duelo ou caçada dá Vampire Slayer (+10 de combate, até +50). Todo lobisomem revelado ganha +25 no duelo contra vampiro revelado. Lobisomens não entram mais nas guildas de guerreiros.
+- Decisões Werewolf Dossier e Vampire Dossier, só para jogadores dessas raças: guia em 6 páginas com bônus, sociedades, poderes, duelos, inimigos e governo. São grátis e não mudam nada na partida.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 

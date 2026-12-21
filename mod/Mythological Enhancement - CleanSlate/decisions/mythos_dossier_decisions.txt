@@ -1,0 +1,34 @@
+# Dossies que so informam: abrem um evento em paginas. ai = no
+decisions = {
+	werewolf_dossier = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			trait = werewolf
+		}
+
+		effect = {
+			character_event = { id = DOSSIER.101 tooltip = werewolf_dossier_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	vampire_dossier = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			trait = vampire
+		}
+
+		effect = {
+			character_event = { id = DOSSIER.201 tooltip = vampire_dossier_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
