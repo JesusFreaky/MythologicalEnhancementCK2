@@ -4510,7 +4510,10 @@ character_event = {
 	in_command = no
 
 	trigger = {
-		always = no # ficava na India
+		distance = {
+			where = c_siwistan
+			value < 100 # Means we live fairly near the lower Indus
+		}
 
 		is_inaccessible_trigger = no
 		NOT = { has_global_flag = indus_uboat }
@@ -4714,7 +4717,10 @@ character_event = {
 	in_command = no
 
 	trigger = {
-		always = no # ficava na India
+		distance = {
+			where = c_bikrampur
+			value < 100	# Means we live fairly near the lower Ganges
+		}
 
 		is_inaccessible_trigger = no
 	}

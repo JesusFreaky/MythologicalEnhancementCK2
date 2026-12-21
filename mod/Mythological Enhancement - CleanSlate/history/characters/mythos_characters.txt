@@ -421,6 +421,8 @@
 	}
 }	
 
+
+
 # Dragon family ruling Kola at CM/TOG start
 268310 = {
 	name = Grafvitni
@@ -3368,6 +3370,65 @@
 	}
 }
 
+268448={
+	name=Vikram
+	female=no
+	dynasty=1049414
+	religion=the_damned
+	culture=undead_revenant
+	trait=zombie
+	trait=tough_soldier
+	trait=battlefield_terrain_master
+	trait=stubborn
+	trait=deceitful
+	immortal_age=40
+	1020.1.1={
+		birth=1020.1.1
+		effect = { 
+			set_character_flag = checked_race
+			set_government_type = zombie_horde
+		}
+	}
+	1065.12.31={
+		effect = {
+			set_special_character_title = String_Zombie_King
+			spawn_unit = {
+				province = 1231
+				home = 1224
+				owner = c_268448
+				troops = {
+					zombie_troops = { 7000 7000 }
+				}
+				reinforces = no
+				maintenance = no
+			}
+			any_realm_province = {
+				if = {
+					limit = { has_dlc = Reapers }
+					add_province_modifier = { name = depopulated_3 duration = -1 }
+				}
+				else = {
+					add_province_modifier = { name = devastation_3 duration = -1 }
+				}
+			}
+		}
+	}
+	1071.1.1={
+		death=yes
+		effect = {
+			set_special_character_title = String_Zombie_King
+			any_realm_province = {
+				if = {
+					limit = { has_dlc = Reapers }
+					remove_province_modifier = depopulated_3
+				}
+				else = {
+					remove_province_modifier = devastation_3
+				}
+			}
+		}
+	}
+}
 
 268449={
 	name=Bani
@@ -3392,7 +3453,7 @@
 			set_special_character_title = String_Zombie_King
 			spawn_unit = {
 				province = 1582
-				home = 1582
+				home = 1332
 				owner = c_268449
 				troops = {
 					zombie_troops = { 3000 3000 }
@@ -3894,6 +3955,95 @@
 		death=yes
 	}
 }
+268466={
+	name=Ravana
+	female=no
+	dynasty=1049426
+	father=268467
+	mother=268468
+	culture=marathi
+	religion=hindu
+	trait=mythos_giant
+	trait=wroth
+	trait=erudite
+	trait = demi_god
+	dna="bcfdc0e0000"
+	properties="og0a0000000000"
+	1202.1.1={
+		birth=yes
+		effect = {
+			add_character_modifier = { name = patron_shiva duration = -1 }
+			set_character_flag = checked_race
+		}
+		create_bloodline = {
+			type = BL_blood_of_the_gods_generic
+		}
+	}
+	1219.1.1={
+		add_claim = d_lanka
+		add_claim = k_lanka
+	}
+	1304.1.1={
+		death=yes
+	}
+}
+268467={
+	name=Vishrava
+	female=no
+	dynasty=1049426
+	culture=marathi
+	religion=hindu
+	trait=mythos_giant
+	1168.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1185.1.1={
+		add_spouse=268468
+	}
+	1219.1.1={
+		death=yes
+	}
+}
+268468={
+	name=Kaikeshi
+	female=yes
+	dynasty=1049427
+	culture=marathi
+	religion=hindu
+	trait=mythos_giant
+	1169.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1185.1.1={
+		add_spouse=268467
+	}
+	1255.1.1={
+		death=yes
+	}
+}
+268469={
+	name=Shurpanakha
+	female=yes
+	dynasty=1049426
+	father=268467
+	mother=268468
+	culture=marathi
+	religion=hindu
+	trait=mythos_giant
+	trait=ugly
+	1208.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	1226.1.1={
+		add_trait=disfigured
+	}
+	1320.1.1={
+		death=yes
+	}
+}
 
 268470={
 	name = Tarasque
@@ -3935,6 +4085,31 @@
 				maintenance = no
 			}
 		}
+	}
+}
+268471={
+	name = Apalala
+	female = no
+	dynasty = 1049429
+	culture = draconic
+	religion = draconic_pagan
+	trait = dragon
+	trait = kshatriya
+	trait = arcane_master
+	trait = wroth
+	trait = temperate
+	trait = longdragon
+	dna="fb0000aa0a0"
+	properties="k0000000000000"
+	728.1.1={
+		birth=yes
+		effect = { set_character_flag = checked_race }
+	}
+	750.1.1={
+		religion=buddhist #hello buddha
+	}
+	952.1.1={
+		death=yes
 	}
 }
 
