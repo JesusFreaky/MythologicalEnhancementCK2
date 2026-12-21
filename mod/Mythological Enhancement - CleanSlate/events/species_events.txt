@@ -2016,17 +2016,11 @@ character_event = {
 	immediate = {
 		if = {
 			limit = {
-				OR = {
-					culture_group = north_germanic
-					religion = norse_pagan_reformed
-					religion = norse_pagan
-					religion = jotnar
-					religion = jotnar_reformed
-				}
 				NOR = {
 					trait = giant_hrimthursar
 					trait = giant_eldjotnar
 					trait = giant_bergrisar
+					trait = giant_desert
 				}
 			}
 			random_list = {
@@ -2066,7 +2060,7 @@ character_event = {
 					}
 					add_trait = giant_eldjotnar
 				}
-				# Hill Giant
+				# Forest Giant
 				1 = {
 					modifier = {
 						factor = 3
@@ -2090,6 +2084,22 @@ character_event = {
 						}
 					}
 					add_trait = giant_bergrisar
+				}
+				# Desert Giant
+				1 = {
+					modifier = {
+						factor = 3
+						event_target:true_father = { trait = giant_desert }
+					}
+					modifier = {
+						factor = 3
+						mother_even_if_dead = { trait = giant_desert }
+					}
+					modifier = { # A media das estacoes dos outros tipos
+						factor = 1.3
+						always = yes
+					}
+					add_trait = giant_desert
 				}
 			}
 		}
