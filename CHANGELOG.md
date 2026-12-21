@@ -45,6 +45,8 @@
 - Limpeza: 146 eventos antigos dos Hermetics que não eram mais usados foram apagados, com os textos deles.
 - Datas iniciais: ficam 769, 867, 936 e 1066 (15 de setembro, antes de Stamford Bridge). Saíram as sete depois dela, e o calendário acaba nessa data. A campanha continua indo até 1453.
 - History depois de 15/09/1066 apagado: 16.785 personagens e as mudanças de títulos, províncias, guerras e tecnologia. Mongóis, astecas, peste e os outros eventos não foram mexidos.
+- Índia fora do jogo: os 229 condados viraram terra inacessível, e saíram os títulos e 1.579 personagens ligados só a ela. Himalaia, Tibete, Cabul e o litoral persa continuam.
+- Rota da Seda redesenhada: por terra vai de Khotan a Cabul e Merv; por mar, da China direto ao Mar da Arábia, Hormuz e Alexandria. As companhias mercenárias da Índia ganharam sede fora dela.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
