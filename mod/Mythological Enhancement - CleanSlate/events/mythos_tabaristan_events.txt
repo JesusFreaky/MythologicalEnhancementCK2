@@ -1,7 +1,7 @@
 namespace = TABARISTAN
 # Mythological Enhancement: Tabaristan zoroastriano em 769
 
-# TABARISTAN.1 - Tregua inicial de 15 anos com o Imperio Abassida
+# TABARISTAN.1 - Tracos de comandante do Gilgamesh e tregua inicial de 15 anos com o Imperio Abassida
 character_event = {
 	id = TABARISTAN.1
 	hide_window = yes
@@ -16,6 +16,39 @@ character_event = {
 
 	immediate = {
 		set_character_flag = abbasid_truce_given
+		# O jogo completa os tracos de comandante por sorteio; ele fica so com Inspiring Leader e Mountain Expert
+		remove_trait = aggressive_leader
+		remove_trait = cavalry_leader
+		remove_trait = defensive_leader
+		remove_trait = desert_expert
+		remove_trait = direct_leader
+		remove_trait = flanker
+		remove_trait = flat_terrain_expert
+		remove_trait = heavy_infantry_leader
+		remove_trait = holy_warrior
+		remove_trait = jungle_expert
+		remove_trait = levy_coordinator
+		remove_trait = light_foot_leader
+		remove_trait = logistics_expert
+		remove_trait = master_of_flame
+		remove_trait = battlefield_terrain_master
+		remove_trait = organizer
+		remove_trait = rough_terrain_expert
+		remove_trait = sapper
+		remove_trait = siege_leader
+		remove_trait = trickster
+		remove_trait = unyielding_leader
+		remove_trait = war_elephant_leader
+		remove_trait = winter_soldier
+		remove_trait = baltic_leader
+		remove_trait = bon_leader
+		remove_trait = finnish_leader
+		remove_trait = hellenic_leader
+		remove_trait = norse_leader
+		remove_trait = slavic_leader
+		remove_trait = tengri_leader
+		remove_trait = west_african_leader
+		remove_trait = zun_leader
 		e_arabia = {
 			holder_scope = {
 				if = {
