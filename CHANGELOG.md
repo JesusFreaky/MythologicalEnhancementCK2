@@ -53,6 +53,7 @@
 - Mapa: voltam a aparecer os brasões de condado, ducado, reino e império das religiões do Mythological (kemetic, atenist, satanist, the damned, draconic, jotnar e druidic).
 - Duelos: chances do Less Random Deadly Duels (Dragatus), em que quem é muito superior não morre por azar, e counters entre criaturas: Monster Hunter contra monstros (+60) e deuses de outra fé (+40), God/Demi-god contra mortos-vivos e demônios (+25), Lich contra vampiros e zumbis (+30), Zealous com 500 de piedade contra Lich, zumbi e demônio (+25) e Dragonborn contra dragões (+30). O Monster Hunter passa de 100 para 40 de combate pessoal.
 - Monster Hunter: gigantes, liches e outras criaturas não recebem mais o traço em eventos; antes ele apagava o traço da criatura.
+- Traços: revisão geral dos textos do Mythological e dos traços da comunidade, com o que cada um faz, como conseguir ou evoluir, herança e riscos. O nível 9 de Control dos lobisomens passa a se chamar New Moon.
 
 ## Volta das datas originais (20/12/2026)
 
