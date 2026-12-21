@@ -3988,3 +3988,13 @@ can_be_tomb_cursed_trigger = {
 		had_character_flag = { flag = returned_grave_goods days = 1825 }
 	}
 }
+
+# Senhor da Casa de Dracula: Vlad, ou um vampiro independente da linhagem dele
+is_lord_of_dracula_trigger = {
+	trait = vampire
+	independent = yes
+	OR = {
+		character = 268286
+		any_owned_bloodline = { has_bloodline_flag = house_of_dracula }
+	}
+}

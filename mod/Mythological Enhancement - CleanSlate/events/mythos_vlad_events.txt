@@ -1,0 +1,294 @@
+namespace = VLAD
+# Mythological Enhancement: Vlad e a Casa de Dracula
+
+# VLAD.1 - Funda a Casa de Dracula no inicio do jogo; os vassalos vampiros entram nela
+character_event = {
+	id = VLAD.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268286
+		trait = vampire
+		NOT = { any_owned_bloodline = { has_bloodline_flag = house_of_dracula } }
+	}
+
+	immediate = {
+		create_bloodline = {
+			type = BL_house_of_dracula
+		}
+		new_bloodline = {
+			ROOT = {
+				any_vassal = {
+					limit = {
+						trait = vampire
+						culture = vampire_culture
+					}
+					new_bloodline = { add_bloodline_member = PREV }
+					save_persistent_event_target = { name = sire scope = ROOT }
+					opinion = { modifier = opinion_sire who = ROOT }
+					reverse_opinion = { modifier = opinion_vampire_child who = ROOT }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = VLAD.5
+	title = EVTNAME_VLAD.5
+	desc = EVTDESC_VLAD.5
+	picture = GFX_evt_bloody_tools
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_VLAD.5
+		tooltip = { add_character_modifier = { name = forest_of_the_impaled duration = 730 } }
+	}
+}
+
+character_event = {
+	id = VLAD.11
+	title = EVTNAME_VLAD.11
+	desc = EVTDESC_VLAD.11
+	picture = GFX_evt_castle_construction
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = { trait = vampire }
+
+	option = {
+		name = EVTOPTA_VLAD.11
+		hidden_tooltip = {
+			remove_character_modifier = bran_castle_under_construction
+		}
+		add_character_modifier = { name = bran_castle_1 duration = -1 }
+	}
+}
+
+character_event = {
+	id = VLAD.12
+	title = EVTNAME_VLAD.12
+	desc = EVTDESC_VLAD.12
+	picture = GFX_evt_castle_construction
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = { trait = vampire }
+
+	option = {
+		name = EVTOPTA_VLAD.12
+		hidden_tooltip = {
+			remove_character_modifier = bran_castle_under_construction
+			remove_character_modifier = bran_castle_1
+		}
+		add_character_modifier = { name = bran_castle_2 duration = -1 }
+	}
+}
+
+character_event = {
+	id = VLAD.13
+	title = EVTNAME_VLAD.13
+	desc = EVTDESC_VLAD.13
+	picture = GFX_evt_castle_construction
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = { trait = vampire }
+
+	option = {
+		name = EVTOPTA_VLAD.13
+		hidden_tooltip = {
+			remove_character_modifier = bran_castle_under_construction
+			remove_character_modifier = bran_castle_2
+		}
+		add_character_modifier = { name = bran_castle_3 duration = -1 }
+	}
+}
+
+character_event = {
+	id = VLAD.21
+	title = EVTNAME_VLAD.21
+	desc = EVTDESC_VLAD.21
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_VLAD.21
+		if = {
+			limit = { c_severin = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_severin
+		}
+		if = {
+			limit = { c_craiova = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_craiova
+		}
+		if = {
+			limit = { c_targu_jiu = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_targu_jiu
+		}
+	}
+}
+
+character_event = {
+	id = VLAD.22
+	title = EVTNAME_VLAD.22
+	desc = EVTDESC_VLAD.22
+	picture = GFX_evt_bloodlines
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_VLAD.22
+		if = {
+			limit = { c_bacau = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_bacau
+		}
+		if = {
+			limit = { c_iasi = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_iasi
+		}
+		if = {
+			limit = { c_peresechen = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_peresechen
+		}
+		if = {
+			limit = { c_suceava = { NOT = { holder_scope = { character = ROOT } } } }
+			add_claim = c_suceava
+		}
+		any_vassal = {
+			limit = { trait = vampire }
+			opinion = { modifier = opinion_vampire_child who = ROOT }
+		}
+	}
+}
+
+character_event = {
+	id = VLAD.23
+	title = EVTNAME_VLAD.23
+	desc = EVTDESC_VLAD.23
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_VLAD.23
+		add_character_modifier = { name = crown_of_night duration = -1 }
+		custom_tooltip = { text = crown_of_night_empire_tt }
+	}
+}
+
+character_event = {
+	id = VLAD.31
+	title = EVTNAME_VLAD.31
+	desc = EVTDESC_VLAD.31
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = { trait = vampire }
+
+	option = {
+		name = EVTOPTA_VLAD.31
+		create_character = {
+			name = "Ileana"
+			random_traits = no
+			dynasty = NONE
+			culture = vampire_culture
+			religion = ROOT
+			female = yes
+			age = 20
+			trait = elusive_shadow
+			trait = lustful
+			trait = deceitful
+			trait = attractive
+			trait = vampire
+			trait = hunger_0
+		}
+		new_character = {
+			set_character_flag = checked_race
+			add_trait = known_vampire
+			save_persistent_event_target = { name = sire scope = ROOT }
+			opinion = { modifier = opinion_sire who = ROOT }
+			opinion = { modifier = vampire_blood_bond who = ROOT years = 50 }
+			ROOT = {
+				add_consort = PREV
+				any_owned_bloodline = {
+					limit = { has_bloodline_flag = house_of_dracula }
+					add_bloodline_member = PREVPREV
+				}
+			}
+			character_event = { id = VAMPIRE.207 }
+		}
+		create_character = {
+			name = "Zorina"
+			random_traits = no
+			dynasty = NONE
+			culture = vampire_culture
+			religion = ROOT
+			female = yes
+			age = 20
+			trait = charismatic_negotiator
+			trait = proud
+			trait = gregarious
+			trait = attractive
+			trait = vampire
+			trait = hunger_0
+		}
+		new_character = {
+			set_character_flag = checked_race
+			add_trait = known_vampire
+			save_persistent_event_target = { name = sire scope = ROOT }
+			opinion = { modifier = opinion_sire who = ROOT }
+			opinion = { modifier = vampire_blood_bond who = ROOT years = 50 }
+			ROOT = {
+				add_consort = PREV
+				any_owned_bloodline = {
+					limit = { has_bloodline_flag = house_of_dracula }
+					add_bloodline_member = PREVPREV
+				}
+			}
+			character_event = { id = VAMPIRE.207 }
+		}
+		create_character = {
+			name = "Mirela"
+			random_traits = no
+			dynasty = NONE
+			culture = vampire_culture
+			religion = ROOT
+			female = yes
+			age = 20
+			trait = fortune_builder
+			trait = cruel
+			trait = patient
+			trait = attractive
+			trait = vampire
+			trait = hunger_0
+		}
+		new_character = {
+			set_character_flag = checked_race
+			add_trait = known_vampire
+			save_persistent_event_target = { name = sire scope = ROOT }
+			opinion = { modifier = opinion_sire who = ROOT }
+			opinion = { modifier = vampire_blood_bond who = ROOT years = 50 }
+			ROOT = {
+				add_consort = PREV
+				any_owned_bloodline = {
+					limit = { has_bloodline_flag = house_of_dracula }
+					add_bloodline_member = PREVPREV
+				}
+			}
+			character_event = { id = VAMPIRE.207 }
+		}
+	}
+}

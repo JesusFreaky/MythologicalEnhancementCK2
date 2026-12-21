@@ -19,7 +19,16 @@ decisions = {
 			trait = known_vampire
 			culture = vampire_culture
 			independent = yes
-			prestige = 10000
+			OR = {
+				prestige = 10000
+				AND = {
+					prestige = 5000
+					custom_tooltip = {
+						text = nocturne_path_done_tt
+						hidden_tooltip = { has_character_flag = nocturne_path_3 }
+					}
+				}
+			}
 			age = 100
 			war = no
 		}

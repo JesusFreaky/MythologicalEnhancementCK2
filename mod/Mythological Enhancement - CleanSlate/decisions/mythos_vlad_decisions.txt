@@ -1,0 +1,330 @@
+# Mythological Enhancement: Vlad e a Casa de Dracula
+
+decisions = {
+	build_bran_castle_1 = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			NOT = { has_character_modifier = bran_castle_under_construction }
+			NOR = {
+				has_character_modifier = bran_castle_1
+				has_character_modifier = bran_castle_2
+				has_character_modifier = bran_castle_3
+			}
+		}
+		allow = {
+			wealth = 400
+			war = no
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			wealth = -400
+			custom_tooltip = { text = build_bran_castle_1_tt }
+			hidden_effect = {
+				add_character_modifier = { name = bran_castle_under_construction duration = 1125 }
+				character_event = { id = VLAD.11 days = 1095 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # So com ouro sobrando
+				NOT = { wealth = 560 }
+			}
+		}
+	}
+	build_bran_castle_2 = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			NOT = { has_character_modifier = bran_castle_under_construction }
+			has_character_modifier = bran_castle_1
+		}
+		allow = {
+			wealth = 900
+			prestige = 200
+			war = no
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			wealth = -900
+			prestige = -200
+			custom_tooltip = { text = build_bran_castle_2_tt }
+			hidden_effect = {
+				add_character_modifier = { name = bran_castle_under_construction duration = 1490 }
+				character_event = { id = VLAD.12 days = 1460 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # So com ouro sobrando
+				NOT = { wealth = 1260 }
+			}
+		}
+	}
+	build_bran_castle_3 = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			NOT = { has_character_modifier = bran_castle_under_construction }
+			has_character_modifier = bran_castle_2
+		}
+		allow = {
+			wealth = 2000
+			prestige = 500
+			war = no
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			wealth = -2000
+			prestige = -500
+			custom_tooltip = { text = build_bran_castle_3_tt }
+			hidden_effect = {
+				add_character_modifier = { name = bran_castle_under_construction duration = 1855 }
+				character_event = { id = VLAD.13 days = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # So com ouro sobrando
+				NOT = { wealth = 2800 }
+			}
+		}
+	}
+	oath_of_the_night = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			NOT = { has_character_flag = nocturne_path_1 }
+			NOT = { has_global_flag = founded_vampiric_empire }
+		}
+		allow = {
+			higher_tier_than = COUNT
+			prestige = 1000
+			war = no
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			prestige = -250
+			custom_tooltip = { text = oath_of_the_night_tt }
+			hidden_effect = {
+				set_character_flag = nocturne_path_1
+				character_event = { id = VLAD.21 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	gather_the_old_blood = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			has_character_flag = nocturne_path_1
+			NOT = { has_character_flag = nocturne_path_2 }
+			NOT = { has_global_flag = founded_vampiric_empire }
+		}
+		allow = {
+			prestige = 2000
+			war = no
+			custom_tooltip = {
+				text = old_blood_realm_tt
+				hidden_tooltip = { any_realm_province = { count = 10 } }
+			}
+			custom_tooltip = {
+				text = old_blood_vassals_tt
+				hidden_tooltip = {
+					any_vassal = {
+						count = 3
+						higher_tier_than = BARON
+						trait = vampire
+					}
+				}
+			}
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			prestige = -500
+			custom_tooltip = { text = gather_the_old_blood_tt }
+			hidden_effect = {
+				set_character_flag = nocturne_path_2
+				character_event = { id = VLAD.22 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	claim_crown_of_night = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			has_character_flag = nocturne_path_2
+			NOT = { has_character_flag = nocturne_path_3 }
+			NOT = { has_global_flag = founded_vampiric_empire }
+		}
+		allow = {
+			higher_tier_than = DUKE
+			prestige = 3000
+			war = no
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			custom_tooltip = { text = claim_crown_of_night_tt }
+			hidden_effect = {
+				set_character_flag = nocturne_path_3
+				character_event = { id = VLAD.23 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	call_the_brides = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_playable = yes
+			is_lord_of_dracula_trigger = yes
+			is_female = no
+			has_concubinage = yes
+			NOT = { has_character_flag = called_the_brides }
+		}
+		allow = {
+			wealth = 100
+			prestige = 250
+			war = no
+			custom_tooltip = {
+				text = no_consorts_tt
+				hidden_tooltip = { NOT = { num_of_consorts = 1 } }
+			}
+			is_incapable = no
+			prisoner = no
+		}
+		effect = {
+			wealth = -100
+			prestige = -250
+			custom_tooltip = { text = call_the_brides_tt }
+			hidden_effect = {
+				set_character_flag = called_the_brides
+				character_event = { id = VLAD.31 days = 14 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+targetted_decisions = {
+	impale_prisoner = {
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 3
+		only_rulers = yes
+
+		from_potential = {
+			is_lord_of_dracula_trigger = yes
+			war = yes
+			is_incapable = no
+			prisoner = no
+		}
+		potential = {
+			prisoner = yes
+			age = 16
+			host = { character = FROM }
+			# Vassalos e parentes ficam de fora, sem tirania escondida
+			NOT = { liege = { character = FROM } }
+			NOT = { dynasty = FROM }
+			NOT = { trait = vampire }
+		}
+		allow = {
+			FROM = {
+				custom_tooltip = {
+					text = impale_prisoner_target_tt
+					hidden_tooltip = {
+						any_current_enemy = {
+							OR = {
+								is_primary_war_attacker = yes
+								is_primary_war_defender = yes
+							}
+							NOT = { trait = vampire }
+						}
+					}
+				}
+				custom_tooltip = {
+					text = impale_prisoner_cooldown_tt
+					hidden_tooltip = {
+						OR = {
+							NOT = { has_character_flag = raised_impaled_forest }
+							had_character_flag = { flag = raised_impaled_forest days = 1825 }
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = { text = impale_prisoner_tt }
+			FROM = { prestige = 50 }
+			hidden_effect = {
+				FROM = {
+					clr_character_flag = raised_impaled_forest
+					set_character_flag = raised_impaled_forest
+					any_current_enemy = {
+						limit = {
+							OR = {
+								is_primary_war_attacker = yes
+								is_primary_war_defender = yes
+							}
+							NOT = { trait = vampire }
+						}
+						add_character_modifier = { name = forest_of_the_impaled duration = 730 }
+						character_event = { id = VLAD.5 }
+					}
+					any_neighbor_independent_ruler = {
+						limit = { NOT = { trait = vampire } }
+						opinion = { modifier = opinion_forest_of_the_impaled who = FROM years = 5 }
+					}
+				}
+			}
+			death = { death_reason = death_execution_impaling killer = FROM }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
