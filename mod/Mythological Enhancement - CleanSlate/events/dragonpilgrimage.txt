@@ -21,11 +21,11 @@ character_event = {
 		name = EVTOPTDragonPilgrimage.1
 		trigger = {
 			NOR = {
-				capital_scope = { province_id = 72 } # Galloway
-				capital_scope = { province_id = 44 } # Kent
-				capital_scope = { province_id = 167 } # Sjaelland
-				capital_scope = { province_id = 145 } # Uppland
-				capital_scope = { province_id = 756 } # Plock
+				capital_scope = { province_id = 387 } # Santiago
+				capital_scope = { province_id = 392 } # Lisboa
+				capital_scope = { province_id = 416 } # Cordoba
+				capital_scope = { province_id = 365 } # Barcelona
+				capital_scope = { province_id = 410 } # Toledo
 			}
 		}
 		piety = 20
@@ -35,24 +35,24 @@ character_event = {
 			if = {
 				limit = {
 					OR = {
-						capital_holding = { region = world_europe_west_british_isles }
+						capital_holding = { region = custom_portuguese }
 						NOR = {
-							# Sjaelland
-							167 = {
+							# Cordoba
+							416 = {
 								AND = {
 									has_wonder = wonder_eternal_flame
 									has_wonder_upgrade = upgrade_dragon_flame
 								}
 							}
-							# Uppland
-							145 = {
+							# Barcelona
+							365 = {
 								AND = {
 									has_wonder = wonder_eternal_flame
 									has_wonder_upgrade = upgrade_dragon_flame
 								}
 							}
-							# Plock
-							756 = {
+							# Toledo
+							410 = {
 								AND = {
 									has_wonder = wonder_eternal_flame
 									has_wonder_upgrade = upgrade_dragon_flame
@@ -66,17 +66,17 @@ character_event = {
 			else_if = {
 				limit = {
 					OR = {
-						capital_holding = { NOT = { region = world_europe_west_british_isles } }
+						capital_holding = { NOT = { region = custom_portuguese } }
 						NOR = {
-							# Kent
-							44 = {
+							# Lisboa
+							392 = {
 								AND = {
 									has_wonder = wonder_eternal_flame
 									has_wonder_upgrade = upgrade_dragon_flame
 								}
 							}
-							# Galloway
-							72 = {
+							# Santiago
+							387 = {
 								AND = {
 									has_wonder = wonder_eternal_flame
 									has_wonder_upgrade = upgrade_dragon_flame
@@ -93,12 +93,12 @@ character_event = {
 		name = EVTOPTBDragonPilgrimage.1
 		trigger = {
 			OR = {
-				capital_scope = { province_id = 72 } # Galloway
+				capital_scope = { province_id = 387 } # Santiago
 				#capital_scope = { province_id = 64 } # Gwynedd
-				capital_scope = { province_id = 44 } # Kent
-				capital_scope = { province_id = 167 } # Sjaelland
-				capital_scope = { province_id = 145 } # Uppland
-				capital_scope = { province_id = 756 } # Plock
+				capital_scope = { province_id = 392 } # Lisboa
+				capital_scope = { province_id = 416 } # Cordoba
+				capital_scope = { province_id = 365 } # Barcelona
+				capital_scope = { province_id = 410 } # Toledo
 			}
 		}
 		piety = 20
@@ -110,15 +110,15 @@ character_event = {
 	}
 }
 
-# Choose destination in Britain
+# Choose destination in the west of Iberia
 character_event = {
 	id = DragonPilgrimage.2
 	desc = {
-		trigger = { capital_holding = { region = world_europe_west_british_isles } }
+		trigger = { capital_holding = { region = custom_portuguese } }
 		text = EVTDESCDragonPilgrimage.2
 	}
 	desc = {
-		trigger = { NOT = { capital_holding = { region = world_europe_west_british_isles } } }
+		trigger = { NOT = { capital_holding = { region = custom_portuguese } } }
 		text = EVTDESCBDragonPilgrimage.2
 	}
 	picture = GFX_evt_tribal_shrine
@@ -129,8 +129,8 @@ character_event = {
 	option = {
 		name = EVTOPTADragonPilgrimage.2
 		trigger = {
-			# Galloway
-			72 = {
+			# Santiago
+			387 = {
 				has_wonder = wonder_eternal_flame
 				has_wonder_upgrade = upgrade_dragon_flame
 			}
@@ -149,8 +149,8 @@ character_event = {
 	option = {
 		name = EVTOPTBDragonPilgrimage.2
 		trigger = {
-			# Kent
-			44 = {
+			# Lisboa
+			392 = {
 				has_wonder = wonder_eternal_flame
 				has_wonder_upgrade = upgrade_dragon_flame
 			}
@@ -168,15 +168,15 @@ character_event = {
 	}
 }
 
-# Choose Destination out of Britain
+# Choose destination in the rest of Iberia
 character_event = {
 	id = DragonPilgrimage.3
 	desc = {
-		trigger = { NOT = { region = world_europe_west_british_isles } }
+		trigger = { NOT = { region = custom_portuguese } }
 		text = EVTDESCDragonPilgrimage.3
 	}
 	desc = {
-		trigger = { region = world_europe_west_british_isles }
+		trigger = { region = custom_portuguese }
 		text = EVTDESCBDragonPilgrimage.3
 	}
 	picture = GFX_evt_tribal_shrine
@@ -187,8 +187,8 @@ character_event = {
 	option = {
 		name = EVTOPTADragonPilgrimage.3
 		trigger = {
-			# Sjaelland
-			167 = {
+			# Cordoba
+			416 = {
 				has_wonder = wonder_eternal_flame
 				has_wonder_upgrade = upgrade_dragon_flame
 			}
@@ -207,8 +207,8 @@ character_event = {
 	option = {
 		name = EVTOPTBDragonPilgrimage.3
 		trigger = {
-			# Uppland
-			145 = {
+			# Barcelona
+			365 = {
 				has_wonder = wonder_eternal_flame
 				has_wonder_upgrade = upgrade_dragon_flame
 			}
@@ -227,8 +227,8 @@ character_event = {
 	option = {
 		name = EVTOPTCDragonPilgrimage.3
 		trigger = {
-			# Plock
-			756 = {
+			# Toledo
+			410 = {
 				has_wonder = wonder_eternal_flame
 				has_wonder_upgrade = upgrade_dragon_flame
 			}
@@ -345,7 +345,7 @@ character_event = {
 				limit = {
 					location = {
 						distance = {
-							where = 72 # Galloway
+							where = 387 # Santiago
 							value = 400 # Longer journey
 						}
 					}
@@ -436,7 +436,7 @@ character_event = {
 				limit = {
 					location = {
 						distance = {
-							where = 44 # Kent
+							where = 392 # Lisboa
 							value = 400 # Longer journey
 						}
 					}
@@ -527,7 +527,7 @@ character_event = {
 				limit = {
 					location = {
 						distance = {
-							where = 167 # Sjaelland
+							where = 416 # Cordoba
 							value = 400 # Longer journey
 						}
 					}
@@ -639,7 +639,7 @@ character_event = {
 				limit = {
 					location = {
 						distance = {
-							where = 145 # Uppland
+							where = 365 # Barcelona
 							value = 400 # Longer journey
 						}
 					}
@@ -730,7 +730,7 @@ character_event = {
 				limit = {
 					location = {
 						distance = {
-							where = 756 # Plock
+							where = 410 # Toledo
 							value = 400 # Longer journey
 						}
 					}
@@ -1177,7 +1177,7 @@ character_event = {
 			limit = {
 				has_character_flag = pilgrimage_to_galloway
 			}
-			72 = { holder_scope = { 
+			387 = { holder_scope = { 
 				random_courtier = { 
 					limit = { prisoner = no is_playable = no is_human = yes}
 					score_value = {
@@ -1207,7 +1207,7 @@ character_event = {
 			limit = {
 				has_character_flag = pilgrimage_to_sjaelland
 			}
-			167 = { holder_scope = { 
+			416 = { holder_scope = { 
 				random_courtier = { 
 					limit = { prisoner = no is_playable = no is_human = yes}
 					score_value = {
@@ -1222,7 +1222,7 @@ character_event = {
 			limit = {
 				has_character_flag = pilgrimage_to_uppland
 			}
-			145 = { holder_scope = { 
+			365 = { holder_scope = { 
 				random_courtier = { 
 					limit = { prisoner = no is_playable = no is_human = yes}
 					score_value = {
@@ -1237,7 +1237,7 @@ character_event = {
 			#limit = {
 			#	has_character_flag = pilgrimage_to_plock
 			#}
-			756 = { holder_scope = { 
+			410 = { holder_scope = { 
 				random_courtier = { 
 					limit = { prisoner = no is_playable = no is_human = yes}
 					score_value = {

@@ -32,6 +32,7 @@
 - Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
 - Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
 - Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder. O ducado de Uppland começa com tecnologia 1/1/1.
+- As cinco chamas eternas dos dragões saíram do norte e agora ficam nos centros religiosos da Ibéria: Córdoba, Toledo, Barcelona, Lisboa e Santiago. Peregrinação, reacender, destruir, conceder à ordem e apelido seguem os novos lugares.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
