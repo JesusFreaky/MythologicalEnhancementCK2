@@ -25,7 +25,7 @@ character_event = {
 	trigger = {
 		host = { character = ROOT } # TODO: is this equivalent to is_abroad = no?
 
-		NOT = { government = zombie_horde } NOT = { trait = zombie } capital_scope = {
+		NOT = { government = zombie_horde } NOR = { trait = zombie trait = lich } capital_scope = {
 			OR = {
 				has_province_modifier = depopulated_1
 				has_province_modifier = depopulated_2
@@ -112,7 +112,7 @@ character_event = {
 
 	is_triggered_only = yes
 
-	trigger = { NOT = { government = zombie_horde } NOT = { trait = zombie } capital_scope = { OR = { has_province_modifier = depopulated_1 has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } NOT = { culture_group = undead_culture_group } } } immediate = {
+	trigger = { NOT = { government = zombie_horde } NOR = { trait = zombie trait = lich } capital_scope = { OR = { has_province_modifier = depopulated_1 has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } NOT = { culture_group = undead_culture_group } } } immediate = {
 		capital_scope = {
 			save_event_target_as = capital
 		}
@@ -620,7 +620,7 @@ character_event = { # Blame game starts
 
 	is_triggered_only = yes
 
-	trigger = { NOT = { government = zombie_horde } NOT = { trait = zombie } capital_scope = { OR = { has_province_modifier = depopulated_1 has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } NOT = { culture_group = undead_culture_group } } } option = {
+	trigger = { NOT = { government = zombie_horde } NOR = { trait = zombie trait = lich } capital_scope = { OR = { has_province_modifier = depopulated_1 has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } NOT = { culture_group = undead_culture_group } } } option = {
 		name = RIP.13400.a
 
 		any_demesne_province = {
@@ -2304,7 +2304,7 @@ character_event = {
 	}
 	trigger = {
 		NOT = { government = zombie_horde }
-		NOT = { trait = zombie }
+		NOR = { trait = zombie trait = lich }
 		capital_scope = {
 			OR = {
 				has_province_modifier = depopulated_1

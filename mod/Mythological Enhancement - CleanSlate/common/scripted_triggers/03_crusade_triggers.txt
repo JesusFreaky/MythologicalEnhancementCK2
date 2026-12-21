@@ -140,7 +140,7 @@ not_fellow_crusader_trigger = {
 	# Mythological Enhancement: lordes de Necrontyr so guerreiam entre si ate a uniao
 	trigger_if = {
 		limit = { ROOT = { necrontyr_sealed_trigger = yes } }
-		FROM = { trait = zombie }
+		FROM = { OR = { trait = zombie trait = lich } }
 	}
 
 	trigger_if = {

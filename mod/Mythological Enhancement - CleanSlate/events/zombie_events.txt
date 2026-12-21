@@ -17,7 +17,10 @@ character_event = {
 	trigger = {
 		#is_ruler = yes
 		#prisoner = no
-		trait = zombie
+		OR = {
+			trait = zombie
+			AND = { trait = lich capital_scope = { region = custom_necrontyr } } # Lich so une Necrontyr
+		}
 		higher_tier_than = DUKE
 		trigger_if = {
 			# Necrontyr: quem tem a capital na zona morta une Necrontyr (15 dos 25 condados)
@@ -114,7 +117,7 @@ character_event = {
 	is_triggered_only = yes
 	
 	trigger = {
-		trait = zombie
+		OR = { trait = zombie trait = lich }
 		NOT = { religion = the_damned }
 	}
 	
@@ -382,7 +385,7 @@ character_event = {
 	only_playable = yes
 	
 	trigger = {
-		NOT = { trait = zombie }
+		NOR = { trait = zombie trait = lich }
 	}
 	
 	immediate = {
@@ -430,7 +433,7 @@ character_event = {
 	only_playable = yes
 	
 	trigger = {
-		trait = zombie
+		OR = { trait = zombie trait = lich }
 	}
 	
 	immediate = {
@@ -485,7 +488,7 @@ character_event = {
 	only_rulers = yes
 	
 	trigger = {
-		trait = zombie
+		OR = { trait = zombie trait = lich }
 	}
 	
 	option = {
@@ -1267,7 +1270,7 @@ character_event = {
 	only_playable = yes
 	
 	trigger = {
-		trait = zombie
+		OR = { trait = zombie trait = lich }
 		necrontyr_sealed_trigger = no
 		NOT = {
 			any_demesne_province = {
@@ -1500,6 +1503,7 @@ province_event = {
 		culture_group = undead_culture_group
 		owner = {
 			NOR = {
+				trait = lich
 				trait = zombie
 				trait = necromancer
 			}
@@ -1548,6 +1552,7 @@ character_event = {
 	trigger = {
 		is_landed = yes
 		NOT = { government = zombie_horde }
+		NOT = { trait = lich }
 	}
 	
 	immediate = {
@@ -1667,7 +1672,7 @@ character_event = {
 	
 	trigger = {
 		OR = {
-			NOT = { trait = zombie }
+			NOR = { trait = zombie trait = lich }
 			any_courtier = {
 				count = 30
 			}
@@ -1709,12 +1714,16 @@ province_event = {
 	is_triggered_only = yes
 	
 	trigger = {
-		FROM = { trait = zombie }
+		FROM = { OR = { trait = zombie trait = lich } }
 	}
 	
 	immediate = {
 		random = {
 			chance = 15
+			modifier = {
+				factor = 0.33 # Lich jogador ergue um terco das tropas
+				FROM = { ai = no trait = lich }
+			}
 			modifier = {
 				factor = 1.5
 				OR = {
@@ -1788,7 +1797,35 @@ character_event = {
 	}
 
 	immediate = {
-		add_trait = zombie
-		set_government_type = zombie_horde
+		if = {
+			limit = { OR = { ai = no lich_parent_trigger = yes } }
+			become_lich_effect = yes
+		}
+		else = {
+			add_trait = zombie
+			set_government_type = zombie_horde
+		}
+	}
+}
+
+# Lichdom: lich com terras sempre usa o governo Lichdom
+character_event = {
+	id = ZOMBIE.43
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		trait = lich
+		is_landed = yes
+		is_patrician = no
+		mercenary = no
+		holy_order = no
+		NOT = { government = lichdom_government }
+	}
+
+	immediate = {
+		set_government_type = lichdom_government
 	}
 }

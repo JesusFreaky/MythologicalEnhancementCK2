@@ -9843,3 +9843,28 @@ loyal_recruit_effect = {
 	add_trait = content
 	add_trait = trusting
 }
+
+# Lichdom: transforma o personagem em lich e, se for governante, ajusta o governo
+become_lich_effect = {
+	hidden_effect = {
+		remove_trait = zombie
+		remove_trait = zombie_infection
+		remove_trait = mummy
+		remove_trait = lich
+		add_trait = lich
+		set_graphical_culture = undead_revenant
+		set_undead_culture = yes
+		religion = the_damned
+		set_character_flag = checked_race
+		set_character_flag = lich_ready
+		if = {
+			limit = {
+				is_landed = yes
+				is_patrician = no
+				mercenary = no
+				holy_order = no
+			}
+			set_government_type = lichdom_government
+		}
+	}
+}

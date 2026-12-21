@@ -954,6 +954,7 @@ character_event = {
 	trigger = {
 		num_of_titles == 1
 		OR = {
+			trait = lich
 			trait = zombie
 			trait = known_vampire
 		}
@@ -1028,6 +1029,7 @@ character_event = {
 			trait = god
 			trait = vampire
 			trait = zombie
+			AND = { trait = lich NOT = { has_character_flag = lich_ready } }
 			trait = mummy
 			trait = djinn
 			# Demon and Ethereal aren't playable. Can't start with Philosopher's Stone
@@ -1045,7 +1047,20 @@ character_event = {
 			remove_trait = vampire
 			add_trait = vampire
 		}
+		# Lichdom: lich do Ruler Designer, ou jogador que herda de um lich como zumbi
 		if = {
+			limit = {
+				OR = {
+					trait = lich
+					AND = { trait = zombie lich_parent_trigger = yes }
+				}
+			}
+			if = {
+				limit = { NOT = { has_character_flag = lich_ready } }
+				become_lich_effect = yes
+			}
+		}
+		else_if = {
 			limit = { trait = zombie }
 			remove_trait = zombie
 			add_trait = zombie

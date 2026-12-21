@@ -13,6 +13,11 @@
 - Enquanto ninguém tiver o império de Necrontyr, os lordes da IA não declaram guerra a vivos nem espalham praga por conta própria. Quem for rei com 15 dos 25 condados recebe o império.
 - Herdeiro vivo de um governante morto-vivo da religião Damned também se torna morto-vivo.
 - Yuari e Dyamare deixam de ser vassalos de Songhay no history.
+- Lichdom, etapa 1: novo traço Lich e novo governo Lichdom, jogável, para mortos-vivos conscientes. Usa as construções, os impostos e o conselho normais; leis custam Mana. A Undead Horde continua como era.
+- Os 8 lordes de Necrontyr agora são liches e podem ser escolhidos no começo do jogo. A trava da IA reconhece liches.
+- O traço Lich aparece no Ruler Designer com custo 40. No início do jogo o personagem recebe a religião Damned, a cultura morta-viva e o governo Lichdom.
+- Nova decisão Raise Crypt Heir: 250 de Mana e 50 de ouro por um herdeiro lich da mesma dinastia, um por vez, com 20 anos entre um e outro.
+- Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.
 
 ## Volta das datas originais (20/12/2026)
 
