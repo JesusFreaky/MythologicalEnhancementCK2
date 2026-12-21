@@ -15604,12 +15604,12 @@ narrative_event = {
 
 	desc = {
 		text = EVTDESCAHF24251
-		trigger = { always = no } # Special loc for Matilda
+		trigger = { character = c_7757 } # Special loc for Matilda
 	}
 	desc = {
 		text = EVTDESCBHF24251
 		trigger = {
-			NOT = { always = no } # Generic if just similar ruler
+			NOT = { character = c_7757 } # Generic if just similar ruler
 		}
 	}
 
@@ -15629,7 +15629,7 @@ narrative_event = {
 		}
 
 		if = {
-			limit = { always = no }
+			limit = { character = c_7757 }
 			create_bloodline = { type = true_matilda_bloodline }
 		}
 		else_if = {
@@ -15690,13 +15690,13 @@ narrative_event = {
 	desc = {
 		text = EVTDESCAHF24252
 		trigger = {
-			FROM = { always = no }
+			FROM = { character = c_7757 }
 		}
 	}
 	desc = {
 		text = EVTDESCBHF24252
 		trigger = {
-			FROM = { NOT = { always = no } }
+			FROM = { NOT = { character = c_7757 } }
 		}
 	}
 
@@ -15718,13 +15718,13 @@ narrative_event = {
 	desc = {
 		text = EVTDESCAHF24253
 		trigger = {
-			FROM = { always = no }
+			FROM = { character = c_7757 }
 		}
 	}
 	desc = {
 		text = EVTDESCBHF24253
 		trigger = {
-			FROM = { NOT = { always = no } }
+			FROM = { NOT = { character = c_7757 } }
 		}
 	}
 
@@ -15742,7 +15742,7 @@ narrative_event = {
 
 		if = {
 			limit = {
-				FROM = { always = no }
+				FROM = { character = c_7757 }
 			}
 
 			e_hre = {

@@ -7,42 +7,42 @@ namespace = LT
 #############################################################
 
 # Henry I dies, this is an **on_death** fired event
-#character_event = {
-#	id = LT.21100
-#
-#	is_triggered_only = yes # on_death
-#	hide_window = yes
-#
-#	has_character_flag = is_king_henry_I
-#	min_age = 16
-#	only_independent = yes
-#	only_capable = yes
-#	prisoner = no
-#	religion_group = christian
-#
-#	trigger = {
-#		is_landed = yes
-#
-#		NOT = {
-#			any_child = {
-#				is_heir = yes
-#				is_female = no
-#			}
-#		}
-#	}
-#
-#	immediate = {
-#	#	save_event_target_as = dead_king_henry
-#		c_202991 = { # Matilda
-#			add_claim = k_england
-#			save_event_target_as = matilda
-#		}
-#
-#		c_205851 = { # Stephen
-#			narrative_event = { id = LT.21110 days = 1 }
-#		}
-#	}
-#}
+character_event = {
+	id = LT.21100
+
+	is_triggered_only = yes # on_death
+	hide_window = yes
+
+	has_character_flag = is_king_henry_I
+	min_age = 16
+	only_independent = yes
+	only_capable = yes
+	prisoner = no
+	religion_group = christian
+
+	trigger = {
+		is_landed = yes
+
+		NOT = {
+			any_child = {
+				is_heir = yes
+				is_female = no
+			}
+		}
+	}
+
+	immediate = {
+	#	save_event_target_as = dead_king_henry
+		c_202991 = { # Matilda
+			add_claim = k_england
+			save_event_target_as = matilda
+		}
+
+		c_205851 = { # Stephen
+			narrative_event = { id = LT.21110 days = 1 }
+		}
+	}
+}
 
 # Stephen must decide either to support Matilda or usurp the Throne
 narrative_event = {
@@ -230,7 +230,7 @@ narrative_event = {
 			show_scope_change = no
 
 			reverse_unsafe_war = {
-				target = event_target:matilda
+				target = c_202991
 				casus_belli = other_claim
 				thirdparty = ROOT
 			}

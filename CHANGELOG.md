@@ -1,5 +1,12 @@
 # Changelog
 
+## Volta das datas originais (20/12/2026)
+
+- Removido o bookmark The Age of Monsters (1000.1.1). Naquela data, muitos condados tinham como dono um personagem já morto, e o jogo trocava o governante ao abrir.
+- Voltam o history depois de 1000, as guerras históricas e os bookmarks de 1066 a 1337, com os monstros nas datas originais.
+- O Good Tooltip Ultimate volta a aparecer: o texto era encoberto por um arquivo do CleanSlate.
+- Exige campanha nova. Só verificação estática: o CK2 não foi executado.
+
 ## 0.1.0 — baseline original (16/12/2026)
 
 - Identificação da fonte original Mythological Enhancement e da estrutura de desenvolvimento.
