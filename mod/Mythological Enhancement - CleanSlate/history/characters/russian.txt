@@ -91,16 +91,35 @@
 }
 
 6834 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = cruel
 	name = "Zhavoronok"
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	dynasty = 1029118
 	father = 160063
 	831.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	890.1.1 = {
 		death = yes
+	}
+	855.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	847.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -11283,44 +11302,65 @@
 }
 
 160059 = {
+	trait = pup
 	name = "Vladislav"
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	dynasty = 1029118
 	father = 6834
 	850.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	900.1.1 = {
 		death = yes
 	}
+	866.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+	}
 }
 
 160060 = {
+	trait = pup
 	name = "Dragan"
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	dynasty = 1029118
 	father = 6834
 	851.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	905.1.1 = {
 		death = yes
+	}
+	867.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
 	}
 }
 
 160061 = {
+	trait = pup
 	name = "Gradimir"
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	dynasty = 1029118
 	father = 6834
 	852.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	905.1.1 = {
 		death = yes
+	}
+	868.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
 	}
 }
 
@@ -11339,16 +11379,35 @@
 }
 
 160063 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = proud
 	name = "Bojan"
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	dynasty = 1029118
 	father = 194146
 	816.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	860.1.1 = {
 		death = yes
+	}
+	822.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	822.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -12103,29 +12162,67 @@
 }
 
 194145 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = zealous
 	name = "Volodar"
 	dynasty = 1029118
 	religion = slavic_pagan
-	culture = ilmenian
+	culture = werewolf_culture
 	733.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	799.1.1 = {
 		death = yes
 	}
+	750.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	749.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 194146 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = diligent
 	name = "Iliya"
 	dynasty = 1029118
 	religion = slavic_pagan
-	culture = ilmenian
+	culture = werewolf_culture
 	father = 194145
 	770.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	822.1.1 = {
 		death = yes
+	}
+	799.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	786.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -12897,72 +12994,135 @@
 	}
 }
 
-256101 = { #fictional Pereyaslavl vassal in 1066
+256101 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = zealous
+ #fictional Pereyaslavl vassal in 1066
 	name = "Sudislav"
 	dynasty = 1029118 #Vyatich
 	religion = orthodox
-	culture = russian
+	culture = werewolf_culture
 	1021.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1088.1.1 = {
 		death = yes
 	}
+	1054.2.20 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	1037.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 256102 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = diligent
 	name = "Igor"
 	dynasty = 1029118 #Vyatich
 	father = 256101
 	religion = orthodox
-	culture = russian
+	culture = werewolf_culture
 	1045.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1104.1.1 = {
 		death = yes
 	}
+	1088.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	1061.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
-256118 = { #Fictional tribal vassal Kozelsk for 1066 Chernigov
+256118 = {
+	trait = pup
+ #Fictional tribal vassal Kozelsk for 1066 Chernigov
 	name = "Briachislav"
 	dynasty = 1061059 #Kozelid
 	father = 256115
 	religion = orthodox
-	culture = russian
+	culture = werewolf_culture
 	1051.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1077.1.2 = {
 		death = yes
 	}
+	1067.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+	}
 }
 
-256119 = { #Fictional tribal vassal Karachev for 1066 Chernigov
+256119 = {
+	trait = pup
+ #Fictional tribal vassal Karachev for 1066 Chernigov
 	name = "Svetozar"
 	dynasty = 1061060 #Karachid
 	father = 256115
 	religion = orthodox
-	culture = russian
+	culture = werewolf_culture
 	1049.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1079.11.12 = {
 		death = yes
 	}
+	1065.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+	}
 }
 
-256120 = { #Fictional tribal vassal Kromy for 1066 Chernigov
+256120 = {
+	trait = pup
+ #Fictional tribal vassal Kromy for 1066 Chernigov
 	name = "Koz'ma"
 	dynasty = 1061061 #Kromid
 	father = 256115
 	religion = orthodox
-	culture = russian
+	culture = werewolf_culture
 	1053.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1077.5.8 = {
 		death = yes
+	}
+	1069.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
 	}
 }
 
@@ -13260,15 +13420,34 @@
 }
 
 260726 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = just
 	name = "Vyshata"
 	dynasty = 1062347
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	914.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	983.1.1 = {
 		death = yes
+	}
+	936.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_tver
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	930.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -13364,15 +13543,34 @@
 }
 
 260735 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = gregarious
 	name = "Terentiy"
 	dynasty = 1062356
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	918.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	967.1.1 = {
 		death = yes
+	}
+	936.1.1 = { # Lycans
+		add_claim = d_moskva
+		add_claim = d_rostov
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	934.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -13430,15 +13628,34 @@
 }
 
 260740 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = diligent
 	name = "Yelisey"
 	dynasty = 1062361
 	religion = slavic_pagan
-	culture = russian
+	culture = werewolf_culture
 	904.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	965.1.1 = {
 		death = yes
+	}
+	936.1.1 = { # Lycans
+		add_claim = d_rostov
+		add_claim = d_tver
+		add_claim = d_vladimir
+		add_claim = d_vologda
+		effect = { set_government_type = pack_rule_government }
+	}
+	920.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 

@@ -12,6 +12,7 @@
 - Oito vampiros pelo mundo em todas as datas, fortes, mas bem abaixo do Vlad, ambiciosos e com idade de nível 3 a 5: Abhartach (conde de Breifne, Irlanda), Guaxa (Astúrias), Striga (Benevento), Nachzehrer (Bamberg), Glámr (Uppland), Lamia (Tessalônica), Upir (Novgorod) e Ubyr (Itil). Os de idade 4 e 5 têm educação máxima, os de idade 5 têm uma segunda educação nível 2, os de martial são Powerful e os de diplomacy e intrigue são Charming. Striga e Upir são Arcane Master. Enquanto forem da IA, não transformam ninguém em vampiro.
 - Crimson Court, etapa 2: Share Blood e Summon Kin para os vampiros terem contato, Crimson Raid (incursão sem guerra), Night Hunt em grupo com convite aos outros jogadores da Corte, Crimson Invasion (guerra por um ducado vizinho com tropas da Corte), Host of the Night, duas missões e três eventos próprios. Incursões e caçadas nunca têm jogadores como alvo.
 - Retinue vampiro: contratar custa 250 (era 100) e a manutenção é 2,5 vezes maior. Control Undead: vampiros não têm mais essa ação, e ela só funciona em zumbis; saiu o +30 permanente de opinião.
+- Lycans, etapa 1 (769 a 1081): os duques da Lituânia (7 ducados) e de Vladimir (5; Rostov segue russo em 1066 e 1081) são lobisomens revelados, com Brilliant Strategist, Powerful, Brave, Wroth e claims entre si dentro do mesmo reino. Governo novo, Pack Rule, ligado à cultura lobisomem e sem reforma para feudal ou república. Retinue lycan: contratar 300 (era 100) e manutenção 2,4 vezes maior.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 

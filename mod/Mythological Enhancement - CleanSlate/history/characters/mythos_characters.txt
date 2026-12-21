@@ -58,16 +58,17 @@
 	}
 }
 268287 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = zealous
 	name="Velnias"
 	dna = bdedirmbfcy
 	dynasty=1048999
 	religion=baltic_pagan
-	culture=lithuanian
+	culture=werewolf_culture
 	father=6893
-	trait="werewolf"
-	trait="patient"
-	trait="ambitious"
-	trait="skilled_tactician"
 	835.1.1 = {
 		birth="835.1.1"
 		effect = { set_character_flag = checked_race }
@@ -76,12 +77,27 @@
 	{
 		add_spouse=82143
 	}
+	867.1.1 = { # Lycans
+		add_claim = d_curonia
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	851.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 268288 = {
 	name="Svarnas" 
 	dynasty=1048999
 	religion="baltic_pagan"
-	culture="lithuanian"
+	culture=werewolf_culture
 	trait="pup"
 	father=268287
 	mother=82143

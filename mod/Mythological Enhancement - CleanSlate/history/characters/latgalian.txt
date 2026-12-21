@@ -124,19 +124,45 @@
 }
 
 28020 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = cruel
 	name = "Erasts"
 	dynasty = 9534
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	1050.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1120.1.1 = {
 		death = yes
 	}
+	1066.1.1 = { # Lycans
+		add_claim = d_curonia
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	1066.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 28075 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = proud
 	name = "Sabe"
 	dynasty = 100373
 	martial = 7
@@ -144,28 +170,64 @@
 	intrigue = 6
 	stewardship = 7
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	add_trait = ill
-	add_trait = tough_soldier
 	1039.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1089.1.1 = {
 		death = yes
 	}
+	1066.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	1055.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 143132 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = just
 	name = "Sabe"
 	dynasty = 100373
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 28075
 	1069.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1139.1.1 = {
 		death = yes
+	}
+	1089.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	1085.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -198,31 +260,59 @@
 }
 
 167730 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = cruel
 	name = "Kodere"
 	dynasty = 9530
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 194112
 	830.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	890.1.1 = {
 		death = yes
 	}
+	867.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	846.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 6892 = {
+	trait = pup
 	name = "Darate"
 	female = yes
 	dynasty = 9530
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 167730
 	849.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	899.1.1 = {
 		death = yes
+	}
+	865.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
 	}
 }
 
@@ -240,18 +330,39 @@
 }
 
 167732 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = just
 	name = "Narvait"
 	dynasty = 9532
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	844.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	865.1.1 = {
 		add_spouse = 6892
 	}
 	890.1.1 = {
 		death = yes
+	}
+	867.1.1 = { # Lycans
+		add_claim = d_curonia
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	860.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -269,57 +380,141 @@
 }
 
 170351 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = gregarious
 	name = "Pukuveras"
 	dynasty = 1040229
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	737.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	788.1.1 = {
 		death = yes
 	}
+	768.1.1 = { # Lycans
+		add_claim = d_curonia
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	753.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 194105 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = gregarious
 	name = "Ankad"
 	dynasty = 9530
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 220998
 	733.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	799.1.1 = {
 		death = yes
 	}
+	750.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	749.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 194106 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = cruel
 	name = "Ako"
 	dynasty = 9530
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 194105
 	770.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	822.1.1 = {
 		death = yes
 	}
+	799.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	786.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
+	}
 }
 
 194107 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = proud
 	name = "Ringaudas"
 	dynasty = 9530
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 194106
 	810.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	866.1.1 = {
 		death = yes
+	}
+	822.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	822.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -459,20 +654,41 @@
 }
 
 260762 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = just
 	name = "Kiten"
 	dynasty = 1062374
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 261258
 	mother = 261259
 	902.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	934.1.1 = {
 		add_spouse = 261251
 	}
 	953.1.1 = {
 		death = yes
+	}
+	936.1.1 = { # Lycans
+		add_claim = d_curonia
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	918.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -513,20 +729,41 @@
 }
 
 260765 = {
+	trait = pup
+	trait = strong_1
+	trait = brave
+	trait = wroth
+	trait = gregarious
 	name = "Karnak"
 	dynasty = 1062377
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 261248
 	mother = 261249
 	914.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	934.1.1 = {
 		add_spouse = 261252
 	}
 	967.1.1 = {
 		death = yes
+	}
+	936.1.1 = { # Lycans
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_prussia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+	930.1.1 = { # Lycans, adulto
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
+		add_trait = brilliant_strategist
 	}
 }
 
@@ -606,18 +843,25 @@
 }
 
 261253 = {
+	trait = pup
 	name = "Naula"
 	female = yes
 	dynasty = 1062377
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 260765
 	mother = 261252
 	935.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	999.1.1 = {
 		death = yes
+	}
+	951.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
 	}
 }
 
@@ -726,18 +970,25 @@
 }
 
 261261 = {
+	trait = pup
 	name = "Viba"
 	female = yes
 	dynasty = 1062374
 	religion = baltic_pagan
-	culture = latgalian
+	culture = werewolf_culture
 	father = 260762
 	mother = 261251
 	936.1.1 = {
 		birth = yes
+		effect = { set_character_flag = checked_race }
 	}
 	1012.1.1 = {
 		death = yes
+	}
+	952.1.1 = { # Lycans
+		remove_trait = pup
+		add_trait = werewolf
+		add_trait = known_werewolf
 	}
 }
 
