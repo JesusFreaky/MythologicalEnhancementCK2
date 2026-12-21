@@ -21,6 +21,7 @@
 - Lapland virou **Jotunheim**, o reino dos gigantes, em todas as datas: 8 condados independentes com cultura Jotunn e religião Jotnar, cada um com um governante gigante, um herdeiro e claims sobre os outros. Os 5 centros religiosos Jotnar, que não existiam, ficam ali.
 - Os dragões de Kola e as casas de mercadores dragões ligadas a eles saíram de todas as datas. Os dragões das Ilhas Faroé e os outros continuam.
 - Tipos de gigante: Frost, Fire, Forest (era Hill) e Desert (novo). Todo gigante recebe um tipo sorteado, com mais chance de herdar o dos pais, e o jogador pode escolher o seu uma vez pela decisão Choose My Giant Kind.
+- Jotunheim: cada condado tem a capital e mais 2 espaços para construir, e começa com tecnologia 1/1/1. Os governantes são gigantes muito antigos, Powerful e Skilled Tactician. Gigantes de cultura Jotunn só entram em sociedades marciais se forem reis ou imperadores.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
