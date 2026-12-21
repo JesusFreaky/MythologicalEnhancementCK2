@@ -47,6 +47,8 @@
 - History depois de 15/09/1066 apagado: 16.785 personagens e as mudanças de títulos, províncias, guerras e tecnologia. Mongóis, astecas, peste e os outros eventos não foram mexidos.
 - Índia fora do jogo: os 229 condados viraram terra inacessível, e saíram os títulos e 1.579 personagens ligados só a ela. Himalaia, Tibete, Cabul e o litoral persa continuam.
 - Rota da Seda redesenhada: por terra vai de Khotan a Cabul e Merv; por mar, da China direto ao Mar da Arábia, Hormuz e Alexandria. As companhias mercenárias da Índia ganharam sede fora dela.
+- Eventos limpos da Índia: o ataque da China pelo mar desembarca em Socotra, a peregrinação dármica saiu (decisão, eventos e missão das ordens monásticas), e eventos e conquistas que só valiam lá foram desligados.
+- Budismo volta a ter 5 locais sagrados: Lhasa, Kathmandu e Caxemira juntam-se a Lumbini e Bamiyan.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
