@@ -43,6 +43,8 @@
 - Hermetics: laboratório em uma escolha (+1, +3 ou +5 de learning), decisão para pedir missão uma vez por ano. Saíram a missão de invadir laboratório, a de observar o céu, o Gathering of the Minds e os convites para ver estrelas.
 - Alquimia: o bônus de ouro dos Hermetics agora funciona.
 - Limpeza: 146 eventos antigos dos Hermetics que não eram mais usados foram apagados, com os textos deles.
+- Datas iniciais: ficam 769, 867, 936 e 1066 (15 de setembro, antes de Stamford Bridge). Saíram as sete depois dela, e o calendário acaba nessa data. A campanha continua indo até 1453.
+- History depois de 15/09/1066 apagado: 16.785 personagens e as mudanças de títulos, províncias, guerras e tecnologia. Mongóis, astecas, peste e os outros eventos não foram mexidos.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
