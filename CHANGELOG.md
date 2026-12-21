@@ -6,6 +6,7 @@
 - Textos que faltavam nas religiões Kemetic, Atenist e The Damned (títulos de sacerdotes) e aviso, nas religiões do Mythological ainda não reformadas, do que falta para reformar.
 - Praga zumbi: não surge mais sozinha pelo mundo, e gente viva só vira zumbi em reinos com capital em Necrontyr. Fora de lá, a praga também não converte condados nem levanta revoltas de mortos em terra de vivos. O ritual de lich continua valendo em qualquer lugar.
 - Gilgamesh começa só com Inspiring Leader e Mountain Expert como traços de comandante, sem Battlefield Terrain Master, Flanker ou outros sorteados.
+- Ramesses começa com duas educações: Brilliant Strategist e Fortune Builder (stewardship nível 3).
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
