@@ -39,6 +39,9 @@
 - Jotunheim começa com a mesma tecnologia dos outros nórdicos. Uppland baixa um pouco em 769, para 0,8/0,7/0,7, e segue à frente da região.
 - Hellas em 769: o ducado inteiro (Atheniai, Thebes, Thessalia e Demetrias) é do Kratos, duque Hellenic, Powerful, Blood of the Gods e Brilliant Strategist, viúvo e Kinslayer. Tem a bloodline Ghost of Sparta (vantagem em duelo contra Gods e Demigods) e as Blades of Chaos (+50 de combate). População toda Hellenic.
 - Kratos e Ragnarr começam com o conselho completo, cada conselheiro com a educação máxima do cargo.
+- Hermetics refeitos: tecnologia, learning e impostos crescem a cada nível, a moeda por learning dobrou e a penalidade da igreja caiu para -5. Theory Paper a cada 2 anos, Scrying e Horoscope com escolha e efeito na hora, Transmutation (moeda em ouro), Forge Invention (um dos 5 inventos) e Magnum Opus a cada 10 anos, com livros em dobro.
+- Hermetics: laboratório em uma escolha (+1, +3 ou +5 de learning), decisão para pedir missão uma vez por ano. Saíram a missão de invadir laboratório, a de observar o céu, o Gathering of the Minds e os convites para ver estrelas.
+- Alquimia: o bônus de ouro dos Hermetics agora funciona.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 

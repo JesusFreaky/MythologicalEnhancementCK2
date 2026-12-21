@@ -82,57 +82,33 @@ character_event = {
 		}
 		if = {
 			limit = {
-				is_in_society = hermetics
+				society_member_of = hermetics
 			}
 			multiply_variable = { which = temp_gold value = 11 }
 			divide_variable = { which = temp_gold value = 10 }
 		}
 		if = {
 			limit = {
-				is_in_society = hermetics
-				society_rank = 2
+				society_member_of = hermetics
+				society_rank >= 2
 			}
 			multiply_variable = { which = temp_gold value = 11 }
 			divide_variable = { which = temp_gold value = 10 }
 		}
 		if = {
 			limit = {
-				is_in_society = hermetics
-				society_rank = 3
+				society_member_of = hermetics
+				society_rank >= 3
 			}
 			multiply_variable = { which = temp_gold value = 11 }
 			divide_variable = { which = temp_gold value = 10 }
 		}
 		if = {
 			limit = {
-				is_in_society = hermetics
-				society_rank = 4
+				society_member_of = hermetics
+				society_rank >= 4
 			}
 			multiply_variable = { which = temp_gold value = 11 }
-			divide_variable = { which = temp_gold value = 10 }
-		}
-		if = {
-			limit = {
-				is_in_society = hermetics
-				society_influence <= 25
-			}
-			multiply_variable = { which = temp_gold value = 8 }
-			divide_variable = { which = temp_gold value = 10 }
-		}
-		if = {
-			limit = {
-				is_in_society = hermetics
-				society_influence <= 50
-			}
-			multiply_variable = { which = temp_gold value = 8 }
-			divide_variable = { which = temp_gold value = 10 }
-		}
-		if = {
-			limit = {
-				is_in_society = hermetics
-				society_influence = 75
-			}
-			multiply_variable = { which = temp_gold value = 12 }
 			divide_variable = { which = temp_gold value = 10 }
 		}
 	}
