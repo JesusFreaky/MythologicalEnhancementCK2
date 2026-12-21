@@ -49,6 +49,7 @@
 - Raise Champion: o campeão vem sempre com Organizer, que anula os 20% de lentidão do traço Revenant.
 - Vampiros: Mircea virou guerreiro, Ruxandra pura intriga; as três noivas e a esposa inicial de Vlad vêm com educação máxima, traços congênitos e virtudes.
 - Ícones próprios para as 26 decisões de kemetics, mortos-vivos e Vlad, e ícone novo da Blood Court.
+- Terras de Vlad (Transilvânia e Muntênia), em todas as datas: tecnologia acima dos vizinhos, inclusive a Bulgária, e abaixo de Constantinopla; muralhas, fortaleza e quartéis já construídos nos sete condados.
 
 ## Volta das datas originais (20/12/2026)
 
