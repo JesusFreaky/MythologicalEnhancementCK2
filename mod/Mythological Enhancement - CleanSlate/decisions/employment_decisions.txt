@@ -461,6 +461,96 @@ decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
+	employ_spy = {
+		ai = no
+		potential = {
+			in_seclusion = no
+			NOT = { government = zombie_horde }
+		}
+		allow = {
+			prestige >= 15
+			scaled_wealth >= 0.25
+		}
+		effect = {
+			prestige = -15
+			scaled_wealth = -0.25
+			if = {
+				limit = { gender_equality_trigger = yes }
+				create_random_intriguer = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = 50
+					attributes = {
+						diplomacy = 2
+						learning = 2
+						stewardship = 2
+						intrigue = 8
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			else_if = {
+				limit = { religion_is_matriarchal_trigger = yes }
+				create_random_intriguer = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = yes
+					attributes = {
+						diplomacy = 2
+						learning = 2
+						stewardship = 2
+						intrigue = 8
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			else = {
+				create_random_intriguer = {
+					random_traits = yes
+					dynasty = actually_culture
+					female = no
+					attributes = {
+						diplomacy = 2
+						learning = 2
+						stewardship = 2
+						intrigue = 8
+						martial = 2
+					}
+					race = PREV
+				}
+			}
+			new_character = {
+				remove_trait = slow
+				remove_trait = imbecile
+				remove_trait = dull
+				remove_lifestyle_trait_effect = yes
+				random_list = {
+					35 = { }
+					15 = { change_intrigue = 2 }
+					10 = { change_intrigue = 4 }
+					5 = { change_intrigue = 6 }
+					15 = { add_trait = master_schemer }
+					15 = { change_intrigue = 1 }
+					5 = { add_trait = shrewd }
+				}
+				if = {
+					limit = { has_dharmic_religion_trigger = yes }
+					add_trait = kshatriya
+				}
+				add_religious_traits = yes
+				hidden_effect = {
+					refine_spy_effect = yes
+					loyal_recruit_effect = yes
+				}
+				save_event_target_as = invited_character
+			}
+			character_event = { id = NE.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	present_debutante = {
 		ai = no
 
