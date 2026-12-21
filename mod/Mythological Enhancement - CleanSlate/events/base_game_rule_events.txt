@@ -7101,6 +7101,10 @@ character_event = {
 
 				# A esposa gerada e da mesma especie
 				if = {
+					limit = { ROOT = { trait = lich } }
+					become_lich_effect = yes
+				}
+				else_if = {
 					limit = { ROOT = { trait = dragon } }
 					add_trait = dragon
 				}
@@ -7136,7 +7140,7 @@ character_event = {
 
 		# Then, generate a sort of random amount of children
 		if = {
-			limit = { has_children = no }
+			limit = { has_children = no NOT = { trait = lich } } # Herdeiro de lich vem de Raise Crypt Heir
 
 			if = {
 				limit = { practical_age >= 40 }

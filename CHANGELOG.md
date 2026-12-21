@@ -17,6 +17,8 @@
 - Os 8 lordes de Necrontyr agora são liches e podem ser escolhidos no começo do jogo. A trava da IA reconhece liches.
 - O traço Lich aparece no Ruler Designer sem custo. No início do jogo o personagem recebe a religião Damned, a cultura morta-viva e o governo Lichdom.
 - Nova decisão Raise Crypt Heir: 250 de Mana e 50 de ouro por um herdeiro lich da mesma dinastia, um por vez, com 20 anos entre um e outro.
+- Os 8 lordes são Arcane Master e Necromancer (eram Tough Soldier). O traço Lich dá 2,5 de Mana por mês, para cobrir o custo mensal do Necromancer.
+- Família gerada no começo do jogo: a esposa de um lich também é lich, e ele não recebe filhos vivos.
 - Lich jogador recebe tropas de zumbis por mês com um terço da chance da IA.
 
 ## Volta das datas originais (20/12/2026)
