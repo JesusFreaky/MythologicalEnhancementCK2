@@ -35,6 +35,7 @@
 - As cinco chamas eternas dos dragões saíram do norte e agora ficam nos centros religiosos da Ibéria: Córdoba, Toledo, Barcelona, Lisboa e Santiago. Peregrinação, reacender, destruir, conceder à ordem e apelido seguem os novos lugares.
 - Nova sociedade The Elder Flight, só para dragões e Dragonborn, liderada por Davakonus: impostos, stewardship e poderes de tesouro, medo e fogo (Tribute Flight, Dragon's Dread, Rain of Fire e Elder Host). O nível 4 é só para dragões. A loja The Breath of Fafnir fica para os humanos dracônicos.
 - Corrigido o poder Warrior's Purity da loja dracônica, que nunca funcionava.
+- Tecnologia da Ibéria dracônica reduzida em todas as datas: abaixo da França e pouco acima dos nórdicos.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
