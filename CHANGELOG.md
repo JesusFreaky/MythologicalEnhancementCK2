@@ -21,7 +21,7 @@
 - Lapland virou **Jotunheim**, o reino dos gigantes, em todas as datas: 8 condados independentes com cultura Jotunn e religião Jotnar, cada um com um governante gigante, um herdeiro e claims sobre os outros. Os 5 centros religiosos Jotnar, que não existiam, ficam ali.
 - Os dragões de Kola e as casas de mercadores dragões ligadas a eles saíram de todas as datas. Os dragões das Ilhas Faroé e os outros continuam.
 - Tipos de gigante: Frost, Fire, Forest (era Hill) e Desert (novo). Todo gigante recebe um tipo sorteado, com mais chance de herdar o dos pais, e o jogador pode escolher o seu uma vez pela decisão Choose My Giant Kind.
-- Jotunheim: cada condado tem a capital e mais 2 espaços para construir, e começa com tecnologia 1/1/1. Os governantes são gigantes muito antigos, Powerful e Skilled Tactician. Gigantes de cultura Jotunn só entram em sociedades marciais se forem reis ou imperadores.
+- Jotunheim: cada condado tem a capital e mais 2 espaços para construir. Os governantes são gigantes muito antigos, Powerful e Skilled Tactician. Gigantes de cultura Jotunn só entram em sociedades marciais se forem reis ou imperadores.
 - **Ibéria dracônica**, em todas as datas: 15 ducados com um lorde dragão imortal cada, de até 4 condados, e 4 repúblicas de Dragonborn (Sevilla, Valencia, Barcelona e Porto), com 5 famílias cada. Cultura, religião e centros religiosos dracônicos ficam ali.
 - Os governantes históricos da Ibéria e suas famílias (cerca de 4.250 personagens) saíram dos arquivos. Os dragões das Ilhas Faroé, de Malta, do Punjab e de Mentese também saíram de lá, e essas terras voltaram aos donos históricos.
 - O centro religioso sunita de Córdoba foi para Kairouan e o católico de Santiago para Touraine. As duas religiões começam com +10 de autoridade moral por 100 anos.
@@ -31,11 +31,12 @@
 - **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Adrianople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
 - Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
 - Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
-- Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder. O ducado de Uppland começa com tecnologia 1/1/1.
+- Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder.
 - As cinco chamas eternas dos dragões saíram do norte e agora ficam nos centros religiosos da Ibéria: Córdoba, Toledo, Barcelona, Lisboa e Santiago. Peregrinação, reacender, destruir, conceder à ordem e apelido seguem os novos lugares.
 - Nova sociedade The Elder Flight, só para dragões e Dragonborn, liderada por Davakonus: impostos, stewardship e poderes de tesouro, medo e fogo (Tribute Flight, Dragon's Dread, Rain of Fire e Elder Host). O nível 4 é só para dragões. A loja The Breath of Fafnir fica para os humanos dracônicos.
 - Corrigido o poder Warrior's Purity da loja dracônica, que nunca funcionava.
 - Tecnologia da Ibéria dracônica reduzida em todas as datas: abaixo da França e pouco acima dos nórdicos.
+- Jotunheim começa com a mesma tecnologia dos outros nórdicos. Uppland baixa um pouco em 769, para 0,8/0,7/0,7, e segue à frente da região.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
