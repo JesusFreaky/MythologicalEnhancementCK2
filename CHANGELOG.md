@@ -50,6 +50,8 @@
 - Eventos limpos da Índia: o ataque da China pelo mar desembarca em Socotra, a peregrinação dármica saiu (decisão, eventos e missão das ordens monásticas), e eventos e conquistas que só valiam lá foram desligados.
 - Budismo volta a ter 5 locais sagrados: Lhasa, Kathmandu e Caxemira juntam-se a Lumbini e Bamiyan.
 
+- Restos sem uso apagados: dinastias Lanka, Rakshasa, Naga e Vetalas, e os textos do Ravana.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
