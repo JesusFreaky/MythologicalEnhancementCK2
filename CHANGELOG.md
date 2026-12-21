@@ -4,6 +4,7 @@
 
 - Kemetic: a religião agora pode ser reformada (faltava a ligação com a versão reformada), o que também libera a Holy War depois da reforma.
 - Textos que faltavam nas religiões Kemetic, Atenist e The Damned (títulos de sacerdotes) e aviso, nas religiões do Mythological ainda não reformadas, do que falta para reformar.
+- Praga zumbi: não surge mais sozinha pelo mundo, e gente viva só vira zumbi em reinos com capital em Necrontyr. Fora de lá, a praga também não converte condados nem levanta revoltas de mortos em terra de vivos. O ritual de lich continua valendo em qualquer lugar.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
