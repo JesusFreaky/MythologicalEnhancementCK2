@@ -262,6 +262,8 @@ character_event = {
 	id = ZOMBIE.5
 	hide_window = yes
 	is_triggered_only = yes
+
+	trigger = { zombie_plague_zone_trigger = yes }
 	
 	immediate = {
 		random_list = {
@@ -325,6 +327,10 @@ province_event = {
 			has_province_modifier = depopulated_3
 		}
 		disease = zombie_plague
+		OR = { # So em Necrontyr ou em terra de morto-vivo
+			region = custom_necrontyr
+			owner = { is_undead = yes }
+		}
 		NAND = {
 			culture_group = undead_culture_group
 			religion = the_damned
@@ -509,6 +515,11 @@ province_event = {
 			has_province_modifier = depopulated_1
 			has_province_modifier = depopulated_2
 			has_province_modifier = depopulated_3
+		}
+		OR = { # A praga sozinha nao levanta mortos em terra de vivos
+			region = custom_necrontyr
+			culture_group = undead_culture_group
+			religion = the_damned
 		}
 		NOT = { owner = { trait = zombie } }
 		NOT = { owner = { any_war = { using_cb = zombie_uprising } } }

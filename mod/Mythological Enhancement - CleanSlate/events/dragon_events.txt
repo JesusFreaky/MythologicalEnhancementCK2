@@ -1034,7 +1034,7 @@ character_event = {
 	}
 	
 	option = {
-		name = "EVTOPTA20039"
+		name = EVTOPTA20039
 		event_target:upset_province = {
 			# Increase revolt risk
 			add_province_modifier = {
@@ -2229,7 +2229,7 @@ character_event = {
 		name = EVTOPTA_DRAGON.35
 		if = {
 			limit = { has_character_flag = destroy_flame_sjaelland }
-			167 = {
+			416 = {
 				#remove_building = tp_eternal_flame
 				save_event_target_as = destroyed_flame
 				wonder = {
@@ -2243,7 +2243,7 @@ character_event = {
 		}
 		else_if = {
 			limit = { has_character_flag = destroy_flame_kent }
-			44 = {
+			392 = {
 				#remove_building = tp_eternal_flame
 				save_event_target_as = destroyed_flame
 				wonder = {
@@ -2257,7 +2257,7 @@ character_event = {
 		}
 		else_if = {
 			limit = { has_character_flag = destroy_flame_plock }
-			756 = {
+			410 = {
 				#remove_building = tp_eternal_flame
 				save_event_target_as = destroyed_flame
 				wonder = {
@@ -2271,7 +2271,7 @@ character_event = {
 		}
 		else_if = {
 			limit = { has_character_flag = destroy_flame_galloway }
-			72 = {
+			387 = {
 				#remove_building = tp_eternal_flame
 				save_event_target_as = destroyed_flame
 				wonder = {
@@ -2285,7 +2285,7 @@ character_event = {
 		}
 		else_if = {
 			limit = { has_character_flag = destroy_flame_uppland }
-			145 = {
+			365 = {
 				#remove_building = tp_eternal_flame
 				save_event_target_as = destroyed_flame
 				wonder = {
@@ -2514,23 +2514,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -2607,31 +2607,31 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
@@ -2783,23 +2783,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -2876,31 +2876,31 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
@@ -3354,23 +3354,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -3447,31 +3447,31 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
@@ -4004,23 +4004,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -4097,31 +4097,31 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
@@ -4495,23 +4495,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -4588,31 +4588,31 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
@@ -4972,23 +4972,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -5065,31 +5065,31 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							NOT = { has_wonder_upgrade = upgrade_dragon_flame }
 						}
 					}
@@ -5845,23 +5845,23 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						NOT = { completely_controls = c_sjaelland }
+						NOT = { completely_controls = c_cordoba }
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						NOT = { completely_controls = c_kent }
+						NOT = { completely_controls = c_lisboa }
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						NOT = { completely_controls = c_plock }
+						NOT = { completely_controls = c_toledo }
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						NOT = { completely_controls = c_galloway }
+						NOT = { completely_controls = c_santiago }
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						NOT = { completely_controls = c_uppland }
+						NOT = { completely_controls = c_barcelona }
 					}
 					AND = {
 						has_character_flag = destroy_flame_random_1
@@ -5938,35 +5938,35 @@ character_event = {
 				OR = {
 					AND = {
 						has_character_flag = destroy_flame_sjaelland
-						167 = {
+						416 = {
 							has_wonder = wonder_eternal_flame
 							has_wonder_upgrade = upgrade_dragon_flame
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_kent
-						44 = {
+						392 = {
 							has_wonder = wonder_eternal_flame
 							has_wonder_upgrade = upgrade_dragon_flame
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_plock
-						756 = {
+						410 = {
 							has_wonder = wonder_eternal_flame
 							has_wonder_upgrade = upgrade_dragon_flame
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_galloway
-						72 = {
+						387 = {
 							has_wonder = wonder_eternal_flame
 							has_wonder_upgrade = upgrade_dragon_flame
 						}
 					}
 					AND = {
 						has_character_flag = destroy_flame_uppland
-						145 = {
+						365 = {
 							has_wonder = wonder_eternal_flame
 							has_wonder_upgrade = upgrade_dragon_flame
 						}
@@ -6387,7 +6387,7 @@ character_event = {
 		name = EVTOPTA_DRAGON.52
 		if = { 
 			limit = { has_character_flag = restore_flame_sjaelland }
-			167 = {
+			416 = {
 				wonder = {
 					destroy_wonder_upgrade = upgrade_dead_flame
 					add_wonder_upgrade = upgrade_dragon_flame
@@ -6399,7 +6399,7 @@ character_event = {
 		}
 		else_if = { 
 			limit = { has_character_flag = restore_flame_kent }
-			44 = {
+			392 = {
 				wonder = {
 					destroy_wonder_upgrade = upgrade_dead_flame
 					add_wonder_upgrade = upgrade_dragon_flame
@@ -6411,7 +6411,7 @@ character_event = {
 		}
 		else_if = { 
 			limit = { has_character_flag = restore_flame_plock }
-			756 = {
+			410 = {
 				wonder = {
 					destroy_wonder_upgrade = upgrade_dead_flame
 					add_wonder_upgrade = upgrade_dragon_flame
@@ -6423,7 +6423,7 @@ character_event = {
 		}
 		else_if = { 
 			limit = { has_character_flag = restore_flame_galloway }
-			72 = {
+			387 = {
 				wonder = {
 					destroy_wonder_upgrade = upgrade_dead_flame
 					add_wonder_upgrade = upgrade_dragon_flame
@@ -6435,7 +6435,7 @@ character_event = {
 		}
 		else_if = { 
 			limit = { has_character_flag = restore_flame_uppland }
-			145 = {
+			365 = {
 				wonder = {
 					destroy_wonder_upgrade = upgrade_dead_flame
 					add_wonder_upgrade = upgrade_dragon_flame
@@ -10139,7 +10139,7 @@ character_event = {
 #		name = EVTOPTA_DRAGON.52
 #		if = { 
 #			limit = { has_character_flag = restore_flame_sjaelland }
-#			c_sjaelland = {
+#			c_cordoba = {
 #				location = {
 #					set_province_flag = relit_eternal_flame
 #					build_holding = { title = b_lejre type = temple holder = ROOT }
@@ -10152,7 +10152,7 @@ character_event = {
 #		}
 #		else_if = { 
 #			limit = { has_character_flag = restore_flame_kent }
-#			c_kent = {
+#			c_lisboa = {
 #				location = {
 #					set_province_flag = relit_eternal_flame
 #					build_holding = { title = b_canterbury type = temple holder = ROOT }
@@ -10165,7 +10165,7 @@ character_event = {
 #		}
 #		else_if = { 
 #			limit = { has_character_flag = restore_flame_plock }
-#			c_plock = {
+#			c_toledo = {
 #				location = {
 #					set_province_flag = relit_eternal_flame
 #					build_holding = { title = b_wyszogrod type = temple holder = ROOT }
@@ -10178,7 +10178,7 @@ character_event = {
 #		}
 #		else_if = { 
 #			limit = { has_character_flag = restore_flame_galloway }
-#			c_galloway = {
+#			c_santiago = {
 #				location = {
 #					set_province_flag = relit_eternal_flame
 #					build_holding = { title = b_whithorn type = temple holder = ROOT }
@@ -10191,7 +10191,7 @@ character_event = {
 #		}
 #		else_if = { 
 #			limit = { has_character_flag = restore_flame_uppland }
-#			c_uppland = {
+#			c_barcelona = {
 #				set_province_flag = relit_eternal_flame
 #				location = { build_holding = { title = b_uppsala type = temple holder = ROOT } }
 #			}

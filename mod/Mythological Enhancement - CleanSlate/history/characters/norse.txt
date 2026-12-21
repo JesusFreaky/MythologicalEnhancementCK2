@@ -1980,9 +1980,7 @@
 	1027.1.2 = {
 		birth = yes
 	}
-	1069.1.2 = {
-		death = yes
-	}
+	1069.1.2 = { death = yes }
 }
 
 102507 = {
@@ -3645,26 +3643,61 @@
 163109 = {
 	name = "Ragnarr" # Lodbrok
 	dynasty = 502
-	father = 194004 # Sigurd Ring
-	mother = 194056 # Alfhild of Alfheim
+	father = 194004 # Sigurd Ring# Alfhild of Alfheim
 	religion = norse_pagan
 	culture = norse
-	martial = 9
+	martial = 11
 	stewardship = 7
 	diplomacy = 5
 	intrigue = 5
 	learning = 3
-	766.6.6 = {
+	add_trait = strong_1 # Powerful
+	add_trait = genius_1 # Prodigy
+	add_trait = brave
+	add_trait = zealous
+
+	752.6.6 = {
 		birth = yes
 		effect = { set_character_flag = is_ragnar_lodbrok }
+	}
+	768.7.1 = { # Campeao da fe nordica: herda o pai aos 16 anos
+		add_trait = brilliant_strategist
+		add_trait = skilled_warrior
+		add_claim = k_sweden
+		add_claim = d_bergslagen
+		add_claim = c_jarnbaraland
+		add_claim = c_varmland
+		add_claim = d_gotland
+		add_claim = c_gotland
+		add_claim = d_halsingland
+		add_claim = c_angermanland
+		add_claim = c_halsingland
+		add_claim = c_medelpad
+		add_claim = d_ostergotland
+		add_claim = c_kinda
+		add_claim = c_ostergotland
+		add_claim = c_vista
+		add_claim = d_smaland
+		add_claim = c_more
+		add_claim = c_tjust
+		add_claim = c_sevede
+		add_claim = c_oland
+		add_claim = d_varend
+		add_claim = c_varend
+		add_claim = c_finnveden
+		add_claim = c_njudung
+		add_claim = d_vastergotland
+		add_claim = c_dal
+		add_claim = c_skara
+		add_claim = c_vastergotland
+	}
+	768.8.1 = {
+		add_spouse = 268909
 	}
 	800.1.1 = {
 		add_trait = wroth
 		add_trait = hunter
-		add_trait = strong
-		add_trait = brave
 		add_trait = viking
-		add_trait = skilled_tactician
 	}
 	818.1.1 = {
 		add_spouse = 6836
@@ -6127,7 +6160,7 @@
 	766.1.1 = {
 		add_spouse = 194056 # Alfhild
 	}
-	800.2.5 = {
+	768.7.1 = {
 		death = yes
 	}
 }
@@ -6853,6 +6886,9 @@
 	mother = 194057
 	750.1.1 = {
 		birth = yes
+	}
+	768.7.1 = {
+		employer = 163109
 	}
 	810.1.1 = {
 		death = yes

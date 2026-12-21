@@ -10615,6 +10615,7 @@ character_event = {
 		OR = {
 			is_devil_worshiper_trigger = yes
 			society_member_of = the_assassins
+			society_member_of = the_crimson_court # Mythological Enhancement
 		}
 
 		has_opinion_modifier = {
@@ -10773,7 +10774,10 @@ character_event = {
 	option = {
 		name = EVTOPTA_MNM_20081
 
-		increase_visibility_effect = yes
+		if = { # Mythological Enhancement: a Crimson Court nao pode ser descoberta
+			limit = { NOT = { society_member_of = the_crimson_court } }
+			increase_visibility_effect = yes
+		}
 
 		event_target:abduction_target = {
 			show_scope_change = no
@@ -10958,6 +10962,8 @@ character_event = {
 				years = 50
 			}
 		}
+
+		crimson_finish_captive_quest_effect = yes # Mythological Enhancement
 	}
 }
 

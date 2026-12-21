@@ -1,0 +1,197 @@
+# The Moonbound: poderes da sociedade dos lobisomens
+# Decisoes com alvo tem ai = no, para nao pesar em partidas longas e no multiplayer
+targeted_decisions = {
+
+	moonbound_howl = {
+		is_in_society = yes
+		ai = no
+
+		from_potential = { society_member_of = the_moonbound }
+
+		potential = {
+			society_member_of = the_moonbound
+			NOT = { character = FROM }
+		}
+
+		allow = {
+			NOT = { has_opinion_modifier = { who = FROM name = moonbound_howl_opinion } }
+			FROM = {
+				prisoner = no
+				society_currency >= 50
+			}
+		}
+
+		effect = {
+			change_society_currency = 50
+			opinion = { who = FROM name = moonbound_howl_opinion years = 10 }
+			FROM = {
+				change_society_currency = -50
+				opinion = { who = ROOT name = moonbound_howl_opinion years = 10 }
+			}
+			if = {
+				limit = { ai = no }
+				character_event = { id = MOONBOUND.10 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	moonbound_trial_of_fangs = {
+		is_in_society = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = the_moonbound
+				rank >= 2
+			}
+		}
+
+		potential = {
+			society_member_of = the_moonbound
+			NOT = { character = FROM }
+			is_adult = yes
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			FROM = {
+				prisoner = no
+				is_incapable = no
+				is_inaccessible_trigger = no
+				society_currency >= 100
+				is_adult = yes
+				custom_tooltip = {
+					text = moonbound_trial_cooldown_tt
+					NOT = { has_character_modifier = moonbound_trial_cooldown }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = moonbound_rival
+			FROM = {
+				change_society_currency = -100
+				add_character_modifier = { name = moonbound_trial_cooldown years = 2 }
+			}
+			if = {
+				limit = { ai = yes }
+				FROM = { character_event = { id = MOONBOUND.11 days = 5 } }
+			}
+			else = {
+				character_event = { id = MOONBOUND.14 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	moonbound_great_hunt = {
+		is_in_society = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = the_moonbound
+				rank >= 4
+			}
+		}
+
+		potential = { moonbound_prey_trigger = yes }
+
+		allow = {
+			prisoner = no
+			FROM = {
+				prisoner = no
+				is_incapable = no
+				is_inaccessible_trigger = no
+				society_currency >= 500
+				custom_tooltip = {
+					text = moonbound_hunt_cooldown_tt
+					NOT = { has_character_modifier = moonbound_hunt_cooldown }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = moonbound_prey
+			FROM = {
+				change_society_currency = -500
+				add_character_modifier = { name = moonbound_hunt_cooldown years = 5 }
+				character_event = { id = MOONBOUND.20 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
+
+decisions = {
+
+	moonbound_call_the_pack = {
+		is_in_society = yes
+		only_playable = yes
+		is_mercenary = yes
+		ai_check_interval = 24
+
+		potential = {
+			society_rank = {
+				society = the_moonbound
+				rank >= 3
+			}
+			is_landed = yes
+		}
+
+		allow = {
+			war = yes
+			prisoner = no
+			society_currency >= 750
+			custom_tooltip = {
+				text = moonbound_pack_cooldown_tt
+				NOT = { has_character_modifier = moonbound_pack_cooldown }
+			}
+		}
+
+		effect = {
+			change_society_currency = -750
+			add_character_modifier = { name = moonbound_pack_cooldown years = 5 }
+			moonbound_spawn_pack_effect = yes
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	moonbound_blood_moon = {
+		is_in_society = yes
+		ai = no
+
+		potential = {
+			society_rank = {
+				society = the_moonbound
+				rank >= 4
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			society_currency >= 500
+			custom_tooltip = {
+				text = moonbound_moon_cooldown_tt
+				NOT = { has_character_modifier = moonbound_moon_cooldown }
+			}
+		}
+
+		effect = {
+			change_society_currency = -500
+			add_character_modifier = { name = moonbound_moon_cooldown years = 10 }
+			add_character_modifier = { name = moonbound_blood_moon_active years = 1 }
+			character_event = { id = MOONBOUND.30 days = 366 tooltip = moonbound_moon_after_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

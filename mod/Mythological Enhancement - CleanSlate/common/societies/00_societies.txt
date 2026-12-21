@@ -71,7 +71,11 @@ hermetics = {
 		level = 1
 		limit = 200
 		startup_limit = 10
-		modifier = { church_opinion = -10 }
+		modifier = {
+			learning = 1
+			tech_growth_modifier = 0.1
+			church_opinion = -5
+		}
 		decisions = { hermetics_write_theory_paper }
 	}
 	society_rank = {
@@ -79,8 +83,9 @@ hermetics = {
 		limit = 100
 		startup_limit = 6
 		modifier = {
-			learning = 1
-			church_opinion = -10
+			learning = 2
+			tech_growth_modifier = 0.2
+			church_opinion = -5
 		}
 		decisions = { hermetics_perform_scrying brew_happiness_potion }
 	}
@@ -89,20 +94,24 @@ hermetics = {
 		limit = 50
 		startup_limit = 4
 		modifier = {
-			learning = 2
-			church_opinion = -10
+			learning = 4
+			tech_growth_modifier = 0.3
+			global_tax_modifier = 0.05
+			church_opinion = -5
 		}
-		decisions = { hermetics_make_horoscope }
+		decisions = { hermetics_transmutation hermetics_make_horoscope }
 	}
 	society_rank = {
 		level = 4
 		limit = 20
 		startup_limit = 2
 		modifier = {
-			learning = 3
-			church_opinion = -10
+			learning = 6
+			tech_growth_modifier = 0.4
+			global_tax_modifier = 0.1
+			church_opinion = -5
 		}
-		decisions = { choose_hermetic_art hermetics_write_magnum_opus }
+		decisions = { hermetics_write_magnum_opus hermetics_forge_invention choose_hermetic_art }
 	}
 	plots = { }
 	ambitions = { }
@@ -110,7 +119,7 @@ hermetics = {
 		name = currency_name_hermetics
 		per_attribute = {
 			name = learning
-			value = 0.5
+			value = 1
 		}
 		has_trait = {
 			value = 2

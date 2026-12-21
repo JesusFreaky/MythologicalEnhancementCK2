@@ -1,0 +1,17 @@
+namespace = KRATOS
+# KRATOS.1 - Em 769, Kratos ja comeca com as Blades of Chaos
+character_event = {
+	id = KRATOS.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268910
+		NOT = { has_artifact = blades_of_chaos }
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		add_artifact = blades_of_chaos
+	}
+}

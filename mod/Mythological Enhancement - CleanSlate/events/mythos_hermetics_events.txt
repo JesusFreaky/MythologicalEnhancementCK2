@@ -1,0 +1,350 @@
+namespace = HERMES
+# Mythological Enhancement: Hermetics rapidos. Os eventos longos do MNM ficam no arquivo original, sem quem os chame
+
+# HERMES.10 - Resultado do Theory Paper
+character_event = {
+	id = HERMES.10
+	title = EVTNAME_HERMES.10
+	desc = {
+		text = EVTDESCA_HERMES.10
+		trigger = { has_character_flag = hermes_paper_1 }
+	}
+	desc = {
+		text = EVTDESCB_HERMES.10
+		trigger = { has_character_flag = hermes_paper_2 }
+	}
+	desc = {
+		text = EVTDESCC_HERMES.10
+		trigger = { has_character_flag = hermes_paper_3 }
+	}
+	desc = {
+		text = EVTDESCD_HERMES.10
+		trigger = { has_character_flag = hermes_paper_4 }
+	}
+	picture = GFX_evt_scientist
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = hermetics
+	}
+
+	immediate = {
+		random_list = {
+			25 = {
+				mult_modifier = { factor = 0.5 learning >= 15 }
+				mult_modifier = { factor = 0.5 learning >= 25 }
+				set_character_flag = hermes_paper_1
+			}
+			40 = { set_character_flag = hermes_paper_2 }
+			25 = {
+				mult_modifier = { factor = 1.5 learning >= 15 }
+				mult_modifier = { factor = 1.5 learning >= 25 }
+				set_character_flag = hermes_paper_3
+			}
+			10 = {
+				mult_modifier = { factor = 2 learning >= 15 }
+				mult_modifier = { factor = 1.5 learning >= 25 }
+				set_character_flag = hermes_paper_4
+			}
+		}
+	}
+	after = {
+		clr_character_flag = hermes_paper_1
+		clr_character_flag = hermes_paper_2
+		clr_character_flag = hermes_paper_3
+		clr_character_flag = hermes_paper_4
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.10
+		trigger = { has_character_flag = hermes_paper_1 }
+		change_society_currency = 50
+	}
+	option = {
+		name = EVTOPTB_HERMES.10
+		trigger = { has_character_flag = hermes_paper_2 }
+		change_society_currency = 100
+		prestige = 50
+	}
+	option = {
+		name = EVTOPTC_HERMES.10
+		trigger = { has_character_flag = hermes_paper_3 }
+		change_society_currency = 200
+		prestige = 100
+	}
+	option = {
+		name = EVTOPTD_HERMES.10
+		trigger = { has_character_flag = hermes_paper_4 }
+		change_society_currency = 300
+		prestige = 200
+		culture_techpoints = 50
+	}
+}
+
+# HERMES.20 - Scrying: escolhe a visao
+character_event = {
+	id = HERMES.20
+	title = EVTNAME_HERMES.20
+	desc = EVTDESC_HERMES.20
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = hermetics
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.20
+		add_character_modifier = { name = hermes_vision_war years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTB_HERMES.20
+		add_character_modifier = { name = hermes_vision_family years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTC_HERMES.20
+		add_character_modifier = { name = hermes_vision_power years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# HERMES.30 - Horoscope: +3 num atributo do filho
+character_event = {
+	id = HERMES.30
+	title = EVTNAME_HERMES.30
+	desc = EVTDESC_HERMES.30
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_normal_frame_religion
+	portrait = event_target:horoscope_child
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = hermetics
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.30
+		event_target:horoscope_child = { change_martial = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTB_HERMES.30
+		event_target:horoscope_child = { change_diplomacy = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTC_HERMES.30
+		event_target:horoscope_child = { change_stewardship = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTD_HERMES.30
+		event_target:horoscope_child = { change_intrigue = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTE_HERMES.30
+		event_target:horoscope_child = { change_learning = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# HERMES.50 - Forge Invention
+character_event = {
+	id = HERMES.50
+	title = EVTNAME_HERMES.50
+	desc = EVTDESC_HERMES.50
+	picture = GFX_evt_experiment
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = hermetics
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.50
+		trigger = { NOT = { has_artifact = hermetic_handgun } }
+		add_artifact = hermetic_handgun
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTB_HERMES.50
+		trigger = { NOT = { has_artifact = hermetic_compass } }
+		add_artifact = hermetic_compass
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTC_HERMES.50
+		trigger = { NOT = { has_artifact = hermetic_cypher_machine } }
+		add_artifact = hermetic_cypher_machine
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTD_HERMES.50
+		trigger = { NOT = { has_artifact = hermetic_plate_armor } }
+		add_artifact = hermetic_plate_armor
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTE_HERMES.50
+		trigger = { NOT = { has_artifact = hermetic_glasses } }
+		add_artifact = hermetic_glasses
+		ai_chance = { factor = 1 }
+	}
+}
+
+# HERMES.60 - Magnum Opus: escolhe o tema, o livro chega em um ano
+character_event = {
+	id = HERMES.60
+	title = EVTNAME_HERMES.60
+	desc = EVTDESC_HERMES.60
+	picture = GFX_evt_scientist
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = hermetics
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.60
+		trigger = { NOR = { has_artifact = magnum_opus_theurgy_ritual_1 has_artifact = magnum_opus_theurgy_ritual_2 has_artifact = magnum_opus_theurgy_ritual_3 has_artifact = magnum_opus_theurgy_ritual_4 } }
+		add_character_modifier = { name = writing_magnum_opus years = 2 }
+		character_event = { id = MNM.1604 months = 12 tooltip = hermes_opus_wait_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTB_HERMES.60
+		trigger = { NOR = { has_artifact = magnum_opus_theurgy_contemplation_1 has_artifact = magnum_opus_theurgy_contemplation_2 has_artifact = magnum_opus_theurgy_contemplation_3 has_artifact = magnum_opus_theurgy_contemplation_4 } }
+		add_character_modifier = { name = writing_magnum_opus years = 2 }
+		character_event = { id = MNM.1605 months = 12 tooltip = hermes_opus_wait_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTC_HERMES.60
+		trigger = { NOR = { has_artifact = magnum_opus_astrology_stars_1 has_artifact = magnum_opus_astrology_stars_2 has_artifact = magnum_opus_astrology_stars_3 has_artifact = magnum_opus_astrology_stars_4 } }
+		add_character_modifier = { name = writing_magnum_opus years = 2 }
+		character_event = { id = MNM.1606 months = 12 tooltip = hermes_opus_wait_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTD_HERMES.60
+		trigger = { NOR = { has_artifact = magnum_opus_astrology_planets_1 has_artifact = magnum_opus_astrology_planets_2 has_artifact = magnum_opus_astrology_planets_3 has_artifact = magnum_opus_astrology_planets_4 } }
+		add_character_modifier = { name = writing_magnum_opus years = 2 }
+		character_event = { id = MNM.1607 months = 12 tooltip = hermes_opus_wait_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTE_HERMES.60
+		trigger = { NOR = { has_artifact = magnum_opus_alchemy_panacea_1 has_artifact = magnum_opus_alchemy_panacea_2 has_artifact = magnum_opus_alchemy_panacea_3 has_artifact = magnum_opus_alchemy_panacea_4 } }
+		add_character_modifier = { name = writing_magnum_opus years = 2 }
+		character_event = { id = MNM.1608 months = 12 tooltip = hermes_opus_wait_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTF_HERMES.60
+		trigger = { NOR = { has_artifact = magnum_opus_alchemy_transmutation_1 has_artifact = magnum_opus_alchemy_transmutation_2 has_artifact = magnum_opus_alchemy_transmutation_3 has_artifact = magnum_opus_alchemy_transmutation_4 } }
+		add_character_modifier = { name = writing_magnum_opus years = 2 }
+		character_event = { id = MNM.1609 months = 12 tooltip = hermes_opus_wait_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# HERMES.70 - Laboratorio: uma escolha, pronto em 180 dias
+character_event = {
+	id = HERMES.70
+	title = EVTNAME_HERMES.70
+	desc = EVTDESC_HERMES.70
+	picture = GFX_evt_experiment
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = hermetics
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.70
+		trigger = { wealth >= 50 }
+		wealth = -50
+		set_character_flag = hermes_lab_cheap
+		character_event = { id = HERMES.71 days = 180 tooltip = hermes_lab_cheap_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = EVTOPTB_HERMES.70
+		trigger = { wealth >= 150 }
+		wealth = -150
+		set_character_flag = hermes_lab_good
+		character_event = { id = HERMES.71 days = 180 tooltip = hermes_lab_good_tt }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = EVTOPTC_HERMES.70
+		trigger = { wealth >= 300 }
+		wealth = -300
+		set_character_flag = hermes_lab_best
+		character_event = { id = HERMES.71 days = 180 tooltip = hermes_lab_best_tt }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = EVTOPTD_HERMES.70
+		clr_character_flag = building_laboratory
+		ai_chance = { factor = 0 }
+	}
+}
+
+# HERMES.71 - Laboratorio pronto
+character_event = {
+	id = HERMES.71
+	title = EVTNAME_HERMES.71
+	desc = EVTDESC_HERMES.71
+	picture = GFX_evt_experiment
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = building_laboratory
+	}
+
+	immediate = {
+		clr_character_flag = building_laboratory
+		set_character_flag = built_laboratory
+	}
+	after = {
+		clr_character_flag = hermes_lab_cheap
+		clr_character_flag = hermes_lab_good
+		clr_character_flag = hermes_lab_best
+	}
+
+	option = {
+		name = EVTOPTA_HERMES.71
+		trigger = { has_character_flag = hermes_lab_cheap }
+		add_character_modifier = { name = cheap_laboratory duration = -1 }
+		hidden_effect = { character_event = { id = MNM.1122 } }
+	}
+	option = {
+		name = EVTOPTB_HERMES.71
+		trigger = { has_character_flag = hermes_lab_good }
+		add_character_modifier = { name = good_laboratory duration = -1 }
+		hidden_effect = { character_event = { id = MNM.1122 } }
+	}
+	option = {
+		name = EVTOPTC_HERMES.71
+		trigger = { has_character_flag = hermes_lab_best }
+		add_character_modifier = { name = best_laboratory duration = -1 }
+		hidden_effect = { character_event = { id = MNM.1122 } }
+	}
+}

@@ -1,0 +1,21 @@
+# The Elder Flight
+elder_flight_race_trigger = {
+	OR = {
+		trait = dragon
+		trait = dragonborn
+	}
+}
+
+# Dragoes e Dragonborn tem sociedade propria: a loja draconica fica para os humanos
+elder_flight_not_human_trigger = {
+	has_dlc = "Mystics"
+	elder_flight_race_trigger = yes
+}
+
+# Alvo de Tribute Flight e Dragon's Dread: so governantes da IA, nunca jogadores
+flight_target_trigger = {
+	ai = yes
+	is_landed = yes
+	higher_real_tier_than = BARON
+	NOT = { society_member_of = the_elder_flight }
+}

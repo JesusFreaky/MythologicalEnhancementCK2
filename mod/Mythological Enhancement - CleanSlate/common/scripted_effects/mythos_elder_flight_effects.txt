@@ -1,0 +1,73 @@
+# The Elder Flight
+flight_finish_tribute_quest_effect = {
+	if = {
+		limit = { has_quest = quest_flight_tribute }
+		clr_quest = quest_flight_tribute
+		change_society_currency = 250
+		prestige = 100
+		hidden_tooltip = {
+			add_character_modifier = {
+				name = quest_cooldown_timer
+				days = 1000
+				hidden = yes
+			}
+		}
+	}
+}
+
+flight_finish_dread_quest_effect = {
+	if = {
+		limit = { has_quest = quest_flight_dread }
+		clr_quest = quest_flight_dread
+		change_society_currency = 250
+		prestige = 100
+		hidden_tooltip = {
+			add_character_modifier = {
+				name = quest_cooldown_timer
+				days = 1000
+				hidden = yes
+			}
+		}
+	}
+}
+
+# Tropas da Elder Flight, maiores com 10 membros ou mais. ROOT = dono
+flight_spawn_host_effect = {
+	capital_scope = {
+		ROOT = {
+			if = {
+				limit = { society = { num_of_society_members >= 10 } }
+				spawn_unit = {
+					owner = ROOT
+					home = PREV
+					province = PREV
+					disband_on_peace = yes
+					cannot_inherit = yes
+					maintenance_multiplier = 0.25
+					attrition = 1.0
+					troops = {
+						dragon_cavalry = { 50 50 }
+						heavy_infantry = { 1500 1500 }
+						archers = { 800 800 }
+					}
+				}
+			}
+			else = {
+				spawn_unit = {
+					owner = ROOT
+					home = PREV
+					province = PREV
+					disband_on_peace = yes
+					cannot_inherit = yes
+					maintenance_multiplier = 0.25
+					attrition = 1.0
+					troops = {
+						dragon_cavalry = { 25 25 }
+						heavy_infantry = { 900 900 }
+						archers = { 500 500 }
+					}
+				}
+			}
+		}
+	}
+}

@@ -1963,12 +1963,14 @@ giant_hrimthursar = { # Frost Giant
 	opposites = {
 		giant_eldjotnar
 		giant_bergrisar
+		giant_desert
 	}
 	potential = { trait = mythos_giant }
-	
+	ruler_designer_cost = 0
+
 	frost_giants_defensive = 0.05
 	fire_giants_morale = -0.05
-	
+
 	command_modifier = {
 		defence = 0.2
 		morale_defence = 0.1
@@ -1983,12 +1985,14 @@ giant_eldjotnar = { # Fire Giant
 	opposites = {
 		giant_hrimthursar
 		giant_bergrisar
+		giant_desert
 	}
 	potential = { trait = mythos_giant }
-	
+	ruler_designer_cost = 0
+
 	fire_giants_offensive = 0.05
 	frost_giants_morale = -0.05
-	
+
 	command_modifier = {
 		damage = 0.2
 		morale_offence = 0.1
@@ -1996,20 +2000,38 @@ giant_eldjotnar = { # Fire Giant
 		morale_defence = -0.1
 	}
 }
-giant_bergrisar = { # Hill Giant
+giant_bergrisar = { # Forest Giant (era Hill Giant)
 	opposites = {
 		giant_hrimthursar
 		giant_eldjotnar
+		giant_desert
 	}
 	potential = { trait = mythos_giant }
-	
+	ruler_designer_cost = 0
+
 	combat_rating = 15
 	martial = 1
 	days_of_supply = 30
-	
+
 	command_modifier = {
-		terrain = hills
-		terrain = mountain
+		terrain = forest
+	}
+}
+giant_desert = { # Desert Giant
+	opposites = {
+		giant_hrimthursar
+		giant_eldjotnar
+		giant_bergrisar
+	}
+	potential = { trait = mythos_giant }
+	ruler_designer_cost = 0
+
+	health = 0.5
+
+	command_modifier = {
+		terrain = desert
+		speed = 0.2
+		winter_combat = -0.2
 	}
 }
 banker = {

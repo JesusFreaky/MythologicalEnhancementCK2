@@ -1215,20 +1215,12 @@ targetted_decisions = {
 		only_playable = yes
 		
 		from_potential = {
-			OR = {
-				trait = necromancer
-				trait = vampire
-			}
+			trait = necromancer # Vampiros nao controlam mais (Arthur, 2026-12-21)
 			prisoner = no
 			is_incapable = no
 		}
 		potential = {
-			is_undead = yes
-			NOT = { trait = lich } # Lich tem vontade propria
-			OR = {
-				FROM = { trait = necromancer }
-				NOT = { trait = zombie }
-			}
+			trait = zombie # So zumbis: vampiros, mumias e liches tem vontade propria
 			OR = {
 				at_location = FROM
 				de_facto_liege = FROM
@@ -1252,174 +1244,7 @@ targetted_decisions = {
 		}
 		effect = {
 			FROM = { piety = -150 }
-			if = {
-				limit = { trait = zombie }
-				# Always succeeds, better bonus
-				character_event = { id = ZOMBIE.29 }
-			}
-			else = {
-				# Battle of wills
-				random_list = {
-					10 = {
-						modifier = {
-							factor = 1.5
-							FROM = { learning = 5 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { learning = 10 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { learning = 15 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { learning = 20 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { learning = 25 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { learning = 30 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { intrigue = 5 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { intrigue = 10 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { intrigue = 15 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { intrigue = 20 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { intrigue = 25 }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = { intrigue = 30 }
-						}
-						modifier = {
-							factor = 2
-							FROM = { trait = genius }
-						}
-						modifier = {
-							factor = 1.5
-							FROM = {
-								OR = {
-									trait = quick
-									trait = shrewd
-								}
-							}
-						}
-						modifier = {
-							factor = 0.75
-							FROM = {
-								OR = {
-									trait = slow
-									trait = dull
-								}
-							}
-						}
-						modifier = {
-							factor = 0.5
-							FROM = { trait = inbred }
-						}
-						modifier = {
-							factor = 0.2
-							FROM = { trait = imbecile }
-						}
-						character_event = { id = ZOMBIE.31 }
-					}
-					1 = {
-						modifier = {
-							factor = 1.5
-							learning = 5
-						}
-						modifier = {
-							factor = 1.5
-							learning = 10
-						}
-						modifier = {
-							factor = 1.5
-							learning = 15
-						}
-						modifier = {
-							factor = 1.5
-							learning = 20
-						}
-						modifier = {
-							factor = 1.5
-							learning = 25
-						}
-						modifier = {
-							factor = 1.5
-							learning = 30
-						}
-						modifier = {
-							factor = 1.5
-							intrigue = 5
-						}
-						modifier = {
-							factor = 1.5
-							intrigue = 10
-						}
-						modifier = {
-							factor = 1.5
-							intrigue = 15
-						}
-						modifier = {
-							factor = 1.5
-							intrigue = 20
-						}
-						modifier = {
-							factor = 1.5
-							intrigue = 25
-						}
-						modifier = {
-							factor = 1.5
-							intrigue = 30
-						}
-						modifier = {
-							factor = 2
-							trait = genius
-						}
-						modifier = {
-							factor = 1.5
-							OR = {
-								trait = quick
-								trait = shrewd
-							}
-						}
-						modifier = {
-							factor = 0.75
-							OR = {
-								trait = slow
-								trait = dull
-							}
-						}
-						modifier = {
-							factor = 0.5
-							trait = inbred
-						}
-						modifier = {
-							factor = 0.2
-							trait = imbecile
-						}
-						FROM = { character_event = { id = ZOMBIE.33 } }
-					}
-				}
-			}
+			character_event = { id = ZOMBIE.29 }
 			FROM = {
 				add_character_modifier = {
 					name = cast_spell

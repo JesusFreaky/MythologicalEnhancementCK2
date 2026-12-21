@@ -1,0 +1,145 @@
+# The Moonbound - sociedade secreta dos lobisomens
+# So aparece e so aceita quem tem o traco werewolf. Entrada: eventos MOONBOUND
+the_moonbound = {
+	primary_attribute = martial
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	society_rank_up_decision = request_to_rank_up_within_society
+	sound = secret_cults_interface
+	society_ranks_gfx = warriors_ranks
+	is_secret = yes
+	criminal = no
+	is_religious = no
+	devil_worshipper = no
+	society_influence = no
+	indestructible = yes
+
+	active = {
+		has_dlc = "Mystics"
+	}
+
+	show_society = {
+		trait = werewolf
+	}
+
+	can_join_society = {
+		trait = werewolf
+		is_adult = yes
+		hidden_trigger = {
+			NOT = { has_character_flag = society_join_block }
+		}
+		trigger_if = {
+			limit = { ai = yes }
+			NOT = {
+				is_society_rank_full = {
+					society = the_moonbound
+					rank = 1
+				}
+			}
+		}
+	}
+
+	potential = { # Quem deixa de ser lobisomem sai
+		trait = werewolf
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 20
+		modifier = {
+			is_visible = { trait = werewolf }
+			combat_rating = 5
+		}
+		decisions = { moonbound_howl }
+	}
+	society_rank = {
+		level = 2
+		limit = 30
+		startup_limit = 0
+		modifier = {
+			is_visible = { trait = werewolf }
+			combat_rating = 10
+			martial = 1
+		}
+		decisions = { moonbound_trial_of_fangs }
+	}
+	society_rank = {
+		level = 3
+		limit = 12
+		startup_limit = 0
+		modifier = {
+			is_visible = { trait = werewolf }
+			combat_rating = 15
+			martial = 2
+			monthly_character_prestige = 0.5
+		}
+		decisions = { moonbound_call_the_pack }
+	}
+	society_rank = {
+		level = 4
+		limit = 3
+		startup_limit = 0
+		modifier = {
+			is_visible = { trait = werewolf }
+			combat_rating = 20
+			martial = 3
+			monthly_character_prestige = 1
+		}
+		decisions = { moonbound_great_hunt moonbound_blood_moon }
+	}
+
+	monthly_currency_gain = {
+		name = currency_name_the_moonbound
+		per_attribute = {
+			name = martial
+			value = 0.4
+		}
+		has_trait = {
+			trait = berserker
+			value = 3
+		}
+		has_trait = {
+			trait = duelist
+			value = 3
+		}
+		has_trait = {
+			trait = hunter
+			value = 2
+		}
+		has_trait = {
+			trait = brave
+			value = 1
+		}
+		has_trait = {
+			trait = wroth
+			value = 1
+		}
+		has_trait = {
+			trait = ambitious
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 5
+		}
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		mult_modifier = {
+			factor = 3
+			is_landed = yes
+		}
+	}
+
+	startup_populate = {
+		trigger = {
+			trait = werewolf
+			is_adult = yes
+			is_in_society = no
+		}
+	}
+}

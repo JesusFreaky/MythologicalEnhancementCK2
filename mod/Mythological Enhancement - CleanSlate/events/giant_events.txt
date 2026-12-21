@@ -1257,3 +1257,57 @@ character_event = {
 		}
 	}
 }
+
+# GIANT.20 - O jogador escolhe o tipo de gigante (decisao choose_giant_kind)
+character_event = {
+	id = GIANT.20
+	title = EVTNAME_GIANT.20
+	desc = EVTDESC_GIANT.20
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = mythos_giant
+		NOT = { has_character_flag = giant_kind_chosen }
+	}
+
+	option = {
+		name = EVTOPTA_GIANT.20
+		set_character_flag = giant_kind_chosen
+		remove_trait = giant_eldjotnar
+		remove_trait = giant_bergrisar
+		remove_trait = giant_desert
+		add_trait = giant_hrimthursar
+	}
+
+	option = {
+		name = EVTOPTB_GIANT.20
+		set_character_flag = giant_kind_chosen
+		remove_trait = giant_hrimthursar
+		remove_trait = giant_bergrisar
+		remove_trait = giant_desert
+		add_trait = giant_eldjotnar
+	}
+
+	option = {
+		name = EVTOPTC_GIANT.20
+		set_character_flag = giant_kind_chosen
+		remove_trait = giant_hrimthursar
+		remove_trait = giant_eldjotnar
+		remove_trait = giant_desert
+		add_trait = giant_bergrisar
+	}
+
+	option = {
+		name = EVTOPTD_GIANT.20
+		set_character_flag = giant_kind_chosen
+		remove_trait = giant_hrimthursar
+		remove_trait = giant_eldjotnar
+		remove_trait = giant_bergrisar
+		add_trait = giant_desert
+	}
+
+	option = { name = EVTOPTE_GIANT.20 }
+}

@@ -1,0 +1,23 @@
+# The Crimson Court
+# Alvo de incursao ou cacada: so governantes da IA, nunca jogadores
+crimson_raid_target_trigger = {
+	ai = yes
+	is_landed = yes
+	higher_real_tier_than = BARON
+	NOT = { society_member_of = the_crimson_court }
+}
+
+# Cativo possivel: nunca parente direto de jogador
+crimson_captive_trigger = {
+	ai = yes
+	is_adult = yes
+	is_ruler = no
+	prisoner = no
+	NOR = {
+		society_member_of = the_crimson_court
+		trait = vampire
+		father = { ai = no }
+		mother = { ai = no }
+		spouse = { ai = no }
+	}
+}

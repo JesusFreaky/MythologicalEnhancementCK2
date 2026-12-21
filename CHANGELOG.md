@@ -1,5 +1,80 @@
 # Changelog
 
+## Em develop
+
+## Raças, Ibéria, Carlos Magno e corte em 1066 (21/12/2026)
+
+- Kemetic: a religião agora pode ser reformada (faltava a ligação com a versão reformada), o que também libera a Holy War depois da reforma.
+- Textos que faltavam nas religiões Kemetic, Atenist e The Damned (títulos de sacerdotes) e aviso, nas religiões do Mythological ainda não reformadas, do que falta para reformar.
+- Praga zumbi: não surge mais sozinha pelo mundo, e gente viva só vira zumbi em reinos com capital em Necrontyr. Fora de lá, a praga também não converte condados nem levanta revoltas de mortos em terra de vivos. O ritual de lich continua valendo em qualquer lugar.
+- Gilgamesh começa só com Inspiring Leader e Mountain Expert como traços de comandante, sem Battlefield Terrain Master, Flanker ou outros sorteados.
+- Ramesses começa com duas educações: Brilliant Strategist e Fortune Builder (stewardship nível 3), e também com Sagacious e Exalted.
+- Reino de Gilgamesh (Gurgan, Tabaristan, Alamut, Daylam, Gilan, Dihistan e Kyzyl-Su): começa com a mesma tecnologia de Baghdad.
+- Nova sociedade secreta The Crimson Court, que só vampiros veem e só vampiros integram: quatro níveis, moeda Blood, Vlad como líder, convite para quem vira vampiro e rapto de personagens da IA abaixo de duque. Vampiros não entram mais nas guildas de guerreiros.
+- Oito vampiros pelo mundo em todas as datas, fortes, mas bem abaixo do Vlad, ambiciosos e com idade de nível 3 a 5: Abhartach (conde de Breifne, Irlanda), Guaxa (Astúrias), Striga (Benevento), Nachzehrer (Bamberg), Glámr (Uppland), Lamia (Tessalônica), Upir (Novgorod) e Ubyr (Itil). Os de idade 4 e 5 têm educação máxima, os de idade 5 têm uma segunda educação nível 2, os de martial são Powerful e os de diplomacy e intrigue são Charming. Striga e Upir são Arcane Master. Enquanto forem da IA, não transformam ninguém em vampiro.
+- Crimson Court, etapa 2: Share Blood e Summon Kin para os vampiros terem contato, Crimson Raid (incursão sem guerra), Night Hunt em grupo com convite aos outros jogadores da Corte, Crimson Invasion (guerra por um ducado vizinho com tropas da Corte), Host of the Night, duas missões e três eventos próprios. Incursões e caçadas nunca têm jogadores como alvo.
+- Retinue vampiro: contratar custa 250 (era 100) e a manutenção é 2,5 vezes maior. Control Undead: vampiros não têm mais essa ação, e ela só funciona em zumbis; saiu o +30 permanente de opinião.
+- Lycans, etapa 1 (769 a 1081): os duques da Lituânia (7 ducados) e de Vladimir (5; Rostov segue russo em 1066 e 1081) são lobisomens revelados, com Brilliant Strategist, Powerful, Brave, Wroth e claims entre si dentro do mesmo reino. Governo novo, Pack Rule, ligado à cultura lobisomem e sem reforma para feudal ou república. Retinue lycan: contratar 300 (era 100) e manutenção 2,4 vezes maior.
+- Todos os lobisomens e vampiros do histórico começam com nível de guerreiro: lobisomens com Trained Fighter (nível 2, +20 de combate), vampiros com Skilled Fighter (nível 3, +40) e Vlad com Formidable Fighter (nível 4, +60).
+- The Moonbound, sociedade secreta só para lobisomens: +5, +10, +15 e +20 de combate por nível, Howl, Trial of Fangs (duelo sem morte), Call the Pack (tropas lycans), Great Hunt contra vampiros da IA e Blood Moon (+40 de combate por um ano). Cada vampiro morto em duelo ou caçada dá Vampire Slayer (+10 de combate, até +50). Todo lobisomem revelado ganha +25 no duelo contra vampiro revelado. Lobisomens não entram mais nas guildas de guerreiros.
+- Decisões Werewolf Dossier e Vampire Dossier, só para jogadores dessas raças: guia em 6 páginas com bônus, sociedades, poderes, duelos, inimigos e governo. São grátis e não mudam nada na partida.
+- Lobisomens pelo mundo: 8 linhagens secretas (Noruega, Irlanda, França, Saxônia, Grécia, Sérvia, Armênia e estepe), sem terra e em cortes, com um lobisomem vivo de cada uma em todas as datas de 769 a 1081. São 32 personagens com educação máxima em martial.
+- Os 5 centros religiosos dos mortos-vivos (The Damned) agora ficam dentro de Necrontyr; antes ficavam no Cairo, em Constantinopla, em Bagdá, em Roma e na Hispânia.
+- Lapland virou **Jotunheim**, o reino dos gigantes, em todas as datas: 8 condados independentes com cultura Jotunn e religião Jotnar, cada um com um governante gigante, um herdeiro e claims sobre os outros. Os 5 centros religiosos Jotnar, que não existiam, ficam ali.
+- Os dragões de Kola e as casas de mercadores dragões ligadas a eles saíram de todas as datas. Os dragões das Ilhas Faroé e os outros continuam.
+- Tipos de gigante: Frost, Fire, Forest (era Hill) e Desert (novo). Todo gigante recebe um tipo sorteado, com mais chance de herdar o dos pais, e o jogador pode escolher o seu uma vez pela decisão Choose My Giant Kind.
+- Jotunheim: cada condado tem a capital e mais 2 espaços para construir. Os governantes são gigantes muito antigos, Powerful e Skilled Tactician. Gigantes de cultura Jotunn só entram em sociedades marciais se forem reis ou imperadores.
+- **Ibéria dracônica**, em todas as datas: 15 ducados com um lorde dragão imortal cada, de até 4 condados, e 4 repúblicas de Dragonborn (Sevilla, Valencia, Barcelona e Porto), com 5 famílias cada. Cultura, religião e centros religiosos dracônicos ficam ali.
+- Os governantes históricos da Ibéria e suas famílias (cerca de 4.250 personagens) saíram dos arquivos. Os dragões das Ilhas Faroé, de Malta, do Punjab e de Mentese também saíram de lá, e essas terras voltaram aos donos históricos.
+- O centro religioso sunita de Córdoba foi para Kairouan e o católico de Santiago para Touraine. As duas religiões começam com +10 de autoridade moral por 100 anos.
+- A França controlada pela IA começa em trégua com os dragões da Ibéria, renovada durante a campanha.
+- Ferragut foi para a corte de Fez, e os vampiros Guaxa e Arnald para a corte de Toulouse.
+- Dragões da Ibéria na tela inicial: Davakonus, Tarasque, Cuélebre e Herensuge em 769, 867, 936 e 1066, e Apalala, Lindwyr e Rugarth em datas próprias. Todos esses, menos Davakonus, ficaram mais fortes.
+- **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Adrianople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
+- Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
+- Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
+- Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder.
+- As cinco chamas eternas dos dragões saíram do norte e agora ficam nos centros religiosos da Ibéria: Córdoba, Toledo, Barcelona, Lisboa e Santiago. Peregrinação, reacender, destruir, conceder à ordem e apelido seguem os novos lugares.
+- Nova sociedade The Elder Flight, só para dragões e Dragonborn, liderada por Davakonus: impostos, stewardship e poderes de tesouro, medo e fogo (Tribute Flight, Dragon's Dread, Rain of Fire e Elder Host). O nível 4 é só para dragões. A loja The Breath of Fafnir fica para os humanos dracônicos.
+- Corrigido o poder Warrior's Purity da loja dracônica, que nunca funcionava.
+- Tecnologia da Ibéria dracônica reduzida em todas as datas: abaixo da França e pouco acima dos nórdicos.
+- Jotunheim começa com a mesma tecnologia dos outros nórdicos. Uppland baixa um pouco em 769, para 0,8/0,7/0,7, e segue à frente da região.
+- Hellas em 769: o ducado inteiro (Atheniai, Thebes, Thessalia e Demetrias) é do Kratos, duque Hellenic, Powerful, Blood of the Gods e Brilliant Strategist, viúvo e Kinslayer. Tem a bloodline Ghost of Sparta (vantagem em duelo contra Gods e Demigods) e as Blades of Chaos (+50 de combate). População toda Hellenic.
+- Kratos e Ragnarr começam com o conselho completo, cada conselheiro com a educação máxima do cargo.
+- Hermetics refeitos: tecnologia, learning e impostos crescem a cada nível, a moeda por learning dobrou e a penalidade da igreja caiu para -5. Theory Paper a cada 2 anos, Scrying e Horoscope com escolha e efeito na hora, Transmutation (moeda em ouro), Forge Invention (um dos 5 inventos) e Magnum Opus a cada 10 anos, com livros em dobro.
+- Hermetics: laboratório em uma escolha (+1, +3 ou +5 de learning), decisão para pedir missão uma vez por ano. Saíram a missão de invadir laboratório, a de observar o céu, o Gathering of the Minds e os convites para ver estrelas.
+- Alquimia: o bônus de ouro dos Hermetics agora funciona.
+- Limpeza: 146 eventos antigos dos Hermetics que não eram mais usados foram apagados, com os textos deles.
+- Datas iniciais: ficam 769, 867, 936 e 1066 (15 de setembro, antes de Stamford Bridge). Saíram as sete depois dela, e o calendário acaba nessa data. A campanha continua indo até 1453.
+- History depois de 15/09/1066 apagado: 16.785 personagens e as mudanças de títulos, províncias, guerras e tecnologia. Mongóis, astecas, peste e os outros eventos não foram mexidos.
+- Índia fora do jogo: os 229 condados viraram terra inacessível, e saíram os títulos e 1.579 personagens ligados só a ela. Himalaia, Tibete, Cabul e o litoral persa continuam.
+- Rota da Seda redesenhada: por terra vai de Khotan a Cabul e Merv; por mar, da China direto ao Mar da Arábia, Hormuz e Alexandria. As companhias mercenárias da Índia ganharam sede fora dela.
+- Eventos limpos da Índia: o ataque da China pelo mar desembarca em Socotra, a peregrinação dármica saiu (decisão, eventos e missão das ordens monásticas), e eventos e conquistas que só valiam lá foram desligados.
+- Budismo volta a ter 5 locais sagrados: Lhasa, Kathmandu e Caxemira juntam-se a Lumbini e Bamiyan.
+
+- Restos sem uso apagados: dinastias Lanka, Rakshasa, Naga e Vetalas, e os textos do Ravana.
+
+- Bloodlines do Forge Bloodline (38) reforçadas e sem penalidades: guerra com Martial +1 e combate +10; assassinato com Intrigue +1 e trama ou prisão +20 a 25%; paz com Diplomacy +1, vassalos +10 e revolta −5%; construtores com +15% de imposto e obras 20 a 30% mais baratas e rápidas; fé com piedade +0,5; família, tecnologia, benevolente e implacável também mais fortes. Bônus de comando continuam pequenos (5 a 15%).
+
+- Textos, etapa 1: corrigidos textos vazios, chaves sem texto e erros de chave nas bloodlines do Mythos; os nomes gregos dos deuses, títulos helênicos, descrições de traços e textos de morte do Mythos voltam a aparecer (o CleanSlate os encobria); saiu a cadeia VIET 9045 a 9052, que nunca teve texto.
+- Governos dracônicos e a Horda dos Mortos com descrições novas, curtas e com cores; o governo dos dragões do Oriente ganhou nome e descrição (Longdragon Rule).
+
+- Textos, etapa 2: decisões de poções, feitiços em prisioneiros, dragões, ícones, banco e sociedades de cavalaria explicam requisito, custo e efeito; traços de criança doente e líderes de cavalaria explicados.
+
+- Textos, etapa 3: nas cadeias de magia, vampiros, lobisomens e peregrinação dracônica, as opções com efeito escondido importante agora avisam (segredo revelado, presságio ou poção aleatória, sociedade secreta exposta, perda de controle do lobisomem).
+
+- Lycans: os 12 ducados dos duques lobisomens agora são inteiros de cultura lycan, e não só o condado da capital.
+
+- Tabaristan: Gilgamesh começa como vassalo dos Abássidas em 769, e a trégua inicial com o califa foi apagada.
+
+- Traços: Brave, Charitable e Greedy com texto mais curto; Virtue ou Vice continua no fim da descrição, conforme a religião. Texto do traço God mais claro.
+
+- Carlos Magno: começa com Prodigy, Powerful, Formidable Fighter e Zealous, e já nasce com a bloodline Carolíngia, agora mais forte (+2 Martial, +1 Diplomacy, +15 de combate, opinião de vassalos e católicos, prestígio e menos revolta). Himiltrude é a esposa, com Powerful e Midas Touched, e é mãe de todos os filhos dele. Os bastardos viraram os gêmeos Pepin e Karloman, legítimos, com Prodigy e Powerful.
+
+- Carlos Magno x Carloman: em 769 os irmãos começam com trégua de 3 anos, e o Carloman da IA morre em 4/12/771, como na história. As terras dele passam para Carlos Magno.
+
+- França e Lotaríngia em 769: um duque por ducado (até 4 condados; acima disso, um conde sob ele) e cada ducado inteiro em um reino só. Carlos Magno fica só com o ducado de Paris, e o Carloman com a Champagne. A Bretanha começa unida, como ducado vassalo do Carlos. 27 nobres que ficaram sem terra saíram do jogo em 769. Carlos ganha um conselho de especialistas (20 na área e educação máxima), e Gerold é o novo duque de Gelre. As outras datas não mudam.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.

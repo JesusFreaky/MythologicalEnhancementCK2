@@ -1,0 +1,64 @@
+namespace = CHARLEMAGNE
+# Mythological Enhancement: Carlos Magno vence o irmao Carloman
+
+# CHARLEMAGNE.1 - No inicio, tregua entre os irmaos e morte marcada do Carloman (IA) em 4/12/771, como na historia
+character_event = {
+	id = CHARLEMAGNE.1
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_carloman
+
+	trigger = {
+		ai = yes
+		NOT = { year = 772 }
+		is_save_game = no
+		c_6392 = { is_alive = yes }
+	}
+
+	immediate = {
+		c_6392 = {
+			set_truce = { who = ROOT years = 3 }
+			ROOT = { set_truce = { who = PREV years = 3 } }
+		}
+		character_event = { id = CHARLEMAGNE.2 days = 1067 }
+	}
+}
+
+# CHARLEMAGNE.2 - Carloman morre; o CM.1068 do jogo passa as terras dele para Carlos Magno
+character_event = {
+	id = CHARLEMAGNE.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = yes
+		c_6392 = { is_alive = yes }
+	}
+
+	immediate = {
+		death = { death_reason = death_natural }
+	}
+}
+
+# CHARLEMAGNE.3 - Conselho de Carlos Magno em 769: um especialista em cada area
+character_event = {
+	id = CHARLEMAGNE.3
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_charlemagne
+
+	trigger = {
+		NOT = { year = 770 }
+		is_save_game = no
+	}
+
+	immediate = {
+		c_268937 = { give_job_title = job_chancellor }
+		c_268938 = { give_job_title = job_marshal }
+		c_268939 = { give_job_title = job_treasurer }
+		c_268940 = { give_job_title = job_spymaster }
+		c_268936 = { give_job_title = job_spiritual }
+	}
+}

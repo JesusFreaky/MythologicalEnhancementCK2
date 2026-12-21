@@ -22,7 +22,9 @@ warrior_lodge_draconic = {
 	indestructible = yes
 	
 	can_join_society = {
+		jotun_warrior_society_trigger = yes # Mythological
 		hidden_trigger = {
+			NOT = { elder_flight_not_human_trigger = yes } # Dragoes tem a Elder Flight
 			NAND = {
 				ai = yes
 				is_society_rank_full = { 
@@ -90,6 +92,7 @@ warrior_lodge_draconic = {
 	}
 	
 	potential = { #if you change religion or become zealous while NOT pagan, you are kicked out
+		NOT = { elder_flight_not_human_trigger = yes } # Dragoes tem a Elder Flight
 		OR = {
 			religion_openly_draconic_or_reformed_trigger = yes
 			AND = {
@@ -143,7 +146,6 @@ warrior_lodge_draconic = {
 		powers = {
 			warrior_lodge_inspire_warriors #Power: Inspire Warriors
 			warrior_lodge_war_sacrifice #Power: War Sacrifice
-			warrior_lodge_draconic_flame_charge #Power: Flame Charge
 			warrior_lodge_draconic_purity #Power: Warrior's Purity
 		}
 	}
@@ -560,6 +562,8 @@ warrior_lodge_draconic = {
 
 	startup_populate = {
 	    trigger = {
+			NOT = { elder_flight_not_human_trigger = yes } # Dragoes tem a Elder Flight
+			jotun_warrior_society_trigger = yes # Mythological
 			ai = yes
 	    	controls_religion = no
 		   	religion_openly_draconic_or_reformed_trigger = yes
@@ -598,6 +602,7 @@ warrior_lodge_kemetic = {
 	indestructible = yes
 	
 	can_join_society = {
+		jotun_warrior_society_trigger = yes # Mythological
 		hidden_trigger = {
 			NAND = {
 				ai = yes
@@ -1131,6 +1136,7 @@ warrior_lodge_kemetic = {
 
 	startup_populate = {
 	    trigger = {
+			jotun_warrior_society_trigger = yes # Mythological
 			ai = yes
 	    	controls_religion = no
 		   	OR = {
@@ -1172,6 +1178,7 @@ warrior_lodge_druidic = {
 	indestructible = yes
 	
 	can_join_society = {
+		jotun_warrior_society_trigger = yes # Mythological
 		hidden_trigger = {
 			NAND = {
 				ai = yes
@@ -1676,6 +1683,7 @@ warrior_lodge_druidic = {
 
 	startup_populate = {
 	    trigger = {
+			jotun_warrior_society_trigger = yes # Mythological
 			ai = yes
 	    	controls_religion = no
 		   	religion_openly_druidic_or_reformed_trigger = yes
@@ -1714,6 +1722,7 @@ warrior_lodge_jotnar = {
 	indestructible = yes
 	
 	can_join_society = {
+		jotun_warrior_society_trigger = yes # Mythological
 		hidden_trigger = {
 			NAND = {
 				ai = yes
@@ -2039,6 +2048,14 @@ warrior_lodge_jotnar = {
 			trait = giant_eldjotnar
 			value = 0.5
 		}
+		has_trait = {
+			trait = giant_bergrisar
+			value = 0.5
+		}
+		has_trait = {
+			trait = giant_desert
+			value = 0.5
+		}
 		#NEGATIVE modifiers
 		has_trait = {
 			trait = craven
@@ -2281,6 +2298,14 @@ warrior_lodge_jotnar = {
 			trait = giant_eldjotnar
 			factor = 1.1
 		}
+		modifier = {
+			trait = giant_bergrisar
+			factor = 1.1
+		}
+		modifier = {
+			trait = giant_desert
+			factor = 1.1
+		}
 		#NEGATIVE modifiers
 		modifier = {
 			trait = craven
@@ -2322,6 +2347,7 @@ warrior_lodge_jotnar = {
 
 	startup_populate = {
 	    trigger = {
+			jotun_warrior_society_trigger = yes # Mythological
 			ai = yes
 	    	controls_religion = no
 		   	religion_openly_jotnar_or_reformed_trigger = yes

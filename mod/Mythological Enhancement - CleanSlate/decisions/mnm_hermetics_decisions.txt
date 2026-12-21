@@ -155,7 +155,6 @@ targeted_decisions = {
 			custom_tooltip = {
 				text = hermetics_scrying_cooldown_tooltip
 
-				has_an_omen_modifier_trigger = no
 				NOT = { has_character_modifier = scrying_cooldown }
 			}
 		}
@@ -165,14 +164,11 @@ targeted_decisions = {
 
 			add_character_modifier = {
 				name = scrying_cooldown
-				years = 1
+				years = 3
 				hidden = yes
 			}
 
-			character_event = {
-				id = MNM.1200
-				days = 1
-			}
+			character_event = { id = HERMES.20 }
 		}
 
 		ai_will_do = {
@@ -250,10 +246,7 @@ targeted_decisions = {
 
 				detract_society_currency_medium_effect = yes
 
-				character_event = {
-					id = MNM.1250
-					days = 5
-				}
+				character_event = { id = HERMES.30 }
 			}
 		}
 
@@ -380,7 +373,7 @@ targeted_decisions = {
 				custom_tooltip = {
 					text = hermetics_wrote_magnum_opus_cd_tooltip
 
-					NOT = { has_character_flag = wrote_magnum_opus }
+					NOT = { has_character_modifier = hermes_opus_cooldown }
 				}
 
 				custom_tooltip = {
@@ -435,101 +428,136 @@ targeted_decisions = {
 
 		effect = {
 			detract_society_currency_major_effect = yes
-			set_character_flag = wrote_magnum_opus
 
-			character_event = {
-				id = MNM.1610
-				days = 1
-			}
+			add_character_modifier = { name = hermes_opus_cooldown years = 10 hidden = yes }
+			character_event = { id = HERMES.60 }
 		}
 	}
 
-	invite_hermetic_to_stargazing = {
-		filter = society
-		ai_target_filter = society
-		ai_check_interval = 36
 
-		is_in_society = yes
+}
+
+society_decisions = {
+	# Mythological: pedir uma missao em vez de esperar o sorteio
+	hermetics_seek_mission = {
+		ai = no
 		only_playable = yes
 
-		from_potential = {
-			has_dlc = "Mystics"
-			society_member_of = hermetics
-			prisoner = no
-		}
-
 		potential = {
-			is_within_diplo_range = FROM
-			prisoner = no
+			society_member_of = hermetics
+			is_landed = yes
 		}
 
 		allow = {
-			ROOT = {
-				war = no
-				is_incapable = no
-				is_inaccessible_trigger = no
-				NOT = { trait = blinded }
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			has_any_quest = no
+			custom_tooltip = {
+				text = hermes_mission_cooldown_tt
+				NOT = { has_character_modifier = hermes_mission_cooldown }
 			}
-
-			FROM = {
-				war = no
-				is_incapable = no
-				is_inaccessible_trigger = no
-				NOT = { trait = blinded }
-
-				custom_tooltip = {
-					text = has_not_recently_performed_stargazing
-
-					NOR = {
-						has_character_modifier = stargazing_timer
-						has_character_modifier = inviting_to_stargazing
+			custom_tooltip = {
+				text = hermes_mission_giver_tt
+				society = {
+					any_society_member = {
+						NOT = { character = ROOT }
+						prisoner = no
+						is_within_diplo_range = ROOT
+						opinion = { who = ROOT value >= 0 }
 					}
 				}
 			}
 		}
 
 		effect = {
-			FROM = {
-				set_character_flag = do_not_disturb
-
-				if = {
-					limit = {
-						NOT = { has_character_modifier = inviting_to_stargazing }
-					}
-
-					set_character_flag = inviting_guests_to_stargazing_timer
-
-					add_character_modifier = {
-						name = inviting_to_stargazing
-						months = 6
-						hidden = yes
-					}
-				}
+			custom_tooltip = { text = hermes_mission_effect_tt }
+			hidden_effect = {
+				remove_character_modifier = quest_cooldown_timer
+				add_character_modifier = { name = hermes_mission_cooldown years = 1 hidden = yes }
+				character_event = { id = MNM.1001 }
 			}
+		}
 
-			letter_event = {
-				id = MNM.1920 # Invitation
-				days = 7
+		ai_will_do = { factor = 0 }
+	}
+
+	# Mythological: moeda em ouro
+	hermetics_transmutation = {
+		ai_check_interval = 24
+
+		potential = {
+			society_rank = {
+				society = hermetics
+				rank >= 3
 			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			has_society_currency_medium_trigger = yes
+			custom_tooltip = {
+				text = hermes_transmutation_cooldown_tt
+				NOT = { has_character_modifier = hermes_transmutation_cooldown }
+			}
+		}
+
+		effect = {
+			detract_society_currency_medium_effect = yes
+			add_character_modifier = { name = hermes_transmutation_cooldown years = 3 hidden = yes }
+			scaled_wealth = { value = 1 min = 75 max = 300 }
 		}
 
 		ai_will_do = {
-			factor = 0.01
-
-			trigger = {
-				has_epidemic_disease_trigger = no
-
-				NOR = {
-					is_rival = FROM
-					trait = leper
-				}
-			}
+			factor = 0.5
+			trigger = { wealth < 300 }
 		}
 	}
 
-}
+	# Mythological: escolhe uma das invencoes que ja existem
+	hermetics_forge_invention = {
+		ai_check_interval = 60
 
-society_decisions = {
+		potential = {
+			society_rank = {
+				society = hermetics
+				rank == 4
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			has_society_currency_major_trigger = yes
+			custom_tooltip = {
+				text = hermes_forge_cooldown_tt
+				NOT = { has_character_modifier = hermes_forge_cooldown }
+			}
+			custom_tooltip = {
+				text = hermes_forge_all_tt
+				OR = {
+					NOT = { has_artifact = hermetic_handgun }
+					NOT = { has_artifact = hermetic_compass }
+					NOT = { has_artifact = hermetic_cypher_machine }
+					NOT = { has_artifact = hermetic_plate_armor }
+					NOT = { has_artifact = hermetic_glasses }
+				}
+			}
+		}
+
+		effect = {
+			detract_society_currency_major_effect = yes
+			add_character_modifier = { name = hermes_forge_cooldown years = 10 hidden = yes }
+			custom_tooltip = {
+				text = hermes_forge_effect_tt
+				character_event = { id = HERMES.50 }
+			}
+		}
+
+		ai_will_do = { factor = 0.5 }
+	}
 
 	build_laboratory = {
 		ai_check_interval = 36
@@ -540,7 +568,6 @@ society_decisions = {
 
 		potential = {
 			society_member_of = hermetics
-			has_quest = quest_hermetics_build_laboratory
 			block_general_event_trigger = no
 
 			NOR = {
@@ -554,13 +581,10 @@ society_decisions = {
 		}
 
 		effect = {
-			wealth = -50
-
 			custom_tooltip = {
-				text = start_constructing_laboratory_tooltip
-
+				text = hermes_lab_start_tt
 				set_character_flag = building_laboratory
-				character_event = { id = MNM.1100 }
+				character_event = { id = HERMES.70 }
 			}
 		}
 
@@ -568,7 +592,8 @@ society_decisions = {
 			factor = 1
 
 			trigger = {
-				wealth >= 75
+				wealth >= 200
+				society_rank >= 3
 			}
 
 			mult_modifier = {
@@ -668,16 +693,16 @@ society_decisions = {
 
 				add_character_modifier = {
 					name = write_theory_paper_decision_cooldown_timer
-					years = 5
+					years = 2
 					hidden = yes
 				}
 
-				character_event = { id = MNM.1630 }
+				character_event = { id = HERMES.10 days = 60 random = 30 }
 			}
 		}
 
 		ai_will_do = {
-			factor = 0.001
+			factor = 0.1
 		}
 	}
 

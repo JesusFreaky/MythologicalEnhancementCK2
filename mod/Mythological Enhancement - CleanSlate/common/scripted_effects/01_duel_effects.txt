@@ -580,11 +580,23 @@ evaluate_duel_result_score_effect = {
 
 	# Mythological: counters entre criaturas (gatilhos em mythos_duel_counter_triggers.txt)
 	if = {
+		limit = { me_duel_1_werewolf_vampire_trigger = yes }
+		change_variable = { which = duel_result_score value = 25 }
+	}
+	if = {
+		limit = { me_duel_2_werewolf_vampire_trigger = yes }
+		change_variable = { which = duel_result_score value = -25 }
+	}
+	if = {
 		limit = { me_duel_1_hunter_monster_trigger = yes }
 		change_variable = { which = duel_result_score value = 60 }
 	}
 	if = {
 		limit = { me_duel_1_hunter_god_trigger = yes }
+		change_variable = { which = duel_result_score value = 40 }
+	}
+	if = {
+		limit = { me_duel_1_godslayer_trigger = yes }
 		change_variable = { which = duel_result_score value = 40 }
 	}
 	if = {
@@ -609,6 +621,10 @@ evaluate_duel_result_score_effect = {
 	}
 	if = {
 		limit = { me_duel_2_hunter_god_trigger = yes }
+		change_variable = { which = duel_result_score value = -40 }
+	}
+	if = {
+		limit = { me_duel_2_godslayer_trigger = yes }
 		change_variable = { which = duel_result_score value = -40 }
 	}
 	if = {

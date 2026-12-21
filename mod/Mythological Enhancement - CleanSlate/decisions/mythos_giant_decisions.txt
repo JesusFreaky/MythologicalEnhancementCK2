@@ -1,0 +1,21 @@
+# O jogador gigante escolhe o seu tipo uma vez. Os outros sao sorteados em SPECIES.11
+decisions = {
+	choose_giant_kind = {
+		is_high_prio = yes
+		ai = no
+
+		potential = {
+			ai = no
+			trait = mythos_giant
+			NOT = { has_character_flag = giant_kind_chosen }
+		}
+
+		allow = { is_adult = yes }
+
+		effect = {
+			character_event = { id = GIANT.20 tooltip = choose_giant_kind_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

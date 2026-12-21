@@ -1,0 +1,86 @@
+namespace = IBERIA
+# Mythological Enhancement: Iberia draconica
+
+# IBERIA.1 - Treguas de 10 anos entre a Franca controlada pela IA e os dragoes da Iberia, renovadas todo ano
+character_event = {
+	id = IBERIA.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		higher_tier_than = BARON
+		capital_scope = { region = world_europe_west_iberia }
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				higher_tier_than = BARON
+				NOT = { culture = draconic }
+				OR = {
+					capital_scope = { region = world_europe_west_gaul }
+					has_landed_title = k_france
+					has_landed_title = e_francia
+					has_landed_title = k_aquitaine
+					has_landed_title = k_burgundy
+					has_landed_title = k_lotharingia
+				}
+				NOT = { has_truce = ROOT }
+				NOT = { war_with = ROOT }
+			}
+			set_truce = { who = ROOT years = 10 }
+			ROOT = {
+				set_truce = { who = PREV years = 10 }
+			}
+		}
+	}
+}
+
+# IBERIA.2 - Uma vez por campanha: autoridade moral de catolicos e sunitas, e Dragonborn nas cortes
+character_event = {
+	id = IBERIA.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		higher_tier_than = COUNT
+		capital_scope = { region = world_europe_west_iberia }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = iberia_faith_balance } }
+			set_global_flag = iberia_faith_balance
+			catholic = { religion_authority = { name = iberia_faith_resolve years = 100 } }
+			sunni = { religion_authority = { name = iberia_faith_resolve years = 100 } }
+		}
+		if = {
+			limit = {
+				NOT = { has_character_flag = iberia_dragonborn_court }
+				OR = {
+					has_landed_title = d_granada
+					has_landed_title = d_aragon
+					has_landed_title = d_leon
+					has_landed_title = d_lisboa
+				}
+			}
+			set_character_flag = iberia_dragonborn_court
+			create_character = {
+				random_traits = yes
+				dynasty = random
+				religion = ROOT
+				culture = ROOT
+				female = no
+				age = 28
+				trait = dragonborn
+				trait = skilled_tactician
+				flag = checked_race
+			}
+		}
+	}
+}

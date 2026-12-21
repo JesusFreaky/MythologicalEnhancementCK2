@@ -47,6 +47,16 @@ me_duel_1_hunter_god_trigger = {
 	}
 }
 
+me_duel_1_godslayer_trigger = {
+	me_duel_1_hunter_god_trigger = no
+	event_target:combatant_1 = {
+		any_owned_bloodline = { has_bloodline_flag = ghost_of_sparta }
+	}
+	event_target:combatant_2 = {
+		OR = { trait = god trait = demi_god }
+	}
+}
+
 me_duel_1_god_unholy_trigger = {
 	event_target:combatant_1 = {
 		OR = { trait = god trait = demi_god }
@@ -85,10 +95,21 @@ me_duel_1_dragonborn_dragon_trigger = {
 	}
 }
 
+me_duel_1_werewolf_vampire_trigger = {
+	event_target:combatant_1 = {
+		trait = known_werewolf
+	}
+	event_target:combatant_2 = {
+		trait = known_vampire
+	}
+}
+
 me_duel_1_counters_2_trigger = {
 	OR = {
+		me_duel_1_werewolf_vampire_trigger = yes
 		me_duel_1_hunter_monster_trigger = yes
 		me_duel_1_hunter_god_trigger = yes
+		me_duel_1_godslayer_trigger = yes
 		me_duel_1_god_unholy_trigger = yes
 		me_duel_1_lich_undead_trigger = yes
 		me_duel_1_devout_unholy_trigger = yes
@@ -112,6 +133,16 @@ me_duel_2_hunter_god_trigger = {
 	event_target:combatant_1 = {
 		OR = { trait = god trait = demi_god }
 		NOT = { religion = event_target:combatant_2 }
+	}
+}
+
+me_duel_2_godslayer_trigger = {
+	me_duel_2_hunter_god_trigger = no
+	event_target:combatant_2 = {
+		any_owned_bloodline = { has_bloodline_flag = ghost_of_sparta }
+	}
+	event_target:combatant_1 = {
+		OR = { trait = god trait = demi_god }
 	}
 }
 
@@ -153,10 +184,21 @@ me_duel_2_dragonborn_dragon_trigger = {
 	}
 }
 
+me_duel_2_werewolf_vampire_trigger = {
+	event_target:combatant_2 = {
+		trait = known_werewolf
+	}
+	event_target:combatant_1 = {
+		trait = known_vampire
+	}
+}
+
 me_duel_2_counters_1_trigger = {
 	OR = {
+		me_duel_2_werewolf_vampire_trigger = yes
 		me_duel_2_hunter_monster_trigger = yes
 		me_duel_2_hunter_god_trigger = yes
+		me_duel_2_godslayer_trigger = yes
 		me_duel_2_god_unholy_trigger = yes
 		me_duel_2_lich_undead_trigger = yes
 		me_duel_2_devout_unholy_trigger = yes
