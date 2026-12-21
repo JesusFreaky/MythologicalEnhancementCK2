@@ -17,6 +17,7 @@
 - The Moonbound, sociedade secreta só para lobisomens: +5, +10, +15 e +20 de combate por nível, Howl, Trial of Fangs (duelo sem morte), Call the Pack (tropas lycans), Great Hunt contra vampiros da IA e Blood Moon (+40 de combate por um ano). Cada vampiro morto em duelo ou caçada dá Vampire Slayer (+10 de combate, até +50). Todo lobisomem revelado ganha +25 no duelo contra vampiro revelado. Lobisomens não entram mais nas guildas de guerreiros.
 - Decisões Werewolf Dossier e Vampire Dossier, só para jogadores dessas raças: guia em 6 páginas com bônus, sociedades, poderes, duelos, inimigos e governo. São grátis e não mudam nada na partida.
 - Lobisomens pelo mundo: 8 linhagens secretas (Noruega, Irlanda, França, Saxônia, Grécia, Sérvia, Armênia e estepe), sem terra e em cortes, com um lobisomem vivo de cada uma em todas as datas de 769 a 1081. São 32 personagens com educação máxima em martial.
+- Os 5 centros religiosos dos mortos-vivos (The Damned) agora ficam dentro de Necrontyr; antes ficavam no Cairo, em Constantinopla, em Bagdá, em Roma e na Hispânia.
 
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
