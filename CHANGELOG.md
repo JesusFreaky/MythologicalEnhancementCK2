@@ -69,7 +69,7 @@
 
 - Traços: Brave, Charitable e Greedy com texto mais curto; Virtue ou Vice continua no fim da descrição, conforme a religião. Texto do traço God mais claro.
 
-- Carlos Magno: começa com Prodigy, Powerful, Formidable Fighter e Zealous, e já nasce com a bloodline Carolíngia, agora mais forte (+2 Martial, +1 Diplomacy, +15 de combate, opinião de vassalos e católicos, prestígio e menos revolta). Himiltrude é a esposa, com Powerful e Midas Touched, e é mãe de todos os filhos dele. Os bastardos viraram os gêmeos Pepin e Karloman, legítimos, com Prodigy e Powerful.
+- Carlos Magno: começa com Prodigy, Powerful, Formidable Fighter e Zealous, e já nasce com a bloodline Carolíngia, agora mais forte (+2 Martial, +1 Diplomacy, +15 de combate, opinião de vassalos e católicos, prestígio e menos revolta). Himiltrude é a esposa, com Powerful e Midas Touched, e é mãe de todos os filhos dele. Os bastardos viraram os gêmeos Pepin e Drogo, legítimos, com Prodigy e Powerful.
 
 - Carlos Magno x Carloman: em 769 os irmãos começam com trégua de 3 anos, e o Carloman da IA morre em 4/12/771, como na história. As terras dele passam para Carlos Magno.
 
