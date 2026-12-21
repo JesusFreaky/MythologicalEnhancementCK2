@@ -1,5 +1,10 @@
 # Changelog
 
+## Em develop
+
+- Kemetic: a religião agora pode ser reformada (faltava a ligação com a versão reformada), o que também libera a Holy War depois da reforma.
+- Textos que faltavam nas religiões Kemetic, Atenist e The Damned (títulos de sacerdotes) e aviso, nas religiões do Mythological ainda não reformadas, do que falta para reformar.
+
 ## Necrontyr, Egito, Vlad e Tabaristan (21/12/2026)
 
 - Present Débutante: a jovem sempre vem com educação de stewardship nível 2 ou maior e com pelo menos uma virtude; cada vício tem 75% de chance de virar a virtude oposta. Só a decisão muda, os festivais não.
