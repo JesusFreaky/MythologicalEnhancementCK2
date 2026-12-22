@@ -2,6 +2,9 @@
 
 ## Em develop
 
+- Ícone do traço Necromancer corrigido (apontava para um arquivo que não existe).
+- Sudário de Jesus agora pode ser achado na caça a relíquias cristãs (só um no mundo). Coroa dos Gigantes agora vai para quem reforma a fé jotnar. Coroa de Espinhos e Mão de São Demétrio continuam como no jogo base: achadas na caça a relíquias, não começam com ninguém.
+
 ## Arthur Pendragon, Britannia em condados, Irlanda celta e correções da Francia (22/12/2026)
 
 - Pendragon: a bloodline dá claims em todos os condados da Inglaterra, Gales e Escócia (o Arthur no início, os descendentes ao virar adultos). Excalibur ajustada: +40 de combate pessoal, +3 Martial, +1 de saúde, +10 de opinião dos vassalos, +10% de moral, +10% de levies e prestígio.
