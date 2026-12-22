@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Middle Francia não começa mais como teocracia: Reims volta ao arcebispo Turpin, vassalo do Carloman.
+
 ## Raças, Ibéria, Carlos Magno e corte em 1066 (21/12/2026)
 
 - Kemetic: a religião agora pode ser reformada (faltava a ligação com a versão reformada), o que também libera a Holy War depois da reforma.
