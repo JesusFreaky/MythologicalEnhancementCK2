@@ -1508,17 +1508,17 @@ NDefines = {
 
 	NTechnology = {
 		DONT_EXECUTE_TECH_BEFORE = 769,												-- Set this to your earliest starting year
-		POINTS_PER_ATTRIBUTE = 0.04,
+		POINTS_PER_ATTRIBUTE = 0.06,
 
-		BASE_NEIGHBOUR_SPREAD_BONUS = 0.03,											-- bonus for each neighbour with the tech
+		BASE_NEIGHBOUR_SPREAD_BONUS = 0.05,											-- bonus for each neighbour with the tech
 		NEIGHBOUR_SAME_RELIGON_GROUP_MULT = 2.0,									-- multiplier to the above bonus if neighbour is of your religious group
-		BASE_DEMESNE_SPREAD_BONUS = 0.06,											-- bonus for each other province in demesne with the tech
-		MAX_DEMESNE_BONUS = 0.3,													-- maximum bonus from demesne
+		BASE_DEMESNE_SPREAD_BONUS = 0.1,											-- bonus for each other province in demesne with the tech
+		MAX_DEMESNE_BONUS = 0.5,													-- maximum bonus from demesne
 		TRADEPOST_SPREAD_BONUS = 0.002,												-- Spread from trade posts
 		SPYACTION_SPREAD_BONUS = 0.006,												-- Spread from the target of the study technology spymaster action
 
-		IDEAL_YEAR_LEVEL_0 = 700,													-- the chance to get a progress to this level will increase after this date and decrease before it
-		IDEAL_YEAR_LEVEL_8 = 1500,
+		IDEAL_YEAR_LEVEL_0 = 500,													-- the chance to get a progress to this level will increase after this date and decrease before it
+		IDEAL_YEAR_LEVEL_8 = 1250,
 		IDEAL_YEAR_AHEAD_PENALTY_INVEST = 0.6,										-- Percent increase in cost pre level ahead of ideal date
 
 		PAGAN_HOME_ATTRITION_REMOVAL_LEVEL = 4.0,
