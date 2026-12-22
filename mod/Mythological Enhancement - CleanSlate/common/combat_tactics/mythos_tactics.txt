@@ -28,7 +28,7 @@ scorch_tactic = {
 			leader = { culture = draconic }
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -45,7 +45,7 @@ scorch_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -62,7 +62,7 @@ scorch_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -80,8 +80,8 @@ scorch_tactic = {
 		}
 	}
 	
-	dragon_cavalry_offensive = 2
-	archers_offensive = 2
+	dragon_cavalry_offensive = 1
+	archers_offensive = 1
 	
 	light_infantry_defensive = 0.4
 	archers_defensive = 0.4
@@ -147,7 +147,7 @@ shamble_tactic_skirmish = {
 		}
 	}
 	
-	zombie_troops_offensive = 3
+	zombie_troops_offensive = 1
 	light_cavalry_offensive = -0.7
 	knights_offensive = -0.7
 	demons_offensive = -0.7
@@ -217,7 +217,7 @@ shamble_tactic_melee = {
 		}
 	}
 	
-	zombie_troops_offensive = 2
+	zombie_troops_offensive = 1
 	zombie_troops_defensive = -0.5
 	light_cavalry_offensive = -0.3
 	knights_offensive = -0.3
@@ -296,7 +296,7 @@ undead_charge = {
 		}
 	}
 	
-	zombie_troops_offensive = 4
+	zombie_troops_offensive = 1
 	zombie_troops_defensive = -0.5
 	light_infantry_offensive = -0.3
 	heavy_infantry_offensive = -0.3
@@ -357,17 +357,17 @@ werewolf_charge_tactic = {
 
 	change_phase_to = melee
 
-	lycan_berzerkers_offensive = 3
+	lycan_berzerkers_offensive = 1
 	knights_offensive = -0.1
 	demons_offensive = -0.1
 	dragon_cavalry_offensive = -0.1
 	zombie_troops_offensive = -1.5
 	horse_archers_offensive = -0.8
-	heavy_infantry_offensive = 1.2
-	einherjar_offensive = 1.2
-	angels_offensive = 1.2
-	fire_giants_offensive = 1.2
-	frost_giants_offensive = 1.2
+	heavy_infantry_offensive = 1
+	einherjar_offensive = 1
+	angels_offensive = 1
+	fire_giants_offensive = 1
+	frost_giants_offensive = 1
 	golems_offensive = -1.0
 }
 
@@ -392,7 +392,7 @@ night_volley = {
 	mean_time_to_happen = {
 		days = 3
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -403,7 +403,7 @@ night_volley = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -414,7 +414,7 @@ night_volley = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -429,8 +429,8 @@ night_volley = {
 	light_cavalry_offensive = -1.5
 	camel_cavalry_offensive = -1.5
 	horse_archers_offensive = -1.5
-	archers_offensive = 1.5
-	vampires_offensive = 2.0
+	archers_offensive = 1
+	vampires_offensive = 1
 	enemy = {
 		group = harass
 		factor = 1
@@ -463,7 +463,7 @@ giant_skirmish = {
 		}
 	}
 	
-	archers_offensive = 1.5
+	archers_offensive = 1
 	fire_giants_offensive = 1.0
 	frost_giants_offensive = 1.0
 	light_cavalry_offensive = -0.5
@@ -503,7 +503,7 @@ overpower_tactic = {
 	mean_time_to_happen = {
 		days = 3
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -524,7 +524,7 @@ overpower_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -545,7 +545,7 @@ overpower_tactic = {
 			}
 		}	
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -568,13 +568,13 @@ overpower_tactic = {
 	}
 
 	knights_offensive = -1.5
-	heavy_infantry_offensive = 4
-	lycan_berzerkers_offensive = 2
-	einherjar_offensive = 2
-	golems_offensive = 2
+	heavy_infantry_offensive = 1
+	lycan_berzerkers_offensive = 1
+	einherjar_offensive = 1
+	golems_offensive = 1
 	pikemen_offensive = -1
-	fire_giants_offensive = 3
-	frost_giants_offensive = 3
+	fire_giants_offensive = 1
+	frost_giants_offensive = 1
 	enemy = {
 		group = stand_fast
 		factor = 3
@@ -647,12 +647,12 @@ turn_undead_tactic = {
 	demons_offensive = -1
 	einherjar_offensive = -0.5
 	etherial_soldiers_offensive = -0.5
-	angels_offensive = 3
+	angels_offensive = 1
 	
-	light_infantry_defensive = 1.5
-	heavy_infantry_defensive = 3
-	knights_defensive = 3
-	golems_defensive = 3
+	light_infantry_defensive = 1
+	heavy_infantry_defensive = 1
+	knights_defensive = 1
+	golems_defensive = 1
 	
 	light_infantry_morale = 0.5
 	enemy = {
@@ -719,20 +719,20 @@ smite_undead_tactic = {
 	}
 	
 	light_infantry_offensive = 0.5
-	heavy_infantry_offensive = 2
-	knights_offensive = 3
-	golems_offensive = 3
+	heavy_infantry_offensive = 1
+	knights_offensive = 1
+	golems_offensive = 1
 	zombie_troops_offensive = -1
 	vampires_offensive = -1
 	demons_offensive = -1
 	einherjar_offensive = -0.5
 	etherial_soldiers_offensive = -0.5
-	angels_offensive = 3
+	angels_offensive = 1
 	
 	light_infantry_defensive = 0.5
-	heavy_infantry_defensive = 2
-	knights_defensive = 3
-	golems_defensive = 3
+	heavy_infantry_defensive = 1
+	knights_defensive = 1
+	golems_defensive = 1
 	
 	heavy_infantry_morale = 0.5
 	enemy = {
@@ -770,7 +770,7 @@ glorious_draconic_tactic = {
 	mean_time_to_happen = {
 		days = 15
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -781,7 +781,7 @@ glorious_draconic_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -792,7 +792,7 @@ glorious_draconic_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -804,8 +804,8 @@ glorious_draconic_tactic = {
 		}
 	}
 
-	dragon_cavalry_offensive = 3.00
-	dragon_cavalry_morale = 1.50
+	dragon_cavalry_offensive = 1
+	dragon_cavalry_morale = 1
 
 	enemy = {
 		group = stand_fast
@@ -857,7 +857,7 @@ glorious_druidic_tactic = {
 	mean_time_to_happen = {
 		days = 4
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -872,7 +872,7 @@ glorious_druidic_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -887,7 +887,7 @@ glorious_druidic_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -905,8 +905,8 @@ glorious_druidic_tactic = {
 	
 	archers_offensive =  3.5
 	archers_defensive =  0.5
-	light_infantry_offensive = 1.5
-	light_infantry_defensive = 2.5
+	light_infantry_offensive = 1
+	light_infantry_defensive = 1
 }
 
 glorious_kemetic_tactic = {
@@ -931,7 +931,7 @@ glorious_kemetic_tactic = {
 	mean_time_to_happen = {
 		days = 15
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -942,7 +942,7 @@ glorious_kemetic_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -953,7 +953,7 @@ glorious_kemetic_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -967,10 +967,10 @@ glorious_kemetic_tactic = {
 	
 	change_phase_to = melee
 	
-	light_cavalry_offensive = 2.5
-	knights_offensive = 1.75
+	light_cavalry_offensive = 1
+	knights_offensive = 1
 	light_infantry_offensive = 1.0
-	light_infantry_defensive = 2.5
+	light_infantry_defensive = 1
 }
 
 glorious_jotnar_tactic = {
@@ -1003,7 +1003,7 @@ glorious_jotnar_tactic = {
 	mean_time_to_happen = {
 		days = 15
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 8
@@ -1024,7 +1024,7 @@ glorious_jotnar_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 12
@@ -1045,7 +1045,7 @@ glorious_jotnar_tactic = {
 			}
 		}
 		mult_modifier = {
-			factor = 1.5
+			factor = 1.25
 			flank_has_leader = yes
 			leader = {
 				martial >= 16
@@ -1067,9 +1067,9 @@ glorious_jotnar_tactic = {
 		}
 	}
 
-	heavy_infantry_offensive = 2.75
-	fire_giants_offensive = 2.75
-	frost_giants_offensive = 3.50
+	heavy_infantry_offensive = 1
+	fire_giants_offensive = 1
+	frost_giants_offensive = 1
 
 	enemy = {
 		group = stand_fast
@@ -1104,12 +1104,12 @@ judgement_of_anubis_tactic = {
 		days = 1
 	}
 
-	light_infantry_offensive = 1.2
-	heavy_infantry_offensive = 1.2
-	pikemen_offensive = 1.2
-	archers_offensive = 1.2
-	light_cavalry_offensive = 1.2
-	knights_offensive = 1.2
+	light_infantry_offensive = 1
+	heavy_infantry_offensive = 1
+	pikemen_offensive = 1
+	archers_offensive = 1
+	light_cavalry_offensive = 1
+	knights_offensive = 1
 	light_infantry_defensive = 0.3
 	heavy_infantry_defensive = 0.3
 	pikemen_defensive = 0.3
