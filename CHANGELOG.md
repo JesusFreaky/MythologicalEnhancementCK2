@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Carlos Magno começa com construções médias em Paris, Senlis, Orléans e Sens (muralhas, keep, town, quartéis, mercado, mosteiro e escola de nível 1 e 2).
+
 - Lobby: a aba Republics saiu. A lista de personagens interessantes de 769 ganhou as jogadas novas (Bizâncio, Gilgamesh, Kratos, Ragnarr, o lich Takoi e o lycan Cirulis), com descrição curta.
 
 - Educação: o foco de Martial dos jovens de 12 anos voltou a funcionar. Um erro antigo no arquivo travava a escolha.
