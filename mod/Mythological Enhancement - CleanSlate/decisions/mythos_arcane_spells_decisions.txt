@@ -408,17 +408,214 @@ decisions = {
 			factor = 1
 		}
 	}
+	arcane_study_alchemy = {
+		is_high_prio = yes
+		potential = {
+			has_focus = focus_magic
+			NOR = {
+				trait = summoner trait = enchanter trait = herbalist trait = evoker trait = alchemist
+				trait = necromancer
+				has_character_modifier = studying_alchemy
+				has_character_modifier = studying_conjuration
+				has_character_modifier = studying_herbalism
+				has_character_modifier = studying_sorcery
+				has_character_modifier = studying_necromancy
+			}
+		}
+		allow = {
+			prisoner = no
+			learning = 10
+		}
+		effect = {
+			add_character_modifier = { name = studying_alchemy duration = -1 }
+		}
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+	arcane_seek_forbidden_tome = {
+		is_high_prio = yes
+		potential = {
+			OR = { trait = veteran_wizard trait = arcane_master }
+			NOR = {
+				trait = necromancer
+				trait = grave_touched
+				has_character_flag = arcane_forbidden_tome
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 100
+			custom_tooltip = {
+				text = arcane_tome_cooldown_tt
+				NOT = { has_character_modifier = arcane_tome_cooldown }
+			}
+		}
+		effect = {
+			wealth = -100
+			add_character_modifier = { name = arcane_tome_cooldown years = 2 hidden = yes }
+			custom_tooltip = { text = arcane_tome_tt }
+			hidden_tooltip = { character_event = { id = ARCANE.50 days = 90 } }
+		}
+		ai_will_do = {
+			factor = 0.02
+		}
+	}
+	arcane_embrace_necromancy = {
+		is_high_prio = yes
+		potential = {
+			OR = { trait = veteran_wizard trait = arcane_master }
+			OR = { trait = summoner trait = enchanter trait = herbalist trait = evoker trait = alchemist }
+			NOT = { trait = necromancer }
+		}
+		allow = {
+			prisoner = no
+			custom_tooltip = {
+				text = arcane_necro_key_tt
+				OR = {
+					trait = grave_touched
+					has_character_flag = arcane_forbidden_tome
+					any_owned_bloodline = { has_bloodline_flag = allow_necromancy_study }
+				}
+			}
+			custom_tooltip = {
+				text = arcane_school_room_tt
+				lifestyle_traits < 3
+			}
+		}
+		effect = {
+			add_trait = necromancer
+			piety = -100
+			clr_character_flag = arcane_forbidden_tome
+			character_event = { id = ARCANE.55 }
+		}
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+	arcane_plague_of_the_dead = {
+		is_high_prio = yes
+		potential = {
+			trait = necromancer
+			OR = { trait = veteran_wizard trait = arcane_master }
+			war = yes
+			in_command = yes
+			siege = { is_attacker = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_siege_cooldown_tt
+				NOT = { has_character_modifier = arcane_siege_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_siege_cooldown days = 365 hidden = yes }
+			siege = {
+				enemy = {
+					if = {
+						limit = { ROOT = { trait = arcane_master trait = grave_touched } }
+						troops = -0.35 morale = -0.25
+					}
+					else_if = {
+						limit = { ROOT = { trait = arcane_master } }
+						troops = -0.3 morale = -0.2
+					}
+					else = {
+						troops = -0.2 morale = -0.15
+					}
+				}
+			}
+			random = {
+				chance = 15
+				troops = -0.05
+				custom_tooltip = { text = arcane_plague_back_tt }
+			}
+			custom_tooltip = { text = arcane_necro_exposed_tt }
+			set_character_flag = necromancer_exposed
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+	arcane_raise_the_fallen = {
+		is_high_prio = yes
+		potential = {
+			trait = necromancer
+			trait = arcane_master
+			in_battle = yes
+			in_command = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_battle_cooldown_tt
+				NOT = { has_character_modifier = arcane_battle_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_battle_cooldown days = 365 hidden = yes }
+			if = {
+				limit = { trait = grave_touched }
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.3
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.3
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.3
+						}
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.25
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.25
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.25
+						}
+					}
+				}
+			}
+			morale = 0.2
+			custom_tooltip = { text = arcane_necro_exposed_tt }
+			set_character_flag = necromancer_exposed
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
 	arcane_choose_school = {
 		is_high_prio = yes
 		potential = {
 			OR = { trait = eldritch_scholar trait = veteran_wizard trait = arcane_master }
-			has_lifestyle_magic_trigger = no
+			NOR = { trait = summoner trait = enchanter trait = herbalist trait = evoker trait = alchemist }
 		}
 		allow = {
 			prisoner = no
 			custom_tooltip = {
 				text = arcane_school_room_tt
-				can_gain_lifestyle_magic_trigger = yes
+				lifestyle_traits < 3
 			}
 		}
 		effect = {

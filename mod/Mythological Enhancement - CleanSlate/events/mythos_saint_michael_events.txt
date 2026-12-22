@@ -667,3 +667,62 @@ character_event = {
 		}
 	}
 }
+
+# SMICHAEL.80 - Resultado da investigacao (oculto, ROOT = cacador)
+character_event = {
+	id = SMICHAEL.80
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:sm_suspect = {
+					is_alive = yes
+					trait = necromancer
+				}
+			}
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 intrigue = 14 }
+					event_target:sm_suspect = {
+						set_character_flag = necromancer_exposed
+						character_event = { id = ARCANE.56 }
+					}
+					change_society_currency = 200
+					character_event = { id = SMICHAEL.81 }
+				}
+				40 = {
+					character_event = { id = SMICHAEL.82 }
+				}
+			}
+		}
+		else = {
+			character_event = { id = SMICHAEL.82 }
+		}
+	}
+}
+
+character_event = {
+	id = SMICHAEL.81
+	desc = EVTDESC_SMICHAEL.81
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.81
+	}
+}
+
+character_event = {
+	id = SMICHAEL.82
+	desc = EVTDESC_SMICHAEL.82
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.82
+	}
+}

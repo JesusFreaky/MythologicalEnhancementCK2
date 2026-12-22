@@ -241,8 +241,6 @@ brew_herbalism_happiness_potion;Brew Potion of Eudaimonia;;;;;;;;;;;;;;
 brew_herbalism_happiness_potion_desc;Using [From.GetHerHis] knowledge of herbs, §Y[From.GetTitledFirstName]§! can brew a potion to raise low spirits.;;;;;;;;;;;;;;
 convert_populace;Convert Populace;;;;;;;;;;;;;x;
 convert_populace_desc;Magically convert the peasantry of a county to your religion.;;;;;;;;;;;;;x;
-change_magic_focus;Change Magic Study;;;;;;;;;;;;;;
-change_magic_focus_desc;Change area of magical expertise, losing all progress.;;;;;;;;;;;;;;
 known_monster;Suspected Monster;;;;;;;;;;;;;x;
 known_monster_desc;This character has taken actions that make the public begin to suspect that true and monstrous evil is afoot...;;;;;;;;;;;;;x;
 expel_satanists;Expel Satanists;;;;;;;;;;;;;x;
@@ -1837,14 +1835,6 @@ EVTOPTB_MYTH_WoL.37;There's nothing we can do. Leave the child in the woods.;;;;
 EVTTOOLTIPB_MYTH_WoL.37;Your court is upset that you would abandon a child.;;;;;;;;;;;;;;
 EVTOPTC_MYTH_WoL.37;I will take care of this child myself.  He will grow up fine.;;;;;;;;;;;;;;
 EVTOPTD_MYTH_WoL.37;I have been praying for a child.  Perhaps this is the answer.;;;;;;;;;;;;;;
-EVTNAMEMYTH_WoL.39;Specialization;;;;;;;;;;;;;;
-EVTDESCMYTH_WoL.39;The universe is an expansive place, and what lies beyond is even more so.  I will need to focus my studies on a specific field;;;;;;;;;;;;;;
-EVTOPTAMYTH_WoL.39;I will call beings from other lands and bind them to my will;;;;;;;;;;;;;;
-EVTOPTBMYTH_WoL.39;I will learn to bewitch people's minds;;;;;;;;;;;;;;
-EVTOPTCMYTH_WoL.39;I will learn the secret to turn metals into gold;;;;;;;;;;;;;;
-EVTOPTDMYTH_WoL.39;I will look close to earth and study the secrets of plants;;;;;;;;;;;;;;
-EVTOPTEMYTH_WoL.39;Perhaps there are other options...;;;;;;;;;;;;;;
-EVTOPTFMYTH_WoL.39;I will study the reanimation of the dead;;;;;;;;;;;;;;
 EVTDESCMYTH_WoL.41;Your understanding of the secrets of the universe has increased.;;;;;;;;;;;;;;
 EVTDESCMYTH_WoL.42;Recent events have increased your knowledge of the magical arts.;;;;;;;;;;;;;;
 EVTDESCMYTH_WoL.43;After all of done, what I'm capable of is an amazement to all.  I have ample reason to be proud.;;;;;;;;;;;;;;
@@ -1973,9 +1963,6 @@ EVTOPTAMYTH_WoL.78;I will need niter, alum, blue vitriol, and acidum salis.;;;;;
 EVTOPTBMYTH_WoL.78;That won't make gold, so I'm not spending gold.;;;;;;;;;;;;;;
 EVTDESCMYTH_WoL.79;I've managed to create Aqua Regia.  I don't have much use for it at the moment, and it loses potency quickly, but merely having done it was educational.;;;;;;;;;;;;;;
 EVTOPTAMYTH_WoL.79;Money well spent.;;;;;;;;;;;;;;
-EVTDESCMYTH_WoL.80;Though I've spent time pursuing a single magical focus, I've been having doubts that this is really the path for me.;;;;;;;;;;;;;;
-EVTOPTAMYTH_WoL.80;Yes, I should persue another path.;;;;;;;;;;;;;;
-EVTOPTBMYTH_WoL.80;No, I'll stick with it a bit longer.;;;;;;;;;;;;;;
 EVTDESCMYTH_WoL.81;From my research, one of the earliest steps in transmuting metal to gold involves yellowing the metal.  Today it stuck me: what if I use something that's already yellow? I'll skip a step! I've got plenty of straw in the stables, and... Look! A spinning wheel!;;;;;;;;;;;;;;
 EVTOPTAMYTH_WoL.81;I shall spin straw into gold!;;;;;;;;;;;;;;
 EVTDESCMYTH_WoL.82;I've spun and spun and lookie what I got! It's gold!;;;;;;;;;;;;;;
@@ -4331,7 +4318,7 @@ arcane_duel;Challenge to an Arcane Duel;;;;;;;;;;;;;x
 arcane_duel_desc;Challenge another mage to a duel of magic. §YPersonal Combat§!, §Ymage level§!, the §YDestruction§! school and §YWard of Flame§! decide it.\nThe winner gains §G150 Prestige§!. The loser loses §R50 Prestige§! and may be §Rwounded, scarred, maimed or killed§!.\nA player can refuse, for §R-100 Prestige§!.;;;;;;;;;;;;;x
 arcane_duel_tt;The duel is fought, or refused by a player.;;;;;;;;;;;;;x
 arcane_duel_cooldown_tt;No Arcane Duel in the last §Y2 years§!;;;;;;;;;;;;;x
-EVTDESC_ARCANE.41;[From.GetTitledFirstName], a master of the School of Destruction, challenges you to an §YArcane Duel§!. Fire against your power, before witnesses.\n\nThe loser may be §Rwounded or killed§!. Refusing costs §R100 Prestige§!.;;;;;;;;;;;;;x
+EVTDESC_ARCANE.41;[arcane_challenger.GetTitledFirstName], a master of the School of Destruction, challenges you to an §YArcane Duel§!. Fire against your power, before witnesses.\n\nThe loser may be §Rwounded or killed§!. Refusing costs §R100 Prestige§!.;;;;;;;;;;;;;x
 EVTOPTA_ARCANE.41;I accept. Let the fire speak.;;;;;;;;;;;;;x
 EVTOPTB_ARCANE.41;I refuse.;;;;;;;;;;;;;x
 EVTDESC_ARCANE.43;Lightning and fire cross the hall. When the smoke clears, you are the one still standing. The tale of this §YArcane Duel§! will spread far.;;;;;;;;;;;;;x
@@ -4401,3 +4388,41 @@ arcane_storm_of_destruction;Cast Storm of Destruction;;;;;;;;;;;;;x
 arcane_storm_of_destruction_desc;Lightning and fire tear through the enemy army.\nYou must be an §YArcane Master§! §Yleading troops in battle§!. Every enemy commander in this battle loses §R-7.5% troops, -25% morale§! (§R-11% troops, -30% morale§! with §YStorm-Born§!).\n§YCost:§! §R-1 Health for a year§! and §R10% chance of a wound§!. Can be cast once a year.;;;;;;;;;;;;;x
 arcane_firebolt_fire;Firebolt;;;;;;;;;;;;;x
 arcane_firebolt_fire_desc;Fire burns in the hands of this mage.;;;;;;;;;;;;;x
+arcane_study_alchemy;Study Alchemy;;;;;;;;;;;;;x
+arcane_study_alchemy_desc;Begin the long study of alchemy. It does not need magic, only patience. Over the years, the alchemy events can make you an §YAlchemist§!.\nNeeds the §YMagic Focus§! and §Y10 Learning§!.;;;;;;;;;;;;;x
+arcane_seek_forbidden_tome;Seek a Forbidden Tome;;;;;;;;;;;;;x
+arcane_seek_forbidden_tome_desc;Pay §Y100 gold§! to agents who search hidden libraries for a book of §YNecromancy§!. In about §Y3 months§! you learn if they found one.\n§G35%§! found (better with §Y20 Learning§! or as §YArcane Master§!), §Y50%§! nothing, §R15%§! rumours spread (§R-50 Piety§!). Can be tried every §Y2 years§!.;;;;;;;;;;;;;x
+arcane_tome_cooldown_tt;No search for a Forbidden Tome in the last §Y2 years§!;;;;;;;;;;;;;x
+arcane_tome_tt;Your agents leave to search for a §YForbidden Tome§!.;;;;;;;;;;;;;x
+arcane_tome_found_tt;You can now use §YEmbrace Necromancy§!.;;;;;;;;;;;;;x
+arcane_tome_cooldown;Searching for a Forbidden Tome;;;;;;;;;;;;;x
+arcane_tome_cooldown_desc;Agents are searching hidden libraries.;;;;;;;;;;;;;x
+arcane_embrace_necromancy;Embrace Necromancy;;;;;;;;;;;;;x
+arcane_embrace_necromancy_desc;Cross the line no mage should cross and take the §Rforbidden school§!. You gain the secret §YNecromancer§! trait, keep your school, and lose §R100 Piety§!.\nNeeds §YVeteran Wizard§!, a school of magic and a free §Ylifestyle trait§! slot.;;;;;;;;;;;;;x
+arcane_necro_key_tt;Has the §YGrave-Touched§! talent, a §YForbidden Tome§! or a bloodline that allows necromancy;;;;;;;;;;;;;x
+arcane_plague_of_the_dead;Cast Plague of the Dead;;;;;;;;;;;;;x
+arcane_plague_of_the_dead_desc;A plague of the grave sweeps through the castle.\nYou must be §Yleading the siege§! of a holding. The enemy garrison takes §R-20% troops, -15% morale§! (§R-30% / -20%§! as §YArcane Master§!, §R5% more§! with §YGrave-Touched§!).\n§R15% chance the plague hits your own army (-5% troops).§!\n§RCasting it exposes you as a necromancer.§!\n§YCost:§! §R-1 Health for a year§! and §R10% chance of a wound§!. Can be cast once a year.;;;;;;;;;;;;;x
+arcane_raise_the_fallen;Cast Raise the Fallen;;;;;;;;;;;;;x
+arcane_raise_the_fallen_desc;The dead of the battlefield rise and turn on their own side.\nYou must be an §YArcane Master§! §Yleading troops in battle§!. Every enemy commander in this battle loses §R-5% troops, -25% morale§! (§R-7.5% / -30%§! with §YGrave-Touched§!). Your army gains §G+20% morale§!.\n§RCasting it exposes you as a necromancer.§!\n§YCost:§! §R-1 Health for a year§! and §R10% chance of a wound§!. Can be cast once a year.;;;;;;;;;;;;;x
+arcane_plague_back_tt;§R15% chance the plague hits your own army (-5% troops)§!;;;;;;;;;;;;;x
+arcane_necro_exposed_tt;§REveryone will know you are a necromancer.§!;;;;;;;;;;;;;x
+EVTDESC_ARCANE.51;Your agents return with a book bound in grey leather, its pages cold to the touch. Inside are the rites of the §Yforbidden school§!.;;;;;;;;;;;;;x
+EVTOPTA_ARCANE.51;At last.;;;;;;;;;;;;;x
+EVTDESC_ARCANE.52;Your agents return empty-handed. Whatever books of the dead still exist are well hidden.;;;;;;;;;;;;;x
+EVTOPTA_ARCANE.52;I will try again.;;;;;;;;;;;;;x
+EVTDESC_ARCANE.53;Your agents found nothing, but they asked too many questions in the wrong places. Rumours spread that you seek §Rforbidden knowledge§!.;;;;;;;;;;;;;x
+EVTOPTA_ARCANE.53;Let them talk.;;;;;;;;;;;;;x
+EVTDESC_ARCANE.55;You speak the first words of the forbidden rite, and something on the other side answers. You are a §YNecromancer§! now.\n\nKeep it secret: if you are §Rexposed§!, the §YOrder of Saint Michael§! will hunt you.;;;;;;;;;;;;;x
+EVTOPTA_ARCANE.55;The dead will serve me.;;;;;;;;;;;;;x
+EVTDESC_ARCANE.56;Hunters of the §YOrder of Saint Michael§! have found proof of your rites. Your secret is out: everyone now knows you are a §RNecromancer§!, and the Order can hunt you.;;;;;;;;;;;;;x
+EVTOPTA_ARCANE.56;They will regret this.;;;;;;;;;;;;;x
+sm_investigate;Investigate for Necromancy;;;;;;;;;;;;;x
+sm_investigate_desc;Spend §Y100 Valor§! to investigate a mage suspected of §Rnecromancy§!. In about §Y2 months§! you get the result.\nIf the mage is a necromancer, there is a §G60%§! chance (§Gmore with 14 Intrigue§!) to §Rexpose§! them: everyone sees the trait, the Order can hunt them, and you gain §G200 Valor§!.\nCan be used once a year.;;;;;;;;;;;;;x
+sm_investigate_cooldown_tt;No investigation in the last §Yyear§!;;;;;;;;;;;;;x
+sm_investigate_tt;Your hunters start the investigation.;;;;;;;;;;;;;x
+sm_investigate_cooldown;Investigation;;;;;;;;;;;;;x
+sm_investigate_cooldown_desc;An investigation was made recently.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.81;The hunters return with proof: bones, a grey book and witnesses. [sm_suspect.GetTitledName] is a §RNecromancer§!, and now the whole world knows it.;;;;;;;;;;;;;x
+EVTOPTA_SMICHAEL.81;The hunt begins.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.82;The investigation found nothing. Either the suspect is innocent, or very careful.;;;;;;;;;;;;;x
+EVTOPTA_SMICHAEL.82;For now.;;;;;;;;;;;;;x

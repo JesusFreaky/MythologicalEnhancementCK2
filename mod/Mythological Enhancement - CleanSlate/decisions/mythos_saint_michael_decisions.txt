@@ -2,6 +2,50 @@
 # Tudo com ai = no: a IA so ganha pontos e sobe de nivel, nao pesa no multiplayer
 targeted_decisions = {
 
+	# Nivel 2: investigar um mago suspeito de necromancia
+	sm_investigate = {
+		is_in_society = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = order_of_saint_michael
+				rank >= 2
+			}
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			has_education_magic_trigger = yes
+			NOT = { has_character_flag = necromancer_exposed }
+		}
+
+		allow = {
+			is_within_diplo_range = FROM
+			FROM = {
+				prisoner = no
+				society_currency >= 100
+				custom_tooltip = {
+					text = sm_investigate_cooldown_tt
+					NOT = { has_character_modifier = sm_investigate_cooldown }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = sm_suspect
+			FROM = {
+				change_society_currency = -100
+				add_character_modifier = { name = sm_investigate_cooldown years = 1 hidden = yes }
+				custom_tooltip = { text = sm_investigate_tt }
+				hidden_tooltip = { character_event = { id = SMICHAEL.80 days = 60 } }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 	# Nivel 3: caca real a um monstro vivo
 	sm_purge = {
 		is_in_society = yes

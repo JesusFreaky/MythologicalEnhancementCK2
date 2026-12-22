@@ -327,3 +327,91 @@ character_event = {
 		prestige = 50
 	}
 }
+
+# ARCANE.50 - Busca pelo tomo proibido (oculto)
+character_event = {
+	id = ARCANE.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			35 = {
+				modifier = { factor = 1.5 learning = 20 }
+				modifier = { factor = 1.5 trait = arcane_master }
+				set_character_flag = arcane_forbidden_tome
+				character_event = { id = ARCANE.51 }
+			}
+			50 = {
+				character_event = { id = ARCANE.52 }
+			}
+			15 = {
+				piety = -50
+				character_event = { id = ARCANE.53 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ARCANE.51
+	desc = EVTDESC_ARCANE.51
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.51
+		custom_tooltip = { text = arcane_tome_found_tt }
+	}
+}
+
+character_event = {
+	id = ARCANE.52
+	desc = EVTDESC_ARCANE.52
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.52
+	}
+}
+
+character_event = {
+	id = ARCANE.53
+	desc = EVTDESC_ARCANE.53
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.53
+	}
+}
+
+# ARCANE.55 - Abracou a necromancia
+character_event = {
+	id = ARCANE.55
+	desc = EVTDESC_ARCANE.55
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.55
+	}
+}
+
+# ARCANE.56 - O necromante foi exposto pela Order of Saint Michael
+character_event = {
+	id = ARCANE.56
+	desc = EVTDESC_ARCANE.56
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.56
+	}
+}

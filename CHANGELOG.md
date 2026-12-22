@@ -2,6 +2,11 @@
 
 ## Em develop
 
+- Magia, fase 3: Necromancia como escola proibida. A decisão "Embrace Necromancy" é para quem é Veteran Wizard com uma escola e tem o talento Grave-Touched, um Forbidden Tome ou uma bloodline que permite. A decisão "Seek a Forbidden Tome" procura o livro por 100 de ouro.
+- Feitiços de guerra da Necromancia: Plague of the Dead (cerco) e Raise the Fallen (batalha). Usar um deles expõe o necromante.
+- Necromante exposto: todos veem o traço, ele pode ser caçado pela Order of Saint Michael e atacado com Purge the Abomination. Nova decisão da Order, nível 2: "Investigate for Necromancy".
+- Limpeza: saiu o caminho antigo de escolha da escola pelo foco de Magia (eventos MYTH_WoL.39, .80 e .298 e a decisão Change Magic Study). A alquimia agora começa pela decisão "Study Alchemy", sem precisar ser mago.
+
 - Magia, fase 2: decisão "Choose a School of Magic" a partir do Eldritch Scholar. Quatro escolas: Conjuration (Summoner), Enchantment (Enchanter), Nature (Herbalist) e Destruction (novo traço Evoker).
 - Cada escola tem um poder passivo que cresce com o nível de mago: levies, opinião, saúde ou combate pessoal. Herbalist caiu de +4 para +0,5 de saúde e Enchanter de +20 para +5 de opinião, e o resto vem do poder da escola.
 - Feitiços de guerra: um de cerco para Veteran Wizard e um de batalha para Arcane Master em cada escola. Tiram tropas e moral do inimigo, com 1 ano de espera, -1 de saúde e risco de ferimento. O talento da escola deixa o feitiço mais forte.
