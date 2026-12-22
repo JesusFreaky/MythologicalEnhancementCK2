@@ -2,6 +2,14 @@
 
 ## Em develop
 
+- Magos históricos com o sistema novo: todos têm Magic Heritage e um talento, e os que têm escola começam com o poder da escola.
+  - Vlad e Striga: Enchantment e Silver Voice.
+  - Merlin, Rhodric, Uldine e Vseslav: Nature e Green Blood.
+  - Davakonus e Upir: Conjuration e Spirit-Touched.
+  - Apalala e Herensuge: Destruction e Storm-Born.
+  - Skrýmir: Silver Voice.
+  - Os 8 liches do Mali: Grave-Touched.
+
 - Magia, fase 3: Necromancia como escola proibida. A decisão "Embrace Necromancy" é para quem é Veteran Wizard com uma escola e tem o talento Grave-Touched, um Forbidden Tome ou uma bloodline que permite. A decisão "Seek a Forbidden Tome" procura o livro por 100 de ouro.
 - Feitiços de guerra da Necromancia: Plague of the Dead (cerco) e Raise the Fallen (batalha). Usar um deles expõe o necromante.
 - Necromante exposto: todos veem o traço, ele pode ser caçado pela Order of Saint Michael e atacado com Purge the Abomination. Nova decisão da Order, nível 2: "Investigate for Necromancy".
