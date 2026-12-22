@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Order of Saint Michael: as 4 relíquias lendárias somem quando o dono morre e podem ser achadas de novo por outro caçador.
+
 - The Order of Saint Michael: sociedade de caçadores de monstros para cristãos, muçulmanos e judeus (Initiate, Hunter, Warden, Archwarden; moeda Valor). Nível 1: treino com Conditioning I a V (até +4 Martial, +1 saúde, +30 de combate; cai sem treinar e com a idade). Nível 2: caças fora da tela (lobo, ghoul, espírito, troll, wyvern). Nível 3: caça real a monstros vivos do jogo, forja de 4 armas de caçador e o traço Monster Hunter. Nível 4: busca pelas 4 relíquias lendárias, únicas no mundo. A guerra "Slay Monster" virou "Purge the Abomination". A Ordem de Helsing continua.
 
 - Ícone do traço Necromancer corrigido (apontava para um arquivo que não existe).

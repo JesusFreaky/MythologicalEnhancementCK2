@@ -629,3 +629,37 @@ character_event = {
 		}
 	}
 }
+
+# SMICHAEL.70 - Morte do dono: a reliquia volta a ficar perdida para outro cacador achar
+character_event = {
+	id = SMICHAEL.70
+	hide_window = yes
+	is_triggered_only = yes # on_death
+
+	trigger = {
+		any_artifact = { has_artifact_flag = saint_michael_relic }
+	}
+
+	immediate = {
+		any_artifact = {
+			limit = { artifact_type = sm_dawnbreaker_bow }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_dawnbreaker
+		}
+		any_artifact = {
+			limit = { artifact_type = sm_morning_star_benedict }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_morning_star
+		}
+		any_artifact = {
+			limit = { artifact_type = sm_last_light }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_last_light
+		}
+		any_artifact = {
+			limit = { artifact_type = sm_lions_ring }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_lions_ring
+		}
+	}
+}
