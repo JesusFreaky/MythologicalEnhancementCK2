@@ -2317,10 +2317,18 @@ character_event = { # Hunt Apostates meta event
 			limit = {
 				event_target:suspected_monster = { is_alive = yes }
 				NOT = { event_target:accused_apostate = { always = yes } }
+
+				# Mythological Enhancement: no maximo um monstro achado a cada 5 anos por reino
+				liege = {
+					OR = {
+						NOT = { has_character_flag = mythos_monster_found_recently }
+						had_character_flag = { flag = mythos_monster_found_recently days = 1825 }
+					}
+				}
 			}
 
 			random_list = {
-				10 = {
+				3 = { # Mythological Enhancement: era 10, achava monstros demais
 					mult_modifier = {
 						factor = 1.3
 						learning >= 10
@@ -2339,21 +2347,6 @@ character_event = { # Hunt Apostates meta event
 					mult_modifier = {
 						factor = 1.25
 						learning >= 16
-					}
-
-					mult_modifier = {
-						factor = 1.25
-						learning >= 18
-					}
-
-					mult_modifier = {
-						factor = 1.25
-						learning >= 20
-					}
-
-					mult_modifier = {
-						factor = 1.25
-						learning >= 22
 					}
 
 					mult_modifier = {
@@ -2399,6 +2392,11 @@ character_event = { # Hunt Apostates meta event
 					}
 
 					set_character_flag = monster_was_found
+
+					liege = {
+						clr_character_flag = mythos_monster_found_recently
+						set_character_flag = mythos_monster_found_recently
+					}
 
 					event_target:suspected_monster = {
 						save_event_target_as = accused_apostate

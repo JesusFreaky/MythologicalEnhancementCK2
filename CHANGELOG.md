@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Hunt Apostates acha bem menos monstros escondidos: chance base de 10 para 3, o bônus de Learning para em 16, e cada reino acha no máximo um monstro a cada 5 anos.
+
 - Penthièvre em 769: o ducado é criado para Budic, que já tinha Penthièvre e Trégor, como vassalo de Carlos Magno.
 
 - França e Lotaríngia em 769: cada ducado tem uma casa própria, sem parentesco próximo com outro duque, para um ducado não herdar o outro. Casas novas: d'Autun (Borgonha), Theodbertine (Berry), Guilhemid (Toulouse) e Archambaud (Bourbon). Suábia vira Alaholfinger e Holanda vira Gerulfing.
