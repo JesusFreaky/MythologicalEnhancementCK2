@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Arthur Pendragon, Britannia em condados, Irlanda celta e correções da Francia (22/12/2026)
+
 - Pendragon: a bloodline dá claims em todos os condados da Inglaterra, Gales e Escócia (o Arthur no início, os descendentes ao virar adultos). Excalibur ajustada: +40 de combate pessoal, +3 Martial, +1 de saúde, +10 de opinião dos vassalos, +10% de moral, +10% de levies e prestígio.
 
 - Escócia em 769: o reino e os ducados escoceses (Galloway, Lothian, Moray, Man e Ilhas) começam sem dono e os 18 condados ficam independentes, como na Inglaterra e na Irlanda. 2 condes novos.
