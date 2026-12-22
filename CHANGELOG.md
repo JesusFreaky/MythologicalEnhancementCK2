@@ -3,7 +3,8 @@
 ## Em develop
 
 - Magos históricos com o sistema novo: todos têm Magic Heritage e um talento, e os que têm escola começam com o poder da escola.
-  - Vlad e Striga: Enchantment e Silver Voice.
+  - Vlad: Enchantment e Grave-Touched.
+  - Striga: Enchantment e Silver Voice.
   - Merlin, Rhodric, Uldine e Vseslav: Nature e Green Blood.
   - Davakonus e Upir: Conjuration e Spirit-Touched.
   - Apalala e Herensuge: Destruction e Storm-Born.
