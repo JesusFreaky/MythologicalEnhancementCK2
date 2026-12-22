@@ -19,19 +19,19 @@ character_event = {
 		k_england = {
 			any_de_jure_vassal_title = {
 				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_weak_claim = PREV }
+				ROOT = { add_claim = PREV }
 			}
 		}
 		k_wales = {
 			any_de_jure_vassal_title = {
 				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_weak_claim = PREV }
+				ROOT = { add_claim = PREV }
 			}
 		}
 		k_scotland = {
 			any_de_jure_vassal_title = {
 				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_weak_claim = PREV }
+				ROOT = { add_claim = PREV }
 			}
 		}
 		if = {
@@ -49,7 +49,7 @@ character_event = {
 			c_268949 = { give_minor_title = title_regent }
 			set_guardian = c_268949
 		}
-		character_event = { id = PENDRAGON.2 days = 1461 }
+		character_event = { id = PENDRAGON.2 days = 30 }
 	}
 }
 
@@ -75,7 +75,7 @@ character_event = {
 		name = EVTOPTA_PENDRAGON_2
 		add_character_modifier = {
 			name = pendragon_sword_training
-			years = 4
+			years = 2
 		}
 		change_martial = 2
 	}
@@ -92,35 +92,10 @@ character_event = {
 
 	has_character_flag = is_arthur_pendragon
 
-	trigger = {
-		NOT = { trait = brilliant_strategist }
-	}
-
 	immediate = {
-		remove_trait = amateurish_plotter
-		remove_trait = flamboyant_schemer
-		remove_trait = intricate_webweaver
-		remove_trait = elusive_shadow
-		remove_trait = naive_appeaser
-		remove_trait = underhanded_rogue
-		remove_trait = charismatic_negotiator
-		remove_trait = grey_eminence
-		remove_trait = indulgent_wastrel
-		remove_trait = thrifty_clerk
-		remove_trait = fortune_builder
-		remove_trait = midas_touched
-		remove_trait = misguided_warrior
-		remove_trait = tough_soldier
-		remove_trait = skilled_tactician
-		remove_trait = detached_priest
-		remove_trait = dutiful_cleric
-		remove_trait = scholarly_theologian
-		remove_trait = mastermind_theologian
-		remove_trait = novice_mage
-		remove_trait = eldritch_scholar
-		remove_trait = veteran_wizard
-		remove_trait = arcane_master
-		add_trait = brilliant_strategist
+		pendragon_coming_of_age_effect = yes
+		character_event = { id = PENDRAGON.5 days = 5 }
+	
 	}
 
 	option = {
@@ -158,6 +133,37 @@ character_event = {
 				limit = { tier = COUNT NOT = { holder = ROOT } }
 				ROOT = { add_weak_claim = PREV }
 			}
+		}
+	}
+}
+
+# PENDRAGON.5 - Alguns dias depois da maioridade: tira a educacao que o jogo deu por cima
+character_event = {
+	id = PENDRAGON.5
+	hide_window = yes
+	is_triggered_only = yes
+	has_character_flag = is_arthur_pendragon
+	immediate = {
+		pendragon_coming_of_age_effect = yes
+	}
+}
+
+# PENDRAGON.6 - Nascidos do sangue Pendragon tem mais chance de Prodigy e Powerful
+character_event = {
+	id = PENDRAGON.6
+	hide_window = yes
+	is_triggered_only = yes # on_birth
+	trigger = {
+		father_even_if_dead = { any_owned_bloodline = { has_bloodline_flag = pendragon } }
+	}
+	immediate = {
+		random = {
+			chance = 30
+			pendragon_prodigy_effect = yes
+		}
+		random = {
+			chance = 30
+			pendragon_powerful_effect = yes
 		}
 	}
 }

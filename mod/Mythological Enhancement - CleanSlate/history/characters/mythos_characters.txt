@@ -3663,7 +3663,7 @@
 	trait=zealous
 	752.12.1={
 		birth=yes
-		effect = { set_character_flag = checked_race }
+		effect = { set_character_flag = checked_race set_character_flag = plot_immune }
 		create_bloodline = {
 			type = BL_nephilim_descendant
 		}
@@ -9998,7 +9998,7 @@
 	trait=scarred
 	738.5.10={
 		birth=yes
-		effect={ set_character_flag = checked_race }
+		effect={ set_character_flag = checked_race add_character_modifier = { name = kratos_imperial_favor duration = -1 } }
 	}
 	755.7.1={
 		add_spouse=268911
@@ -10608,18 +10608,18 @@
 	dynasty = 1049535
 	religion = catholic
 	culture = welsh
-	martial = 8
-	diplomacy = 6
-	stewardship = 5
-	intrigue = 3
-	learning = 5
+	martial = 12
+	diplomacy = 10
+	stewardship = 8
+	intrigue = 6
+	learning = 6
 	trait = genius_1
 	trait = strong_1
 	trait = brave
 	disallow_random_traits = yes
-	761.1.1 = {
+	755.1.1 = {
 		birth = yes
-		effect = { set_character_flag = is_arthur_pendragon set_character_flag = checked_race }
+		effect = { set_character_flag = is_arthur_pendragon set_character_flag = checked_race set_graphical_culture = english }
 		create_bloodline = { type = BL_pendragon has_dlc = "Holy Fury" }
 	}
 	830.1.1 = { death = yes }
@@ -10642,6 +10642,8 @@
 	trait = herbalist
 	trait = green_blood
 	trait = magic_heritage
+	trait = immortal
+	immortal_age = 60
 	disallow_random_traits = yes
 	700.1.1 = {
 		birth = yes

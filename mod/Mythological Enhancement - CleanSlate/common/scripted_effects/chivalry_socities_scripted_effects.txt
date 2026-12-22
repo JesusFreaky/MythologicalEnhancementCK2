@@ -2019,11 +2019,20 @@ chivalry_local_wound_tooltip = {
 
 chivalry_skip_duel = {
 	custom_tooltip = { text = chivalry_duel_skip }
+	if = { limit = { combat_rating_diff = { who = FROM value = 40 } } custom_tooltip = { text = chivalry_odds_overwhelming } }
+	if = { limit = { combat_rating_diff = { who = FROM value = 20 } NOT = { combat_rating_diff = { who = FROM value = 40 } } } custom_tooltip = { text = chivalry_odds_good } }
+	if = { limit = { NOT = { combat_rating_diff = { who = FROM value = 20 } } FROM = { NOT = { combat_rating_diff = { who = ROOT value = 20 } } } } custom_tooltip = { text = chivalry_odds_even } }
+	if = { limit = { FROM = { combat_rating_diff = { who = ROOT value = 20 } NOT = { combat_rating_diff = { who = ROOT value = 40 } } } } custom_tooltip = { text = chivalry_odds_poor } }
+	if = { limit = { FROM = { combat_rating_diff = { who = ROOT value = 40 } } } custom_tooltip = { text = chivalry_odds_hopeless } }
+	custom_tooltip = { text = chivalry_odds_why }
+	save_event_target_as = combatant_1
+	FROM = { save_event_target_as = combatant_2 }
 	set_character_flag = chivalry_duel_ongoing
 	FROM = { set_character_flag = chivalry_duel_ongoing }
 	hidden_tooltip = {
 		random_list = {
 			10 = { #win normal duel
+				modifier = { factor = 4 me_duel_1_counters_2_trigger = yes } # Mythos: counters entre criaturas
 				trigger = {
 					NOR = {
 						has_character_flag = chivalry_duel_wounded
@@ -2031,51 +2040,51 @@ chivalry_skip_duel = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 10 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 20 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 30 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 40 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 50 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 60 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 120 } }
 				}
 				modifier = {
@@ -2098,6 +2107,7 @@ chivalry_skip_duel = {
 				FROM = { character_event = { id = CHI.328 } } #Lost
 			}
 			10 = { #lose normal duel
+				modifier = { factor = 4 me_duel_2_counters_1_trigger = yes }
 				trigger = {
 					NOR = {
 						has_character_flag = chivalry_duel_wounded
@@ -2105,51 +2115,51 @@ chivalry_skip_duel = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 10 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 20 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 30 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 40 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 50 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 60 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 120 } }
 				}
 				modifier = {
@@ -2179,51 +2189,51 @@ chivalry_skip_duel = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 120 } }
 				}
 				modifier = {
@@ -2251,51 +2261,51 @@ chivalry_skip_duel = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 120 } }
 				}
 				modifier = {
@@ -2323,51 +2333,51 @@ chivalry_skip_duel = {
 					has_character_flag = chivalry_duel_wounded
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 120 } }
 				}
 				modifier = {
@@ -2395,51 +2405,51 @@ chivalry_skip_duel = {
 					has_character_flag = chivalry_duel_wounded
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 120 } }
 				}
 				modifier = {
@@ -2467,51 +2477,51 @@ chivalry_skip_duel = {
 					has_character_flag = chivalry_duel_death
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 120 } }
 				}
 				modifier = {
@@ -2536,51 +2546,51 @@ chivalry_skip_duel = {
 					has_character_flag = chivalry_duel_death
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROM = { combat_rating_diff = { who = ROOT value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROM value = 120 } }
 				}
 				modifier = {
@@ -2609,11 +2619,20 @@ chivalry_skip_duel = {
 
 chivalry_skip_duel_FROMFROM = {
 	custom_tooltip = { text = chivalry_duel_skip }
+	if = { limit = { combat_rating_diff = { who = FROMFROM value = 40 } } custom_tooltip = { text = chivalry_odds_overwhelming } }
+	if = { limit = { combat_rating_diff = { who = FROMFROM value = 20 } NOT = { combat_rating_diff = { who = FROMFROM value = 40 } } } custom_tooltip = { text = chivalry_odds_good } }
+	if = { limit = { NOT = { combat_rating_diff = { who = FROMFROM value = 20 } } FROMFROM = { NOT = { combat_rating_diff = { who = ROOT value = 20 } } } } custom_tooltip = { text = chivalry_odds_even } }
+	if = { limit = { FROMFROM = { combat_rating_diff = { who = ROOT value = 20 } NOT = { combat_rating_diff = { who = ROOT value = 40 } } } } custom_tooltip = { text = chivalry_odds_poor } }
+	if = { limit = { FROMFROM = { combat_rating_diff = { who = ROOT value = 40 } } } custom_tooltip = { text = chivalry_odds_hopeless } }
+	custom_tooltip = { text = chivalry_odds_why }
+	save_event_target_as = combatant_1
+	FROMFROM = { save_event_target_as = combatant_2 }
 	set_character_flag = chivalry_duel_ongoing
 	FROMFROM = { set_character_flag = chivalry_duel_ongoing }
 	hidden_tooltip = {
 		random_list = {
 			10 = { #win normal duel
+				modifier = { factor = 4 me_duel_1_counters_2_trigger = yes } # Mythos: counters entre criaturas
 				trigger = {
 					NOR = {
 						has_character_flag = chivalry_duel_wounded
@@ -2621,51 +2640,51 @@ chivalry_skip_duel_FROMFROM = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 10 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 20 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 30 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 40 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 50 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 60 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 120 } }
 				}
 				modifier = {
@@ -2688,6 +2707,7 @@ chivalry_skip_duel_FROMFROM = {
 				FROMFROM = { character_event = { id = CHI.328 } } #Lost
 			}
 			10 = { #lose normal duel
+				modifier = { factor = 4 me_duel_2_counters_1_trigger = yes }
 				trigger = {
 					NOR = {
 						has_character_flag = chivalry_duel_wounded
@@ -2695,51 +2715,51 @@ chivalry_skip_duel_FROMFROM = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 10 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 20 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 30 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 40 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 50 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 60 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 120 } }
 				}
 				modifier = {
@@ -2769,51 +2789,51 @@ chivalry_skip_duel_FROMFROM = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 120 } }
 				}
 				modifier = {
@@ -2841,51 +2861,51 @@ chivalry_skip_duel_FROMFROM = {
 					}
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 120 } }
 				}
 				modifier = {
@@ -2913,51 +2933,51 @@ chivalry_skip_duel_FROMFROM = {
 					has_character_flag = chivalry_duel_wounded
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 120 } }
 				}
 				modifier = {
@@ -2985,51 +3005,51 @@ chivalry_skip_duel_FROMFROM = {
 					has_character_flag = chivalry_duel_wounded
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 120 } }
 				}
 				modifier = {
@@ -3057,51 +3077,51 @@ chivalry_skip_duel_FROMFROM = {
 					has_character_flag = chivalry_duel_death
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 120 } }
 				}
 				modifier = {
@@ -3125,51 +3145,51 @@ chivalry_skip_duel_FROMFROM = {
 					has_character_flag = chivalry_duel_death
 				}
 				modifier = { #Generic modifiers
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 10 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 20 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 30 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 40 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 50 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					FROMFROM = { combat_rating_diff = { who = ROOT value = 60 } }				
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 70 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 80 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 90 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 100 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 110 } }
 				}
 				modifier = {
-					factor = 1.50
+					factor = 2
 					ROOT = { combat_rating_diff = { who = FROMFROM value = 120 } }
 				}
 				modifier = {
