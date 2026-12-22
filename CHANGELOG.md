@@ -2,6 +2,10 @@
 
 ## Em develop
 
+- Irlanda celta: as 19 províncias e os governantes irlandeses (e suas famílias) são da fé celta em todas as datas; os nórdicos de Dublin continuam nórdicos. Cornwall, Devon e Dyfed voltam a ser católicos e bretões/galeses.
+- O gigante Cormoran deixa Cornwall e governa Meath, no meio da Irlanda, em 769.
+- Locais sagrados celtas: Meath (Tara), Kildare e Oriel (Armagh), mais Gwynedd e Galloway. Saem Essex, Chartres e Vannes.
+
 - Carlos Magno começa com construções médias em Paris, Senlis, Orléans e Sens (muralhas, keep, town, quartéis, mercado, mosteiro e escola de nível 1 e 2).
 
 - Lobby: a aba Republics saiu. A lista de personagens interessantes de 769 ganhou as jogadas novas (Bizâncio, Gilgamesh, Kratos, Ragnarr, o lich Takoi e o lycan Cirulis), com descrição curta.
