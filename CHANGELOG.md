@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Order of Saint Michael, rework da magia e ícones dos talentos (22/12/2026)
+
 - Magos históricos com o sistema novo: todos têm Magic Heritage e um talento, e os que têm escola começam com o poder da escola.
   - Vlad: Enchantment e Grave-Touched.
   - Striga: Enchantment e Silver Voice.
