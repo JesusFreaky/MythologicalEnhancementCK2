@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- The Order of Saint Michael: sociedade de caçadores de monstros para cristãos, muçulmanos e judeus (Initiate, Hunter, Warden, Archwarden; moeda Valor). Nível 1: treino com Conditioning I a V (até +4 Martial, +1 saúde, +30 de combate; cai sem treinar e com a idade). Nível 2: caças fora da tela (lobo, ghoul, espírito, troll, wyvern). Nível 3: caça real a monstros vivos do jogo, forja de 4 armas de caçador e o traço Monster Hunter. Nível 4: busca pelas 4 relíquias lendárias, únicas no mundo. A guerra "Slay Monster" virou "Purge the Abomination". A Ordem de Helsing continua.
+
 - Ícone do traço Necromancer corrigido (apontava para um arquivo que não existe).
 - Sudário de Jesus agora pode ser achado na caça a relíquias cristãs (só um no mundo). Coroa dos Gigantes agora vai para quem reforma a fé jotnar. Coroa de Espinhos e Mão de São Demétrio continuam como no jogo base: achadas na caça a relíquias, não começam com ninguém.
 

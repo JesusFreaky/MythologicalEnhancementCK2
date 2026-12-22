@@ -1,0 +1,180 @@
+# The Order of Saint Michael: poderes da sociedade dos cacadores
+# Tudo com ai = no: a IA so ganha pontos e sobe de nivel, nao pesa no multiplayer
+targeted_decisions = {
+
+	# Nivel 3: caca real a um monstro vivo
+	sm_purge = {
+		is_in_society = yes
+		ai = no
+
+		from_potential = {
+			society_rank = {
+				society = order_of_saint_michael
+				rank >= 3
+			}
+		}
+
+		potential = {
+			sm_prey_trigger = yes
+			NOT = { character = FROM }
+		}
+
+		allow = {
+			is_within_diplo_range = FROM
+			FROM = {
+				prisoner = no
+				is_incapable = no
+				is_inaccessible_trigger = no
+				society_currency >= 300
+				custom_tooltip = {
+					text = sm_purge_cooldown_tt
+					NOT = { has_character_modifier = sm_purge_cooldown }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = sm_prey
+			FROM = {
+				change_society_currency = -300
+				add_character_modifier = { name = sm_purge_cooldown years = 3 }
+				character_event = { id = SMICHAEL.30 }
+			}
+			if = {
+				limit = { ai = no }
+				character_event = { id = SMICHAEL.35 days = 30 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
+
+decisions = {
+
+	# Nivel 1: treino fisico, sobe o Conditioning
+	sm_train = {
+		is_in_society = yes
+		ai = no
+
+		potential = {
+			society_member_of = order_of_saint_michael
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			custom_tooltip = {
+				text = sm_train_cooldown_tt
+				NOT = { has_character_modifier = sm_train_cooldown }
+			}
+		}
+
+		effect = {
+			add_character_modifier = { name = sm_train_cooldown days = 183 }
+			character_event = { id = SMICHAEL.10 }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# Nivel 2: caca fora da tela
+	sm_hunt = {
+		is_in_society = yes
+		ai = no
+
+		potential = {
+			society_rank = {
+				society = order_of_saint_michael
+				rank >= 2
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			war = no
+			custom_tooltip = {
+				text = sm_hunt_cooldown_tt
+				NOT = { has_character_modifier = sm_hunt_cooldown }
+			}
+		}
+
+		effect = {
+			add_character_modifier = { name = sm_hunt_cooldown years = 1 }
+			character_event = { id = SMICHAEL.20 }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# Nivel 3: forja de uma arma de cacador
+	sm_forge = {
+		is_in_society = yes
+		ai = no
+
+		potential = {
+			society_rank = {
+				society = order_of_saint_michael
+				rank >= 3
+			}
+		}
+
+		allow = {
+			prisoner = no
+			wealth >= 150
+			society_currency >= 200
+			custom_tooltip = {
+				text = sm_forge_cooldown_tt
+				NOT = { has_character_modifier = sm_forge_cooldown }
+			}
+			NAND = {
+				has_artifact = sm_silver_chain_whip
+				has_artifact = sm_sunsteel_crossbow
+				has_artifact = sm_blessed_silver_sword
+				has_artifact = sm_hunters_longcoat
+			}
+		}
+
+		effect = {
+			wealth = -150
+			change_society_currency = -200
+			add_character_modifier = { name = sm_forge_cooldown years = 3 }
+			character_event = { id = SMICHAEL.40 days = 90 tooltip = sm_forge_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# Nivel 4: busca pelas reliquias lendarias
+	sm_relic_quest = {
+		is_in_society = yes
+		ai = no
+
+		potential = {
+			society_rank = {
+				society = order_of_saint_michael
+				rank >= 4
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			society_currency >= 500
+			sm_relic_left_trigger = yes
+			custom_tooltip = {
+				text = sm_relic_cooldown_tt
+				NOT = { has_character_modifier = sm_relic_cooldown }
+			}
+		}
+
+		effect = {
+			change_society_currency = -500
+			add_character_modifier = { name = sm_relic_cooldown years = 5 }
+			character_event = { id = SMICHAEL.50 days = 365 tooltip = sm_relic_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
