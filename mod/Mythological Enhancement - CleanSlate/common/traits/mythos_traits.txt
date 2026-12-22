@@ -814,13 +814,14 @@ summoner = {
 	lifestyle = yes
 	
 	opposites = {
+		evoker
 		enchanter
 		alchemist
 		herbalist
 	}
 	
 	learning = 2
-	levy_size = 0.15
+	# levy_size vem do school_power_conj (arcane)
 	
 	# Also results in larger armies from summoning spell and higher success rate.
 	# Gives acess to an additional spell
@@ -842,6 +843,7 @@ alchemist = {
 	lifestyle = yes
 	
 	opposites = {
+		evoker
 		enchanter
 		summoner
 		herbalist
@@ -872,13 +874,14 @@ enchanter = {
 	lifestyle = yes
 	
 	opposites = {
+		evoker
 		summoner
 		alchemist
 		herbalist
 	}
 	
 	learning = 2
-	general_opinion = 20
+	general_opinion = 5
 	
 	# Improves the Aura spell
 	# Grants additional spells on prisoners
@@ -898,6 +901,7 @@ herbalist = {
 	lifestyle = yes
 	
 	opposites = {
+		evoker
 		enchanter
 		alchemist
 		summoner
@@ -906,7 +910,7 @@ herbalist = {
 	# Non-mages can have this trait
 	
 	learning = 1
-	health = 4
+	health = 0.5
 	
 	# Gives an option to find medicinal herbs when sick, giving an extra health boost beyond physicians
 	# Can rarely find a pancea, which can use any illness - 1 use, by decision, inherited
@@ -2275,4 +2279,30 @@ grave_touched = {
 	intrigue = 1
 	learning = 1
 	general_opinion = -5
+}
+
+# Rework da magia: escola de Destruction (traco de estilo de vida)
+evoker = {
+	lifestyle = yes
+
+	opposites = {
+		summoner
+		alchemist
+		enchanter
+		herbalist
+	}
+
+	learning = 1
+	martial = 1
+
+	same_opinion = 10
+
+	ruler_designer_cost = 0
+
+	male_insult = INSULT_OCCULTIST
+	female_insult = INSULT_OCCULTIST
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_GODLESS
+	female_insult_adj = INSULT_GODLESS
+	child_insult_adj = INSULT_WEIRD
 }

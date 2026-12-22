@@ -73,3 +73,122 @@ arcane_gift_effect = {
 	}
 	clr_character_flag = arcane_gift_done
 }
+
+# Poder da escola: tira o antigo e poe o do nivel atual
+arcane_school_power_effect = {
+	remove_character_modifier = school_power_conj_2
+	remove_character_modifier = school_power_conj_3
+	remove_character_modifier = school_power_conj_4
+	remove_character_modifier = school_power_ench_2
+	remove_character_modifier = school_power_ench_3
+	remove_character_modifier = school_power_ench_4
+	remove_character_modifier = school_power_nat_2
+	remove_character_modifier = school_power_nat_3
+	remove_character_modifier = school_power_nat_4
+	remove_character_modifier = school_power_destr_2
+	remove_character_modifier = school_power_destr_3
+	remove_character_modifier = school_power_destr_4
+	if = {
+		limit = { trait = summoner }
+		if = {
+			limit = { trait = arcane_master }
+			add_character_modifier = { name = school_power_conj_4 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = veteran_wizard }
+			add_character_modifier = { name = school_power_conj_3 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = eldritch_scholar }
+			add_character_modifier = { name = school_power_conj_2 duration = -1 }
+		}
+	}
+	if = {
+		limit = { trait = enchanter }
+		if = {
+			limit = { trait = arcane_master }
+			add_character_modifier = { name = school_power_ench_4 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = veteran_wizard }
+			add_character_modifier = { name = school_power_ench_3 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = eldritch_scholar }
+			add_character_modifier = { name = school_power_ench_2 duration = -1 }
+		}
+	}
+	if = {
+		limit = { trait = herbalist }
+		if = {
+			limit = { trait = arcane_master }
+			add_character_modifier = { name = school_power_nat_4 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = veteran_wizard }
+			add_character_modifier = { name = school_power_nat_3 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = eldritch_scholar }
+			add_character_modifier = { name = school_power_nat_2 duration = -1 }
+		}
+	}
+	if = {
+		limit = { trait = evoker }
+		if = {
+			limit = { trait = arcane_master }
+			add_character_modifier = { name = school_power_destr_4 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = veteran_wizard }
+			add_character_modifier = { name = school_power_destr_3 duration = -1 }
+		}
+		else_if = {
+			limit = { trait = eldritch_scholar }
+			add_character_modifier = { name = school_power_destr_2 duration = -1 }
+		}
+	}
+}
+
+# Custo de um feitico de guerra: cansaco e risco de ferimento
+arcane_war_cost_effect = {
+	add_character_modifier = { name = arcane_exhaustion days = 365 }
+	random = {
+		chance = 10
+		if = {
+			limit = { NOT = { trait = wounded } }
+			add_trait = wounded
+		}
+	}
+}
+
+# Ferimento de quem perde um duelo arcano (o Ward of Flame evita a morte)
+arcane_duel_wound_effect = {
+	random_list = {
+		60 = {
+			if = {
+				limit = { NOT = { trait = wounded } }
+				add_trait = wounded
+			}
+		}
+		25 = {
+			if = {
+				limit = { NOT = { trait = scarred } }
+				add_trait = scarred
+			}
+		}
+		10 = {
+			if = {
+				limit = { NOT = { trait = maimed } }
+				add_trait = maimed
+			}
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				has_character_modifier = arcane_ward
+			}
+			death = { death_reason = death_duel }
+		}
+	}
+}

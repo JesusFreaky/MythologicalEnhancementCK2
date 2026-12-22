@@ -152,3 +152,178 @@ character_event = {
 		custom_tooltip = { text = arcane_fail_tt }
 	}
 }
+
+# ARCANE.20 - Escolher a escola de magia
+character_event = {
+	id = ARCANE.20
+	desc = EVTDESC_ARCANE.20
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.20
+		add_trait = summoner
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = spirit_touched
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ARCANE.20
+		add_trait = enchanter
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = silver_voice
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ARCANE.20
+		add_trait = herbalist
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = green_blood
+			}
+		}
+	}
+	option = {
+		name = EVTOPTD_ARCANE.20
+		add_trait = evoker
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = storm_born
+			}
+		}
+	}
+	option = {
+		name = EVTOPTE_ARCANE.20
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ARCANE.41 - Um jogador e desafiado para um duelo arcano (ROOT = desafiado)
+character_event = {
+	id = ARCANE.41
+	desc = EVTDESC_ARCANE.41
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.41
+		event_target:arcane_challenger = { character_event = { id = ARCANE.42 } }
+	}
+	option = {
+		name = EVTOPTB_ARCANE.41
+		prestige = -100
+		event_target:arcane_challenger = { character_event = { id = ARCANE.45 } }
+	}
+}
+
+# ARCANE.42 - Resolucao do duelo (ROOT = desafiante)
+character_event = {
+	id = ARCANE.42
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					prisoner = yes
+					is_incapable = yes
+					event_target:arcane_challenged = { OR = { is_alive = no prisoner = yes } }
+				}
+			}
+			break = yes
+		}
+		export_to_variable = { which = sm_score value = combat_rating who = ROOT }
+		if = { limit = { ROOT = { trait = arcane_master } } change_variable = { which = sm_score value = 20 } }
+		else_if = { limit = { ROOT = { trait = veteran_wizard } } change_variable = { which = sm_score value = 10 } }
+		else_if = { limit = { ROOT = { trait = eldritch_scholar } } change_variable = { which = sm_score value = 5 } }
+		if = { limit = { ROOT = { trait = evoker } } change_variable = { which = sm_score value = 10 } }
+		if = { limit = { ROOT = { has_character_modifier = arcane_ward } } change_variable = { which = sm_score value = 10 } }
+		export_to_variable = { which = sm_score_foe value = combat_rating who = event_target:arcane_challenged }
+		if = { limit = { event_target:arcane_challenged = { trait = arcane_master } } change_variable = { which = sm_score_foe value = 20 } }
+		else_if = { limit = { event_target:arcane_challenged = { trait = veteran_wizard } } change_variable = { which = sm_score_foe value = 10 } }
+		else_if = { limit = { event_target:arcane_challenged = { trait = eldritch_scholar } } change_variable = { which = sm_score_foe value = 5 } }
+		if = { limit = { event_target:arcane_challenged = { trait = evoker } } change_variable = { which = sm_score_foe value = 10 } }
+		if = { limit = { event_target:arcane_challenged = { has_character_modifier = arcane_ward } } change_variable = { which = sm_score_foe value = 10 } }
+		subtract_variable = { which = sm_score which = sm_score_foe }
+		change_variable = { which = sm_score value = 50 }
+		sm_roll_effect = yes
+		if = {
+			limit = { has_character_flag = sm_won }
+			clr_character_flag = sm_won
+			save_event_target_as = arcane_duel_winner
+			event_target:arcane_challenged = { save_event_target_as = arcane_duel_loser }
+		}
+		else = {
+			event_target:arcane_challenged = { save_event_target_as = arcane_duel_winner }
+			save_event_target_as = arcane_duel_loser
+		}
+		event_target:arcane_duel_winner = {
+			prestige = 150
+			character_event = { id = ARCANE.43 }
+		}
+		event_target:arcane_duel_loser = {
+			prestige = -50
+			character_event = { id = ARCANE.44 }
+		}
+	}
+}
+
+# ARCANE.43 - Venceu o duelo
+character_event = {
+	id = ARCANE.43
+	desc = EVTDESC_ARCANE.43
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.43
+	}
+}
+
+# ARCANE.44 - Perdeu o duelo
+character_event = {
+	id = ARCANE.44
+	desc = EVTDESC_ARCANE.44
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.44
+		arcane_duel_wound_effect = yes
+	}
+}
+
+# ARCANE.45 - O desafiado recusou
+character_event = {
+	id = ARCANE.45
+	desc = EVTDESC_ARCANE.45
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.45
+		prestige = 50
+	}
+}

@@ -3907,10 +3907,12 @@ character_event = {
 			if = {
 				limit = { has_character_modifier = studying_conjuration }
 				add_trait = summoner
+				arcane_school_power_effect = yes
 			}
 			else_if = {
 				limit = { has_character_modifier = studying_herbalism }
 				add_trait = herbalist
+				arcane_school_power_effect = yes
 			}
 			# Alchemist has its own special end chain instead of this.
 			#if = {
@@ -3920,6 +3922,7 @@ character_event = {
 			else_if = {
 				limit = { has_character_modifier = studying_sorcery }
 				add_trait = enchanter
+				arcane_school_power_effect = yes
 			}
 			else_if = {
 				limit = { has_character_modifier = studying_necromancy }
@@ -11881,10 +11884,12 @@ character_event = {
 			if = {
 				limit = { has_character_modifier = studying_conjuration }
 				add_trait = summoner
+				arcane_school_power_effect = yes
 			}
 			else_if = {
 				limit = { has_character_modifier = studying_herbalism }
 				add_trait = herbalist
+				arcane_school_power_effect = yes
 			}
 			else_if = {
 				limit = { has_character_modifier = studying_alchemy }
@@ -11893,6 +11898,7 @@ character_event = {
 			else_if = {
 				limit = { has_character_modifier = studying_sorcery }
 				add_trait = enchanter
+				arcane_school_power_effect = yes
 			}
 			else_if = {
 				limit = { has_character_modifier = studying_necromancy }
@@ -23161,10 +23167,12 @@ character_event = {
 		if = {
 			limit = { liege = { trait = enchanter } }
 			add_trait = enchanter
+			arcane_school_power_effect = yes
 		}
 		else_if = {
 			limit = { liege = { trait = summoner } }
 			add_trait = summoner
+			arcane_school_power_effect = yes
 		}
 		else_if = {
 			limit = { liege = { trait = alchemist } }
@@ -23173,6 +23181,7 @@ character_event = {
 		else_if = {
 			limit = { liege = { trait = herbalist } }
 			add_trait = herbalist
+			arcane_school_power_effect = yes
 		}
 		else_if = {
 			limit = { liege = { trait = necromancer } }

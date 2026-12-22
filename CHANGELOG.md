@@ -2,6 +2,11 @@
 
 ## Em develop
 
+- Magia, fase 2: decisão "Choose a School of Magic" a partir do Eldritch Scholar. Quatro escolas: Conjuration (Summoner), Enchantment (Enchanter), Nature (Herbalist) e Destruction (novo traço Evoker).
+- Cada escola tem um poder passivo que cresce com o nível de mago: levies, opinião, saúde ou combate pessoal. Herbalist caiu de +4 para +0,5 de saúde e Enchanter de +20 para +5 de opinião, e o resto vem do poder da escola.
+- Feitiços de guerra: um de cerco para Veteran Wizard e um de batalha para Arcane Master em cada escola. Tiram tropas e moral do inimigo, com 1 ano de espera, -1 de saúde e risco de ferimento. O talento da escola deixa o feitiço mais forte.
+- Destruction: Firebolt, Ward of Flame e Arcane Duel contra outros magos. Evokers da Order of Saint Michael ganham bônus na caça.
+
 - Ícones dos talentos de magia: Spirit-Touched, Silver Voice, Storm-Born e Grave-Touched vêm do mod Princess of Darkness; Green Blood vem do AGOT More Bloodlines. Créditos aos autores desses mods.
 
 - Magia, fase 1 do rework: Magic Heritage visível para todos (herança 50% com um dos pais, 75% com os dois) e despertar do dom entre 6 e 10 anos, com aviso aos pais jogadores. Talentos congênitos: Spirit-Touched, Silver Voice, Green Blood, Storm-Born e Grave-Touched (50% de herdar de um dos pais, senão 15% de chance). Sem o dom, o mago não passa de Eldritch Scholar, e a educação mágica não dá mais o dom de graça. Nova decisão Study the Arcane, a cada 6 meses, sobe o nível de mago (a 4ª tentativa é garantida). Natural Magic dos djinns renomeada para Djinn Fire.

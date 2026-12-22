@@ -317,6 +317,10 @@ character_event = {
 			limit = { has_artifact = sm_morning_star_benedict }
 			change_variable = { which = sm_score value = 15 }
 		}
+		if = {
+			limit = { trait = evoker }
+			change_variable = { which = sm_score value = 10 }
+		}
 		sm_roll_effect = yes
 		if = {
 			limit = { has_character_flag = sm_won }
