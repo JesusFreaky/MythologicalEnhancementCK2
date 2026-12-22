@@ -2,7 +2,7 @@
 
 ## Em develop
 
-- Lobby: a aba Republics saiu. As listas de personagens interessantes de cada data ganharam as jogadas novas (Bizâncio, Gilgamesh, Kratos, Ragnarr, o lich Takoi, Thrym e os duques lycans), com descrição curta.
+- Lobby: a aba Republics saiu. A lista de personagens interessantes de 769 ganhou as jogadas novas (Bizâncio, Gilgamesh, Kratos, Ragnarr, o lich Takoi e o lycan Cirulis), com descrição curta.
 
 - Educação: o foco de Martial dos jovens de 12 anos voltou a funcionar. Um erro antigo no arquivo travava a escolha.
 
