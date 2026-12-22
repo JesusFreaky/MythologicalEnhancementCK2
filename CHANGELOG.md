@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- França e Lotaríngia em 769: cada ducado tem uma casa própria, sem parentesco próximo com outro duque, para um ducado não herdar o outro. Casas novas: d'Autun (Borgonha), Theodbertine (Berry), Guilhemid (Toulouse) e Archambaud (Bourbon). Suábia vira Alaholfinger e Holanda vira Gerulfing.
+
 - Sucessão: em campanha nova, os reinos que começavam em Agnatic Seniority sem querer (França, Poitou e quase toda a cristandade) passam para primogenitura. Os vampiros da Blood Court continuam em seniority.
 
 - Middle Francia não começa mais como teocracia: Reims volta ao arcebispo Turpin, vassalo do Carloman.
