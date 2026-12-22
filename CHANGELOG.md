@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Arthur Pendragon em 769: a Inglaterra e Gales começam em condados independentes (sem os ducados de Offa, Nortúmbria, Wessex e os galeses; 7 condes novos). Arthur, 8 anos, conde de Gwent, Prodigy e Powerful, católico e galês, com a bloodline Pendragon e a Excalibur, que só desperta quando ele for rei de Gales. Merlin, o último druida (Arcane Master), é o regente, guardião e melhor amigo dele. Aos 12, Merlin leva Arthur para a educação militar; aos 16, ele vira Brilliant Strategist. Caerleon começa bem fortificada.
+
 - Irlanda celta: as 19 províncias e os governantes irlandeses (e suas famílias) são da fé celta em todas as datas; os nórdicos de Dublin continuam nórdicos. Cornwall, Devon e Dyfed voltam a ser católicos e bretões/galeses.
 - O gigante Cormoran deixa Cornwall e governa Meath, no meio da Irlanda, em 769.
 - Locais sagrados celtas: Meath (Tara), Kildare e Oriel (Armagh), mais Gwynedd e Galloway. Saem Essex, Chartres e Vannes.
