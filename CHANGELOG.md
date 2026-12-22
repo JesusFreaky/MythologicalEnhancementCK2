@@ -2,6 +2,38 @@
 
 ## Em develop
 
+## Arthur Pendragon, Britannia em condados, Irlanda celta e correções da Francia (22/12/2026)
+
+- Pendragon: a bloodline dá claims em todos os condados da Inglaterra, Gales e Escócia (o Arthur no início, os descendentes ao virar adultos). Excalibur ajustada: +40 de combate pessoal, +3 Martial, +1 de saúde, +10 de opinião dos vassalos, +10% de moral, +10% de levies e prestígio.
+
+- Escócia em 769: o reino e os ducados escoceses (Galloway, Lothian, Moray, Man e Ilhas) começam sem dono e os 18 condados ficam independentes, como na Inglaterra e na Irlanda. 2 condes novos.
+
+- Arthur Pendragon em 769: a Inglaterra e Gales começam em condados independentes (sem os ducados de Offa, Nortúmbria, Wessex e os galeses; 7 condes novos). Arthur, 8 anos, conde de Gwent, Prodigy e Powerful, católico e galês, com a bloodline Pendragon e a Excalibur, que só desperta quando ele for rei de Gales. Merlin, o último druida (Arcane Master), é o regente, guardião e melhor amigo dele. Aos 12, Merlin leva Arthur para a educação militar; aos 16, ele vira Brilliant Strategist. Caerleon começa bem fortificada.
+
+- Irlanda celta: as 19 províncias e os governantes irlandeses (e suas famílias) são da fé celta em todas as datas; os nórdicos de Dublin continuam nórdicos. Cornwall, Devon e Dyfed voltam a ser católicos e bretões/galeses.
+- O gigante Cormoran deixa Cornwall e governa Meath, no meio da Irlanda, em 769.
+- Locais sagrados celtas: Meath (Tara), Kildare e Oriel (Armagh), mais Gwynedd e Galloway. Saem Essex, Chartres e Vannes.
+
+- Carlos Magno começa com construções médias em Paris, Senlis, Orléans e Sens (muralhas, keep, town, quartéis, mercado, mosteiro e escola de nível 1 e 2).
+
+- Lobby: a aba Republics saiu. A lista de personagens interessantes de 769 ganhou as jogadas novas (Bizâncio, Gilgamesh, Kratos, Ragnarr, o lich Takoi e o lycan Cirulis), com descrição curta.
+
+- Educação: o foco de Martial dos jovens de 12 anos voltou a funcionar. Um erro antigo no arquivo travava a escolha.
+
+- Roland, o cavaleiro do Carlos Magno, chega com Martial 20, Brilliant Strategist, Formidable Fighter, Powerful, Brawny, Tall e Booming Voice.
+
+- Hunt Apostates acha bem menos monstros escondidos: chance base de 10 para 3, o bônus de Learning para em 16, e cada reino acha no máximo um monstro a cada 5 anos.
+
+- Penthièvre em 769: o ducado é criado para Budic, que já tinha Penthièvre e Trégor, como vassalo de Carlos Magno.
+
+- França e Lotaríngia em 769: cada ducado tem uma casa própria, sem parentesco próximo com outro duque, para um ducado não herdar o outro. Casas novas: d'Autun (Borgonha), Theodbertine (Berry), Guilhemid (Toulouse) e Archambaud (Bourbon). Suábia vira Alaholfinger e Holanda vira Gerulfing.
+
+- Sucessão: em campanha nova, os reinos que começavam em Agnatic Seniority sem querer (França, Poitou e quase toda a cristandade) passam para primogenitura. Os vampiros da Blood Court continuam em seniority.
+
+- Middle Francia não começa mais como teocracia: Reims volta ao arcebispo Turpin, vassalo do Carloman.
+- Blois, Berry e Trier passam para a West Francia de Carlos Magno em 769.
+- Tecnologia em 769: todos os condados dos impérios de jure Francia, Germania e Italia começam com 1/1/1 (militar, economia e cultura).
+
 ## Raças, Ibéria, Carlos Magno e corte em 1066 (21/12/2026)
 
 - Kemetic: a religião agora pode ser reformada (faltava a ligação com a versão reformada), o que também libera a Holy War depois da reforma.
@@ -69,7 +101,7 @@
 
 - Traços: Brave, Charitable e Greedy com texto mais curto; Virtue ou Vice continua no fim da descrição, conforme a religião. Texto do traço God mais claro.
 
-- Carlos Magno: começa com Prodigy, Powerful, Formidable Fighter e Zealous, e já nasce com a bloodline Carolíngia, agora mais forte (+2 Martial, +1 Diplomacy, +15 de combate, opinião de vassalos e católicos, prestígio e menos revolta). Himiltrude é a esposa, com Powerful e Midas Touched, e é mãe de todos os filhos dele. Os bastardos viraram os gêmeos Pepin e Karloman, legítimos, com Prodigy e Powerful.
+- Carlos Magno: começa com Prodigy, Powerful, Formidable Fighter e Zealous, e já nasce com a bloodline Carolíngia, agora mais forte (+2 Martial, +1 Diplomacy, +15 de combate, opinião de vassalos e católicos, prestígio e menos revolta). Himiltrude é a esposa, com Powerful e Midas Touched, e é mãe de todos os filhos dele. Os bastardos viraram os gêmeos Pepin e Drogo, legítimos, com Prodigy e Powerful.
 
 - Carlos Magno x Carloman: em 769 os irmãos começam com trégua de 3 anos, e o Carloman da IA morre em 4/12/771, como na história. As terras dele passam para Carlos Magno.
 

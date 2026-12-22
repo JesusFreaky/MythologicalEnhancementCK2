@@ -1,0 +1,163 @@
+namespace = PENDRAGON
+# Mythological Enhancement: Arthur Pendragon, Merlin e a Excalibur em 769
+
+# PENDRAGON.1 - No inicio: Excalibur, Merlin regente e melhores amigos, educacao marcada
+character_event = {
+	id = PENDRAGON.1
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_arthur_pendragon
+
+	trigger = {
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		# Claims da bloodline Pendragon na ilha toda
+		k_england = {
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT NOT = { holder = ROOT } }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+		k_wales = {
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT NOT = { holder = ROOT } }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+		k_scotland = {
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT NOT = { holder = ROOT } }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = excalibur } }
+			add_artifact = excalibur
+		}
+		c_268949 = {
+			add_friend = ROOT
+			ROOT = { add_friend = PREV }
+			set_character_flag = merlin_mentor
+		}
+		if = {
+			limit = { is_adult = no }
+			regent = { remove_title = title_regent }
+			c_268949 = { give_minor_title = title_regent }
+			set_guardian = c_268949
+		}
+		character_event = { id = PENDRAGON.2 days = 1461 }
+	}
+}
+
+# PENDRAGON.2 - Aos 12 anos, Merlin leva Arthur para a educacao militar
+character_event = {
+	id = PENDRAGON.2
+	desc = EVTDESC_PENDRAGON_2
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = no
+		is_alive = yes
+	}
+
+	immediate = {
+		set_focus = focus_ed_martial
+	}
+
+	option = {
+		name = EVTOPTA_PENDRAGON_2
+		add_character_modifier = {
+			name = pendragon_sword_training
+			years = 4
+		}
+		change_martial = 2
+	}
+}
+
+# PENDRAGON.3 - Aos 16 anos, Arthur sai do treino como Brilliant Strategist
+character_event = {
+	id = PENDRAGON.3
+	desc = EVTDESC_PENDRAGON_3
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_adulthood
+
+	has_character_flag = is_arthur_pendragon
+
+	trigger = {
+		NOT = { trait = brilliant_strategist }
+	}
+
+	immediate = {
+		remove_trait = amateurish_plotter
+		remove_trait = flamboyant_schemer
+		remove_trait = intricate_webweaver
+		remove_trait = elusive_shadow
+		remove_trait = naive_appeaser
+		remove_trait = underhanded_rogue
+		remove_trait = charismatic_negotiator
+		remove_trait = grey_eminence
+		remove_trait = indulgent_wastrel
+		remove_trait = thrifty_clerk
+		remove_trait = fortune_builder
+		remove_trait = midas_touched
+		remove_trait = misguided_warrior
+		remove_trait = tough_soldier
+		remove_trait = skilled_tactician
+		remove_trait = detached_priest
+		remove_trait = dutiful_cleric
+		remove_trait = scholarly_theologian
+		remove_trait = mastermind_theologian
+		remove_trait = novice_mage
+		remove_trait = eldritch_scholar
+		remove_trait = veteran_wizard
+		remove_trait = arcane_master
+		add_trait = brilliant_strategist
+	}
+
+	option = {
+		name = EVTOPTA_PENDRAGON_3
+	}
+}
+
+# PENDRAGON.4 - Quem nasce com o sangue Pendragon herda as claims na ilha toda ao virar adulto
+character_event = {
+	id = PENDRAGON.4
+	hide_window = yes
+	is_triggered_only = yes # on_adulthood
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		NOT = { has_character_flag = is_arthur_pendragon }
+	}
+
+	immediate = {
+		# Claims da bloodline Pendragon na ilha toda
+		k_england = {
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT NOT = { holder = ROOT } }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+		k_wales = {
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT NOT = { holder = ROOT } }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+		k_scotland = {
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT NOT = { holder = ROOT } }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+	}
+}

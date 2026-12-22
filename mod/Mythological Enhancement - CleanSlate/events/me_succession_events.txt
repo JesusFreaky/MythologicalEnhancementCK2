@@ -48,3 +48,44 @@ character_event = {
 		}
 	}
 }
+
+# MESUC.2 - Mythological Enhancement: em campanha nova, reinos que cairam em seniority por falta de lei viram primogenitura
+# (o gavelkind ficou so para pagaos tribais, e sem ele o jogo escolhia seniority). Vampiros da corte de sangue continuam em seniority.
+character_event = {
+	id = MESUC.2
+
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	only_rulers = yes
+
+	trigger = {
+		is_save_game = no
+		NOT = { has_global_flag = shattered_succession_seniority }
+		NOT = { government = blood_court_government }
+
+		any_demesne_title = {
+			title = succ_law_title
+			has_law = succ_seniority
+			NOT = { title = e_vampire }
+			is_law_potential = succ_primogeniture
+		}
+	}
+
+	immediate = {
+		any_demesne_title = {
+			limit = {
+				title = succ_law_title
+				has_law = succ_seniority
+				NOT = { title = e_vampire }
+				is_law_potential = succ_primogeniture
+			}
+
+			add_law = {
+				law = succ_primogeniture
+				cooldown = no
+				opinion_effect = no
+			}
+		}
+	}
+}
