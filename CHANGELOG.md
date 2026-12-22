@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Educação: o foco de Martial dos jovens de 12 anos voltou a funcionar. Um erro antigo no arquivo travava a escolha.
+
 - Roland, o cavaleiro do Carlos Magno, chega com Martial 20, Brilliant Strategist, Formidable Fighter, Powerful, Brawny, Tall e Booming Voice.
 
 - Hunt Apostates acha bem menos monstros escondidos: chance base de 10 para 3, o bônus de Learning para em 16, e cada reino acha no máximo um monstro a cada 5 anos.
