@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Pendragon: a bloodline dá claims em todos os condados da Inglaterra, Gales e Escócia (o Arthur no início, os descendentes ao virar adultos). Excalibur ajustada: +40 de combate pessoal, +3 Martial, +1 de saúde, +10 de opinião dos vassalos, +10% de moral, +10% de levies e prestígio.
+
 - Escócia em 769: o reino e os ducados escoceses (Galloway, Lothian, Moray, Man e Ilhas) começam sem dono e os 18 condados ficam independentes, como na Inglaterra e na Irlanda. 2 condes novos.
 
 - Arthur Pendragon em 769: a Inglaterra e Gales começam em condados independentes (sem os ducados de Offa, Nortúmbria, Wessex e os galeses; 7 condes novos). Arthur, 8 anos, conde de Gwent, Prodigy e Powerful, católico e galês, com a bloodline Pendragon e a Excalibur, que só desperta quando ele for rei de Gales. Merlin, o último druida (Arcane Master), é o regente, guardião e melhor amigo dele. Aos 12, Merlin leva Arthur para a educação militar; aos 16, ele vira Brilliant Strategist. Caerleon começa bem fortificada.
