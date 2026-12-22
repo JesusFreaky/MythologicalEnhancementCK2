@@ -10684,3 +10684,43 @@
 	735.1.1 = { birth = yes }
 	795.1.1 = { death = yes }
 }
+
+# Vilkas, o Alpha dos Moonbound: duque da Prussia, fixo em todas as datas
+268952 = {
+	name = "Vilkas"
+	dynasty = 1049538
+	religion = baltic_pagan
+	culture = werewolf_culture
+	martial = 14
+	diplomacy = 8
+	stewardship = 9
+	intrigue = 7
+	learning = 6
+	trait = werewolf
+	trait = known_werewolf
+	trait = skilled_warrior
+	trait = genius_1
+	trait = strong_1
+	trait = brilliant_strategist
+	trait = inspiring_leader
+	trait = brave
+	trait = ambitious
+	trait = wroth
+	trait = just
+	trait = immortal
+	immortal_age = 35
+	disallow_random_traits = yes
+	720.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race set_character_flag = is_moonbound_alpha set_character_flag = plot_immune }
+	}
+	768.1.1 = {
+		add_claim = d_curonia
+		add_claim = d_latgale
+		add_claim = d_lithuania
+		add_claim = d_livonia
+		add_claim = d_scalovia
+		add_claim = d_yatvingia
+		effect = { set_government_type = pack_rule_government }
+	}
+}

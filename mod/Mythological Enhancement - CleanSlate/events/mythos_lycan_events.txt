@@ -1,0 +1,85 @@
+namespace = LYCANS
+# Mythological Enhancement: Lituania e Vladimir sao terras dos lobisomens (datas de 769 a 1066)
+
+# LYCANS.1 - No inicio: governantes viram lobisomens; condados viram cultura lycan
+character_event = {
+	id = LYCANS.1
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	trigger = {
+		is_save_game = no
+		NOT = { year = 1100 }
+		is_landed = yes
+		any_demesne_title = {
+			tier = COUNT
+			OR = {
+				de_jure_liege_or_above = k_lithuania
+				de_jure_liege_or_above = k_vladimir
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_global_flag = lycan_lands_done } }
+			set_global_flag = lycan_lands_done
+			k_lithuania = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT }
+					location = { culture = werewolf_culture }
+				}
+			}
+			k_vladimir = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT }
+					location = { culture = werewolf_culture }
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					trait = werewolf
+					trait = pup
+					trait = vampire
+					trait = fledgling
+					trait = god
+					trait = demi_god
+					trait = dragon
+					trait = djinn
+					trait = lich
+					trait = zombie
+					trait = mummy
+					trait = mythos_giant
+					trait = half_giant
+				}
+			}
+			if = {
+				limit = { is_adult = yes }
+				remove_trait = secret_werewolf
+				add_trait = werewolf
+				add_trait = known_werewolf
+				if = {
+					limit = { NOR = { trait = trained_warrior trait = skilled_warrior trait = master_warrior } }
+					add_trait = trained_warrior
+				}
+			}
+			else = {
+				add_trait = pup
+			}
+		}
+		if = {
+			limit = { OR = { trait = werewolf trait = pup } }
+			culture = werewolf_culture
+			if = {
+				limit = {
+					is_adult = yes
+					OR = { is_feudal = yes is_tribal = yes }
+					NOT = { government = pack_rule_government }
+				}
+				set_government_type = pack_rule_government
+			}
+		}
+	}
+}

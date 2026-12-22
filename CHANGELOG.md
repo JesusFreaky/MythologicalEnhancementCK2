@@ -2,6 +2,20 @@
 
 ## Em develop
 
+- Arthur Pendragon começa com 14 anos em 769, com Martial 12, Diplomacy 10, Stewardship 8, Intrigue 6 e Learning 6, aparência inglesa (cultura continua galesa) e claims fortes em toda a Britannia. O treino militar com o Merlin vem logo no início.
+- Arthur aos 16 anos: fica só com Brilliant Strategist (a educação que o jogo dava por cima é tirada alguns dias depois), ganha Siege Leader, Aeneator e Inspiring Leader e perde os traços ruins (pecados, Craven, Paranoid, Shy e outros).
+- Bloodline Pendragon: quem nasce dela tem 30% de chance de Prodigy e 30% de Powerful.
+- Merlin é imortal.
+- Ritual do guardião mago: a criança agora vê só o resultado que o guardião escolheu.
+- Ragnarr, Gilgamesh e Vilkas não podem ser alvo de planos de assassinato.
+- Kratos tem o Favour of the Emperor: +75 de opinião do suserano, para o imperador não revogar os títulos dele.
+- Vlad governa Câmpulung, Târgoviște, Turnu e Călărași; a Transilvânia fica toda com vassalos (Litovoi ganha Fehér). Vale em todas as datas.
+- Textos: o Necromancer avisa que vampiros, múmias e outros mortos-vivos não podem fazer o Ritual of Lichdom, e os traços de Purity explicam o que é a pureza, o que sobe, o que desce e para que serve.
+- The Damned com virtudes invertidas: Gluttonous, Slothful, Wroth, Arbitrary, Brave, Cruel e Stubborn dão +10 de opinião dos mortos; Temperate, Just, Diligent, Patient, Kind e Craven dão -10. A descrição da religião explica.
+- Duelos das ordens de cavaleiros: cada 10 de diferença de combate dobra as chances (antes era 1,5x), Powerful, gigantes, vampiros e lobisomens contam como fortes, e os counters entre criaturas pesam 4x. "Skip the duel engine" mostra a chance de vitória e o motivo.
+- Vilkas, o Alpha dos Moonbound: lobisomem imortal, duque da Prússia (Marienburg e Sambia) em todas as datas, Prodigy, Powerful, Brilliant Strategist e Inspiring Leader, guerreiro nível 3 (abaixo do Vlad). É o líder da sociedade.
+- Lituânia e Vladimir, de 769 a 1066: todos os governantes viram lobisomens (crianças viram filhotes) com cultura lycan, e todos os condados dos dois reinos passam para a cultura lycan. A religião continua a local.
+
 ## Order of Saint Michael, rework da magia e ícones dos talentos (22/12/2026)
 
 - Magos históricos com o sistema novo: todos têm Magic Heritage e um talento, e os que têm escola começam com o poder da escola.
