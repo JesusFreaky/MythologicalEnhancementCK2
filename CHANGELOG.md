@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Lobby: a aba Republics saiu. As listas de personagens interessantes de cada data ganharam as jogadas novas (Bizâncio, Gilgamesh, Kratos, Ragnarr, o lich Takoi, Thrym e os duques lycans), com descrição curta.
+
 - Educação: o foco de Martial dos jovens de 12 anos voltou a funcionar. Um erro antigo no arquivo travava a escolha.
 
 - Roland, o cavaleiro do Carlos Magno, chega com Martial 20, Brilliant Strategist, Formidable Fighter, Powerful, Brawny, Tall e Booming Voice.
