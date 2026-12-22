@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Sucessão: em campanha nova, os reinos que começavam em Agnatic Seniority sem querer (França, Poitou e quase toda a cristandade) passam para primogenitura. Os vampiros da Blood Court continuam em seniority.
+
 - Middle Francia não começa mais como teocracia: Reims volta ao arcebispo Turpin, vassalo do Carloman.
 - Blois, Berry e Trier passam para a West Francia de Carlos Magno em 769.
 - Tecnologia em 769: todos os condados dos impérios de jure Francia, Germania e Italia começam com 1/1/1 (militar, economia e cultura).
