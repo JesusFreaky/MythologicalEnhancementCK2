@@ -3,6 +3,8 @@
 ## Em develop
 
 - Middle Francia não começa mais como teocracia: Reims volta ao arcebispo Turpin, vassalo do Carloman.
+- Blois, Berry e Trier passam para a West Francia de Carlos Magno em 769.
+- Tecnologia em 769: todos os condados dos impérios de jure Francia, Germania e Italia começam com 1/1/1 (militar, economia e cultura).
 
 ## Raças, Ibéria, Carlos Magno e corte em 1066 (21/12/2026)
 
