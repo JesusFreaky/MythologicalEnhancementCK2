@@ -2,6 +2,7 @@
 
 ## Em develop
 
+- Ícone do Evoker (Destruction) trocado por uma chama do A Game of Thrones; o do Crusader Ninjas tinha um símbolo japonês.
 - Arthur Pendragon começa com 14 anos em 769, com Martial 12, Diplomacy 10, Stewardship 8, Intrigue 6 e Learning 6, aparência inglesa (cultura continua galesa) e claims fortes em toda a Britannia. O treino militar com o Merlin vem logo no início.
 - Arthur aos 16 anos: fica só com Brilliant Strategist (a educação que o jogo dava por cima é tirada alguns dias depois), ganha Siege Leader, Aeneator e Inspiring Leader e perde os traços ruins (pecados, Craven, Paranoid, Shy e outros).
 - Bloodline Pendragon: quem nasce dela tem 30% de chance de Prodigy e 30% de Powerful.
