@@ -2,6 +2,7 @@
 
 ## Em develop
 
+- Britannia em 769: Arthur Pendragon começa como duque de Gwent, com Gwent, Brycheiniog e Glamorgan. Três duques novos e medianos para bons: Ciniod em Albany (Escócia, com Fife e os vassalos Atholl, Gowrie e Strathearn; agora vive até 790), Cynewulf em Wessex (Inglaterra, com Winchester e os vassalos Dorset e Wight) e Forbasach em Leinster (Irlanda, com os vassalos Leix e Ossory). Outras datas não mudam.
 - Conselhos fechados no início: Arthur Pendragon (Merlin chanceler, Gawain, Kay, Bedwyr e o bispo Dyfrig), Vilkas (cinco lobisomens da alcateia, em todas as datas), Gilgamesh (Ziusudra, Enkidu, Ardashir, Mihran e Urshanabi) Ragnarr (Thorkell, Hrafn, Arne, Floki e Sigvard) e Kratos (Kallias, Deimos, Midas, Orkos e o vidente Teiresias). Todos com a educação máxima da função e atributo de 16 a 18.
 - Tecnologia moderada: toda região começa com pelo menos 1,0 e as demais sobem 0,7 em todas as datas (Europa Ocidental 1,7 em 769, Bizâncio e Oriente Médio perto de 2,2). As 70 províncias do Tibete e do Himalaia, que não estavam em nenhum arquivo, também começam em 1,0, então o mundo todo tem o piso. O ritmo ficou mais rápido (nível 0 "ideal" em 500 e nível 8 em 1250, em vez de 700 e 1500), o Learning gera 50% mais pontos e a tecnologia se espalha uns 60% mais rápido entre vizinhos e dentro do reino.
 - Ícone do Evoker (Destruction) trocado por uma chama do A Game of Thrones; o do Crusader Ninjas tinha um símbolo japonês.
