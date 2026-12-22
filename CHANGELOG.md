@@ -2,6 +2,38 @@
 
 ## Em develop
 
+## Order of Saint Michael, rework da magia e ícones dos talentos (22/12/2026)
+
+- Magos históricos com o sistema novo: todos têm Magic Heritage e um talento, e os que têm escola começam com o poder da escola.
+  - Vlad: Enchantment e Grave-Touched.
+  - Striga: Enchantment e Silver Voice.
+  - Merlin, Rhodric, Uldine e Vseslav: Nature e Green Blood.
+  - Davakonus e Upir: Conjuration e Spirit-Touched.
+  - Apalala e Herensuge: Destruction e Storm-Born.
+  - Skrýmir: Silver Voice.
+  - Os 8 liches do Mali: Grave-Touched.
+
+- Magia, fase 3: Necromancia como escola proibida. A decisão "Embrace Necromancy" é para quem é Veteran Wizard com uma escola e tem o talento Grave-Touched, um Forbidden Tome ou uma bloodline que permite. A decisão "Seek a Forbidden Tome" procura o livro por 100 de ouro.
+- Feitiços de guerra da Necromancia: Plague of the Dead (cerco) e Raise the Fallen (batalha). Usar um deles expõe o necromante.
+- Necromante exposto: todos veem o traço, ele pode ser caçado pela Order of Saint Michael e atacado com Purge the Abomination. Nova decisão da Order, nível 2: "Investigate for Necromancy".
+- Limpeza: saiu o caminho antigo de escolha da escola pelo foco de Magia (eventos MYTH_WoL.39, .80 e .298 e a decisão Change Magic Study). A alquimia agora começa pela decisão "Study Alchemy", sem precisar ser mago.
+
+- Magia, fase 2: decisão "Choose a School of Magic" a partir do Eldritch Scholar. Quatro escolas: Conjuration (Summoner), Enchantment (Enchanter), Nature (Herbalist) e Destruction (novo traço Evoker).
+- Cada escola tem um poder passivo que cresce com o nível de mago: levies, opinião, saúde ou combate pessoal. Herbalist caiu de +4 para +0,5 de saúde e Enchanter de +20 para +5 de opinião, e o resto vem do poder da escola.
+- Feitiços de guerra: um de cerco para Veteran Wizard e um de batalha para Arcane Master em cada escola. Tiram tropas e moral do inimigo, com 1 ano de espera, -1 de saúde e risco de ferimento. O talento da escola deixa o feitiço mais forte.
+- Destruction: Firebolt, Ward of Flame e Arcane Duel contra outros magos. Evokers da Order of Saint Michael ganham bônus na caça.
+
+- Ícones dos talentos de magia: Spirit-Touched, Silver Voice, Storm-Born e Grave-Touched vêm do mod Princess of Darkness; Green Blood vem do AGOT More Bloodlines. Créditos aos autores desses mods.
+
+- Magia, fase 1 do rework: Magic Heritage visível para todos (herança 50% com um dos pais, 75% com os dois) e despertar do dom entre 6 e 10 anos, com aviso aos pais jogadores. Talentos congênitos: Spirit-Touched, Silver Voice, Green Blood, Storm-Born e Grave-Touched (50% de herdar de um dos pais, senão 15% de chance). Sem o dom, o mago não passa de Eldritch Scholar, e a educação mágica não dá mais o dom de graça. Nova decisão Study the Arcane, a cada 6 meses, sobe o nível de mago (a 4ª tentativa é garantida). Natural Magic dos djinns renomeada para Djinn Fire.
+
+- Order of Saint Michael: as 4 relíquias lendárias somem quando o dono morre e podem ser achadas de novo por outro caçador.
+
+- The Order of Saint Michael: sociedade de caçadores de monstros para cristãos, muçulmanos e judeus (Initiate, Hunter, Warden, Archwarden; moeda Valor). Nível 1: treino com Conditioning I a V (até +4 Martial, +1 saúde, +30 de combate; cai sem treinar e com a idade). Nível 2: caças fora da tela (lobo, ghoul, espírito, troll, wyvern). Nível 3: caça real a monstros vivos do jogo, forja de 4 armas de caçador e o traço Monster Hunter. Nível 4: busca pelas 4 relíquias lendárias, únicas no mundo. A guerra "Slay Monster" virou "Purge the Abomination". A Ordem de Helsing continua.
+
+- Ícone do traço Necromancer corrigido (apontava para um arquivo que não existe).
+- Sudário de Jesus agora pode ser achado na caça a relíquias cristãs (só um no mundo). Coroa dos Gigantes agora vai para quem reforma a fé jotnar. Coroa de Espinhos e Mão de São Demétrio continuam como no jogo base: achadas na caça a relíquias, não começam com ninguém.
+
 ## Arthur Pendragon, Britannia em condados, Irlanda celta e correções da Francia (22/12/2026)
 
 - Pendragon: a bloodline dá claims em todos os condados da Inglaterra, Gales e Escócia (o Arthur no início, os descendentes ao virar adultos). Excalibur ajustada: +40 de combate pessoal, +3 Martial, +1 de saúde, +10 de opinião dos vassalos, +10% de moral, +10% de levies e prestígio.

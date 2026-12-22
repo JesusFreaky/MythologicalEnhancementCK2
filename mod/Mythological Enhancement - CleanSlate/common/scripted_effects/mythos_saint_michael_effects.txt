@@ -1,0 +1,173 @@
+# The Order of Saint Michael: efeitos
+
+# Sobe um nivel de condicionamento, respeitando o teto da idade
+sm_raise_conditioning_effect = {
+	set_variable = { which = sm_cap value = 5 }
+	if = {
+		limit = { age >= 70 }
+		set_variable = { which = sm_cap value = 2 }
+	}
+	else_if = {
+		limit = { age >= 60 }
+		set_variable = { which = sm_cap value = 3 }
+	}
+	else_if = {
+		limit = { age >= 50 }
+		set_variable = { which = sm_cap value = 4 }
+	}
+	set_variable = { which = sm_level value = 0 }
+	if = {
+		limit = { has_character_modifier = sm_conditioning_1 }
+		set_variable = { which = sm_level value = 1 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_2 }
+		set_variable = { which = sm_level value = 2 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_3 }
+		set_variable = { which = sm_level value = 3 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_4 }
+		set_variable = { which = sm_level value = 4 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_5 }
+		set_variable = { which = sm_level value = 5 }
+	}
+	change_variable = { which = sm_level value = 1 }
+	if = {
+		limit = { check_variable = { which = sm_level which = sm_cap } }
+		set_variable = { which = sm_level which = sm_cap }
+	}
+	sm_apply_conditioning_effect = yes
+	clr_character_flag = sm_trained
+	set_character_flag = sm_trained
+	set_character_flag = sm_conditioned
+}
+
+# Desce um nivel (parado ou velho demais)
+sm_lower_conditioning_effect = {
+	set_variable = { which = sm_level value = 0 }
+	if = {
+		limit = { has_character_modifier = sm_conditioning_2 }
+		set_variable = { which = sm_level value = 1 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_3 }
+		set_variable = { which = sm_level value = 2 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_4 }
+		set_variable = { which = sm_level value = 3 }
+	}
+	if = {
+		limit = { has_character_modifier = sm_conditioning_5 }
+		set_variable = { which = sm_level value = 4 }
+	}
+	sm_apply_conditioning_effect = yes
+	clr_character_flag = sm_trained
+	set_character_flag = sm_trained
+	if = {
+		limit = { NOT = { check_variable = { which = sm_level value = 1 } } }
+		clr_character_flag = sm_conditioned
+	}
+}
+
+# Troca o modifier pelo nivel guardado em sm_level
+sm_apply_conditioning_effect = {
+	remove_character_modifier = sm_conditioning_1
+	remove_character_modifier = sm_conditioning_2
+	remove_character_modifier = sm_conditioning_3
+	remove_character_modifier = sm_conditioning_4
+	remove_character_modifier = sm_conditioning_5
+	if = {
+		limit = { check_variable = { which = sm_level value = 5 } }
+		add_character_modifier = { name = sm_conditioning_5 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_level value = 4 } }
+		add_character_modifier = { name = sm_conditioning_4 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_level value = 3 } }
+		add_character_modifier = { name = sm_conditioning_3 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_level value = 2 } }
+		add_character_modifier = { name = sm_conditioning_2 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_level value = 1 } }
+		add_character_modifier = { name = sm_conditioning_1 duration = -1 }
+	}
+}
+
+# Rolagem: le a variavel sm_score (50 = luta parelha) e marca sm_won em caso de vitoria
+sm_roll_effect = {
+	clr_character_flag = sm_won
+	if = {
+		limit = { check_variable = { which = sm_score value = 100 } }
+		random = { chance = 92 set_character_flag = sm_won }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_score value = 80 } }
+		random = { chance = 80 set_character_flag = sm_won }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_score value = 65 } }
+		random = { chance = 65 set_character_flag = sm_won }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_score value = 50 } }
+		random = { chance = 50 set_character_flag = sm_won }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_score value = 35 } }
+		random = { chance = 35 set_character_flag = sm_won }
+	}
+	else_if = {
+		limit = { check_variable = { which = sm_score value = 20 } }
+		random = { chance = 20 set_character_flag = sm_won }
+	}
+	else = {
+		random = { chance = 8 set_character_flag = sm_won }
+	}
+}
+
+sm_clear_light_hunt_effect = {
+	clr_character_flag = sm_prey_wolf
+	clr_character_flag = sm_prey_ghoul
+	clr_character_flag = sm_prey_spirit
+	clr_character_flag = sm_prey_troll
+	clr_character_flag = sm_prey_wyvern
+	clr_character_flag = sm_won
+}
+
+# Ferimento de quem perde uma caca
+sm_wound_effect = {
+	random_list = {
+		50 = {
+			if = {
+				limit = { NOT = { trait = wounded } }
+				add_trait = wounded
+			}
+		}
+		25 = {
+			if = {
+				limit = { NOT = { trait = scarred } }
+				add_trait = scarred
+			}
+		}
+		15 = {
+			if = {
+				limit = { NOT = { trait = maimed } }
+				add_trait = maimed
+			}
+		}
+		10 = {
+			death = { death_reason = death_accident_generic_beast }
+		}
+	}
+}

@@ -1,0 +1,421 @@
+namespace = ARCANE
+
+# ARCANE.1 - Despertar do dom (on_yearly_childhood_pulse): talento congenito e avisos
+character_event = {
+	id = ARCANE.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = magic_heritage
+		age = 6
+		NOT = { has_character_flag = arcane_awakened }
+	}
+
+	immediate = {
+		set_character_flag = arcane_awakened
+		if = {
+			limit = {
+				NOT = { trait = djinn }
+				NOT = { has_arcane_gift_trigger = yes }
+			}
+			arcane_gift_effect = yes
+		}
+		if = {
+			limit = { ai = no }
+			character_event = { id = ARCANE.2 }
+		}
+		if = {
+			limit = { father = { ai = no } }
+			father = { character_event = { id = ARCANE.3 } }
+		}
+		if = {
+			limit = { mother = { ai = no } }
+			mother = { character_event = { id = ARCANE.3 } }
+		}
+		if = {
+			limit = {
+				employer = {
+					ai = no
+					NOT = { is_father = ROOT }
+					NOT = { is_mother = ROOT }
+				}
+			}
+			employer = { character_event = { id = ARCANE.3 } }
+		}
+	}
+}
+
+# ARCANE.2 - O proprio jogador desperta o dom
+character_event = {
+	id = ARCANE.2
+	desc = EVTDESC_ARCANE.2
+	picture = GFX_evt_comet
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.2
+		custom_tooltip = { text = arcane_awaken_tt }
+	}
+}
+
+# ARCANE.3 - Pais ou senhor jogador ficam sabendo
+character_event = {
+	id = ARCANE.3
+	desc = EVTDESC_ARCANE.3
+	picture = GFX_evt_comet
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.3
+		custom_tooltip = { text = arcane_awaken_tt }
+	}
+}
+
+# ARCANE.10 - Study the Arcane: sorteio do resultado
+character_event = {
+	id = ARCANE.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 0.6
+					trait = eldritch_scholar
+				}
+				modifier = {
+					factor = 0.4
+					trait = veteran_wizard
+				}
+				modifier = {
+					factor = 1.25
+					learning = 14
+				}
+				modifier = {
+					factor = 1.25
+					learning = 20
+				}
+				modifier = {
+					factor = 1.25
+					learning = 26
+				}
+				modifier = {
+					factor = 1.25
+					has_focus = focus_magic
+				}
+				modifier = {
+					factor = 1.25
+					has_arcane_gift_trigger = yes
+				}
+				modifier = {
+					factor = 100
+					check_variable = { which = arcane_study_fails value = 3 }
+				}
+				character_event = { id = ARCANE.11 }
+			}
+			60 = {
+				character_event = { id = ARCANE.12 }
+			}
+		}
+	}
+}
+
+# ARCANE.11 - Estudo deu certo: sobe um nivel
+character_event = {
+	id = ARCANE.11
+	desc = EVTDESC_ARCANE.11
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.11
+		arcane_advance_effect = yes
+	}
+}
+
+# ARCANE.12 - Estudo nao deu certo: progresso guardado (na 4a tentativa sem sucesso, e garantido)
+character_event = {
+	id = ARCANE.12
+	desc = EVTDESC_ARCANE.12
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.12
+		change_variable = { which = arcane_study_fails value = 1 }
+		custom_tooltip = { text = arcane_fail_tt }
+	}
+}
+
+# ARCANE.20 - Escolher a escola de magia
+character_event = {
+	id = ARCANE.20
+	desc = EVTDESC_ARCANE.20
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.20
+		add_trait = summoner
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = spirit_touched
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ARCANE.20
+		add_trait = enchanter
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = silver_voice
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ARCANE.20
+		add_trait = herbalist
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = green_blood
+			}
+		}
+	}
+	option = {
+		name = EVTOPTD_ARCANE.20
+		add_trait = evoker
+		arcane_school_power_effect = yes
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 10
+				trait = storm_born
+			}
+		}
+	}
+	option = {
+		name = EVTOPTE_ARCANE.20
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ARCANE.41 - Um jogador e desafiado para um duelo arcano (ROOT = desafiado)
+character_event = {
+	id = ARCANE.41
+	desc = EVTDESC_ARCANE.41
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.41
+		event_target:arcane_challenger = { character_event = { id = ARCANE.42 } }
+	}
+	option = {
+		name = EVTOPTB_ARCANE.41
+		prestige = -100
+		event_target:arcane_challenger = { character_event = { id = ARCANE.45 } }
+	}
+}
+
+# ARCANE.42 - Resolucao do duelo (ROOT = desafiante)
+character_event = {
+	id = ARCANE.42
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					prisoner = yes
+					is_incapable = yes
+					event_target:arcane_challenged = { OR = { is_alive = no prisoner = yes } }
+				}
+			}
+			break = yes
+		}
+		export_to_variable = { which = sm_score value = combat_rating who = ROOT }
+		if = { limit = { ROOT = { trait = arcane_master } } change_variable = { which = sm_score value = 20 } }
+		else_if = { limit = { ROOT = { trait = veteran_wizard } } change_variable = { which = sm_score value = 10 } }
+		else_if = { limit = { ROOT = { trait = eldritch_scholar } } change_variable = { which = sm_score value = 5 } }
+		if = { limit = { ROOT = { trait = evoker } } change_variable = { which = sm_score value = 10 } }
+		if = { limit = { ROOT = { has_character_modifier = arcane_ward } } change_variable = { which = sm_score value = 10 } }
+		export_to_variable = { which = sm_score_foe value = combat_rating who = event_target:arcane_challenged }
+		if = { limit = { event_target:arcane_challenged = { trait = arcane_master } } change_variable = { which = sm_score_foe value = 20 } }
+		else_if = { limit = { event_target:arcane_challenged = { trait = veteran_wizard } } change_variable = { which = sm_score_foe value = 10 } }
+		else_if = { limit = { event_target:arcane_challenged = { trait = eldritch_scholar } } change_variable = { which = sm_score_foe value = 5 } }
+		if = { limit = { event_target:arcane_challenged = { trait = evoker } } change_variable = { which = sm_score_foe value = 10 } }
+		if = { limit = { event_target:arcane_challenged = { has_character_modifier = arcane_ward } } change_variable = { which = sm_score_foe value = 10 } }
+		subtract_variable = { which = sm_score which = sm_score_foe }
+		change_variable = { which = sm_score value = 50 }
+		sm_roll_effect = yes
+		if = {
+			limit = { has_character_flag = sm_won }
+			clr_character_flag = sm_won
+			save_event_target_as = arcane_duel_winner
+			event_target:arcane_challenged = { save_event_target_as = arcane_duel_loser }
+		}
+		else = {
+			event_target:arcane_challenged = { save_event_target_as = arcane_duel_winner }
+			save_event_target_as = arcane_duel_loser
+		}
+		event_target:arcane_duel_winner = {
+			prestige = 150
+			character_event = { id = ARCANE.43 }
+		}
+		event_target:arcane_duel_loser = {
+			prestige = -50
+			character_event = { id = ARCANE.44 }
+		}
+	}
+}
+
+# ARCANE.43 - Venceu o duelo
+character_event = {
+	id = ARCANE.43
+	desc = EVTDESC_ARCANE.43
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.43
+	}
+}
+
+# ARCANE.44 - Perdeu o duelo
+character_event = {
+	id = ARCANE.44
+	desc = EVTDESC_ARCANE.44
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.44
+		arcane_duel_wound_effect = yes
+	}
+}
+
+# ARCANE.45 - O desafiado recusou
+character_event = {
+	id = ARCANE.45
+	desc = EVTDESC_ARCANE.45
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.45
+		prestige = 50
+	}
+}
+
+# ARCANE.50 - Busca pelo tomo proibido (oculto)
+character_event = {
+	id = ARCANE.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			35 = {
+				modifier = { factor = 1.5 learning = 20 }
+				modifier = { factor = 1.5 trait = arcane_master }
+				set_character_flag = arcane_forbidden_tome
+				character_event = { id = ARCANE.51 }
+			}
+			50 = {
+				character_event = { id = ARCANE.52 }
+			}
+			15 = {
+				piety = -50
+				if = {
+					limit = { religion_head = { NOT = { character = ROOT } } }
+					religion_head = { opinion = { who = ROOT modifier = opinion_forbidden_tome } }
+				}
+				character_event = { id = ARCANE.53 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ARCANE.51
+	desc = EVTDESC_ARCANE.51
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.51
+		custom_tooltip = { text = arcane_tome_found_tt }
+	}
+}
+
+character_event = {
+	id = ARCANE.52
+	desc = EVTDESC_ARCANE.52
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.52
+	}
+}
+
+character_event = {
+	id = ARCANE.53
+	desc = EVTDESC_ARCANE.53
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.53
+	}
+}
+
+# ARCANE.55 - Abracou a necromancia
+character_event = {
+	id = ARCANE.55
+	desc = EVTDESC_ARCANE.55
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.55
+	}
+}
+
+# ARCANE.56 - O necromante foi exposto pela Order of Saint Michael
+character_event = {
+	id = ARCANE.56
+	desc = EVTDESC_ARCANE.56
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARCANE.56
+	}
+}

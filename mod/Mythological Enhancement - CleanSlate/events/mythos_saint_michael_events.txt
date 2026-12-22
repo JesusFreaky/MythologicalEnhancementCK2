@@ -1,0 +1,728 @@
+namespace = SMICHAEL
+# Mythological Enhancement: The Order of Saint Michael, cacadores de monstros das fes abraamicas
+# 5 desgaste do treino | 10 treino | 20-23 caca fora da tela | 30-35 caca real | 40 forja | 50-52 reliquias | 60 pulso
+
+# SMICHAEL.5 - Anual: sem treinar por 2 anos, ou velho demais para o nivel, cai um nivel
+character_event = {
+	id = SMICHAEL.5
+	hide_window = yes
+	is_triggered_only = yes # on_yearly_pulse
+
+	has_character_flag = sm_conditioned
+
+	trigger = {
+		OR = {
+			had_character_flag = { flag = sm_trained days = 730 }
+			AND = {
+				age >= 50
+				has_character_modifier = sm_conditioning_5
+			}
+			AND = {
+				age >= 60
+				has_character_modifier = sm_conditioning_4
+			}
+			AND = {
+				age >= 70
+				has_character_modifier = sm_conditioning_3
+			}
+		}
+	}
+
+	immediate = {
+		sm_lower_conditioning_effect = yes
+	}
+}
+
+# SMICHAEL.10 - Treino com a Ordem
+character_event = {
+	id = SMICHAEL.10
+	desc = EVTDESC_SMICHAEL.10
+	picture = GFX_evt_armory
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		sm_raise_conditioning_effect = yes
+	}
+
+	option = {
+		name = EVTOPTA_SMICHAEL.10
+		custom_tooltip = { text = sm_conditioning_tt }
+	}
+}
+
+# SMICHAEL.20 - Caca fora da tela: a presa
+character_event = {
+	id = SMICHAEL.20
+	desc = {
+		text = EVTDESC_SMICHAEL.20_wolf
+		trigger = { has_character_flag = sm_prey_wolf }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.20_ghoul
+		trigger = { has_character_flag = sm_prey_ghoul }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.20_spirit
+		trigger = { has_character_flag = sm_prey_spirit }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.20_troll
+		trigger = { has_character_flag = sm_prey_troll }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.20_wyvern
+		trigger = { has_character_flag = sm_prey_wyvern }
+	}
+	picture = GFX_evt_hunting_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		sm_clear_light_hunt_effect = yes
+		random_list = {
+			30 = { set_character_flag = sm_prey_wolf }
+			25 = { set_character_flag = sm_prey_ghoul }
+			20 = { set_character_flag = sm_prey_spirit }
+			15 = { set_character_flag = sm_prey_troll }
+			10 = { set_character_flag = sm_prey_wyvern }
+		}
+	}
+
+	option = { # Rastrear de dia, com calma
+		name = EVTOPTA_SMICHAEL.20
+		set_variable = { which = sm_bonus value = 10 }
+		custom_tooltip = { text = sm_hunt_safe_tt }
+		character_event = { id = SMICHAEL.21 days = 20 }
+	}
+	option = { # Atacar de noite, no covil
+		name = EVTOPTB_SMICHAEL.20
+		set_variable = { which = sm_bonus value = 0 }
+		set_character_flag = sm_hunt_bold
+		custom_tooltip = { text = sm_hunt_bold_tt }
+		character_event = { id = SMICHAEL.21 days = 10 }
+	}
+	option = { # Desistir
+		name = EVTOPTC_SMICHAEL.20
+		sm_clear_light_hunt_effect = yes
+		prestige = -10
+	}
+}
+
+# SMICHAEL.21 - Caca fora da tela: resolve
+character_event = {
+	id = SMICHAEL.21
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					prisoner = yes
+					is_incapable = yes
+				}
+			}
+			sm_clear_light_hunt_effect = yes
+			clr_character_flag = sm_hunt_bold
+			break = yes
+		}
+		export_to_variable = { which = sm_score value = combat_rating who = ROOT }
+		change_variable = { which = sm_score which = sm_bonus }
+		change_variable = { which = sm_score value = 50 }
+		if = {
+			limit = { has_character_flag = sm_prey_wolf }
+			subtract_variable = { which = sm_score value = 30 }
+		}
+		if = {
+			limit = { has_character_flag = sm_prey_ghoul }
+			subtract_variable = { which = sm_score value = 50 }
+		}
+		if = {
+			limit = { has_character_flag = sm_prey_spirit }
+			subtract_variable = { which = sm_score value = 60 }
+		}
+		if = {
+			limit = { has_character_flag = sm_prey_troll }
+			subtract_variable = { which = sm_score value = 80 }
+		}
+		if = {
+			limit = { has_character_flag = sm_prey_wyvern }
+			subtract_variable = { which = sm_score value = 110 }
+		}
+		sm_roll_effect = yes
+		if = {
+			limit = { has_character_flag = sm_won }
+			character_event = { id = SMICHAEL.22 }
+		}
+		else = {
+			character_event = { id = SMICHAEL.23 }
+		}
+	}
+}
+
+# SMICHAEL.22 - Caca fora da tela: vitoria
+character_event = {
+	id = SMICHAEL.22
+	desc = EVTDESC_SMICHAEL.22
+	picture = GFX_evt_hunt
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.22
+		change_society_currency = 100
+		prestige = 50
+		piety = 25
+		if = {
+			limit = { has_character_flag = sm_hunt_bold }
+			change_society_currency = 50
+			prestige = 25
+		}
+		random = {
+			chance = 20
+			add_artifact = sm_beast_trophy
+		}
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = sm_prey_troll
+					has_character_flag = sm_prey_wyvern
+				}
+				NOT = { trait = monster_hunter }
+				can_gain_lifestyle_monster_hunter_trigger = yes
+			}
+			random = {
+				chance = 25
+				add_trait = monster_hunter
+			}
+		}
+		sm_clear_light_hunt_effect = yes
+		clr_character_flag = sm_hunt_bold
+	}
+}
+
+# SMICHAEL.23 - Caca fora da tela: derrota
+character_event = {
+	id = SMICHAEL.23
+	desc = EVTDESC_SMICHAEL.23
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.23
+		prestige = -20
+		if = {
+			limit = { has_character_flag = sm_hunt_bold }
+			sm_wound_effect = yes
+		}
+		else = {
+			random = {
+				chance = 50
+				sm_wound_effect = yes
+			}
+		}
+		sm_clear_light_hunt_effect = yes
+		clr_character_flag = sm_hunt_bold
+	}
+}
+
+# SMICHAEL.30 - Caca real: o cacador parte atras do monstro
+character_event = {
+	id = SMICHAEL.30
+	desc = EVTDESC_SMICHAEL.30
+	picture = GFX_evt_hunt
+	border = GFX_event_normal_frame_war
+	portrait = event_target:sm_prey
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.30
+		custom_tooltip = { text = sm_purge_start_tt }
+		character_event = { id = SMICHAEL.31 days = 90 }
+	}
+}
+
+# SMICHAEL.31 - Caca real: resolve (armas de cacador contam)
+character_event = {
+	id = SMICHAEL.31
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					prisoner = yes
+					is_incapable = yes
+					event_target:sm_prey = {
+						OR = {
+							is_alive = no
+							NOT = { sm_prey_trigger = yes }
+						}
+					}
+				}
+			}
+			character_event = { id = SMICHAEL.34 }
+			break = yes
+		}
+		export_to_variable = { which = sm_score value = combat_rating who = ROOT }
+		export_to_variable = { which = sm_score_foe value = combat_rating who = event_target:sm_prey }
+		subtract_variable = { which = sm_score which = sm_score_foe }
+		change_variable = { which = sm_score value = 50 }
+		if = {
+			limit = {
+				has_artifact = sm_silver_chain_whip
+				event_target:sm_prey = { trait = vampire }
+			}
+			change_variable = { which = sm_score value = 20 }
+		}
+		if = {
+			limit = {
+				has_artifact = sm_sunsteel_crossbow
+				event_target:sm_prey = { sm_undead_trigger = yes }
+			}
+			change_variable = { which = sm_score value = 20 }
+		}
+		if = {
+			limit = {
+				has_artifact = sm_blessed_silver_sword
+				event_target:sm_prey = { trait = werewolf }
+			}
+			change_variable = { which = sm_score value = 20 }
+		}
+		if = {
+			limit = { has_artifact = sm_hunters_longcoat }
+			change_variable = { which = sm_score value = 5 }
+		}
+		if = {
+			limit = {
+				has_artifact = sm_dawnbreaker_bow
+				event_target:sm_prey = {
+					OR = {
+						sm_undead_trigger = yes
+						trait = vampire
+					}
+				}
+			}
+			change_variable = { which = sm_score value = 25 }
+		}
+		if = {
+			limit = { has_artifact = sm_morning_star_benedict }
+			change_variable = { which = sm_score value = 15 }
+		}
+		if = {
+			limit = { trait = evoker }
+			change_variable = { which = sm_score value = 10 }
+		}
+		sm_roll_effect = yes
+		if = {
+			limit = { has_character_flag = sm_won }
+			character_event = { id = SMICHAEL.32 }
+		}
+		else = {
+			character_event = { id = SMICHAEL.33 }
+		}
+	}
+}
+
+# SMICHAEL.32 - Caca real: o monstro cai
+character_event = {
+	id = SMICHAEL.32
+	desc = EVTDESC_SMICHAEL.32
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	portrait = event_target:sm_prey
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.32
+		clr_character_flag = sm_won
+		change_society_currency = 200
+		prestige = 300
+		piety = 100
+		if = {
+			limit = {
+				NOT = { trait = monster_hunter }
+				can_gain_lifestyle_monster_hunter_trigger = yes
+			}
+			add_trait = monster_hunter
+		}
+		event_target:sm_prey = {
+			death = {
+				death_reason = death_duel
+				killer = ROOT
+			}
+		}
+	}
+}
+
+# SMICHAEL.33 - Caca real: o monstro vence
+character_event = {
+	id = SMICHAEL.33
+	desc = EVTDESC_SMICHAEL.33
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+	portrait = event_target:sm_prey
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.33
+		prestige = -50
+		sm_wound_effect = yes
+		event_target:sm_prey = { prestige = 100 }
+	}
+}
+
+# SMICHAEL.34 - Caca real: a presa sumiu
+character_event = {
+	id = SMICHAEL.34
+	desc = EVTDESC_SMICHAEL.34
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.34
+		change_society_currency = 150
+	}
+}
+
+# SMICHAEL.35 - Aviso ao monstro jogador: ha um cacador no seu rastro
+character_event = {
+	id = SMICHAEL.35
+	desc = EVTDESC_SMICHAEL.35
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.35
+	}
+}
+
+# SMICHAEL.40 - Forja: escolher a arma
+character_event = {
+	id = SMICHAEL.40
+	desc = EVTDESC_SMICHAEL.40
+	picture = GFX_evt_armory
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.40
+		trigger = { NOT = { has_artifact = sm_silver_chain_whip } }
+		add_artifact = sm_silver_chain_whip
+	}
+	option = {
+		name = EVTOPTB_SMICHAEL.40
+		trigger = { NOT = { has_artifact = sm_sunsteel_crossbow } }
+		add_artifact = sm_sunsteel_crossbow
+	}
+	option = {
+		name = EVTOPTC_SMICHAEL.40
+		trigger = { NOT = { has_artifact = sm_blessed_silver_sword } }
+		add_artifact = sm_blessed_silver_sword
+	}
+	option = {
+		name = EVTOPTD_SMICHAEL.40
+		trigger = { NOT = { has_artifact = sm_hunters_longcoat } }
+		add_artifact = sm_hunters_longcoat
+	}
+	option = { # Sobra quando ja tem tudo: devolve o ouro
+		name = EVTOPTE_SMICHAEL.40
+		trigger = {
+			has_artifact = sm_silver_chain_whip
+			has_artifact = sm_sunsteel_crossbow
+			has_artifact = sm_blessed_silver_sword
+			has_artifact = sm_hunters_longcoat
+		}
+		wealth = 150
+	}
+}
+
+# SMICHAEL.50 - Reliquias: o resultado da busca
+character_event = {
+	id = SMICHAEL.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					prisoner = yes
+					is_incapable = yes
+					sm_relic_left_trigger = no
+				}
+			}
+			character_event = { id = SMICHAEL.52 }
+			break = yes
+		}
+		set_variable = { which = sm_chance value = 30 }
+		if = {
+			limit = {
+				martial >= 15
+				learning >= 10
+			}
+			set_variable = { which = sm_chance value = 70 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					martial >= 15
+					learning >= 15
+				}
+			}
+			set_variable = { which = sm_chance value = 50 }
+		}
+		if = {
+			limit = { check_variable = { which = sm_chance value = 70 } }
+			random_list = {
+				70 = { set_character_flag = sm_relic_ok }
+				30 = { }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sm_chance value = 50 } }
+			random_list = {
+				50 = { set_character_flag = sm_relic_ok }
+				50 = { }
+			}
+		}
+		else = {
+			random_list = {
+				30 = { set_character_flag = sm_relic_ok }
+				70 = { }
+			}
+		}
+		if = {
+			limit = { has_character_flag = sm_relic_ok }
+			clr_character_flag = sm_relic_ok
+			random_list = {
+				25 = {
+					trigger = { NOT = { has_global_flag = sm_found_dawnbreaker } }
+					set_global_flag = sm_found_dawnbreaker
+					set_character_flag = sm_relic_dawnbreaker
+				}
+				25 = {
+					trigger = { NOT = { has_global_flag = sm_found_morning_star } }
+					set_global_flag = sm_found_morning_star
+					set_character_flag = sm_relic_morning_star
+				}
+				25 = {
+					trigger = { NOT = { has_global_flag = sm_found_last_light } }
+					set_global_flag = sm_found_last_light
+					set_character_flag = sm_relic_last_light
+				}
+				25 = {
+					trigger = { NOT = { has_global_flag = sm_found_lions_ring } }
+					set_global_flag = sm_found_lions_ring
+					set_character_flag = sm_relic_lions_ring
+				}
+			}
+			character_event = { id = SMICHAEL.51 }
+		}
+		else = {
+			character_event = { id = SMICHAEL.52 }
+		}
+	}
+}
+
+# SMICHAEL.51 - Reliquia encontrada
+character_event = {
+	id = SMICHAEL.51
+	desc = {
+		text = EVTDESC_SMICHAEL.51_dawnbreaker
+		trigger = { has_character_flag = sm_relic_dawnbreaker }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.51_morning_star
+		trigger = { has_character_flag = sm_relic_morning_star }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.51_last_light
+		trigger = { has_character_flag = sm_relic_last_light }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.51_lions_ring
+		trigger = { has_character_flag = sm_relic_lions_ring }
+	}
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.51
+		prestige = 200
+		if = {
+			limit = { has_character_flag = sm_relic_dawnbreaker }
+			add_artifact = sm_dawnbreaker_bow
+		}
+		if = {
+			limit = { has_character_flag = sm_relic_morning_star }
+			add_artifact = sm_morning_star_benedict
+		}
+		if = {
+			limit = { has_character_flag = sm_relic_last_light }
+			add_artifact = sm_last_light
+		}
+		if = {
+			limit = { has_character_flag = sm_relic_lions_ring }
+			add_artifact = sm_lions_ring
+		}
+		clr_character_flag = sm_relic_dawnbreaker
+		clr_character_flag = sm_relic_morning_star
+		clr_character_flag = sm_relic_last_light
+		clr_character_flag = sm_relic_lions_ring
+	}
+}
+
+# SMICHAEL.52 - Busca sem resultado
+character_event = {
+	id = SMICHAEL.52
+	desc = EVTDESC_SMICHAEL.52
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.52
+		change_society_currency = 200
+	}
+}
+
+# SMICHAEL.60 - Bienal, so membros: pontos da IA e o traco Monster Hunter do nivel 3
+character_event = {
+	id = SMICHAEL.60
+	hide_window = yes
+	is_triggered_only = yes # on_bi_yearly_pulse
+
+	trigger = {
+		society_member_of = order_of_saint_michael
+	}
+
+	immediate = {
+		if = {
+			limit = { ai = yes }
+			change_society_currency = 50
+		}
+		if = {
+			limit = {
+				society_rank = {
+					society = order_of_saint_michael
+					rank >= 3
+				}
+				NOT = { trait = monster_hunter }
+				can_gain_lifestyle_monster_hunter_trigger = yes
+			}
+			add_trait = monster_hunter
+		}
+	}
+}
+
+# SMICHAEL.70 - Morte do dono: a reliquia volta a ficar perdida para outro cacador achar
+character_event = {
+	id = SMICHAEL.70
+	hide_window = yes
+	is_triggered_only = yes # on_death
+
+	trigger = {
+		any_artifact = { has_artifact_flag = saint_michael_relic }
+	}
+
+	immediate = {
+		any_artifact = {
+			limit = { artifact_type = sm_dawnbreaker_bow }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_dawnbreaker
+		}
+		any_artifact = {
+			limit = { artifact_type = sm_morning_star_benedict }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_morning_star
+		}
+		any_artifact = {
+			limit = { artifact_type = sm_last_light }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_last_light
+		}
+		any_artifact = {
+			limit = { artifact_type = sm_lions_ring }
+			destroy_artifact = yes
+			clr_global_flag = sm_found_lions_ring
+		}
+	}
+}
+
+# SMICHAEL.80 - Resultado da investigacao (oculto, ROOT = cacador)
+character_event = {
+	id = SMICHAEL.80
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:sm_suspect = {
+					is_alive = yes
+					trait = necromancer
+				}
+			}
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 intrigue = 14 }
+					event_target:sm_suspect = {
+						set_character_flag = necromancer_exposed
+						character_event = { id = ARCANE.56 }
+					}
+					change_society_currency = 200
+					character_event = { id = SMICHAEL.81 }
+				}
+				40 = {
+					character_event = { id = SMICHAEL.82 }
+				}
+			}
+		}
+		else = {
+			character_event = { id = SMICHAEL.82 }
+		}
+	}
+}
+
+character_event = {
+	id = SMICHAEL.81
+	desc = EVTDESC_SMICHAEL.81
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.81
+	}
+}
+
+character_event = {
+	id = SMICHAEL.82
+	desc = EVTDESC_SMICHAEL.82
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.82
+	}
+}

@@ -1,0 +1,33 @@
+decisions = {
+	arcane_study = {
+		is_high_prio = yes
+		potential = {
+			OR = {
+				trait = magic_heritage
+				has_education_magic_trigger = yes
+			}
+			NOT = { trait = arcane_master }
+			is_adult = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_cap_tt
+				arcane_can_advance_trigger = yes
+			}
+			custom_tooltip = {
+				text = arcane_study_cooldown_tt
+				NOT = { has_character_modifier = arcane_study_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_study_cooldown days = 183 hidden = yes }
+			hidden_tooltip = { character_event = { id = ARCANE.10 days = 30 } }
+			custom_tooltip = { text = arcane_study_tt }
+		}
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+}

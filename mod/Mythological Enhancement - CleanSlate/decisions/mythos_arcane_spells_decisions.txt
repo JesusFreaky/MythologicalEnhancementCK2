@@ -1,0 +1,725 @@
+decisions = {
+	arcane_spirit_sappers = {
+		is_high_prio = yes
+		potential = {
+			trait = summoner
+			OR = { trait = veteran_wizard trait = arcane_master }
+			war = yes
+			in_command = yes
+			siege = { is_attacker = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_siege_cooldown_tt
+				NOT = { has_character_modifier = arcane_siege_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_siege_cooldown days = 365 hidden = yes }
+			siege = {
+				enemy = {
+					if = {
+						limit = { ROOT = { trait = arcane_master trait = spirit_touched } }
+						troops = -0.3 morale = -0.25
+					}
+					else_if = {
+						limit = { ROOT = { trait = arcane_master } }
+						troops = -0.25 morale = -0.2
+					}
+					else = {
+						troops = -0.15 morale = -0.15
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+	arcane_ethereal_host = {
+		is_high_prio = yes
+		potential = {
+			trait = summoner
+			trait = arcane_master
+			in_battle = yes
+			in_command = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_battle_cooldown_tt
+				NOT = { has_character_modifier = arcane_battle_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_battle_cooldown days = 365 hidden = yes }
+			if = {
+				limit = { trait = spirit_touched }
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.06 morale = -0.25
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.06 morale = -0.25
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.06 morale = -0.25
+						}
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.04 morale = -0.2
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.04 morale = -0.2
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.04 morale = -0.2
+						}
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	arcane_whispers_of_surrender = {
+		is_high_prio = yes
+		potential = {
+			trait = enchanter
+			OR = { trait = veteran_wizard trait = arcane_master }
+			war = yes
+			in_command = yes
+			siege = { is_attacker = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_siege_cooldown_tt
+				NOT = { has_character_modifier = arcane_siege_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_siege_cooldown days = 365 hidden = yes }
+			siege = {
+				enemy = {
+					if = {
+						limit = { ROOT = { trait = arcane_master trait = silver_voice } }
+						troops = -0.15 morale = -0.55
+					}
+					else_if = {
+						limit = { ROOT = { trait = arcane_master } }
+						troops = -0.1 morale = -0.5
+					}
+					else = {
+						troops = -0.05 morale = -0.4
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+	arcane_mass_terror = {
+		is_high_prio = yes
+		potential = {
+			trait = enchanter
+			trait = arcane_master
+			in_battle = yes
+			in_command = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_battle_cooldown_tt
+				NOT = { has_character_modifier = arcane_battle_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_battle_cooldown days = 365 hidden = yes }
+			if = {
+				limit = { trait = silver_voice }
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.03 morale = -0.4
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.03 morale = -0.4
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.03 morale = -0.4
+						}
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.02 morale = -0.35
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.02 morale = -0.35
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.02 morale = -0.35
+						}
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	arcane_rotting_blight = {
+		is_high_prio = yes
+		potential = {
+			trait = herbalist
+			OR = { trait = veteran_wizard trait = arcane_master }
+			war = yes
+			in_command = yes
+			siege = { is_attacker = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_siege_cooldown_tt
+				NOT = { has_character_modifier = arcane_siege_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_siege_cooldown days = 365 hidden = yes }
+			siege = {
+				enemy = {
+					if = {
+						limit = { ROOT = { trait = arcane_master trait = green_blood } }
+						troops = -0.35 morale = -0.2
+					}
+					else_if = {
+						limit = { ROOT = { trait = arcane_master } }
+						troops = -0.3 morale = -0.15
+					}
+					else = {
+						troops = -0.2 morale = -0.1
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+	arcane_grasping_earth = {
+		is_high_prio = yes
+		potential = {
+			trait = herbalist
+			trait = arcane_master
+			in_battle = yes
+			in_command = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_battle_cooldown_tt
+				NOT = { has_character_modifier = arcane_battle_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_battle_cooldown days = 365 hidden = yes }
+			if = {
+				limit = { trait = green_blood }
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.25
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.25
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.25
+						}
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.2
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.2
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.2
+						}
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	arcane_rain_of_fire = {
+		is_high_prio = yes
+		potential = {
+			trait = evoker
+			OR = { trait = veteran_wizard trait = arcane_master }
+			war = yes
+			in_command = yes
+			siege = { is_attacker = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_siege_cooldown_tt
+				NOT = { has_character_modifier = arcane_siege_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_siege_cooldown days = 365 hidden = yes }
+			siege = {
+				enemy = {
+					if = {
+						limit = { ROOT = { trait = arcane_master trait = storm_born } }
+						troops = -0.4 morale = -0.3
+					}
+					else_if = {
+						limit = { ROOT = { trait = arcane_master } }
+						troops = -0.35 morale = -0.25
+					}
+					else = {
+						troops = -0.25 morale = -0.2
+					}
+				}
+			}
+			random = {
+				chance = 10
+				troops = -0.05
+				custom_tooltip = { text = arcane_backfire_tt }
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+	arcane_storm_of_destruction = {
+		is_high_prio = yes
+		potential = {
+			trait = evoker
+			trait = arcane_master
+			in_battle = yes
+			in_command = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_battle_cooldown_tt
+				NOT = { has_character_modifier = arcane_battle_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_battle_cooldown days = 365 hidden = yes }
+			if = {
+				limit = { trait = storm_born }
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.112 morale = -0.3
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.112 morale = -0.3
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.112 morale = -0.3
+						}
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.25
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.25
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.25
+						}
+					}
+				}
+			}
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	arcane_study_alchemy = {
+		is_high_prio = yes
+		potential = {
+			has_focus = focus_magic
+			NOR = {
+				trait = summoner trait = enchanter trait = herbalist trait = evoker trait = alchemist
+				trait = necromancer
+				has_character_modifier = studying_alchemy
+				has_character_modifier = studying_conjuration
+				has_character_modifier = studying_herbalism
+				has_character_modifier = studying_sorcery
+				has_character_modifier = studying_necromancy
+			}
+		}
+		allow = {
+			prisoner = no
+			learning = 10
+		}
+		effect = {
+			add_character_modifier = { name = studying_alchemy duration = -1 }
+		}
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+	arcane_seek_forbidden_tome = {
+		is_high_prio = yes
+		potential = {
+			OR = { trait = veteran_wizard trait = arcane_master }
+			NOR = {
+				trait = necromancer
+				trait = grave_touched
+				has_character_flag = arcane_forbidden_tome
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 100
+			custom_tooltip = {
+				text = arcane_tome_cooldown_tt
+				NOT = { has_character_modifier = arcane_tome_cooldown }
+			}
+		}
+		effect = {
+			wealth = -100
+			add_character_modifier = { name = arcane_tome_cooldown years = 2 hidden = yes }
+			custom_tooltip = { text = arcane_tome_tt }
+			hidden_tooltip = { character_event = { id = ARCANE.50 days = 90 } }
+		}
+		ai_will_do = {
+			factor = 0.02
+		}
+	}
+	arcane_embrace_necromancy = {
+		is_high_prio = yes
+		potential = {
+			OR = { trait = veteran_wizard trait = arcane_master }
+			OR = { trait = summoner trait = enchanter trait = herbalist trait = evoker trait = alchemist }
+			NOT = { trait = necromancer }
+		}
+		allow = {
+			prisoner = no
+			custom_tooltip = {
+				text = arcane_necro_key_tt
+				OR = {
+					trait = grave_touched
+					has_character_flag = arcane_forbidden_tome
+					any_owned_bloodline = { has_bloodline_flag = allow_necromancy_study }
+				}
+			}
+			custom_tooltip = {
+				text = arcane_school_room_tt
+				lifestyle_traits < 3
+			}
+		}
+		effect = {
+			add_trait = necromancer
+			piety = -100
+			clr_character_flag = arcane_forbidden_tome
+			character_event = { id = ARCANE.55 }
+		}
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+	arcane_plague_of_the_dead = {
+		is_high_prio = yes
+		potential = {
+			trait = necromancer
+			OR = { trait = veteran_wizard trait = arcane_master }
+			war = yes
+			in_command = yes
+			siege = { is_attacker = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_siege_cooldown_tt
+				NOT = { has_character_modifier = arcane_siege_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_siege_cooldown days = 365 hidden = yes }
+			siege = {
+				enemy = {
+					if = {
+						limit = { ROOT = { trait = arcane_master trait = grave_touched } }
+						troops = -0.35 morale = -0.25
+					}
+					else_if = {
+						limit = { ROOT = { trait = arcane_master } }
+						troops = -0.3 morale = -0.2
+					}
+					else = {
+						troops = -0.2 morale = -0.15
+					}
+				}
+			}
+			random = {
+				chance = 15
+				troops = -0.05
+				custom_tooltip = { text = arcane_plague_back_tt }
+			}
+			custom_tooltip = { text = arcane_necro_exposed_tt }
+			set_character_flag = necromancer_exposed
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+	arcane_raise_the_fallen = {
+		is_high_prio = yes
+		potential = {
+			trait = necromancer
+			trait = arcane_master
+			in_battle = yes
+			in_command = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_battle_cooldown_tt
+				NOT = { has_character_modifier = arcane_battle_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_battle_cooldown days = 365 hidden = yes }
+			if = {
+				limit = { trait = grave_touched }
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.3
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.3
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.075 morale = -0.3
+						}
+					}
+				}
+			}
+			else = {
+				top_liege = {
+					any_current_enemy = {
+						if = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.25
+						}
+						any_realm_lord = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.25
+						}
+						any_courtier = {
+							limit = { at_location = ROOT in_command = yes prisoner = no }
+							troops = -0.05 morale = -0.25
+						}
+					}
+				}
+			}
+			morale = 0.2
+			custom_tooltip = { text = arcane_necro_exposed_tt }
+			set_character_flag = necromancer_exposed
+			arcane_war_cost_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	arcane_choose_school = {
+		is_high_prio = yes
+		potential = {
+			OR = { trait = eldritch_scholar trait = veteran_wizard trait = arcane_master }
+			NOR = { trait = summoner trait = enchanter trait = herbalist trait = evoker trait = alchemist }
+		}
+		allow = {
+			prisoner = no
+			custom_tooltip = {
+				text = arcane_school_room_tt
+				lifestyle_traits < 3
+			}
+		}
+		effect = {
+			character_event = { id = ARCANE.20 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	arcane_firebolt = {
+		is_high_prio = yes
+		potential = {
+			trait = evoker
+			OR = { trait = eldritch_scholar trait = veteran_wizard trait = arcane_master }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_firebolt_cooldown_tt
+				NOT = { has_character_modifier = arcane_firebolt_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_firebolt_cooldown days = 1095 hidden = yes }
+			if = {
+				limit = { trait = storm_born }
+				add_character_modifier = { name = arcane_firebolt_storm days = 365 }
+			}
+			else = {
+				add_character_modifier = { name = arcane_firebolt_fire days = 365 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+		}
+	}
+	arcane_ward_of_flame = {
+		is_high_prio = yes
+		potential = {
+			trait = evoker
+			OR = { trait = veteran_wizard trait = arcane_master }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = arcane_ward_cooldown_tt
+				NOT = { has_character_modifier = arcane_ward_cooldown }
+			}
+		}
+		effect = {
+			add_character_modifier = { name = arcane_ward_cooldown days = 1095 hidden = yes }
+			add_character_modifier = { name = arcane_ward days = 365 }
+		}
+		ai_will_do = {
+			factor = 0.2
+		}
+	}
+}
+
+targetted_decisions = {
+	arcane_duel = {
+		ai_target_filter = realm
+		is_high_prio = yes
+		from_potential = {
+			trait = evoker
+			trait = arcane_master
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			has_education_magic_trigger = yes
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				custom_tooltip = {
+					text = arcane_duel_cooldown_tt
+					NOT = { has_character_modifier = arcane_duel_cooldown }
+				}
+			}
+		}
+		effect = {
+			FROM = { add_character_modifier = { name = arcane_duel_cooldown days = 730 hidden = yes } }
+			custom_tooltip = { text = arcane_duel_tt }
+			hidden_tooltip = {
+				FROM = { save_event_target_as = arcane_challenger }
+				save_event_target_as = arcane_challenged
+				if = {
+					limit = { ai = no }
+					character_event = { id = ARCANE.41 }
+				}
+				else = {
+					FROM = { character_event = { id = ARCANE.42 } }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

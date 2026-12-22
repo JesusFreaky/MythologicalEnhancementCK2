@@ -41,14 +41,15 @@
 	trait="arcane_master"
 	trait="skilled_tactician"
 	trait="magic_heritage"
+	trait = enchanter
+	trait = grave_touched
 	immortal_age=32
 	1.1.1 = { # Primeiro dia do calendario do jogo
 		birth="1.1.1"
 		give_nickname = nick_the_impaler
 		effect = {
 			set_character_flag = checked_race
-			set_government_type = blood_court_government
-		}
+			set_government_type = blood_court_government arcane_school_power_effect = yes }
 	}
 	768.1.1 = {
 		effect = {
@@ -148,9 +149,11 @@
 	trait="quick"
 	trait="veteran_wizard"
 	trait="magic_heritage"
+	trait = herbalist
+	trait = green_blood
 	850.3.1 = {
 		birth="850.3.1"
-		effect = { set_character_flag = checked_race }
+		effect = { set_character_flag = checked_race arcane_school_power_effect = yes }
 	}
 	905.1.27 = {
 		death="905.1.27"
@@ -178,7 +181,7 @@
 	321.3.5 = {
 		birth="321.3.5"
 		wealth = 400
-		effect = { set_character_flag = checked_race }
+		effect = { set_character_flag = checked_race arcane_school_power_effect = yes }
 		create_bloodline = {
 			type = BL_blood_of_the_gods_generic
 		}
@@ -200,6 +203,7 @@
 	909.1.1={
 		
 		trait="scarred"
+	trait = spirit_touched
 	}
 		
 }
@@ -820,14 +824,15 @@
 	trait=desert_expert
 	trait=wroth
 	trait=arbitrary
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=35
 	720.1.1={
 		birth=720.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -902,14 +907,15 @@
 	trait=inspiring_leader
 	trait=proud
 	trait=stubborn
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=50
 	512.1.1={
 		birth=512.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -983,14 +989,15 @@
 	trait=necromancer
 	trait=desert_expert
 	trait=cruel
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=30
 	598.1.1={
 		birth=598.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -1067,14 +1074,15 @@
 	trait=defensive_leader
 	trait=deceitful
 	trait=patient
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=28
 	641.1.1={
 		birth=641.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -1150,14 +1158,15 @@
 	trait=direct_leader
 	trait=greedy
 	trait=wroth
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=45
 	560.1.1={
 		birth=560.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -1231,14 +1240,15 @@
 	trait=necromancer
 	trait=battlefield_terrain_master
 	trait=envious
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=40
 	677.1.1={
 		birth=677.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -2467,12 +2477,13 @@
 	trait = quick
 	trait = proud
 	trait = size_3
+	trait = silver_voice
+	trait = magic_heritage
 	disallow_random_traits=yes
 	823.1.1={
 		birth = yes
 		create_bloodline = { type = BL_of_utgardr_loki }
-		employer=280020
-	}
+		employer=280020 effect = { arcane_school_power_effect = yes } }
 	916.1.1={
 		death = { death_reason = death_vanished }
 	}
@@ -2600,9 +2611,10 @@
 		trait="heldragon"
 		trait="arcane_master"
 		trait="magic_heritage"
+	trait = herbalist
+	trait = green_blood
 		633.1.1 = {
-			birth=yes
-		}
+			birth=yes effect = { arcane_school_power_effect = yes } }
 	}
 		268506 = {
 		name="Natus"
@@ -2655,14 +2667,15 @@
 	trait=inspiring_leader
 	trait=cruel
 	trait=brave
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=33
 	633.1.1={
 		birth=633.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -2737,14 +2750,15 @@
 	trait=direct_leader
 	trait=arbitrary
 	trait=stubborn
+	trait = grave_touched
+	trait = magic_heritage
 	immortal_age=55
 	702.1.1={
 		birth=702.1.1
 		effect = {
 			set_character_flag = checked_race
 			set_character_flag = lich_ready
-			set_government_type = lichdom_government
-		}
+			set_government_type = lichdom_government arcane_school_power_effect = yes }
 	}
 	750.1.1={
 		add_claim = e_mali
@@ -3818,13 +3832,15 @@
 	trait=base_fair_2
 	trait=deceitful
 	trait=cruel
+	trait = enchanter
+	trait = silver_voice
+	trait = magic_heritage
 	immortal_age=28
 	560.10.31={
 		birth=yes
 		effect = {
 			set_character_flag = checked_race
-			set_character_flag = lone_vampire
-		}
+			set_character_flag = lone_vampire arcane_school_power_effect = yes }
 	}
 	766.1.1={
 		employer=190147
@@ -4029,13 +4045,15 @@
 	trait=base_fair_2
 	trait=deceitful
 	trait=paranoid
+	trait = summoner
+	trait = spirit_touched
+	trait = magic_heritage
 	immortal_age=42
 	600.10.31={
 		birth=yes
 		effect = {
 			set_character_flag = checked_race
-			set_character_flag = lone_vampire
-		}
+			set_character_flag = lone_vampire arcane_school_power_effect = yes }
 	}
 	766.1.1={
 		employer=194132
@@ -6691,11 +6709,14 @@
 	trait=wroth
 	trait=temperate
 	trait=ambitious
+	trait = evoker
+	trait = storm_born
+	trait = magic_heritage
 	immortal_age=40
 	410.1.1={
 		birth=yes
 		wealth=500
-		effect = { set_character_flag = checked_race }
+		effect = { set_character_flag = checked_race arcane_school_power_effect = yes }
 	}
 }
 268647={
@@ -7169,11 +7190,14 @@
 	trait=cruel
 	trait=brave
 	trait=stubborn
+	trait = evoker
+	trait = storm_born
+	trait = magic_heritage
 	immortal_age=40
 	470.1.1={
 		birth=yes
 		wealth=500
-		effect = { set_character_flag = checked_race }
+		effect = { set_character_flag = checked_race arcane_school_power_effect = yes }
 	}
 }
 268666={
@@ -10615,10 +10639,13 @@
 	trait = mystic
 	trait = patient
 	trait = just
+	trait = herbalist
+	trait = green_blood
+	trait = magic_heritage
 	disallow_random_traits = yes
 	700.1.1 = {
 		birth = yes
-		effect = { set_character_flag = is_merlin set_character_flag = checked_race }
+		effect = { set_character_flag = is_merlin set_character_flag = checked_race arcane_school_power_effect = yes }
 	}
 	768.12.31 = { employer = 268948 }
 	810.1.1 = { death = yes }

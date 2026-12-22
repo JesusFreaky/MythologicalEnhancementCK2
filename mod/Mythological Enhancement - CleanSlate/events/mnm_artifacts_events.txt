@@ -1206,6 +1206,16 @@ character_event = {
 						set_character_flag = crown_of_thorns
 					}
 
+					5 = { # Mythological: Sudario agora pode ser achado
+						trigger = {
+							religion_group = christian
+							NOT = { any_artifact = { artifact_type = shroud_of_jesus } }
+							NOT = { has_global_flag = mythos_shroud_found }
+						}
+
+						set_character_flag = shroud_of_jesus
+					}
+
 					20 = {
 						trigger = {
 							religion_group = christian
@@ -2511,6 +2521,10 @@ character_event = {
 		trigger = { has_character_flag = crown_of_thorns }
 	}
 	desc = {
+		text = EVTDESC_MYTHOS_SHROUD
+		trigger = { has_character_flag = shroud_of_jesus }
+	}
+	desc = {
 		text = EVTDESC_MNM_9807
 		trigger = { has_character_flag = fragment_of_true_cross }
 	}
@@ -2657,6 +2671,7 @@ character_event = {
 			famous_ancient_weapon     = { add_artifact = famous_ancient_weapon }
 			seamless_robe_of_jesus    = { add_artifact = seamless_robe_of_jesus }
 			crown_of_thorns           = { add_artifact = crown_of_thorns }
+			shroud_of_jesus           = { add_artifact = shroud_of_jesus set_global_flag = mythos_shroud_found }
 			fragment_of_true_cross    = { add_artifact = fragment_of_true_cross }
 			holy_foreskin             = { add_artifact = holy_foreskin }
 			religious_icon_not_made_by_hand = { add_artifact = religious_icon_not_made_by_hand }
@@ -2826,6 +2841,7 @@ character_event = {
 		clr_character_flag = famous_ancient_weapon
 		clr_character_flag = seamless_robe_of_jesus
 		clr_character_flag = crown_of_thorns
+		clr_character_flag = shroud_of_jesus
 		clr_character_flag = fragment_of_true_cross
 		clr_character_flag = holy_foreskin
 		clr_character_flag = religious_icon_not_made_by_hand

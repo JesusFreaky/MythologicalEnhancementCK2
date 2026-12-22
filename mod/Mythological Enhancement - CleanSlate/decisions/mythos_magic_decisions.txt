@@ -670,39 +670,6 @@ decisions = {
 		}
 	}
 	
-	change_magic_focus = {
-		ai = no
-		potential = {
-			has_focus = focus_magic
-			OR = {
-				has_character_modifier = studying_conjuration
-				has_character_modifier = studying_herbalism
-				has_character_modifier = studying_alchemy
-				has_character_modifier = studying_sorcery
-				has_character_modifier = studying_necromancy
-			}
-			prisoner = no
-			NOT = {
-				trait = alchemist
-				trait = summoner
-				trait = enchanter
-				trait = herbalist
-				trait = necromancer
-				trait = incapable
-			}
-		}
-		allow = {
-			is_incapable = no
-			prestige = 50
-			NOT = { has_minor_title = title_mage_apprentice }
-		}
-		effect = {
-			hidden_tooltip = { character_event = { id = MYTH_WoL.80 } }
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
 	
 	take_panacea = {
 		potential = {

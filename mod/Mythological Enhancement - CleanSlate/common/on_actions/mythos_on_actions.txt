@@ -33,6 +33,7 @@ on_startup = {
 #character
 on_yearly_pulse = {
 	events = {
+		SMICHAEL.5		# Order of Saint Michael: desgaste do condicionamento
 		MESUC.1			# Primogeniture instead of gavelkind
 		ZOMBIE.1		# Form the undead horde
 		ZOMBIE.2		# Zombie damned conversion
@@ -169,6 +170,7 @@ on_yearly_pulse = {
 #character
 on_bi_yearly_pulse = {
 	events = {
+		SMICHAEL.60		# Order of Saint Michael: pontos da IA e Monster Hunter do nivel 3
 		MYTH.35			# Draconic becoming a wicked priest
 		MYTH.37			# Druid becoming a wicked priest
 		MYTH.38			# Kemetic becoming a wicked priest
@@ -202,6 +204,7 @@ on_decade_pulse = {
 # For characters older than AGE_CHILDHOOD_PULSE but not an adult as defined by ADULT_AGE_FEMALE and ADULT_AGE_MALE
 on_yearly_childhood_pulse = {
 	events = {
+		ARCANE.1		# Rework da magia: despertar do dom e talento congenito
 		MYTHMORE.46
 	}
 	
@@ -221,7 +224,6 @@ on_yearly_childhood_pulse = {
 }
 on_focus_selected = {
 	events = {
-		MYTH_WoL.39				# Select inital specialty
 		MYTH_WoL.277			# Automatic specialty
 	}
 }
@@ -237,7 +239,6 @@ on_focus_pulse = {
 	
 	random_events = {
 		# Magic Focus
-		3000 = MYTH_WoL.39	# Select inital specialty
 		450 = MYTH_WoL.1	# Summon familiar
 		150 = MYTH_WoL.49	# Evade a rival
 		30 = MYTH_WoL.57	# Miracle Worker - may need to reduce if too common
@@ -473,6 +474,7 @@ on_war_ended_defeat = {
 
 on_death = {
 	events = {
+		SMICHAEL.70		# Order of Saint Michael: reliquia volta a ficar perdida
 		MAGIC.51		# Remove any summoned characters
 		DRAGON.8		# Death of rulers with dragon suzerains
 		SPECIES.8		# Update heir modifiers

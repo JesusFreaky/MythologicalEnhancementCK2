@@ -1,0 +1,54 @@
+# The Order of Saint Michael: caca aos monstros das fes abraamicas
+
+sm_abrahamic_trigger = {
+	OR = {
+		religion_group = christian
+		religion_group = muslim
+		religion_group = jewish_group
+	}
+}
+
+sm_creature_trigger = {
+	OR = {
+		trait = vampire
+		trait = werewolf
+		trait = lich
+		trait = zombie
+		trait = mummy
+		trait = djinn
+		trait = demon_trait
+		trait = ethereal_trait
+		trait = mythos_giant
+		trait = half_giant
+		trait = dragon
+		AND = {
+			trait = necromancer
+			has_character_flag = necromancer_exposed
+		}
+	}
+}
+
+# Presa da caca real (escopo: o monstro)
+sm_prey_trigger = {
+	is_adult = yes
+	sm_creature_trigger = yes
+	NOT = { trait = god }
+	prisoner = no
+}
+
+sm_undead_trigger = {
+	OR = {
+		trait = lich
+		trait = zombie
+		trait = mummy
+	}
+}
+
+sm_relic_left_trigger = {
+	NAND = {
+		has_global_flag = sm_found_dawnbreaker
+		has_global_flag = sm_found_morning_star
+		has_global_flag = sm_found_last_light
+		has_global_flag = sm_found_lions_ring
+	}
+}

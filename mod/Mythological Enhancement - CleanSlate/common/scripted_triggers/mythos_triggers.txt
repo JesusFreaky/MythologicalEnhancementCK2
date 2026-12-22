@@ -20,6 +20,7 @@ has_education_theology_trigger = {
 
 has_lifestyle_magic_trigger = {
 	OR = {
+		trait = evoker
 		trait = alchemist
 		trait = herbalist
 		trait = summoner
@@ -1890,16 +1891,17 @@ is_monster_to_root = {
 		religion = ROOT
 	}
 	OR = {
-		# Necromancer trait is hidden, don't consider
-		#AND = {
-		#	trait = necromancer
-		#	ROOT = {
-		#		NOR = {
-		#			trait = zombie
-		#			trait = necromancer
-		#		}
-		#	}
-		#}
+		# Necromante so conta depois de exposto
+		AND = {
+			trait = necromancer
+			has_character_flag = necromancer_exposed
+			ROOT = {
+				NOR = {
+					trait = zombie
+					trait = necromancer
+				}
+			}
+		}
 		AND = {
 			trait = dragon
 			ROOT = {
