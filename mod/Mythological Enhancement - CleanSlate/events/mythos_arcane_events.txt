@@ -347,6 +347,10 @@ character_event = {
 			}
 			15 = {
 				piety = -50
+				if = {
+					limit = { religion_head = { NOT = { character = ROOT } } }
+					religion_head = { opinion = { who = ROOT modifier = opinion_forbidden_tome } }
+				}
 				character_event = { id = ARCANE.53 }
 			}
 		}
