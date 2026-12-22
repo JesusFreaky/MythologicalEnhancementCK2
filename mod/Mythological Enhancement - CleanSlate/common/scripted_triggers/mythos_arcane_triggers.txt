@@ -1,0 +1,29 @@
+# Rework da magia: gatilhos
+
+has_arcane_gift_trigger = {
+	OR = {
+		trait = spirit_touched
+		trait = silver_voice
+		trait = green_blood
+		trait = storm_born
+		trait = grave_touched
+	}
+}
+
+# Nivel de mago que ainda pode subir com Study the Arcane
+arcane_can_advance_trigger = {
+	OR = {
+		AND = {
+			NOT = { has_education_magic_trigger = yes }
+			trait = magic_heritage
+		}
+		trait = novice_mage
+		AND = {
+			trait = magic_heritage
+			OR = {
+				trait = eldritch_scholar
+				trait = veteran_wizard
+			}
+		}
+	}
+}

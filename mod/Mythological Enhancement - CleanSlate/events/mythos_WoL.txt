@@ -707,10 +707,6 @@ character_event = {
 		}
 		add_trait = novice_mage
 		update_natural_magic = yes
-		if = {
-			limit = { NOT = { trait = magic_heritage } }
-			add_trait = magic_heritage
-		}
 		clr_character_flag = education_outcome_level_1
 		clr_character_flag = is_being_graded
 		hidden_tooltip = { event_target:education_outcome_educator = { character_event = { id = MYTH_WoL.5 } } } # Notify educator
@@ -722,10 +718,6 @@ character_event = {
 		}
 		add_trait = eldritch_scholar
 		update_natural_magic = yes
-		if = {
-			limit = { NOT = { trait = magic_heritage } }
-			add_trait = magic_heritage
-		}
 		clr_character_flag = education_outcome_level_2
 		clr_character_flag = is_being_graded
 		hidden_tooltip = { event_target:education_outcome_educator = { character_event = { id = MYTH_WoL.5 } } } # Notify educator
@@ -735,12 +727,15 @@ character_event = {
 		trigger = {
 			has_character_flag = education_outcome_level_3
 		}
-		add_trait = veteran_wizard
-		update_natural_magic = yes
 		if = {
-			limit = { NOT = { trait = magic_heritage } }
-			add_trait = magic_heritage
+			limit = { trait = magic_heritage }
+			add_trait = veteran_wizard
 		}
+		else = {
+			add_trait = eldritch_scholar
+			custom_tooltip = { text = arcane_cap_tt }
+		}
+		update_natural_magic = yes
 		clr_character_flag = education_outcome_level_3
 		clr_character_flag = is_being_graded
 		hidden_tooltip = { event_target:education_outcome_educator = { character_event = { id = MYTH_WoL.5 } } } # Notify educator
@@ -750,12 +745,15 @@ character_event = {
 		trigger = {
 			has_character_flag = education_outcome_level_4
 		}
-		add_trait = arcane_master
-		update_natural_magic = yes
 		if = {
-			limit = { NOT = { trait = magic_heritage } }
-			add_trait = magic_heritage
+			limit = { trait = magic_heritage }
+			add_trait = arcane_master
 		}
+		else = {
+			add_trait = eldritch_scholar
+			custom_tooltip = { text = arcane_cap_tt }
+		}
+		update_natural_magic = yes
 		clr_character_flag = education_outcome_level_4
 		clr_character_flag = is_being_graded
 		hidden_tooltip = { event_target:education_outcome_educator = { character_event = { id = MYTH_WoL.5 } } } # Notify educator
@@ -3707,8 +3705,13 @@ character_event = {
 					limit = {
 						OR = {
 							trait = novice_mage
-							trait = eldritch_scholar
-							trait = veteran_wizard
+							AND = {
+								trait = magic_heritage
+								OR = {
+									trait = eldritch_scholar
+									trait = veteran_wizard
+								}
+							}
 						}
 					}
 					character_event = { id = MYTH_WoL.41 }
@@ -3839,13 +3842,13 @@ character_event = {
 	option = {
 		name = EXCELLENT
 		if = {
-			limit = { trait = veteran_wizard }
+			limit = { trait = veteran_wizard trait = magic_heritage }
 			hidden_tooltip = { remove_trait = veteran_wizard }
 			add_trait = arcane_master
 			update_natural_magic = yes
 		}
 		else_if = { 
-			limit = { trait = eldritch_scholar }
+			limit = { trait = eldritch_scholar trait = magic_heritage }
 			hidden_tooltip = { remove_trait = eldritch_scholar }
 			add_trait = veteran_wizard
 			update_natural_magic = yes
@@ -14866,10 +14869,6 @@ character_event = {
 		}
 		add_trait = novice_mage
 		update_natural_magic = yes
-		if = {
-			limit = { NOT = { trait = magic_heritage } }
-			add_trait = magic_heritage
-		}
 		clr_character_flag = education_magic
 	}
 	

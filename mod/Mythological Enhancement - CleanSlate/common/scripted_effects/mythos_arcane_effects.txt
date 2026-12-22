@@ -1,0 +1,75 @@
+# Rework da magia: efeitos
+
+# Sobe um nivel de mago (o teto sem o dom e Eldritch Scholar)
+arcane_advance_effect = {
+	if = {
+		limit = { trait = veteran_wizard trait = magic_heritage }
+		remove_trait = veteran_wizard
+		add_trait = arcane_master
+	}
+	else_if = {
+		limit = { trait = eldritch_scholar trait = magic_heritage }
+		remove_trait = eldritch_scholar
+		add_trait = veteran_wizard
+	}
+	else_if = {
+		limit = { trait = novice_mage }
+		remove_trait = novice_mage
+		add_trait = eldritch_scholar
+	}
+	else_if = {
+		limit = {
+			trait = magic_heritage
+			NOT = { has_education_magic_trigger = yes }
+		}
+		add_trait = novice_mage
+	}
+	update_natural_magic = yes
+	set_variable = { which = arcane_study_fails value = 0 }
+}
+
+# Talento congenito no despertar: 50% de herdar o de um dos pais, senao 15% de um aleatorio
+arcane_gift_effect = {
+	if = {
+		limit = { father_even_if_dead = { has_arcane_gift_trigger = yes } }
+		random = {
+			chance = 50
+			set_character_flag = arcane_gift_done
+			father_even_if_dead = { save_event_target_as = arcane_gift_parent }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_character_flag = arcane_gift_done }
+			mother_even_if_dead = { has_arcane_gift_trigger = yes }
+		}
+		random = {
+			chance = 50
+			set_character_flag = arcane_gift_done
+			mother_even_if_dead = { save_event_target_as = arcane_gift_parent }
+		}
+	}
+	if = {
+		limit = { has_character_flag = arcane_gift_done }
+		event_target:arcane_gift_parent = {
+			if = { limit = { trait = spirit_touched } ROOT = { add_trait = spirit_touched } }
+			else_if = { limit = { trait = silver_voice } ROOT = { add_trait = silver_voice } }
+			else_if = { limit = { trait = green_blood } ROOT = { add_trait = green_blood } }
+			else_if = { limit = { trait = storm_born } ROOT = { add_trait = storm_born } }
+			else_if = { limit = { trait = grave_touched } ROOT = { add_trait = grave_touched } }
+		}
+	}
+	else = {
+		random = {
+			chance = 15
+			random_list = {
+				25 = { add_trait = spirit_touched }
+				25 = { add_trait = silver_voice }
+				25 = { add_trait = green_blood }
+				25 = { add_trait = storm_born }
+				10 = { add_trait = grave_touched }
+			}
+		}
+	}
+	clr_character_flag = arcane_gift_done
+}

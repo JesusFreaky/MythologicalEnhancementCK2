@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Magia, fase 1 do rework: Magic Heritage visível para todos (herança 50% com um dos pais, 75% com os dois) e despertar do dom entre 6 e 10 anos, com aviso aos pais jogadores. Talentos congênitos: Spirit-Touched, Silver Voice, Green Blood, Storm-Born e Grave-Touched (50% de herdar de um dos pais, senão 15% de chance). Sem o dom, o mago não passa de Eldritch Scholar, e a educação mágica não dá mais o dom de graça. Nova decisão Study the Arcane, a cada 6 meses, sobe o nível de mago (a 4ª tentativa é garantida). Natural Magic dos djinns renomeada para Djinn Fire.
+
 - Order of Saint Michael: as 4 relíquias lendárias somem quando o dono morre e podem ser achadas de novo por outro caçador.
 
 - The Order of Saint Michael: sociedade de caçadores de monstros para cristãos, muçulmanos e judeus (Initiate, Hunter, Warden, Archwarden; moeda Valor). Nível 1: treino com Conditioning I a V (até +4 Martial, +1 saúde, +30 de combate; cai sem treinar e com a idade). Nível 2: caças fora da tela (lobo, ghoul, espírito, troll, wyvern). Nível 3: caça real a monstros vivos do jogo, forja de 4 armas de caçador e o traço Monster Hunter. Nível 4: busca pelas 4 relíquias lendárias, únicas no mundo. A guerra "Slay Monster" virou "Purge the Abomination". A Ordem de Helsing continua.
