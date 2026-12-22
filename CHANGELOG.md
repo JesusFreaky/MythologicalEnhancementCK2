@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Ícones dos talentos de magia: Spirit-Touched, Silver Voice, Storm-Born e Grave-Touched vêm do mod Princess of Darkness; Green Blood vem do AGOT More Bloodlines. Créditos aos autores desses mods.
+
 - Magia, fase 1 do rework: Magic Heritage visível para todos (herança 50% com um dos pais, 75% com os dois) e despertar do dom entre 6 e 10 anos, com aviso aos pais jogadores. Talentos congênitos: Spirit-Touched, Silver Voice, Green Blood, Storm-Born e Grave-Touched (50% de herdar de um dos pais, senão 15% de chance). Sem o dom, o mago não passa de Eldritch Scholar, e a educação mágica não dá mais o dom de graça. Nova decisão Study the Arcane, a cada 6 meses, sobe o nível de mago (a 4ª tentativa é garantida). Natural Magic dos djinns renomeada para Djinn Fire.
 
 - Order of Saint Michael: as 4 relíquias lendárias somem quando o dono morre e podem ser achadas de novo por outro caçador.
