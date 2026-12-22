@@ -359,3 +359,89 @@ character_event = {
 		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
 	}
 }
+# COUNCIL.5 - Kratos: o conselho do Fantasma de Esparta
+character_event = {
+	id = COUNCIL.5
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	trigger = {
+		character = 268910
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		create_character = {
+			name = "Kallias"
+			age = 45
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 17 martial = 9 stewardship = 7 intrigue = 7 learning = 7 }
+			trait = grey_eminence
+			trait = gregarious
+			trait = just
+		}
+		new_character = { give_job_title = job_chancellor opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Deimos"
+			age = 32
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 18 stewardship = 6 intrigue = 6 learning = 5 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = wroth
+			trait = strong_1
+		}
+		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Midas"
+			age = 40
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 7 stewardship = 17 intrigue = 6 learning = 7 }
+			trait = midas_touched
+			trait = diligent
+			trait = temperate
+		}
+		new_character = { give_job_title = job_treasurer opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Orkos"
+			age = 36
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 9 stewardship = 8 intrigue = 17 learning = 9 }
+			trait = elusive_shadow
+			trait = deceitful
+			trait = zealous
+		}
+		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Teiresias"
+			age = 55
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 6 stewardship = 6 intrigue = 7 learning = 17 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = patient
+		}
+		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
+	}
+}
