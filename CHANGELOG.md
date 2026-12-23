@@ -2,6 +2,7 @@
 
 ## Em develop
 
+- Revisão da Britannia: a Coalizão Saxã passa ao herdeiro se o líder morrer durante a guerra; o fim das guerras do Mordred e dos mortos de Camlann não pode mais disparar o evento final duas vezes; reunir a Távola exige dois cavaleiros livres. Não testado no jogo.
 - Britannia em 769 volta ao mapa original, com rivais para o Arthur Pendragon (sugestões de boomerisbored, Pluto e Pafs): Offa na Mércia, Nortúmbria, Wessex, Kent, Essex, East Anglia, o reino da Escócia e Gales dividida. Arthur continua duque de Gwent, com Gwent, Brycheiniog e Glamorgan. As outras datas não mudam. Não testado no jogo.
 - Offa: Martial 14, Brilliant Strategist e Inspiring Leader, com Essex, Kent, East Anglia e Hwicce como tributários e aliança com Wessex.
 - Highlands: o gigante Benandonner governa o ducado de Moray (Moray, Ross e Caithness), com Fachan de vassalo em Buchan. O reino da Escócia fica com o sul.

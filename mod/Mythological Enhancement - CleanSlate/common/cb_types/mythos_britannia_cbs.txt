@@ -17,6 +17,7 @@ saxon_coalition = {
 		attacker = {
 			show_scope_change = no
 			prestige = 500
+			hidden_effect = { save_global_event_target_as = saxon_coalition_leader }
 		}
 		defender = {
 			show_scope_change = no
@@ -29,6 +30,7 @@ saxon_coalition = {
 		attacker = {
 			show_scope_change = no
 			prestige = -300
+			hidden_effect = { save_global_event_target_as = saxon_coalition_leader }
 			transfer_scaled_wealth = {
 				to = defender
 				value = 0.5
@@ -52,6 +54,7 @@ saxon_coalition = {
 		attacker = {
 			show_scope_change = no
 			prestige = -300
+			hidden_effect = { save_global_event_target_as = saxon_coalition_leader }
 			transfer_scaled_wealth = {
 				to = defender
 				value = 0.5
@@ -114,7 +117,10 @@ mordred_rebellion = {
 		}
 		defender = {
 			show_scope_change = no
-			hidden_effect = { character_event = { id = BRITANNIA.36 } }
+			hidden_effect = {
+				set_character_flag = mordred_war_resolved
+				character_event = { id = BRITANNIA.36 }
+			}
 		}
 	}
 
@@ -122,7 +128,10 @@ mordred_rebellion = {
 		custom_tooltip = { text = mordred_rebellion_fail_tt }
 		defender = {
 			show_scope_change = no
-			hidden_effect = { character_event = { id = BRITANNIA.35 } }
+			hidden_effect = {
+				set_character_flag = mordred_war_resolved
+				character_event = { id = BRITANNIA.35 }
+			}
 		}
 		attacker = {
 			show_scope_change = no
@@ -137,7 +146,10 @@ mordred_rebellion = {
 		custom_tooltip = { text = mordred_rebellion_fail_tt }
 		defender = {
 			show_scope_change = no
-			hidden_effect = { character_event = { id = BRITANNIA.35 } }
+			hidden_effect = {
+				set_character_flag = mordred_war_resolved
+				character_event = { id = BRITANNIA.35 }
+			}
 		}
 		attacker = {
 			show_scope_change = no
@@ -152,7 +164,10 @@ mordred_rebellion = {
 		if = {
 			limit = {
 				attacker = { is_alive = no }
-				defender = { is_alive = yes }
+				defender = {
+					is_alive = yes
+					NOT = { has_character_flag = mordred_war_resolved }
+				}
 			}
 			defender = { character_event = { id = BRITANNIA.35 } }
 		}
@@ -193,7 +208,10 @@ camlann_dead = {
 		custom_tooltip = { text = britannia_dead_win_tt }
 		defender = {
 			show_scope_change = no
-			hidden_effect = { character_event = { id = BRITANNIA.44 } }
+			hidden_effect = {
+				set_character_flag = camlann_war_resolved
+				character_event = { id = BRITANNIA.44 }
+			}
 		}
 		attacker = {
 			show_scope_change = no
@@ -205,7 +223,10 @@ camlann_dead = {
 		custom_tooltip = { text = britannia_dead_fail_tt }
 		defender = {
 			show_scope_change = no
-			hidden_effect = { character_event = { id = BRITANNIA.43 } }
+			hidden_effect = {
+				set_character_flag = camlann_war_resolved
+				character_event = { id = BRITANNIA.43 }
+			}
 		}
 		attacker = {
 			show_scope_change = no
@@ -217,7 +238,10 @@ camlann_dead = {
 		custom_tooltip = { text = britannia_dead_fail_tt }
 		defender = {
 			show_scope_change = no
-			hidden_effect = { character_event = { id = BRITANNIA.43 } }
+			hidden_effect = {
+				set_character_flag = camlann_war_resolved
+				character_event = { id = BRITANNIA.43 }
+			}
 		}
 		attacker = {
 			show_scope_change = no
@@ -229,7 +253,10 @@ camlann_dead = {
 		if = {
 			limit = {
 				attacker = { is_alive = no }
-				defender = { is_alive = yes }
+				defender = {
+					is_alive = yes
+					NOT = { has_character_flag = camlann_war_resolved }
+				}
 			}
 			defender = { character_event = { id = BRITANNIA.43 } }
 		}
