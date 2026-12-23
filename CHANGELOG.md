@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Arthur duque, Vilkas e os lobisomens, tecnologia e rework das tropas (22/12/2026, noite)
+
 - Raise the Dead Legion (lich): os 3000 zumbis agora surgem em três exércitos separados de 1000, um para cada flanco (sugestão do Paysandu).
 - Rework leve das tropas únicas: táticas com bônus de no máximo +100% (antes +200% a +420%) para dragões, lycans, vampiros, zumbis, gigantes, anjos, demônios, golens, einherjar e etéreos; o Martial alto do comandante deixa as táticas míticas 1,25x mais frequentes por degrau (antes 1,5x). Prédios dão 2/3 das tropas únicas. Dragon Cavalry com ataque 40 (antes 50) e manutenção 45 (antes 30); Lycans com manutenção 8 (antes 5), Vampires 6 (antes 4); Zombies com moral 12 (antes 40) e manutenção 0,5 (antes 0,01).
 - Britannia em 769: Arthur Pendragon começa como duque de Gwent, com Gwent, Brycheiniog e Glamorgan. Três duques novos e medianos para bons: Ciniod em Albany (Escócia, com Fife e os vassalos Atholl, Gowrie e Strathearn; agora vive até 790), Cynewulf em Wessex (Inglaterra, com Winchester e os vassalos Dorset e Wight) e Forbasach em Leinster (Irlanda, com os vassalos Leix e Ossory). Outras datas não mudam.
