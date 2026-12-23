@@ -20,6 +20,11 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 | Ambientação | VIET_*.txt; history/; localisation/; interface/; gfx/; map/ |
 | Eventos globais | common/on_actions/mythos_on_actions.txt e on_actions dos componentes integrados |
 
+## Ambições e focos
+
+- Ambições novas: common/objectives/mythos_ambitions.txt (prefixo `obj_mamb_`), conclusão em events/mythos_ambition_events.txt (`MAMB`). As antigas chamam MAMB.1 (Light), MAMB.2 (Medium) ou MAMB.3 (Great), uma vez por personagem.
+- Focos: decisions/mythos_focus_decisions.txt e events/mythos_focus_events.txt (`MFOC`), no on_focus_pulse. Intervalo das ações por modificador `mfoc_cd_*`.
+
 ## Fonte e integridade
 
 - Arquivo fornecido: Mythological Enhancement.zip (conteúdo RAR5, apesar da extensão).

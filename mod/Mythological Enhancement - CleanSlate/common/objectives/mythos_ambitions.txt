@@ -1,0 +1,1156 @@
+# Mythological Enhancement: ambicoes novas em tres niveis (Light, Medium, Great)
+# A recompensa vem do evento de conclusao em events/mythos_ambition_events.txt. Cada uma so uma vez por personagem
+
+# Light
+obj_mamb_win_a_duel = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = recent_duel_victory }
+		NOT = { trait = craven }
+		NOT = { has_character_flag = mamb_win_a_duel }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_win_a_duel_tt
+			hidden_tooltip = {
+				has_character_modifier = recent_duel_victory
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_win_a_duel
+		character_event = { id = MAMB.10 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			trait = craven
+		}
+	}
+
+	chance = {
+		factor = 30
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Light
+obj_mamb_host_a_feast = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		NOR = {
+			has_character_modifier = holding_large_feast
+			has_character_modifier = holding_summer_fair
+			has_character_modifier = holding_diwali_feast
+			has_character_modifier = holding_kali_puja_feast
+			has_character_modifier = holding_zun_feast
+			has_character_modifier = held_sadah_feast_timer
+			has_character_modifier = held_blot_timer
+			has_character_modifier = held_great_tribal_festival_cooldown
+			has_character_modifier = epic_tournament_furusiyya
+		}
+		NOT = { has_character_flag = mamb_host_a_feast }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_host_a_feast_tt
+			hidden_tooltip = {
+				OR = {
+					has_character_modifier = holding_large_feast
+					has_character_modifier = holding_summer_fair
+					has_character_modifier = holding_diwali_feast
+					has_character_modifier = holding_kali_puja_feast
+					has_character_modifier = holding_zun_feast
+					has_character_modifier = held_sadah_feast_timer
+					has_character_modifier = held_blot_timer
+					has_character_modifier = held_great_tribal_festival_cooldown
+					has_character_modifier = epic_tournament_furusiyya
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_host_a_feast
+		character_event = { id = MAMB.11 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 40
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Light
+obj_mamb_learn_to_command = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		NOT = { leadership_traits = 1 }
+		NOT = { has_character_flag = mamb_learn_to_command }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_learn_to_command_tt
+			hidden_tooltip = {
+				leadership_traits = 1
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_learn_to_command
+		character_event = { id = MAMB.12 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 40
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Light
+obj_mamb_bury_the_hatchet = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		num_of_rivals >= 1
+		NOT = { has_character_flag = mamb_bury_the_hatchet }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_bury_the_hatchet_tt
+			hidden_tooltip = {
+				num_of_rivals < 1
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_bury_the_hatchet
+		character_event = { id = MAMB.13 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 15
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Light
+obj_mamb_own_a_relic = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		NOT = { any_artifact = { quality >= 4 } }
+		NOT = { has_character_flag = mamb_own_a_relic }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_own_a_relic_tt
+			hidden_tooltip = {
+				any_artifact = { quality >= 4 }
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_own_a_relic
+		character_event = { id = MAMB.14 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 5
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Medium
+obj_mamb_win_three_wars = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		NOT = { has_character_flag = mamb_win_three_wars }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			set_variable = {
+				which = mamb_wars_won
+				value = 0
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_win_three_wars_tt
+			hidden_tooltip = {
+				check_variable = { which = mamb_wars_won value = 3 }
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_win_three_wars
+		character_event = { id = MAMB.15 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 40
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Medium
+obj_mamb_rise_in_the_order = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		is_in_society = yes
+		society_rank < 3
+		NOT = { has_character_flag = mamb_rise_in_the_order }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_rise_in_the_order_tt
+			hidden_tooltip = {
+				is_in_society = yes
+				society_rank >= 3
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_rise_in_the_order
+		character_event = { id = MAMB.16 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			is_in_society = no
+		}
+	}
+
+	chance = {
+		factor = 40
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Medium
+obj_mamb_master_of_the_duchy = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		higher_real_tier_than = COUNT
+		mamb_holds_capital_duchy_trigger = no
+		NOT = { has_character_flag = mamb_master_of_the_duchy }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_master_of_the_duchy_tt
+			hidden_tooltip = {
+				mamb_holds_capital_duchy_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_master_of_the_duchy
+		character_event = { id = MAMB.17 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Medium
+obj_mamb_royal_marriage = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		has_living_children = yes
+		mamb_child_royal_marriage_trigger = no
+		NOT = { has_character_flag = mamb_royal_marriage }
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_royal_marriage_tt
+			hidden_tooltip = {
+				mamb_child_royal_marriage_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_royal_marriage
+		character_event = { id = MAMB.18 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			has_living_children = no
+		}
+	}
+
+	chance = {
+		factor = 50
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Medium
+obj_mamb_conquer_my_rival = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		any_rival = { is_landed = yes }
+		higher_real_tier_than = BARON
+		NOT = { has_character_flag = mamb_conquer_my_rival }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			clr_character_flag = mamb_beat_rival
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_conquer_my_rival_tt
+			hidden_tooltip = {
+				has_character_flag = mamb_beat_rival
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_conquer_my_rival
+		character_event = { id = MAMB.19 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			AND = {
+				num_of_rivals < 1
+				NOT = { has_character_flag = mamb_beat_rival }
+			}
+		}
+	}
+
+	chance = {
+		factor = 50
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_imperial_crown = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		real_tier = KING
+		independent = yes
+		NOT = { has_character_flag = mamb_imperial_crown }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_imperial_crown_tt
+			hidden_tooltip = {
+				higher_real_tier_than = KING
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_imperial_crown
+		character_event = { id = MAMB.20 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			lower_real_tier_than = KING
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_three_crowns = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		higher_real_tier_than = DUKE
+		num_of_king_titles < 3
+		NOT = { has_character_flag = mamb_three_crowns }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_three_crowns_tt
+			hidden_tooltip = {
+				num_of_king_titles >= 3
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_three_crowns
+		character_event = { id = MAMB.21 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			lower_real_tier_than = KING
+		}
+	}
+
+	chance = {
+		factor = 40
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_wings_over_iberia = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		trait = dragon
+		capital_scope = { region = world_europe_west_iberia }
+		NOT = { completely_controls_region = world_europe_west_iberia }
+		NOT = { has_character_flag = mamb_wings_over_iberia }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_wings_over_iberia_tt
+			hidden_tooltip = {
+				completely_controls_region = world_europe_west_iberia
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_wings_over_iberia
+		character_event = { id = MAMB.22 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			NOT = { trait = dragon }
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		trigger = { higher_real_tier_than = DUKE }
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_eternal_night = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		trait = vampire
+		higher_real_tier_than = COUNT
+		NOT = { AND = { higher_real_tier_than = KING any_vassal = { count >= 3 trait = vampire } } }
+		NOT = { has_character_flag = mamb_eternal_night }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_eternal_night_tt
+			hidden_tooltip = {
+				higher_real_tier_than = KING
+				any_vassal = {
+					count >= 3
+					trait = vampire
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_eternal_night
+		character_event = { id = MAMB.23 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			NOT = { trait = vampire }
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		trigger = { higher_real_tier_than = DUKE }
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_one_pack = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		trait = werewolf
+		higher_real_tier_than = COUNT
+		mamb_one_pack_trigger = no
+		NOT = { has_character_flag = mamb_one_pack }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_one_pack_tt
+			hidden_tooltip = {
+				mamb_one_pack_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_one_pack
+		character_event = { id = MAMB.24 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			NOT = { trait = werewolf }
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		trigger = { higher_real_tier_than = DUKE }
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_silent_kingdom = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		trait = lich
+		capital_scope = { region = world_africa_west }
+		mamb_silent_kingdom_trigger = no
+		NOT = { has_character_flag = mamb_silent_kingdom }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_silent_kingdom_tt
+			hidden_tooltip = {
+				mamb_silent_kingdom_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_silent_kingdom
+		character_event = { id = MAMB.25 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			NOT = { trait = lich }
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		trigger = { higher_real_tier_than = DUKE }
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_crown_of_the_britons = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		any_owned_bloodline = {
+			has_bloodline_flag = pendragon
+			bloodline_is_active_for = PREV
+		}
+		NOT = { completely_controls = e_britannia }
+		NOT = { has_character_flag = mamb_crown_of_the_britons }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_crown_of_the_britons_tt
+			hidden_tooltip = {
+				completely_controls = e_britannia
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_crown_of_the_britons
+		character_event = { id = MAMB.26 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+		}
+	}
+
+	chance = {
+		factor = 60
+
+		trigger = { higher_real_tier_than = DUKE }
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_last_secret = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		OR = {
+			trait = novice_mage
+			trait = eldritch_scholar
+			trait = veteran_wizard
+		}
+		NOT = { trait = arcane_master }
+		NOT = { has_character_flag = mamb_last_secret }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_last_secret_tt
+			hidden_tooltip = {
+				trait = arcane_master
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_last_secret
+		character_event = { id = MAMB.27 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			NOR = {
+				trait = novice_mage
+				trait = eldritch_scholar
+				trait = veteran_wizard
+				trait = arcane_master
+			}
+		}
+	}
+
+	chance = {
+		factor = 20
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}
+
+# Great
+obj_mamb_archmage_legacy = {
+	type = character
+
+	potential = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		is_inaccessible_trigger = no
+		trait = arcane_master
+		mamb_archmage_legacy_trigger = no
+		NOT = { has_character_flag = mamb_archmage_legacy }
+	}
+
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
+	success = {
+		custom_tooltip = {
+			text = obj_mamb_archmage_legacy_tt
+			hidden_tooltip = {
+				mamb_archmage_legacy_trigger = yes
+			}
+		}
+	}
+
+	effect = {
+		set_character_flag = mamb_archmage_legacy
+		character_event = { id = MAMB.28 }
+	}
+
+	abort = {
+		OR = {
+			is_incapable = yes
+			is_playable = no
+			is_landed = no
+			NOT = { trait = arcane_master }
+		}
+	}
+
+	chance = {
+		factor = 20
+
+		mult_modifier = {
+			factor = 2
+			trait = ambitious
+		}
+
+		mult_modifier = {
+			factor = 0.1
+			trait = content
+		}
+	}
+}

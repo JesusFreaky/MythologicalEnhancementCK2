@@ -1,0 +1,92 @@
+# Mythological Enhancement: condicoes das ambicoes
+
+# O reino do personagem tem todos os condados do ducado da capital
+mamb_holds_capital_duchy_trigger = {
+	capital_scope = {
+		duchy = {
+			NOT = {
+				any_de_jure_vassal_title = {
+					real_tier = COUNT
+					location = {
+						owner = {
+							NOR = {
+								character = ROOT
+								is_vassal_or_below_of = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Um filho e casado com um rei ou rainha, ou com filho ou irmao de um
+mamb_child_royal_marriage_trigger = {
+	any_child = {
+		is_married = yes
+		any_spouse = {
+			NOT = { dynasty = ROOT }
+			OR = {
+				higher_real_tier_than = DUKE
+				father = { higher_real_tier_than = DUKE }
+				mother = { higher_real_tier_than = DUKE }
+				any_sibling = { higher_real_tier_than = DUKE }
+			}
+		}
+	}
+}
+
+mamb_one_pack_trigger = {
+	completely_controls = k_lithuania
+	completely_controls = d_prussia
+	completely_controls = k_vladimir
+}
+
+mamb_silent_kingdom_trigger = {
+	completely_controls = k_mali
+	OR = {
+		completely_controls = k_ghana
+		completely_controls = k_songhay
+	}
+}
+
+# Tres das cinco obras do Arcane Master
+mamb_archmage_legacy_trigger = {
+	calc_true_if = {
+		amount = 3
+
+		capital_scope = {
+			OR = {
+				has_building = ca_mage_tower_alchemy
+				has_building = ca_mage_tower_conjuration
+				has_building = ca_mage_tower_enchantment
+				has_building = ca_mage_tower_herbalism
+				has_building = ca_mage_tower_necromancy
+				has_building = ct_mage_tower_alchemy
+				has_building = ct_mage_tower_conjuration
+				has_building = ct_mage_tower_enchantment
+				has_building = ct_mage_tower_herbalism
+				has_building = ct_mage_tower_necromancy
+			}
+		}
+		OR = {
+			has_artifact = philosopher_stone
+			any_artifact = { quality >= 5 }
+		}
+		OR = {
+			any_child = { mamb_trained_mage_trigger = yes }
+			any_courtier_or_vassal = { mamb_trained_mage_trigger = yes }
+		}
+		has_character_flag = mamb_arcane_duel_won
+		learning >= 30
+	}
+}
+
+mamb_trained_mage_trigger = {
+	OR = {
+		trait = eldritch_scholar
+		trait = veteran_wizard
+		trait = arcane_master
+	}
+}

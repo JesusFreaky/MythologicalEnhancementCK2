@@ -1,0 +1,5297 @@
+namespace = MFOC
+# Mythological Enhancement: acoes e eventos dos focos
+# 100 Rulership | 200 Business | 300 Theology | 400 Hunting | 500 Intrigue | 600 Family | 700 Seduction
+
+####################
+# RULERSHIP: Hold Court (100, 120-121) e dez casos (101-110)
+####################
+
+character_event = {
+	id = MFOC.100
+	title = EVTNAME_MFOC.100
+	desc = EVTDESC_MFOC.100
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.100
+		hidden_effect = {
+			clr_character_flag = mfoc_in_court
+			set_character_flag = mfoc_in_court
+			set_variable = {
+				which = mfoc_justice
+				value = 0
+			}
+			set_variable = {
+				which = mfoc_court_cases
+				value = 0
+			}
+			character_event = { id = MFOC.120 }
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.101
+	title = EVTNAME_MFOC.101
+	desc = EVTDESC_MFOC.101
+	picture = GFX_evt_market_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_101_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_101
+		set_character_flag = mfoc_101
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.101
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.101
+		scaled_wealth = 0.1
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 1
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.101
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		prestige = 30
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.102
+	title = EVTNAME_MFOC.102
+	desc = EVTDESC_MFOC.102
+	picture = GFX_evt_peasants
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_102_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_102
+		set_character_flag = mfoc_102
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.102
+		random_list = {
+			60 = {
+				mult_modifier = {
+					factor = 2
+					learning >= 12
+				}
+				hidden_effect = {
+					change_variable = {
+						which = mfoc_justice
+						value = 1
+					}
+				}
+				prestige = 100
+			}
+			40 = {
+				prestige = -50
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.102
+		scaled_wealth = -0.05
+		piety = 50
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.102
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		prestige = -10
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.103
+	title = EVTNAME_MFOC.103
+	desc = EVTDESC_MFOC.103
+	picture = GFX_evt_werewolf_shadowed
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_103_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_103
+		set_character_flag = mfoc_103
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.103
+		random_list = {
+			50 = {
+				hidden_effect = {
+					change_variable = {
+						which = mfoc_justice
+						value = 1
+					}
+				}
+				prestige = 50
+				capital_scope = {
+					add_province_modifier = {
+						name = mfoc_prov_grateful
+						years = 2
+					}
+				}
+			}
+			50 = {
+				capital_scope = {
+					add_province_modifier = {
+						name = mfoc_prov_angry
+						years = 1
+					}
+				}
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.103
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = -0.05
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.103
+		trigger = {
+			trait = werewolf
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = mfoc_respected_judge
+			years = 3
+		}
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.104
+	title = EVTNAME_MFOC.104
+	desc = EVTDESC_MFOC.104
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_104_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_104
+		set_character_flag = mfoc_104
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.104
+		scaled_wealth = 0.2
+		piety = -50
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.104
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		piety = 50
+		prestige = 30
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.104
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		prestige = 50
+		piety = -20
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTD_MFOC.104
+		trigger = {
+			trait = vampire
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = mfoc_respected_judge
+			years = 3
+		}
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.105
+	title = EVTNAME_MFOC.105
+	desc = EVTDESC_MFOC.105
+	picture = GFX_evt_fetih
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_105_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_105
+		set_character_flag = mfoc_105
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.105
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.105
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = 0.05
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.105
+		trigger = {
+			OR = {
+				trait = eldritch_scholar
+				trait = veteran_wizard
+				trait = arcane_master
+			}
+		}
+		prestige = 100
+		add_character_modifier = {
+			name = mfoc_respected_judge
+			years = 3
+		}
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.106
+	title = EVTNAME_MFOC.106
+	desc = EVTDESC_MFOC.106
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_106_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_106
+		set_character_flag = mfoc_106
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.106
+		scaled_wealth = 0.1
+		piety = -25
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.106
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		piety = 75
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.106
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		prestige = 30
+		piety = -25
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTD_MFOC.106
+		trigger = {
+			OR = {
+				trait = lich
+				trait = zombie
+				trait = mummy
+			}
+		}
+		prestige = 50
+		add_character_modifier = {
+			name = mfoc_tax_order
+			years = 3
+		}
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.107
+	title = EVTNAME_MFOC.107
+	desc = EVTDESC_MFOC.107
+	picture = GFX_evt_travel
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_107_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_107
+		set_character_flag = mfoc_107
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.107
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = -0.1
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_trade
+				years = 5
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.107
+		random_list = {
+			55 = {
+				mult_modifier = {
+					factor = 2
+					martial >= 14
+				}
+				prestige = 100
+			}
+			45 = {
+				prestige = -50
+				capital_scope = {
+					add_province_modifier = {
+						name = mfoc_prov_angry
+						years = 1
+					}
+				}
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.107
+		trigger = {
+			trait = giant
+		}
+		prestige = 60
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_trade
+				years = 5
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.108
+	title = EVTNAME_MFOC.108
+	desc = EVTDESC_MFOC.108
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_108_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_108
+		set_character_flag = mfoc_108
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.108
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = -0.1
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.108
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 1
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.108
+		trigger = {
+			trait = dragon
+		}
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = -0.1
+		prestige = 80
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.109
+	title = EVTNAME_MFOC.109
+	desc = EVTDESC_MFOC.109
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_109_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_109
+		set_character_flag = mfoc_109
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.109
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.109
+		prestige = 25
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 1
+			}
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.109
+		trigger = {
+			OR = {
+				stewardship >= 12
+				learning >= 12
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = 0.05
+		mfoc_court_next_effect = yes
+	}
+}
+
+character_event = {
+	id = MFOC.110
+	title = EVTNAME_MFOC.110
+	desc = EVTDESC_MFOC.110
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_focus = focus_rulership
+			has_character_flag = mfoc_in_court
+		}
+		mfoc_case_110_trigger = yes
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_110
+		set_character_flag = mfoc_110
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.110
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		scaled_wealth = -0.15
+		add_character_modifier = {
+			name = mfoc_soldiers_love
+			years = 5
+		}
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.110
+		hidden_effect = {
+			change_variable = {
+				which = mfoc_justice
+				value = 1
+			}
+		}
+		prestige = 30
+		mfoc_court_next_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.110
+		prestige = -50
+		mfoc_court_next_effect = yes
+	}
+}
+
+# MFOC.120 - Sorteia o proximo caso da audiencia
+character_event = {
+	id = MFOC.120
+	hide_window = yes
+	is_triggered_only = yes # MFOC.100, mfoc_court_next_effect
+
+	immediate = {
+		random_list = {
+			100 = {
+				trigger = { mfoc_case_101_trigger = yes }
+				character_event = { id = MFOC.101 }
+			}
+			100 = {
+				trigger = { mfoc_case_102_trigger = yes }
+				character_event = { id = MFOC.102 }
+			}
+			100 = {
+				trigger = { mfoc_case_103_trigger = yes }
+				character_event = { id = MFOC.103 }
+			}
+			100 = {
+				trigger = { mfoc_case_104_trigger = yes }
+				character_event = { id = MFOC.104 }
+			}
+			100 = {
+				trigger = { mfoc_case_105_trigger = yes }
+				character_event = { id = MFOC.105 }
+			}
+			100 = {
+				trigger = { mfoc_case_106_trigger = yes }
+				character_event = { id = MFOC.106 }
+			}
+			100 = {
+				trigger = { mfoc_case_107_trigger = yes }
+				character_event = { id = MFOC.107 }
+			}
+			100 = {
+				trigger = { mfoc_case_108_trigger = yes }
+				character_event = { id = MFOC.108 }
+			}
+			100 = {
+				trigger = { mfoc_case_109_trigger = yes }
+				character_event = { id = MFOC.109 }
+			}
+			100 = {
+				trigger = { mfoc_case_110_trigger = yes }
+				character_event = { id = MFOC.110 }
+			}
+			1 = { character_event = { id = MFOC.121 } } # Nenhum caso novo
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.121
+	title = EVTNAME_MFOC.121
+	desc = EVTDESC_MFOC.121
+	picture = GFX_evt_relaxed_ruler
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = mfoc_in_court
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.121
+		trigger = {
+			check_variable = {
+				which = mfoc_justice
+				value = 2
+			}
+		}
+		add_character_modifier = {
+			name = mfoc_just_ruler
+			years = 2
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.121
+		add_character_modifier = {
+			name = mfoc_feared_ruler
+			years = 2
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.121
+		remove_trait_silently_stressed_effect = yes
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+####################
+# BUSINESS: Send a Caravan (200-205) e seis eventos (210-215)
+####################
+
+character_event = {
+	id = MFOC.200
+	title = EVTNAME_MFOC.200
+	desc = EVTDESC_MFOC.200
+	picture = GFX_evt_merchant_caravan
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.200
+		scaled_wealth = -0.3
+		custom_tooltip = { text = mfoc_caravan_1_tt }
+		hidden_effect = {
+			random_list = {
+				75 = {
+					mult_modifier = {
+						factor = 1.25
+						stewardship >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						stewardship >= 18
+					}
+					character_event = { id = MFOC.201 days = 270 random = 120 }
+				}
+				25 = {
+					character_event = { id = MFOC.203 days = 240 random = 90 }
+				}
+			}
+			character_event = { id = MFOC.204 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.200
+		scaled_wealth = -0.6
+		custom_tooltip = { text = mfoc_caravan_2_tt }
+		hidden_effect = {
+			random_list = {
+				55 = {
+					mult_modifier = {
+						factor = 1.25
+						stewardship >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						stewardship >= 18
+					}
+					character_event = { id = MFOC.202 days = 270 random = 120 }
+				}
+				45 = {
+					character_event = { id = MFOC.203 days = 240 random = 90 }
+				}
+			}
+			character_event = { id = MFOC.204 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.200
+		scaled_wealth = -0.6
+		custom_tooltip = { text = mfoc_caravan_3_tt }
+		hidden_effect = {
+			random_list = {
+				35 = {
+					mult_modifier = {
+						factor = 1.25
+						stewardship >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						stewardship >= 18
+					}
+					character_event = { id = MFOC.205 days = 270 random = 120 }
+				}
+				65 = {
+					character_event = { id = MFOC.203 days = 240 random = 90 }
+				}
+			}
+			character_event = { id = MFOC.204 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = EVTOPTD_MFOC.200
+		remove_character_modifier = mfoc_cd_caravan
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.201
+	title = EVTNAME_MFOC.201
+	desc = EVTDESC_MFOC.201
+	picture = GFX_evt_market_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.201
+		scaled_wealth = 0.55
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.201
+		scaled_wealth = 0.4
+		add_character_modifier = {
+			name = mfoc_trade_contacts
+			years = 3
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.202
+	title = EVTNAME_MFOC.202
+	desc = EVTDESC_MFOC.202
+	picture = GFX_evt_silk_road
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.202
+		scaled_wealth = 1.5
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.202
+		scaled_wealth = 1.0
+		prestige = 200
+	}
+}
+
+character_event = {
+	id = MFOC.203
+	title = EVTNAME_MFOC.203
+	desc = EVTDESC_MFOC.203
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.203
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.203
+		scaled_wealth = -0.1
+		piety = 75
+		add_character_modifier = {
+			name = mfoc_trade_contacts
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.203
+		random_list = {
+			40 = {
+				mult_modifier = {
+					factor = 2
+					intrigue >= 12
+				}
+				scaled_wealth = 0.3
+				prestige = 50
+			}
+			60 = {
+				prestige = -25
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.204
+	title = EVTNAME_MFOC.204
+	desc = EVTDESC_MFOC.204
+	picture = GFX_evt_courier
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.204
+		prestige = 20
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.204
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_trade_contacts
+			years = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.204
+		scaled_wealth = -0.1
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_trade
+				years = 1
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.205
+	title = EVTNAME_MFOC.205
+	desc = EVTDESC_MFOC.205
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.205
+		scaled_wealth = 2.5
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.205
+		scaled_wealth = 1.6
+		prestige = 300
+	}
+}
+
+character_event = {
+	id = MFOC.210
+	title = EVTNAME_MFOC.210
+	desc = EVTDESC_MFOC.210
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_business
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_210 }
+			had_character_flag = {
+				flag = mfoc_210
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_210
+		set_character_flag = mfoc_210
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.210
+		prestige = 50
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.210
+		scaled_wealth = 0.4
+		piety = -30
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.210
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_trade_contacts
+			years = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.211
+	title = EVTNAME_MFOC.211
+	desc = EVTDESC_MFOC.211
+	picture = GFX_evt_suspicious_noble
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_business
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_211 }
+			had_character_flag = {
+				flag = mfoc_211
+				years >= 5
+			}
+		}
+		any_vassal = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			wealth < 50
+			ai = yes
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_211
+		set_character_flag = mfoc_211
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				wealth < 50
+				ai = yes
+			}
+			save_event_target_as = mfoc_debtor
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.211
+		scaled_wealth = -0.3
+		event_target:mfoc_debtor = {
+			opinion = {
+				name = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+		}
+		add_favor = event_target:mfoc_debtor
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.211
+		scaled_wealth = 0.1
+		event_target:mfoc_debtor = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.211
+		event_target:mfoc_debtor = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 2
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.212
+	title = EVTNAME_MFOC.212
+	desc = EVTDESC_MFOC.212
+	picture = GFX_evt_bazaar
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_business
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_212 }
+			had_character_flag = {
+				flag = mfoc_212
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_212
+		set_character_flag = mfoc_212
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.212
+		scaled_wealth = 0.35
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.212
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_trade
+				years = 5
+			}
+		}
+		prestige = 20
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.212
+		scaled_wealth = 0.35
+		prestige = -75
+	}
+}
+
+character_event = {
+	id = MFOC.213
+	title = EVTNAME_MFOC.213
+	desc = EVTDESC_MFOC.213
+	picture = GFX_evt_ship_voyage_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_business
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_213 }
+			had_character_flag = {
+				flag = mfoc_213
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_213
+		set_character_flag = mfoc_213
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.213
+		random_list = {
+			65 = {
+				scaled_wealth = 0.5
+			}
+			35 = {
+				scaled_wealth = 0.3
+				add_trait_stressed_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.213
+		piety = 50
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.213
+		scaled_wealth = -0.1
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_trade
+				years = 5
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.214
+	title = EVTNAME_MFOC.214
+	desc = EVTDESC_MFOC.214
+	picture = GFX_evt_currencies
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_business
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_214 }
+			had_character_flag = {
+				flag = mfoc_214
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_214
+		set_character_flag = mfoc_214
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.214
+		prestige = 50
+		add_character_modifier = {
+			name = mfoc_tax_order
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.214
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_trade_contacts
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.214
+		scaled_wealth = 0.3
+		piety = -50
+	}
+}
+
+character_event = {
+	id = MFOC.215
+	title = EVTNAME_MFOC.215
+	desc = EVTDESC_MFOC.215
+	picture = GFX_evt_autumn_harvest
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_business
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_215 }
+			had_character_flag = {
+				flag = mfoc_215
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_215
+		set_character_flag = mfoc_215
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.215
+		scaled_wealth = 0.6
+		piety = -75
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.215
+		scaled_wealth = 0.2
+		prestige = 75
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.215
+		piety = 150
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 5
+			}
+		}
+	}
+}
+
+####################
+# THEOLOGY: Seek a Vision (300-303) e seis eventos (310-315)
+####################
+
+character_event = {
+	id = MFOC.300
+	title = EVTNAME_MFOC.300
+	desc = EVTDESC_MFOC.300
+	picture = GFX_evt_meditating_in_temple
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.300
+		custom_tooltip = { text = mfoc_vision_1_tt }
+		hidden_effect = {
+			random_list = {
+				35 = {
+					mult_modifier = {
+						factor = 1.25
+						learning >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						trait = zealous
+					}
+					character_event = { id = MFOC.301 days = 10 random = 10 }
+				}
+				10 = {
+					character_event = { id = MFOC.302 days = 10 random = 10 }
+				}
+				55 = {
+					character_event = { id = MFOC.303 days = 10 random = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.300
+		custom_tooltip = { text = mfoc_vision_2_tt }
+		add_character_modifier = {
+			name = mfoc_fasting
+			years = 1
+		}
+		hidden_effect = {
+			random_list = {
+				50 = {
+					mult_modifier = {
+						factor = 1.25
+						learning >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						trait = zealous
+					}
+					character_event = { id = MFOC.301 days = 10 random = 10 }
+				}
+				25 = {
+					character_event = { id = MFOC.302 days = 10 random = 10 }
+				}
+				25 = {
+					character_event = { id = MFOC.303 days = 10 random = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.300
+		custom_tooltip = { text = mfoc_vision_3_tt }
+		add_character_modifier = {
+			name = mfoc_fasting
+			years = 1
+		}
+		random_list = {
+			80 = {
+			}
+			20 = {
+				add_trait_stressed_effect = yes
+			}
+		}
+		hidden_effect = {
+			random_list = {
+				60 = {
+					mult_modifier = {
+						factor = 1.25
+						learning >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						trait = zealous
+					}
+					character_event = { id = MFOC.301 days = 10 random = 10 }
+				}
+				35 = {
+					character_event = { id = MFOC.302 days = 10 random = 10 }
+				}
+				5 = {
+					character_event = { id = MFOC.303 days = 10 random = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.301
+	title = EVTNAME_MFOC.301
+	desc = EVTDESC_MFOC.301
+	picture = GFX_evt_holy_light_basic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.301
+		piety = 200
+		add_character_modifier = {
+			name = mfoc_vision_clear
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.301
+		piety = 100
+		remove_trait_silently_stressed_effect = yes
+		add_character_modifier = {
+			name = mfoc_vision_peace
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.301
+		trigger = {
+			learning >= 10
+		}
+		piety = 100
+		change_learning = 1
+	}
+}
+
+character_event = {
+	id = MFOC.302
+	title = EVTNAME_MFOC.302
+	desc = EVTDESC_MFOC.302
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.302
+		piety = -50
+		random_list = {
+			60 = {
+			}
+			40 = {
+				add_trait_stressed_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.302
+		piety = 75
+		prestige = -50
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.302
+		piety = -150
+		add_character_modifier = {
+			name = mfoc_vision_dark
+			years = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.303
+	title = EVTNAME_MFOC.303
+	desc = EVTDESC_MFOC.303
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.303
+		piety = 75
+		remove_trait_silently_stressed_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.303
+		piety = 50
+	}
+}
+
+character_event = {
+	id = MFOC.310
+	title = EVTNAME_MFOC.310
+	desc = EVTDESC_MFOC.310
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_theology
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_310 }
+			had_character_flag = {
+				flag = mfoc_310
+				years >= 5
+			}
+		}
+		religion_group = christian
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_310
+		set_character_flag = mfoc_310
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.310
+		piety = 75
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.310
+		scaled_wealth = -0.05
+		piety = 30
+		add_character_modifier = {
+			name = mfoc_vision_doubt
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.310
+		scaled_wealth = 0.25
+		piety = -75
+	}
+}
+
+character_event = {
+	id = MFOC.311
+	title = EVTNAME_MFOC.311
+	desc = EVTDESC_MFOC.311
+	picture = GFX_evt_imam
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_theology
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_311 }
+			had_character_flag = {
+				flag = mfoc_311
+				years >= 5
+			}
+		}
+		religion_group = muslim
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_311
+		set_character_flag = mfoc_311
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.311
+		piety = 75
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 1
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.311
+		prestige = 50
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.311
+		scaled_wealth = -0.1
+		add_character_modifier = {
+			name = mfoc_vision_clear
+			years = 3
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.312
+	title = EVTNAME_MFOC.312
+	desc = EVTDESC_MFOC.312
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_theology
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_312 }
+			had_character_flag = {
+				flag = mfoc_312
+				years >= 5
+			}
+		}
+		religion_group = pagan_group
+		NOR = {
+			religion = draconic_pagan
+			religion = draconic_pagan_reformed
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_312
+		set_character_flag = mfoc_312
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.312
+		piety = 100
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.312
+		prestige = 150
+		piety = -50
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.312
+		random_list = {
+			60 = {
+				piety = 75
+				add_character_modifier = {
+					name = mfoc_vision_clear
+					years = 3
+				}
+			}
+			40 = {
+				add_wounded_effect = yes
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.313
+	title = EVTNAME_MFOC.313
+	desc = EVTDESC_MFOC.313
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_theology
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_313 }
+			had_character_flag = {
+				flag = mfoc_313
+				years >= 5
+			}
+		}
+		OR = {
+			religion = draconic_pagan
+			religion = draconic_pagan_reformed
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_313
+		set_character_flag = mfoc_313
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.313
+		trigger = {
+			trait = dragon
+		}
+		piety = 150
+		add_character_modifier = {
+			name = mfoc_vision_clear
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.313
+		piety = 100
+		random_list = {
+			70 = {
+			}
+			30 = {
+				add_wounded_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.313
+		prestige = 100
+		piety = -50
+	}
+}
+
+character_event = {
+	id = MFOC.314
+	title = EVTNAME_MFOC.314
+	desc = EVTDESC_MFOC.314
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_theology
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_314 }
+			had_character_flag = {
+				flag = mfoc_314
+				years >= 5
+			}
+		}
+		religion_group = indian_group
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_314
+		set_character_flag = mfoc_314
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.314
+		piety = 100
+		remove_trait_silently_stressed_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.314
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_vision_clear
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.314
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_trade
+				years = 1
+			}
+		}
+		piety = -50
+	}
+}
+
+character_event = {
+	id = MFOC.315
+	title = EVTNAME_MFOC.315
+	desc = EVTDESC_MFOC.315
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_theology
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_315 }
+			had_character_flag = {
+				flag = mfoc_315
+				years >= 5
+			}
+		}
+		NOR = {
+			religion_group = christian
+			religion_group = muslim
+			religion_group = pagan_group
+			religion_group = indian_group
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_315
+		set_character_flag = mfoc_315
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.315
+		scaled_wealth = -0.1
+		add_character_modifier = {
+			name = mfoc_vision_clear
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.315
+		piety = 100
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.315
+		add_character_modifier = {
+			name = mfoc_vision_dark
+			years = 5
+		}
+		piety = -50
+	}
+}
+
+####################
+# HUNTING: Track a Beast (400-409) e oito eventos (410-417)
+####################
+
+character_event = {
+	id = MFOC.400
+	title = EVTNAME_MFOC.400
+	desc = EVTDESC_MFOC.400
+	picture = GFX_evt_skyrim_forest
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.400
+		custom_tooltip = { text = mfoc_hunt_1_tt }
+		hidden_effect = { character_event = { id = MFOC.401 days = 3 } }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.400
+		custom_tooltip = { text = mfoc_hunt_2_tt }
+		hidden_effect = { character_event = { id = MFOC.402 days = 3 } }
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.400
+		custom_tooltip = { text = mfoc_hunt_3_tt }
+		hidden_effect = { character_event = { id = MFOC.403 days = 3 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.401
+	title = EVTNAME_MFOC.401
+	desc = EVTDESC_MFOC.401
+	picture = GFX_evt_hunt
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.401
+		custom_tooltip = { text = mfoc_careful_tt }
+		hidden_effect = {
+			random_list = {
+				75 = {
+					mult_modifier = {
+						factor = 1.25
+						martial >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						martial >= 20
+					}
+					mult_modifier = {
+						factor = 1.5
+						trait = hunter
+					}
+					character_event = { id = MFOC.404 days = 2 }
+				}
+				25 = {
+					character_event = { id = MFOC.405 days = 2 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.401
+		prestige = 75
+		hidden_effect = {
+			random_list = {
+				55 = {
+					mult_modifier = {
+						factor = 1.25
+						martial >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						martial >= 20
+					}
+					mult_modifier = {
+						factor = 1.5
+						trait = hunter
+					}
+					character_event = { id = MFOC.404 days = 2 }
+				}
+				45 = {
+					character_event = { id = MFOC.405 days = 2 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.401
+		prestige = -50
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.402
+	title = EVTNAME_MFOC.402
+	desc = EVTDESC_MFOC.402
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.402
+		scaled_wealth = -0.05
+		custom_tooltip = { text = mfoc_careful_tt }
+		hidden_effect = {
+			random_list = {
+				55 = {
+					mult_modifier = {
+						factor = 1.25
+						martial >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						martial >= 20
+					}
+					mult_modifier = {
+						factor = 1.5
+						trait = hunter
+					}
+					character_event = { id = MFOC.406 days = 2 }
+				}
+				45 = {
+					character_event = { id = MFOC.407 days = 2 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.402
+		prestige = 150
+		hidden_effect = {
+			random_list = {
+				40 = {
+					mult_modifier = {
+						factor = 1.25
+						martial >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						martial >= 20
+					}
+					mult_modifier = {
+						factor = 1.5
+						trait = hunter
+					}
+					character_event = { id = MFOC.406 days = 2 }
+				}
+				60 = {
+					character_event = { id = MFOC.407 days = 2 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.402
+		prestige = -75
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.403
+	title = EVTNAME_MFOC.403
+	desc = EVTDESC_MFOC.403
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.403
+		hidden_effect = {
+			random_list = {
+				45 = {
+					mult_modifier = {
+						factor = 1.25
+						martial >= 12
+					}
+					mult_modifier = {
+						factor = 1.25
+						martial >= 20
+					}
+					mult_modifier = {
+						factor = 1.5
+						trait = hunter
+					}
+					character_event = { id = MFOC.408 days = 2 }
+				}
+				55 = {
+					character_event = { id = MFOC.409 days = 2 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.403
+		piety = 100
+		remove_trait_silently_stressed_effect = yes
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.403
+		random_list = {
+			50 = {
+				add_character_modifier = {
+					name = mfoc_vision_peace
+					years = 5
+				}
+			}
+			50 = {
+				add_trait_stressed_effect = yes
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.404
+	title = EVTNAME_MFOC.404
+	desc = EVTDESC_MFOC.404
+	picture = GFX_evt_hunting_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.404
+		prestige = 150
+		add_character_modifier = {
+			name = mfoc_hunter_fame
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.404
+		piety = 75
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.405
+	title = EVTNAME_MFOC.405
+	desc = EVTDESC_MFOC.405
+	picture = GFX_evt_death_accident_boar
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.405
+		add_wounded_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.405
+		add_wounded_effect = yes
+		prestige = -50
+	}
+}
+
+character_event = {
+	id = MFOC.406
+	title = EVTNAME_MFOC.406
+	desc = EVTDESC_MFOC.406
+	picture = GFX_evt_coming_home
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.406
+		prestige = 400
+		add_character_modifier = {
+			name = mfoc_beast_slayer
+			years = 10
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.406
+		prestige = 200
+		scaled_wealth = 1.0
+	}
+}
+
+character_event = {
+	id = MFOC.407
+	title = EVTNAME_MFOC.407
+	desc = EVTDESC_MFOC.407
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.407
+		prestige = -50
+		random_list = {
+			80 = {
+				add_wounded_effect = yes
+			}
+			20 = {
+				add_trait_maimed_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.407
+		add_wounded_effect = yes
+		scaled_wealth = -0.1
+		piety = 75
+	}
+}
+
+character_event = {
+	id = MFOC.408
+	title = EVTNAME_MFOC.408
+	desc = EVTDESC_MFOC.408
+	picture = GFX_evt_hunting_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.408
+		prestige = 300
+		add_character_modifier = {
+			name = mfoc_hunter_fame
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.408
+		piety = -50
+		prestige = 150
+		add_character_modifier = {
+			name = mfoc_vision_doubt
+			years = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.409
+	title = EVTNAME_MFOC.409
+	desc = EVTDESC_MFOC.409
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.409
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.409
+		random_list = {
+			60 = {
+				prestige = 75
+			}
+			40 = {
+				prestige = -50
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.410
+	title = EVTNAME_MFOC.410
+	desc = EVTDESC_MFOC.410
+	picture = GFX_evt_peasants
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_410 }
+			had_character_flag = {
+				flag = mfoc_410
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_410
+		set_character_flag = mfoc_410
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.410
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 1
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.410
+		scaled_wealth = -0.02
+		add_character_modifier = {
+			name = mfoc_hunter_fame
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.410
+		piety = 40
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 2
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.411
+	title = EVTNAME_MFOC.411
+	desc = EVTDESC_MFOC.411
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_411 }
+			had_character_flag = {
+				flag = mfoc_411
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_411
+		set_character_flag = mfoc_411
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.411
+		add_character_modifier = {
+			name = mfoc_vision_peace
+			years = 3
+		}
+		prestige = 30
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.411
+		random_list = {
+			40 = {
+				mult_modifier = {
+					factor = 2
+					martial >= 16
+				}
+				prestige = 200
+				add_character_modifier = {
+					name = mfoc_beast_slayer
+					years = 5
+				}
+			}
+			60 = {
+				add_wounded_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.411
+		prestige = -20
+	}
+}
+
+character_event = {
+	id = MFOC.412
+	title = EVTNAME_MFOC.412
+	desc = EVTDESC_MFOC.412
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_412 }
+			had_character_flag = {
+				flag = mfoc_412
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_412
+		set_character_flag = mfoc_412
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.412
+		random_list = {
+			65 = {
+				add_character_modifier = {
+					name = mfoc_wolf_friend
+					years = 10
+				}
+			}
+			35 = {
+				add_wounded_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.412
+		piety = 20
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.412
+		trigger = {
+			trait = werewolf
+		}
+		add_character_modifier = {
+			name = mfoc_wolf_friend
+			years = 15
+		}
+		prestige = 50
+	}
+}
+
+character_event = {
+	id = MFOC.413
+	title = EVTNAME_MFOC.413
+	desc = EVTDESC_MFOC.413
+	picture = GFX_evt_death_accident_arrow
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_413 }
+			had_character_flag = {
+				flag = mfoc_413
+				years >= 5
+			}
+		}
+		any_courtier = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			ai = yes
+			is_close_relative = ROOT
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_413
+		set_character_flag = mfoc_413
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+				is_close_relative = ROOT
+			}
+			save_event_target_as = mfoc_companion
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.413
+		event_target:mfoc_companion = {
+			opinion = {
+				name = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+		}
+		prestige = 30
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.413
+		event_target:mfoc_companion = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.413
+		random_list = {
+			30 = {
+				event_target:mfoc_companion = {
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 5
+					}
+				}
+				add_character_modifier = {
+					name = mfoc_watchful
+					years = 3
+				}
+			}
+			70 = {
+				event_target:mfoc_companion = {
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 3
+					}
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.414
+	title = EVTNAME_MFOC.414
+	desc = EVTDESC_MFOC.414
+	picture = GFX_evt_noble_haughty_talking_to_peasants
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_414 }
+			had_character_flag = {
+				flag = mfoc_414
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_414
+		set_character_flag = mfoc_414
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.414
+		prestige = 75
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_angry
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.414
+		prestige = -20
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.414
+		scaled_wealth = -0.05
+		prestige = 50
+	}
+}
+
+character_event = {
+	id = MFOC.415
+	title = EVTNAME_MFOC.415
+	desc = EVTDESC_MFOC.415
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_415 }
+			had_character_flag = {
+				flag = mfoc_415
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_415
+		set_character_flag = mfoc_415
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.415
+		random_list = {
+			70 = {
+				mult_modifier = {
+					factor = 1.5
+					martial >= 12
+				}
+				prestige = 150
+				capital_scope = {
+					add_province_modifier = {
+						name = mfoc_prov_grateful
+						years = 5
+					}
+				}
+			}
+			30 = {
+				add_wounded_effect = yes
+				capital_scope = {
+					add_province_modifier = {
+						name = mfoc_prov_grateful
+						years = 2
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.415
+		scaled_wealth = -0.1
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.415
+		trigger = {
+			trait = werewolf
+		}
+		prestige = 100
+		capital_scope = {
+			add_province_modifier = {
+				name = mfoc_prov_grateful
+				years = 5
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.416
+	title = EVTNAME_MFOC.416
+	desc = EVTDESC_MFOC.416
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_416 }
+			had_character_flag = {
+				flag = mfoc_416
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_416
+		set_character_flag = mfoc_416
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.416
+		random_list = {
+			50 = {
+				add_character_modifier = {
+					name = mfoc_vision_clear
+					years = 5
+				}
+			}
+			50 = {
+				add_trait_stressed_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.416
+		scaled_wealth = -0.02
+		piety = 50
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.416
+		random_list = {
+			70 = {
+				prestige = 10
+			}
+			30 = {
+				prestige = -30
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.417
+	title = EVTNAME_MFOC.417
+	desc = EVTDESC_MFOC.417
+	picture = GFX_evt_mounted_combat_day_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_hunting
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_417 }
+			had_character_flag = {
+				flag = mfoc_417
+				years >= 5
+			}
+		}
+		any_vassal = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			ai = yes
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_417
+		set_character_flag = mfoc_417
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+			}
+			save_event_target_as = mfoc_guest
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.417
+		prestige = -20
+		event_target:mfoc_guest = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.417
+		prestige = 75
+		event_target:mfoc_guest = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.417
+		scaled_wealth = -0.05
+		event_target:mfoc_guest = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 3
+			}
+		}
+		prestige = 30
+	}
+}
+
+####################
+# INTRIGUE: Build a Network (500-504) e oito eventos (510-517)
+####################
+
+character_event = {
+	id = MFOC.500
+	title = EVTNAME_MFOC.500
+	desc = EVTDESC_MFOC.500
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.500
+		scaled_wealth = -0.2
+		custom_tooltip = { text = mfoc_network_tt }
+		hidden_effect = {
+			random_list = {
+				55 = {
+					mult_modifier = {
+						factor = 1.5
+						intrigue >= 12
+					}
+					mult_modifier = {
+						factor = 1.5
+						intrigue >= 18
+					}
+					character_event = { id = MFOC.501 days = 60 random = 60 }
+				}
+				45 = {
+					character_event = { id = MFOC.502 days = 60 random = 60 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.500
+		scaled_wealth = -0.2
+		custom_tooltip = { text = mfoc_network_tt }
+		add_character_modifier = {
+			name = mfoc_trade_contacts
+			years = 3
+		}
+		hidden_effect = {
+			random_list = {
+				55 = {
+					mult_modifier = {
+						factor = 1.5
+						intrigue >= 12
+					}
+					mult_modifier = {
+						factor = 1.5
+						intrigue >= 18
+					}
+					character_event = { id = MFOC.501 days = 60 random = 60 }
+				}
+				45 = {
+					character_event = { id = MFOC.502 days = 60 random = 60 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.500
+		scaled_wealth = -0.1
+		piety = -75
+		custom_tooltip = { text = mfoc_network_tt }
+		hidden_effect = {
+			random_list = {
+				55 = {
+					mult_modifier = {
+						factor = 1.5
+						intrigue >= 12
+					}
+					mult_modifier = {
+						factor = 1.5
+						intrigue >= 18
+					}
+					character_event = { id = MFOC.501 days = 60 random = 60 }
+				}
+				45 = {
+					character_event = { id = MFOC.502 days = 60 random = 60 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.501
+	title = EVTNAME_MFOC.501
+	desc = EVTDESC_MFOC.501
+	picture = GFX_evt_spymaster
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.501
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = mfoc_network_2
+					has_character_modifier = mfoc_network_3
+				}
+			}
+			remove_character_modifier = mfoc_network_1
+			remove_character_modifier = mfoc_network_2
+			add_character_modifier = {
+				name = mfoc_network_3
+				years = 15
+			}
+		}
+		else_if = {
+			limit = { has_character_modifier = mfoc_network_1 }
+			remove_character_modifier = mfoc_network_1
+			remove_character_modifier = mfoc_network_3
+			add_character_modifier = {
+				name = mfoc_network_2
+				years = 15
+			}
+		}
+		else = {
+			remove_character_modifier = mfoc_network_2
+			remove_character_modifier = mfoc_network_3
+			add_character_modifier = {
+				name = mfoc_network_1
+				years = 15
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.501
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = mfoc_network_2
+					has_character_modifier = mfoc_network_3
+				}
+			}
+			remove_character_modifier = mfoc_network_1
+			remove_character_modifier = mfoc_network_2
+			add_character_modifier = {
+				name = mfoc_network_3
+				years = 15
+			}
+		}
+		else_if = {
+			limit = { has_character_modifier = mfoc_network_1 }
+			remove_character_modifier = mfoc_network_1
+			remove_character_modifier = mfoc_network_3
+			add_character_modifier = {
+				name = mfoc_network_2
+				years = 15
+			}
+		}
+		else = {
+			remove_character_modifier = mfoc_network_2
+			remove_character_modifier = mfoc_network_3
+			add_character_modifier = {
+				name = mfoc_network_1
+				years = 15
+			}
+		}
+		scaled_wealth = 0.1
+		piety = -25
+	}
+}
+
+character_event = {
+	id = MFOC.502
+	title = EVTNAME_MFOC.502
+	desc = EVTDESC_MFOC.502
+	picture = GFX_evt_eavesdropping
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.502
+		scaled_wealth = -0.2
+		prestige = -20
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.502
+		prestige = -75
+		piety = -50
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.502
+		random_list = {
+			40 = {
+				mult_modifier = {
+					factor = 2
+					diplomacy >= 14
+				}
+				prestige = 100
+			}
+			60 = {
+				prestige = -100
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.510
+	title = EVTNAME_MFOC.510
+	desc = EVTDESC_MFOC.510
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_510 }
+			had_character_flag = {
+				flag = mfoc_510
+				years >= 5
+			}
+		}
+		any_vassal = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			ai = yes
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_510
+		set_character_flag = mfoc_510
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+			}
+			save_event_target_as = mfoc_mark
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.510
+		add_favor = event_target:mfoc_mark
+		event_target:mfoc_mark = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.510
+		scaled_wealth = 0.4
+		event_target:mfoc_mark = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 10
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.510
+		event_target:mfoc_mark = {
+			opinion = {
+				name = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+		}
+		prestige = 25
+	}
+}
+
+character_event = {
+	id = MFOC.511
+	title = EVTNAME_MFOC.511
+	desc = EVTDESC_MFOC.511
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_511 }
+			had_character_flag = {
+				flag = mfoc_511
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_511
+		set_character_flag = mfoc_511
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.511
+		random_list = {
+			60 = {
+				mult_modifier = {
+					factor = 2
+					intrigue >= 14
+				}
+				add_character_modifier = {
+					name = mfoc_watchful
+					years = 5
+				}
+			}
+			40 = {
+				prestige = -50
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.511
+		piety = -75
+		add_character_modifier = {
+			name = mfoc_feared_ruler
+			years = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.511
+		scaled_wealth = -0.2
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 3
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.512
+	title = EVTNAME_MFOC.512
+	desc = EVTDESC_MFOC.512
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_512 }
+			had_character_flag = {
+				flag = mfoc_512
+				years >= 5
+			}
+		}
+		any_courtier = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			ai = yes
+			NOT = { is_close_relative = ROOT }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_512
+		set_character_flag = mfoc_512
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+				NOT = { is_close_relative = ROOT }
+			}
+			save_event_target_as = mfoc_suspect
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.512
+		event_target:mfoc_suspect = { imprison = ROOT }
+		prestige = -30
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.512
+		add_character_modifier = {
+			name = mfoc_watchful
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.512
+		random_list = {
+			80 = {
+				prestige = 75
+			}
+			20 = {
+				add_wounded_effect = yes
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.513
+	title = EVTNAME_MFOC.513
+	desc = EVTDESC_MFOC.513
+	picture = GFX_evt_riders_night_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_513 }
+			had_character_flag = {
+				flag = mfoc_513
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_513
+		set_character_flag = mfoc_513
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.513
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 10
+		}
+		piety = -100
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.513
+		piety = 50
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.513
+		trigger = {
+			trait = vampire
+		}
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 10
+		}
+		prestige = 50
+	}
+}
+
+character_event = {
+	id = MFOC.514
+	title = EVTNAME_MFOC.514
+	desc = EVTDESC_MFOC.514
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_514 }
+			had_character_flag = {
+				flag = mfoc_514
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_514
+		set_character_flag = mfoc_514
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.514
+		add_character_modifier = {
+			name = mfoc_watchful
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.514
+		random_list = {
+			65 = {
+				mult_modifier = {
+					factor = 1.5
+					intrigue >= 12
+				}
+				add_character_modifier = {
+					name = mfoc_schemer
+					years = 5
+				}
+			}
+			35 = {
+				prestige = -50
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.514
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 3
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.515
+	title = EVTNAME_MFOC.515
+	desc = EVTDESC_MFOC.515
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_515 }
+			had_character_flag = {
+				flag = mfoc_515
+				years >= 5
+			}
+		}
+		any_vassal = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			ai = yes
+			has_plot = yes
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_515
+		set_character_flag = mfoc_515
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+				has_plot = yes
+			}
+			save_event_target_as = mfoc_plotter
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.515
+		event_target:mfoc_plotter = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 5
+			}
+		}
+		prestige = 100
+		event_target:mfoc_plotter = { reveal_plot = yes }
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.515
+		random_list = {
+			55 = {
+				mult_modifier = {
+					factor = 2
+					intrigue >= 14
+				}
+				add_favor = event_target:mfoc_plotter
+				prestige = 100
+			}
+			45 = {
+				add_wounded_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.515
+		add_character_modifier = {
+			name = mfoc_watchful
+			years = 5
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.516
+	title = EVTNAME_MFOC.516
+	desc = EVTDESC_MFOC.516
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_516 }
+			had_character_flag = {
+				flag = mfoc_516
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_516
+		set_character_flag = mfoc_516
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.516
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 5
+		}
+		piety = -40
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.516
+		piety = 40
+		prestige = 25
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.516
+		scaled_wealth = 0.35
+		piety = -60
+	}
+}
+
+character_event = {
+	id = MFOC.517
+	title = EVTNAME_MFOC.517
+	desc = EVTDESC_MFOC.517
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_intrigue
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_517 }
+			had_character_flag = {
+				flag = mfoc_517
+				years >= 5
+			}
+		}
+		any_rival = {
+			ai = yes
+			is_alive = yes
+			is_adult = yes
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_517
+		set_character_flag = mfoc_517
+		random_rival = {
+			limit = {
+				ai = yes
+				is_alive = yes
+				is_adult = yes
+			}
+			save_event_target_as = mfoc_enemy
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.517
+		prestige = 150
+		event_target:mfoc_enemy = { prestige = -200 }
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.517
+		scaled_wealth = 0.4
+		add_favor = event_target:mfoc_enemy
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.517
+		random_list = {
+			50 = {
+				mult_modifier = {
+					factor = 1.5
+					diplomacy >= 12
+				}
+				remove_rival = event_target:mfoc_enemy
+			}
+			50 = {
+				prestige = -25
+			}
+		}
+	}
+}
+
+####################
+# FAMILY: Family Gathering (600-603) e dez eventos (610-619)
+####################
+
+character_event = {
+	id = MFOC.600
+	title = EVTNAME_MFOC.600
+	desc = EVTDESC_MFOC.600
+	picture = GFX_evt_fancy_feast
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.600
+		scaled_wealth = -0.15
+		hidden_effect = { character_event = { id = MFOC.601 days = 3 } }
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.600
+		scaled_wealth = -0.1
+		hidden_effect = { character_event = { id = MFOC.602 days = 3 } }
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.600
+		scaled_wealth = -0.1
+		hidden_effect = { character_event = { id = MFOC.603 days = 3 } }
+	}
+}
+
+character_event = {
+	id = MFOC.601
+	title = EVTNAME_MFOC.601
+	desc = EVTDESC_MFOC.601
+	picture = GFX_evt_dancing
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.601
+		add_character_modifier = {
+			name = mfoc_family_unity
+			years = 3
+		}
+		remove_trait_silently_stressed_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.601
+		any_close_relative = {
+			show_scope_change = no
+			limit = {
+				is_alive = yes
+				dynasty = ROOT
+			}
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 10
+			}
+		}
+		piety = 40
+	}
+}
+
+character_event = {
+	id = MFOC.602
+	title = EVTNAME_MFOC.602
+	desc = EVTDESC_MFOC.602
+	picture = GFX_evt_quarrel
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.602
+		prestige = -50
+		any_close_relative = {
+			show_scope_change = no
+			limit = {
+				is_alive = yes
+				dynasty = ROOT
+			}
+			opinion = {
+				name = opinion_family_love
+				who = ROOT
+				years = 10
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.602
+		random_list = {
+			60 = {
+				mult_modifier = {
+					factor = 1.5
+					diplomacy >= 12
+				}
+				prestige = 75
+				any_close_relative = {
+					show_scope_change = no
+					limit = {
+						is_alive = yes
+						dynasty = ROOT
+					}
+					opinion = {
+						name = opinion_happy
+						who = ROOT
+						years = 10
+					}
+				}
+			}
+			40 = {
+				any_close_relative = {
+					show_scope_change = no
+					limit = {
+						is_alive = yes
+						dynasty = ROOT
+					}
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 10
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.602
+		add_character_modifier = {
+			name = mfoc_family_unity
+			years = 2
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.603
+	title = EVTNAME_MFOC.603
+	desc = EVTDESC_MFOC.603
+	picture = GFX_evt_educate_child
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_MFOC.603
+		add_character_modifier = {
+			name = mfoc_family_duty
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.603
+		add_character_modifier = {
+			name = mfoc_family_unity
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.603
+		random_list = {
+			60 = {
+				prestige = 75
+			}
+			40 = {
+				prestige = 20
+				add_character_modifier = {
+					name = mfoc_family_unity
+					years = 1
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.610
+	title = EVTNAME_MFOC.610
+	desc = EVTDESC_MFOC.610
+	picture = GFX_evt_child_sword
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_610 }
+			had_character_flag = {
+				flag = mfoc_610
+				years >= 5
+			}
+		}
+		any_child = {
+			is_adult = no
+			age >= 6
+			prisoner = no
+			is_incapable = no
+			host = { character = ROOT }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_610
+		set_character_flag = mfoc_610
+		random_child = {
+			limit = {
+				is_adult = no
+				age >= 6
+				prisoner = no
+				is_incapable = no
+				host = { character = ROOT }
+			}
+			save_event_target_as = mfoc_child
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.610
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_family_love
+				who = ROOT
+				years = 10
+			}
+		}
+		remove_trait_silently_stressed_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.610
+		event_target:mfoc_child = { change_stewardship = 1 }
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.610
+		scaled_wealth = -0.1
+		event_target:mfoc_child = { change_martial = 1 }
+	}
+}
+
+character_event = {
+	id = MFOC.611
+	title = EVTNAME_MFOC.611
+	desc = EVTDESC_MFOC.611
+	picture = GFX_evt_child_talking
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_611 }
+			had_character_flag = {
+				flag = mfoc_611
+				years >= 5
+			}
+		}
+		any_child = {
+			is_adult = no
+			age >= 6
+			prisoner = no
+			is_incapable = no
+			host = { character = ROOT }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_611
+		set_character_flag = mfoc_611
+		random_child = {
+			limit = {
+				is_adult = no
+				age >= 6
+				prisoner = no
+				is_incapable = no
+				host = { character = ROOT }
+			}
+			save_event_target_as = mfoc_child
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.611
+		event_target:mfoc_child = { change_learning = 1 }
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.611
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.611
+		trigger = {
+			OR = {
+				trait = vampire
+				trait = werewolf
+				trait = dragon
+				trait = giant
+				trait = lich
+			}
+		}
+		prestige = 50
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_family_love
+				who = ROOT
+				years = 15
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.612
+	title = EVTNAME_MFOC.612
+	desc = EVTDESC_MFOC.612
+	picture = GFX_evt_child_bully
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_612 }
+			had_character_flag = {
+				flag = mfoc_612
+				years >= 5
+			}
+		}
+		any_child = {
+			is_adult = no
+			age >= 6
+			prisoner = no
+			is_incapable = no
+			host = { character = ROOT }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_612
+		set_character_flag = mfoc_612
+		random_child = {
+			limit = {
+				is_adult = no
+				age >= 6
+				prisoner = no
+				is_incapable = no
+				host = { character = ROOT }
+			}
+			save_event_target_as = mfoc_child
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.612
+		piety = 30
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 2
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.612
+		event_target:mfoc_child = { change_intrigue = 1 }
+		piety = -30
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.612
+		event_target:mfoc_child = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.613
+	title = EVTNAME_MFOC.613
+	desc = EVTDESC_MFOC.613
+	picture = GFX_evt_drunk
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_613 }
+			had_character_flag = {
+				flag = mfoc_613
+				years >= 5
+			}
+		}
+		any_close_relative = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_alive = yes
+			ai = yes
+			dynasty = ROOT
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_613
+		set_character_flag = mfoc_613
+		random_close_relative = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				is_alive = yes
+				ai = yes
+				dynasty = ROOT
+			}
+			save_event_target_as = mfoc_kin
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.613
+		scaled_wealth = -0.1
+		event_target:mfoc_kin = {
+			opinion = {
+				name = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.613
+		prestige = 25
+		event_target:mfoc_kin = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.613
+		prestige = -50
+		event_target:mfoc_kin = {
+			opinion = {
+				name = opinion_betrayed
+				who = ROOT
+				years = 10
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.614
+	title = EVTNAME_MFOC.614
+	desc = EVTDESC_MFOC.614
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_614 }
+			had_character_flag = {
+				flag = mfoc_614
+				years >= 5
+			}
+		}
+		any_close_relative = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_alive = yes
+			ai = yes
+			dynasty = ROOT
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_614
+		set_character_flag = mfoc_614
+		random_close_relative = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				is_alive = yes
+				ai = yes
+				dynasty = ROOT
+			}
+			save_event_target_as = mfoc_kin
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.614
+		scaled_wealth = -0.25
+		event_target:mfoc_kin = {
+			opinion = {
+				name = opinion_family_love
+				who = ROOT
+				years = 15
+			}
+		}
+		piety = 50
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.614
+		random_list = {
+			55 = {
+				mult_modifier = {
+					factor = 1.5
+					diplomacy >= 10
+				}
+				event_target:mfoc_kin = {
+					opinion = {
+						name = opinion_happy
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+			45 = {
+				event_target:mfoc_kin = {
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.614
+		event_target:mfoc_kin = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.615
+	title = EVTNAME_MFOC.615
+	desc = EVTDESC_MFOC.615
+	picture = GFX_evt_suspicious_noble
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_615 }
+			had_character_flag = {
+				flag = mfoc_615
+				years >= 5
+			}
+		}
+		any_close_relative = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_alive = yes
+			ai = yes
+			dynasty = ROOT
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_615
+		set_character_flag = mfoc_615
+		random_close_relative = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				is_alive = yes
+				ai = yes
+				dynasty = ROOT
+			}
+			save_event_target_as = mfoc_kin
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.615
+		random_list = {
+			65 = {
+				mult_modifier = {
+					factor = 1.5
+					diplomacy >= 12
+				}
+				event_target:mfoc_kin = {
+					opinion = {
+						name = opinion_happy
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+			35 = {
+				event_target:mfoc_kin = {
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.615
+		random_list = {
+			50 = {
+				mult_modifier = {
+					factor = 2
+					intrigue >= 12
+				}
+				prestige = 75
+			}
+			50 = {
+				event_target:mfoc_kin = {
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 10
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.615
+		add_character_modifier = {
+			name = mfoc_hunter_fame
+			years = 1
+		}
+		prestige = 20
+	}
+}
+
+character_event = {
+	id = MFOC.616
+	title = EVTNAME_MFOC.616
+	desc = EVTDESC_MFOC.616
+	picture = GFX_evt_family
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_616 }
+			had_character_flag = {
+				flag = mfoc_616
+				years >= 5
+			}
+		}
+		any_close_relative = { is_alive = yes }
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_616
+		set_character_flag = mfoc_616
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.616
+		prestige = 100
+		scaled_wealth = -0.05
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.616
+		piety = 75
+		add_character_modifier = {
+			name = mfoc_family_unity
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.616
+		add_character_modifier = {
+			name = mfoc_family_duty
+			years = 3
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.617
+	title = EVTNAME_MFOC.617
+	desc = EVTDESC_MFOC.617
+	picture = GFX_evt_marriage
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_617 }
+			had_character_flag = {
+				flag = mfoc_617
+				years >= 5
+			}
+		}
+		any_dynasty_member = {
+			is_alive = yes
+			is_adult = yes
+			is_married = no
+			host = { character = ROOT }
+			NOT = { character = ROOT }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_617
+		set_character_flag = mfoc_617
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.617
+		random_list = {
+			60 = {
+				prestige = 75
+				add_character_modifier = {
+					name = mfoc_family_unity
+					years = 2
+				}
+			}
+			40 = {
+				prestige = -50
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.617
+		prestige = 20
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.617
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 2
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.618
+	title = EVTNAME_MFOC.618
+	desc = EVTDESC_MFOC.618
+	picture = GFX_evt_uncomfortable
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_618 }
+			had_character_flag = {
+				flag = mfoc_618
+				years >= 5
+			}
+		}
+		any_spouse = {
+			is_alive = yes
+			prisoner = no
+			is_incapable = no
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_618
+		set_character_flag = mfoc_618
+		random_spouse = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				is_incapable = no
+			}
+			save_event_target_as = mfoc_spouse
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.618
+		event_target:mfoc_spouse = {
+			opinion = {
+				name = opinion_family_love
+				who = ROOT
+				years = 10
+			}
+		}
+		prestige = -25
+		remove_trait_silently_stressed_effect = yes
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.618
+		scaled_wealth = -0.1
+		event_target:mfoc_spouse = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 3
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.618
+		prestige = 50
+		event_target:mfoc_spouse = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.619
+	title = EVTNAME_MFOC.619
+	desc = EVTDESC_MFOC.619
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_family
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_619 }
+			had_character_flag = {
+				flag = mfoc_619
+				years >= 5
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_619
+		set_character_flag = mfoc_619
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.619
+		piety = 100
+		add_character_modifier = {
+			name = mfoc_family_unity
+			years = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.619
+		random_list = {
+			60 = {
+				add_character_modifier = {
+					name = mfoc_vision_peace
+					years = 5
+				}
+			}
+			40 = {
+				add_trait_stressed_effect = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.619
+		scaled_wealth = -0.02
+		prestige = 10
+	}
+
+	option = {
+		name = EVTOPTD_MFOC.619
+		trigger = {
+			OR = {
+				trait = lich
+				trait = necromancer
+				trait = vampire
+			}
+		}
+		prestige = 75
+		add_character_modifier = {
+			name = mfoc_family_duty
+			years = 5
+		}
+	}
+}
+
+####################
+# SEDUCTION: quatro eventos (710-713)
+####################
+
+character_event = {
+	id = MFOC.710
+	title = EVTNAME_MFOC.710
+	desc = EVTDESC_MFOC.710
+	picture = GFX_evt_dancing
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_seduction
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_710 }
+			had_character_flag = {
+				flag = mfoc_710
+				years >= 5
+			}
+		}
+		age >= 18
+		NOR = {
+			trait = celibate
+			trait = eunuch
+		}
+		any_courtier = {
+			age >= 18
+			is_incapable = no
+			prisoner = no
+			ai = yes
+			NOR = {
+				is_close_relative = ROOT
+				is_lover = ROOT
+				is_rival = ROOT
+				trait = celibate
+				trait = eunuch
+			}
+			trigger_if = {
+				limit = {
+					ROOT = { trait = homosexual }
+				}
+				same_sex = ROOT
+			}
+			trigger_else = {
+				NOT = { same_sex = ROOT }
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_710
+		set_character_flag = mfoc_710
+		random_courtier = {
+			limit = {
+				age >= 18
+				is_incapable = no
+				prisoner = no
+				ai = yes
+				NOR = {
+					is_close_relative = ROOT
+					is_lover = ROOT
+					is_rival = ROOT
+					trait = celibate
+					trait = eunuch
+				}
+				trigger_if = {
+					limit = {
+						ROOT = { trait = homosexual }
+					}
+					same_sex = ROOT
+				}
+				trigger_else = {
+					NOT = { same_sex = ROOT }
+				}
+			}
+			save_event_target_as = mfoc_beloved
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.710
+		random_list = {
+			55 = {
+				mult_modifier = {
+					factor = 1.5
+					diplomacy >= 12
+				}
+				add_lover = event_target:mfoc_beloved
+			}
+			45 = {
+				event_target:mfoc_beloved = {
+					opinion = {
+						name = opinion_happy
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.710
+		add_character_modifier = {
+			name = mfoc_charm
+			years = 3
+		}
+		prestige = 25
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.710
+		random_list = {
+			50 = {
+				prestige = 50
+				event_target:mfoc_beloved = {
+					opinion = {
+						name = opinion_happy
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+			50 = {
+				prestige = -50
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.711
+	title = EVTNAME_MFOC.711
+	desc = EVTDESC_MFOC.711
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_seduction
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_711 }
+			had_character_flag = {
+				flag = mfoc_711
+				years >= 5
+			}
+		}
+		age >= 18
+		NOR = {
+			trait = celibate
+			trait = eunuch
+		}
+		any_courtier = {
+			age >= 18
+			is_incapable = no
+			prisoner = no
+			ai = yes
+			NOR = {
+				is_close_relative = ROOT
+				is_lover = ROOT
+				is_rival = ROOT
+				trait = celibate
+				trait = eunuch
+			}
+			trigger_if = {
+				limit = {
+					ROOT = { trait = homosexual }
+				}
+				same_sex = ROOT
+			}
+			trigger_else = {
+				NOT = { same_sex = ROOT }
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_711
+		set_character_flag = mfoc_711
+		random_courtier = {
+			limit = {
+				age >= 18
+				is_incapable = no
+				prisoner = no
+				ai = yes
+				NOR = {
+					is_close_relative = ROOT
+					is_lover = ROOT
+					is_rival = ROOT
+					trait = celibate
+					trait = eunuch
+				}
+				trigger_if = {
+					limit = {
+						ROOT = { trait = homosexual }
+					}
+					same_sex = ROOT
+				}
+				trigger_else = {
+					NOT = { same_sex = ROOT }
+				}
+			}
+			save_event_target_as = mfoc_beloved
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.711
+		random_list = {
+			60 = {
+				add_lover = event_target:mfoc_beloved
+			}
+			40 = {
+				event_target:mfoc_beloved = {
+					opinion = {
+						name = opinion_happy
+						who = ROOT
+						years = 5
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.711
+		event_target:mfoc_beloved = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 3
+			}
+		}
+		piety = 30
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.711
+		prestige = 50
+		event_target:mfoc_beloved = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 10
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MFOC.712
+	title = EVTNAME_MFOC.712
+	desc = EVTDESC_MFOC.712
+	picture = GFX_evt_her_smile
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_seduction
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_712 }
+			had_character_flag = {
+				flag = mfoc_712
+				years >= 5
+			}
+		}
+		age >= 18
+		NOR = {
+			trait = celibate
+			trait = eunuch
+		}
+		any_vassal = {
+			age >= 18
+			is_incapable = no
+			prisoner = no
+			ai = yes
+			NOR = {
+				is_close_relative = ROOT
+				is_lover = ROOT
+				is_rival = ROOT
+				trait = celibate
+				trait = eunuch
+			}
+			trigger_if = {
+				limit = {
+					ROOT = { trait = homosexual }
+				}
+				same_sex = ROOT
+			}
+			trigger_else = {
+				NOT = { same_sex = ROOT }
+			}
+		}
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_712
+		set_character_flag = mfoc_712
+		random_vassal = {
+			limit = {
+				age >= 18
+				is_incapable = no
+				prisoner = no
+				ai = yes
+				NOR = {
+					is_close_relative = ROOT
+					is_lover = ROOT
+					is_rival = ROOT
+					trait = celibate
+					trait = eunuch
+				}
+				trigger_if = {
+					limit = {
+						ROOT = { trait = homosexual }
+					}
+					same_sex = ROOT
+				}
+				trigger_else = {
+					NOT = { same_sex = ROOT }
+				}
+			}
+			save_event_target_as = mfoc_beloved
+		}
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.712
+		event_target:mfoc_beloved = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 5
+			}
+		}
+		add_character_modifier = {
+			name = mfoc_charm
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.712
+		random_list = {
+			50 = {
+				mult_modifier = {
+					factor = 1.5
+					intrigue >= 12
+				}
+				add_favor = event_target:mfoc_beloved
+			}
+			50 = {
+				event_target:mfoc_beloved = {
+					opinion = {
+						name = opinion_angry
+						who = ROOT
+						years = 3
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.712
+		scaled_wealth = 0.1
+		prestige = 20
+	}
+}
+
+character_event = {
+	id = MFOC.713
+	title = EVTNAME_MFOC.713
+	desc = EVTDESC_MFOC.713
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes # on_focus_pulse
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		has_focus = focus_seduction
+		in_command = no
+		trigger_if = {
+			limit = { has_character_flag = mfoc_713 }
+			had_character_flag = {
+				flag = mfoc_713
+				years >= 5
+			}
+		}
+		age >= 18
+	}
+
+	immediate = {
+		clr_character_flag = mfoc_713
+		set_character_flag = mfoc_713
+	}
+
+	option = {
+		name = EVTOPTA_MFOC.713
+		random_list = {
+			50 = {
+				add_character_modifier = {
+					name = mfoc_charm
+					years = 10
+				}
+			}
+			50 = {
+				add_character_modifier = {
+					name = mfoc_heartache
+					years = 3
+				}
+				piety = -50
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC.713
+		add_character_modifier = {
+			name = mfoc_schemer
+			years = 5
+		}
+		piety = -50
+	}
+
+	option = {
+		name = EVTOPTC_MFOC.713
+		piety = 50
+	}
+}
