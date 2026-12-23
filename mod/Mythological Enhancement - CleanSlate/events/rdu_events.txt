@@ -29,556 +29,3504 @@ character_event = {
 	
 }
 
-#main options
+# Main menu
 character_event = {
 	id = rdu_events.2
 	desc = "EVTDESCrdu_events.2"
-	
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
-	#Spawn Troops
+
 	option = {
 		name = "EVTOPTArdu_events.2"
-		character_event = { id = rdu_events.4 }
-		
+		character_event = { id = rdu_events.3 }
 	}
-	# Starting money
+
 	option = {
 		name = "EVTOPTBrdu_events.2"
 		character_event = { id = rdu_events.5 }
-		
 	}
-	#transcend humanity
+
 	option = {
 		name = "EVTOPTCrdu_events.2"
 		character_event = { id = rdu_events.16 }
 	}
-	
+
 	option = {
 		name = "EVTOPTDrdu_events.2"
 	}
-	
-	
-	
 }
 
-#more event troops
+# Troops menu
 character_event = {
 	id = rdu_events.3
 	desc = "EVTDESCrdu_events.3"
-	
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	
-	#spawn pikemen
 	option = {
 		name = "EVTOPTArdu_events.3"
-		character_event = { id = rdu_events.23 }
+		character_event = { id = rdu_events.4 }
 	}
-		
-	#spawn light cav
+
 	option = {
 		name = "EVTOPTBrdu_events.3"
-		character_event = { id = rdu_events.7 }
+		character_event = { id = rdu_events.13 }
 	}
-	#spawn heavy cav
+
 	option = {
 		name = "EVTOPTCrdu_events.3"
-		character_event = { id = rdu_events.8 }
-	}
-	
-	#More
-	option = {
-		name = "EVTOPTDrdu_events.3"
 		character_event = { id = rdu_events.22 }
 	}
-	
-	
-	
+
+	option = {
+		name = "EVTOPTDrdu_events.3"
+		character_event = { id = rdu_events.2 }
+	}
 }
 
-
-#event troops
+# Complete armies: every regular troop type, split into three flanks
 character_event = {
 	id = rdu_events.4
 	desc = "EVTDESCrdu_events.4"
-	
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	#spawn heavy inf
 	option = {
 		name = "EVTOPTArdu_events.4"
-		character_event = { id = rdu_events.9 }
+		custom_tooltip = { text = rdu_army_2000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 170 170 }
+							archers = { 170 170 }
+							light_infantry = { 130 130 }
+							pikemen = { 70 70 }
+							light_cavalry = { 70 70 }
+							knights = { 60 60 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 170 170 }
+							archers = { 160 160 }
+							light_infantry = { 140 140 }
+							pikemen = { 70 70 }
+							light_cavalry = { 60 60 }
+							knights = { 70 70 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 160 160 }
+							archers = { 170 170 }
+							light_infantry = { 130 130 }
+							pikemen = { 60 60 }
+							light_cavalry = { 70 70 }
+							knights = { 70 70 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
 	}
-		
-	#spawn light inf
+
 	option = {
 		name = "EVTOPTBrdu_events.4"
-		character_event = { id = rdu_events.10 }
+		custom_tooltip = { text = rdu_army_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 420 420 }
+							archers = { 420 420 }
+							light_infantry = { 330 330 }
+							pikemen = { 170 170 }
+							light_cavalry = { 170 170 }
+							knights = { 160 160 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 420 420 }
+							archers = { 410 410 }
+							light_infantry = { 340 340 }
+							pikemen = { 170 170 }
+							light_cavalry = { 160 160 }
+							knights = { 170 170 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 410 410 }
+							archers = { 420 420 }
+							light_infantry = { 330 330 }
+							pikemen = { 160 160 }
+							light_cavalry = { 170 170 }
+							knights = { 170 170 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
 	}
-	#spawn archers
+
 	option = {
 		name = "EVTOPTCrdu_events.4"
-		character_event = { id = rdu_events.11 }
+		custom_tooltip = { text = rdu_army_10000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 840 840 }
+							archers = { 830 830 }
+							light_infantry = { 660 660 }
+							pikemen = { 340 340 }
+							light_cavalry = { 330 330 }
+							knights = { 330 330 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 830 830 }
+							archers = { 830 830 }
+							light_infantry = { 670 670 }
+							pikemen = { 330 330 }
+							light_cavalry = { 330 330 }
+							knights = { 340 340 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 830 830 }
+							archers = { 840 840 }
+							light_infantry = { 670 670 }
+							pikemen = { 330 330 }
+							light_cavalry = { 340 340 }
+							knights = { 330 330 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
 	}
-	
-	#More
+
 	option = {
 		name = "EVTOPTDrdu_events.4"
 		character_event = { id = rdu_events.3 }
 	}
-	
-	
 }
-#Wealth
+
+# Gold, prestige and piety
 character_event = {
 	id = rdu_events.5
 	desc = "EVTDESCrdu_events.5"
-	
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
 	option = {
 		name = "EVTOPTArdu_events.5"
-		wealth = 100
-		
+		character_event = { id = rdu_events.6 }
 	}
-	
+
 	option = {
 		name = "EVTOPTBrdu_events.5"
-		wealth = 1000
+		character_event = { id = rdu_events.7 }
 	}
-	
+
 	option = {
 		name = "EVTOPTCrdu_events.5"
-		
+		character_event = { id = rdu_events.8 }
 	}
-	
+
+	option = {
+		name = "EVTOPTDrdu_events.5"
+		character_event = { id = rdu_events.2 }
+	}
 }
 
-#event horse archers
+# Gold
 character_event = {
 	id = rdu_events.6
 	desc = "EVTDESCrdu_events.6"
-	
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	#spawn 1000 horse archers
 	option = {
 		name = "EVTOPTArdu_events.6"
-		
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					horse_archers = { 1000 1000 }
-				}
-				
-				}
-			}
-		}
+		wealth = 100
 	}
-	
+
 	option = {
 		name = "EVTOPTBrdu_events.6"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					horse_archers = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
+		wealth = 500
 	}
-	
+
 	option = {
 		name = "EVTOPTCrdu_events.6"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					horse_archers = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
+		wealth = 1000
 	}
-	
+
 	option = {
 		name = "EVTOPTDrdu_events.6"
+		character_event = { id = rdu_events.5 }
 	}
 }
 
-#event light cavalry
+# Prestige
 character_event = {
 	id = rdu_events.7
 	desc = "EVTDESCrdu_events.7"
-	
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	#spawn 1000 horse archers
 	option = {
 		name = "EVTOPTArdu_events.7"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					light_cavalry = { 1000 1000 }
-				}
-				
-				}
-			}
-		}
-		
+		prestige = 100
 	}
-	
+
 	option = {
 		name = "EVTOPTBrdu_events.7"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					light_cavalry = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
+		prestige = 500
 	}
-	
+
 	option = {
 		name = "EVTOPTCrdu_events.7"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					light_cavalry = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
+		prestige = 1000
 	}
-	
+
 	option = {
 		name = "EVTOPTDrdu_events.7"
+		character_event = { id = rdu_events.5 }
 	}
 }
 
-#event knights
+# Piety
 character_event = {
 	id = rdu_events.8
 	desc = "EVTDESCrdu_events.8"
-	
-	hide_from = yes
-	
-	is_triggered_only = yes
 
+	hide_from = yes
+
+	is_triggered_only = yes
 
 	option = {
 		name = "EVTOPTArdu_events.8"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					knights = { 1000 1000 }
-				}
-				
-				}
-			}
-		}
-		
+		piety = 100
 	}
-	
+
 	option = {
 		name = "EVTOPTBrdu_events.8"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					knights = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
+		piety = 500
 	}
-	
+
 	option = {
 		name = "EVTOPTCrdu_events.8"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					knights = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
+		piety = 1000
 	}
-	
+
 	option = {
 		name = "EVTOPTDrdu_events.8"
+		character_event = { id = rdu_events.5 }
 	}
 }
 
-#event heavy infantry
+# Special troops menu
 character_event = {
-	id = rdu_events.9
-	desc = "EVTDESCrdu_events.9"
-	
+	id = rdu_events.13
+	desc = "EVTDESCrdu_events.13"
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	#spawn 1000 horse archers
 	option = {
-		name = "EVTOPTArdu_events.9"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					heavy_infantry = { 1000 1000 }
-				}
-				
-				}
-			}
-		}
-		
+		name = "EVTOPTArdu_events.13"
+		character_event = { id = rdu_events.30 }
 	}
-	
+
 	option = {
-		name = "EVTOPTBrdu_events.9"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					heavy_infantry = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
+		name = "EVTOPTBrdu_events.13"
+		character_event = { id = rdu_events.31 }
 	}
-	
+
 	option = {
-		name = "EVTOPTCrdu_events.9"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					heavy_infantry = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
+		name = "EVTOPTCrdu_events.13"
+		character_event = { id = rdu_events.32 }
 	}
-	
+
 	option = {
-		name = "EVTOPTDrdu_events.9"
+		name = "EVTOPTDrdu_events.13"
+		character_event = { id = rdu_events.33 }
 	}
 }
 
-#event light infantry
+# Special troops: Exotic and dragon cavalry
 character_event = {
-	id = rdu_events.10
-	desc = "EVTDESCrdu_events.10"
-	
+	id = rdu_events.30
+	desc = "EVTDESCrdu_events.30"
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	#spawn 1000 horse archers
 	option = {
-		name = "EVTOPTArdu_events.10"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					light_infantry = { 1000 1000 }
-				}
-				
-				}
-			}
-		}
-		
+		name = "EVTOPTArdu_events.30"
+		character_event = { id = rdu_events.46 }
 	}
-	
+
 	option = {
-		name = "EVTOPTBrdu_events.10"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					light_infantry = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
+		name = "EVTOPTBrdu_events.30"
+		character_event = { id = rdu_events.47 }
 	}
-	
+
 	option = {
-		name = "EVTOPTCrdu_events.10"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					light_infantry = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
+		name = "EVTOPTCrdu_events.30"
+		character_event = { id = rdu_events.48 }
 	}
-	
+
 	option = {
-		name = "EVTOPTDrdu_events.10"
+		name = "EVTOPTDrdu_events.30"
+		character_event = { id = rdu_events.49 }
 	}
 }
 
-#event archers
+# Special troops: Creatures of the night
 character_event = {
-	id = rdu_events.11
-	desc = "EVTDESCrdu_events.11"
-	
+	id = rdu_events.31
+	desc = "EVTDESCrdu_events.31"
+
 	hide_from = yes
-	
+
 	is_triggered_only = yes
 
-	#spawn 1000 horse archers
 	option = {
-		name = "EVTOPTArdu_events.11"
-		capital_scope = {
-				PREV = {
+		name = "EVTOPTArdu_events.31"
+		character_event = { id = rdu_events.50 }
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.31"
+		character_event = { id = rdu_events.51 }
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.31"
+		character_event = { id = rdu_events.52 }
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.31"
+		character_event = { id = rdu_events.53 }
+	}
+}
+
+# Special troops: Giants and golems
+character_event = {
+	id = rdu_events.32
+	desc = "EVTDESCrdu_events.32"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.32"
+		character_event = { id = rdu_events.54 }
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.32"
+		character_event = { id = rdu_events.55 }
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.32"
+		character_event = { id = rdu_events.56 }
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.32"
+		character_event = { id = rdu_events.13 }
+	}
+}
+
+# Special troops: Heaven, hell and Valhalla
+character_event = {
+	id = rdu_events.33
+	desc = "EVTDESCrdu_events.33"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.33"
+		character_event = { id = rdu_events.57 }
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.33"
+		character_event = { id = rdu_events.58 }
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.33"
+		character_event = { id = rdu_events.59 }
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.33"
+		character_event = { id = rdu_events.13 }
+	}
+}
+
+# Regular troops, one type (1)
+character_event = {
+	id = rdu_events.22
+	desc = "EVTDESCrdu_events.22"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.22"
+		character_event = { id = rdu_events.40 }
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.22"
+		character_event = { id = rdu_events.41 }
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.22"
+		character_event = { id = rdu_events.42 }
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.22"
+		character_event = { id = rdu_events.23 }
+	}
+}
+
+# Regular troops, one type (2)
+character_event = {
+	id = rdu_events.23
+	desc = "EVTDESCrdu_events.23"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.23"
+		character_event = { id = rdu_events.43 }
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.23"
+		character_event = { id = rdu_events.44 }
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.23"
+		character_event = { id = rdu_events.45 }
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.23"
+		character_event = { id = rdu_events.22 }
+	}
+}
+
+# Heavy Infantry
+character_event = {
+	id = rdu_events.40
+	desc = "EVTDESCrdu_events.40"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.40"
+		custom_tooltip = { text = rdu_heavy_infantry_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
 					spawn_unit = {
-						owner = ROOT
 						province = PREV
 						home = PREV
-				troops =
-				{
-					archers = { 1000 1000 }
-				}
-				
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
 				}
 			}
 		}
-		
 	}
-	
+
 	option = {
-		name = "EVTOPTBrdu_events.11"
-		capital_scope = {
-				PREV = {
+		name = "EVTOPTBrdu_events.40"
+		custom_tooltip = { text = rdu_heavy_infantry_3000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
 					spawn_unit = {
-						owner = ROOT
 						province = PREV
 						home = PREV
-				troops =
-				{
-					archers = { 3000 3000 }
-				}
-				
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
 				}
 			}
 		}
 	}
-	
+
 	option = {
-		name = "EVTOPTCrdu_events.11"
-		capital_scope = {
-				PREV = {
+		name = "EVTOPTCrdu_events.40"
+		custom_tooltip = { text = rdu_heavy_infantry_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
 					spawn_unit = {
-						owner = ROOT
 						province = PREV
 						home = PREV
-				troops =
-				{
-					archers = { 5000 5000 }
-				}
-				
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1600 1600 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
 				}
 			}
 		}
 	}
-	
+
 	option = {
-		name = "EVTOPTDrdu_events.11"
+		name = "EVTOPTDrdu_events.40"
+	}
+}
+
+# Light Infantry
+character_event = {
+	id = rdu_events.41
+	desc = "EVTDESCrdu_events.41"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.41"
+		custom_tooltip = { text = rdu_light_infantry_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.41"
+		custom_tooltip = { text = rdu_light_infantry_3000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.41"
+		custom_tooltip = { text = rdu_light_infantry_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 1600 1600 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.41"
+	}
+}
+
+# Archers
+character_event = {
+	id = rdu_events.42
+	desc = "EVTDESCrdu_events.42"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.42"
+		custom_tooltip = { text = rdu_archers_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.42"
+		custom_tooltip = { text = rdu_archers_3000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.42"
+		custom_tooltip = { text = rdu_archers_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							archers = { 1600 1600 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.42"
+	}
+}
+
+# Pikemen
+character_event = {
+	id = rdu_events.43
+	desc = "EVTDESCrdu_events.43"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.43"
+		custom_tooltip = { text = rdu_pikemen_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.43"
+		custom_tooltip = { text = rdu_pikemen_3000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.43"
+		custom_tooltip = { text = rdu_pikemen_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							pikemen = { 1600 1600 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.43"
+	}
+}
+
+# Light Cavalry
+character_event = {
+	id = rdu_events.44
+	desc = "EVTDESCrdu_events.44"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.44"
+		custom_tooltip = { text = rdu_light_cavalry_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.44"
+		custom_tooltip = { text = rdu_light_cavalry_3000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.44"
+		custom_tooltip = { text = rdu_light_cavalry_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 1600 1600 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.44"
+	}
+}
+
+# Heavy Cavalry
+character_event = {
+	id = rdu_events.45
+	desc = "EVTDESCrdu_events.45"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.45"
+		custom_tooltip = { text = rdu_knights_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.45"
+		custom_tooltip = { text = rdu_knights_3000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.45"
+		custom_tooltip = { text = rdu_knights_5000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 1700 1700 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							knights = { 1600 1600 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.45"
+	}
+}
+
+# Horse Archers
+character_event = {
+	id = rdu_events.46
+	desc = "EVTDESCrdu_events.46"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.46"
+		custom_tooltip = { text = rdu_horse_archers_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.46"
+		custom_tooltip = { text = rdu_horse_archers_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.46"
+		custom_tooltip = { text = rdu_horse_archers_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							horse_archers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.46"
+	}
+}
+
+# Camel Cavalry
+character_event = {
+	id = rdu_events.47
+	desc = "EVTDESCrdu_events.47"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.47"
+		custom_tooltip = { text = rdu_camel_cavalry_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.47"
+		custom_tooltip = { text = rdu_camel_cavalry_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.47"
+		custom_tooltip = { text = rdu_camel_cavalry_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							camel_cavalry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.47"
+	}
+}
+
+# War Elephants
+character_event = {
+	id = rdu_events.48
+	desc = "EVTDESCrdu_events.48"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.48"
+		custom_tooltip = { text = rdu_war_elephants_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.48"
+		custom_tooltip = { text = rdu_war_elephants_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.48"
+		custom_tooltip = { text = rdu_war_elephants_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							war_elephants = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.48"
+	}
+}
+
+# Dragon Raiders
+character_event = {
+	id = rdu_events.49
+	desc = "EVTDESCrdu_events.49"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.49"
+		custom_tooltip = { text = rdu_dragon_cavalry_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.49"
+		custom_tooltip = { text = rdu_dragon_cavalry_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.49"
+		custom_tooltip = { text = rdu_dragon_cavalry_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							dragon_cavalry = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.49"
+	}
+}
+
+# Vampires
+character_event = {
+	id = rdu_events.50
+	desc = "EVTDESCrdu_events.50"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.50"
+		custom_tooltip = { text = rdu_vampires_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.50"
+		custom_tooltip = { text = rdu_vampires_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.50"
+		custom_tooltip = { text = rdu_vampires_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							vampires = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.50"
+	}
+}
+
+# Lycan Berzerkers
+character_event = {
+	id = rdu_events.51
+	desc = "EVTDESCrdu_events.51"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.51"
+		custom_tooltip = { text = rdu_lycan_berzerkers_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.51"
+		custom_tooltip = { text = rdu_lycan_berzerkers_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.51"
+		custom_tooltip = { text = rdu_lycan_berzerkers_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							lycan_berzerkers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.51"
+	}
+}
+
+# Zombies
+character_event = {
+	id = rdu_events.52
+	desc = "EVTDESCrdu_events.52"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.52"
+		custom_tooltip = { text = rdu_zombie_troops_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.52"
+		custom_tooltip = { text = rdu_zombie_troops_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.52"
+		custom_tooltip = { text = rdu_zombie_troops_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.52"
+	}
+}
+
+# Spectral Soldiers
+character_event = {
+	id = rdu_events.53
+	desc = "EVTDESCrdu_events.53"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.53"
+		custom_tooltip = { text = rdu_etherial_soldiers_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.53"
+		custom_tooltip = { text = rdu_etherial_soldiers_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.53"
+		custom_tooltip = { text = rdu_etherial_soldiers_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							etherial_soldiers = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.53"
+	}
+}
+
+# Fire Giants
+character_event = {
+	id = rdu_events.54
+	desc = "EVTDESCrdu_events.54"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.54"
+		custom_tooltip = { text = rdu_fire_giants_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.54"
+		custom_tooltip = { text = rdu_fire_giants_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.54"
+		custom_tooltip = { text = rdu_fire_giants_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							fire_giants = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.54"
+	}
+}
+
+# Frost Giants
+character_event = {
+	id = rdu_events.55
+	desc = "EVTDESCrdu_events.55"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.55"
+		custom_tooltip = { text = rdu_frost_giants_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.55"
+		custom_tooltip = { text = rdu_frost_giants_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.55"
+		custom_tooltip = { text = rdu_frost_giants_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							frost_giants = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.55"
+	}
+}
+
+# Golems
+character_event = {
+	id = rdu_events.56
+	desc = "EVTDESCrdu_events.56"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.56"
+		custom_tooltip = { text = rdu_golems_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.56"
+		custom_tooltip = { text = rdu_golems_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.56"
+		custom_tooltip = { text = rdu_golems_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							golems = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.56"
+	}
+}
+
+# Angels
+character_event = {
+	id = rdu_events.57
+	desc = "EVTDESCrdu_events.57"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.57"
+		custom_tooltip = { text = rdu_angels_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.57"
+		custom_tooltip = { text = rdu_angels_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.57"
+		custom_tooltip = { text = rdu_angels_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							angels = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.57"
+	}
+}
+
+# Demon Knights
+character_event = {
+	id = rdu_events.58
+	desc = "EVTDESCrdu_events.58"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.58"
+		custom_tooltip = { text = rdu_demons_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.58"
+		custom_tooltip = { text = rdu_demons_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.58"
+		custom_tooltip = { text = rdu_demons_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							demons = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.58"
+	}
+}
+
+# Einherjar
+character_event = {
+	id = rdu_events.59
+	desc = "EVTDESCrdu_events.59"
+
+	hide_from = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = "EVTOPTArdu_events.59"
+		custom_tooltip = { text = rdu_einherjar_300_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTBrdu_events.59"
+		custom_tooltip = { text = rdu_einherjar_500_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 200 200 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 100 100 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTCrdu_events.59"
+		custom_tooltip = { text = rdu_einherjar_1000_tt }
+		hidden_effect = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 400 400 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							einherjar = { 300 300 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = yes
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "EVTOPTDrdu_events.59"
 	}
 }
 
@@ -627,178 +3575,6 @@ character_event = {
 	
 	}
 	
-}
-
-#special troops
-character_event = {
-	id = rdu_events.13
-	desc = "EVTDESCrdu_events.4"
-	
-	hide_from = yes
-	
-	is_triggered_only = yes
-
-	#spawn horse archers
-	option = {
-		name = "EVTOPTArdu_events.13"
-		character_event = { id = rdu_events.6 }
-	}
-		
-	#spawn war elephants
-	option = {
-		name = "EVTOPTBrdu_events.13"
-		character_event = { id = rdu_events.14 }
-	}
-	#spawn camel cavalry
-	option = {
-		name = "EVTOPTCrdu_events.13"
-		character_event = { id = rdu_events.15 }
-	}
-	#end
-	option = {
-		name = "EVTOPTDrdu_events.11"
-	}
-	
-}
-
-#event war_elephants
-character_event = {
-	id = rdu_events.14
-	desc = "EVTDESCrdu_events.14"
-	
-	hide_from = yes
-	
-	is_triggered_only = yes
-
-	#spawn 1000 war elephants
-	option = {
-		name = "EVTOPTArdu_events.14"
-		
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					war_elephants = { 25 25 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTBrdu_events.14"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					war_elephants = { 100 100 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTCrdu_events.14"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					war_elephants = { 300 300 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTDrdu_events.11"
-	}
-}
-
-#event camel cavalry
-character_event = {
-	id = rdu_events.15
-	desc = "EVTDESCrdu_events.15"
-	
-	hide_from = yes
-	
-	is_triggered_only = yes
-
-	#spawn 1000 war elephants
-	option = {
-		name = "EVTOPTArdu_events.15"
-		
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					camel_cavalry = {1000 1000 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTBrdu_events.15"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					camel_cavalry = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTCrdu_events.15"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					camel_cavalry = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTDrdu_events.11"
-	}
 }
 
 #More than human
@@ -986,102 +3762,4 @@ character_event = {
 		
 	}
 	
-}
-
-#more event troops
-character_event = {
-	id = rdu_events.22
-	desc = "EVTDESCrdu_events.22"
-	
-	hide_from = yes
-	
-	is_triggered_only = yes
-
-		
-	#spawn special troops
-	option = {
-		name = "EVTOPTArdu_events.22"
-		character_event = { id = rdu_events.13 }
-	}
-	#More
-	option = {
-		name = "EVTOPTBrdu_events.22"
-		character_event = { id = rdu_events.4 }
-	}
-	
-	#end
-	option = {
-		name = "EVTOPTCrdu_events.22"
-	}
-	
-}
-
-#event pikemen
-character_event = {
-	id = rdu_events.23
-	desc = "EVTDESCrdu_events.23"
-	
-	hide_from = yes
-	
-	is_triggered_only = yes
-
-	#spawn 1000 pikemen
-	option = {
-		name = "EVTOPTArdu_events.23"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					pikemen = { 1000 1000 }
-				}
-				
-				}
-			}
-		}
-		
-	}
-	
-	option = {
-		name = "EVTOPTBrdu_events.23"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					pikemen = { 3000 3000 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTCrdu_events.23"
-		capital_scope = {
-				PREV = {
-					spawn_unit = {
-						owner = ROOT
-						province = PREV
-						home = PREV
-				troops =
-				{
-					pikemen = { 5000 5000 }
-				}
-				
-				}
-			}
-		}
-	}
-	
-	option = {
-		name = "EVTOPTDrdu_events.10"
-	}
 }

@@ -2,6 +2,12 @@
 
 ## Em develop
 
+- RDU More Options reestruturado:
+  - Ouro, prestígio e piedade em três níveis cada: 100, 500 e 1000.
+  - Exército completo de 2000, 5000 ou 10000: 25% infantaria pesada, 25% arqueiros, 20% infantaria leve, 10% lanceiros, 10% cavalaria leve e 10% cavalaria pesada.
+  - Tropas especiais: os 14 tipos do jogo e do Mythos, em grupos de 300 (100/100/100), 500 (200/200/100) ou 1000 (400/300/300).
+  - As tropas comuns de um tipo só continuam, com 1000, 3000 ou 5000. Toda tropa surge em três divisões, uma para cada flanco, e não cobra manutenção.
+
 - Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.
 - Loading screens: 21 telas novas com as raças e lendas do mod (Davakonus, Vlad, Vilkas, Arthur, os liches do Mali, os gigantes, Odin, Merlin, a Corte Carmesim, Gilgamesh, Zeus e outras), no lugar das do CK2 original. Arte gerada por IA. Não testado no jogo.
 - Ícones de traços: arte nova e própria para os 392 traços com ícone que o Mythos e nós adicionamos (raças, magia, fé, nascença, cavalaria e os níveis de pureza, fome, controle, tamanho e idade do vampiro), no lugar dos antigos. Money Lender, Jewish Heritage, o padre Voodoo, Sickly 19 e Purity 5.1 não tinham ícone ligado e agora têm. RDU More Options continua sem ícone. Arte gerada por IA. Não testado no jogo.
