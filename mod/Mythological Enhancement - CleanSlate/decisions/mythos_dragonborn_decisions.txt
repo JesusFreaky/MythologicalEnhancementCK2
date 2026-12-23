@@ -1,0 +1,258 @@
+# Mythological Enhancement: o ultimo Dragonborn, Montserrat
+decisions = {
+	dborn_answer_bell = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			ai = no
+			trait = dragonborn
+			capital_scope = { region = world_europe_west_iberia }
+			NOT = { has_global_flag = last_dragonborn_lives }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			prestige >= 500
+		}
+
+		effect = {
+			prestige = -500
+			hidden_effect = { character_event = { id = DBORN.4 } }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	dborn_hunt = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = last_dragonborn
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			NOT = { trait = wounded }
+			custom_tooltip = {
+				text = dborn_hunt_cd_tt
+				OR = {
+					NOT = { has_character_flag = dborn_hunting }
+					had_character_flag = { flag = dborn_hunting days >= 540 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = dborn_hunting
+			set_character_flag = dborn_hunting
+			hidden_effect = { character_event = { id = DBORN.10 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	dborn_climb = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = last_dragonborn
+			NOT = {
+				AND = {
+					has_character_modifier = dborn_fire_3
+					has_character_modifier = dborn_force_3
+					has_character_modifier = dborn_storm_3
+					has_character_modifier = dborn_fall_3
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = dborn_need_soul_tt
+				check_variable = { which = dborn_souls value >= 1 }
+			}
+			custom_tooltip = {
+				text = dborn_climb_cd_tt
+				OR = {
+					NOT = { has_character_flag = dborn_climbing }
+					had_character_flag = { flag = dborn_climbing days >= 180 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = dborn_climbing
+			set_character_flag = dborn_climbing
+			hidden_effect = { character_event = { id = DBORN.20 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	dborn_shout = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = last_dragonborn
+			war = yes
+			OR = {
+				OR = {
+					has_character_modifier = dborn_fire_1
+					has_character_modifier = dborn_fire_2
+					has_character_modifier = dborn_fire_3
+				}
+				OR = {
+					has_character_modifier = dborn_force_1
+					has_character_modifier = dborn_force_2
+					has_character_modifier = dborn_force_3
+				}
+				OR = {
+					has_character_modifier = dborn_storm_1
+					has_character_modifier = dborn_storm_2
+					has_character_modifier = dborn_storm_3
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = dborn_shout_cd_tt
+				OR = {
+					NOT = { has_character_flag = dborn_shouted }
+					had_character_flag = { flag = dborn_shouted years >= 2 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = dborn_shouted
+			set_character_flag = dborn_shouted
+			hidden_effect = { character_event = { id = DBORN.25 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	dborn_challenge = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = last_dragonborn
+			any_independent_ruler = {
+				OR = {
+					has_character_flag = tiamat_host
+					has_character_flag = tiamat_avatar
+					has_character_modifier = wyrm_devourer
+				}
+				NOT = { character = ROOT }
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			NOT = { trait = wounded }
+			any_independent_ruler = {
+				OR = {
+					has_character_flag = tiamat_host
+					has_character_flag = tiamat_avatar
+					has_character_modifier = wyrm_devourer
+				}
+				is_landed = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				NOT = { character = ROOT }
+			}
+			custom_tooltip = {
+				text = dborn_slain_tt
+				check_variable = { which = dborn_slain value >= 6 }
+			}
+			custom_tooltip = {
+				text = dborn_fall_tt
+				OR = {
+					has_character_modifier = dborn_fall_1
+					has_character_modifier = dborn_fall_2
+					has_character_modifier = dborn_fall_3
+				}
+			}
+			custom_tooltip = {
+				text = dborn_duel_cd_tt
+				OR = {
+					NOT = { has_character_flag = dborn_challenged }
+					had_character_flag = { flag = dborn_challenged years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = dborn_challenged
+			set_character_flag = dborn_challenged
+			prestige = 100
+			hidden_effect = {
+				set_variable = { which = dborn_edge value = 0 }
+				random_independent_ruler = {
+					limit = {
+						OR = {
+							has_character_flag = tiamat_host
+							has_character_flag = tiamat_avatar
+							has_character_modifier = wyrm_devourer
+						}
+						is_landed = yes
+						is_adult = yes
+						prisoner = no
+						is_incapable = no
+						NOT = { character = ROOT }
+					}
+					save_event_target_as = dborn_foe
+					character_event = { id = DBORN.60 days = 20 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.4
+			modifier = {
+				factor = 0
+				NOT = { has_character_modifier = dborn_fall_2 }
+				NOT = { has_character_modifier = dborn_fall_3 }
+			}
+		}
+	}
+}

@@ -2,6 +2,10 @@
 
 ## Em develop
 
+- O último Dragonborn, nas quatro datas: um conde jogável em Lleida, que sai da república de Barcelona. Os monges mudos de Montserrat o chamam, e o legado passa ao herdeiro. Qualquer jogador Dragonborn na Ibéria pode assumir o papel se ele estiver vago. Não testado no jogo.
+- Caça a dragões e almas: cada dragão morto dá uma alma, e as almas compram os Gritos Fire, Force, Storm e Dragonfall, com três palavras cada. Fire, Force e Storm também podem ser usados na guerra.
+- As repúblicas Dragonborn decidem se apoiam ou vendem o herói, peregrinos defendem Montserrat, e Davakonus reage quando o herói cresce.
+- Duelo até a morte contra o dragão de Córdoba, em fases, com três finais para a vitória. A derrota pode custar a vida se houver um filho vivo.
 - Ibéria nas quatro datas: os 15 ducados iguais viram seis potências. Andaluzia (Davakonus), Castela (Tarasque), Astúrias (Cuélebre), Portugal (Lindwyr), Aragão (Rugarth) e a Liga Dragonborn, com Apalala independente em Granada e Mallorca. Não testado no jogo.
 - Dragões: três culturas no mesmo grupo. Hel Draconic no sul, Jade Draconic em Portugal e Granada, Draconic no norte e nas repúblicas. Traço novo High Dragon para os dragões antigos do norte, hereditário como Hel e Long Dragon.
 - Pacto das Brasas: tréguas de 5 anos entre todas as potências da Ibéria no início da campanha.

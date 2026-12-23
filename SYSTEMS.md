@@ -35,6 +35,7 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 
 - Eventos em events/mythos_wyrm_events.txt (`WYRM`), decisões em decisions/mythos_wyrm_decisions.txt, guerra em common/cb_types/mythos_wyrm_cbs.txt, gatilhos em common/scripted_triggers/mythos_wyrm_triggers.txt. Flags globais: `iberia_powers_setup`, `council_of_wings`, `tiamat_released`, `tiamat_devoured`, `tiamat_sleeps`. O hospedeiro de Tiamat tem a flag `tiamat_host` e a variável `tiamat_hunger` (faixas em 3, 6 e 10).
 - Culturas `draconic`, `helscale` e `jadescale` no grupo `dragon_culture_group`. Gatilhos para dragões usam o grupo, não `culture = draconic`.
+- O último Dragonborn: events/mythos_dragonborn_events.txt (`DBORN`) e decisions/mythos_dragonborn_decisions.txt. Flag `last_dragonborn` no personagem e `last_dragonborn_lives` global; variáveis `dborn_souls` (para gastar) e `dborn_slain` (total). Personagens 268957 a 268962, dinastia 1049541, condado c_lleida.
 
 ## Fonte e integridade
 
