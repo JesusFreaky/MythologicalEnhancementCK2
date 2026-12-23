@@ -1,0 +1,418 @@
+# Magia: nível de mago, escolas e poder natural
+# A ordem daqui é a ordem dos ícones no jogo. Mudar a ordem quebra saves antigos.
+
+arcane_master = {
+
+	attribute = learning
+	education = yes
+	ruler_designer_cost = 0
+
+	learning = 15
+	diplomacy = 1
+	stewardship = 1
+	intrigue = 1
+	combat_rating = 30 #Duel Magic
+	tech_growth_modifier = 1
+	health = -0.75
+	fertility = -0.3
+	christian_opinion = -20
+	muslim_opinion = -20
+	jewish_group_opinion = -20
+
+	ai_zeal = -15
+	ai_ambition = 15
+	ai_rationality = 15
+
+	male_compliment_adj = COMPL_LEARNED
+	female_compliment_adj = COMPL_LEARNED
+	child_compliment_adj = COMPL_CLEVER
+	male_insult_adj = INSULT_DRIVELING
+	female_insult_adj = INSULT_DRIVELING
+	child_insult_adj = INSULT_STUPID
+}
+
+veteran_wizard = {
+
+	attribute = learning
+	education = yes
+	ruler_designer_cost = 0
+
+	learning = 10
+	diplomacy = 1
+	stewardship = 1
+	combat_rating = 20 #Duel Magic
+	tech_growth_modifier = 0.75
+	health = -0.5
+	fertility = -0.2
+	christian_opinion = -15
+	muslim_opinion = -15
+	jewish_group_opinion = -15
+
+	ai_zeal = -10
+	ai_ambition = 10
+	ai_rationality = 10
+
+	male_compliment_adj = COMPL_LEARNED
+	female_compliment_adj = COMPL_LEARNED
+	child_compliment_adj = COMPL_CLEVER
+	male_insult_adj = INSULT_DRIVELING
+	female_insult_adj = INSULT_DRIVELING
+	child_insult_adj = INSULT_STUPID
+}
+
+eldritch_scholar = {
+
+	attribute = learning
+	education = yes
+	ruler_designer_cost = 0
+
+	learning = 6
+	stewardship = 1
+	combat_rating = 15 #Duel Magic
+	tech_growth_modifier = 0.5
+	health = -0.25
+	fertility = -0.1
+	christian_opinion = -10
+	muslim_opinion = -10
+	jewish_group_opinion = -10
+
+	ai_zeal = -10
+	ai_ambition = 10
+	ai_rationality = 10
+
+	male_insult_adj = INSULT_DRIVELING
+	female_insult_adj = INSULT_DRIVELING
+	child_insult_adj = INSULT_STUPID
+}
+
+novice_mage = {
+
+	attribute = learning
+	education = yes
+	ruler_designer_cost = 0
+
+	learning = 3
+	combat_rating = 10 #Duel Magic
+	tech_growth_modifier = 0.25
+	christian_opinion = -5
+	muslim_opinion = -5
+	jewish_group_opinion = -5
+
+	male_insult_adj = INSULT_DRIVELING
+	female_insult_adj = INSULT_DRIVELING
+	child_insult_adj = INSULT_STUPID
+}
+
+# Rework da magia: escola de Destruction (traco de estilo de vida)
+evoker = {
+	lifestyle = yes
+
+	opposites = {
+		summoner
+		alchemist
+		enchanter
+		herbalist
+	}
+
+	learning = 1
+	martial = 1
+
+	same_opinion = 10
+
+	ruler_designer_cost = 0
+
+	male_insult = INSULT_OCCULTIST
+	female_insult = INSULT_OCCULTIST
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_GODLESS
+	female_insult_adj = INSULT_GODLESS
+	child_insult_adj = INSULT_WEIRD
+}
+
+summoner = {
+	lifestyle = yes
+
+	opposites = {
+		evoker
+		enchanter
+		alchemist
+		herbalist
+	}
+
+	learning = 2
+	# levy_size vem do school_power_conj (arcane)
+
+	# Also results in larger armies from summoning spell and higher success rate.
+	# Gives acess to an additional spell
+
+	same_opinion = 10
+
+	ruler_designer_cost = 0
+
+	ai_rationality = -10 # Less need to consider army size when you can summon more
+
+	male_insult = INSULT_OCCULTIST
+	female_insult = INSULT_OCCULTIST
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_GODLESS
+	female_insult_adj = INSULT_GODLESS
+	child_insult_adj = INSULT_WEIRD
+}
+
+enchanter = {
+	lifestyle = yes
+
+	opposites = {
+		evoker
+		summoner
+		alchemist
+		herbalist
+	}
+
+	learning = 2
+	general_opinion = 5
+
+	# Improves the Aura spell
+	# Grants additional spells on prisoners
+
+	same_opinion = 10
+
+	ruler_designer_cost = 0
+
+	male_insult = INSULT_OCCULTIST
+	female_insult = INSULT_OCCULTIST
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_GODLESS
+	female_insult_adj = INSULT_GODLESS
+	child_insult_adj = INSULT_WEIRD
+}
+
+alchemist = {
+	lifestyle = yes
+
+	opposites = {
+		evoker
+		enchanter
+		summoner
+		herbalist
+	}
+
+	# Non-mages can get this one
+
+	learning = 2
+	global_tax_modifier = 0.1
+
+	# Gives better results from alchemy
+	# Allows non-mages to use alchemy
+	# Brew Potion more successful
+	# Poison assassination more successful and has an extra option
+
+	same_opinion = 10
+
+	ruler_designer_cost = 0
+
+	male_insult = INSULT_OCCULTIST
+	female_insult = INSULT_OCCULTIST
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_COVETOUS
+	female_insult_adj = INSULT_VENAL
+	child_insult_adj = INSULT_STUPID
+}
+
+herbalist = {
+	lifestyle = yes
+
+	opposites = {
+		evoker
+		enchanter
+		alchemist
+		summoner
+	}
+
+	# Non-mages can have this trait
+
+	learning = 1
+	health = 0.5
+
+	# Gives an option to find medicinal herbs when sick, giving an extra health boost beyond physicians
+	# Can rarely find a pancea, which can use any illness - 1 use, by decision, inherited
+
+	same_opinion = 10
+
+	ruler_designer_cost = 0
+
+	child_compliment = COMPL_SMARTY
+	male_compliment_adj = COMPL_LEARNED
+	female_compliment_adj = COMPL_LEARNED
+	child_compliment_adj = COMPL_CLEVER
+	male_insult = INSULT_TREEHUGGER
+	female_insult = INSULT_TREEHUGGER
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_GODLESS
+	female_insult_adj = INSULT_GODLESS
+	child_insult_adj = INSULT_WEIRD
+}
+
+necromancer = {
+	customizer = no
+	lifestyle = yes
+
+	opposites = {
+		zombie
+	}
+
+	potential = {
+		OR = {
+			trait = novice_mage
+			trait = eldritch_scholar
+			trait = veteran_wizard
+			trait = arcane_master
+		}
+	}
+
+	is_visible = {
+		OR = {
+			character = FROM
+			has_character_flag = necromancer_exposed
+			trait = necromancer
+			trait = zombie
+			has_opinion_modifier = { who = FROM modifier = aware_of_secret_actions }
+		}
+	}
+
+	learning = 3
+	intrigue = 3
+
+	monthly_character_piety = 1
+
+	same_opinion = 30
+	opposite_opinion = 200
+	general_opinion = -20
+
+	ruler_designer_cost = 0
+
+	child_compliment = COMPL_SMARTY
+	male_compliment = COMPL_DEVIL
+	female_compliment = COMPL_DEVIL
+	male_compliment_adj = COMPL_LEARNED
+	female_compliment_adj = COMPL_LEARNED
+	child_compliment_adj = COMPL_CLEVER
+	male_insult = INSULT_VILE
+	female_insult = INSULT_VILE
+	child_insult = INSULT_FREAK
+	male_insult_adj = INSULT_GODLESS
+	female_insult_adj = INSULT_GODLESS
+	child_insult_adj = INSULT_WEIRD
+}
+
+miracle_worker = {
+	# Character's magic is seen as works of their god(s)
+	potential = {
+		OR = {
+			trait = novice_mage
+			trait = eldritch_scholar
+			trait = veteran_wizard
+			trait = arcane_master
+		}
+		OR = {
+			religion_group = christian
+			religion_group = muslim
+			religion_group = jewish_group
+		}
+	}
+	random = no
+
+	learning = 3
+	monthly_character_piety = 3
+	same_religion_opinion = 30
+	ai_zeal = 15
+	religious = yes
+}
+
+magic_heritage = {
+	birth = 50
+	inherit_chance = 50
+
+	customizer = no
+}
+
+natural_magic_1 = {
+	opposites = {
+		natural_magic_2
+		natural_magic_3
+		natural_magic_4
+	}
+	potential = {
+		trait = novice_mage
+		trait = djinn
+	}
+
+	muslim_opinion = 5
+
+	customizer = no
+}
+
+natural_magic_2 = {
+	opposites = {
+		natural_magic_1
+		natural_magic_3
+		natural_magic_4
+	}
+	potential = {
+		trait = eldritch_scholar
+		trait = djinn
+	}
+
+	health = 0.5
+	fertility = 0.1
+	muslim_opinion = 10
+
+	customizer = no
+}
+
+natural_magic_3 = {
+	opposites = {
+		natural_magic_1
+		natural_magic_2
+		natural_magic_4
+	}
+	potential = {
+		trait = veteran_wizard
+		trait = djinn
+	}
+
+	health = 1
+	fertility = 0.2
+	muslim_opinion = 15
+
+	customizer = no
+}
+
+natural_magic_4 = {
+	opposites = {
+		natural_magic_1
+		natural_magic_2
+		natural_magic_3
+	}
+	potential = {
+		trait = arcane_master
+		trait = djinn
+	}
+
+	health = 1
+	fertility = 0.4
+	muslim_opinion = 20
+
+	customizer = no
+}
+
+# Just for immortality - the rest is handled by the artifact
+philosopher_stone_trait = {
+	immortal = yes
+	customizer = no
+	random = no
+
+	potential = {
+		has_artifact = philosopher_stone
+	}
+}

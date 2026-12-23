@@ -124,6 +124,13 @@ obj_strengthen_religion = {
 			name = strengthen_religion_ambition
 			years = 30
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_strengthen_religion } }
+
+			set_character_flag = mamb_strengthen_religion
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {

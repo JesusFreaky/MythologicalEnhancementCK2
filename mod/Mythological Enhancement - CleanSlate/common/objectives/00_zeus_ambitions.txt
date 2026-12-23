@@ -43,6 +43,13 @@ obj_become_council_member = {
 			who = liege
 			years = 5
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_council_member } }
+
+			set_character_flag = mamb_become_council_member
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -184,6 +191,15 @@ obj_land_for_son = {
 		}
 	}
 
+	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = mamb_land_for_son } }
+
+			set_character_flag = mamb_land_for_son
+			character_event = { id = MAMB.2 }
+		}
+	}
+
 	abort = {
 		OR = {
 			is_nomadic = yes
@@ -318,6 +334,15 @@ obj_land_for_daughter = {
 			text = obj_land_for_daughter_success_tooltip
 
 			has_character_flag = land_for_daughter_successful
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { NOT = { has_character_flag = mamb_land_for_daughter } }
+
+			set_character_flag = mamb_land_for_daughter
+			character_event = { id = MAMB.2 }
 		}
 	}
 
@@ -472,6 +497,13 @@ obj_build_a_war_chest = {
 			name = war_chest_timer
 			years = 25
 			hidden = yes
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_build_a_war_chest } }
+
+			set_character_flag = mamb_build_a_war_chest
+			character_event = { id = MAMB.2 }
 		}
 	}
 
@@ -709,6 +741,13 @@ obj_groom_an_heir = {
 				}
 			}
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_groom_an_heir } }
+
+			set_character_flag = mamb_groom_an_heir
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -816,6 +855,13 @@ obj_gain_any_title = {
 
 	effect = {
 		prestige = 200
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_gain_any_title } }
+
+			set_character_flag = mamb_gain_any_title
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {

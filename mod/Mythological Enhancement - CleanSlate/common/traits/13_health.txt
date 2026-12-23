@@ -1,0 +1,1333 @@
+# Saúde, ferimentos e doenças
+# A ordem daqui é a ordem dos ícones no jogo. Mudar a ordem quebra saves antigos.
+
+wounded = {
+	is_health = yes
+	succession_gfx = yes
+
+	opposites = {
+		maimed
+	}
+
+	martial = -1
+
+	health = -1
+
+	combat_rating = -15 # old value: -1
+}
+
+maimed = {
+	is_health = yes
+	succession_gfx = yes
+
+	opposites = {
+		wounded
+	}
+
+	martial = -2
+
+	health = -2
+
+	combat_rating = -30 # old value: -4
+
+	sex_appeal_opinion = -15
+	same_opinion = 5
+
+	male_insult = INSULT_CRIPPLE
+	female_insult = INSULT_CRIPPLE
+	child_insult = INSULT_CRIPPLE
+	male_insult_adj = INSULT_MAIMED
+	female_insult_adj = INSULT_MAIMED
+	child_insult_adj = INSULT_MAIMED
+}
+
+infirm = {
+	is_health = yes
+
+	martial = -3
+	intrigue = -3
+	diplomacy = -3
+	stewardship = -3
+	learning = -3
+
+	health = -1
+	fertility = -0.3
+
+	combat_rating = -50 # old value: -5
+
+	ai_rationality = -10
+
+	male_insult = INSULT_DODDERER
+	female_insult = INSULT_DODDERER
+	male_insult_adj = INSULT_SENILE
+	female_insult_adj = INSULT_SENILE
+	child_insult_adj = INSULT_STUPID
+}
+
+incapable = {
+	customizer = no
+	is_health = yes
+	incapacitating = yes # Will need a regent
+
+	martial = -6
+	intrigue = -6
+	diplomacy = -6
+	stewardship = -6
+	learning = -6
+
+	fertility = -0.3
+	health = -3
+
+	combat_rating = -100 # old value: -10
+
+	male_insult = INSULT_VEGETABLE
+	female_insult = INSULT_VEGETABLE
+	male_insult_adj = INSULT_USELESS
+	female_insult_adj = INSULT_USELESS
+}
+
+stressed = {
+	is_health = yes
+
+	intrigue = -1
+	stewardship = -1
+
+	fertility = -0.1
+	health = -1
+
+	combat_rating = -10 # new value!
+}
+
+depressed = {
+	is_health = yes
+
+	martial = -1
+	intrigue = -1
+	diplomacy = -1
+	stewardship = -1
+
+	fertility = -0.05
+	health = -1
+
+	combat_rating = -5 # new value!
+
+	male_insult_adj = INSULT_LUGUBRIOUS
+	female_insult_adj = INSULT_LUGUBRIOUS
+	male_insult = INSULT_GRUMBLER
+	female_insult = INSULT_GRUMBLER
+}
+
+lunatic = { # Highly event driven
+	# is_health = yes # CleanSlate: Disabled as it should not prevent hunting, etc.
+
+	sex_appeal_opinion = -10
+	vassal_opinion = -5
+	same_opinion = 5
+
+	ai_rationality = -50
+
+	male_insult = INSULT_LUNATIC
+	female_insult = INSULT_BAT
+	male_insult_adj = INSULT_DEMENTED
+	female_insult_adj = INSULT_CRAZED
+	child_insult_adj = INSULT_CRAZY
+}
+
+possessed = { # Highly event driven
+	is_health = yes
+
+	combat_rating = 5 # old value: 1
+
+	sex_appeal_opinion = -10
+	same_opinion = 5
+
+	ai_rationality = -40
+
+	male_insult = INSULT_WARLOCK
+	female_insult = INSULT_DEVIL_WOMAN
+	child_insult = INSULT_DEVIL
+	male_insult_adj = INSULT_DEMONIC
+	female_insult_adj = INSULT_DEMONIC
+}
+
+drunkard = {
+	# is_health = yes # CleanSlate: Disabled as it should not prevent hunting, etc.
+
+	stewardship = -2
+
+	combat_rating = -10 # old value: -1
+
+	church_opinion = -5
+	sex_appeal_opinion = -5
+	same_opinion = 5
+
+	ai_rationality = -5
+
+	male_insult = INSULT_DRUNKARD
+	female_insult = INSULT_DRUNKARD
+	male_insult_adj = INSULT_BESOTTED
+	female_insult_adj = INSULT_BESOTTED
+	child_insult_adj = INSULT_STUPID
+}
+
+blinded = {
+	is_health = yes
+	customizer = no
+	blinding = yes
+
+	martial = -6
+	intrigue = -2
+	stewardship = -2
+
+	health = -1
+
+	combat_rating = -100 # old value: -10
+
+	sex_appeal_opinion = -10
+
+	male_insult_adj = INSULT_BLIND
+	female_insult_adj = INSULT_BLIND
+}
+
+eunuch = {
+	# is_health = yes # CleanSlate: Disabled as it should not prevent hunting, etc.
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+
+	fertility = -50.0
+	sex_appeal_opinion = -20
+
+	male_insult = INSULT_EUNUCH
+	male_insult_adj = INSULT_UNMANNED
+	child_insult_adj = INSULT_SILLY
+}
+
+lovers_pox = {
+	customizer = no
+
+	sex_appeal_opinion = -5
+
+	male_insult_adj = INSULT_POX_RIDDEN
+	female_insult_adj = INSULT_POX_RIDDEN
+	child_insult_adj = INSULT_POX_RIDDEN
+}
+
+sickly = { # Babies can be born sickly
+	is_health = yes
+	is_illness = yes
+	customizer = no
+	random = no
+
+	potential = {
+		age < 6
+	}
+
+	health = -2.5
+}
+
+one_eyed = {
+	# is_health = yes # CleanSlate: Disabled as it should not prevent hunting, etc.
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	sex_appeal_opinion = -5
+	pagan_group_opinion = 10
+	same_opinion = 5
+
+	male_insult = INSULT_CRIPPLE
+	female_insult = INSULT_CRIPPLE
+	child_insult = INSULT_CRIPPLE
+	male_insult_adj = INSULT_BLIND
+	female_insult_adj = INSULT_BLIND
+	child_insult_adj = INSULT_BLIND
+}
+
+one_handed = {
+	is_health = yes
+	customizer = no
+
+	learning = 1
+
+	combat_rating = -20 # old value: -2
+
+	sex_appeal_opinion = -5
+	same_opinion = 5
+
+	male_insult = INSULT_CRIPPLE
+	female_insult = INSULT_CRIPPLE
+	child_insult = INSULT_CRIPPLE
+	male_insult_adj = INSULT_USELESS
+	female_insult_adj = INSULT_USELESS
+	child_insult_adj = INSULT_USELESS
+}
+
+one_legged = {
+	is_health = yes
+	customizer = no
+
+	learning = 1
+
+	combat_rating = -30 # old value: -3
+
+	sex_appeal_opinion = -10
+	same_opinion = 5
+
+	male_insult = INSULT_CRIPPLE
+	female_insult = INSULT_CRIPPLE
+	child_insult = INSULT_CRIPPLE
+	male_insult_adj = INSULT_LIMPING
+	female_insult_adj = INSULT_LIMPING
+	child_insult_adj = INSULT_LIMPING
+
+}
+
+disfigured = {
+	# is_health = yes # CleanSlate: Disabled as it should not prevent hunting, etc.
+	customizer = no
+
+	diplomacy = -4
+
+	sex_appeal_opinion = -20
+	same_opinion = 5
+
+	male_insult = INSULT_FREAK
+	female_insult = INSULT_FREAK
+	child_insult = INSULT_FREAK
+	male_insult_adj = INSULT_HEINOUS
+	female_insult_adj = INSULT_HEINOUS
+	child_insult_adj = INSULT_HEINOUS
+}
+
+mangled = {
+	is_health = yes
+	customizer = no
+
+	martial = -2
+	intrigue = -2
+	diplomacy = -2
+	stewardship = -2
+	learning = -2
+
+	health = -3
+
+	combat_rating = -40 # old value: -4
+
+	sex_appeal_opinion = -5
+	same_opinion = 5
+
+	fertility_penalty = -0.5
+
+	male_insult = INSULT_CRIPPLE
+	female_insult = INSULT_CRIPPLE
+	child_insult = INSULT_CRIPPLE
+	male_insult_adj = INSULT_MAIMED
+	female_insult_adj = INSULT_MAIMED
+	child_insult_adj = INSULT_MAIMED
+
+}
+
+severely_injured = {
+	is_health = yes
+	customizer = no
+	succession_gfx = yes
+
+	combat_rating = -20 # old value: -2
+
+	intrigue_penalty = -2
+	martial_penalty = -2
+
+	fertility_penalty = -0.25
+	health_penalty = -2
+
+	sex_appeal_opinion = -10
+	same_opinion = 5
+
+	male_insult = INSULT_CRIPPLE
+	female_insult = INSULT_CRIPPLE
+	child_insult = INSULT_CRIPPLE
+	male_insult_adj = INSULT_USELESS
+	female_insult_adj = INSULT_USELESS
+	child_insult_adj = INSULT_USELESS
+}
+
+sick_incapable = {
+	is_health = yes
+	incapacitating = yes # Will need a regent
+	hidden = yes
+	customizer = no
+	random = no
+
+	male_insult = INSULT_VEGETABLE
+	female_insult = INSULT_VEGETABLE
+	male_insult_adj = INSULT_USELESS
+	female_insult_adj = INSULT_USELESS
+}
+
+hard_pregnancy = { # Highly event driven
+	# in_hiding = yes # Will need a regent
+	is_health = yes
+	customizer = no
+
+	opposites = {
+		troubled_pregnancy
+	}
+
+	combat_rating = -50
+
+	spouse_opinion = 15
+
+	ai_rationality = -5
+}
+
+pregnancy_finishing = {
+	in_hiding = yes # Will need a regent, but can still be guardian to children
+	is_health = yes
+	customizer = no
+}
+
+troubled_pregnancy = { # Highly event driven
+	incapacitating = yes # Will need a regent
+	is_health = yes
+	customizer = no
+
+	opposites = {
+		hard_pregnancy
+	}
+
+	combat_rating = -100
+
+	spouse_opinion = 15
+
+	ai_rationality = -15
+}
+
+ill = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	opposites = {
+		pneumonic
+	}
+
+	martial = -1
+
+	fertility = -0.1
+	health = -2
+
+	combat_rating = -10 # old value: -1
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+infection = {
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	martial_penalty = -3
+	intrigue_penalty = -3
+	diplomacy_penalty = -3
+	stewardship_penalty = -3
+	learning_penalty = -3
+
+	health_penalty = -2
+
+	sex_appeal_opinion = -10
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+leper = {
+	is_health = yes
+	is_illness = yes
+
+	general_opinion = -20
+
+	combat_rating = -25 # old value: -2
+
+	fertility_penalty = -0.95
+	health_penalty = -1.5
+
+	sex_appeal_opinion = -15
+
+	male_insult = INSULT_LEPER
+	female_insult = INSULT_LEPER
+	male_insult_adj = INSULT_UNCLEAN
+	female_insult_adj = INSULT_UNCLEAN
+	child_insult_adj = INSULT_UGLY
+}
+
+pneumonic = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	opposites = {
+		ill
+	}
+
+	combat_rating = -35 # old value: -3
+
+	martial_penalty = -2
+	intrigue_penalty = -2
+	diplomacy_penalty = -2
+	stewardship_penalty = -2
+	learning_penalty = -2
+
+	fertility_penalty = -0.5
+	health_penalty = -4
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+great_pox = {
+	is_health = yes
+	is_illness = yes
+
+	inherit_chance = 10
+
+	general_opinion = -5
+
+	martial_penalty = -1
+	intrigue_penalty = -1
+	diplomacy_penalty = -1
+	stewardship_penalty = -1
+	learning_penalty = -1
+
+	fertility_penalty = -0.2
+	health_penalty = -2
+
+	sex_appeal_opinion = -10
+
+	male_insult_adj = INSULT_SYPHILITIC
+	female_insult_adj = INSULT_SYPHILITIC
+	child_insult_adj = INSULT_UGLY
+}
+
+# Reaper diseases
+cancer = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	fertility_penalty = -0.20
+	health_penalty = -3
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_WITHERING
+	female_insult_adj = INSULT_WITHERING
+	child_insult_adj = INSULT_WITHERING
+}
+
+dysentery = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	combat_rating = -20 # old value: -2
+
+	martial_penalty = -3
+	intrigue_penalty = -3
+
+	fertility_penalty = -0.25
+	health_penalty = -4
+
+	sex_appeal_opinion = -15
+
+	male_insult_adj = INSULT_PUTRID
+	female_insult_adj = INSULT_PUTRID
+	child_insult_adj = INSULT_PUTRID
+}
+
+flu = { # CleanSlate: Shouldn't this be an epidemic?
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	martial_penalty = -1
+	intrigue_penalty = -1
+	diplomacy_penalty = -1
+	stewardship_penalty = -1
+	learning_penalty = -1
+
+	health_penalty = -2
+
+	sex_appeal_opinion = -10
+
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+food_poisoning = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	martial_penalty = -2
+	intrigue_penalty = -2
+	diplomacy_penalty = -2
+	stewardship_penalty = -2
+	learning_penalty = -2
+
+	fertility_penalty = -0.5
+	health_penalty = -3
+
+	sex_appeal_opinion = -15
+
+	male_insult_adj = INSULT_PUTRID
+	female_insult_adj = INSULT_PUTRID
+	child_insult_adj = INSULT_PUTRID
+}
+
+gout = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	combat_rating = -20 # old value: -2
+
+	martial_penalty = -1
+	stewardship_penalty = -2
+
+	health_penalty = -2
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_LIMPING
+	female_insult_adj = INSULT_LIMPING
+	child_insult_adj = INSULT_LIMPING
+}
+
+rabies = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	combat_rating = 30 # old value: 3
+
+	intrigue_penalty = -3
+	diplomacy_penalty = -3
+	stewardship_penalty = -2
+	learning_penalty = -2
+
+	health_penalty = -7
+
+	sex_appeal_opinion = -20
+	vassal_opinion = -5
+
+	ai_rationality = -50
+
+	male_insult = INSULT_MANIAC
+	female_insult = INSULT_MANIAC
+	child_insult = INSULT_MANIAC
+	male_insult_adj = INSULT_RABID
+	female_insult_adj = INSULT_RABID
+	child_insult_adj = INSULT_RABID
+}
+
+scurvy = {
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	combat_rating = -20 # old value: -2
+
+	martial_penalty = -1
+	intrigue_penalty = -1
+	diplomacy_penalty = -1
+	stewardship_penalty = -1
+	learning_penalty = -1
+
+	health_penalty = -3
+
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+dancing_plague = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	fertility = 0.25
+
+	combat_rating = -10 martial_penalty = -1
+	intrigue_penalty = -1
+	diplomacy_penalty = -1
+	stewardship_penalty = -1
+	learning_penalty = -1
+
+	health_penalty = -2
+
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+aztec_disease = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	customizer = no
+
+	general_opinion = -5
+
+	combat_rating = -30 # old value: -3
+
+	martial_penalty = -2
+	intrigue_penalty = -3
+	diplomacy_penalty = -3
+	stewardship_penalty = -2
+	learning_penalty = -2
+
+	fertility_penalty = -0.2
+	health_penalty = -4
+
+	sex_appeal_opinion = -10
+
+	male_insult_adj = INSULT_POX_RIDDEN
+	female_insult_adj = INSULT_POX_RIDDEN
+	child_insult_adj = INSULT_POX_RIDDEN
+}
+
+bubonic_plague = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -100 # old value: -10
+
+	martial_penalty = -3
+	intrigue_penalty = -3
+	diplomacy_penalty = -2
+	stewardship_penalty = -2
+	learning_penalty = -2
+
+	fertility_penalty = -0.50
+	health_penalty = -7
+
+	male_insult_adj = INSULT_DECAYING
+	female_insult_adj = INSULT_DECAYING
+	child_insult_adj = INSULT_SMELLY
+}
+
+measles = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -30 # old value: -3
+
+	stewardship_penalty = -2
+	learning_penalty = -1
+
+	fertility_penalty = -0.1
+	health_penalty = -2
+
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+smallpox = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -100 # old value: -10
+
+	diplomacy_penalty = -2
+	stewardship_penalty = -1
+	learning_penalty = -2
+
+	fertility_penalty = -0.25
+	health_penalty = -3
+
+	male_insult_adj = INSULT_POX_RIDDEN
+	female_insult_adj = INSULT_POX_RIDDEN
+	child_insult_adj = INSULT_POX_RIDDEN
+}
+
+consumption = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -25 # old value: -2
+
+	intrigue_penalty = -2
+	diplomacy_penalty = -2
+	stewardship_penalty = -1
+
+	health_penalty = -2
+
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+slow_fever = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -40 # old value: -4
+
+	martial_penalty = -2
+	intrigue_penalty = -1
+	learning_penalty = -1
+
+	fertility_penalty = -0.10
+	health_penalty = -3
+
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+camp_fever = {
+	is_epidemic = yes
+	is_health = yes
+	is_illness = yes
+	succession_gfx = yes
+	customizer = no
+
+	combat_rating = -40 # old value: -4
+
+	intrigue_penalty = -1
+	diplomacy_penalty = -1
+	stewardship_penalty = -2
+	learning_penalty = -2
+
+	fertility_penalty = -0.20
+	health_penalty = -4
+
+	child_insult_adj = INSULT_SMELLY
+	male_insult_adj = INSULT_SMELLY
+	female_insult_adj = INSULT_SMELLY
+}
+
+abdominal_pain = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	fertility_penalty = -0.1
+	health_penalty = -1
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+chest_pain = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+	health_penalty = -2
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+cough = {
+	is_symptom = yes
+	is_health = yes
+	customizer = no
+
+	diplomacy_penalty = -1
+	health_penalty = -0.25
+
+	sex_appeal_opinion = -5
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+cramps = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	martial_penalty = -2
+	health_penalty = -0.5
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+diarrhea = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	martial_penalty = -2
+	intrigue_penalty = -2
+
+	fertility_penalty = -0.2
+	health_penalty = -1
+
+	sex_appeal_opinion = -5
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+fatigue = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	intrigue_penalty = -1
+	diplomacy_penalty = -1
+
+	health_penalty = -0.25
+
+	ai_rationality = -20
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+fever = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	stewardship_penalty = -1
+	learning_penalty = -1
+
+	fertility_penalty = -0.1
+	health_penalty = -1
+
+	ai_rationality = -10
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+headache = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	diplomacy_penalty = -1
+	stewardship_penalty = -1
+	learning_penalty = -1
+
+	health_penalty = -0.5
+
+	ai_rationality = -10
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+malaise = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	health_penalty = -0.75
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+rash = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	fertility_penalty = -0.1
+	health_penalty = -0.5
+
+	sex_appeal_opinion = -5
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+vomiting = {
+	is_health = yes
+	is_symptom = yes
+	customizer = no
+
+	combat_rating = -10 # old value: -1
+
+	diplomacy_penalty = -2
+	intrigue_penalty = -2
+
+	fertility_penalty = -0.3
+	health_penalty = -1
+
+	sex_appeal_opinion = -5
+
+	male_insult = INSULT_INVALID
+	female_insult = INSULT_INVALID
+	child_insult = INSULT_INVALID
+	male_insult_adj = INSULT_SICKLY
+	female_insult_adj = INSULT_SICKLY
+	child_insult_adj = INSULT_SICKLY
+}
+
+# Special Sickly traits for other races, based off health bonus
+# Health penalty is race bonuses + 2.5
+# Only includes Dragon, dragonborn, demigod, giant, half-giant, and djinn.
+sickly_30 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -32.5
+
+	customizer = no
+	random = no
+}
+
+sickly_27 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -29.5
+
+	customizer = no
+	random = no
+}
+
+sickly_25 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -27.5
+
+	customizer = no
+	random = no
+}
+
+sickly_22 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -24.5
+
+	customizer = no
+	random = no
+}
+
+sickly_20 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -22.5
+
+	customizer = no
+	random = no
+}
+
+sickly_19 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -21.5
+
+	customizer = no
+	random = no
+}
+
+sickly_17 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -19.5
+
+	customizer = no
+	random = no
+}
+
+sickly_15 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -17.5
+
+	customizer = no
+	random = no
+}
+
+sickly_14 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -16.5
+
+	customizer = no
+	random = no
+}
+
+sickly_12 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -14.5
+
+	customizer = no
+	random = no
+}
+
+sickly_10 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -12.5
+
+	customizer = no
+	random = no
+}
+
+sickly_9 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -11.5
+
+	customizer = no
+	random = no
+}
+
+sickly_7 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -9.5
+
+	customizer = no
+	random = no
+}
+
+sickly_5 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -7.5
+
+	customizer = no
+	random = no
+}
+
+sickly_4 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -6.5
+
+	customizer = no
+	random = no
+}
+
+sickly_2 = {
+	is_health = yes
+	is_illness = yes
+
+	potential = {
+		NOT = { age = 6 }
+	}
+
+	health = -4.5
+
+	customizer = no
+	random = no
+}
+
+fat = {
+	customizer = no
+	random = no
+
+	opposites = {
+		malnourished
+	}
+
+	combat_rating = -10
+	tribal_opinion = -5
+
+	ai_zeal = -20
+
+	male_insult = INSULT_FATPIG
+	female_insult = INSULT_SOW
+	male_insult_adj = INSULT_BLOATED
+	female_insult_adj = INSULT_BLOATED
+	male_compliment_adj = COMPL_MAGNIFICENT
+	female_compliment_adj = COMPL_MAGNIFICENT
+
+}
+
+malnourished = {
+	customizer = no
+	random = no
+
+	opposites = {
+		fat
+	}
+
+	fertility = -0.05
+	combat_rating = -10
+
+	ai_zeal = -20
+
+	male_insult = INSULT_WEAKLING
+	female_insult = INSULT_CORPSE
+	male_insult_adj = INSULT_STARVED
+	female_insult_adj = INSULT_STARVED
+	male_compliment_adj = COMPL_FRUGAL
+	female_compliment_adj = COMPL_FRUGAL
+}

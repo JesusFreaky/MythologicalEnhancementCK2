@@ -21,6 +21,16 @@ obj_create_wonder = {
 		prestige >= 500
 	}
 
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
 	success = {
 		custom_tooltip = {
 			text = create_wonder_condition_tooltip
@@ -85,6 +95,13 @@ obj_create_wonder = {
 				}
 
 			}
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_create_wonder } }
+
+			set_character_flag = mamb_create_wonder
+			character_event = { id = MAMB.3 }
 		}
 	}
 

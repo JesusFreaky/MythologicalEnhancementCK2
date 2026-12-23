@@ -38,6 +38,13 @@ obj_become_chancellor = {
 			who = liege
 			years = 5
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_chancellor } }
+
+			set_character_flag = mamb_become_chancellor
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -165,6 +172,13 @@ obj_become_marshal = {
 			who = liege
 			years = 5
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_marshal } }
+
+			set_character_flag = mamb_become_marshal
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -291,6 +305,13 @@ obj_become_treasurer = {
 			name = opinion_ambition_fulfilled
 			who = liege
 			years = 5
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_treasurer } }
+
+			set_character_flag = mamb_become_treasurer
+			character_event = { id = MAMB.2 }
 		}
 	}
 
@@ -429,6 +450,13 @@ obj_become_spymaster = {
 			who = liege
 			years = 5
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_spymaster } }
+
+			set_character_flag = mamb_become_spymaster
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -566,6 +594,13 @@ obj_become_spiritual = {
 			who = liege
 			years = 5
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_spiritual } }
+
+			set_character_flag = mamb_become_spiritual
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -678,6 +713,13 @@ obj_amass_wealth = {
 	effect = {
 		change_stewardship = 1
 		set_character_flag = amassed_wealth
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_amass_wealth } }
+
+			set_character_flag = mamb_amass_wealth
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -738,6 +780,16 @@ obj_become_paragon_of_virtue = {
 		has_impious_trait_trigger = no
 	}
 
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
 	success = {
 		piety >= 2000
 	}
@@ -789,6 +841,13 @@ obj_become_paragon_of_virtue = {
 			}
 
 			set_character_flag = achievement_become_paragon_of_virtue
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_paragon_of_virtue } }
+
+			set_character_flag = mamb_become_paragon_of_virtue
+			character_event = { id = MAMB.3 }
 		}
 	}
 
@@ -853,6 +912,16 @@ obj_become_exalted = {
 		}
 	}
 
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
 	success = {
 		prestige >= 5000
 	}
@@ -882,6 +951,13 @@ obj_become_exalted = {
 		}
 
 		set_character_flag = became_exalted
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_exalted } }
+
+			set_character_flag = mamb_become_exalted
+			character_event = { id = MAMB.3 }
+		}
 	}
 
 	abort = {
@@ -992,6 +1068,13 @@ obj_get_married = {
 
 		hidden_effect = {
 			remove_character_modifier = promised_a_marriage
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_get_married } }
+
+			set_character_flag = mamb_get_married
+			character_event = { id = MAMB.1 }
 		}
 	}
 
@@ -1119,6 +1202,13 @@ obj_marry_ruler = {
 
 	effect = {
 		prestige = 20
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_marry_ruler } }
+
+			set_character_flag = mamb_marry_ruler
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -1223,6 +1313,13 @@ obj_have_a_daughter = {
 
 	effect = {
 		piety = 10
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_have_a_daughter } }
+
+			set_character_flag = mamb_have_a_daughter
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -1332,6 +1429,13 @@ obj_have_a_son = {
 
 	effect = {
 		piety = 10
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_have_a_son } }
+
+			set_character_flag = mamb_have_a_son
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -1512,6 +1616,13 @@ obj_wants_landed_title = {
 				who = liege
 			}
 		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_wants_landed_title } }
+
+			set_character_flag = mamb_wants_landed_title
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -1641,6 +1752,13 @@ obj_become_heir = {
 
 	effect = {
 		change_intrigue = 1
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_heir } }
+
+			set_character_flag = mamb_become_heir
+			character_event = { id = MAMB.2 }
+		}
 	}
 
 	abort = {
@@ -1730,6 +1848,13 @@ obj_improve_martial = {
 		clr_character_flag = toy_army_prepare
 		clr_character_flag = toy_army
 		clr_character_flag = street_ruffians
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_improve_martial } }
+
+			set_character_flag = mamb_improve_martial
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -1805,6 +1930,13 @@ obj_improve_stewardship = {
 		clr_character_flag = the_inn
 		clr_character_flag = the_garden
 		clr_character_flag = the_survey
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_improve_stewardship } }
+
+			set_character_flag = mamb_improve_stewardship
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -1883,6 +2015,13 @@ obj_improve_learning = {
 		clr_character_flag = flying_machine
 		clr_character_flag = ancient_tome
 		clr_character_flag = hermit_visit
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_improve_learning } }
+
+			set_character_flag = mamb_improve_learning
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -1957,6 +2096,13 @@ obj_improve_diplomacy = {
 		clr_character_flag = the_feud
 		clr_character_flag = the_mirror
 		clr_character_flag = the_suicide
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_improve_diplomacy } }
+
+			set_character_flag = mamb_improve_diplomacy
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2031,6 +2177,13 @@ obj_improve_intrigue = {
 		clr_character_flag = the_necklace
 		clr_character_flag = gossip
 		clr_character_flag = old_spymaster
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_improve_intrigue } }
+
+			set_character_flag = mamb_improve_intrigue
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2100,6 +2253,13 @@ obj_lower_decadence = {
 		clr_character_flag = berber_life
 		clr_character_flag = bandit_camp
 		clr_character_flag = dromedary_hunt
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_lower_decadence } }
+
+			set_character_flag = mamb_lower_decadence
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2199,6 +2359,16 @@ obj_become_king = {
 		}
 	}
 
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
 	success = {
 		custom_tooltip = {
 			text = obj_become_king_tip
@@ -2214,6 +2384,13 @@ obj_become_king = {
 	effect = {
 		prestige = 500
 		clr_character_flag = kingdom_claimed_with_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_king } }
+
+			set_character_flag = mamb_become_king
+			character_event = { id = MAMB.3 }
+		}
 	}
 
 	abort = {
@@ -2319,6 +2496,13 @@ obj_buddhist_stop_drinking = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_stop_drinking } }
+
+			set_character_flag = mamb_buddhist_stop_drinking
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2367,6 +2551,13 @@ obj_buddhist_reject_empty_pleasures = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_reject_empty_pleasures } }
+
+			set_character_flag = mamb_buddhist_reject_empty_pleasures
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2424,6 +2615,13 @@ obj_buddhist_abstain_sexual_excess = {
 		piety = 100
 		clear_delayed_event = { id = 5064 }
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_abstain_sexual_excess } }
+
+			set_character_flag = mamb_buddhist_abstain_sexual_excess
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2481,6 +2679,13 @@ obj_buddhist_reject_cruelty = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_reject_cruelty } }
+
+			set_character_flag = mamb_buddhist_reject_cruelty
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2529,6 +2734,13 @@ obj_buddhist_temperance_food = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_temperance_food } }
+
+			set_character_flag = mamb_buddhist_temperance_food
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2577,6 +2789,13 @@ obj_buddhist_reject_greed = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_reject_greed } }
+
+			set_character_flag = mamb_buddhist_reject_greed
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2625,6 +2844,13 @@ obj_buddhist_reject_envy = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_reject_envy } }
+
+			set_character_flag = mamb_buddhist_reject_envy
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2673,6 +2899,13 @@ obj_buddhist_reject_hate = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_reject_hate } }
+
+			set_character_flag = mamb_buddhist_reject_hate
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2721,6 +2954,13 @@ obj_buddhist_reject_pride = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_reject_pride } }
+
+			set_character_flag = mamb_buddhist_reject_pride
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2777,6 +3017,13 @@ obj_buddhist_defeat_fear = {
 	effect = {
 		piety = 100
 		clr_character_flag = guru_helped_ambition
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_buddhist_defeat_fear } }
+
+			set_character_flag = mamb_buddhist_defeat_fear
+			character_event = { id = MAMB.1 }
+		}
 	}
 
 	abort = {
@@ -2826,6 +3073,16 @@ obj_become_paragon_of_enlightenment = {
 		is_incapable = no
 	}
 
+	creation_effect = {
+		hidden_effect = {
+			character_event = {
+				id = MAMB.200
+				days = 1000
+				random = 800
+			}
+		}
+	}
+
 	success = {
 		piety >= 2000
 	}
@@ -2857,6 +3114,13 @@ obj_become_paragon_of_enlightenment = {
 				who = ROOT
 				years = 100
 			}
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_become_paragon_of_enlightenment } }
+
+			set_character_flag = mamb_become_paragon_of_enlightenment
+			character_event = { id = MAMB.3 }
 		}
 	}
 

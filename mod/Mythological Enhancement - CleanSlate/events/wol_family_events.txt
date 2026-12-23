@@ -385,6 +385,19 @@ character_event = {
 			}
 		}
 	}
+
+	option = {
+		name = EVTOPTB_MFOC_WOL_3010
+		scaled_wealth = -0.05
+		event_target:target_spouse = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 5
+			}
+		}
+		prestige = 25
+	}
 }
 
 # Relations with sibling improves
@@ -556,6 +569,18 @@ character_event = {
 			}
 		}
 	}
+
+	option = {
+		name = EVTOPTB_MFOC_WOL_3022
+		prestige = 50
+		event_target:target_sibling = {
+			opinion = {
+				name = opinion_angry
+				who = ROOT
+				years = 3
+			}
+		}
+	}
 }
 
 # Relations with parent improves
@@ -682,6 +707,15 @@ character_event = {
 			}
 
 		#	log = "WoL.3032: [Root.GetTitledName] befriends parent [target_parent.GetTitledName]."
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC_WOL_3032
+		piety = 25
+		add_character_modifier = {
+			name = mfoc_family_duty
+			years = 3
 		}
 	}
 }
@@ -844,6 +878,21 @@ character_event = {
 			}
 
 		#	log = "WoL.3042: [Root.GetTitledName] befriends child [From.GetTitledName]."
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC_WOL_3042
+		add_character_modifier = {
+			name = mfoc_family_duty
+			years = 3
+		}
+		event_target:target_child = {
+			opinion = {
+				name = opinion_happy
+				who = ROOT
+				years = 3
+			}
 		}
 	}
 }
@@ -1071,6 +1120,15 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WOL_3022
+	}
+
+	option = {
+		name = EVTOPTB_MFOC_WOL_3050
+		scaled_wealth = -0.05
+		add_character_modifier = {
+			name = mfoc_family_unity
+			years = 2
+		}
 	}
 }
 
@@ -1630,5 +1688,11 @@ character_event = {
 				}
 			}
 		}
+	}
+
+	option = {
+		name = EVTOPTB_MFOC_WOL_3060
+		event_target:target_first = { change_martial = 1 }
+		prestige = 25
 	}
 }

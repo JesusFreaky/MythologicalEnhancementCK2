@@ -37,12 +37,18 @@ obj_create_treasury = {
 	}
 
 	effect = {
-		change_stewardship = 1
 		set_character_flag = created_treasury
 
 		add_character_modifier = {
 			name = impressive_treasury
 			years = 5
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_create_treasury } }
+
+			set_character_flag = mamb_create_treasury
+			character_event = { id = MAMB.2 }
 		}
 	}
 
@@ -86,6 +92,13 @@ obj_make_friends = {
 		add_character_modifier = {
 			name = popular_modifier
 			years = 5
+		}
+
+		if = {
+			limit = { NOT = { has_character_flag = mamb_make_friends } }
+
+			set_character_flag = mamb_make_friends
+			character_event = { id = MAMB.1 }
 		}
 	}
 

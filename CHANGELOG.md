@@ -1,6 +1,16 @@
 # Changelog
 
-## Em develop
+## Identidade visual, traços, ambições e Personal Focus (23/12/2026)
+
+- Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.
+- Loading screens: 21 telas novas com as raças e lendas do mod (Davakonus, Vlad, Vilkas, Arthur, os liches do Mali, os gigantes, Odin, Merlin, a Corte Carmesim, Gilgamesh, Zeus e outras), no lugar das do CK2 original. Arte gerada por IA. Não testado no jogo.
+- Ruler Designer: 90 traços saem da criação de personagem (guerreiros de guerra santa, líderes das ordens de cavalaria e das lojas, traços ganhos por evento, título ou nascimento, Kinslayer, Sympathy, Necromancer, Incapable e três repetidos). Eles continuam no jogo, e quem já tem não perde. Não testado no jogo.
+- Ordem dos traços por grupos, no lugar da alfabética: raças, congênitos, personalidades, educação, magia, estilos de vida, combate, liderança, cavalaria, religião, nascimento e família, saúde, cicatrizes, coroação, zodíaco e infância. Dentro de cada grupo, os níveis vão do melhor para o pior. **Saves de versões anteriores não funcionam mais: comece uma campanha nova.** Não testado no jogo.
+- Textos: Adventurer, Augustus, Born in the Purple, Flametender, Renowned Physician, Saoshyant, Saoshyant Descendant, Sea King, Sea Queen, Self-Crowned, Shieldmaiden, Son of Solomon e Varangian agora explicam como se ganha cada um.
+- Ambições em três níveis (Light, Medium e Great), com recompensa proporcional e um evento de conclusão com escolha. 19 novas: duelo, banquete, comando, rivais, relíquia, três guerras, sociedade, ducado, casamento real, rival derrotado, coroa imperial, três coroas, uma para cada raça e lenda (dragão, vampiro, lobisomem, lich, Pendragon), Arcane Master e uma só para quem já é Arcane Master.
+- Personal Focus: ação nova em seis focos (Hold Court, Send a Caravan, Family Gathering, Track a Beast, Seek a Vision e Build a Network) e 52 eventos anuais novos em Rulership, Business, Family, Hunting, Theology, Intrigue e Seduction. Os eventos antigos de Family e do cachorro de caça ganham uma segunda escolha, e os dois eventos de roseira e centauro saem do sorteio de Seduction.
+- Decisão nova "How to Earn Special Traits": abre um guia só com os traços especiais que o seu personagem, a sua família ou a sua corte ainda podem ganhar, e explica quem pode e como. É grátis e não muda nada na partida.
+- Ícones de traços: arte nova e própria para os 392 traços com ícone que o Mythos e nós adicionamos (raças, magia, fé, nascença, cavalaria e os níveis de pureza, fome, controle, tamanho e idade do vampiro), no lugar dos antigos. Money Lender, Jewish Heritage, o padre Voodoo, Sickly 19 e Purity 5.1 não tinham ícone ligado e agora têm. Arte gerada por IA. Não testado no jogo.
 
 ## Arthur duque, Vilkas e os lobisomens, tecnologia e rework das tropas (22/12/2026, noite)
 

@@ -1,0 +1,559 @@
+namespace = TRAITGUIDE
+# Mythological Enhancement: guia de como ganhar os tracos especiais. So informa, nao muda nada no jogo
+# 1 menu, so com os tracos que servem para o personagem | 10-27 uma pagina por traco
+
+character_event = {
+	id = TRAITGUIDE.1
+	title = EVTNAME_TRAITGUIDE.1
+	desc = EVTDESC_TRAITGUIDE.1
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_son_of_solomon
+		trigger = {
+			NOT = { trait = son_of_solomon }
+			religion_group = muslim
+			higher_tier_than = DUKE
+			NOT = { is_title_active = d_solomon_legion }
+		}
+		character_event = { id = TRAITGUIDE.10 }
+	}
+
+	option = {
+		name = trait_guide_flametender
+		trigger = {
+			NOT = { trait = flametender }
+			OR = {
+				religion = draconic_pagan
+				religion = draconic_pagan_reformed
+			}
+		}
+		character_event = { id = TRAITGUIDE.11 }
+	}
+
+	option = {
+		name = trait_guide_saoshyant
+		trigger = {
+			NOT = { trait = saoshyant }
+			religion_group = zoroastrian_group
+			NOT = { religion = manichaean }
+			NOT = { has_global_flag = saoshyant_appears }
+		}
+		character_event = { id = TRAITGUIDE.12 }
+	}
+
+	option = {
+		name = trait_guide_saoshyant_descendant
+		trigger = {
+			OR = {
+				trait = saoshyant
+				trait = saoshyant_descendant
+			}
+		}
+		character_event = { id = TRAITGUIDE.13 }
+	}
+
+	option = {
+		name = trait_guide_augustus
+		trigger = {
+			NOT = { trait = augustus }
+			OR = {
+				has_landed_title = e_roman_empire
+				AND = {
+					has_landed_title = e_byzantium
+					is_feudal = yes
+					OR = {
+						religion_group = christian
+						religion_openly_hellenic_or_reformed_trigger = yes
+					}
+				}
+			}
+		}
+		character_event = { id = TRAITGUIDE.14 }
+	}
+
+	option = {
+		name = trait_guide_born_in_the_purple
+		trigger = {
+			OR = {
+				has_landed_title = e_byzantium
+				has_landed_title = e_roman_empire
+			}
+		}
+		character_event = { id = TRAITGUIDE.15 }
+	}
+
+	option = {
+		name = trait_guide_crowned_by_myself
+		trigger = {
+			has_dlc = "Holy Fury"
+			religion = catholic
+			higher_real_tier_than = KING
+			NOR = {
+				trait = crowned_by_priest
+				trait = crowned_by_bishop
+				trait = crowned_by_pope
+				trait = crowned_by_myself
+				trait = crowned_by_priest_rd
+				trait = crowned_by_bishop_rd
+				trait = crowned_by_pope_rd
+			}
+		}
+		character_event = { id = TRAITGUIDE.16 }
+	}
+
+	option = {
+		name = trait_guide_adventurer
+		trigger = {
+			has_dlc = "Horse Lords"
+			OR = {
+				is_nomadic = yes
+				has_character_modifier = mercenary_traditions
+				any_owned_bloodline = {
+					has_bloodline_flag = bloodline_mercenary_traditions
+					bloodline_is_active_for = PREV
+				}
+			}
+		}
+		character_event = { id = TRAITGUIDE.17 }
+	}
+
+	option = {
+		name = trait_guide_physician
+		trigger = {
+			has_dlc = "Reapers"
+			NOT = { trait = physician }
+			is_nomadic = no
+			is_tribal = no
+		}
+		character_event = { id = TRAITGUIDE.18 }
+	}
+
+	option = {
+		name = trait_guide_varangian_guard
+		trigger = {
+			OR = {
+				has_landed_title = e_byzantium
+				has_landed_title = e_roman_empire
+			}
+		}
+		character_event = { id = TRAITGUIDE.19 }
+	}
+
+	option = {
+		name = trait_guide_varangian_norse
+		trigger = {
+			culture_group = north_germanic
+		}
+		character_event = { id = TRAITGUIDE.20 }
+	}
+
+	option = {
+		name = trait_guide_shieldmaiden
+		trigger = {
+			OR = {
+				religion_openly_norse_or_reformed_trigger = yes
+				is_member_of_any_warrior_lodge_trigger = yes
+			}
+		}
+		character_event = { id = TRAITGUIDE.21 }
+	}
+
+	option = {
+		name = trait_guide_sea_king
+		trigger = {
+			is_female = no
+			NOT = { trait = sea_king }
+			OR = {
+				religion_is_adventuring_and_seafaring_trigger = yes
+				any_owned_bloodline = {
+					has_bloodline_flag = bloodline_viking
+					bloodline_is_active_for = PREV
+				}
+			}
+		}
+		character_event = { id = TRAITGUIDE.22 }
+	}
+
+	option = {
+		name = trait_guide_sea_queen
+		trigger = {
+			is_female = yes
+			NOT = { trait = sea_queen }
+			OR = {
+				religion_is_adventuring_and_seafaring_trigger = yes
+				any_owned_bloodline = {
+					has_bloodline_flag = bloodline_viking
+					bloodline_is_active_for = PREV
+				}
+			}
+		}
+		character_event = { id = TRAITGUIDE.23 }
+	}
+
+	option = {
+		name = trait_guide_necromancer
+		trigger = {
+			NOT = { trait = necromancer }
+			is_undead = no
+			OR = {
+				trait = summoner
+				trait = enchanter
+				trait = herbalist
+				trait = evoker
+				trait = alchemist
+			}
+		}
+		character_event = { id = TRAITGUIDE.24 }
+	}
+
+	option = {
+		name = trait_guide_holy_warrior
+		trigger = {
+			has_crusade_trait_trigger = no
+			NOR = {
+				religion_group = indian_group
+				religion = taoist
+			}
+		}
+		character_event = { id = TRAITGUIDE.25 }
+	}
+
+	option = {
+		name = trait_guide_lodge_leader
+		trigger = {
+			has_dlc = "Holy Fury"
+			OR = {
+				is_member_of_any_warrior_lodge_trigger = yes
+				religion_group = pagan_group
+			}
+			NAND = {
+				is_member_of_any_warrior_lodge_trigger = yes
+				has_current_warrior_lodge_leader_trait_trigger = yes
+			}
+		}
+		character_event = { id = TRAITGUIDE.26 }
+	}
+
+	option = {
+		name = trait_guide_chivalry_leader
+		trigger = {
+			OR = {
+				is_holyorder_societies_trigger = yes
+				is_fighter_societies_trigger = yes
+			}
+		}
+		character_event = { id = TRAITGUIDE.27 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.10
+	title = trait_guide_son_of_solomon
+	desc = EVTDESC_TRAITGUIDE.10
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.11
+	title = trait_guide_flametender
+	desc = EVTDESC_TRAITGUIDE.11
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.12
+	title = trait_guide_saoshyant
+	desc = EVTDESC_TRAITGUIDE.12
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.13
+	title = trait_guide_saoshyant_descendant
+	desc = EVTDESC_TRAITGUIDE.13
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.14
+	title = trait_guide_augustus
+	desc = EVTDESC_TRAITGUIDE.14
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.15
+	title = trait_guide_born_in_the_purple
+	desc = EVTDESC_TRAITGUIDE.15
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.16
+	title = trait_guide_crowned_by_myself
+	desc = EVTDESC_TRAITGUIDE.16
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.17
+	title = trait_guide_adventurer
+	desc = EVTDESC_TRAITGUIDE.17
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.18
+	title = trait_guide_physician
+	desc = EVTDESC_TRAITGUIDE.18
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.19
+	title = trait_guide_varangian_guard
+	desc = EVTDESC_TRAITGUIDE.19
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.20
+	title = trait_guide_varangian_norse
+	desc = EVTDESC_TRAITGUIDE.20
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.21
+	title = trait_guide_shieldmaiden
+	desc = EVTDESC_TRAITGUIDE.21
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.22
+	title = trait_guide_sea_king
+	desc = EVTDESC_TRAITGUIDE.22
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.23
+	title = trait_guide_sea_queen
+	desc = EVTDESC_TRAITGUIDE.23
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.24
+	title = trait_guide_necromancer
+	desc = EVTDESC_TRAITGUIDE.24
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.25
+	title = trait_guide_holy_warrior
+	desc = EVTDESC_TRAITGUIDE.25
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.26
+	title = trait_guide_lodge_leader
+	desc = EVTDESC_TRAITGUIDE.26
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}
+
+character_event = {
+	id = TRAITGUIDE.27
+	title = trait_guide_chivalry_leader
+	desc = EVTDESC_TRAITGUIDE.27
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = trait_guide_back
+		character_event = { id = TRAITGUIDE.1 }
+	}
+
+	option = { name = trait_guide_close }
+}

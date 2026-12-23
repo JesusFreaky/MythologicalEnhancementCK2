@@ -1,0 +1,1982 @@
+# Religião: ramos, peregrinações, guerra santa e simpatias
+# A ordem daqui é a ordem dos ícones no jogo. Mudar a ordem quebra saves antigos.
+
+ashari = {
+	religious = yes # Lost immediately on religion change
+	customizer = no
+	random = no
+
+	opposites = {
+		mutazilite
+	}
+
+	monthly_character_piety = 1
+	opposite_opinion = -30
+
+}
+
+bad_priest_aztec = {
+	religious = yes
+	customizer = no
+	random = no
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+		}
+	}
+
+	monthly_character_piety = -1
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_CORRUPT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_christian = {
+	religious = yes
+	customizer = no
+	random = no
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+		}
+	}
+
+	monthly_character_piety = -1
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_CORRUPT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_muslim = {
+	religious = yes
+	customizer = no
+	random = no
+
+	potential = {
+		controls_religion = yes
+		religion_group = muslim
+	}
+
+	monthly_character_piety = -1
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_CORRUPT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_norse = {
+	religious = yes
+	customizer = no
+	random = no
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+
+			trigger_if = {
+				limit = { controls_religion = yes }
+				religion = norse_pagan_reformed
+			}
+		}
+	}
+
+	monthly_character_piety = -1
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_CORRUPT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_tengri = {
+	religious = yes
+	customizer = no
+	random = no
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+		}
+	}
+
+	monthly_character_piety = -1
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_CORRUPT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_zoroastrian = {
+	religious = yes
+	customizer = no
+	random = no
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+		}
+	}
+
+	monthly_character_piety = -1
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_CORRUPT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+baptized_by_bishop = {
+	religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		baptized_by_patriarch
+		baptized_by_pope
+		baptized_by_satan
+	}
+
+	monthly_character_piety = 0.05
+	church_opinion = 5
+}
+
+baptized_by_patriarch = { # Same as Pope, only used to prevent localization from breaking upon death.
+	religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		baptized_by_pope
+		baptized_by_bishop
+		baptized_by_satan
+	}
+
+	monthly_character_prestige = 0.05
+	monthly_character_piety = 0.1
+	christian_opinion = 5
+}
+
+baptized_by_pope = {
+	religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		baptized_by_patriarch
+		baptized_by_bishop
+		baptized_by_satan
+	}
+
+	monthly_character_prestige = 0.05
+	monthly_character_piety = 0.1
+	christian_opinion = 5
+}
+
+baptized_by_satan = { # Increases society influence output.
+	customizer = no
+	random = no
+
+	opposites = {
+		baptized_by_patriarch
+		baptized_by_bishop
+		baptized_by_pope
+	}
+
+	is_visible = {
+		OR = {
+			character = FROM
+			society_member_of = the_satanists
+		}
+	}
+
+	same_opinion = 15
+
+	ai_zeal = -50
+}
+
+beatified = {
+	religious = yes
+	customizer = no
+	random = no
+
+	church_opinion = 25
+}
+
+blessed_ancestor = {
+	religious = yes
+	customizer = no
+	random = no
+
+	pagan_group_opinion = 50
+}
+
+bloodthirsty_gods_1 = {
+	religious = yes
+	customizer = yes
+	random = no
+	opposites = { bloodthirsty_gods_2 bloodthirsty_gods_3 }
+	potential = { religion_has_ritual_sacrifice_trigger = yes }
+	monthly_character_piety = 0.1
+	castle_opinion = -5
+	town_opinion = -5
+	tribal_opinion = 5
+	church_opinion = 5
+	same_opinion = 5
+	opposite_opinion = 5
+	ai_rationality = -15
+	ai_zeal = 30
+	ruler_designer_cost = 0
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	child_insult_adj = INSULT_NASTY
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+	child_compliment_adj = COMPL_GOOD
+}
+
+bloodthirsty_gods_2 = { # 50 burned_hearts_points
+	religious = yes
+	customizer = yes
+	random = no
+
+	opposites = {
+		bloodthirsty_gods_1
+		bloodthirsty_gods_3
+	}
+
+	potential = {
+		religion_has_ritual_sacrifice_trigger = yes
+	}
+
+	monthly_character_piety = 0.2
+
+	castle_opinion = -10
+	town_opinion = -10
+	tribal_opinion = 10
+	church_opinion = 10
+
+	same_opinion = 5
+	opposite_opinion = 10
+
+	ai_rationality = -30
+	ai_zeal = 70
+
+	ruler_designer_cost = 20
+
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	child_insult_adj = INSULT_NASTY
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+	child_compliment_adj = COMPL_GOOD
+}
+
+bloodthirsty_gods_3 = { # 100 burned_hearts_points
+	religious = yes
+	customizer = yes
+	random = no
+
+	opposites = {
+		bloodthirsty_gods_2
+		bloodthirsty_gods_1
+	}
+
+	potential = {
+		religion_has_ritual_sacrifice_trigger = yes
+	}
+
+	monthly_character_piety = 0.3
+
+	castle_opinion = -15
+	town_opinion = -15
+	tribal_opinion = 15
+	church_opinion = 15
+
+	same_opinion = 5
+	opposite_opinion = 15
+
+	ai_rationality = -75
+	ai_zeal = 100
+
+	ruler_designer_cost = 40
+
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	child_insult_adj = INSULT_NASTY
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+	child_compliment_adj = COMPL_GOOD
+}
+
+faqih = { # Muslim who is schooled in Islamic jurisprudence
+	religious = yes
+
+	opposites = {
+		scholar
+	}
+
+	potential = {
+		religion_group = muslim
+	}
+
+	learning = 3
+
+	muslim_opinion = 5
+
+	male_compliment = COMPL_FAQIH
+	female_compliment = COMPL_FAQIH
+	male_compliment_adj = COMPL_WISE
+	female_compliment_adj = COMPL_WISE
+}
+
+hafiz = { # Muslim who has completely memorized the Qur'an
+	religious = yes
+
+	potential = {
+		religion_group = muslim
+	}
+
+	muslim_opinion = 5
+
+	male_compliment = COMPL_HAFIZ
+	female_compliment = COMPL_HAFIZ
+}
+
+heresiarch = {
+	rebel_inherited = yes
+	religious = yes
+	customizer = no
+
+	combat_rating = 3 # new value!
+
+	infidel_opinion = -15
+	same_religion_opinion = 25
+
+	male_insult = INSULT_HERESIARCH
+	female_insult = INSULT_HERESIARCH
+	child_insult = INSULT_PEABRAIN
+}
+
+mutazilite = {
+	religious = yes # Lost immediately on religion change
+	customizer = no
+	random = no
+
+	opposites = {
+		ashari
+	}
+
+	learning = 5
+
+	opposite_opinion = -30
+}
+
+saint = {
+	religious = yes
+	customizer = no
+	random = no
+
+	church_opinion = 100
+}
+
+saoshyant = {
+	customizer = no
+	religious = yes
+
+
+	combat_rating = 20 # old value: 5
+
+	zoroastrian_opinion = 10
+
+	male_compliment = COMPL_SAOSHYANT
+	female_compliment = COMPL_SAOSHYANT
+}
+
+# Ascetics
+aryika = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = yes
+		religion = jain
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+
+	female_compliment = COMPL_NUN
+}
+
+bhikkhu = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = no
+		religion = buddhist
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+
+	male_compliment = COMPL_MONK
+}
+
+bhikkhuni = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = yes
+		religion = buddhist
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+
+	female_compliment = COMPL_NUN
+}
+
+monk = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = no
+	}
+
+	monthly_character_piety = 0.5
+	same_religion_opinion = 5
+
+	male_compliment = COMPL_MONK
+}
+
+muni = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = no
+		religion = jain
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+
+	male_compliment = COMPL_MONK
+}
+
+nun = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = yes
+	}
+
+	monthly_character_piety = 0.5
+	same_religion_opinion = 5
+
+	female_compliment = COMPL_NUN
+}
+
+sanyasi = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = no
+		religion = hindu
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+
+	male_compliment = COMPL_MONK
+}
+
+sanyasini = {
+	religious = yes # Lost immediately on religion change
+	cannot_marry = yes
+	cannot_inherit = yes
+	customizer = no
+	random = no
+
+	potential = {
+		is_ruler = no
+		is_female = yes
+		religion = hindu
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+
+	female_compliment = COMPL_NUN
+}
+
+# Pagan Branches
+pagan_branch_1 = {
+	religious = yes
+	random = no
+
+	opposites = {
+		pagan_branch_2
+		pagan_branch_3
+		pagan_branch_4
+	}
+
+	potential = { religion_has_no_leader_trigger = yes }
+
+	religious_branch = pagan_reformation
+
+	christian_opinion = 10
+	muslim_opinion = 10
+	indian_group_opinion = 10
+	jewish_group_opinion = 10
+	zoroastrian_group_opinion = 10
+	same_opinion_if_same_religion = 5
+	opposite_opinion = -5
+
+	ai_zeal = -30
+
+	ruler_designer_cost = 0
+}
+
+pagan_branch_2 = {
+	religious = yes
+	random = no
+
+	opposites = {
+		pagan_branch_1
+		pagan_branch_3
+		pagan_branch_4
+	}
+
+	potential = { religion_has_no_leader_trigger = yes }
+
+	religious_branch = pagan_reformation
+
+	monthly_character_piety = 0.25
+
+	church_opinion = 10
+	opposite_opinion = -5
+
+	ai_zeal = 30
+
+	ruler_designer_cost = 0
+}
+
+pagan_branch_3 = {
+	religious = yes
+	random = no
+
+	opposites = {
+		pagan_branch_2
+		pagan_branch_1
+		pagan_branch_4
+	}
+
+	potential = { religion_has_no_leader_trigger = yes }
+
+	religious_branch = pagan_reformation
+
+	monthly_character_prestige = 0.3
+	combat_rating = 10
+	opposite_opinion = -5
+
+	ai_ambition = 20
+
+	ruler_designer_cost = 0
+}
+
+pagan_branch_4 = {
+	religious = yes
+	random = no
+
+	opposites = {
+		pagan_branch_2
+		pagan_branch_3
+		pagan_branch_1
+	}
+
+	potential = { religion_has_no_leader_trigger = yes }
+
+	religious_branch = pagan_reformation
+
+	fertility = 0.1
+	dynasty_opinion = 10
+	opposite_opinion = -5
+
+	ai_honor = 10
+
+	ruler_designer_cost = 0
+}
+
+# Hindu Branches
+shaivist_hindu = {
+	religious = yes
+	random = no
+
+	opposites = {
+		vaishnavist_hindu
+		shaktist_hindu
+		smartist_hindu
+	}
+
+	potential = { religion = hindu }
+
+	religious_branch = hindu
+
+	monthly_character_prestige = 0.5
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+shaktist_hindu = {
+	religious = yes
+	random = no
+
+	opposites = {
+		vaishnavist_hindu
+		shaivist_hindu
+		smartist_hindu
+	}
+
+	potential = { religion = hindu }
+
+	religious_branch = hindu
+
+	fertility = 0.2
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+smartist_hindu = {
+	religious = yes
+	random = no
+
+	opposites = {
+		vaishnavist_hindu
+		shaktist_hindu
+		shaivist_hindu
+	}
+
+	potential = { religion = hindu }
+
+	religious_branch = hindu
+
+	monthly_character_piety = 0.5
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+vaishnavist_hindu = {
+	religious = yes
+	random = no
+
+	opposites = {
+		shaivist_hindu
+		shaktist_hindu
+		smartist_hindu
+	}
+
+	potential = { religion = hindu }
+
+	religious_branch = hindu
+
+	vassal_opinion = 5
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+# Buddhist Branches
+mahayana_buddhist = {
+	religious = yes
+	random = no
+
+	opposites = {
+		vajrayana_buddhist
+		theravada_buddhist
+	}
+
+	potential = { religion = buddhist }
+
+	religious_branch = buddhist
+
+	vassal_opinion = 5
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+theravada_buddhist = {
+	religious = yes
+	random = no
+
+	opposites = {
+		vajrayana_buddhist
+		mahayana_buddhist
+	}
+
+	potential = { religion = buddhist }
+
+	religious_branch = buddhist
+
+	learning = 1
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+vajrayana_buddhist = {
+	religious = yes
+	random = no
+
+	opposites = {
+		mahayana_buddhist
+		theravada_buddhist
+	}
+
+	potential = { religion = buddhist }
+
+	religious_branch = buddhist
+
+	health = 1
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+# Jain Branches
+digambara_jain = {
+	religious = yes
+	random = no
+
+	opposites = {
+		svetambara_jain
+	}
+
+	potential = { religion = jain }
+
+	religious_branch = jain
+
+	health = 1
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+svetambara_jain = {
+	religious = yes
+	random = no
+
+	opposites = {
+		digambara_jain
+	}
+
+	potential = { religion = jain }
+
+	religious_branch = jain
+
+	vassal_opinion = 5
+	opposite_opinion = -5
+
+	ruler_designer_cost = 0
+}
+
+# Hindu Caste System
+brahmin = {
+	# religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		kshatriya
+		vaishya
+	}
+
+	potential = {
+		has_dharmic_religion_trigger = yes
+	}
+
+	caste_tier = 3
+
+	monthly_character_piety = 0.1
+}
+
+kshatriya = {
+	# religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		brahmin
+		vaishya
+	}
+
+	potential = {
+		has_dharmic_religion_trigger = yes
+	}
+
+	caste_tier = 2
+
+	monthly_character_prestige = 0.1
+}
+
+vaishya = {
+	# religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		brahmin
+		kshatriya
+	}
+
+	potential = {
+		has_dharmic_religion_trigger = yes
+	}
+
+	caste_tier = 1
+
+	monthly_character_wealth = 0.03
+}
+
+# Bad Priest traits
+bad_priest_draconic = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+			controls_religion = draconic_pagan_reformed
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_voodoo = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_druidic = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+			controls_religion = druidic_reformed
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_kemetic = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+			controls_religion = atenist
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_jotnar = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+			controls_religion = jotnar_reformed
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_hellenic = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+			controls_religion = hellenic_pagan
+			controls_religion = hellenic_pagan_reformed
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+bad_priest_satanist = {
+
+	religious = yes
+
+	potential = {
+		OR = {
+			is_theocracy = yes
+			is_ruler = no
+			controls_religion = satanist
+		}
+	}
+
+	church_opinion = -10
+	same_opinion_if_same_religion = 25
+
+	monthly_character_piety = -1
+
+	customizer = no
+	random = no
+
+	male_insult = INSULT_SCARECROW
+	female_insult = INSULT_SCARECROW
+	child_insult = INSULT_SCARECROW
+	male_insult_adj = INSULT_DECADENT
+	female_insult_adj = INSULT_CORRUPT
+	child_insult_adj = INSULT_CRUMMY
+}
+
+flametender = {
+	customizer = no
+	potential = {
+		OR = {
+			religion = draconic_pagan
+			religion = draconic_pagan_reformed
+		}
+	}
+
+	same_religion_opinion = 5
+	monthly_character_piety = 0.1
+	stewardship = 1
+
+	male_compliment = COMPL_PILGRIM
+	female_compliment = COMPL_PILGRIM
+}
+
+son_of_solomon = {
+	customizer = no
+	diplomacy = 1
+	martial = 1
+	monthly_character_prestige = 0.5
+	monthly_character_piety = 0.5
+}
+
+hajjaj = { # Muslim who has completed the Hajj
+	potential = {
+		religion_group = muslim
+	}
+
+	monthly_character_piety = 0.1
+	muslim_opinion = 5
+
+	male_compliment = COMPL_HAJJAJ
+	female_compliment = COMPL_HAJJAJ
+}
+
+indian_pilgrim = { # Dharmic who has completed a Pilgrimage
+	potential = {
+		religion_group = indian_group
+	}
+
+	monthly_character_piety = 0.1
+	same_religion_opinion = 5
+
+	male_compliment = COMPL_PILGRIM
+	female_compliment = COMPL_PILGRIM
+}
+
+kow_tow_travels = {
+	pilgrimage = yes
+	customizer = no
+	random = no
+
+	monthly_character_wealth = -0.2
+	health = -0.5
+}
+
+kow_tow_completed_tier_1 = {
+	customizer = no
+	random = no
+
+	monthly_character_prestige = -0.1
+	monthly_grace = 1
+}
+
+kow_tow_completed_tier_2 = {
+	customizer = no
+	random = no
+
+	monthly_character_prestige = -0.1
+	monthly_grace = 2
+}
+
+kow_tow_completed_tier_3 = {
+	customizer = no
+	random = no
+
+	monthly_character_prestige = -0.1
+	monthly_grace = 4
+}
+
+on_hajj = { # Muslim performing hajj.
+	cached = yes # Keep a cache of all trait holders, to use with the corresponding event trigger
+	pilgrimage = yes # Will need a regent, but can still be guardian to children
+	customizer = no
+
+	potential = {
+		religion_group = muslim
+		NOT = { trait = hajjaj }
+	}
+
+	monthly_character_piety = 0.2
+	muslim_opinion = 10
+}
+
+on_indian_pilgrimage = { # Dharmic pilgrim while doing pilgrimage
+	cached = yes # Keep a cache of all trait holders, to use with the corresponding event trigger
+	pilgrimage = yes # Will need a regent, but can still be guardian to children
+	customizer = no
+
+	potential = {
+		religion_group = indian_group
+		NOT = { trait = pilgrim }
+	}
+
+	monthly_character_piety = 0.2
+	same_religion_opinion = 5
+}
+
+on_pilgrimage = { # Christian pilgrim while doing pilgrimage
+	cached = yes # Keep a cache of all trait holders, to use with the corresponding event trigger
+	pilgrimage = yes # Will need a regent, but can still be guardian to children
+	customizer = no
+
+	potential = {
+		religion_group = christian
+		NOT = { trait = pilgrim }
+	}
+
+	monthly_character_piety = 0.3
+	same_religion_opinion = 5
+}
+
+pilgrim = { # Christian who has completed a Pilgrimage
+	potential = {
+		religion_group = christian
+	}
+
+	monthly_character_piety = 0.1
+	same_religion_opinion = 5
+
+	male_compliment = COMPL_PILGRIM
+	female_compliment = COMPL_PILGRIM
+}
+
+travelling = {
+	pilgrimage = yes # Will need a regent, but can still be guardian to children.
+	customizer = no
+}
+
+ares_own = {
+	customizer = no
+	religious = yes
+	opposites = { crusader_king crusader_queen mujahid valhalla_bound crusader eagle_knight sun_warrior ukkos_hammer nyames_shield peruns_chosen hound_of_dievas skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+crusader = { # Hard Coded: Do not remove
+	religious = yes
+	customizer = no
+
+	opposites = {
+		crusader_king
+		crusader_queen
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		kailash_guardian
+	claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+
+	martial = 2
+	combat_rating = 10 # old value: 1
+
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+crusader_king = {
+	religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		crusader
+		crusader_queen
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		kailash_guardian
+	claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+
+	command_modifier = {
+		religious_enemy = 0.3
+	}
+
+	martial = 3
+	global_levy_size = 0.2
+	combat_rating = 15
+
+	same_religion_opinion = 35
+
+	ai_zeal = 20
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+crusader_queen = {
+	religious = yes
+	customizer = no
+	random = no
+
+	opposites = {
+		crusader
+		crusader_king
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		kailash_guardian
+	claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+
+	command_modifier = {
+		religious_enemy = 0.3
+	}
+
+	martial = 3
+	global_levy_size = 0.2
+	combat_rating = 15
+
+	same_religion_opinion = 35
+
+	ai_zeal = 20
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+eagle_knight = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen sun_warrior ukkos_hammer nyames_shield peruns_chosen hound_of_dievas ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+gondi_shahansha = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior ukkos_hammer nyames_shield peruns_chosen hound_of_dievas ares_own skylord kanai kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+hound_of_dievas = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior ukkos_hammer nyames_shield peruns_chosen ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+kailash_guardian = {
+	religious = yes
+	customizer = no
+
+	opposites = {
+		crusader
+		crusader_king
+		crusader_queen
+		mujahid
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		valhalla_bound
+	hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+
+	martial = 2
+	combat_rating = 10
+
+	pagan_group_opinion = 5
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+	male_compliment = COMPL_KAILASH_GUARDIAN
+	female_compliment = COMPL_KAILASH_GUARDIAN
+}
+
+kanai = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior ukkos_hammer nyames_shield peruns_chosen hound_of_dievas ares_own skylord gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+mujahid = { # Muslim equivalent of Crusader (Hard Coded: Do not remove!)
+	religious = yes
+	customizer = no
+
+	opposites = {
+		crusader
+		crusader_king
+		crusader_queen
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		kailash_guardian
+	claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+
+	martial = 2
+	combat_rating = 10 # old value: 1
+
+	muslim_opinion = 5
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_MUJAHID
+	female_compliment = COMPL_MUJAHID
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+nyames_shield = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior ukkos_hammer peruns_chosen hound_of_dievas ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+peruns_chosen = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior ukkos_hammer nyames_shield hound_of_dievas ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+sun_warrior = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight ukkos_hammer nyames_shield peruns_chosen hound_of_dievas ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+skylord = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior ukkos_hammer nyames_shield peruns_chosen hound_of_dievas ares_own kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+ukkos_hammer = {
+	customizer = no
+	religious = yes
+	opposites = { mujahid valhalla_bound crusader crusader_king crusader_queen eagle_knight sun_warrior nyames_shield peruns_chosen hound_of_dievas ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+}
+
+valhalla_bound = {
+	customizer = no
+	religious = yes
+	opposites = { crusader crusader_king crusader_queen mujahid eagle_knight sun_warrior ukkos_hammer nyames_shield peruns_chosen hound_of_dievas ares_own skylord kanai gondi_shahansha kailash_guardian claw_of_fafnir hell_knight spear_of_lugh lion_of_menhit surtrs_fire }
+	martial = 2
+	combat_rating = 10
+	pagan_group_opinion = 5
+	same_opinion_if_same_religion = 15
+	ai_zeal = 10
+	male_insult = INSULT_FANATIC
+	female_insult = INSULT_FANATIC
+	male_insult_adj = INSULT_NARROWMINDED
+	female_insult_adj = INSULT_NARROWMINDED
+	male_compliment_adj = COMPL_RIGHTEOUS
+	female_compliment_adj = COMPL_RIGHTEOUS
+	male_compliment = COMPL_VALHALLA_BOUND_MALE
+	female_compliment = COMPL_VALHALLA_BOUND_FEMALE
+}
+
+# Draconic Pagan
+claw_of_fafnir = {
+	customizer = no
+	opposites = {
+		crusader
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		hell_knight
+		spear_of_lugh
+		lion_of_menhit
+		surtrs_fire
+		kailash_guardian
+	}
+
+	martial = 2
+	combat_rating = 10
+
+	pagan_group_opinion = 5
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+}
+
+# Satanist
+hell_knight = {
+	customizer = no
+	opposites = {
+		crusader
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		claw_of_fafnir
+		spear_of_lugh
+		lion_of_menhit
+		surtrs_fire
+		kailash_guardian
+	}
+
+	martial = 2
+	combat_rating = 10
+
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+}
+
+# Druidic
+spear_of_lugh = {
+	customizer = no
+	opposites = {
+		crusader
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		claw_of_fafnir
+		hell_knight
+		lion_of_menhit
+		surtrs_fire
+		kailash_guardian
+	}
+
+	martial = 2
+	combat_rating = 10
+
+	pagan_group_opinion = 5
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+}
+
+lion_of_menhit = {
+	customizer = no
+	opposites = {
+		crusader
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		claw_of_fafnir
+		hell_knight
+		spear_of_lugh
+		surtrs_fire
+		kailash_guardian
+	}
+
+	martial = 2
+	combat_rating = 10
+
+	pagan_group_opinion = 5
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+}
+
+surtrs_fire = {
+	customizer = no
+	opposites = {
+		crusader
+		mujahid
+		valhalla_bound
+		eagle_knight
+		sun_warrior
+		ukkos_hammer
+		nyames_shield
+		peruns_chosen
+		hound_of_dievas
+		ares_own
+		skylord
+		kanai
+		gondi_shahansha
+		claw_of_fafnir
+		hell_knight
+		spear_of_lugh
+		kailash_guardian
+	}
+
+	martial = 2
+	combat_rating = 10
+
+	church_opinion = 15
+	same_opinion_if_same_religion = 15
+
+	ai_zeal = 10
+
+	male_compliment = COMPL_CRUSADER
+	female_compliment = COMPL_CRUSADER
+}
+
+sympathy_christendom = {
+	customizer = no
+
+	random = no
+
+	opposites = {
+		zealous
+	}
+
+	potential = {
+		NOT = { religion_group = christian }
+	}
+
+	tolerates_christian = yes		# Tolerates and is tolerated by Christians
+
+	same_opinion_if_same_religion = 5
+
+	male_insult = INSULT_LOVER_OF_HEATHENS
+	female_insult = INSULT_LOVER_OF_HEATHENS
+	male_insult_adj = INSULT_UNPRINCIPLED
+	female_insult_adj = INSULT_UNPRINCIPLED
+	child_insult_adj = INSULT_STUPID
+}
+
+sympathy_indian = {
+	customizer = no
+	random = no
+
+	opposites = {
+		zealous
+	}
+
+	potential = {
+		NOT = { religion_group = indian_group }
+	}
+
+	tolerates_indian_group = yes		# Tolerates and is tolerated by Indian religions
+
+	same_opinion_if_same_religion = 5
+
+	male_insult = INSULT_LOVER_OF_HEATHENS
+	female_insult = INSULT_LOVER_OF_HEATHENS
+	male_insult_adj = INSULT_UNPRINCIPLED
+	female_insult_adj = INSULT_UNPRINCIPLED
+	child_insult_adj = INSULT_STUPID
+}
+
+sympathy_islam = {
+	customizer = no
+
+	random = no
+
+	opposites = {
+		zealous
+	}
+
+	potential = {
+		NOT = { religion_group = muslim }
+	}
+
+	tolerates_muslim = yes		# Tolerates and is tolerated by Muslims
+
+	same_opinion_if_same_religion = 5
+
+	male_insult = INSULT_LOVER_OF_HEATHENS
+	female_insult = INSULT_LOVER_OF_HEATHENS
+	male_insult_adj = INSULT_UNPRINCIPLED
+	female_insult_adj = INSULT_UNPRINCIPLED
+	child_insult_adj = INSULT_STUPID
+}
+
+sympathy_judaism = {
+	customizer = no
+	opposites = {
+		zealous
+	}
+
+	potential = {
+		NOT = { religion_group = jewish_group }
+	}
+
+	tolerates_jewish_group = yes		# Tolerates and is tolerated by Jews
+
+	same_opinion_if_same_religion = 5
+
+
+	random = no
+
+	male_insult = INSULT_LOVER_OF_HEATHENS
+	female_insult = INSULT_LOVER_OF_HEATHENS
+	male_insult_adj = INSULT_UNPRINCIPLED
+	female_insult_adj = INSULT_UNPRINCIPLED
+	child_insult_adj = INSULT_STUPID
+}
+
+sympathy_pagans = {
+	customizer = no
+
+	random = no
+
+	opposites = {
+		zealous
+	}
+
+	potential = {
+		NOT = { religion_group = pagan_group }
+	}
+
+	tolerates_pagan_group = yes		# Tolerates and is tolerated by Pagans
+
+	same_opinion_if_same_religion = 5
+
+	male_insult = INSULT_LOVER_OF_HEATHENS
+	female_insult = INSULT_LOVER_OF_HEATHENS
+	male_insult_adj = INSULT_UNPRINCIPLED
+	female_insult_adj = INSULT_UNPRINCIPLED
+	child_insult_adj = INSULT_STUPID
+}
+
+sympathy_zoroastrianism = {
+	customizer = no
+
+	random = no
+
+	opposites = {
+		zealous
+	}
+
+	potential = {
+		NOT = { religion_group = zoroastrian_group }
+	}
+
+	tolerates_zoroastrian_group = yes		# Tolerates and is tolerated by Zoroastrians
+
+	same_opinion_if_same_religion = 5
+
+	male_insult = INSULT_LOVER_OF_HEATHENS
+	female_insult = INSULT_LOVER_OF_HEATHENS
+	male_insult_adj = INSULT_UNPRINCIPLED
+	female_insult_adj = INSULT_UNPRINCIPLED
+	child_insult_adj = INSULT_STUPID
+}
