@@ -17,6 +17,11 @@
   - Offa: Muralha de Offa e título de Bretwalda.
   - Benandonner: Calçada dos Gigantes, claims no Ulster e duelo com Cormoran.
   - Grande Rei da Irlanda: coroação em Tara e caçada ao vampiro Abhartach.
+- Lendas da Britannia, parte 2. Não testado no jogo.
+  - Camelot: obra de cerca de quatro anos na capital de um rei Pendragon, como fortaleza ou corte, com os dragões enterrados sob a colina.
+  - Avalon: quando o portador morre, a Excalibur adormece. O herdeiro Pendragon precisa ser aprovado pela Dama do Lago para despertá-la.
+  - Guerra dos Dragões: presságio no céu quando um Pendragon ou galês e um rei saxão entram em guerra, no máximo uma vez a cada 15 anos.
+  - Muralha de Offa e Calçada dos Gigantes: se o construtor morrer antes do fim, o herdeiro pode recomeçar.
 - IA mais inclinada às mecânicas do Mythos: as decisões novas têm chance máxima, as ações dos Personal Focus passam de 10% a 30% para 70%, e as 19 ambições do Mythos pesam três vezes mais na escolha.
 
 ## Identidade visual, traços, ambições e Personal Focus (23/12/2026)

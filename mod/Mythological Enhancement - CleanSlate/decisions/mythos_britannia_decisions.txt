@@ -94,6 +94,7 @@ decisions = {
 				culture = anglo_saxon
 			}
 			NOT = { has_global_flag = offas_dyke }
+			NOT = { has_character_flag = building_dyke }
 		}
 
 		allow = {
@@ -115,7 +116,7 @@ decisions = {
 
 		effect = {
 			scaled_wealth = -0.75
-			hidden_effect = { set_global_flag = offas_dyke }
+			hidden_effect = { set_character_flag = building_dyke }
 			custom_tooltip = { text = blore_dyke_tt }
 			hidden_effect = { character_event = { id = BRITLORE.300 } }
 		}
@@ -178,6 +179,7 @@ decisions = {
 			independent = yes
 			higher_tier_than = COUNT
 			NOT = { has_global_flag = giants_causeway }
+			NOT = { has_character_flag = building_causeway }
 			NOT = { character = 268458 }
 			OR = {
 				has_landed_title = d_moray
@@ -198,7 +200,7 @@ decisions = {
 		effect = {
 			scaled_wealth = -0.4
 			prestige = -100
-			hidden_effect = { set_global_flag = giants_causeway }
+			hidden_effect = { set_character_flag = building_causeway }
 			custom_tooltip = { text = blore_causeway_tt }
 			hidden_effect = { character_event = { id = BRITLORE.400 } }
 		}
@@ -285,6 +287,78 @@ decisions = {
 			prestige = -100
 			custom_tooltip = { text = blore_hunt_tt }
 			hidden_effect = { character_event = { id = BRITLORE.510 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_camelot = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			independent = yes
+			higher_tier_than = DUKE
+			capital_scope = { region = world_europe_west_british_isles }
+			NOT = { has_global_flag = camelot_built }
+			NOT = { has_character_flag = building_camelot }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 1
+			prestige >= 300
+		}
+
+		effect = {
+			scaled_wealth = -1
+			hidden_effect = { set_character_flag = building_camelot }
+			custom_tooltip = { text = blore_camelot_tt }
+			hidden_effect = { character_event = { id = BRITLORE.600 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_lake = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			has_artifact = excalibur
+			NOT = { has_character_flag = is_arthur_pendragon }
+			NOT = { has_character_flag = excalibur_worthy }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = blore_lake_cd_tt
+				NOT = { has_character_modifier = blore_turned_away }
+				NOT = { has_character_flag = riding_to_lake }
+			}
+		}
+
+		effect = {
+			hidden_effect = { set_character_flag = riding_to_lake }
+			custom_tooltip = { text = blore_to_lake_tt }
+			hidden_effect = { character_event = { id = BRITLORE.710 days = 20 random = 10 } }
 		}
 
 		ai_will_do = {

@@ -1,6 +1,7 @@
 namespace = BRITLORE
-# Mythological Enhancement: lendas da Britannia, parte 1
+# Mythological Enhancement: lendas da Britannia
 # 100-122 Tavola Redonda | 200-214 Graal | 300-310 Offa | 400-406 Calcada dos Gigantes | 500-513 Irlanda
+# 600-604 Camelot | 630-635 Guerra dos Dragoes | 700-712 Avalon
 # IA: toda decisao tem ai_will_do alto, para as lendas acontecerem mesmo sem jogador na regiao
 
 character_event = {
@@ -862,6 +863,11 @@ character_event = {
 
 	trigger = {
 		is_landed = yes
+		NOT = { has_global_flag = offas_dyke }
+	}
+
+	immediate = {
+		set_global_flag = offas_dyke
 	}
 
 	option = {
@@ -953,6 +959,11 @@ character_event = {
 
 	trigger = {
 		is_landed = yes
+		NOT = { has_global_flag = giants_causeway }
+	}
+
+	immediate = {
+		set_global_flag = giants_causeway
 	}
 
 	option = {
@@ -1387,5 +1398,651 @@ character_event = {
 		add_character_modifier = { name = blore_hunt_failed years = 5 }
 		custom_tooltip = { text = blore_ab_rival_tt }
 		hidden_effect = { c_268591 = { add_rival = ROOT } }
+	}
+}
+
+character_event = {
+	id = BRITLORE.600
+	title = EVTNAME_BRITLORE_600
+	desc = EVTDESC_BRITLORE_600
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITLORE_600
+		custom_tooltip = { text = blore_camelot_fort_tt }
+		hidden_effect = { set_character_flag = camelot_fortress }
+		hidden_effect = { character_event = { id = BRITLORE.601 days = 300 random = 100 } }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_600
+		custom_tooltip = { text = blore_camelot_court_tt }
+		hidden_effect = { set_character_flag = camelot_court }
+		hidden_effect = { character_event = { id = BRITLORE.601 days = 300 random = 100 } }
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.601
+	title = EVTNAME_BRITLORE_601
+	desc = EVTDESC_BRITLORE_601
+	picture = GFX_evt_construction_site
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = building_camelot
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_601
+		hidden_effect = { character_event = { id = BRITLORE.602 } }
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_601
+		scaled_wealth = -0.4
+		custom_tooltip = { text = blore_camelot_around_tt }
+		hidden_effect = { character_event = { id = BRITLORE.603 days = 500 random = 150 } }
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.602
+	title = EVTNAME_BRITLORE_602
+	desc = EVTDESC_BRITLORE_602
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = building_camelot
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_602
+		random_list = {
+			65 = {
+				modifier = {
+					factor = 1.5
+					prestige >= 1000
+				}
+				custom_tooltip = { text = blore_red_wins_tt }
+				prestige = 250
+				add_character_modifier = { name = blore_red_dragon years = 10 }
+			}
+			35 = {
+				custom_tooltip = { text = blore_white_wins_tt }
+				prestige = -100
+				add_character_modifier = { name = blore_white_dragon years = 5 }
+			}
+		}
+		hidden_effect = { character_event = { id = BRITLORE.603 days = 500 random = 150 } }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_602
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					combat_rating >= 40
+				}
+				prestige = 400
+				add_character_modifier = { name = blore_red_dragon years = 10 }
+			}
+			40 = {
+				prestige = 100
+				add_trait = wounded
+			}
+		}
+		hidden_effect = { character_event = { id = BRITLORE.603 days = 500 random = 150 } }
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_BRITLORE_602
+		piety = 50
+		custom_tooltip = { text = blore_camelot_lids_tt }
+		hidden_effect = { character_event = { id = BRITLORE.603 days = 500 random = 150 } }
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.603
+	title = EVTNAME_BRITLORE_603
+	desc = EVTDESC_BRITLORE_603
+	picture = GFX_evt_magnificent_castle
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = building_camelot
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_603
+		scaled_wealth = -0.5
+		custom_tooltip = { text = blore_camelot_gold_tt }
+		hidden_effect = { set_character_flag = camelot_splendid }
+		hidden_effect = { character_event = { id = BRITLORE.604 days = 400 random = 120 } }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_603
+		custom_tooltip = { text = blore_camelot_oak_tt }
+		hidden_effect = { character_event = { id = BRITLORE.604 days = 300 random = 100 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.604
+	title = EVTNAME_BRITLORE_604
+	desc = EVTDESC_BRITLORE_604
+	picture = GFX_evt_magnificent_castle
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = building_camelot
+		is_landed = yes
+		NOT = { has_global_flag = camelot_built }
+	}
+
+	immediate = {
+		set_global_flag = camelot_built
+		clr_character_flag = building_camelot
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_604
+		prestige = 500
+		add_character_modifier = { name = blore_camelot_king duration = -1 }
+		if = {
+			limit = { has_character_flag = camelot_splendid }
+			add_character_modifier = { name = blore_camelot_glass years = 30 }
+		}
+		if = {
+			limit = { has_character_flag = camelot_fortress }
+			capital_scope = {
+				add_province_modifier = { name = blore_camelot_fortress duration = -1 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = blore_camelot_court duration = -1 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BRITLORE.700
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_artifact = excalibur
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+	}
+
+	immediate = {
+		if = {
+			limit = { has_character_flag = is_arthur_pendragon }
+			current_heir = { character_event = { id = BRITLORE.701 days = 10 } }
+		}
+		else = {
+			current_heir = { character_event = { id = BRITLORE.702 days = 10 } }
+		}
+	}
+}
+
+character_event = {
+	id = BRITLORE.701
+	title = EVTNAME_BRITLORE_701
+	desc = EVTDESC_BRITLORE_701
+	picture = GFX_evt_coast_night
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		has_artifact = excalibur
+		NOT = { has_character_flag = excalibur_worthy }
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_701
+		prestige = 100
+		piety = 100
+		trigger = { is_adult = yes }
+		custom_tooltip = { text = blore_to_lake_tt }
+		hidden_effect = { character_event = { id = BRITLORE.710 days = 30 random = 20 } }
+		ai_chance = { factor = 75 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_701
+		custom_tooltip = { text = blore_excalibur_sleeps_tt }
+		prestige = 50
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.702
+	title = EVTNAME_BRITLORE_702
+	desc = EVTDESC_BRITLORE_702
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		has_artifact = excalibur
+		NOT = { has_character_flag = excalibur_worthy }
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_702
+		trigger = { is_adult = yes }
+		custom_tooltip = { text = blore_to_lake_tt }
+		hidden_effect = { character_event = { id = BRITLORE.710 days = 30 random = 20 } }
+		ai_chance = { factor = 75 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_702
+		custom_tooltip = { text = blore_excalibur_sleeps_tt }
+		prestige = 50
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.710
+	title = EVTNAME_BRITLORE_710
+	desc = EVTDESC_BRITLORE_710
+	picture = GFX_evt_maiden
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_artifact = excalibur
+	}
+
+	immediate = {
+		clr_character_flag = riding_to_lake
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_710
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					martial >= 14
+				}
+				modifier = {
+					factor = 2
+					martial >= 20
+				}
+				custom_tooltip = { text = blore_lake_yes_tt }
+				hidden_effect = { character_event = { id = BRITLORE.711 } }
+			}
+			50 = {
+				custom_tooltip = { text = blore_lake_no_tt }
+				hidden_effect = { character_event = { id = BRITLORE.712 } }
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_710
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					learning >= 12
+				}
+				modifier = {
+					factor = 2
+					learning >= 18
+				}
+				custom_tooltip = { text = blore_lake_yes_tt }
+				hidden_effect = { character_event = { id = BRITLORE.711 } }
+			}
+			50 = {
+				custom_tooltip = { text = blore_lake_no_tt }
+				hidden_effect = { character_event = { id = BRITLORE.712 } }
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_BRITLORE_710
+		prestige = -500
+		custom_tooltip = { text = blore_lake_yes_tt }
+		hidden_effect = { character_event = { id = BRITLORE.711 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.711
+	title = EVTNAME_BRITLORE_711
+	desc = EVTDESC_BRITLORE_711
+	picture = GFX_evt_holy_light_basic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITLORE_711
+		custom_tooltip = { text = blore_excalibur_wakes_tt }
+		hidden_effect = { set_character_flag = excalibur_worthy }
+		prestige = 300
+		piety = 100
+		add_character_modifier = { name = blore_lake_blessing years = 10 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.712
+	title = EVTNAME_BRITLORE_712
+	desc = EVTDESC_BRITLORE_712
+	picture = GFX_evt_rainstorm
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITLORE_712
+		prestige = -50
+		add_character_modifier = { name = blore_turned_away years = 3 }
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.630
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		higher_tier_than = COUNT
+		capital_scope = { region = world_europe_west_british_isles }
+		OR = {
+			AND = {
+				OR = {
+					any_owned_bloodline = { has_bloodline_flag = pendragon }
+					culture = welsh
+				}
+				NOT = {
+					OR = {
+						culture = anglo_saxon
+						culture = saxon
+						culture = english
+					}
+				}
+				FROM = {
+					OR = {
+						culture = anglo_saxon
+						culture = saxon
+						culture = english
+					}
+					independent = yes
+					higher_tier_than = COUNT
+					capital_scope = { region = world_europe_west_british_isles }
+				}
+			}
+			AND = {
+				OR = {
+					culture = anglo_saxon
+					culture = saxon
+					culture = english
+				}
+				FROM = {
+					OR = {
+						any_owned_bloodline = { has_bloodline_flag = pendragon }
+						culture = welsh
+					}
+					independent = yes
+					higher_tier_than = COUNT
+					capital_scope = { region = world_europe_west_british_isles }
+					NOT = {
+						OR = {
+							culture = anglo_saxon
+							culture = saxon
+							culture = english
+						}
+					}
+				}
+			}
+		}
+		OR = {
+			NOT = { has_global_flag = dragons_over_britain }
+			had_global_flag = { flag = dragons_over_britain days = 5475 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = dragons_over_britain
+		set_global_flag = dragons_over_britain
+		if = {
+			limit = {
+				OR = {
+					culture = anglo_saxon
+					culture = saxon
+					culture = english
+				}
+			}
+			save_event_target_as = white_ruler
+			FROM = { save_event_target_as = red_ruler }
+		}
+		else = {
+			save_event_target_as = red_ruler
+			FROM = { save_event_target_as = white_ruler }
+		}
+		event_target:red_ruler = {
+			set_variable = { which = dragon_favour value = 0 }
+			character_event = { id = BRITLORE.631 days = 5 }
+		}
+		event_target:white_ruler = {
+			set_variable = { which = dragon_favour value = 0 }
+			character_event = { id = BRITLORE.632 days = 5 }
+		}
+		character_event = { id = BRITLORE.633 days = 35 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.631
+	title = EVTNAME_BRITLORE_631
+	desc = EVTDESC_BRITLORE_631
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_631
+		scaled_wealth = -0.1
+		custom_tooltip = { text = blore_favour_big_tt }
+		hidden_effect = { change_variable = { which = dragon_favour value = 2 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_631
+		piety = -50
+		custom_tooltip = { text = blore_favour_small_tt }
+		hidden_effect = { change_variable = { which = dragon_favour value = 1 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_BRITLORE_631
+		prestige = 50
+		custom_tooltip = { text = blore_favour_none_tt }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.632
+	title = EVTNAME_BRITLORE_632
+	desc = EVTDESC_BRITLORE_632
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_BRITLORE_632
+		scaled_wealth = -0.1
+		custom_tooltip = { text = blore_favour_big_tt }
+		hidden_effect = { change_variable = { which = dragon_favour value = 2 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_632
+		piety = -50
+		custom_tooltip = { text = blore_favour_small_tt }
+		hidden_effect = { change_variable = { which = dragon_favour value = 1 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_BRITLORE_632
+		prestige = 50
+		custom_tooltip = { text = blore_favour_none_tt }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.633
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:red_ruler = { is_alive = yes }
+		event_target:white_ruler = { is_alive = yes }
+	}
+
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.5
+					event_target:red_ruler = { check_variable = { which = dragon_favour value = 1 } }
+				}
+				modifier = {
+					factor = 1.5
+					event_target:red_ruler = { check_variable = { which = dragon_favour value = 2 } }
+				}
+				event_target:red_ruler = { character_event = { id = BRITLORE.634 } }
+				event_target:white_ruler = { character_event = { id = BRITLORE.635 } }
+			}
+			50 = {
+				modifier = {
+					factor = 1.5
+					event_target:white_ruler = { check_variable = { which = dragon_favour value = 1 } }
+				}
+				modifier = {
+					factor = 1.5
+					event_target:white_ruler = { check_variable = { which = dragon_favour value = 2 } }
+				}
+				event_target:white_ruler = { character_event = { id = BRITLORE.634 } }
+				event_target:red_ruler = { character_event = { id = BRITLORE.635 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BRITLORE.634
+	title = EVTNAME_BRITLORE_634
+	desc = EVTDESC_BRITLORE_634
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITLORE_634
+		prestige = 200
+		add_character_modifier = { name = blore_dragon_sign years = 3 }
+	}
+}
+
+character_event = {
+	id = BRITLORE.635
+	title = EVTNAME_BRITLORE_635
+	desc = EVTDESC_BRITLORE_635
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITLORE_635
+		prestige = 100
+		add_character_modifier = { name = blore_dragon_fell years = 2 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITLORE_635
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					intrigue >= 12
+				}
+				custom_tooltip = { text = blore_dragon_lie_tt }
+			}
+			50 = {
+				prestige = -100
+				add_character_modifier = { name = blore_dragon_fell years = 3 }
+			}
+		}
+		ai_chance = { factor = 40 }
 	}
 }
