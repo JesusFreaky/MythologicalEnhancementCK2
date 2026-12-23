@@ -29,6 +29,8 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 
 - Eventos em events/mythos_britannia_events.txt (`BRITANNIA`), guerras em common/cb_types/mythos_britannia_cbs.txt. Flags globais: `pendragon_claims_england`, `pendragon_claims_north`, `saxon_coalition_done`, `morgana_arrived`, `camlann_dead_rose`.
 
+- Lendas: decisions/mythos_britannia_decisions.txt e events/mythos_britannia_legends_events.txt (`BRITLORE`). Flags globais: `round_table_founded`, `found_the_holy_grail` (a mesma do jogo base), `offas_dyke`, `bretwalda_proclaimed`, `giants_causeway`.
+
 ## Fonte e integridade
 
 - Arquivo fornecido: Mythological Enhancement.zip (conteúdo RAR5, apesar da extensão).

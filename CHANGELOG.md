@@ -11,6 +11,14 @@
 - Morgana e Mordred: ela chega à corte quando o reino do Arthur cresce, e anos depois Mordred pode trair ou ficar leal, conforme as escolhas.
 - Mortos de Camlann: guerras de 3 anos ou mais nas ilhas podem levantar um exército de zumbis, no máximo uma vez a cada 15 anos. Se eles vencerem, arruínam a colheita, sem tomar terras.
 
+- Lendas da Britannia, parte 1, todas por decisão. Não testado no jogo.
+  - Távola Redonda: o Arthur, ou um herdeiro Pendragon independente, funda a ordem e nomeia até 12 cavaleiros. Gawain, Percival e Lancelot chegam à corte do Arthur. A cada 5 anos dá para reunir a Távola.
+  - Busca do Graal: enviar um cavaleiro por cerca de três anos, com duas cartas para responder e cinco finais.
+  - Offa: Muralha de Offa e título de Bretwalda.
+  - Benandonner: Calçada dos Gigantes, claims no Ulster e duelo com Cormoran.
+  - Grande Rei da Irlanda: coroação em Tara e caçada ao vampiro Abhartach.
+- IA mais inclinada às mecânicas do Mythos: as decisões novas têm chance máxima, as ações dos Personal Focus passam de 10% a 30% para 70%, e as 19 ambições do Mythos pesam três vezes mais na escolha.
+
 ## Identidade visual, traços, ambições e Personal Focus (23/12/2026)
 
 - Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.
