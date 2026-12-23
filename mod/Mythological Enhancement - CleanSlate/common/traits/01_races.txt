@@ -1,0 +1,552 @@
+# Raças: quem o personagem é
+# A ordem daqui é a ordem dos ícones no jogo. Mudar a ordem quebra saves antigos.
+
+vampire = {
+	birth = 0
+	ruler_designer_cost = 0
+
+	opposites = {
+		werewolf
+		monster_hunter
+	}
+
+	immortal = yes
+	hidden_from_others = yes
+
+	same_opinion = 10
+	opposite_opinion = -50
+
+	diplomacy = 1
+	learning = 1
+	intrigue = 10
+	health = 10
+
+	combat_rating = 25
+
+	ai_rationality = 20
+	ai_honor = -20
+	ai_ambition = 30
+}
+
+werewolf = { #General "Werewolf" trait
+	birth = 5
+	ruler_designer_cost = 0
+
+	opposites = {
+		vampire
+		monster_hunter
+	}
+
+	same_trait_visibility = yes
+
+	same_opinion = 20
+	opposite_opinion = -30
+
+	diplomacy = -1
+	martial = 12
+	intrigue = -1
+	health = 2.5
+
+	combat_rating = 50
+
+	ai_rationality = -10
+
+}
+
+mythos_giant = {
+
+	opposites = { half_giant }
+
+	immortal = yes
+
+	christian_opinion = -20
+	muslim_opinion = -20
+	jewish_group_opinion = -20
+
+	health = 5
+	diplomacy = -2
+	intrigue = -2
+	learning = -2
+	martial = 8
+
+	combat_rating = 40
+
+	command_modifier = {
+		morale_offence = 0.075
+		damage = 0.075
+	}
+
+	ai_rationality = -10
+
+	ruler_designer_cost = 0
+
+}
+
+giant_hrimthursar = { # Frost Giant
+	opposites = {
+		giant_eldjotnar
+		giant_bergrisar
+		giant_desert
+	}
+	potential = { trait = mythos_giant }
+	ruler_designer_cost = 0
+
+	frost_giants_defensive = 0.05
+	fire_giants_morale = -0.05
+
+	command_modifier = {
+		defence = 0.2
+		morale_defence = 0.1
+		winter_supply = 2
+		winter_combat = 0.2
+		damage = -0.2
+		morale_offence = -0.1
+		speed = -0.2
+	}
+}
+
+giant_eldjotnar = { # Fire Giant
+	opposites = {
+		giant_hrimthursar
+		giant_bergrisar
+		giant_desert
+	}
+	potential = { trait = mythos_giant }
+	ruler_designer_cost = 0
+
+	fire_giants_offensive = 0.05
+	frost_giants_morale = -0.05
+
+	command_modifier = {
+		damage = 0.2
+		morale_offence = 0.1
+		defence = -0.2
+		morale_defence = -0.1
+	}
+}
+
+giant_bergrisar = { # Forest Giant (era Hill Giant)
+	opposites = {
+		giant_hrimthursar
+		giant_eldjotnar
+		giant_desert
+	}
+	potential = { trait = mythos_giant }
+	ruler_designer_cost = 0
+
+	combat_rating = 15
+	martial = 1
+	days_of_supply = 30
+
+	command_modifier = {
+		terrain = forest
+	}
+}
+
+giant_desert = { # Desert Giant
+	opposites = {
+		giant_hrimthursar
+		giant_eldjotnar
+		giant_bergrisar
+	}
+	potential = { trait = mythos_giant }
+	ruler_designer_cost = 0
+
+	health = 0.5
+
+	command_modifier = {
+		terrain = desert
+		speed = 0.2
+		winter_combat = -0.2
+	}
+}
+
+half_giant = {
+
+	opposites = { mythos_giant }
+
+	inherit_chance = 75
+	martial = 4
+	diplomacy = -1
+	health = 2.5
+
+	command_modifier = {
+		morale_offence = 0.05
+		damage = 0.05
+	}
+
+	combat_rating = 20
+}
+
+dragon = { #represents all dragons, obviously
+	opposites = { dragonborn }
+	christian_opinion = -10 #St. George and the dragon
+
+	immortal = yes
+
+	diplomacy = -5
+	learning = 4
+	stewardship = 4
+	martial = 4
+	health = 10
+	fertility = -0.2
+
+	combat_rating = 35
+
+	command_modifier = {
+		damage = 0.15
+	}
+
+	ai_rationality = 20
+	ai_honor = 20
+	ai_greed = 40
+	ai_ambition = 10
+
+	ruler_designer_cost = 0
+
+	potential = {
+		race = draconic
+	}
+}
+
+heldragon = { #Subtype, Represents the more evil, wicked types of dragon. Relies more on dark magic.
+	christian_opinion = -25 #Fits the idea of dragons as monsters even more closely
+
+	learning = 5
+	stewardship = -2
+	martial = 4
+	diplomacy = -2
+
+	combat_rating = 25
+
+	ai_ambition = 10
+	ai_honor = -40 #Ruthless
+
+	ruler_designer_cost = 0
+
+	potential = {
+		race = draconic
+	}
+}
+
+longdragon = { #Subtype, Represents the eastern, wise dragons.
+	buddhist_opinion = 5
+	taoist_opinion = 10
+
+	diplomacy = 2
+	learning = 6
+	martial = -5
+
+	combat_rating = 25
+
+	ai_ambition = -5
+	ai_greed = -10
+
+	ruler_designer_cost = 0
+
+	potential = {
+		race = draconic
+	}
+}
+
+dragonborn = {
+	opposites = { dragon }
+	inherit_chance = 50
+
+	christian_opinion = -10
+
+	diplomacy = -2
+	learning = 2
+	stewardship = 2
+	martial = 8
+	health = 2
+
+	command_modifier = {
+		morale_defence = 0.05
+		morale_offence = 0.075
+	}
+
+	combat_rating = 50
+
+	ai_rationality = 20
+	ai_honor = 20
+	ai_greed = 10
+	ai_ambition = 10
+}
+
+god = {
+
+	opposites = {
+		demi_god
+		blood_of_the_gods
+		demon_trait
+		ethereal_trait
+	}
+
+	immortal = yes
+
+	same_religion_opinion = 20
+	levy_size = 0.25
+
+	health = 20
+	martial = 15
+	diplomacy = 15
+	stewardship = 15
+	intrigue = 15
+	learning = 25
+	fertility = -0.2
+
+	combat_rating = 100
+	command_modifier = {
+		morale_defence = 0.15
+		defence = 0.15
+		morale_offence = 0.15
+		damage = 0.15
+	}
+
+	monthly_character_prestige = 9
+
+	ai_ambition = -10
+
+	cached = yes
+}
+
+demi_god = {
+
+	opposites = {
+		god
+		blood_of_the_gods
+		demon_trait
+		ethereal_trait
+	}
+
+	same_religion_opinion = 10
+	levy_size = 0.1
+
+	health = 10
+	martial = 7
+	diplomacy = 7
+	stewardship = 7
+	intrigue = 7
+	learning = 7
+
+	combat_rating = 75
+
+	monthly_character_prestige = 4
+
+	ai_ambition = 20
+
+	ruler_designer_cost = 0
+}
+
+blood_of_the_gods = {
+	inherit_chance = 100
+
+	opposites = {
+		demi_god
+		god
+		demon_trait
+		ethereal_trait
+	}
+
+	same_opinion = 15
+
+	health = 2
+	martial = 4
+	diplomacy = 4
+	stewardship = 4
+	intrigue = 4
+	learning = 4
+
+	combat_rating = 40
+
+	monthly_character_prestige = 2
+
+	ai_ambition = 15
+}
+
+# Lichdom: morto-vivo consciente e jogavel. Zumbis continuam no traco zombie.
+lich = {
+	birth = 0
+	ruler_designer_cost = 0
+
+	opposites = {
+		zombie
+		vampire
+		mummy
+		monster_hunter
+	}
+
+	immortal = yes
+
+	same_opinion = 20
+	infidel_opinion = -75
+
+	diplomacy = -4
+	stewardship = 1
+	intrigue = 5
+	learning = 8
+	health = 8
+	fertility = -50
+	monthly_character_piety = 3
+
+	combat_rating = 20
+
+	ai_rationality = 30
+	ai_honor = -20
+	ai_ambition = 25
+}
+
+mummy = {
+
+	immortal = yes
+
+	same_opinion = 20
+	christian_opinion = -100
+	muslim_opinion = -100
+	jewish_group_opinion = -100
+
+	fertility = -50
+	diplomacy = -4
+	stewardship = 6
+	learning = 12
+	health = 10
+	monthly_character_prestige = 4
+
+	ai_rationality = 20
+	ai_zeal = 20
+	ai_honor = -20
+
+	ruler_designer_cost = 0
+
+
+}
+
+djinn = {
+	inherit_chance = 100
+	ruler_designer_cost = 0
+
+	immortal = yes
+
+	same_opinion = 20
+	christian_opinion = -50
+	church_opinion = -20
+
+	diplomacy = 1
+	stewardship = 3
+	intrigue = 3
+	learning = 6
+	health = 4
+
+	ai_rationality = 20
+	ai_zeal = 20
+	ai_honor = -20
+}
+
+demon_trait = {
+
+	opposites = {
+		ethereal_trait
+	}
+
+	christian_opinion = -200
+	muslim_opinion = -200
+	jewish_group_opinion = -200
+	zoroastrian_opinion = -200
+	hindu_opinion = -200
+	satanist_opinion = 50
+
+	immortal = yes
+	health = 10
+	diplomacy = 5
+	intrigue = 30
+	stewardship = 5
+	martial = 20
+	learning = 15
+	combat_rating = 125
+	monthly_character_piety = -2
+
+	inherit_chance = 100
+
+	random = no
+
+	tolerates_other_group = yes
+
+	ai_zeal = 10
+	ai_greed = 10
+	ai_honor = -10
+
+	potential = {
+		race = demon_culture
+	}
+}
+
+ethereal_trait = {
+
+	opposites = {
+		demon_trait
+	}
+	general_opinion = 15
+	immortal = yes
+	health = 10
+	monthly_character_piety = 2
+
+	diplomacy = 30
+	stewardship = 20
+	learning = 20
+	combat_rating = 100
+
+	random = no
+
+	ai_ambition = -20
+
+	potential = {
+		race = ethereal_culture
+	}
+}
+
+zombie = {
+	is_epidemic = yes
+	is_illness = yes
+	cached = yes
+
+	immortal = yes
+
+	opposites = { necromancer }
+
+	same_opinion = 1000
+	general_opinion = -200
+	opposite_opinion = 100
+
+	health = 3
+	fertility = -50
+	diplomacy = -10
+	intrigue = -10
+	learning = -10
+	stewardship = -10
+	attrition = -0.8
+	days_of_supply = 15
+
+	levy_reinforce_rate = -0.75
+
+	command_modifier = {
+		speed = -0.2
+	}
+
+	ai_rationality = -50
+	ai_honor = -100
+	ai_ambition = 50
+	ai_zeal = 100
+
+	customizer = no
+
+}
+
+race_placeholder = {
+	# Placeholder for determining races
+	# No graphic - player should only see if they inherit within 20 days of birth.
+	birth = 10000
+	hidden = yes
+	cached = yes
+	customizer = no
+}

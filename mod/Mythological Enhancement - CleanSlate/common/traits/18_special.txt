@@ -1,0 +1,139 @@
+# Estados internos do jogo
+# A ordem daqui é a ordem dos ícones no jogo. Mudar a ordem quebra saves antigos.
+
+cat = {
+	cannot_marry = yes
+	cannot_inherit = yes
+	can_hold_titles = no # Hopefully this will block Mittens from becoming pope again
+	customizer = no
+	random = no
+
+	inherit_chance = 100
+
+	potential = {
+		race = cat
+	}
+
+	martial = -10
+	intrigue = -10
+	diplomacy = -10
+	stewardship = -10
+	learning = -10
+
+	fertility = -1000.0 # No Human/Cat Hybrids
+	health = -2
+
+	sex_appeal_opinion = -20
+}
+
+horse = {
+	cannot_marry = yes
+	cannot_inherit = yes
+	can_hold_titles = no # Hopefully this will block Glitterhoof from becoming pope again
+	customizer = no
+	random = no
+
+	inherit_chance = 100
+
+	potential = {
+		race = horse
+	}
+
+	diplomacy = -10
+	intrigue = -10
+	stewardship = -10
+	martial = -10
+	learning = -10
+
+	fertility = -1000.0 # No Human/Horse Hybrids
+	health = -2
+
+	sex_appeal_opinion = -20
+}
+
+i_used_to_be_a_player = {
+	customizer = no
+	hidden = yes
+}
+
+pregnant = {
+	customizer = no
+
+	combat_rating = -20 # old value: -2
+
+	spouse_opinion = 15
+}
+
+cannot_marry = {
+	cannot_marry = yes
+	hidden = yes
+	customizer = no
+	random = no
+}
+
+child_of_consort = {
+	customizer = no
+
+	diplomacy = -1
+}
+
+child_of_consort_male = {
+	customizer = no
+
+	diplomacy = -1
+}
+
+disinherited = {
+	cannot_inherit = yes
+	hidden = yes
+	customizer = no
+	random = no
+}
+
+in_hiding = {
+	in_hiding = yes
+	customizer = no
+	random = no
+
+	potential = {
+		prisoner = no
+	}
+
+	monthly_character_prestige = -2
+
+	diplomacy = -5
+
+	vassal_opinion = -5
+
+	male_insult = INSULT_COWARD
+	female_insult = INSULT_COWARD
+	male_insult_adj = INSULT_SNEAKING
+	female_insult_adj = INSULT_SNEAKING
+}
+
+on_journey = {
+	pilgrimage = yes
+	random = no
+	customizer = no
+}
+
+refuses_imperium = {
+	random = no
+	customizer = no
+	child_opinion = -5
+	church_opinion = 5
+}
+
+refuses_imperium_byz = {
+	random = no
+	customizer = no
+	dynasty_opinion = -5
+	church_opinion = 5
+}
+
+refuses_the_crown = {
+	random = no
+	customizer = no
+	child_opinion = -5
+	church_opinion = 5
+}

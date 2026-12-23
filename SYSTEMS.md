@@ -5,9 +5,9 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 | Área | Arquivos / diretórios de referência |
 |---|---|
 | Licantropia | decisions/mythos_werewolf_decisions.txt; events/werewolf_challenge.txt; common/scripted_effects/mythos_combat.txt |
-| Vampiros e dragões | decisions/mythos_vampire_decisions.txt; decisions/mythos_dragon_decisions.txt; common/traits/mythos_traits.txt |
+| Vampiros e dragões | decisions/mythos_vampire_decisions.txt; decisions/mythos_dragon_decisions.txt; common/traits/01_races.txt; common/traits/02_race_levels.txt |
 | Outras criaturas e magia | decisions/mythos_magic_decisions.txt; mythos_zombie_decisions.txt; events/mythos_events.txt; eventos de caçadores |
-| Traits e genética | common/traits/{00_traits,PlusTraits,mythos_traits,mythos_purity_traits,mythos_sickly_traits}.txt |
+| Traits e genética | common/traits/01_ a 19_ (um arquivo por grupo; a ordem dos arquivos e dos blocos é a ordem dos ícones no jogo e muda os saves) |
 | Bloodlines | common/bloodlines/mythos_bloodlines.txt; events/mythos_bloodline_events.txt; banking_events.txt; definições vanilla expandidas |
 | Combate pessoal | common/scripted_effects/01_scripted_effects_duels.txt; events/chivalry_duel_events.txt; challenges sobrenaturais |
 | Ordens e guildas | common/societies/chivalry_socities.txt; mythos_societies.txt; decisões e eventos chivalry |
