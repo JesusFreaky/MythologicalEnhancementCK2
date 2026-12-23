@@ -25,6 +25,10 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 - Ambições novas: common/objectives/mythos_ambitions.txt (prefixo `obj_mamb_`), conclusão em events/mythos_ambition_events.txt (`MAMB`). As antigas chamam MAMB.1 (Light), MAMB.2 (Medium) ou MAMB.3 (Great), uma vez por personagem.
 - Focos: decisions/mythos_focus_decisions.txt e events/mythos_focus_events.txt (`MFOC`), no on_focus_pulse. Intervalo das ações por modificador `mfoc_cd_*`.
 
+## Britannia
+
+- Eventos em events/mythos_britannia_events.txt (`BRITANNIA`), guerras em common/cb_types/mythos_britannia_cbs.txt. Flags globais: `pendragon_claims_england`, `pendragon_claims_north`, `saxon_coalition_done`, `morgana_arrived`, `camlann_dead_rose`.
+
 ## Fonte e integridade
 
 - Arquivo fornecido: Mythological Enhancement.zip (conteúdo RAR5, apesar da extensão).

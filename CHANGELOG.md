@@ -1,5 +1,16 @@
 # Changelog
 
+## Em develop
+
+- Britannia em 769 volta ao mapa original, com rivais para o Arthur Pendragon (sugestões de boomerisbored, Pluto e Pafs): Offa na Mércia, Nortúmbria, Wessex, Kent, Essex, East Anglia, o reino da Escócia e Gales dividida. Arthur continua duque de Gwent, com Gwent, Brycheiniog e Glamorgan. As outras datas não mudam. Não testado no jogo.
+- Offa: Martial 14, Brilliant Strategist e Inspiring Leader, com Essex, Kent, East Anglia e Hwicce como tributários e aliança com Wessex.
+- Highlands: o gigante Benandonner governa o ducado de Moray (Moray, Ross e Caithness), com Fachan de vassalo em Buchan. O reino da Escócia fica com o sul.
+- Irlanda: reino unido sob o Grande Rei Donnachad, com Cormoran e Abhartach como vassalos.
+- Claims do Arthur em etapas: Gales no início, Inglaterra ao virar rei de Gales, Escócia e Irlanda ao virar rei da Inglaterra.
+- Coalizão Saxã: quando um Pendragon vira rei de Gales, os reis ingleses se aliam e declaram guerra. Dá para esperar, pagar ou mandar o Merlin.
+- Morgana e Mordred: ela chega à corte quando o reino do Arthur cresce, e anos depois Mordred pode trair ou ficar leal, conforme as escolhas.
+- Mortos de Camlann: guerras de 3 anos ou mais nas ilhas podem levantar um exército de zumbis, no máximo uma vez a cada 15 anos. Se eles vencerem, arruínam a colheita, sem tomar terras.
+
 ## Identidade visual, traços, ambições e Personal Focus (23/12/2026)
 
 - Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.
