@@ -1,0 +1,81 @@
+# Mythological Enhancement: Arthur Pendragon
+# Arthur Pendragon aos 16: so Brilliant Strategist, 3 tracos de comandante e sem tracos ruins
+pendragon_coming_of_age_effect = {
+	remove_trait = amateurish_plotter
+	remove_trait = flamboyant_schemer
+	remove_trait = intricate_webweaver
+	remove_trait = elusive_shadow
+	remove_trait = naive_appeaser
+	remove_trait = underhanded_rogue
+	remove_trait = charismatic_negotiator
+	remove_trait = grey_eminence
+	remove_trait = indulgent_wastrel
+	remove_trait = thrifty_clerk
+	remove_trait = fortune_builder
+	remove_trait = midas_touched
+	remove_trait = misguided_warrior
+	remove_trait = tough_soldier
+	remove_trait = skilled_tactician
+	remove_trait = detached_priest
+	remove_trait = dutiful_cleric
+	remove_trait = scholarly_theologian
+	remove_trait = mastermind_theologian
+	remove_trait = novice_mage
+	remove_trait = eldritch_scholar
+	remove_trait = veteran_wizard
+	remove_trait = arcane_master
+	add_trait = brilliant_strategist
+	remove_trait = lustful
+	remove_trait = gluttonous
+	remove_trait = greedy
+	remove_trait = slothful
+	remove_trait = wroth
+	remove_trait = envious
+	remove_trait = proud
+	remove_trait = craven
+	remove_trait = cruel
+	remove_trait = arbitrary
+	remove_trait = deceitful
+	remove_trait = paranoid
+	remove_trait = shy
+	remove_trait = cynical
+	remove_trait = stressed
+	remove_trait = depressed
+	remove_trait = lunatic
+	remove_trait = possessed
+	remove_trait = drunkard
+	remove_trait = hedonist
+	remove_trait = dull
+	remove_trait = slow
+	remove_trait = imbecile
+	if = { limit = { NOT = { trait = siege_leader } } add_trait = siege_leader }
+	if = { limit = { NOT = { trait = hellenic_leader } } add_trait = hellenic_leader }
+	if = { limit = { NOT = { trait = inspiring_leader } } add_trait = inspiring_leader }
+}
+
+pendragon_prodigy_effect = {
+	if = {
+		limit = { NOT = { trait = genius_1 } }
+		remove_trait = base_1
+		remove_trait = base_2
+		remove_trait = quick
+		remove_trait = quick_1
+		remove_trait = genius
+		remove_trait = minus_1
+		remove_trait = minus_2
+		remove_trait = slow
+		remove_trait = imbecile
+		remove_trait = dull
+		add_trait = genius_1
+	}
+}
+
+pendragon_powerful_effect = {
+	if = {
+		limit = { NOT = { trait = strong_1 } }
+		remove_trait = weak
+		remove_trait = weak_1
+		remove_trait = strong
+		add_trait = strong_1
+	}
+}

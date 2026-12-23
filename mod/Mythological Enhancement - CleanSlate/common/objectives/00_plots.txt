@@ -725,6 +725,7 @@ plot_kill_character = {
 	}
 	target_potential = {
 		NOT = { is_married = FROM }
+		NOT = { has_character_flag = plot_immune }
 	}
 	player_allow = {
 		is_within_diplo_range = FROM
@@ -1144,6 +1145,7 @@ plot_kill_spouse = {
 	# ROOT is target
 	# FROM is plotter
 	allow = {
+		NOT = { has_character_flag = plot_immune }
 		NOT = { is_lover = FROM }
 
 		trigger_if = {

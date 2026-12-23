@@ -118,16 +118,39 @@ decisions = {
 			set_character_flag = raise_dead_legion
 			capital_scope = {
 				ROOT = {
+					# Tres legioes de 1000, uma para cada flanco
 					spawn_unit = {
 						province = PREV
 						home = PREV
 						owner = ROOT
 						troops = {
-							zombie_troops = { 3000 3000 }
+							zombie_troops = { 1000 1000 }
 						}
 						reinforces = no
 						maintenance = no
-						merge = yes
+						merge = no
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = no
+					}
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							zombie_troops = { 1000 1000 }
+						}
+						reinforces = no
+						maintenance = no
+						merge = no
 					}
 				}
 			}

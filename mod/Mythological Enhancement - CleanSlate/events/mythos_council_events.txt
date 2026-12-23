@@ -1,0 +1,447 @@
+namespace = COUNCIL
+# Mythological Enhancement: conselhos fechados dos herois no inicio do jogo
+
+# COUNCIL.1 - Arthur Pendragon: Merlin chanceler e os cavaleiros da Tavola
+character_event = {
+	id = COUNCIL.1
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_arthur_pendragon
+
+	trigger = {
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		c_268949 = { give_job_title = job_chancellor }
+		create_character = {
+			name = "Gawain"
+			age = 26
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 7 martial = 17 stewardship = 6 intrigue = 5 learning = 5 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = just
+			trait = diligent
+		}
+		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Kay"
+			age = 30
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 8 stewardship = 17 intrigue = 6 learning = 7 }
+			trait = midas_touched
+			trait = diligent
+			trait = honest
+			trait = temperate
+		}
+		new_character = { give_job_title = job_treasurer opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Bedwyr"
+			age = 28
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 9 stewardship = 6 intrigue = 16 learning = 6 }
+			trait = elusive_shadow
+			trait = patient
+			trait = just
+			trait = brave
+		}
+		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Dyfrig"
+			age = 50
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 4 stewardship = 7 intrigue = 6 learning = 17 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = charitable
+			trait = temperate
+		}
+		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
+	}
+}
+
+# COUNCIL.2 - Vilkas: a alcateia do Alpha
+character_event = {
+	id = COUNCIL.2
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_moonbound_alpha
+
+	trigger = {
+		is_save_game = no
+		NOT = { year = 1100 }
+	}
+
+	immediate = {
+		create_character = {
+			name = "Rudis"
+			age = 40
+			female = no
+			dynasty = NONE
+			random_traits = no
+			trait = werewolf
+			trait = known_werewolf
+			trait = trained_warrior
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 17 martial = 8 stewardship = 7 intrigue = 8 learning = 6 }
+			trait = grey_eminence
+			trait = gregarious
+			trait = just
+			trait = wroth
+		}
+		new_character = { give_job_title = job_chancellor opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Karys"
+			age = 32
+			female = no
+			dynasty = NONE
+			random_traits = no
+			trait = werewolf
+			trait = known_werewolf
+			trait = trained_warrior
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 18 stewardship = 6 intrigue = 5 learning = 4 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = wroth
+			trait = strong_1
+		}
+		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Turtas"
+			age = 45
+			female = no
+			dynasty = NONE
+			random_traits = no
+			trait = werewolf
+			trait = known_werewolf
+			trait = trained_warrior
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 7 martial = 7 stewardship = 17 intrigue = 6 learning = 7 }
+			trait = midas_touched
+			trait = diligent
+			trait = patient
+		}
+		new_character = { give_job_title = job_treasurer opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Slapukas"
+			age = 35
+			female = no
+			dynasty = NONE
+			random_traits = no
+			trait = werewolf
+			trait = known_werewolf
+			trait = trained_warrior
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 7 martial = 8 stewardship = 6 intrigue = 17 learning = 6 }
+			trait = elusive_shadow
+			trait = deceitful
+			trait = patient
+		}
+		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Vaidila"
+			age = 60
+			female = no
+			dynasty = NONE
+			random_traits = no
+			trait = werewolf
+			trait = known_werewolf
+			trait = trained_warrior
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 5 stewardship = 6 intrigue = 7 learning = 17 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = temperate
+		}
+		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
+	}
+}
+
+# COUNCIL.3 - Gilgamesh: Enkidu marechal e a corte de Uruk
+character_event = {
+	id = COUNCIL.3
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_gilgamesh
+
+	trigger = {
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		create_character = {
+			name = "Ziusudra"
+			age = 60
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 18 martial = 6 stewardship = 8 intrigue = 8 learning = 10 }
+			trait = grey_eminence
+			trait = patient
+			trait = just
+			trait = gregarious
+		}
+		new_character = { give_job_title = job_chancellor opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Enkidu"
+			age = 20
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 5 martial = 18 stewardship = 5 intrigue = 4 learning = 4 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = strong_1
+			trait = wroth
+		}
+		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Ardashir"
+			age = 38
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 9 martial = 5 stewardship = 17 intrigue = 7 learning = 9 }
+			trait = midas_touched
+			trait = diligent
+			trait = temperate
+		}
+		new_character = { give_job_title = job_treasurer opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Mihran"
+			age = 45
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 9 martial = 5 stewardship = 7 intrigue = 17 learning = 10 }
+			trait = elusive_shadow
+			trait = patient
+			trait = ambitious
+		}
+		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Urshanabi"
+			age = 50
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 6 stewardship = 7 intrigue = 7 learning = 17 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = charitable
+		}
+		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
+	}
+}
+
+# COUNCIL.4 - Ragnarr: um conselho de veteranos do norte
+character_event = {
+	id = COUNCIL.4
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	has_character_flag = is_ragnar_lodbrok
+
+	trigger = {
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		create_character = {
+			name = "Thorkell"
+			age = 45
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 17 martial = 9 stewardship = 7 intrigue = 7 learning = 7 }
+			trait = grey_eminence
+			trait = gregarious
+			trait = just
+		}
+		new_character = { give_job_title = job_chancellor opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Hrafn"
+			age = 32
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 18 stewardship = 6 intrigue = 6 learning = 5 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = wroth
+			trait = strong_1
+		}
+		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Arne"
+			age = 40
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 7 stewardship = 17 intrigue = 6 learning = 7 }
+			trait = midas_touched
+			trait = diligent
+			trait = temperate
+		}
+		new_character = { give_job_title = job_treasurer opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Floki"
+			age = 36
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 9 stewardship = 8 intrigue = 17 learning = 9 }
+			trait = elusive_shadow
+			trait = deceitful
+			trait = zealous
+		}
+		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Sigvard"
+			age = 55
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 6 stewardship = 6 intrigue = 7 learning = 17 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = patient
+		}
+		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
+	}
+}
+# COUNCIL.5 - Kratos: o conselho do Fantasma de Esparta
+character_event = {
+	id = COUNCIL.5
+	hide_window = yes
+	is_triggered_only = yes # on_startup
+
+	trigger = {
+		character = 268910
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		create_character = {
+			name = "Kallias"
+			age = 45
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 17 martial = 9 stewardship = 7 intrigue = 7 learning = 7 }
+			trait = grey_eminence
+			trait = gregarious
+			trait = just
+		}
+		new_character = { give_job_title = job_chancellor opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Deimos"
+			age = 32
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 18 stewardship = 6 intrigue = 6 learning = 5 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = wroth
+			trait = strong_1
+		}
+		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Midas"
+			age = 40
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 7 stewardship = 17 intrigue = 6 learning = 7 }
+			trait = midas_touched
+			trait = diligent
+			trait = temperate
+		}
+		new_character = { give_job_title = job_treasurer opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Orkos"
+			age = 36
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 6 martial = 9 stewardship = 8 intrigue = 17 learning = 9 }
+			trait = elusive_shadow
+			trait = deceitful
+			trait = zealous
+		}
+		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		create_character = {
+			name = "Teiresias"
+			age = 55
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 8 martial = 6 stewardship = 6 intrigue = 7 learning = 17 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = patient
+		}
+		new_character = { give_job_title = job_spiritual opinion = { who = ROOT modifier = opinion_loyal_servant } }
+	}
+}

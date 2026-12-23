@@ -2,6 +2,28 @@
 
 ## Em develop
 
+## Arthur duque, Vilkas e os lobisomens, tecnologia e rework das tropas (22/12/2026, noite)
+
+- Raise the Dead Legion (lich): os 3000 zumbis agora surgem em três exércitos separados de 1000, um para cada flanco (sugestão do Paysandu).
+- Rework leve das tropas únicas: táticas com bônus de no máximo +100% (antes +200% a +420%) para dragões, lycans, vampiros, zumbis, gigantes, anjos, demônios, golens, einherjar e etéreos; o Martial alto do comandante deixa as táticas míticas 1,25x mais frequentes por degrau (antes 1,5x). Prédios dão 2/3 das tropas únicas. Dragon Cavalry com ataque 40 (antes 50) e manutenção 45 (antes 30); Lycans com manutenção 8 (antes 5), Vampires 6 (antes 4); Zombies com moral 12 (antes 40) e manutenção 0,5 (antes 0,01).
+- Britannia em 769: Arthur Pendragon começa como duque de Gwent, com Gwent, Brycheiniog e Glamorgan. Três duques novos e medianos para bons: Ciniod em Albany (Escócia, com Fife e os vassalos Atholl, Gowrie e Strathearn; agora vive até 790), Cynewulf em Wessex (Inglaterra, com Winchester e os vassalos Dorset e Wight) e Forbasach em Leinster (Irlanda, com os vassalos Leix e Ossory). Outras datas não mudam.
+- Conselhos fechados no início: Arthur Pendragon (Merlin chanceler, Gawain, Kay, Bedwyr e o bispo Dyfrig), Vilkas (cinco lobisomens da alcateia, em todas as datas), Gilgamesh (Ziusudra, Enkidu, Ardashir, Mihran e Urshanabi) Ragnarr (Thorkell, Hrafn, Arne, Floki e Sigvard) e Kratos (Kallias, Deimos, Midas, Orkos e o vidente Teiresias). Todos com a educação máxima da função e atributo de 16 a 18.
+- Tecnologia moderada: toda região começa com pelo menos 1,0 e as demais sobem 0,7 em todas as datas (Europa Ocidental 1,7 em 769, Bizâncio e Oriente Médio perto de 2,2). As 70 províncias do Tibete e do Himalaia, que não estavam em nenhum arquivo, também começam em 1,0, então o mundo todo tem o piso. O ritmo ficou mais rápido (nível 0 "ideal" em 500 e nível 8 em 1250, em vez de 700 e 1500), o Learning gera 50% mais pontos e a tecnologia se espalha uns 60% mais rápido entre vizinhos e dentro do reino.
+- Ícone do Evoker (Destruction) trocado por uma chama do A Game of Thrones; o do Crusader Ninjas tinha um símbolo japonês.
+- Arthur Pendragon começa com 14 anos em 769, com Martial 12, Diplomacy 10, Stewardship 8, Intrigue 6 e Learning 6, aparência inglesa (cultura continua galesa) e claims fortes em toda a Britannia. O treino militar com o Merlin vem logo no início.
+- Arthur aos 16 anos: fica só com Brilliant Strategist (a educação que o jogo dava por cima é tirada alguns dias depois), ganha Siege Leader, Aeneator e Inspiring Leader e perde os traços ruins (pecados, Craven, Paranoid, Shy e outros).
+- Bloodline Pendragon: quem nasce dela tem 30% de chance de Prodigy e 30% de Powerful.
+- Merlin é imortal.
+- Ritual do guardião mago: a criança agora vê só o resultado que o guardião escolheu.
+- Ragnarr, Gilgamesh e Vilkas não podem ser alvo de planos de assassinato.
+- Kratos tem o Favour of the Emperor: +75 de opinião do suserano, para o imperador não revogar os títulos dele.
+- Vlad governa Câmpulung, Târgoviște, Turnu e Călărași; a Transilvânia fica toda com vassalos (Litovoi ganha Fehér). Vale em todas as datas.
+- Textos: o Necromancer avisa que vampiros, múmias e outros mortos-vivos não podem fazer o Ritual of Lichdom, e os traços de Purity explicam o que é a pureza, o que sobe, o que desce e para que serve.
+- The Damned com virtudes invertidas: Gluttonous, Slothful, Wroth, Arbitrary, Brave, Cruel e Stubborn dão +10 de opinião dos mortos; Temperate, Just, Diligent, Patient, Kind e Craven dão -10. A descrição da religião explica.
+- Duelos das ordens de cavaleiros: cada 10 de diferença de combate dobra as chances (antes era 1,5x), Powerful, gigantes, vampiros e lobisomens contam como fortes, e os counters entre criaturas pesam 4x. "Skip the duel engine" mostra a chance de vitória e o motivo.
+- Vilkas, o Alpha dos Moonbound: lobisomem imortal, duque da Prússia (Marienburg e Sambia) em todas as datas, Prodigy, Powerful, Brilliant Strategist e Inspiring Leader, guerreiro nível 3 (abaixo do Vlad). É o líder da sociedade.
+- Lituânia e Vladimir, de 769 a 1066: todos os governantes viram lobisomens (crianças viram filhotes) com cultura lycan, e todos os condados dos dois reinos passam para a cultura lycan. A religião continua a local.
+
 ## Order of Saint Michael, rework da magia e ícones dos talentos (22/12/2026)
 
 - Magos históricos com o sistema novo: todos têm Magic Heritage e um talento, e os que têm escola começam com o poder da escola.

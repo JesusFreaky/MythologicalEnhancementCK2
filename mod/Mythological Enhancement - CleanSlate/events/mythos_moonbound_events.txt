@@ -54,6 +54,10 @@ character_event = {
 				is_society_grandmaster = no
 				higher_real_tier_than = COUNT
 				NOT = { has_global_flag = moonbound_has_alpha }
+				OR = {
+					has_character_flag = is_moonbound_alpha
+					NOT = { c_268952 = { is_alive = yes } }
+				}
 			}
 			set_global_flag = moonbound_has_alpha
 			set_society_grandmaster = yes
