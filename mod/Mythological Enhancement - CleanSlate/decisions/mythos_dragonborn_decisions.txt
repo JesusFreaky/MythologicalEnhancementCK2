@@ -6,10 +6,9 @@ decisions = {
 		only_playable = yes
 
 		potential = {
-			ai = no
-			trait = dragonborn
-			capital_scope = { region = world_europe_west_iberia }
+			is_septim_line_trigger = yes
 			NOT = { has_global_flag = last_dragonborn_lives }
+			NOT = { has_character_flag = tiamat_host }
 		}
 
 		allow = {
@@ -18,16 +17,16 @@ decisions = {
 			is_incapable = no
 			is_inaccessible_trigger = no
 			war = no
-			prestige >= 500
+			prestige >= 200
 		}
 
 		effect = {
-			prestige = -500
+			prestige = -200
 			hidden_effect = { character_event = { id = DBORN.4 } }
 		}
 
 		ai_will_do = {
-			factor = 0
+			factor = 1
 		}
 	}
 
@@ -80,6 +79,10 @@ decisions = {
 					has_character_modifier = dborn_force_3
 					has_character_modifier = dborn_storm_3
 					has_character_modifier = dborn_fall_3
+					has_character_modifier = dborn_body_3
+					has_character_modifier = dborn_blade_3
+					has_character_modifier = dborn_mind_3
+					has_character_modifier = dborn_heart_3
 				}
 			}
 		}

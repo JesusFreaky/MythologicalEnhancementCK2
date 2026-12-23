@@ -2,8 +2,8 @@
 
 ## Em develop
 
-- O último Dragonborn, nas quatro datas: um conde jogável em Lleida, que sai da república de Barcelona. Os monges mudos de Montserrat o chamam, e o legado passa ao herdeiro. Qualquer jogador Dragonborn na Ibéria pode assumir o papel se ele estiver vago. Não testado no jogo.
-- Caça a dragões e almas: cada dragão morto dá uma alma, e as almas compram os Gritos Fire, Force, Storm e Dragonfall, com três palavras cada. Fire, Force e Storm também podem ser usados na guerra.
+- O último Dragonborn, nas quatro datas: Tiber Septim em 769, e os descendentes Wulfharth, Uriel e Martin em 867, 936 e 1066. É um conde jogável em Lleida, que sai da república de Barcelona. Os monges mudos de Montserrat o chamam, e só a linhagem Septim pode carregar almas e falar os Gritos. Não testado no jogo.
+- Caça a dragões e almas: cada dragão morto dá uma alma, e as almas compram os Gritos Fire, Force, Storm e Dragonfall, com três palavras cada. Fire, Force e Storm também podem ser usados na guerra. Outros quatro, Body, Blade, Mind e Heart, melhoram o próprio personagem: corpo, combate, educação, inteligência e personalidade.
 - As repúblicas Dragonborn decidem se apoiam ou vendem o herói, peregrinos defendem Montserrat, e Davakonus reage quando o herói cresce.
 - Duelo até a morte contra o dragão de Córdoba, em fases, com três finais para a vitória. A derrota pode custar a vida se houver um filho vivo.
 - Ibéria nas quatro datas: os 15 ducados iguais viram seis potências. Andaluzia (Davakonus), Castela (Tarasque), Astúrias (Cuélebre), Portugal (Lindwyr), Aragão (Rugarth) e a Liga Dragonborn, com Apalala independente em Granada e Mallorca. Não testado no jogo.
