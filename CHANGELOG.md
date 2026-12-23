@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.
+
 ## Arthur duque, Vilkas e os lobisomens, tecnologia e rework das tropas (22/12/2026, noite)
 
 - Raise the Dead Legion (lich): os 3000 zumbis agora surgem em três exércitos separados de 1000, um para cada flanco (sugestão do Paysandu).
