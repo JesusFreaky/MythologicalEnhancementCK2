@@ -1,6 +1,6 @@
 # Changelog
 
-## Em develop
+## Identidade visual, traços, ambições e Personal Focus (23/12/2026)
 
 - Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.
 - Loading screens: 21 telas novas com as raças e lendas do mod (Davakonus, Vlad, Vilkas, Arthur, os liches do Mali, os gigantes, Odin, Merlin, a Corte Carmesim, Gilgamesh, Zeus e outras), no lugar das do CK2 original. Arte gerada por IA. Não testado no jogo.
