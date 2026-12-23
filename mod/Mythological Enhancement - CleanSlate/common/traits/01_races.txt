@@ -205,7 +205,11 @@ dragon = { #represents all dragons, obviously
 	ruler_designer_cost = 0
 
 	potential = {
-		race = draconic
+		OR = {
+			race = draconic
+			race = helscale
+			race = jadescale
+		}
 	}
 }
 
@@ -225,7 +229,11 @@ heldragon = { #Subtype, Represents the more evil, wicked types of dragon. Relies
 	ruler_designer_cost = 0
 
 	potential = {
-		race = draconic
+		OR = {
+			race = draconic
+			race = helscale
+			race = jadescale
+		}
 	}
 }
 
@@ -245,7 +253,32 @@ longdragon = { #Subtype, Represents the eastern, wise dragons.
 	ruler_designer_cost = 0
 
 	potential = {
-		race = draconic
+		OR = {
+			race = draconic
+			race = helscale
+			race = jadescale
+		}
+	}
+}
+
+highdragon = { # Dragoes antigos do norte da Iberia: honra e juramentos
+	diplomacy = 2
+	martial = 4
+	stewardship = 2
+
+	combat_rating = 25
+
+	ai_ambition = 5
+	ai_honor = 30
+
+	ruler_designer_cost = 0
+
+	potential = {
+		OR = {
+			race = draconic
+			race = helscale
+			race = jadescale
+		}
 	}
 }
 

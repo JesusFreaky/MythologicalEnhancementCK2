@@ -31,6 +31,11 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 
 - Lendas: decisions/mythos_britannia_decisions.txt e events/mythos_britannia_legends_events.txt (`BRITLORE`). Flags globais: `round_table_founded`, `found_the_holy_grail` (a mesma do jogo base), `offas_dyke`, `bretwalda_proclaimed`, `giants_causeway`, `camelot_built`, `dragons_over_britain`. A Excalibur só fica ativa para o Arthur ou quem tem a flag de personagem `excalibur_worthy`.
 
+## Ibéria
+
+- Eventos em events/mythos_wyrm_events.txt (`WYRM`), decisões em decisions/mythos_wyrm_decisions.txt, guerra em common/cb_types/mythos_wyrm_cbs.txt, gatilhos em common/scripted_triggers/mythos_wyrm_triggers.txt. Flags globais: `iberia_powers_setup`, `council_of_wings`, `tiamat_released`, `tiamat_devoured`, `tiamat_sleeps`. O hospedeiro de Tiamat tem a flag `tiamat_host` e a variável `tiamat_hunger` (faixas em 3, 6 e 10).
+- Culturas `draconic`, `helscale` e `jadescale` no grupo `dragon_culture_group`. Gatilhos para dragões usam o grupo, não `culture = draconic`.
+
 ## Fonte e integridade
 
 - Arquivo fornecido: Mythological Enhancement.zip (conteúdo RAR5, apesar da extensão).

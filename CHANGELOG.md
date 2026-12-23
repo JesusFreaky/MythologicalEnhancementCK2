@@ -2,6 +2,13 @@
 
 ## Em develop
 
+- Ibéria nas quatro datas: os 15 ducados iguais viram seis potências. Andaluzia (Davakonus), Castela (Tarasque), Astúrias (Cuélebre), Portugal (Lindwyr), Aragão (Rugarth) e a Liga Dragonborn, com Apalala independente em Granada e Mallorca. Não testado no jogo.
+- Dragões: três culturas no mesmo grupo. Hel Draconic no sul, Jade Draconic em Portugal e Granada, Draconic no norte e nas repúblicas. Traço novo High Dragon para os dragões antigos do norte, hereditário como Hel e Long Dragon.
+- Pacto das Brasas: tréguas de 5 anos entre todas as potências da Ibéria no início da campanha.
+- Liga Dragonborn: atacar uma das quatro repúblicas chama as outras três.
+- Conselho das Asas: quem passa de 22 condados na Ibéria enfrenta uma coalizão, com aviso, espiões e sonho antes da guerra. Se perder, os duques vassalos ficam independentes. No máximo a cada 20 anos.
+- Decisão Buy a Wavering Dragon: reis e imperadores podem comprar os vassalos de Badajoz, Murcia, Castela e Navarra.
+- Campanha do Davakonus: a voz de Tiamat, terras queimadas depois das guerras, o Arauto das Brasas (França, Papa, Magrebe e um lich do Mali), eventos da voz e dois finais, libertar ou devorar Tiamat.
 - Coalizão Saxã: dois presságios entre o aviso e a guerra. Espiões na fronteira deixam reforçar os castelos ou recrutar, e um sonho (do Merlin, se ele estiver na corte) avisa um mês antes. Não testado no jogo.
 - Revisão da Britannia: a Coalizão Saxã passa ao herdeiro se o líder morrer durante a guerra; o fim das guerras do Mordred e dos mortos de Camlann não pode mais disparar o evento final duas vezes; reunir a Távola exige dois cavaleiros livres. Não testado no jogo.
 - Britannia em 769 volta ao mapa original, com rivais para o Arthur Pendragon (sugestões de boomerisbored, Pluto e Pafs): Offa na Mércia, Nortúmbria, Wessex, Kent, Essex, East Anglia, o reino da Escócia e Gales dividida. Arthur continua duque de Gwent, com Gwent, Brycheiniog e Glamorgan. As outras datas não mudam. Não testado no jogo.

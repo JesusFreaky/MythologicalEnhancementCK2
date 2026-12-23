@@ -1,0 +1,39 @@
+# Mythological Enhancement: Iberia, as seis potencias
+on_startup = {
+	events = {
+		WYRM.1		# Pacto das Brasas, rivalidades e a voz de Tiamat
+	}
+}
+
+on_yearly_pulse = {
+	events = {
+		WYRM.10		# Liga Dragonborn: renova as aliancas
+		WYRM.20		# Conselho das Asas: 23 condados ou mais na Iberia
+		WYRM.50		# Vozes de Tiamat
+	}
+}
+
+on_death = {
+	events = {
+		WYRM.70		# Tiamat procura o herdeiro
+	}
+}
+
+# FROM = atacante, ROOT = defensor
+on_war_started = {
+	events = {
+		WYRM.11		# Liga Dragonborn: as outras republicas entram na defesa
+	}
+}
+
+on_war_ended_victory = {
+	events = {
+		WYRM.31		# Atacante venceu
+	}
+}
+
+on_war_ended_defeat = {
+	events = {
+		WYRM.32		# Defensor venceu
+	}
+}

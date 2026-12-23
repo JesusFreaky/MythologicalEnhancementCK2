@@ -131,6 +131,15 @@ character_event = {
 					}
 					add_trait = longdragon
 				}
+				if = {
+					limit = {
+						or = {
+							event_target:true_father = { trait = highdragon }
+							mother_even_if_dead = { trait = highdragon }
+						}
+					}
+					add_trait = highdragon
+				}
 							
 			}
 			# Mother is dragon, father is dragonborn

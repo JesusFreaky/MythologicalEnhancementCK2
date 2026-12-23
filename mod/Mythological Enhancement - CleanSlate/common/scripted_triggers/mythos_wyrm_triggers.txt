@@ -1,0 +1,15 @@
+# Mythological Enhancement: Iberia, as seis potencias
+# Governante independente de duque para cima, da cultura dos dragoes, com capital na Iberia
+is_iberian_power_trigger = {
+	is_landed = yes
+	independent = yes
+	higher_tier_than = COUNT
+	culture_group = dragon_culture_group
+	capital_scope = { region = world_europe_west_iberia }
+}
+
+# As republicas Dragonborn da Iberia
+is_iberian_league_trigger = {
+	is_iberian_power_trigger = yes
+	is_merchant_republic = yes
+}
