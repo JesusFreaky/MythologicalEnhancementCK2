@@ -405,7 +405,8 @@ character_event = {
 		name = EVTOPTA_BRITANNIA_21
 		prestige = 100
 		hidden_effect = {
-			character_event = { id = BRITANNIA.23 days = 150 random = 120 }
+			character_event = { id = BRITANNIA.27 days = 60 random = 30 }
+			character_event = { id = BRITANNIA.28 days = 120 random = 120 }
 		}
 		custom_tooltip = { text = britannia_war_soon_tt }
 	}
@@ -415,7 +416,8 @@ character_event = {
 		scaled_wealth = -0.75
 		set_character_flag = saxon_coalition_weak
 		hidden_effect = {
-			character_event = { id = BRITANNIA.23 days = 900 random = 300 }
+			character_event = { id = BRITANNIA.27 days = 420 random = 120 }
+			character_event = { id = BRITANNIA.28 days = 870 random = 300 }
 		}
 		custom_tooltip = { text = britannia_war_later_tt }
 	}
@@ -434,7 +436,8 @@ character_event = {
 				chance = 60
 				set_character_flag = saxon_coalition_weak
 			}
-			character_event = { id = BRITANNIA.23 days = 270 random = 150 }
+			character_event = { id = BRITANNIA.27 days = 120 random = 60 }
+			character_event = { id = BRITANNIA.28 days = 240 random = 150 }
 		}
 		custom_tooltip = { text = britannia_merlin_whispers_tt }
 	}
@@ -1402,5 +1405,129 @@ character_event = {
 			name = britannia_dead_harvest
 			years = 5
 		}
+	}
+}
+
+# Coalizao Saxa: espioes na fronteira, entre o aviso e a guerra
+character_event = {
+	id = BRITANNIA.27
+	title = EVTNAME_BRITANNIA_27
+	desc = EVTDESC_BRITANNIA_27
+	picture = GFX_evt_spymaster
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = saxon_coalition_pending
+		has_landed_title = k_wales
+		independent = yes
+		NOT = { has_global_flag = saxon_coalition_done }
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			ai = yes
+			prisoner = no
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_27
+		scaled_wealth = -0.2
+		add_character_modifier = {
+			name = britannia_border_forts
+			years = 4
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_27
+		scaled_wealth = -0.2
+		add_character_modifier = {
+			name = britannia_border_muster
+			years = 4
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTC_BRITANNIA_27
+		prestige = 50
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Coalizao Saxa: marca a guerra para dali a 30 dias e mostra o ultimo aviso
+character_event = {
+	id = BRITANNIA.28
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		character_event = { id = BRITANNIA.23 days = 30 }
+		character_event = { id = BRITANNIA.29 }
+	}
+}
+
+# Coalizao Saxa: sonho antes da guerra
+character_event = {
+	id = BRITANNIA.29
+	title = EVTNAME_BRITANNIA_29
+	desc = {
+		text = EVTDESC_BRITANNIA_29_MERLIN
+		trigger = {
+			any_courtier = {
+				has_character_flag = is_merlin
+				prisoner = no
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_BRITANNIA_29
+		trigger = {
+			NOT = {
+				any_courtier = {
+					has_character_flag = is_merlin
+					prisoner = no
+				}
+			}
+		}
+	}
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = saxon_coalition_pending
+		has_landed_title = k_wales
+		independent = yes
+		NOT = { has_global_flag = saxon_coalition_done }
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			ai = yes
+			prisoner = no
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_29
+		custom_tooltip = { text = britannia_war_month_tt }
+		prestige = 50
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_29
+		custom_tooltip = { text = britannia_war_month_tt }
+		piety = 50
+		ai_chance = { factor = 50 }
 	}
 }
