@@ -272,6 +272,7 @@ character_event = {
 			prisoner = no
 			is_incapable = no
 			NOT = { character = ROOT }
+			NOT = { suzerain = { character = ROOT } }
 			realm_size >= 3
 		}
 	}
@@ -291,6 +292,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 15
 				}
 			}
@@ -303,6 +305,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 15
 				}
 				save_global_event_target_as = council_wings_leader
@@ -318,6 +321,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 9
 				}
 			}
@@ -330,6 +334,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 9
 				}
 				save_global_event_target_as = council_wings_leader
@@ -345,6 +350,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 6
 				}
 			}
@@ -357,6 +363,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 6
 				}
 				save_global_event_target_as = council_wings_leader
@@ -372,6 +379,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 3
 				}
 			}
@@ -384,6 +392,7 @@ character_event = {
 					prisoner = no
 					is_incapable = no
 					NOT = { character = ROOT }
+					NOT = { suzerain = { character = ROOT } }
 					realm_size >= 3
 				}
 				save_global_event_target_as = council_wings_leader
@@ -590,6 +599,7 @@ character_event = {
 					NOT = { character = ROOT }
 				}
 				clr_character_flag = council_wings_asked
+				clr_character_flag = council_wings_joined
 				any_war = {
 					limit = {
 						attacker = {
@@ -765,20 +775,136 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WYRM_26
-		prestige = 500
+		trigger = {
+			event_target:council_wings_leader = {
+				is_alive = yes
+				independent = yes
+				is_landed = yes
+				NOT = { suzerain = { character = ROOT } }
+				any_vassal = {
+					is_playable = yes
+					prisoner = no
+					capital_scope = { region = world_europe_west_iberia }
+				}
+			}
+		}
+		prestige = 1000
 		add_character_modifier = { name = wyrm_one_sky years = 15 }
+		custom_tooltip = { text = wyrm_council_spoils_tt }
+		hidden_effect = {
+			event_target:council_wings_leader = {
+				primary_title = { add_claim = ROOT }
+				if = {
+					limit = {
+						any_vassal = {
+							higher_tier_than = COUNT
+							is_playable = yes
+							prisoner = no
+							capital_scope = { region = world_europe_west_iberia }
+						}
+					}
+					random_vassal = {
+						limit = {
+							higher_tier_than = COUNT
+							is_playable = yes
+							prisoner = no
+							capital_scope = { region = world_europe_west_iberia }
+						}
+						set_defacto_liege = ROOT
+					}
+				}
+				else = {
+					random_vassal = {
+						limit = {
+							is_playable = yes
+							prisoner = no
+							capital_scope = { region = world_europe_west_iberia }
+						}
+						set_defacto_liege = ROOT
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = wyrm_council_ransom_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = council_wings_joined
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = council_wings_joined
+				prestige = -200
+				transfer_scaled_wealth = {
+					to = ROOT
+					value = 1
+				}
+			}
+		}
 		ai_chance = {
-			factor = 50
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WYRM_26
+		trigger = {
+			event_target:council_wings_leader = {
+				is_alive = yes
+				independent = yes
+				is_landed = yes
+				NOT = { suzerain = { character = ROOT } }
+			}
+		}
+		prestige = 500
+		make_tributary = {
+			who = event_target:council_wings_leader
+			tributary_type = default
+		}
+		custom_tooltip = { text = wyrm_council_ransom_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = council_wings_joined
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = council_wings_joined
+				prestige = -200
+				transfer_scaled_wealth = {
+					to = ROOT
+					value = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 40
 		}
 	}
 
 	option = {
 		name = EVTOPTB_WYRM_26
-		prestige = 250
-		piety = 250
+		prestige = 500
+		piety = 500
 		add_character_modifier = { name = wyrm_mercy years = 15 }
+		custom_tooltip = { text = wyrm_council_ransom_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = council_wings_joined
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = council_wings_joined
+				prestige = -200
+				transfer_scaled_wealth = {
+					to = ROOT
+					value = 1
+				}
+			}
+		}
 		ai_chance = {
-			factor = 50
+			factor = 20
 		}
 	}
 }
@@ -3618,6 +3744,7 @@ character_event = {
 			if = {
 				limit = { ai = yes }
 				join_attacker_wars = event_target:council_wings_leader
+				set_character_flag = council_wings_joined
 			}
 			else_if = {
 				limit = { NOT = { has_character_flag = council_wings_asked } }
@@ -3651,6 +3778,7 @@ character_event = {
 		}
 		prestige = 200
 		join_attacker_wars = event_target:council_wings_leader
+		hidden_effect = { set_character_flag = council_wings_joined }
 		ai_chance = {
 			factor = 50
 		}

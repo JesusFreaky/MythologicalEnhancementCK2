@@ -6,6 +6,7 @@
 - Todos os personagens próprios do Mythos têm atributos e traços definidos no history, sem sorteio.
 - Corrigida a conta do duelo entre dragões rivais, em que o primeiro golpe decidia a luta.
 - Conselho das Asas e Coalizão Saxã: os aliados encerram as guerras entre si antes de marchar e são chamados mais de uma vez, então toda a região entra na guerra.
+- Vencer o Conselho das Asas agora vale a pena: reparações de todos os aliados e escolha entre tomar um grande vassalo do líder, torná-lo tributário ou ser misericordioso.
 - Preços mais altos: adiar o Conselho das Asas ou a Coalizão Saxã, mandar Carlos Magno embora, comprar vassalos, caçadores e clãs, e preparar a defesa. As saídas mais caras exigem ter o ouro.
 - Herdeiros de Sigurd: deuses não participam mais, a força pesa mais no resultado e o evento mostra o que o dragão perdeu.
 
