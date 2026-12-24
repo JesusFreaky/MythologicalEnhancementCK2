@@ -2,6 +2,10 @@
 
 ## Em develop
 
+### Ícones das ambições no molde do CK2
+
+- Os 19 ícones das nossas ambições foram refeitos no molde do jogo base: disco com aro chanfrado, fundo fosco na cor do tema e ilustração sombreada, no lugar dos desenhos chapados.
+
 ### Ícones de traços nos moldes do CK2
 
 - Os ícones de traços do Mythos agora seguem o molde de cada grupo do jogo: congênitos no coração (verde, azul ou dourado), líderes no quadro laranja, combate, ordens e estilo de vida no escudo, doenças no coração vermelho e padres indignos no selo preto.
