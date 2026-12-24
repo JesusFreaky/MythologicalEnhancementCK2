@@ -25,6 +25,21 @@ O inventário abaixo registra sistemas identificados pelos arquivos, não garant
 - Ambições novas: common/objectives/mythos_ambitions.txt (prefixo `obj_mamb_`), conclusão em events/mythos_ambition_events.txt (`MAMB`). As antigas chamam MAMB.1 (Light), MAMB.2 (Medium) ou MAMB.3 (Great), uma vez por personagem.
 - Focos: decisions/mythos_focus_decisions.txt e events/mythos_focus_events.txt (`MFOC`), no on_focus_pulse. Intervalo das ações por modificador `mfoc_cd_*`.
 
+## Britannia
+
+- Eventos em events/mythos_britannia_events.txt (`BRITANNIA`), guerras em common/cb_types/mythos_britannia_cbs.txt. Flags globais: `pendragon_claims_england`, `pendragon_claims_north`, `saxon_coalition_done`, `morgana_arrived`, `camlann_dead_rose`.
+
+- Lendas: decisions/mythos_britannia_decisions.txt e events/mythos_britannia_legends_events.txt (`BRITLORE`). Flags globais: `round_table_founded`, `found_the_holy_grail` (a mesma do jogo base), `offas_dyke`, `bretwalda_proclaimed`, `giants_causeway`, `camelot_built`, `dragons_over_britain`. A Excalibur só fica ativa para o Arthur ou quem tem a flag de personagem `excalibur_worthy`.
+
+## Ibéria
+
+- Eventos em events/mythos_wyrm_events.txt (`WYRM`), decisões em decisions/mythos_wyrm_decisions.txt, guerra em common/cb_types/mythos_wyrm_cbs.txt, gatilhos em common/scripted_triggers/mythos_wyrm_triggers.txt. Flags globais: `iberia_powers_setup`, `council_of_wings`, `tiamat_released`, `tiamat_devoured`, `tiamat_sleeps`. O hospedeiro de Tiamat tem a flag `tiamat_host` e a variável `tiamat_hunger` (faixas em 3, 6 e 10).
+- Culturas `draconic`, `helscale` e `jadescale` no grupo `dragon_culture_group`. Gatilhos para dragões usam o grupo, não `culture = draconic`.
+- O último Dragonborn: events/mythos_dragonborn_events.txt (`DBORN`) e decisions/mythos_dragonborn_decisions.txt. Flag `last_dragonborn` no personagem e `last_dragonborn_lives` global; variáveis `dborn_souls` (para gastar) e `dborn_slain` (total). Personagens 268957 a 268964, dinastia 1049541 (Septim), linhagem `BL_septim`, condado c_lleida. O gatilho `is_septim_line_trigger` limita tudo à linhagem.
+- Corte de Jade: arquivos mythos_jade_court (`JADE`). Flag `jade_court`; variáveis `jade_secrets` (para gastar) e `jade_truth` (3 revela Tiamat). Flags globais `tiamat_exposed` e `jade_web_pulled`.
+- Clãs do Norte: arquivos mythos_clans (`CLANS`). Variável `clan_oaths`, flag `clan_sworn` em quem jurou, flags globais `clans_high_king` e `roncesvalles`. Guerra `roncesvalles_war`.
+- O mundo reage: arquivos mythos_dragonworld (`WDRAG`). Caçadores do Papa a cada 20 anos no máximo, decisão nórdica `wdrag_sigurd`, Covadonga uma vez por campanha (`covadonga`, guerra `covadonga_war`, Pelayo com a flag `is_pelayo`), e as decisões de Tarasque e Apalala.
+
 ## Fonte e integridade
 
 - Arquivo fornecido: Mythological Enhancement.zip (conteúdo RAR5, apesar da extensão).

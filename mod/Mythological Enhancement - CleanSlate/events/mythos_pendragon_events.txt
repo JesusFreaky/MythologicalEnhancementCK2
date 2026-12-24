@@ -15,20 +15,8 @@ character_event = {
 	}
 
 	immediate = {
-		# Claims da bloodline Pendragon na ilha toda
-		k_england = {
-			any_de_jure_vassal_title = {
-				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_claim = PREV }
-			}
-		}
+		# Claims em etapas: Gales agora; Inglaterra, Escocia e Irlanda em BRITANNIA.10-12
 		k_wales = {
-			any_de_jure_vassal_title = {
-				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_claim = PREV }
-			}
-		}
-		k_scotland = {
 			any_de_jure_vassal_title = {
 				limit = { tier = COUNT NOT = { holder = ROOT } }
 				ROOT = { add_claim = PREV }
@@ -103,7 +91,7 @@ character_event = {
 	}
 }
 
-# PENDRAGON.4 - Quem nasce com o sangue Pendragon herda as claims na ilha toda ao virar adulto
+# PENDRAGON.4 - Quem nasce com o sangue Pendragon herda as claims ja conquistadas ao virar adulto
 character_event = {
 	id = PENDRAGON.4
 	hide_window = yes
@@ -115,23 +103,35 @@ character_event = {
 	}
 
 	immediate = {
-		# Claims da bloodline Pendragon na ilha toda
-		k_england = {
-			any_de_jure_vassal_title = {
-				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_weak_claim = PREV }
-			}
-		}
+		# Claims em etapas: Gales agora; Inglaterra, Escocia e Irlanda em BRITANNIA.10-12
 		k_wales = {
 			any_de_jure_vassal_title = {
 				limit = { tier = COUNT NOT = { holder = ROOT } }
 				ROOT = { add_weak_claim = PREV }
 			}
 		}
-		k_scotland = {
-			any_de_jure_vassal_title = {
-				limit = { tier = COUNT NOT = { holder = ROOT } }
-				ROOT = { add_weak_claim = PREV }
+		if = {
+			limit = { has_global_flag = pendragon_claims_england }
+			k_england = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT NOT = { holder = ROOT } }
+					ROOT = { add_weak_claim = PREV }
+				}
+			}
+		}
+		if = {
+			limit = { has_global_flag = pendragon_claims_north }
+			k_scotland = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT NOT = { holder = ROOT } }
+					ROOT = { add_weak_claim = PREV }
+				}
+			}
+			k_ireland = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT NOT = { holder = ROOT } }
+					ROOT = { add_weak_claim = PREV }
+				}
 			}
 		}
 	}

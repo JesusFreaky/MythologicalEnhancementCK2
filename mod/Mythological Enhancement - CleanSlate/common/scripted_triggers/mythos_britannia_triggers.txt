@@ -1,0 +1,21 @@
+# Mythological Enhancement: quem pode sentar a Tavola Redonda
+can_be_table_knight_trigger = {
+	is_adult = yes
+	is_incapable = no
+	prisoner = no
+	NOT = { trait = in_hiding }
+	OR = {
+		martial >= 12
+		combat_rating >= 25
+	}
+	OR = {
+		AND = {
+			is_female = yes
+			female_can_hold_minor_title_trigger = yes
+		}
+		AND = {
+			is_female = no
+			male_can_hold_minor_title_trigger = yes
+		}
+	}
+}

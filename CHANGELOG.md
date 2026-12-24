@@ -1,5 +1,49 @@
 # Changelog
 
+## Britannia do Arthur e Ibéria dos dragões (23/12/2026, noite)
+
+- Corte de Jade (Lindwyr, Portugal): espiões juntam segredos, que pagam chantagem, reis fantoches e a decisão final Pull Every Thread. Embaixadas à China e ao Arthur. Ele pode descobrir Tiamat e expor, vender, usar ou esconder o segredo. Não testado no jogo.
+- Clãs do Norte: Rugarth e Cuélebre disputam os juramentos dos clãs, e quem tem três pode chamar a Grande Reunião e virar High King of the Clans. Em 769, Carlos Magno atravessa os Pireneus uma vez, com Roland, na guerra de Roncesvalles. Não testado no jogo.
+- O mundo reage aos dragões: caçadores enviados pelo Papa, governantes nórdicos que navegam para duelar com um dragão, e a revolta de Covadonga, em que Pelayo pode virar um conde cristão jogável em Oviedo. Não testado no jogo.
+- Tarasque pode reivindicar o trono da Andaluzia e recebe a visita de Santa Marta. Cuélebre negocia com as xanas. Apalala leiloa a própria aliança e comanda as águas.
+- Conselho das Asas: se o segredo de Tiamat for exposto, o Conselho age contra o hospedeiro com 15 condados em vez de 23.
+- Dragões equilibrados: Hel, Long e High somam +8 em atributos, cada um com um ponto forte e um preço. Hel vence batalhas e perde vassalos, Long tem ouro e tramas e comanda mal, High tem vassalos leais e muralhas e é fraco em intriga. Não testado no jogo.
+- Linhagem Septim: mais saúde, vantagem em duelos contra dragões e uma guarda de 800 homens sem custo no início. Os Gritos dão cerca de metade do Combat Rating de antes.
+- O último Dragonborn, nas quatro datas: Tiber Septim em 769, e os descendentes Wulfharth, Uriel e Martin em 867, 936 e 1066. É um conde jogável em Lleida, que sai da república de Barcelona. Os monges mudos de Montserrat o chamam, e só a linhagem Septim pode carregar almas e falar os Gritos. Não testado no jogo.
+- Caça a dragões e almas: cada dragão morto dá uma alma, e as almas compram os Gritos Fire, Force, Storm e Dragonfall, com três palavras cada. Fire, Force e Storm também podem ser usados na guerra. Outros quatro, Body, Blade, Mind e Heart, melhoram o próprio personagem: corpo, combate, educação, inteligência e personalidade.
+- As repúblicas Dragonborn decidem se apoiam ou vendem o herói, peregrinos defendem Montserrat, e Davakonus reage quando o herói cresce.
+- Duelo até a morte contra o dragão de Córdoba, em fases, com três finais para a vitória. A derrota pode custar a vida se houver um filho vivo.
+- Ibéria nas quatro datas: os 15 ducados iguais viram seis potências. Andaluzia (Davakonus), Castela (Tarasque), Astúrias (Cuélebre), Portugal (Lindwyr), Aragão (Rugarth) e a Liga Dragonborn, com Apalala independente em Granada e Mallorca. Não testado no jogo.
+- Dragões: três culturas no mesmo grupo. Hel Draconic no sul, Jade Draconic em Portugal e Granada, Draconic no norte e nas repúblicas. Traço novo High Dragon para os dragões antigos do norte, hereditário como Hel e Long Dragon.
+- Pacto das Brasas: tréguas de 5 anos entre todas as potências da Ibéria no início da campanha.
+- Liga Dragonborn: atacar uma das quatro repúblicas chama as outras três.
+- Conselho das Asas: quem passa de 22 condados na Ibéria enfrenta uma coalizão, com aviso, espiões e sonho antes da guerra. Se perder, os duques vassalos ficam independentes. No máximo a cada 20 anos.
+- Decisão Buy a Wavering Dragon: reis e imperadores podem comprar os vassalos de Badajoz, Murcia, Castela e Navarra.
+- Campanha do Davakonus: a voz de Tiamat, terras queimadas depois das guerras, o Arauto das Brasas (França, Papa, Magrebe e um lich do Mali), eventos da voz e dois finais, libertar ou devorar Tiamat.
+- Coalizão Saxã: dois presságios entre o aviso e a guerra. Espiões na fronteira deixam reforçar os castelos ou recrutar, e um sonho (do Merlin, se ele estiver na corte) avisa um mês antes. Não testado no jogo.
+- Revisão da Britannia: a Coalizão Saxã passa ao herdeiro se o líder morrer durante a guerra; o fim das guerras do Mordred e dos mortos de Camlann não pode mais disparar o evento final duas vezes; reunir a Távola exige dois cavaleiros livres. Não testado no jogo.
+- Britannia em 769 volta ao mapa original, com rivais para o Arthur Pendragon (sugestões de boomerisbored, Pluto e Pafs): Offa na Mércia, Nortúmbria, Wessex, Kent, Essex, East Anglia, o reino da Escócia e Gales dividida. Arthur continua duque de Gwent, com Gwent, Brycheiniog e Glamorgan. As outras datas não mudam. Não testado no jogo.
+- Offa: Martial 14, Brilliant Strategist e Inspiring Leader, com Essex, Kent, East Anglia e Hwicce como tributários e aliança com Wessex.
+- Highlands: o gigante Benandonner governa o ducado de Moray (Moray, Ross e Caithness), com Fachan de vassalo em Buchan. O reino da Escócia fica com o sul.
+- Irlanda: reino unido sob o Grande Rei Donnachad, com Cormoran e Abhartach como vassalos.
+- Claims do Arthur em etapas: Gales no início, Inglaterra ao virar rei de Gales, Escócia e Irlanda ao virar rei da Inglaterra.
+- Coalizão Saxã: quando um Pendragon vira rei de Gales, os reis ingleses se aliam e declaram guerra. Dá para esperar, pagar ou mandar o Merlin.
+- Morgana e Mordred: ela chega à corte quando o reino do Arthur cresce, e anos depois Mordred pode trair ou ficar leal, conforme as escolhas.
+- Mortos de Camlann: guerras de 3 anos ou mais nas ilhas podem levantar um exército de zumbis, no máximo uma vez a cada 15 anos. Se eles vencerem, arruínam a colheita, sem tomar terras.
+
+- Lendas da Britannia, parte 1, todas por decisão. Não testado no jogo.
+  - Távola Redonda: o Arthur, ou um herdeiro Pendragon independente, funda a ordem e nomeia até 12 cavaleiros. Gawain, Percival e Lancelot chegam à corte do Arthur. A cada 5 anos dá para reunir a Távola.
+  - Busca do Graal: enviar um cavaleiro por cerca de três anos, com duas cartas para responder e cinco finais.
+  - Offa: Muralha de Offa e título de Bretwalda.
+  - Benandonner: Calçada dos Gigantes, claims no Ulster e duelo com Cormoran.
+  - Grande Rei da Irlanda: coroação em Tara e caçada ao vampiro Abhartach.
+- Lendas da Britannia, parte 2. Não testado no jogo.
+  - Camelot: obra de cerca de quatro anos na capital de um rei Pendragon, como fortaleza ou corte, com os dragões enterrados sob a colina.
+  - Avalon: quando o portador morre, a Excalibur adormece. O herdeiro Pendragon precisa ser aprovado pela Dama do Lago para despertá-la.
+  - Guerra dos Dragões: presságio no céu quando um Pendragon ou galês e um rei saxão entram em guerra, no máximo uma vez a cada 15 anos.
+  - Muralha de Offa e Calçada dos Gigantes: se o construtor morrer antes do fim, o herdeiro pode recomeçar.
+- IA mais inclinada às mecânicas do Mythos: as decisões novas têm chance máxima, as ações dos Personal Focus passam de 10% a 30% para 70%, e as 19 ambições do Mythos pesam três vezes mais na escolha.
+
 ## Identidade visual, traços, ambições e Personal Focus (23/12/2026)
 
 - Identidade visual: logo próprio "Mythological Enhancement" no menu (aço gasto, com emblema de dragão), moldura e barra de carregamento em aço escuro, 35 dicas de loading sobre as raças e a história do mod (20 das originais ficaram) e câmera do menu sobre as terras do Vlad.

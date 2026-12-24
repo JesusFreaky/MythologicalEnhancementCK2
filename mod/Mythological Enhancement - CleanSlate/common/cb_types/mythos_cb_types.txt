@@ -1131,14 +1131,14 @@ monster_revolt = {
 						OR = {
 							culture = werewolf_culture
 							culture = vampire_culture
-							culture = draconic
+							culture_group = dragon_culture_group
 							culture = djinni
 						}
 						ROOT = {
 							NOR = {
 								culture = werewolf_culture
 								culture = vampire_culture
-								culture = draconic
+								culture_group = dragon_culture_group
 								culture = djinni
 							}
 						}
@@ -1241,7 +1241,7 @@ monster_revolt = {
 									has_global_flag = founded_werewolf_culture
 								}
 								AND = {
-									NOT = { culture = draconic }
+									NOT = { culture_group = dragon_culture_group }
 									FROM = { trait = dragon }
 								}
 								AND = {
@@ -1277,7 +1277,7 @@ monster_revolt = {
 									}
 									AND = {
 										trait = dragon
-										culture = draconic
+										culture_group = dragon_culture_group
 									}
 									AND = {
 										trait = djinn

@@ -1,0 +1,424 @@
+# Mythological Enhancement: lendas da Britannia. Eventos em events/mythos_britannia_legends_events.txt
+decisions = {
+	blore_found_round_table = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			independent = yes
+			higher_tier_than = COUNT
+			NOT = { has_global_flag = round_table_founded }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 0.5
+			prestige >= 200
+		}
+
+		effect = {
+			scaled_wealth = -0.5
+			prestige = -200
+			hidden_effect = {
+				set_global_flag = round_table_founded
+			}
+			custom_tooltip = { text = blore_table_tt }
+			hidden_effect = { character_event = { id = BRITLORE.100 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_gather_table = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			has_global_flag = round_table_founded
+			is_landed = yes
+			any_courtier_or_vassal = { has_minor_title = title_round_table_knight }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 0.2
+			any_courtier_or_vassal = {
+				count >= 2
+				has_minor_title = title_round_table_knight
+				prisoner = no
+			}
+			custom_tooltip = {
+				text = blore_gather_cd_tt
+				NOT = { has_character_modifier = blore_gathered }
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.2
+			add_character_modifier = { name = blore_gathered years = 5 }
+			hidden_effect = {
+				random_list = {
+					34 = { character_event = { id = BRITLORE.120 days = 14 } }
+					33 = { character_event = { id = BRITLORE.121 days = 14 } }
+					33 = { character_event = { id = BRITLORE.122 days = 14 } }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_offas_dyke = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_landed_title = d_mercia
+			OR = {
+				character = 205072
+				culture = anglo_saxon
+			}
+			NOT = { has_global_flag = offas_dyke }
+			NOT = { has_character_flag = building_dyke }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 0.75
+			any_realm_province = {
+				OR = {
+					province_id = 57
+					province_id = 26
+					province_id = 27
+					province_id = 37
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.75
+			hidden_effect = { set_character_flag = building_dyke }
+			custom_tooltip = { text = blore_dyke_tt }
+			hidden_effect = { character_event = { id = BRITLORE.300 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_bretwalda = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = anglo_saxon
+			independent = yes
+			higher_tier_than = COUNT
+			NOT = { has_global_flag = bretwalda_proclaimed }
+			capital_scope = { region = custom_england }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			war = no
+			prestige >= 500
+			custom_tooltip = {
+				text = blore_bretwalda_tt
+				OR = {
+					any_tributary = { count >= 3 }
+					realm_size >= 60
+					has_landed_title = k_england
+				}
+			}
+		}
+
+		effect = {
+			prestige = -300
+			hidden_effect = { set_global_flag = bretwalda_proclaimed }
+			custom_tooltip = { text = blore_bretwalda_done_tt }
+			hidden_effect = { character_event = { id = BRITLORE.310 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_causeway = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			trait = mythos_giant
+			independent = yes
+			higher_tier_than = COUNT
+			NOT = { has_global_flag = giants_causeway }
+			NOT = { has_character_flag = building_causeway }
+			NOT = { character = 268458 }
+			OR = {
+				has_landed_title = d_moray
+				any_demesne_province = { region = custom_scotland }
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 0.4
+			prestige >= 200
+		}
+
+		effect = {
+			scaled_wealth = -0.4
+			prestige = -100
+			hidden_effect = { set_character_flag = building_causeway }
+			custom_tooltip = { text = blore_causeway_tt }
+			hidden_effect = { character_event = { id = BRITLORE.400 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_tara = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_landed_title = k_ireland
+			culture_group = celtic
+			NOT = { has_character_flag = tara_crowned }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			c_meath = {
+				holder_scope = {
+					OR = {
+						character = ROOT
+						any_liege = { character = ROOT }
+					}
+				}
+			}
+			scaled_wealth >= 0.3
+			prestige >= 200
+			custom_tooltip = {
+				text = blore_tara_cd_tt
+				NOT = { has_character_modifier = blore_silent_stone }
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.3
+			custom_tooltip = { text = blore_tara_tt }
+			hidden_effect = { character_event = { id = BRITLORE.500 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_hunt_abhartach = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_landed_title = k_ireland
+			NOT = { trait = vampire }
+			NOT = { character = 268591 }
+			c_268591 = {
+				is_alive = yes
+				ai = yes
+				any_liege = { character = ROOT }
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			prestige >= 100
+			custom_tooltip = {
+				text = blore_hunt_cd_tt
+				NOT = { has_character_modifier = blore_hunt_failed }
+			}
+		}
+
+		effect = {
+			prestige = -100
+			custom_tooltip = { text = blore_hunt_tt }
+			hidden_effect = { character_event = { id = BRITLORE.510 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_camelot = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			independent = yes
+			higher_tier_than = DUKE
+			capital_scope = { region = world_europe_west_british_isles }
+			NOT = { has_global_flag = camelot_built }
+			NOT = { has_character_flag = building_camelot }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 1
+			prestige >= 300
+		}
+
+		effect = {
+			scaled_wealth = -1
+			hidden_effect = { set_character_flag = building_camelot }
+			custom_tooltip = { text = blore_camelot_tt }
+			hidden_effect = { character_event = { id = BRITLORE.600 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	blore_lake = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			has_artifact = excalibur
+			NOT = { has_character_flag = is_arthur_pendragon }
+			NOT = { has_character_flag = excalibur_worthy }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = blore_lake_cd_tt
+				NOT = { has_character_modifier = blore_turned_away }
+				NOT = { has_character_flag = riding_to_lake }
+			}
+		}
+
+		effect = {
+			hidden_effect = { set_character_flag = riding_to_lake }
+			custom_tooltip = { text = blore_to_lake_tt }
+			hidden_effect = { character_event = { id = BRITLORE.710 days = 20 random = 10 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+targetted_decisions = {
+	blore_grail_quest = {
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 12
+		only_playable = yes
+
+		from_potential = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			has_global_flag = round_table_founded
+			is_landed = yes
+			religion_group = christian
+			NOT = { has_global_flag = found_the_holy_grail }
+		}
+
+		potential = {
+			has_minor_title = title_round_table_knight
+			is_ruler = no
+			employer = { character = FROM }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			in_command = no
+			is_inaccessible_trigger = no
+			FROM = {
+				prisoner = no
+				piety >= 100
+				custom_tooltip = {
+					text = blore_grail_cd_tt
+					NOT = { has_character_modifier = blore_grail_sent }
+				}
+			}
+		}
+
+		effect = {
+			FROM = {
+				piety = -100
+				add_character_modifier = { name = blore_grail_sent years = 10 }
+			}
+			hidden_effect = {
+				set_character_flag = do_not_disturb
+				set_character_flag = on_grail_quest
+				set_variable = { which = grail_worth value = 0 }
+				character_event = { id = BRITLORE.200 days = 240 random = 120 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

@@ -391,6 +391,10 @@ excalibur = {
 		is_adult = yes
 		has_landed_title = k_wales
 		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		OR = { # Avalon: o herdeiro precisa provar que a merece (BRITLORE.710)
+			has_character_flag = is_arthur_pendragon
+			has_character_flag = excalibur_worthy
+		}
 	}
 	allowed_gift = {
 		always = no

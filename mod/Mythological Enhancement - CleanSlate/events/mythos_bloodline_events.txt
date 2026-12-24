@@ -2362,7 +2362,7 @@ character_event = {
 		new_character = {
 			reverse_opinion = { who = ROOT modifier = bound_by_magic years = 100 }
 			if = {
-				limit = { culture = draconic }
+				limit = { culture_group = dragon_culture_group }
 				set_graphical_culture = french
 			}
 		}
@@ -2407,7 +2407,7 @@ character_event = {
 		new_character = {
 			reverse_opinion = { who = ROOT modifier = bound_by_magic years = 100 }
 			if = {
-				limit = { culture = draconic }
+				limit = { culture_group = dragon_culture_group }
 				set_graphical_culture = french
 			}
 		}
@@ -2451,7 +2451,7 @@ character_event = {
 		new_character = {
 			reverse_opinion = { who = ROOT modifier = bound_by_magic years = 100 }
 			if = {
-				limit = { culture = draconic }
+				limit = { culture_group = dragon_culture_group }
 				set_graphical_culture = french
 			}
 		}
@@ -2497,7 +2497,7 @@ character_event = {
 		new_character = {
 			reverse_opinion = { who = ROOT modifier = bound_by_magic years = 100 }
 			if = {
-				limit = { culture = draconic }
+				limit = { culture_group = dragon_culture_group }
 				set_graphical_culture = french
 			}
 		}
@@ -2541,7 +2541,7 @@ character_event = {
 		new_character = {
 			reverse_opinion = { who = ROOT modifier = bound_by_magic years = 100 }
 			if = {
-				limit = { culture = draconic }
+				limit = { culture_group = dragon_culture_group }
 				set_graphical_culture = french
 			}
 		}
@@ -3608,7 +3608,7 @@ character_event = {
 						trait = dragon
 						religion = draconic_pagan
 						religion = draconic_pagan_reformed
-						culture = draconic
+						culture_group = dragon_culture_group
 						trait = dragonborn
 						check_variable = { which = dragon_kills which = global_bloodline_monster_hunter_kills_needed }
 						NOT = { any_character = { is_within_diplo_range = PREV trait = dragon } }
@@ -3783,7 +3783,7 @@ character_event = {
 						trait = dragon
 						religion = draconic_pagan
 						religion = draconic_pagan_reformed
-						culture = draconic
+						culture_group = dragon_culture_group
 						any_owned_bloodline = { has_bloodline_flag = bloodline_monster_hunter }
 					}
 				}

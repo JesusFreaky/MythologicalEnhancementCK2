@@ -166,7 +166,7 @@
 	dynasty=1049229
 	# #Too cheesy.
 	religion="draconic_pagan"
-	culture="draconic"
+	culture=helscale
 	trait="bastard"
 	trait="demi_god"
 	trait="dragon"
@@ -6695,7 +6695,7 @@
 	name="Apalala"
 	dynasty=1049429
 	religion=draconic_pagan
-	culture=draconic
+	culture=jadescale
 	martial=9
 	diplomacy=5
 	stewardship=10
@@ -6747,7 +6747,7 @@
 	name="Tarasque"
 	dynasty=1049428
 	religion=draconic_pagan
-	culture=draconic
+	culture=helscale
 	martial=13
 	diplomacy=5
 	stewardship=8
@@ -6806,7 +6806,7 @@
 	trait=strong_1
 	trait=inspiring_leader
 	trait=skilled_tactician
-	trait=heldragon
+	trait=highdragon
 	trait=brave
 	trait=just
 	trait=ambitious
@@ -6855,7 +6855,7 @@
 	trait=genius
 	trait=inspiring_leader
 	trait=brilliant_strategist
-	trait=heldragon
+	trait=highdragon
 	trait=greedy
 	trait=patient
 	trait=brave
@@ -6894,7 +6894,7 @@
 	name="Bisterne"
 	dynasty=1049483
 	religion=draconic_pagan
-	culture=draconic
+	culture=helscale
 	martial=9
 	diplomacy=5
 	stewardship=8
@@ -6948,7 +6948,7 @@
 	learning=6
 	trait=dragon
 	trait=skilled_tactician
-	trait=heldragon
+	trait=highdragon
 	trait=brave
 	trait=honest
 	trait=stubborn
@@ -6986,7 +6986,7 @@
 	name="Ofnir"
 	dynasty=1049485
 	religion=draconic_pagan
-	culture=draconic
+	culture=jadescale
 	martial=9
 	diplomacy=5
 	stewardship=8
@@ -7032,7 +7032,7 @@
 	name="Zmey"
 	dynasty=1049486
 	religion=draconic_pagan
-	culture=draconic
+	culture=helscale
 	martial=9
 	diplomacy=5
 	stewardship=8
@@ -7078,7 +7078,7 @@
 	name="Lindwyr"
 	dynasty=1049487
 	religion=draconic_pagan
-	culture=draconic
+	culture=jadescale
 	martial=9
 	diplomacy=11
 	stewardship=11
@@ -7128,7 +7128,7 @@
 	female=yes
 	dynasty=1049488
 	religion=draconic_pagan
-	culture=draconic
+	culture=jadescale
 	martial=9
 	diplomacy=5
 	stewardship=8
@@ -7186,7 +7186,7 @@
 	trait=genius
 	trait=arcane_master
 	trait=brilliant_strategist
-	trait=heldragon
+	trait=highdragon
 	trait=cruel
 	trait=brave
 	trait=stubborn
@@ -7237,7 +7237,7 @@
 	learning=6
 	trait=dragon
 	trait=skilled_tactician
-	trait=heldragon
+	trait=highdragon
 	trait=envious
 	trait=greedy
 	trait=brave
@@ -7275,7 +7275,7 @@
 	name="Drac"
 	dynasty=1049491
 	religion=draconic_pagan
-	culture=draconic
+	culture=jadescale
 	martial=9
 	diplomacy=5
 	stewardship=8
@@ -7321,7 +7321,7 @@
 	name="Guivre"
 	dynasty=1049492
 	religion=draconic_pagan
-	culture=draconic
+	culture=helscale
 	martial=9
 	diplomacy=5
 	stewardship=8
@@ -9667,13 +9667,14 @@
 	name="Fjordrak"
 	dynasty=1049515
 	religion=draconic_pagan
-	culture=draconic
+	culture=helscale
 	martial=9
 	diplomacy=5
 	stewardship=8
 	intrigue=6
 	learning=6
 	trait=dragon
+	trait=heldragon
 	trait=skilled_tactician
 	trait=brave
 	trait=stubborn
@@ -10722,5 +10723,302 @@
 		add_claim = d_scalovia
 		add_claim = d_yatvingia
 		effect = { set_government_type = pack_rule_government }
+	}
+}
+
+# Mythological: gigantes das Highlands em 769
+268953 = {
+	name = "Benandonner"
+	dynasty = 1049539
+	religion = jotnar
+	culture = jotunn
+	immortal_age = 40
+	martial = 12
+	diplomacy = 5
+	stewardship = 8
+	intrigue = 4
+	learning = 4
+	trait = mythos_giant
+	trait = giant_bergrisar
+	trait = strong_1
+	trait = brilliant_strategist
+	trait = brave
+	trait = proud
+	trait = ambitious
+	trait = heavy_infantry_leader
+	disallow_random_traits = yes
+	650.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	666.1.1 = {
+		add_trait = size_4
+	}
+	760.1.1 = {
+		add_spouse = 268955
+	}
+}
+
+268954 = {
+	name = "Fachan"
+	dynasty = 1049540
+	religion = jotnar
+	culture = jotunn
+	immortal_age = 30
+	martial = 9
+	diplomacy = 4
+	stewardship = 6
+	intrigue = 7
+	learning = 4
+	trait = mythos_giant
+	trait = giant_bergrisar
+	trait = strong_1
+	trait = skilled_tactician
+	trait = wroth
+	trait = brave
+	disallow_random_traits = yes
+	700.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	716.1.1 = {
+		add_trait = size_3
+	}
+}
+
+268955 = {
+	name = "Cailleach"
+	female = yes
+	dynasty = 1049540
+	religion = jotnar
+	culture = jotunn
+	immortal_age = 30
+	martial = 5
+	diplomacy = 6
+	stewardship = 9
+	intrigue = 9
+	learning = 10
+	trait = mythos_giant
+	trait = giant_bergrisar
+	trait = strong_1
+	trait = patient
+	trait = cruel
+	disallow_random_traits = yes
+	680.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	696.1.1 = {
+		add_trait = size_3
+	}
+}
+
+268956 = {
+	name = "Angus"
+	dynasty = 1049539
+	religion = jotnar
+	culture = jotunn
+	father = 268953
+	mother = 268955
+	martial = 5
+	diplomacy = 4
+	stewardship = 4
+	intrigue = 3
+	learning = 3
+	trait = mythos_giant
+	trait = giant_bergrisar
+	disallow_random_traits = yes
+	762.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+}
+
+# Os Dragonborn de Montserrat
+268957 = {
+	name = "Tiber"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 12
+	diplomacy = 9
+	stewardship = 8
+	intrigue = 6
+	learning = 8
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = brave
+	trait = ambitious
+	trait = strong
+	747.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+		create_bloodline = { type = BL_septim has_dlc = "Holy Fury" }
+	}
+	831.1.1 = {
+		death = yes
+	}
+}
+268958 = {
+	name = "Pelagius"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 9
+	diplomacy = 7
+	stewardship = 8
+	intrigue = 5
+	learning = 9
+	father = 268957
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = patient
+	trait = zealous
+	806.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	862.1.1 = {
+		death = yes
+	}
+}
+268959 = {
+	name = "Wulfharth"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 14
+	diplomacy = 6
+	stewardship = 6
+	intrigue = 5
+	learning = 8
+	father = 268958
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = brave
+	trait = stubborn
+	trait = strong
+	843.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	921.1.1 = {
+		death = yes
+	}
+}
+268963 = {
+	name = "Antiochus"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 8
+	diplomacy = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	father = 268959
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = gluttonous
+	trait = kind
+	880.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	920.1.1 = {
+		death = yes
+	}
+}
+268960 = {
+	name = "Uriel"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 10
+	diplomacy = 9
+	stewardship = 8
+	intrigue = 7
+	learning = 9
+	father = 268963
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = just
+	trait = patient
+	913.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	990.1.1 = {
+		death = yes
+	}
+}
+268961 = {
+	name = "Magnus"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 9
+	diplomacy = 8
+	stewardship = 9
+	intrigue = 6
+	learning = 7
+	father = 268960
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = diligent
+	trait = just
+	975.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	1055.1.1 = {
+		death = yes
+	}
+}
+268964 = {
+	name = "Cephorus"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 10
+	diplomacy = 6
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	father = 268961
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = proud
+	trait = brave
+	1012.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	1050.1.1 = {
+		death = yes
+	}
+}
+268962 = {
+	name = "Martin"
+	dynasty = 1049541
+	religion = draconic_pagan
+	culture = draconic
+	martial = 9
+	diplomacy = 8
+	stewardship = 7
+	intrigue = 6
+	learning = 12
+	father = 268964
+	trait = dragonborn
+	trait = skilled_tactician
+	trait = brave
+	trait = kind
+	trait = humble
+	1044.1.1 = {
+		birth = yes
+		effect = { set_character_flag = checked_race }
+	}
+	1120.1.1 = {
+		death = yes
 	}
 }

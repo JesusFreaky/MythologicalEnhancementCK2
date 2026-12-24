@@ -1,0 +1,1533 @@
+namespace = BRITANNIA
+# Mythological Enhancement: rivais do Arthur Pendragon e o caos na Britannia
+# 1 Offa | 10-12 claims em etapas | 20-26 Coalizao Saxa | 30-37 Morgana e Mordred | 40-44 Mortos de Camlann
+
+character_event = {
+	id = BRITANNIA.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 205072
+		is_save_game = no
+		NOT = { year = 770 }
+	}
+
+	immediate = {
+		d_essex = {
+			holder_scope = {
+				if = {
+					limit = {
+						ai = yes
+						independent = yes
+						NOT = { character = ROOT }
+					}
+					save_event_target_as = offa_tributary_1
+					ROOT = {
+						make_tributary = {
+							who = event_target:offa_tributary_1
+							tributary_type = default
+						}
+					}
+				}
+			}
+		}
+		d_kent = {
+			holder_scope = {
+				if = {
+					limit = {
+						ai = yes
+						independent = yes
+						NOT = { character = ROOT }
+					}
+					save_event_target_as = offa_tributary_2
+					ROOT = {
+						make_tributary = {
+							who = event_target:offa_tributary_2
+							tributary_type = default
+						}
+					}
+				}
+			}
+		}
+		d_east_anglia = {
+			holder_scope = {
+				if = {
+					limit = {
+						ai = yes
+						independent = yes
+						NOT = { character = ROOT }
+					}
+					save_event_target_as = offa_tributary_3
+					ROOT = {
+						make_tributary = {
+							who = event_target:offa_tributary_3
+							tributary_type = default
+						}
+					}
+				}
+			}
+		}
+		d_hwicce = {
+			holder_scope = {
+				if = {
+					limit = {
+						ai = yes
+						independent = yes
+						NOT = { character = ROOT }
+					}
+					save_event_target_as = offa_tributary_4
+					ROOT = {
+						make_tributary = {
+							who = event_target:offa_tributary_4
+							tributary_type = default
+						}
+					}
+				}
+			}
+		}
+		d_wessex = {
+			holder_scope = {
+				if = {
+					limit = {
+						ai = yes
+						independent = yes
+						NOT = { character = ROOT }
+					}
+					add_alliance = { who = ROOT years = 10 }
+				}
+			}
+		}
+		add_character_modifier = {
+			name = britannia_offa
+			duration = -1
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.10
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		OR = {
+			AND = {
+				has_landed_title = k_wales
+				NOT = { has_global_flag = pendragon_claims_england }
+			}
+			AND = {
+				has_landed_title = k_england
+				NOT = { has_global_flag = pendragon_claims_north }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_landed_title = k_wales
+				NOT = { has_global_flag = pendragon_claims_england }
+			}
+			character_event = { id = BRITANNIA.11 }
+		}
+		if = {
+			limit = {
+				has_landed_title = k_england
+				NOT = { has_global_flag = pendragon_claims_north }
+			}
+			character_event = { id = BRITANNIA.12 }
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.11
+	title = EVTNAME_BRITANNIA_11
+	desc = EVTDESC_BRITANNIA_11
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = pendragon_claims_england
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_11
+		custom_tooltip = { text = britannia_claims_england_tt }
+		hidden_effect = {
+			k_england = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT NOT = { holder = ROOT } }
+					ROOT = { add_claim = PREV }
+				}
+			}
+		}
+		prestige = 100
+	}
+}
+
+character_event = {
+	id = BRITANNIA.12
+	title = EVTNAME_BRITANNIA_12
+	desc = EVTDESC_BRITANNIA_12
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = pendragon_claims_north
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_12
+		custom_tooltip = { text = britannia_claims_north_tt }
+		hidden_effect = {
+			k_scotland = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT NOT = { holder = ROOT } }
+					ROOT = { add_claim = PREV }
+				}
+			}
+			k_ireland = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT NOT = { holder = ROOT } }
+					ROOT = { add_claim = PREV }
+				}
+			}
+		}
+		prestige = 200
+	}
+}
+
+character_event = {
+	id = BRITANNIA.20
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		has_landed_title = k_wales
+		independent = yes
+		is_adult = yes
+		prisoner = no
+		has_global_flag = pendragon_claims_england
+		NOT = { has_global_flag = saxon_coalition_done }
+		NOT = { has_character_flag = saxon_coalition_pending }
+		NOT = { has_landed_title = k_england }
+		any_independent_ruler = {
+			independent = yes
+			ai = yes
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_landed = yes
+			capital_scope = { region = custom_england }
+			NOT = { character = ROOT }
+			NOT = { culture_group = undead_culture_group }
+			realm_size >= 3
+		}
+	}
+
+	immediate = {
+		set_character_flag = saxon_coalition_pending
+		if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					character = 205072
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					character = 205072
+				}
+				save_global_event_target_as = saxon_coalition_leader
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					has_landed_title = d_mercia
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					has_landed_title = d_mercia
+				}
+				save_global_event_target_as = saxon_coalition_leader
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					realm_size >= 8
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					realm_size >= 8
+				}
+				save_global_event_target_as = saxon_coalition_leader
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					realm_size >= 3
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					is_landed = yes
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+					NOT = { culture_group = undead_culture_group }
+					realm_size >= 3
+				}
+				save_global_event_target_as = saxon_coalition_leader
+			}
+		}
+		clr_character_flag = saxon_coalition_weak
+		any_independent_ruler = {
+			limit = {
+				is_landed = yes
+				capital_scope = { region = custom_england }
+				NOT = { character = ROOT }
+				NOT = { character = event_target:saxon_coalition_leader }
+				NOT = { suzerain = { character = ROOT } }
+			}
+			if = {
+				limit = { ai = yes }
+				add_alliance = { who = event_target:saxon_coalition_leader years = 10 }
+				opinion = {
+					name = opinion_angry
+					who = ROOT
+					years = 10
+				}
+			}
+			else = {
+				character_event = { id = BRITANNIA.22 }
+			}
+		}
+		character_event = { id = BRITANNIA.21 days = 30 }
+	}
+}
+
+character_event = {
+	id = BRITANNIA.21
+	title = EVTNAME_BRITANNIA_21
+	desc = EVTDESC_BRITANNIA_21
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITANNIA_21
+		prestige = 100
+		hidden_effect = {
+			character_event = { id = BRITANNIA.27 days = 60 random = 30 }
+			character_event = { id = BRITANNIA.28 days = 120 random = 120 }
+		}
+		custom_tooltip = { text = britannia_war_soon_tt }
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_21
+		scaled_wealth = -0.75
+		set_character_flag = saxon_coalition_weak
+		hidden_effect = {
+			character_event = { id = BRITANNIA.27 days = 420 random = 120 }
+			character_event = { id = BRITANNIA.28 days = 870 random = 300 }
+		}
+		custom_tooltip = { text = britannia_war_later_tt }
+	}
+
+	option = {
+		name = EVTOPTC_BRITANNIA_21
+		trigger = {
+			any_courtier = {
+				has_character_flag = is_merlin
+				prisoner = no
+			}
+		}
+		prestige = -50
+		hidden_effect = {
+			random = {
+				chance = 60
+				set_character_flag = saxon_coalition_weak
+			}
+			character_event = { id = BRITANNIA.27 days = 120 random = 60 }
+			character_event = { id = BRITANNIA.28 days = 240 random = 150 }
+		}
+		custom_tooltip = { text = britannia_merlin_whispers_tt }
+	}
+}
+
+character_event = {
+	id = BRITANNIA.22
+	title = EVTNAME_BRITANNIA_22
+	desc = EVTDESC_BRITANNIA_22
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITANNIA_22
+		add_alliance = { who = event_target:saxon_coalition_leader years = 10 }
+		opinion = {
+			name = opinion_angry
+			who = FROM
+			years = 10
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_22
+		prestige = -25
+	}
+}
+
+character_event = {
+	id = BRITANNIA.23
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_landed_title = k_wales
+				independent = yes
+				event_target:saxon_coalition_leader = {
+					is_alive = yes
+					independent = yes
+					is_landed = yes
+					ai = yes
+					prisoner = no
+					NOT = { war_with = ROOT }
+				}
+			}
+			event_target:saxon_coalition_leader = {
+				set_character_flag = saxon_coalition_leader
+				capital_scope = { save_event_target_as = saxon_muster }
+				wealth = 200
+				if = {
+					limit = { ROOT = { has_character_flag = saxon_coalition_weak } }
+					spawn_unit = {
+						province = event_target:saxon_muster
+						home = event_target:saxon_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.2
+						match_min = 600
+						match_max = 3000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = saxon_coalition
+					}
+				}
+				else = {
+					spawn_unit = {
+						province = event_target:saxon_muster
+						home = event_target:saxon_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.4
+						match_min = 1200
+						match_max = 6000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = saxon_coalition
+					}
+				}
+				unsafe_war = {
+					target = ROOT
+					casus_belli = saxon_coalition
+				}
+			}
+			set_global_flag = saxon_coalition_done
+			character_event = { id = BRITANNIA.24 }
+		}
+		else = {
+			clr_character_flag = saxon_coalition_pending
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.24
+	title = EVTNAME_BRITANNIA_24
+	desc = EVTDESC_BRITANNIA_24
+	picture = GFX_evt_declare_war
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITANNIA_24
+		add_character_modifier = {
+			name = britannia_badon_stand
+			years = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_24
+		prestige = 100
+		add_character_modifier = {
+			name = britannia_badon_charge
+			years = 2
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.25
+	title = EVTNAME_BRITANNIA_25
+	desc = EVTDESC_BRITANNIA_25
+	picture = GFX_evt_died_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		prestige = -500
+		any_demesne_title = {
+			limit = {
+				real_tier = COUNT
+				de_jure_liege_or_above = k_england
+			}
+			usurp_title = {
+				target = event_target:saxon_coalition_leader
+				type = claim
+			}
+		}
+		event_target:saxon_coalition_leader = { clr_character_flag = saxon_coalition_leader }
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_25
+		prestige = 50
+		add_character_modifier = {
+			name = britannia_badon_lost
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_25
+		scaled_wealth = -0.25
+		piety = 100
+		add_character_modifier = {
+			name = britannia_badon_lost
+			years = 3
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.26
+	title = EVTNAME_BRITANNIA_26
+	desc = EVTDESC_BRITANNIA_26
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:saxon_coalition_leader = { clr_character_flag = saxon_coalition_leader }
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_26
+		prestige = 500
+		add_character_modifier = {
+			name = britannia_badon_won
+			years = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_26
+		prestige = 250
+		piety = 250
+		add_character_modifier = {
+			name = britannia_badon_mercy
+			years = 15
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.30
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+	has_character_flag = is_arthur_pendragon
+
+	trigger = {
+		is_adult = yes
+		independent = yes
+		prisoner = no
+		realm_size >= 20
+		NOT = { has_global_flag = morgana_arrived }
+	}
+
+	immediate = {
+		set_global_flag = morgana_arrived
+		character_event = { id = BRITANNIA.31 days = 30 }
+	}
+}
+
+character_event = {
+	id = BRITANNIA.31
+	title = EVTNAME_BRITANNIA_31
+	desc = EVTDESC_BRITANNIA_31
+	picture = GFX_evt_coast_night
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		create_character = {
+			name = "Morgana"
+			age = 34
+			female = yes
+			dynasty = NONE
+			random_traits = no
+			religion = druidic
+			culture = ROOT
+			attributes = { diplomacy = 10 martial = 5 stewardship = 8 intrigue = 19 learning = 18 }
+			trait = elusive_shadow
+			trait = magic_heritage
+			trait = ambitious
+			trait = deceitful
+			trait = envious
+		}
+		new_character = {
+			set_character_flag = is_morgana
+			save_global_event_target_as = pendragon_morgana
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_31
+		custom_tooltip = { text = britannia_morgana_stays_tt }
+		add_character_modifier = {
+			name = britannia_morgana_counsel
+			years = 8
+		}
+		hidden_effect = {
+			character_event = { id = BRITANNIA.32 days = 2200 random = 1000 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_31
+		trigger = {
+			any_courtier = {
+				has_character_flag = is_merlin
+				prisoner = no
+			}
+		}
+		custom_tooltip = { text = britannia_morgana_watched_tt }
+		set_character_flag = merlin_watches_morgana
+		hidden_effect = {
+			event_target:pendragon_morgana = {
+				opinion = {
+					name = opinion_angry
+					who = ROOT
+					years = 10
+				}
+			}
+		}
+		hidden_effect = {
+			character_event = { id = BRITANNIA.32 days = 2200 random = 1000 }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_BRITANNIA_31
+		prestige = -50
+		set_character_flag = morgana_refused
+		custom_tooltip = { text = britannia_morgana_leaves_tt }
+		hidden_effect = {
+			event_target:pendragon_morgana = { death = { death_reason = death_missing } }
+			character_event = { id = BRITANNIA.33 days = 3400 random = 1400 }
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.32
+	title = EVTNAME_BRITANNIA_32
+	desc = EVTDESC_BRITANNIA_32
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ruler = yes
+	}
+
+	immediate = {
+		create_character = {
+			name = "Mordred"
+			age = 19
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 9 martial = 18 stewardship = 9 intrigue = 15 learning = 8 }
+			trait = brilliant_strategist
+			trait = ambitious
+			trait = deceitful
+			trait = brave
+			trait = strong_1
+		}
+		new_character = {
+			set_character_flag = is_mordred
+			save_global_event_target_as = pendragon_mordred
+		}
+		character_event = { id = BRITANNIA.33 days = 1200 random = 900 }
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_32
+		custom_tooltip = { text = britannia_mordred_knight_tt }
+		set_character_flag = mordred_knighted
+		hidden_effect = {
+			event_target:pendragon_mordred = {
+				opinion = {
+					name = opinion_grateful
+					who = ROOT
+					years = 5
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_32
+		prestige = 50
+		custom_tooltip = { text = britannia_mordred_waits_tt }
+	}
+
+	option = {
+		name = EVTOPTC_BRITANNIA_32
+		piety = -50
+		set_character_flag = mordred_exiled
+		custom_tooltip = { text = britannia_mordred_leaves_tt }
+		hidden_effect = {
+			event_target:pendragon_mordred = { death = { death_reason = death_missing } }
+			if = {
+				limit = { event_target:pendragon_morgana = { is_alive = yes } }
+				event_target:pendragon_morgana = { death = { death_reason = death_missing } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.33
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ruler = yes
+		independent = yes
+		prisoner = no
+		higher_real_tier_than = COUNT
+	}
+
+	immediate = {
+		if = {
+			limit = { has_character_flag = mordred_knighted }
+			random_list = {
+				35 = {
+					mult_modifier = {
+						factor = 1.5
+						diplomacy >= 15
+					}
+					mult_modifier = {
+						factor = 1.5
+						has_character_flag = merlin_watches_morgana
+					}
+					character_event = { id = BRITANNIA.37 }
+				}
+				65 = {
+					character_event = { id = BRITANNIA.34 }
+				}
+			}
+		}
+		else = {
+			character_event = { id = BRITANNIA.34 }
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.34
+	title = EVTNAME_BRITANNIA_34
+	desc = EVTDESC_BRITANNIA_34
+	picture = GFX_evt_riders_night_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = mordred_war_resolved
+		if = {
+			limit = {
+				NOT = { event_target:pendragon_mordred = { is_alive = yes } }
+			}
+			create_character = {
+				name = "Mordred"
+				age = 19
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 9 martial = 18 stewardship = 9 intrigue = 15 learning = 8 }
+				trait = brilliant_strategist
+				trait = ambitious
+				trait = deceitful
+				trait = brave
+				trait = strong_1
+			}
+			new_character = {
+				set_character_flag = is_mordred
+				save_global_event_target_as = pendragon_mordred
+			}
+		}
+		random_realm_province = {
+			limit = {
+				region = world_europe_west_british_isles
+				is_occupied = no
+				NOT = { ROOT = { capital_scope = { province = PREVPREV } } }
+			}
+			save_event_target_as = mordred_muster
+		}
+		if = {
+			limit = {
+				NOT = { event_target:mordred_muster = { has_owner = yes } }
+			}
+			capital_scope = { save_event_target_as = mordred_muster }
+		}
+		primary_title = {
+			save_event_target_as = mordred_prize
+			event_target:pendragon_mordred = { add_claim = PREV }
+		}
+		event_target:pendragon_mordred = {
+			set_defacto_liege = THIS
+			create_title = {
+				tier = DUKE
+				landless = yes
+				temporary = yes
+				adventurer = yes
+				culture = ROOT
+				name = "MORDRED_REBELLION"
+				holder = THIS
+			}
+			set_character_flag = mordred_rebel
+			wealth = 200
+			if = {
+				limit = {
+					OR = {
+						ROOT = { has_character_flag = merlin_watches_morgana }
+						ROOT = { has_character_flag = mordred_exiled }
+					}
+				}
+				spawn_unit = {
+					province = event_target:mordred_muster
+					home = event_target:mordred_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.25
+					match_min = 700
+					match_max = 4000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = mordred_rebellion
+				}
+				spawn_unit = {
+					province = event_target:mordred_muster
+					home = event_target:mordred_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.25
+					match_min = 700
+					match_max = 4000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = mordred_rebellion
+				}
+			}
+			else = {
+				spawn_unit = {
+					province = event_target:mordred_muster
+					home = event_target:mordred_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.35
+					match_min = 1000
+					match_max = 6000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = mordred_rebellion
+				}
+				spawn_unit = {
+					province = event_target:mordred_muster
+					home = event_target:mordred_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.35
+					match_min = 1000
+					match_max = 6000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = mordred_rebellion
+				}
+			}
+			unsafe_war = {
+				target = ROOT
+				casus_belli = mordred_rebellion
+				thirdparty_title = event_target:mordred_prize
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_34
+		prestige = 100
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_34
+		prestige = -200
+		custom_tooltip = { text = britannia_loyal_knights_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = arthur_muster }
+			spawn_unit = {
+				province = event_target:arthur_muster
+				home = event_target:arthur_muster
+				owner = ROOT
+				troops = {
+					heavy_infantry = { 500 500 }
+					knights = { 300 300 }
+				}
+				attrition = 0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.35
+	title = EVTNAME_BRITANNIA_35
+	desc = EVTDESC_BRITANNIA_35
+	picture = GFX_evt_death_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { event_target:pendragon_mordred = { is_alive = yes } }
+				event_target:pendragon_mordred = {
+					death = {
+						death_reason = death_battle
+						killer = ROOT
+					}
+				}
+			}
+			if = {
+				limit = { event_target:pendragon_morgana = { is_alive = yes } }
+				event_target:pendragon_morgana = { death = { death_reason = death_missing } }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_35
+		piety = 250
+		add_character_modifier = {
+			name = britannia_camlann_grief
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_35
+		prestige = 500
+		add_character_modifier = {
+			name = britannia_camlann_fear
+			years = 10
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.36
+	title = EVTNAME_BRITANNIA_36
+	desc = EVTDESC_BRITANNIA_36
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		prestige = -300
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_36
+		prestige = 50
+		add_character_modifier = {
+			name = britannia_betrayed_king
+			years = 10
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_36
+		piety = 300
+	}
+}
+
+character_event = {
+	id = BRITANNIA.37
+	title = EVTNAME_BRITANNIA_37
+	desc = EVTDESC_BRITANNIA_37
+	picture = GFX_evt_council_speaker
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:pendragon_mordred = { is_alive = yes }
+	}
+
+	immediate = {
+		hidden_effect = {
+			event_target:pendragon_mordred = {
+				add_trait = honest
+				remove_trait = deceitful
+				opinion = {
+					name = opinion_grateful
+					who = ROOT
+					years = 30
+				}
+			}
+			if = {
+				limit = { event_target:pendragon_morgana = { is_alive = yes } }
+				event_target:pendragon_morgana = { death = { death_reason = death_missing } }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_37
+		prestige = 300
+		add_character_modifier = {
+			name = britannia_round_table
+			years = 20
+		}
+		custom_tooltip = { text = britannia_mordred_loyal_tt }
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_37
+		scaled_wealth = -0.25
+		prestige = 150
+		custom_tooltip = { text = britannia_mordred_claimless_tt }
+		event_target:pendragon_mordred = { add_friend = ROOT }
+	}
+}
+
+character_event = {
+	id = BRITANNIA.40
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		capital_scope = { region = world_europe_west_british_isles }
+		NOT = { has_character_flag = britannia_long_war }
+		NOT = { culture_group = undead_culture_group }
+		FROM = {
+			NOT = { has_character_flag = camlann_dead_leader }
+		}
+	}
+
+	immediate = {
+		set_character_flag = britannia_long_war
+	}
+}
+
+character_event = {
+	id = BRITANNIA.41
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = britannia_long_war
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				had_character_flag = {
+					flag = britannia_long_war
+					years >= 3
+				}
+				is_landed = yes
+				independent = yes
+				capital_scope = { region = world_europe_west_british_isles }
+				OR = {
+					NOT = { has_global_flag = camlann_dead_rose }
+					had_global_flag = {
+						flag = camlann_dead_rose
+						years >= 15
+					}
+				}
+			}
+			random = {
+				chance = 60
+				clr_global_flag = camlann_dead_rose
+				set_global_flag = camlann_dead_rose
+				character_event = { id = BRITANNIA.42 days = 60 random = 90 }
+			}
+		}
+		clr_character_flag = britannia_long_war
+	}
+}
+
+character_event = {
+	id = BRITANNIA.42
+	title = EVTNAME_BRITANNIA_42
+	desc = EVTDESC_BRITANNIA_42
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		independent = yes
+		any_realm_province = { region = world_europe_west_british_isles }
+	}
+
+	immediate = {
+		clr_character_flag = camlann_war_resolved
+		random_realm_province = {
+			limit = { region = world_europe_west_british_isles }
+			preferred_limit = {
+				region = world_europe_west_british_isles
+				is_occupied = no
+				NOT = { ROOT = { capital_scope = { province = PREVPREV } } }
+			}
+			save_event_target_as = camlann_field
+		}
+		create_character = {
+			random_traits = no
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 30
+			attributes = { martial = 12 }
+			trait = zombie
+			trait = skilled_tactician
+		}
+		new_character = {
+			save_event_target_as = camlann_dead_leader
+			set_undead_culture = yes
+			religion = the_damned
+			set_graphical_culture = undead_revenant
+			set_character_flag = camlann_dead_leader
+			set_defacto_liege = THIS
+			create_title = {
+				tier = DUKE
+				landless = yes
+				temporary = yes
+				rebel = yes
+				culture = ROOT
+				name = "CAMLANN_DEAD"
+				holder = THIS
+			}
+			wealth = 50
+			spawn_unit = {
+				province = event_target:camlann_field
+				home = event_target:camlann_field
+				owner = THIS
+				troops = {
+					zombie_troops = { 700 700 }
+				}
+				attrition = 0.5
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = camlann_dead
+			}
+			spawn_unit = {
+				province = event_target:camlann_field
+				home = event_target:camlann_field
+				owner = THIS
+				troops = {
+					zombie_troops = { 700 700 }
+				}
+				attrition = 0.5
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = camlann_dead
+			}
+			spawn_unit = {
+				province = event_target:camlann_field
+				home = event_target:camlann_field
+				owner = THIS
+				troops = {
+					zombie_troops = { 700 700 }
+				}
+				attrition = 0.5
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = camlann_dead
+			}
+			if = {
+				limit = { ROOT = { realm_size >= 30 } }
+				spawn_unit = {
+					province = event_target:camlann_field
+					home = event_target:camlann_field
+					owner = THIS
+					troops = {
+						zombie_troops = { 700 700 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = camlann_dead
+				}
+				spawn_unit = {
+					province = event_target:camlann_field
+					home = event_target:camlann_field
+					owner = THIS
+					troops = {
+						zombie_troops = { 700 700 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = camlann_dead
+				}
+				spawn_unit = {
+					province = event_target:camlann_field
+					home = event_target:camlann_field
+					owner = THIS
+					troops = {
+						zombie_troops = { 700 700 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = camlann_dead
+				}
+			}
+			unsafe_war = {
+				target = ROOT
+				casus_belli = camlann_dead
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_42
+		prestige = 100
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_42
+		scaled_wealth = -0.2
+		piety = 100
+		add_character_modifier = {
+			name = britannia_blessed_blades
+			years = 2
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.43
+	title = EVTNAME_BRITANNIA_43
+	desc = EVTDESC_BRITANNIA_43
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_BRITANNIA_43
+		piety = 200
+		prestige = 200
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_43
+		scaled_wealth = 0.3
+		prestige = 100
+		piety = -50
+	}
+}
+
+character_event = {
+	id = BRITANNIA.44
+	title = EVTNAME_BRITANNIA_44
+	desc = EVTDESC_BRITANNIA_44
+	picture = GFX_evt_died_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		prestige = -300
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_44
+		scaled_wealth = -0.3
+		add_character_modifier = {
+			name = britannia_dead_harvest
+			years = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_44
+		piety = 100
+		add_character_modifier = {
+			name = britannia_dead_harvest
+			years = 5
+		}
+	}
+}
+
+# Coalizao Saxa: espioes na fronteira, entre o aviso e a guerra
+character_event = {
+	id = BRITANNIA.27
+	title = EVTNAME_BRITANNIA_27
+	desc = EVTDESC_BRITANNIA_27
+	picture = GFX_evt_spymaster
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = saxon_coalition_pending
+		has_landed_title = k_wales
+		independent = yes
+		NOT = { has_global_flag = saxon_coalition_done }
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			ai = yes
+			prisoner = no
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_27
+		scaled_wealth = -0.2
+		add_character_modifier = {
+			name = britannia_border_forts
+			years = 4
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_27
+		scaled_wealth = -0.2
+		add_character_modifier = {
+			name = britannia_border_muster
+			years = 4
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTC_BRITANNIA_27
+		prestige = 50
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Coalizao Saxa: marca a guerra para dali a 30 dias e mostra o ultimo aviso
+character_event = {
+	id = BRITANNIA.28
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		character_event = { id = BRITANNIA.23 days = 30 }
+		character_event = { id = BRITANNIA.29 }
+	}
+}
+
+# Coalizao Saxa: sonho antes da guerra
+character_event = {
+	id = BRITANNIA.29
+	title = EVTNAME_BRITANNIA_29
+	desc = {
+		text = EVTDESC_BRITANNIA_29_MERLIN
+		trigger = {
+			any_courtier = {
+				has_character_flag = is_merlin
+				prisoner = no
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_BRITANNIA_29
+		trigger = {
+			NOT = {
+				any_courtier = {
+					has_character_flag = is_merlin
+					prisoner = no
+				}
+			}
+		}
+	}
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = saxon_coalition_pending
+		has_landed_title = k_wales
+		independent = yes
+		NOT = { has_global_flag = saxon_coalition_done }
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			ai = yes
+			prisoner = no
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_BRITANNIA_29
+		custom_tooltip = { text = britannia_war_month_tt }
+		prestige = 50
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_BRITANNIA_29
+		custom_tooltip = { text = britannia_war_month_tt }
+		piety = 50
+		ai_chance = { factor = 50 }
+	}
+}

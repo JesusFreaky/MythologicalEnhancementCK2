@@ -311,7 +311,7 @@ culture_spread = {
 			}
 		}
 	}
-modifier = { factor = 10 culture = draconic FROM = { religion = draconic_pagan } } modifier = { factor = 2 culture = vampire_culture FROM = { religion = satanist } } modifier = { factor = 5 culture = jotunn FROM = { religion = jotnar } } }
+modifier = { factor = 10 culture_group = dragon_culture_group FROM = { religion = draconic_pagan } } modifier = { factor = 2 culture = vampire_culture FROM = { religion = satanist } } modifier = { factor = 5 culture = jotunn FROM = { religion = jotnar } } }
 
 religion_group_spawn = {
 	factor = 100
@@ -470,7 +470,7 @@ religion_group_spread = {
 			option = checked
 		}
 	}
-modifier = { factor = 0.1 religion_group = other_group } modifier = { factor = 10 religion_group = other_group FROM = { culture = vampire_culture } } modifier = { factor = 4 religion_group = pagan_group FROM = { OR = { culture = draconic culture = jotunn } } } }
+modifier = { factor = 0.1 religion_group = other_group } modifier = { factor = 10 religion_group = other_group FROM = { culture = vampire_culture } } modifier = { factor = 4 religion_group = pagan_group FROM = { OR = { culture_group = dragon_culture_group culture = jotunn } } } }
 
 religion_spread = {
 	factor = 100
@@ -613,7 +613,7 @@ religion_spread = {
 		}
 	}
 	mult_modifier = {
-		factor = 10 religion = draconic_pagan FROM = { culture = draconic } } modifier = { factor = 0.1 religion = draconic_pagan FROM = { OR = { government = marauding_dragon_government government = nomadic_government } } } modifier = { factor = 4 religion = jotnar FROM = { culture = jotunn } } modifier = { factor = 0.05 # Don't cross the channel too often
+		factor = 10 religion = draconic_pagan FROM = { culture_group = dragon_culture_group } } modifier = { factor = 0.1 religion = draconic_pagan FROM = { OR = { government = marauding_dragon_government government = nomadic_government } } } modifier = { factor = 4 religion = jotnar FROM = { culture = jotunn } } modifier = { factor = 0.05 # Don't cross the channel too often
 		OR = {
 			province = c_cornwall
 			province = c_french_leon

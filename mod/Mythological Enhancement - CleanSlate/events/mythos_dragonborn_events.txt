@@ -1,0 +1,2712 @@
+namespace = DBORN
+# Mythological Enhancement: o ultimo Dragonborn, Montserrat
+# 1-4 inicio e heranca | 10-18 caca | 20-25 Gritos | 30-35 republicas e defesa | 40-52 vida do heroi e Davakonus | 60-69 duelo | 70-72 guerras | 80-81 noticia
+# IA: decisoes checadas uma vez por ano, eventos de rotina so no on_yearly_pulse
+
+character_event = {
+	id = DBORN.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			character = 268957
+			character = 268959
+			character = 268960
+			character = 268962
+		}
+		is_landed = yes
+		is_save_game = no
+		NOT = { has_global_flag = last_dragonborn_lives }
+	}
+
+	immediate = {
+		set_character_flag = last_dragonborn
+		set_global_flag = last_dragonborn_lives
+		set_variable = { which = dborn_souls value = 0 }
+		set_variable = { which = dborn_slain value = 0 }
+		# Ninguem engole o heroi logo no comeco
+		any_independent_ruler = {
+			limit = { is_iberian_power_trigger = yes }
+			set_truce = { who = ROOT years = 10 }
+		}
+		# Guarda de Montserrat: sem custo e recompoe as perdas devagar
+		capital_scope = { save_event_target_as = dborn_home }
+		spawn_unit = {
+			province = event_target:dborn_home
+			home = event_target:dborn_home
+			owner = THIS
+			troops = {
+				heavy_infantry = { 450 450 }
+				archers = { 200 200 }
+				knights = { 150 150 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = dborn_guard
+		}
+		character_event = { id = DBORN.2 days = 20 }
+	}
+}
+
+character_event = {
+	id = DBORN.2
+	title = EVTNAME_DBORN_2
+	desc = EVTDESC_DBORN_2
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_2
+		add_character_modifier = { name = dborn_road years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_2
+		prestige = 50
+		change_learning = 1
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_2
+		piety = -25
+		add_character_modifier = { name = dborn_reluctant years = 10 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.3
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	immediate = {
+		clr_global_flag = last_dragonborn_lives
+		if = {
+			limit = {
+				current_heir = { is_septim_line_trigger = yes }
+			}
+			current_heir = { character_event = { id = DBORN.4 days = 20 } }
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.4
+	title = EVTNAME_DBORN_4
+	desc = EVTDESC_DBORN_4
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		is_septim_line_trigger = yes
+		NOT = { has_character_flag = last_dragonborn }
+		NOT = { has_character_flag = tiamat_host }
+		NOT = { has_global_flag = last_dragonborn_lives }
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_4
+		hidden_effect = {
+			set_character_flag = last_dragonborn
+			set_global_flag = last_dragonborn_lives
+			set_variable = { which = dborn_souls value = 0 }
+			set_variable = { which = dborn_slain value = 0 }
+			if = {
+				limit = {
+					NOT = { trait = dragonborn }
+					NOT = { trait = dragon }
+				}
+				add_trait = dragonborn
+			}
+		}
+		custom_tooltip = { text = dborn_heir_yes_tt }
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_4
+		prestige = -100
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.10
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	immediate = {
+		clr_character_flag = dborn_edge_steel
+		clr_character_flag = dborn_edge_trap
+		clr_character_flag = dborn_edge_quiet
+		random_list = {
+			25 = {
+				modifier = {
+					factor = 0.2
+					has_character_flag = dborn_seen_11
+				}
+				set_character_flag = dborn_seen_11
+				character_event = { id = DBORN.11 days = 15 random = 20 }
+			}
+			25 = {
+				modifier = {
+					factor = 0.2
+					has_character_flag = dborn_seen_12
+				}
+				set_character_flag = dborn_seen_12
+				character_event = { id = DBORN.12 days = 15 random = 20 }
+			}
+			25 = {
+				modifier = {
+					factor = 0.2
+					has_character_flag = dborn_seen_13
+				}
+				set_character_flag = dborn_seen_13
+				character_event = { id = DBORN.13 days = 15 random = 20 }
+			}
+			25 = {
+				modifier = {
+					factor = 0.2
+					has_character_flag = dborn_seen_14
+				}
+				set_character_flag = dborn_seen_14
+				character_event = { id = DBORN.14 days = 15 random = 20 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.11
+	title = EVTNAME_DBORN_11
+	desc = EVTDESC_DBORN_11
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_11
+		hidden_effect = { set_character_flag = dborn_edge_steel }
+		custom_tooltip = { text = dborn_steel_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 10 random = 10 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_11
+		scaled_wealth = -0.1
+		hidden_effect = { set_character_flag = dborn_edge_trap }
+		custom_tooltip = { text = dborn_trap_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 20 random = 10 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_11
+		hidden_effect = { set_character_flag = dborn_edge_quiet }
+		custom_tooltip = { text = dborn_quiet_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 15 random = 10 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.12
+	title = EVTNAME_DBORN_12
+	desc = EVTDESC_DBORN_12
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_12
+		hidden_effect = { set_character_flag = dborn_edge_steel }
+		custom_tooltip = { text = dborn_steel_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 10 random = 10 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_12
+		scaled_wealth = -0.1
+		hidden_effect = { set_character_flag = dborn_edge_trap }
+		custom_tooltip = { text = dborn_trap_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 20 random = 10 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_12
+		hidden_effect = { set_character_flag = dborn_edge_quiet }
+		custom_tooltip = { text = dborn_quiet_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 15 random = 10 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.13
+	title = EVTNAME_DBORN_13
+	desc = EVTDESC_DBORN_13
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_13
+		hidden_effect = { set_character_flag = dborn_edge_steel }
+		custom_tooltip = { text = dborn_steel_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 10 random = 10 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_13
+		scaled_wealth = -0.1
+		hidden_effect = { set_character_flag = dborn_edge_trap }
+		custom_tooltip = { text = dborn_trap_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 20 random = 10 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_13
+		hidden_effect = { set_character_flag = dborn_edge_quiet }
+		custom_tooltip = { text = dborn_quiet_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 15 random = 10 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.14
+	title = EVTNAME_DBORN_14
+	desc = EVTDESC_DBORN_14
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_14
+		hidden_effect = { set_character_flag = dborn_edge_steel }
+		custom_tooltip = { text = dborn_steel_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 10 random = 10 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_14
+		scaled_wealth = -0.1
+		hidden_effect = { set_character_flag = dborn_edge_trap }
+		custom_tooltip = { text = dborn_trap_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 20 random = 10 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_14
+		hidden_effect = { set_character_flag = dborn_edge_quiet }
+		custom_tooltip = { text = dborn_quiet_tt }
+		hidden_effect = { character_event = { id = DBORN.15 days = 15 random = 10 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.15
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	immediate = {
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 1.5
+					has_character_flag = dborn_edge_steel
+					OR = {
+						martial >= 18
+						combat_rating >= 60
+					}
+				}
+				modifier = {
+					factor = 1.5
+					has_character_flag = dborn_edge_trap
+					learning >= 12
+				}
+				modifier = {
+					factor = 1.5
+					has_character_flag = dborn_edge_quiet
+					intrigue >= 12
+				}
+				modifier = {
+					factor = 1.3
+					OR = {
+						has_character_modifier = dborn_fire_1
+						has_character_modifier = dborn_fire_2
+						has_character_modifier = dborn_fire_3
+					}
+				}
+				modifier = {
+					factor = 1.3
+					OR = {
+						has_character_modifier = dborn_fall_1
+						has_character_modifier = dborn_fall_2
+						has_character_modifier = dborn_fall_3
+					}
+				}
+				character_event = { id = DBORN.16 }
+			}
+			20 = {
+				modifier = {
+					factor = 0.4
+					has_character_flag = dborn_edge_trap
+				}
+				character_event = { id = DBORN.17 }
+			}
+			20 = {
+				character_event = { id = DBORN.18 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.16
+	title = EVTNAME_DBORN_16
+	desc = EVTDESC_DBORN_16
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_16
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+			change_variable = { which = dborn_slain value = 1 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		piety = 50
+		prestige = 50
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_16
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+			change_variable = { which = dborn_slain value = 1 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		scaled_wealth = 0.4
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.17
+	title = EVTNAME_DBORN_17
+	desc = EVTDESC_DBORN_17
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_17
+		add_trait = wounded
+		prestige = -50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.18
+	title = EVTNAME_DBORN_18
+	desc = EVTDESC_DBORN_18
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_18
+		prestige = -25
+		add_character_modifier = { name = dborn_grudge years = 2 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_18
+		piety = 25
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.20
+	title = EVTNAME_DBORN_20
+	desc = EVTDESC_DBORN_20
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_20
+		trigger = {
+			NOT = {
+				AND = {
+					has_character_modifier = dborn_body_3
+					has_character_modifier = dborn_blade_3
+					has_character_modifier = dborn_mind_3
+					has_character_modifier = dborn_heart_3
+				}
+			}
+		}
+		custom_tooltip = { text = dborn_inward_tt }
+		hidden_effect = { character_event = { id = DBORN.22 } }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_20
+		trigger = {
+			NOT = {
+				AND = {
+					has_character_modifier = dborn_fire_3
+					has_character_modifier = dborn_force_3
+					has_character_modifier = dborn_storm_3
+					has_character_modifier = dborn_fall_3
+				}
+			}
+		}
+		custom_tooltip = { text = dborn_outward_tt }
+		hidden_effect = { character_event = { id = DBORN.21 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_20
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.21
+	title = EVTNAME_DBORN_21
+	desc = EVTDESC_DBORN_21
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_fire_1
+					has_character_modifier = dborn_fire_2
+					has_character_modifier = dborn_fire_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_fire_1 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_fire_1
+		}
+		remove_character_modifier = dborn_fire_1
+		add_character_modifier = { name = dborn_fire_2 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_fire_2
+		}
+		remove_character_modifier = dborn_fire_2
+		add_character_modifier = { name = dborn_fire_3 duration = -1 }
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTD_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_force_1
+					has_character_modifier = dborn_force_2
+					has_character_modifier = dborn_force_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_force_1 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTE_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_force_1
+		}
+		remove_character_modifier = dborn_force_1
+		add_character_modifier = { name = dborn_force_2 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTF_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_force_2
+		}
+		remove_character_modifier = dborn_force_2
+		add_character_modifier = { name = dborn_force_3 duration = -1 }
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTG_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_storm_1
+					has_character_modifier = dborn_storm_2
+					has_character_modifier = dborn_storm_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_storm_1 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTH_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_storm_1
+		}
+		remove_character_modifier = dborn_storm_1
+		add_character_modifier = { name = dborn_storm_2 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTI_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_storm_2
+		}
+		remove_character_modifier = dborn_storm_2
+		add_character_modifier = { name = dborn_storm_3 duration = -1 }
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTJ_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_fall_1
+					has_character_modifier = dborn_fall_2
+					has_character_modifier = dborn_fall_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_fall_1 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTK_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_fall_1
+		}
+		remove_character_modifier = dborn_fall_1
+		add_character_modifier = { name = dborn_fall_2 duration = -1 }
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTL_DBORN_21
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_fall_2
+		}
+		remove_character_modifier = dborn_fall_2
+		add_character_modifier = { name = dborn_fall_3 duration = -1 }
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTM_DBORN_21
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.22
+	title = EVTNAME_DBORN_22
+	desc = EVTDESC_DBORN_22
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_body_1
+					has_character_modifier = dborn_body_2
+					has_character_modifier = dborn_body_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_body_1 duration = -1 }
+		if = {
+			limit = { trait = wounded }
+			remove_trait = wounded
+		}
+		if = {
+			limit = { trait = maimed }
+			remove_trait = maimed
+		}
+		if = {
+			limit = { trait = weak }
+			remove_trait = weak
+		}
+		if = {
+			limit = { trait = weak_1 }
+			remove_trait = weak_1
+		}
+		if = {
+			limit = { trait = frail }
+			remove_trait = frail
+		}
+		if = {
+			limit = {
+				NOT = { trait = strong }
+				NOT = { trait = strong_1 }
+			}
+			add_trait = strong
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_body_1
+		}
+		remove_character_modifier = dborn_body_1
+		add_character_modifier = { name = dborn_body_2 duration = -1 }
+		if = {
+			limit = { NOT = { trait = strong_1 } }
+			if = {
+				limit = { trait = strong }
+				remove_trait = strong
+			}
+			add_trait = strong_1
+		}
+		if = {
+			limit = {
+				NOT = { trait = sturdy }
+			}
+			add_trait = sturdy
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_body_2
+		}
+		remove_character_modifier = dborn_body_2
+		add_character_modifier = { name = dborn_body_3 duration = -1 }
+		if = {
+			limit = {
+				NOT = { trait = brawny }
+			}
+			add_trait = brawny
+		}
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTD_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_blade_1
+					has_character_modifier = dborn_blade_2
+					has_character_modifier = dborn_blade_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_blade_1 duration = -1 }
+		if = {
+			limit = {
+				NOT = { trait = trained_warrior }
+				NOT = { trait = skilled_warrior }
+				NOT = { trait = master_warrior }
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			add_trait = trained_warrior
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTE_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_blade_1
+		}
+		remove_character_modifier = dborn_blade_1
+		add_character_modifier = { name = dborn_blade_2 duration = -1 }
+		if = {
+			limit = {
+				NOT = { trait = skilled_warrior }
+				NOT = { trait = master_warrior }
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			if = {
+				limit = { trait = trained_warrior }
+				remove_trait = trained_warrior
+			}
+			add_trait = skilled_warrior
+		}
+		if = {
+			limit = {
+				NOT = { trait = duelist }
+			}
+			add_trait = duelist
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTF_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_blade_2
+		}
+		remove_character_modifier = dborn_blade_2
+		add_character_modifier = { name = dborn_blade_3 duration = -1 }
+		if = {
+			limit = {
+				NOT = { trait = master_warrior }
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			if = {
+				limit = { trait = trained_warrior }
+				remove_trait = trained_warrior
+			}
+			if = {
+				limit = { trait = skilled_warrior }
+				remove_trait = skilled_warrior
+			}
+			add_trait = master_warrior
+		}
+		if = {
+			limit = {
+				NOT = { trait = inspiring_leader }
+			}
+			add_trait = inspiring_leader
+		}
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTG_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_mind_1
+					has_character_modifier = dborn_mind_2
+					has_character_modifier = dborn_mind_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_mind_1 duration = -1 }
+		if = {
+			limit = { trait = imbecile }
+			remove_trait = imbecile
+		}
+		if = {
+			limit = { trait = slow }
+			remove_trait = slow
+		}
+		if = {
+			limit = { trait = dull }
+			remove_trait = dull
+		}
+		upgrade_education_effect = yes
+		if = {
+			limit = {
+				NOT = { trait = shrewd }
+			}
+			add_trait = shrewd
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTH_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_mind_1
+		}
+		remove_character_modifier = dborn_mind_1
+		add_character_modifier = { name = dborn_mind_2 duration = -1 }
+		upgrade_education_effect = yes
+		if = {
+			limit = { NOT = { trait = genius_1 } }
+			if = {
+				limit = { NOT = { trait = genius } }
+				if = {
+					limit = { trait = quick }
+					remove_trait = quick
+				}
+				if = {
+					limit = { trait = quick_1 }
+					remove_trait = quick_1
+				}
+				add_trait = genius
+			}
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTI_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_mind_2
+		}
+		remove_character_modifier = dborn_mind_2
+		add_character_modifier = { name = dborn_mind_3 duration = -1 }
+		upgrade_education_effect = yes
+		upgrade_education_effect = yes
+		if = {
+			limit = { NOT = { trait = genius_1 } }
+			if = {
+				limit = { trait = genius }
+				remove_trait = genius
+			}
+			if = {
+				limit = { trait = quick }
+				remove_trait = quick
+			}
+			if = {
+				limit = { trait = quick_1 }
+				remove_trait = quick_1
+			}
+			if = {
+				limit = { trait = base_1 }
+				remove_trait = base_1
+			}
+			if = {
+				limit = { trait = base_2 }
+				remove_trait = base_2
+			}
+			add_trait = genius_1
+		}
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTJ_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			NOT = {
+				OR = {
+					has_character_modifier = dborn_heart_1
+					has_character_modifier = dborn_heart_2
+					has_character_modifier = dborn_heart_3
+				}
+			}
+		}
+		add_character_modifier = { name = dborn_heart_1 duration = -1 }
+		if = {
+			limit = { trait = craven }
+			remove_trait = craven
+			add_trait = brave
+		}
+		if = {
+			limit = { trait = slothful }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		if = {
+			limit = {
+				NOT = { trait = brave }
+			}
+			add_trait = brave
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTK_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 1 }
+			has_character_modifier = dborn_heart_1
+		}
+		remove_character_modifier = dborn_heart_1
+		add_character_modifier = { name = dborn_heart_2 duration = -1 }
+		if = {
+			limit = { trait = wroth }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		if = {
+			limit = { trait = arbitrary }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+		if = {
+			limit = { trait = cruel }
+			remove_trait = cruel
+			add_trait = kind
+		}
+		if = {
+			limit = { trait = envious }
+			remove_trait = envious
+			add_trait = kind
+		}
+		if = {
+			limit = {
+				NOT = { trait = just }
+			}
+			add_trait = just
+		}
+		custom_tooltip = { text = dborn_spend1_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTL_DBORN_22
+		trigger = {
+			check_variable = { which = dborn_souls value >= 2 }
+			has_character_modifier = dborn_heart_2
+		}
+		remove_character_modifier = dborn_heart_2
+		add_character_modifier = { name = dborn_heart_3 duration = -1 }
+		if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+			add_trait = charitable
+		}
+		if = {
+			limit = { trait = deceitful }
+			remove_trait = deceitful
+			add_trait = honest
+		}
+		if = {
+			limit = { trait = gluttonous }
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		if = {
+			limit = { trait = lustful }
+			remove_trait = lustful
+			add_trait = chaste
+		}
+		if = {
+			limit = { trait = proud }
+			remove_trait = proud
+			add_trait = humble
+		}
+		if = {
+			limit = {
+				NOT = { trait = diligent }
+			}
+			add_trait = diligent
+		}
+		custom_tooltip = { text = dborn_spend2_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 2 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTM_DBORN_22
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.25
+	title = EVTNAME_DBORN_25
+	desc = EVTDESC_DBORN_25
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		war = yes
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_25
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_fire_1
+				has_character_modifier = dborn_fire_2
+				has_character_modifier = dborn_fire_3
+			}
+		}
+		custom_tooltip = { text = dborn_use_fire_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = { war_with = ROOT }
+				capital_scope = {
+					add_province_modifier = { name = dborn_burnt years = 2 }
+				}
+			}
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_25
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_force_1
+				has_character_modifier = dborn_force_2
+				has_character_modifier = dborn_force_3
+			}
+		}
+		add_character_modifier = { name = dborn_use_force years = 1 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_25
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_storm_1
+				has_character_modifier = dborn_storm_2
+				has_character_modifier = dborn_storm_3
+			}
+		}
+		custom_tooltip = { text = dborn_use_storm_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = { war_with = ROOT }
+				add_character_modifier = { name = dborn_use_storm years = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.35
+	title = EVTNAME_DBORN_35
+	desc = EVTDESC_DBORN_35
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		independent = yes
+		NOT = { realm_size >= 6 }
+		OR = {
+			NOT = { has_character_flag = dborn_pilgrims_came }
+			had_character_flag = { flag = dborn_pilgrims_came years >= 10 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_35
+		capital_scope = { save_event_target_as = dborn_home }
+		spawn_unit = {
+			province = event_target:dborn_home
+			home = event_target:dborn_home
+			owner = THIS
+			match_character = FROM
+			match_mult = 0.35
+			match_min = 1000
+			match_max = 4000
+			attrition = 0.25
+			disband_on_peace = yes
+			cannot_inherit = yes
+			earmark = dborn_pilgrims
+		}
+		hidden_effect = {
+			clr_character_flag = dborn_pilgrims_came
+			set_character_flag = dborn_pilgrims_came
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.30
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		independent = yes
+	}
+
+	immediate = {
+		set_character_flag = dborn_league_asked
+		any_independent_ruler = {
+			limit = {
+				is_iberian_league_trigger = yes
+				NOT = { character = ROOT }
+			}
+			character_event = { id = DBORN.31 days = 10 random = 40 }
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.31
+	title = EVTNAME_DBORN_31
+	desc = EVTDESC_DBORN_31
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			is_alive = yes
+			has_character_flag = last_dragonborn
+		}
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_31
+		trigger = { NOT = { war_with = FROM } }
+		add_alliance = { who = FROM years = 10 }
+		opinion = { name = opinion_grateful who = FROM years = 10 }
+		hidden_effect = {
+			FROM = { character_event = { id = DBORN.32 days = 10 } }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				ai_honor >= 10
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_31
+		trigger = {
+			any_independent_ruler = {
+				has_character_flag = tiamat_host
+				NOT = { character = ROOT }
+			}
+		}
+		scaled_wealth = 1
+		prestige = -200
+		custom_tooltip = { text = dborn_sell_tt }
+		hidden_effect = {
+			FROM = { character_event = { id = DBORN.33 days = 60 random = 60 } }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				ai_greed >= 10
+			}
+			modifier = {
+				factor = 0.3
+				ai_honor >= 10
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_31
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.32
+	title = EVTNAME_DBORN_32
+	desc = EVTDESC_DBORN_32
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_32
+		scaled_wealth = 0.3
+		prestige = 50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.33
+	title = EVTNAME_DBORN_33
+	desc = EVTDESC_DBORN_33
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		FROM = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_33
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 30
+				}
+				prestige = 100
+				custom_tooltip = { text = dborn_stairs_win_tt }
+			}
+			30 = {
+				add_trait = wounded
+				custom_tooltip = { text = dborn_stairs_lose_tt }
+			}
+		}
+		FROM = { save_event_target_as = dborn_seller }
+		opinion = { name = opinion_hate who = FROM years = 20 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_33
+		trigger = {
+			OR = {
+				OR = {
+					has_character_modifier = dborn_fire_1
+					has_character_modifier = dborn_fire_2
+					has_character_modifier = dborn_fire_3
+				}
+				OR = {
+					has_character_modifier = dborn_force_1
+					has_character_modifier = dborn_force_2
+					has_character_modifier = dborn_force_3
+				}
+			}
+		}
+		prestige = 200
+		opinion = { name = opinion_hate who = FROM years = 20 }
+		custom_tooltip = { text = dborn_one_word_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.49
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				check_variable = { which = dborn_slain value >= 1 }
+				NOT = { has_character_flag = dborn_league_asked }
+			}
+			character_event = { id = DBORN.30 days = 30 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = dborn_slain value >= 3 }
+				NOT = { has_character_flag = dborn_noticed }
+			}
+			set_character_flag = dborn_noticed
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+				character_event = { id = DBORN.50 days = 30 }
+			}
+			character_event = { id = DBORN.45 days = 200 random = 200 }
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.50
+	title = EVTNAME_DBORN_50
+	desc = EVTDESC_DBORN_50
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+		FROM = {
+			is_alive = yes
+			has_character_flag = last_dragonborn
+		}
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_50
+		scaled_wealth = -0.25
+		custom_tooltip = { text = dborn_hunters_tt }
+		hidden_effect = {
+			FROM = { character_event = { id = DBORN.51 days = 40 random = 40 } }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_50
+		prestige = 100
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_50
+		prestige = -50
+		hidden_effect = {
+			FROM = { character_event = { id = DBORN.52 days = 20 } }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.51
+	title = EVTNAME_DBORN_51
+	desc = EVTDESC_DBORN_51
+	picture = GFX_evt_cornered_duel_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_51
+		random_list = {
+			65 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 40
+				}
+				prestige = 150
+				custom_tooltip = { text = dborn_tat_win_tt }
+			}
+			35 = {
+				add_trait = wounded
+				prestige = -50
+				custom_tooltip = { text = dborn_tat_lose_tt }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_51
+		scaled_wealth = -0.15
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.52
+	title = EVTNAME_DBORN_52
+	desc = EVTDESC_DBORN_52
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_52
+		add_character_modifier = { name = dborn_letter years = 20 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_52
+		piety = 50
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.40
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		random_list = {
+			55 = {
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_character_flag = dborn_tale_41
+					NOT = { had_character_flag = { flag = dborn_tale_41 years >= 12 } }
+				}
+				clr_character_flag = dborn_tale_41
+				set_character_flag = dborn_tale_41
+				character_event = { id = DBORN.41 days = 10 random = 100 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_character_flag = dborn_tale_42
+					NOT = { had_character_flag = { flag = dborn_tale_42 years >= 12 } }
+				}
+				clr_character_flag = dborn_tale_42
+				set_character_flag = dborn_tale_42
+				character_event = { id = DBORN.42 days = 10 random = 100 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_character_flag = dborn_tale_43
+					NOT = { had_character_flag = { flag = dborn_tale_43 years >= 12 } }
+				}
+				modifier = {
+					factor = 0
+					NOT = { check_variable = { which = dborn_slain value >= 2 } }
+				}
+				clr_character_flag = dborn_tale_43
+				set_character_flag = dborn_tale_43
+				character_event = { id = DBORN.43 days = 10 random = 100 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_character_flag = dborn_tale_44
+					NOT = { had_character_flag = { flag = dborn_tale_44 years >= 12 } }
+				}
+				clr_character_flag = dborn_tale_44
+				set_character_flag = dborn_tale_44
+				character_event = { id = DBORN.44 days = 10 random = 100 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_character_flag = dborn_tale_46
+					NOT = { had_character_flag = { flag = dborn_tale_46 years >= 12 } }
+				}
+				modifier = {
+					factor = 0
+					NOT = { check_variable = { which = dborn_slain value >= 2 } }
+				}
+				clr_character_flag = dborn_tale_46
+				set_character_flag = dborn_tale_46
+				character_event = { id = DBORN.46 days = 10 random = 100 }
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					has_character_flag = dborn_tale_47
+					NOT = { had_character_flag = { flag = dborn_tale_47 years >= 12 } }
+				}
+				clr_character_flag = dborn_tale_47
+				set_character_flag = dborn_tale_47
+				character_event = { id = DBORN.47 days = 10 random = 100 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.41
+	title = EVTNAME_DBORN_41
+	desc = EVTDESC_DBORN_41
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_41
+		trigger = {
+			OR = {
+				OR = {
+					has_character_modifier = dborn_fire_1
+					has_character_modifier = dborn_fire_2
+					has_character_modifier = dborn_fire_3
+				}
+				OR = {
+					has_character_modifier = dborn_force_1
+					has_character_modifier = dborn_force_2
+					has_character_modifier = dborn_force_3
+				}
+				OR = {
+					has_character_modifier = dborn_storm_1
+					has_character_modifier = dborn_storm_2
+					has_character_modifier = dborn_storm_3
+				}
+			}
+		}
+		prestige = 150
+		custom_tooltip = { text = dborn_fake_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_41
+		scaled_wealth = -0.1
+		add_character_modifier = { name = dborn_double years = 8 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_41
+		piety = 50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.42
+	title = EVTNAME_DBORN_42
+	desc = EVTDESC_DBORN_42
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_42
+		prestige = 50
+		add_character_modifier = { name = dborn_lie years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_42
+		piety = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_42
+		add_character_modifier = { name = dborn_sword years = 15 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.43
+	title = EVTNAME_DBORN_43
+	desc = EVTDESC_DBORN_43
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_43
+		add_character_modifier = { name = dborn_oldest years = 8 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_43
+		prestige = -50
+		add_character_modifier = { name = dborn_sheep years = 8 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_43
+		piety = 100
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.44
+	title = EVTNAME_DBORN_44
+	desc = EVTDESC_DBORN_44
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_44
+		scaled_wealth = -0.2
+		piety = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_44
+		change_martial = 1
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.46
+	title = EVTNAME_DBORN_46
+	desc = EVTDESC_DBORN_46
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_46
+		piety = 150
+		add_character_modifier = { name = dborn_tame years = 20 }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_46
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+			change_variable = { which = dborn_slain value = 1 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		piety = -200
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.3
+				trait = just
+			}
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.47
+	title = EVTNAME_DBORN_47
+	desc = EVTDESC_DBORN_47
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_47
+		prestige = 150
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_47
+		piety = 75
+		add_character_modifier = { name = dborn_honest years = 8 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.45
+	title = EVTNAME_DBORN_45
+	desc = EVTDESC_DBORN_45
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_45
+		if = {
+			limit = { NOT = {
+					OR = {
+						has_character_modifier = dborn_fall_1
+						has_character_modifier = dborn_fall_2
+						has_character_modifier = dborn_fall_3
+					}
+				} }
+			add_character_modifier = { name = dborn_fall_1 duration = -1 }
+		}
+		else_if = {
+			limit = { has_character_modifier = dborn_fall_1 }
+			remove_character_modifier = dborn_fall_1
+			add_character_modifier = { name = dborn_fall_2 duration = -1 }
+		}
+		else = {
+			custom_tooltip = { text = dborn_gari_tt }
+			hidden_effect = { change_variable = { which = dborn_souls value = 1 } }
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_45
+		custom_tooltip = { text = dborn_soul2_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 2 }
+			change_variable = { which = dborn_slain value = 2 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		piety = -100
+		prestige = 100
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_45
+		piety = 100
+		add_character_modifier = { name = dborn_gari duration = -1 }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.70
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			has_character_flag = last_dragonborn
+			NOT = { has_character_modifier = dborn_fresh }
+		}
+		trait = dragon
+	}
+
+	immediate = {
+		FROM = { character_event = { id = DBORN.72 days = 3 } }
+	}
+}
+
+character_event = {
+	id = DBORN.71
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		NOT = { has_character_modifier = dborn_fresh }
+		FROM = { trait = dragon }
+	}
+
+	immediate = {
+		character_event = { id = DBORN.72 days = 3 }
+	}
+}
+
+character_event = {
+	id = DBORN.72
+	title = EVTNAME_DBORN_72
+	desc = EVTDESC_DBORN_72
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_72
+		custom_tooltip = { text = dborn_soul2_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 2 }
+			change_variable = { which = dborn_slain value = 2 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		add_character_modifier = { name = dborn_fresh years = 3 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.60
+	title = EVTNAME_DBORN_60
+	desc = EVTDESC_DBORN_60
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			is_alive = yes
+			has_character_flag = last_dragonborn
+		}
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_60
+		prestige = 200
+		custom_tooltip = { text = dborn_accept_tt }
+		hidden_effect = {
+			FROM = { character_event = { id = DBORN.61 days = 10 } }
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_60
+		prestige = -1000
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { name = opinion_angry who = ROOT years = 10 }
+		}
+		hidden_effect = {
+			FROM = { character_event = { id = DBORN.62 days = 5 } }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.61
+	title = EVTNAME_DBORN_61
+	desc = EVTDESC_DBORN_61
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		event_target:dborn_foe = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_61
+		trigger = { has_character_modifier = dborn_fall_3 }
+		custom_tooltip = { text = dborn_edge2_tt }
+		hidden_effect = { change_variable = { which = dborn_edge value = 2 } }
+		hidden_effect = { character_event = { id = DBORN.63 days = 1 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_61
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_fall_1
+				has_character_modifier = dborn_fall_2
+				has_character_modifier = dborn_fall_3
+			}
+			NOT = { has_character_modifier = dborn_fall_3 }
+		}
+		custom_tooltip = { text = dborn_edge1_tt }
+		hidden_effect = { change_variable = { which = dborn_edge value = 1 } }
+		hidden_effect = { character_event = { id = DBORN.63 days = 1 } }
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_61
+		trigger = { trait = brave }
+		custom_tooltip = { text = dborn_bait_tt }
+		hidden_effect = {
+			random = {
+				chance = 45
+				change_variable = { which = dborn_edge value = 2 }
+			}
+		}
+		hidden_effect = { character_event = { id = DBORN.63 days = 1 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.62
+	title = EVTNAME_DBORN_62
+	desc = EVTDESC_DBORN_62
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_62
+		prestige = 500
+		hidden_effect = { set_character_flag = dborn_refused_once }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.63
+	title = EVTNAME_DBORN_63
+	desc = EVTDESC_DBORN_63
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		event_target:dborn_foe = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_63
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_fire_1
+				has_character_modifier = dborn_fire_2
+				has_character_modifier = dborn_fire_3
+			}
+		}
+		custom_tooltip = { text = dborn_edge1_tt }
+		hidden_effect = { change_variable = { which = dborn_edge value = 1 } }
+		hidden_effect = { character_event = { id = DBORN.65 days = 1 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_63
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_force_1
+				has_character_modifier = dborn_force_2
+				has_character_modifier = dborn_force_3
+			}
+		}
+		custom_tooltip = { text = dborn_edge1_tt }
+		hidden_effect = { change_variable = { which = dborn_edge value = 1 } }
+		hidden_effect = { character_event = { id = DBORN.65 days = 1 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_63
+		trigger = {
+			OR = {
+				has_character_modifier = dborn_storm_1
+				has_character_modifier = dborn_storm_2
+				has_character_modifier = dborn_storm_3
+			}
+		}
+		custom_tooltip = { text = dborn_edge1_tt }
+		hidden_effect = { change_variable = { which = dborn_edge value = 1 } }
+		hidden_effect = { character_event = { id = DBORN.65 days = 1 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTD_DBORN_63
+		trigger = {
+			check_variable = { which = dborn_souls value >= 3 }
+		}
+		custom_tooltip = { text = dborn_edge2_tt }
+		hidden_effect = { change_variable = { which = dborn_edge value = 2 } }
+		custom_tooltip = { text = dborn_spend3_tt }
+		hidden_effect = { subtract_variable = { which = dborn_souls value = 3 } }
+		hidden_effect = { character_event = { id = DBORN.65 days = 1 } }
+		ai_chance = {
+			factor = 120
+		}
+	}
+
+	option = {
+		name = EVTOPTE_DBORN_63
+		hidden_effect = { character_event = { id = DBORN.65 days = 1 } }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.65
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		event_target:dborn_foe = { is_alive = yes }
+	}
+
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 1.4
+					check_variable = { which = dborn_edge value >= 1 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = dborn_edge value >= 2 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = dborn_edge value >= 3 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = dborn_edge value >= 4 }
+				}
+				modifier = {
+					factor = 1.3
+					event_target:dborn_foe = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 50 } }
+					}
+				}
+				modifier = {
+					factor = 1.3
+					event_target:dborn_foe = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 20 } }
+					}
+				}
+				character_event = { id = DBORN.66 days = 1 }
+			}
+			60 = {
+				modifier = {
+					factor = 1.3
+					event_target:dborn_foe = { combat_rating_diff = { who = ROOT value >= 100 } }
+				}
+				modifier = {
+					factor = 1.3
+					event_target:dborn_foe = { has_character_flag = tiamat_avatar }
+				}
+				modifier = {
+					factor = 1.3
+					event_target:dborn_foe = { has_character_modifier = wyrm_devourer }
+				}
+				event_target:dborn_foe = { character_event = { id = DBORN.69 days = 1 } }
+				if = {
+					limit = {
+						any_child = {
+							is_alive = yes
+							prisoner = no
+						}
+					}
+					random_list = {
+						50 = { character_event = { id = DBORN.67 days = 1 } }
+						50 = { character_event = { id = DBORN.68 days = 1 } }
+					}
+				}
+				else = {
+					character_event = { id = DBORN.68 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.66
+	title = EVTNAME_DBORN_66
+	desc = EVTDESC_DBORN_66
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	immediate = {
+		clr_character_flag = dborn_crown_open
+		event_target:dborn_foe = {
+			clr_character_flag = tiamat_host
+			clr_character_flag = tiamat_avatar
+			if = {
+				limit = {
+					independent = yes
+					has_landed_title = k_andalusia
+				}
+				ROOT = { set_character_flag = dborn_crown_open }
+			}
+			death = {
+				death_reason = death_duel
+				killer = ROOT
+			}
+		}
+		set_global_flag = tiamat_sleeps
+		clr_global_flag = tiamat_released
+		prestige = 2500
+		set_character_flag = dborn_victor
+		give_nickname = nick_stormcrown
+		character_event = { id = DBORN.80 days = 5 }
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_66
+		trigger = { has_character_flag = dborn_crown_open }
+		k_andalusia = { usurp_title = ROOT }
+		add_character_modifier = { name = dborn_king years = 20 }
+		custom_tooltip = { text = dborn_soul3_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 3 }
+			change_variable = { which = dborn_slain value = 3 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_66
+		trigger = { has_character_flag = dborn_crown_open }
+		k_andalusia = {
+			holder_scope = {
+				any_vassal = {
+					limit = { real_tier = DUKE }
+					set_defacto_liege = THIS
+				}
+			}
+		}
+		piety = 1000
+		add_character_modifier = { name = dborn_free duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_DBORN_66
+		custom_tooltip = { text = dborn_soul5_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 5 }
+			change_variable = { which = dborn_slain value = 5 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		add_character_modifier = { name = dborn_vessel duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.67
+	title = EVTNAME_DBORN_67
+	desc = EVTDESC_DBORN_67
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_67
+		prestige = 1000
+		death = {
+			death_reason = death_duel
+			killer = event_target:dborn_foe
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.68
+	title = EVTNAME_DBORN_68
+	desc = EVTDESC_DBORN_68
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_68
+		add_trait = maimed
+		prestige = -500
+		custom_tooltip = { text = dborn_souls_lost_tt }
+		hidden_effect = { set_variable = { which = dborn_souls value = 0 } }
+		add_character_modifier = { name = dborn_return years = 10 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.69
+	title = EVTNAME_DBORN_69
+	desc = EVTDESC_DBORN_69
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_flag = tiamat_host
+			has_character_flag = tiamat_avatar
+			has_character_modifier = wyrm_devourer
+		}
+	}
+
+	option = {
+		name = EVTOPTA_DBORN_69
+		prestige = 1000
+		add_character_modifier = { name = dborn_duel_won years = 10 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.80
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				OR = {
+					capital_scope = { region = world_europe_west_iberia }
+					capital_scope = { region = world_europe_west_gaul }
+					capital_scope = { region = world_africa_north_west }
+				}
+			}
+			character_event = { id = DBORN.81 days = 5 }
+		}
+	}
+}
+
+character_event = {
+	id = DBORN.81
+	title = EVTNAME_DBORN_81
+	desc = EVTDESC_DBORN_81
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_DBORN_81
+		opinion = { name = opinion_grateful who = FROM years = 10 }
+		prestige = 25
+	}
+
+	option = {
+		name = EVTOPTB_DBORN_81
+		prestige = 25
+	}
+}

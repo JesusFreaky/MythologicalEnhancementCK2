@@ -12,7 +12,7 @@ province_event = {
 	is_triggered_only = yes
 	
 	trigger = {
-		NOT = { culture = draconic }
+		NOT = { culture_group = dragon_culture_group }
 		owner = { 
 			NOT = { trait = incapable }
 			top_liege = { trait = dragon}
@@ -297,7 +297,7 @@ character_event = {
 	immediate = {
 		random_demesne_province = {
 			limit = {
-				NOT = { culture = draconic }
+				NOT = { culture_group = dragon_culture_group }
 			}
 			province_event = { id = DRAGON.1 }
 		}
@@ -2177,7 +2177,7 @@ character_event = {
 								OR = {
 									religion = draconic_pagan
 									religion = draconic_pagan_reformed
-									culture = draconic
+									culture_group = dragon_culture_group
 								}
 							}
 						}
@@ -6036,7 +6036,7 @@ character_event = {
 							OR = {
 								religion = draconic_pagan
 								religion = draconic_pagan_reformed
-								culture = draconic
+								culture_group = dragon_culture_group
 							}
 						}
 					}
@@ -6142,7 +6142,7 @@ character_event = {
 		}
 		any_demesne_province = {
 			limit = {
-				culture = draconic
+				culture_group = dragon_culture_group
 			}
 			increase_depopulation_effect = yes
 			add_province_modifier = { name = cultural_unrest years = 2 }
@@ -10261,7 +10261,7 @@ character_event = {
 			NOT = { has_dlc = Conclave }
 			has_focus = focus_ch_heritage
 		}
-		NOT = { culture = draconic }
+		NOT = { culture_group = dragon_culture_group }
 		NOT = { has_character_flag = dragon_culture_childhood_event }
 	}
 	
@@ -10343,7 +10343,7 @@ character_event = {
 			factor = 1
 			modifier = {
 				factor = 4
-				culture = draconic
+				culture_group = dragon_culture_group
 			}
 			modifier = {
 				factor = 2
@@ -10375,7 +10375,7 @@ character_event = {
 				NOR = { 
 					trait = dragon
 					trait = dragonborn
-					culture = draconic
+					culture_group = dragon_culture_group
 					religion = draconic_pagan
 					religion = draconic_pagan_reformed
 				}
@@ -10563,7 +10563,7 @@ character_event = {
 			}
 			modifier = {
 				factor = 4
-				culture = draconic
+				culture_group = dragon_culture_group
 			}
 			modifier = {
 				factor = 2
@@ -10587,7 +10587,7 @@ character_event = {
 				trait = monster_hunter
 				NOR = { 
 					trait = dragon
-					culture = draconic
+					culture_group = dragon_culture_group
 					religion = draconic_pagan
 					religion = draconic_pagan_reformed
 				}
