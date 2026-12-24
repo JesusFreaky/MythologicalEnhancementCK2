@@ -3,10 +3,11 @@
 ## Em develop
 
 ### Sangue e Lua: intervenções de fora
-- **A Igreja contra os vampiros**: Roma pode proclamar uma guerra santa, liderada por um rei cristão. Outros reis podem entrar, e jogadores cristãos recebem o convite. O vencedor escolhe fogo, liberdade para os vassalos ou ouro. O vampiro pode tentar subornar os cardeais.
-- **Asgard contra os lycans**: Óðinn lembra de Fenrir e escolhe entre a guerra com Einherjar, a fita Gleipnir ou um lugar entre os lobos dele. O lycan pode tentar arrebentar a fita ou recusar a oferta.
-- **Caçadores de monstros**: uma família que caça os dois lados. Podem ser enfrentados, pagos para caçar um inimigo ou evitados com as portas fechadas.
-- Quanto mais um lado vence, mais os de fora aparecem. A Igreja e Asgard agem no máximo uma vez a cada 15 anos, e os caçadores uma vez a cada 8 por governante.
+- A Igreja, os Belmont e Asgard reagem em etapas ao lado que está vencendo e recuam quando a balança volta ao meio.
+- **Igreja**: sermões, depois um concílio contra os monstros, com cânones que enfraquecem vampiros e lycans, e ataques de dia. A guerra santa só vem com a Noite muito à frente, liderada por um reino pequeno ou médio. Impérios ficam de fora.
+- **Belmont**: começam como caçadores soltos e viram uma casa organizada com cada vitória e com o ouro de Roma. Ficam mais difíceis de vencer, e perdem força quando são derrotados.
+- **Asgard**: corvos, um inverno fora de época e a hoste de Einherjar crescendo aos poucos. Depois, a Gleipnir ou um lugar entre os lobos do Óðinn. A marcha só vem com a Lua muito à frente.
+- 16 eventos soltos para vampiros, lycans, o Papa, Óðinn e jogadores cristãos ou nórdicos. Várias escolhas aumentam ou diminuem a preocupação de Roma e de Asgard, ou a força dos Belmont.
 - A crônica Blood and Moon ganhou páginas sobre os de fora e os personagens principais.
 
 ### Mais vampiros e lycans no leste
