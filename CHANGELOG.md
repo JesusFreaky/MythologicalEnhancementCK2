@@ -6,7 +6,7 @@
 
 - **Nove capítulos, um por ano:** Tiber começa como um duque pequeno e vai se preparando, da palavra na parede até o salão dos mortos. Cada capítulo tem escolhas que mudam os traços, os atributos e os Gritos dele.
 - **Um duelo no fim, sem guerra própria:** a guerra contra Tiamat continua sendo a do Conselho das Asas, e Tiber luta nela. Depois dela, ele desafia o corpo de Tiamat para um duelo. Se o Conselho não se formar, o duelo vem 4 anos depois da quinta cabeça.
-- **Consumir Tiamat:** no fim do duelo, ele pode consumi-la e virar semideus. Em troca, a cada 3 anos ela fala dentro dele: silenciá-la dá fé, ceder dá força, e ceder três vezes o deixa possuído.
+- **Consumir Tiamat:** no fim do duelo, ele pode consumi-la e virar semideus. Em troca, abre mão da coroa da Andaluzia. Por ter sangue humano, ele nunca é possuído por ela: passa por três provações, uma a cada 3 anos, e no fim escolhe entre domá-la (o conquistador) e dar paz a ela (o rei, com bênção para os filhos).
 - **War of the Bell:** no meio da jornada ele pode lutar por uma coroa da Ibéria. As outras ficam para depois de Tiamat cair, e nunca durante a guerra do Conselho.
 - **Ele não some mais:** a IA sai da prisão, da vassalagem e da dívida. Sem terra, ele retoma Lleida. A primeira derrota no duelo nunca mata.
 - **Septim Dominion:** depois de vencer Tiamat, com 10 condados na Ibéria e uma coroa de rei, ele pode fundar um império.

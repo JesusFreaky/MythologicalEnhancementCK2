@@ -1,6 +1,6 @@
 namespace = SEPTIM
 # Mythological Enhancement: a jornada de Tiber Septim
-# 1 relogio anual | 9-22 guerra por uma coroa | 30-31 o confronto com Tiamat | 40-42 volta do exilio | 50 o Dominio | 60-61 a voz de Tiamat | 101-109 os nove capitulos
+# 1 relogio anual | 9-22 guerra por uma coroa | 30-31 o confronto com Tiamat | 40-42 volta do exilio | 50 o Dominio | 60-62 as tres provacoes de Tiamat | 101-109 os nove capitulos
 
 # Relogio anual do heroi: um capitulo por ano, e depois o confronto
 character_event = {
@@ -97,7 +97,7 @@ character_event = {
 				long_character_event = { id = SEPTIM.109 days = 15 random = 60 }
 			}
 		}
-		# Quem consumiu Tiamat ouve a voz dela a cada 3 anos
+		# Quem consumiu Tiamat passa por tres provacoes, uma a cada 3 anos
 		if = {
 			limit = {
 				has_character_modifier = dborn_vessel
@@ -108,7 +108,29 @@ character_event = {
 			}
 			clr_character_flag = septim_voice
 			set_character_flag = septim_voice
-			character_event = { id = SEPTIM.60 days = 30 random = 60 }
+			if = {
+				limit = { NOT = { has_character_flag = septim_trial_1 } }
+				character_event = { id = SEPTIM.60 days = 30 random = 60 }
+			}
+			if = {
+				limit = {
+					has_character_flag = septim_trial_1
+					NOT = { has_character_flag = septim_trial_2 }
+				}
+				character_event = { id = SEPTIM.61 days = 30 random = 60 }
+			}
+			if = {
+				limit = { has_character_flag = septim_trial_2 }
+				long_character_event = { id = SEPTIM.62 days = 30 random = 60 }
+			}
+		}
+		# Os filhos que nascem depois da paz tambem recebem a bencao
+		if = {
+			limit = { has_character_modifier = septim_peace }
+			any_child = {
+				limit = { NOT = { has_character_modifier = septim_blessed } }
+				add_character_modifier = { name = septim_blessed duration = -1 }
+			}
 		}
 		if = {
 			limit = {
@@ -1299,7 +1321,7 @@ long_character_event = {
 	}
 }
 
-# A voz de Tiamat dentro de quem a consumiu
+# Primeira provacao: ela tenta
 character_event = {
 	id = SEPTIM.60
 	title = EVTNAME_SEPTIM_60
@@ -1311,36 +1333,33 @@ character_event = {
 
 	trigger = {
 		has_character_modifier = dborn_vessel
-		NOT = { trait = possessed }
+	}
+
+	immediate = {
+		set_character_flag = septim_trial_1
 	}
 
 	option = {
 		name = EVTOPTA_SEPTIM_60
-		piety = 100
+		piety = 300
 		add_character_modifier = { name = septim_silence years = 3 }
+		custom_tooltip = { text = septim_trial_tt }
 		ai_chance = {
-			factor = 80
+			factor = 50
 		}
 	}
 
 	option = {
 		name = EVTOPTB_SEPTIM_60
 		add_character_modifier = { name = septim_fed years = 3 }
-		custom_tooltip = { text = septim_voice_tt }
-		hidden_effect = {
-			change_variable = { which = septim_fed value = 1 }
-			if = {
-				limit = { check_variable = { which = septim_fed value >= 3 } }
-				character_event = { id = SEPTIM.61 days = 10 }
-			}
-		}
+		custom_tooltip = { text = septim_trial_tt }
 		ai_chance = {
-			factor = 20
+			factor = 50
 		}
 	}
 }
 
-# Cedeu tres vezes
+# Segunda provacao: ela ameaca
 character_event = {
 	id = SEPTIM.61
 	title = EVTNAME_SEPTIM_61
@@ -1354,22 +1373,96 @@ character_event = {
 		has_character_modifier = dborn_vessel
 	}
 
+	immediate = {
+		set_character_flag = septim_trial_2
+	}
+
 	option = {
 		name = EVTOPTA_SEPTIM_61
-		add_trait = possessed
+		any_spouse = {
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		any_child = {
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		change_learning = 1
+		custom_tooltip = { text = septim_trial_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_61
+		change_martial = 1
+		prestige = 500
+		custom_tooltip = { text = septim_trial_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Terceira provacao: ela se cala
+long_character_event = {
+	id = SEPTIM.62
+	title = EVTNAME_SEPTIM_62
+	desc = EVTDESC_SEPTIM_62
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = dborn_vessel
+	}
+
+	immediate = {
+		clr_character_flag = septim_voice
+		remove_character_modifier = dborn_vessel
+		remove_character_modifier = septim_silence
+		remove_character_modifier = septim_fed
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_62
+		add_character_modifier = { name = septim_tamed duration = -1 }
+		prestige = 2000
+		custom_tooltip = { text = septim_tamed_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_62
+		add_character_modifier = { name = septim_peace duration = -1 }
+		piety = 2000
+		any_child = {
+			add_character_modifier = { name = septim_blessed duration = -1 }
+		}
 		any_vassal = {
 			limit = { higher_tier_than = BARON }
-			opinion = { name = opinion_angry who = ROOT years = 20 }
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
 		}
 		any_independent_ruler = {
 			limit = {
 				is_iberian_power_trigger = yes
 				NOT = { character = ROOT }
 			}
-			opinion = { name = opinion_angry who = ROOT years = 20 }
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
 		}
+		custom_tooltip = { text = septim_peace_tt }
 		ai_chance = {
-			factor = 100
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = kind
+			}
 		}
 	}
 }
