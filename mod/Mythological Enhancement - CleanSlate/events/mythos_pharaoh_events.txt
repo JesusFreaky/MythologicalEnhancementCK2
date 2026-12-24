@@ -40,8 +40,8 @@ long_character_event = {
 	option = {
 		name = EVTOPTA_PHARAOH_3
 		custom_tooltip = { text = pharaoh_start_tt }
-		custom_tooltip = { text = pharaoh_next_path_tt }
-		long_character_event = { id = PHARAOH.4 }
+		custom_tooltip = { text = pharaoh_next_way_tt }
+		long_character_event = { id = PHARAOH.200 }
 		ai_chance = { factor = 1 }
 	}
 }
@@ -96,6 +96,13 @@ long_character_event = {
 			capital_scope = { religion = atenist }
 		}
 		ai_chance = { factor = 8 }
+	}
+
+	after = {
+		if = {
+			limit = { NOT = { has_global_flag = pharaoh_named } }
+			long_character_event = { id = PHARAOH.201 days = 1 }
+		}
 	}
 }
 
@@ -1372,9 +1379,13 @@ character_event = {
 				5 = { }
 			}
 		}
-		# O povo volta a fe antiga
+		# O povo volta a fe antiga, se ninguem prometeu o contrario
 		if = {
 			limit = {
+				OR = {
+					NOT = { has_character_flag = pharaoh_way_free }
+					has_character_flag = pharaoh_promise_broken
+				}
 				check_variable = { which = pharaoh_maat value >= 60 }
 			}
 			random = {
@@ -1536,6 +1547,104 @@ character_event = {
 				clr_character_flag = pharaoh_copts_angry
 				long_character_event = { id = PHARAOH.104 days = 20 random = 200 }
 			}
+		}
+		# Os caminhos ate o Egito
+		if = {
+			limit = {
+				has_character_flag = pharaoh_way_hidden
+			}
+			random_list = {
+				22 = {
+					long_character_event = { id = PHARAOH.211 days = 30 random = 200 }
+				}
+				18 = {
+					long_character_event = { id = PHARAOH.214 days = 30 random = 200 }
+				}
+				60 = {
+
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = pharaoh_way_free
+				NOT = { has_character_flag = pharaoh_seen_224 }
+				had_character_flag = { flag = pharaoh_crowned years >= 1 }
+			}
+			set_character_flag = pharaoh_seen_224
+			long_character_event = { id = PHARAOH.224 days = 30 random = 200 }
+		}
+		if = {
+			limit = {
+				has_character_flag = pharaoh_way_greek
+				NOT = { has_character_flag = pharaoh_seen_236 }
+				had_character_flag = { flag = pharaoh_pact years >= 9 }
+			}
+			set_character_flag = pharaoh_seen_236
+			long_character_event = { id = PHARAOH.236 days = 365 }
+		}
+		# As quatro historias, uma a cada quatro anos
+		if = {
+			limit = {
+				has_global_flag = pharaoh_named
+				OR = {
+					NOT = { has_global_flag = pharaoh_st_240 }
+					NOT = { has_global_flag = pharaoh_st_250 }
+					NOT = { has_global_flag = pharaoh_st_260 }
+					NOT = { has_global_flag = pharaoh_st_270 }
+				}
+				OR = {
+					NOT = { has_character_flag = pharaoh_story }
+					had_character_flag = { flag = pharaoh_story years >= 4 }
+				}
+			}
+			clr_character_flag = pharaoh_story
+			set_character_flag = pharaoh_story
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						has_global_flag = pharaoh_st_240
+					}
+					set_global_flag = pharaoh_st_240
+					long_character_event = { id = PHARAOH.240 days = 20 random = 250 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_global_flag = pharaoh_st_250
+					}
+					set_global_flag = pharaoh_st_250
+					long_character_event = { id = PHARAOH.250 days = 20 random = 250 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_global_flag = pharaoh_st_260
+					}
+					set_global_flag = pharaoh_st_260
+					long_character_event = { id = PHARAOH.260 days = 20 random = 250 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_global_flag = pharaoh_st_270
+					}
+					set_global_flag = pharaoh_st_270
+					long_character_event = { id = PHARAOH.270 days = 20 random = 250 }
+				}
+			}
+		}
+		# O outro rei morto
+		if = {
+			limit = {
+				NOT = { has_global_flag = pharaoh_two_kings }
+				OR = {
+					had_character_flag = { flag = pharaoh_crowned years >= 2 }
+					had_character_flag = { flag = pharaoh_king years >= 12 }
+				}
+			}
+			character_event = { id = PHARAOH.280 days = 30 random = 200 }
 		}
 		# Vida de farao
 		if = {
@@ -1840,6 +1949,12 @@ long_character_event = {
 		name = EVTOPTA_PHARAOH_131
 		long_character_event = { id = PHARAOH.130 }
 		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_131
+		long_character_event = { id = PHARAOH.295 }
+		ai_chance = { factor = 0 }
 	}
 }
 

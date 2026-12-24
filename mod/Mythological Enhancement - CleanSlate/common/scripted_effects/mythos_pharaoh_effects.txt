@@ -130,3 +130,209 @@ pharaoh_spear_gain_effect = {
 		add_artifact = pharaoh_spear
 	}
 }
+
+# Um condado do Egito fora do reino se levanta por Ramesses
+pharaoh_rise_effect = {
+	clr_character_flag = pharaoh_rose
+	random_province = {
+		limit = {
+			region = custom_pharaoh_egypt
+			has_owner = yes
+			owner = {
+				ai = yes
+				NOT = { character = ROOT }
+				NOT = { is_vassal_or_below_of = ROOT }
+			}
+		}
+		county = { save_event_target_as = pharaoh_risen }
+		owner = { save_event_target_as = pharaoh_loser }
+		ROOT = { set_character_flag = pharaoh_rose }
+	}
+	if = {
+		limit = {
+			has_character_flag = pharaoh_rose
+		}
+		if = {
+			limit = {
+				has_character_flag = pharaoh_way_free
+			}
+			create_character = {
+				random_traits = yes
+				dynasty = random
+				religion = miaphysite
+				culture = coptic
+				female = no
+				age = 35
+				attributes = {
+					stewardship = 9
+					diplomacy = 7
+				}
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				dynasty = random
+				religion = kemetic_pagan
+				culture = old_egyptian
+				female = no
+				age = 35
+				attributes = {
+					stewardship = 9
+					diplomacy = 7
+				}
+			}
+		}
+		new_character = { save_event_target_as = pharaoh_lord }
+		event_target:pharaoh_risen = {
+			any_direct_de_jure_vassal_title = {
+				limit = {
+					real_tier = BARON
+					holder_scope = { character = event_target:pharaoh_loser }
+				}
+				grant_title = event_target:pharaoh_lord
+			}
+		}
+		event_target:pharaoh_loser = {
+			top_liege = {
+				if = {
+					limit = { ai = no }
+					long_character_event = { id = PHARAOH.225 }
+				}
+			}
+		}
+		event_target:pharaoh_risen = { grant_title = event_target:pharaoh_lord }
+		event_target:pharaoh_lord = {
+			set_defacto_liege = ROOT
+			opinion = { modifier = pharaoh_freed who = ROOT years = 30 }
+		}
+		event_target:pharaoh_loser = {
+			if = {
+				limit = { is_alive = yes }
+				event_target:pharaoh_risen = { add_claim = PREV }
+			}
+		}
+	}
+}
+
+# Farao Oculto: seguidores e suspeita, de 0 a 100
+pharaoh_veil_band_effect = {
+	if = {
+		limit = {
+			check_variable = { which = pharaoh_veil value >= 101 }
+		}
+		set_variable = { which = pharaoh_veil value = 100 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { which = pharaoh_veil value >= 0 } }
+		}
+		set_variable = { which = pharaoh_veil value = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = pharaoh_eyes value >= 101 }
+		}
+		set_variable = { which = pharaoh_eyes value = 100 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { which = pharaoh_eyes value >= 0 } }
+		}
+		set_variable = { which = pharaoh_eyes value = 0 }
+	}
+	remove_character_modifier = pharaoh_veil_4
+	remove_character_modifier = pharaoh_veil_3
+	remove_character_modifier = pharaoh_veil_2
+	remove_character_modifier = pharaoh_veil_1
+	if = {
+		limit = {
+			check_variable = { which = pharaoh_veil value >= 100 }
+		}
+		add_character_modifier = { name = pharaoh_veil_4 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = pharaoh_veil value >= 60 }
+		}
+		add_character_modifier = { name = pharaoh_veil_3 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = pharaoh_veil value >= 30 }
+		}
+		add_character_modifier = { name = pharaoh_veil_2 duration = -1 }
+	}
+	else = {
+		add_character_modifier = { name = pharaoh_veil_1 duration = -1 }
+	}
+	remove_character_modifier = pharaoh_eyes_1
+	remove_character_modifier = pharaoh_eyes_2
+	if = {
+		limit = {
+			check_variable = { which = pharaoh_eyes value >= 100 }
+		}
+		long_character_event = { id = PHARAOH.212 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = pharaoh_eyes value >= 70 }
+		}
+		add_character_modifier = { name = pharaoh_eyes_2 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = pharaoh_eyes value >= 40 }
+		}
+		add_character_modifier = { name = pharaoh_eyes_1 duration = -1 }
+	}
+}
+
+pharaoh_veil_clear_effect = {
+	remove_character_modifier = pharaoh_veil_1
+	remove_character_modifier = pharaoh_veil_2
+	remove_character_modifier = pharaoh_veil_3
+	remove_character_modifier = pharaoh_veil_4
+	remove_character_modifier = pharaoh_eyes_1
+	remove_character_modifier = pharaoh_eyes_2
+}
+
+# O preco do Livro de Thoth
+pharaoh_blood_effect = {
+	if = {
+		limit = { any_child = { is_alive = yes } }
+		random_child = {
+			limit = { is_alive = yes }
+			add_trait = wounded
+			add_trait = ill
+		}
+	}
+	else = {
+		add_trait = wounded
+		add_trait = ill
+	}
+}
+
+# A ultima noite do Exodo: o filho vivo mais velho
+pharaoh_firstborn_effect = {
+	if = {
+		limit = { any_child = { is_alive = yes } }
+		clr_character_flag = pharaoh_first_done
+		any_child = {
+			limit = {
+				is_alive = yes
+				ROOT = { NOT = { has_character_flag = pharaoh_first_done } }
+				NOT = {
+					any_sibling = {
+						is_alive = yes
+						is_child_of = ROOT
+						is_older_than = PREV
+					}
+				}
+			}
+			ROOT = { set_character_flag = pharaoh_first_done }
+			death = { death_reason = death_vanished }
+		}
+	}
+	else = { add_trait = wounded }
+}

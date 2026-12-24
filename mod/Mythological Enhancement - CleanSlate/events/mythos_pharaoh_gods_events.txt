@@ -955,6 +955,18 @@ long_character_event = {
 				}
 				change_variable = { which = pharaoh_night value = 4 }
 			}
+			if = {
+				limit = {
+					has_character_flag = pharaoh_set_kept
+				}
+				change_variable = { which = pharaoh_night value = 4 }
+			}
+			else_if = {
+				limit = {
+					has_character_flag = pharaoh_set_pact
+				}
+				change_variable = { which = pharaoh_night value = 2 }
+			}
 		}
 	}
 

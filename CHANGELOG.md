@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Ramesses: três escolhas no começo e nove tramas novas
+
+- **Três escolhas quando ele acorda**, para o jogador e para a IA: como tomar o Egito, como pôr o mundo em ordem (os quatro caminhos) e quem ele procura primeiro.
+- **Quatro jeitos de tomar o Egito:** a Guerra Aberta, como antes; o Faraó Oculto, que junta seguidores em segredo e, ao tirar a máscara, levanta até 6 condados de uma vez; o Libertador, em que os condados se rebelam e entram no reino com lordes coptas; e o Amigo de Constantinopla, com o exército do imperador, o Serapeum, a Biblioteca e uma conta para pagar depois de dez anos.
+- **Nefertari:** ele procura o túmulo dela e escolhe entre acordá-la ou deixá-la dormir. Se o rito falhar, outra coisa acorda com o rosto dela.
+- **Khaemwaset**, o filho mago, volta e quer o Livro de Thoth. Pode ser leal ou se voltar contra o pai.
+- **O Êxodo:** ele pode fazer as pazes com o povo que partiu ou repetir o erro e as pragas.
+- **Pacto com Set:** três preços em troca de força e de ajuda na luta contra Apep.
+- **Os dois reis mortos:** o rei de Necrontyr escreve. Dá para fazer guerra por tributo, um tratado de 20 anos ou uma aliança contra os vivos.
+- **O Último Pôr do Sol:** depois de vencer Apep, ele pode trocar a imortalidade por 15 a 20 anos de vida comum e fundar a linhagem Blood of the Living House.
+- O livro The Book of the Two Lands ganhou páginas sobre os jeitos de tomar o Egito e as novas histórias.
+
 ### Ramesses: o rei que acordou sozinho
 
 - **Trama nova:** Ramesses acordou, e os deuses não responderam. Ele precisa juntar as duas coroas, refazer o Egito antigo e descobrir por que só ele se levantou. A decisão **The Book of the Two Lands** explica tudo dentro do jogo.
