@@ -2,6 +2,20 @@
 
 ## Em develop
 
+### Ramesses: o rei que acordou sozinho
+
+- **Trama nova:** Ramesses acordou, e os deuses não responderam. Ele precisa juntar as duas coroas, refazer o Egito antigo e descobrir por que só ele se levantou. A decisão **The Book of the Two Lands** explica tudo dentro do jogo.
+- **Ma'at, de 0 a 100:** as escolhas pesam o coração do faraó. Ma'at alta traz renda, lealdade, boas cheias do Nilo e o povo de volta à fé antiga. Ma'at baixa traz cinco pragas e acorda Apep mais cedo.
+- **Quatro caminhos:** o Construtor (três Grandes Obras: Pi-Ramesses, a montanha das quatro faces e a Biblioteca), o Conquistador (Núbia, Levante e a segunda batalha de Kadesh), o Filho de Rá (vigílias no templo e deuses duas vezes mais rápidos) e o Herege (a voz de Akhenaten, com dois finais).
+- **As Duas Coroas:** guerra própria que toma um ducado do Egito por vez, com soldados de barro ao lado do faraó. Com Cairo, Asyut, Aswan e 15 dos 20 condados, a decisão **Take the Double Crown** cria o império de **Kemet**, com coroação e bônus diferentes para cada caminho.
+- **Nove deuses para acordar:** Osíris, Ísis, Hórus, Thoth, Anúbis, Bastet, Sekhmet, Set e Rá. Cada um tem uma condição, um preço e um bônus para a vida toda.
+- **Apep, o vilão do Egito:** três sinais, e um dia o sol não nasce. A decisão **Board the Barque of Ra** leva o faraó pelos três portões da noite até a luta final. Quem tem Ma'at muito baixa pode abrir a porta para Apep e virar o vilão.
+- **O mundo responde em etapas:** carta do califa, portos fechados e, se o Egito crescer demais, a Guerra do Crescente com os reinos muçulmanos juntos. Os coptas podem ser aliados ou se revoltar.
+- **14 eventos de vida de faraó**, como o nariz das estátuas, os Ptolomeus, a Esfinge e a tumba de Nefertari.
+- **Tropas e terras:** retinues War Chariots e Medjay Guard, templos, estábulos de carros e o Nilometer. Os 11 condados iniciais de Ramesses e dos vassalos dele começam com construções melhores.
+- Três relíquias: o cajado e o mangual, o olho de Hórus e a lança de Set.
+- A IA usa as mesmas regras. Quem herdar a missão de Ramesses também continua a trama.
+
 ### Necrontyr, parte 4: o que a Longa Marcha encontra pelo caminho
 
 - **A Portadora da Lâmpada:** Dassine, uma mulher viva que perdeu tudo para a marcha, persegue o imperador dos mortos em encontros que sobem de tom, até um duelo. Você decide se ela morre, vive ou passa a andar com os mortos. Enquanto ela estiver livre, a guerra dos vivos traz um exército a mais. Se ela morrer antes da hora, outra pega a lâmpada.

@@ -1,0 +1,132 @@
+# Mythological Enhancement: Ramesses. A pesagem do coracao, de 0 a 100
+pharaoh_maat_band_effect = {
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { which = pharaoh_maat value >= 101 } }
+			set_variable = { which = pharaoh_maat value = 100 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = pharaoh_maat value >= 0 } } }
+			set_variable = { which = pharaoh_maat value = 0 }
+		}
+		remove_character_modifier = pharaoh_maat_1
+		remove_character_modifier = pharaoh_maat_2
+		remove_character_modifier = pharaoh_maat_3
+		remove_character_modifier = pharaoh_maat_4
+		remove_character_modifier = pharaoh_maat_5
+		if = {
+			limit = { check_variable = { which = pharaoh_maat value >= 80 } }
+			add_character_modifier = { name = pharaoh_maat_5 duration = -1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = pharaoh_maat value >= 60 } }
+			add_character_modifier = { name = pharaoh_maat_4 duration = -1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = pharaoh_maat value >= 40 } }
+			add_character_modifier = { name = pharaoh_maat_3 duration = -1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = pharaoh_maat value >= 20 } }
+			add_character_modifier = { name = pharaoh_maat_2 duration = -1 }
+		}
+		else = {
+			add_character_modifier = { name = pharaoh_maat_1 duration = -1 }
+		}
+	}
+}
+
+pharaoh_maat_up_5_effect = {
+	custom_tooltip = { text = pharaoh_up_5_tt }
+	hidden_effect = {
+		change_variable = { which = pharaoh_maat value = 5 }
+		pharaoh_maat_band_effect = yes
+	}
+}
+
+pharaoh_maat_down_5_effect = {
+	custom_tooltip = { text = pharaoh_down_5_tt }
+	hidden_effect = {
+		change_variable = { which = pharaoh_maat value = -5 }
+		pharaoh_maat_band_effect = yes
+	}
+}
+
+pharaoh_maat_up_10_effect = {
+	custom_tooltip = { text = pharaoh_up_10_tt }
+	hidden_effect = {
+		change_variable = { which = pharaoh_maat value = 10 }
+		pharaoh_maat_band_effect = yes
+	}
+}
+
+pharaoh_maat_down_10_effect = {
+	custom_tooltip = { text = pharaoh_down_10_tt }
+	hidden_effect = {
+		change_variable = { which = pharaoh_maat value = -10 }
+		pharaoh_maat_band_effect = yes
+	}
+}
+
+pharaoh_maat_up_20_effect = {
+	custom_tooltip = { text = pharaoh_up_20_tt }
+	hidden_effect = {
+		change_variable = { which = pharaoh_maat value = 20 }
+		pharaoh_maat_band_effect = yes
+	}
+}
+
+pharaoh_maat_down_20_effect = {
+	custom_tooltip = { text = pharaoh_down_20_tt }
+	hidden_effect = {
+		change_variable = { which = pharaoh_maat value = -20 }
+		pharaoh_maat_band_effect = yes
+	}
+}
+
+pharaoh_crook_gain_effect = {
+	if = {
+		limit = { NOT = { has_artifact = pharaoh_crook } }
+		add_artifact = pharaoh_crook
+	}
+}
+
+# Depois da coroa: lei, mundo e Apep
+pharaoh_crown_done_effect = {
+	k_egypt = { de_jure_liege = e_kemet }
+	set_character_flag = pharaoh_crowned
+	set_global_flag = pharaoh_kemet
+	any_independent_ruler = {
+		limit = {
+			ai = no
+			NOT = { character = ROOT }
+		}
+		long_character_event = { id = PHARAOH.24 days = 10 }
+	}
+}
+
+pharaoh_leave_aten_effect = {
+	hidden_effect = {
+		religion = kemetic_pagan
+		capital_scope = { religion = kemetic_pagan }
+		remove_character_modifier = pharaoh_heretic
+		remove_character_modifier = pharaoh_closed_temples
+		clr_character_flag = pharaoh_path_heretic
+		set_character_flag = pharaoh_path_son
+		add_character_modifier = { name = pharaoh_son duration = -1 }
+	}
+}
+
+pharaoh_eye_gain_effect = {
+	if = {
+		limit = { NOT = { has_artifact = pharaoh_eye } }
+		add_artifact = pharaoh_eye
+	}
+}
+
+pharaoh_spear_gain_effect = {
+	if = {
+		limit = { NOT = { has_artifact = pharaoh_spear } }
+		add_artifact = pharaoh_spear
+	}
+}
