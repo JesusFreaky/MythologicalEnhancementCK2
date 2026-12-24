@@ -1,0 +1,881 @@
+namespace = NECRON
+# Mythological Enhancement: Necrontyr, parte 1. Formacao do imperio dos mortos e os quatro caminhos
+# 1-9 comeco e IA | 10 juramento | 20 guerra | 30 filacterios | 40 ouro | 50 coroa | 60 cronica
+
+# NECRON.1 - Cada lorde lich recebe o seu caminho
+character_event = {
+	id = NECRON.1
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		necron_lord_trigger = yes
+		is_adult = yes
+		necron_has_path_trigger = no
+		e_mali = { has_holder = no }
+	}
+
+	immediate = {
+		if = {
+			limit = { character = 268447 }
+			character_event = { id = NECRON.3 }
+		}
+		else_if = {
+			limit = { character = 268448 }
+			character_event = { id = NECRON.4 }
+		}
+		else_if = {
+			limit = { character = 268449 }
+			character_event = { id = NECRON.5 }
+		}
+		else_if = {
+			limit = { character = 268450 }
+			character_event = { id = NECRON.6 }
+		}
+		else = {
+			character_event = { id = NECRON.7 }
+		}
+	}
+}
+
+character_event = {
+	id = NECRON.3
+	title = EVTNAME_NECRON_3
+	desc = EVTDESC_NECRON_3
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_3
+		add_character_modifier = { name = necron_path_oath duration = -1 }
+		set_character_flag = necron_path_oath
+		custom_tooltip = { text = necron_path_oath_tt }
+		prestige = 100
+		piety = 200
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.4
+	title = EVTNAME_NECRON_4
+	desc = EVTDESC_NECRON_4
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_4
+		add_character_modifier = { name = necron_path_war duration = -1 }
+		set_character_flag = necron_path_war
+		custom_tooltip = { text = necron_path_war_tt }
+		prestige = 200
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.5
+	title = EVTNAME_NECRON_5
+	desc = EVTDESC_NECRON_5
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_5
+		add_character_modifier = { name = necron_path_secret duration = -1 }
+		set_character_flag = necron_path_secret
+		custom_tooltip = { text = necron_path_secret_tt }
+		piety = 300
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.6
+	title = EVTNAME_NECRON_6
+	desc = EVTDESC_NECRON_6
+	picture = GFX_evt_market_north_african
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_6
+		add_character_modifier = { name = necron_path_gold duration = -1 }
+		set_character_flag = necron_path_gold
+		custom_tooltip = { text = necron_path_gold_tt }
+		wealth = 100
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.7
+	title = EVTNAME_NECRON_7
+	desc = EVTDESC_NECRON_7
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_7
+		add_character_modifier = { name = necron_path_oath duration = -1 }
+		set_character_flag = necron_path_oath
+		custom_tooltip = { text = necron_path_oath_tt }
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_7
+		add_character_modifier = { name = necron_path_war duration = -1 }
+		set_character_flag = necron_path_war
+		custom_tooltip = { text = necron_path_war_tt }
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_NECRON_7
+		add_character_modifier = { name = necron_path_secret duration = -1 }
+		set_character_flag = necron_path_secret
+		custom_tooltip = { text = necron_path_secret_tt }
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTD_NECRON_7
+		add_character_modifier = { name = necron_path_gold duration = -1 }
+		set_character_flag = necron_path_gold
+		custom_tooltip = { text = necron_path_gold_tt }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# NECRON.2 - Uma vez por ano: caminho, jogada da IA, traicao e coroa
+character_event = {
+	id = NECRON.2
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		necron_lord_trigger = yes
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				necron_has_path_trigger = no
+				e_mali = { has_holder = no }
+			}
+			character_event = { id = NECRON.1 }
+		}
+		# Jogadas da IA contra um lorde independente. O preco e o mesmo do jogador
+		if = {
+			limit = {
+				ai = yes
+				war = no
+				independent = yes
+				e_mali = { has_holder = no }
+				necron_play_ready_trigger = yes
+			}
+			random_independent_ruler = {
+				limit = {
+					necron_target_trigger = yes
+					war = no
+					NOT = { has_truce = ROOT }
+				}
+				ROOT = {
+					if = {
+						limit = {
+							has_character_flag = necron_path_oath
+							piety >= 150
+						}
+						PREV = { necron_offer_oath_effect = yes }
+					}
+					else_if = {
+						limit = {
+							has_character_flag = necron_path_secret
+							piety >= 150
+						}
+						PREV = { necron_steal_soul_effect = yes }
+					}
+					else_if = {
+						limit = {
+							has_character_flag = necron_path_gold
+							wealth >= 150
+						}
+						PREV = { necron_buy_lord_effect = yes }
+					}
+				}
+			}
+		}
+		# Vassalo lich da IA quebra o juramento quando o senhor esta fraco ou o detesta
+		if = {
+			limit = {
+				ai = yes
+				necron_can_betray_trigger = yes
+				liege = {
+					OR = {
+						NOT = { relative_power = { who = ROOT power >= 2 } }
+						reverse_opinion = { who = ROOT value < -30 }
+					}
+				}
+			}
+			random = {
+				chance = 20
+				necron_break_oath_effect = yes
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECRON.10
+	title = EVTNAME_NECRON_10
+	desc = EVTDESC_NECRON_10
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		war = no
+		event_target:necron_actor = {
+			independent = yes
+			is_landed = yes
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_10
+		prestige = -50
+		save_event_target_as = necron_loser
+		event_target:necron_actor = { save_event_target_as = necron_master }
+		necron_bind_lord_effect = yes
+		hidden_effect = { event_target:necron_actor = { character_event = { id = NECRON.11 } } }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				event_target:necron_actor = { NOT = { relative_power = { who = ROOT power < 1.5 } } }
+			}
+			modifier = {
+				factor = 1.5
+				opinion = { who = event_target:necron_actor value >= 0 }
+			}
+			modifier = {
+				factor = 0.5
+				OR = {
+					trait = proud
+					trait = ambitious
+				}
+			}
+			modifier = {
+				factor = 0.6
+				has_character_flag = necron_path_war
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_10
+		prestige = 100
+		opinion = { modifier = necron_refused_ash who = event_target:necron_actor years = 5 }
+		hidden_effect = { event_target:necron_actor = { character_event = { id = NECRON.12 } } }
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECRON.11
+	title = EVTNAME_NECRON_11
+	desc = EVTDESC_NECRON_11
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_11
+		prestige = 150
+		piety = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.12
+	title = EVTNAME_NECRON_12
+	desc = EVTDESC_NECRON_12
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_12
+		opinion = { modifier = necron_refused_ash who = event_target:necron_subject years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.20
+	title = EVTNAME_NECRON_20
+	desc = EVTDESC_NECRON_20
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_vassal = { has_character_flag = necron_just_bound }
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_20
+		prestige = 100
+		custom_tooltip = { text = necron_spare_tt }
+		hidden_effect = {
+			any_vassal = {
+				limit = { has_character_flag = necron_just_bound }
+				clr_character_flag = necron_just_bound
+				opinion = { modifier = necron_spared_me who = ROOT years = 10 }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_20
+		custom_tooltip = { text = necron_shatter_tt }
+		add_character_modifier = { name = necron_soul_eaten duration = -1 }
+		piety = 200
+		hidden_effect = {
+			random_vassal = {
+				limit = { has_character_flag = necron_just_bound }
+				save_event_target_as = necron_shattered
+				any_demesne_title = {
+					limit = {
+						higher_tier_than = BARON
+						is_primary_holder_title = no
+					}
+					usurp_title_plus_barony_if_unlanded_and_vassals = ROOT
+				}
+				any_demesne_title = {
+					limit = { higher_tier_than = BARON }
+					usurp_title_plus_barony_if_unlanded_and_vassals = ROOT
+				}
+				death = {
+					death_reason = death_sacrificed
+					killer = ROOT
+				}
+			}
+			any_vassal = {
+				limit = { trait = lich }
+				opinion = { modifier = necron_shattered_one who = ROOT years = 10 }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# NECRON.30 - O roubo do filacterio: resultado. FROM e o alvo
+character_event = {
+	id = NECRON.30
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		event_target:necron_subject = { is_alive = yes }
+	}
+
+	immediate = {
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 1.5
+					intrigue >= 20
+				}
+				character_event = { id = NECRON.31 }
+			}
+			40 = {
+				modifier = {
+					factor = 1.5
+					event_target:necron_subject = { intrigue >= 20 }
+				}
+				character_event = { id = NECRON.34 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECRON.31
+	title = EVTNAME_NECRON_31
+	desc = EVTDESC_NECRON_31
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:necron_subject = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_31
+		custom_tooltip = { text = necron_blackmail_tt }
+		hidden_effect = { event_target:necron_subject = { character_event = { id = NECRON.32 days = 5 } } }
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_31
+		piety = 300
+		add_character_modifier = { name = necron_stolen_years years = 10 }
+		event_target:necron_subject = {
+			add_character_modifier = { name = necron_soul_cut years = 5 }
+			opinion = { modifier = necron_stole_my_soul who = ROOT years = 20 }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = NECRON.32
+	title = EVTNAME_NECRON_32
+	desc = EVTDESC_NECRON_32
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_32
+		save_event_target_as = necron_loser
+		event_target:necron_actor = { save_event_target_as = necron_master }
+		if = {
+			limit = {
+				independent = yes
+				event_target:necron_actor = {
+					independent = yes
+					is_landed = yes
+				}
+			}
+			necron_bind_lord_effect = yes
+		}
+		set_character_flag = necron_phylactery_held
+		custom_tooltip = { text = necron_held_tt }
+		opinion = { modifier = necron_stole_my_soul who = event_target:necron_actor years = 10 }
+		hidden_effect = { event_target:necron_actor = { character_event = { id = NECRON.33 } } }
+		ai_chance = { factor = 85 }
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_32
+		prestige = 150
+		add_character_modifier = { name = necron_soul_cut years = 10 }
+		opinion = { modifier = necron_stole_my_soul who = event_target:necron_actor years = 20 }
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = NECRON.33
+	title = EVTNAME_NECRON_33
+	desc = EVTDESC_NECRON_33
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_33
+		prestige = 100
+		piety = 100
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.34
+	title = EVTNAME_NECRON_34
+	desc = EVTDESC_NECRON_34
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:necron_subject = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_34
+		prestige = -100
+		event_target:necron_subject = { opinion = { modifier = necron_stole_my_soul who = ROOT years = 10 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.40
+	title = EVTNAME_NECRON_40
+	desc = EVTDESC_NECRON_40
+	picture = GFX_evt_market_north_african
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_40
+		random_list = {
+			60 = { wealth = 120 }
+			25 = {
+				wealth = 200
+				prestige = 50
+			}
+			15 = { custom_tooltip = { text = necron_caravan_lost_tt } }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_40
+		wealth = 70
+		prestige = 150
+		add_character_modifier = { name = necron_friend_of_markets years = 5 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECRON.41
+	title = EVTNAME_NECRON_41
+	desc = EVTDESC_NECRON_41
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		war = no
+		event_target:necron_actor = {
+			independent = yes
+			is_landed = yes
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_41
+		wealth = 100
+		save_event_target_as = necron_loser
+		event_target:necron_actor = { save_event_target_as = necron_master }
+		necron_bind_lord_effect = yes
+		hidden_effect = { event_target:necron_actor = { character_event = { id = NECRON.42 } } }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+			modifier = {
+				factor = 1.5
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 0.5
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_41
+		prestige = 100
+		hidden_effect = { event_target:necron_actor = { character_event = { id = NECRON.43 } } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECRON.42
+	title = EVTNAME_NECRON_42
+	desc = EVTDESC_NECRON_42
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_42
+		prestige = 100
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.43
+	title = EVTNAME_NECRON_43
+	desc = EVTDESC_NECRON_43
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_43
+		wealth = 100
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.51
+	title = EVTNAME_NECRON_51
+	desc = EVTDESC_NECRON_51
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = necron_muster }
+		spawn_unit = {
+			province = event_target:necron_muster
+			home = event_target:necron_muster
+			owner = THIS
+			troops = {
+				zombie_troops = { 2500 2500 }
+			}
+			reinforces = no
+			maintenance = no
+			merge = no
+		}
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = NECRON.55 days = 20 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_51
+		add_character_modifier = { name = necron_crown_oath duration = -1 }
+		prestige = 500
+		custom_tooltip = { text = necron_crown_troops_1_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.52
+	title = EVTNAME_NECRON_52
+	desc = EVTDESC_NECRON_52
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = necron_muster }
+		spawn_unit = {
+			province = event_target:necron_muster
+			home = event_target:necron_muster
+			owner = THIS
+			troops = {
+				zombie_troops = { 5000 5000 }
+			}
+			reinforces = no
+			maintenance = no
+			merge = no
+		}
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = NECRON.55 days = 20 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_52
+		add_character_modifier = { name = necron_crown_war duration = -1 }
+		prestige = 500
+		custom_tooltip = { text = necron_crown_troops_2_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.53
+	title = EVTNAME_NECRON_53
+	desc = EVTDESC_NECRON_53
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = necron_muster }
+		spawn_unit = {
+			province = event_target:necron_muster
+			home = event_target:necron_muster
+			owner = THIS
+			troops = {
+				zombie_troops = { 2500 2500 }
+			}
+			reinforces = no
+			maintenance = no
+			merge = no
+		}
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = NECRON.55 days = 20 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_53
+		add_character_modifier = { name = necron_crown_secret duration = -1 }
+		prestige = 500
+		custom_tooltip = { text = necron_crown_troops_1_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.54
+	title = EVTNAME_NECRON_54
+	desc = EVTDESC_NECRON_54
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = necron_muster }
+		spawn_unit = {
+			province = event_target:necron_muster
+			home = event_target:necron_muster
+			owner = THIS
+			troops = {
+				zombie_troops = { 2500 2500 }
+			}
+			reinforces = no
+			maintenance = no
+			merge = no
+		}
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = NECRON.55 days = 20 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECRON_54
+		add_character_modifier = { name = necron_crown_gold duration = -1 }
+		prestige = 500
+		custom_tooltip = { text = necron_crown_troops_1_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.55
+	title = EVTNAME_NECRON_55
+	desc = EVTDESC_NECRON_55
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_55
+		custom_tooltip = { text = necron_news_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECRON.56
+	title = EVTNAME_NECRON_56
+	desc = EVTDESC_NECRON_56
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_56
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+long_character_event = {
+	id = NECRON.60
+	title = EVTNAME_NECRON_60
+	desc = EVTDESC_NECRON_60
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_60
+		long_character_event = { id = NECRON.61 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_60
+		custom_tooltip = { text = necron_book_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+long_character_event = {
+	id = NECRON.61
+	title = EVTNAME_NECRON_61
+	desc = EVTDESC_NECRON_61
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECRON_61
+		long_character_event = { id = NECRON.60 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = EVTOPTB_NECRON_61
+		custom_tooltip = { text = necron_book_tt }
+		ai_chance = { factor = 1 }
+	}
+}

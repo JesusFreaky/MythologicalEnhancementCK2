@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Necrontyr, parte 1: a formação e os quatro caminhos
+
+- Os oito lordes lich agora seguem um caminho. **Nakhtar** (Ghana) une pelos juramentos, **Sethrak** (Tagant) pela guerra, **Nefarath** (Timbuktu) roubando filactérios e **Mandrukh** (Manding) com ouro. Takoi, Bhalakir, Yathmosa e Ghurmekh escolhem um dos quatro.
+- Nova guerra entre lordes: a **Guerra das Coroas**. Quem perde vira vassalo e fica com as terras, em vez de sumir. Se o vencedor ainda é duque, ele vira rei primeiro. Os lordes não têm mais claims em todos os condados uns dos outros.
+- **Juramento:** a tigela de cinzas pede a vassalagem de outro lorde. **Guerra:** depois da vitória, poupar o derrotado ou devorar a alma dele. **Segredos:** roubar o filactério e chantagear, ou beber dele. **Ouro:** caravanas de sal e a compra de um lorde.
+- Um lorde vassalo pode quebrar o juramento depois de 5 anos, menos se o senhor tiver o filactério dele.
+- A coroa de Necrontyr tem uma decisão própria, com condição, evento, bônus permanente e exército diferentes para cada caminho.
+- A IA usa as mesmas jogadas, com os mesmos custos.
+- Nova decisão **The Eight Lords of Necrontyr**, que explica os lordes, os caminhos e as condições da coroa.
+- Precisa de uma campanha nova. Ainda não testado em jogo.
+
 ### IA mais inteligente, etapas 3 e 4
 
 - Nova decisão "Raise a Royal Guard": duques, reis e imperadores independentes pagam 150 de ouro e ganham 1.000 de limite de retinue por 15 anos. Antes, reinos pequenos não tinham limite nem para uma retinue. Vale para jogador e IA, pelo mesmo preço.
