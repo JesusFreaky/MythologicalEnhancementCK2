@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Sangue e Lua, etapa 1: vampiros contra lycans
+- História da guerra antiga: a revolta dos lycans escravizados, a fogueira que fez o Vlad jurar vingança e a primeira corrente quebrada pelo Vilkas.
+- Balança entre Noite e Lua, movida por mortes entre as raças, guerras vencidas e atritos. O lado da frente ganha moral e tropas. O lado acuado ganha muralhas mais fortes, guerras sem custo e reforços.
+- **March of Blood and Moon**: toma um ducado vizinho do inimigo, ou dos humanos entre a Valáquia e a Polônia. Custa 200 de prestígio, uma vez a cada 8 anos.
+- **The Old War**: guerra contra o inimigo a qualquer distância, sem tomar terra. O vencedor escolhe corrente, fogo ou resgate. Custa 100 de prestígio, uma vez a cada 8 anos.
+- Atritos com prata, desertores, espiões e vilas atacadas. Podem dar uma Old Debt, que libera as duas guerras sem custo.
+- Decisão Blood and Moon, que mostra quem está vencendo e explica as regras.
+
 ### Relíquias e guerras da Ibéria
 - Novo motivo de guerra entre as potências da Ibéria, **Flight of Conquest**: toma um ducado vizinho. Custa 150 de prestígio e só pode ser repetido depois de 6 anos. O hospedeiro de Tiamat não paga e espera só 2 anos.
 - Atritos de fronteira: gado roubado, dois dragões no mesmo pico e um mapa antigo. Dão reivindicações ou uma Blood Debt, que libera a guerra na hora e sem custo.

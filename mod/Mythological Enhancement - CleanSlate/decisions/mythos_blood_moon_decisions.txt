@@ -1,0 +1,24 @@
+# Sangue e Lua: mostra quem esta vencendo. So informa. ai = no
+decisions = {
+	blood_moon_chronicle = {
+		only_playable = yes
+		ai = no
+		potential = {
+			ai = no
+			OR = {
+				trait = vampire
+				trait = werewolf
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_poland }
+						kingdom = { title = k_galicia-volhynia }
+					}
+				}
+			}
+		}
+		effect = {
+			character_event = { id = BLOODMOON.60 tooltip = blood_moon_chronicle_tt }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

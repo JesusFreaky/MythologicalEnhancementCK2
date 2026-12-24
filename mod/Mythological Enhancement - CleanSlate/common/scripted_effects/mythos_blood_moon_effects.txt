@@ -1,0 +1,87 @@
+# Mythological Enhancement: Sangue e Lua. Move a balanca
+bm_night_small_effect = {
+	hidden_tooltip = {
+		c_targoviste = {
+			location = {
+				change_variable = { which = night_moon value = 5 }
+				if = {
+					limit = {
+						check_variable = { which = night_moon value > 100 }
+					}
+					set_variable = { which = night_moon value = 100 }
+				}
+			}
+		}
+	}
+}
+
+bm_moon_small_effect = {
+	hidden_tooltip = {
+		c_targoviste = {
+			location = {
+				change_variable = { which = night_moon value = -5 }
+				if = {
+					limit = {
+						check_variable = { which = night_moon value < -100 }
+					}
+					set_variable = { which = night_moon value = -100 }
+				}
+			}
+		}
+	}
+}
+
+bm_night_big_effect = {
+	hidden_tooltip = {
+		c_targoviste = {
+			location = {
+				change_variable = { which = night_moon value = 12 }
+				if = {
+					limit = {
+						check_variable = { which = night_moon value > 100 }
+					}
+					set_variable = { which = night_moon value = 100 }
+				}
+			}
+		}
+	}
+}
+
+bm_moon_big_effect = {
+	hidden_tooltip = {
+		c_targoviste = {
+			location = {
+				change_variable = { which = night_moon value = -12 }
+				if = {
+					limit = {
+						check_variable = { which = night_moon value < -100 }
+					}
+					set_variable = { which = night_moon value = -100 }
+				}
+			}
+		}
+	}
+}
+
+# Puxa para o lado de ROOT
+bm_own_small_effect = {
+	custom_tooltip = { text = bm_own_small_tt }
+	if = {
+		limit = {
+			trait = vampire
+		}
+		bm_night_small_effect = yes
+	}
+	else = { bm_moon_small_effect = yes }
+}
+
+bm_own_big_effect = {
+	custom_tooltip = { text = bm_own_big_tt }
+	if = {
+		limit = {
+			trait = vampire
+		}
+		bm_night_big_effect = yes
+	}
+	else = { bm_moon_big_effect = yes }
+}
