@@ -173,7 +173,6 @@ force_vassalization = {
 			if = {
 				limit = { character = attacker }
 
-				set_defacto_vassal = attacker
 				participation_scaled_prestige = 100
 			}
 			else = {
@@ -184,6 +183,7 @@ force_vassalization = {
 		defender = {
 			show_scope_change = no
 			prestige = -100
+			set_defacto_liege = attacker
 		}
 	}
 

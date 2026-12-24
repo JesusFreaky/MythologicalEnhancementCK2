@@ -2,6 +2,11 @@
 
 ## Em develop
 
+### Correções do teste
+- **Force Vassalization**: vencer a guerra cobrava o prestígio e não entregava o vassalo. Agora o derrotado vira vassalo de quem venceu.
+- **Compra de vassalos na Ibéria**: o dono do vassalo recebe um aviso cerca de 40 dias antes do resultado e pode pagar mais, apelar para a lealdade ou arriscar. Se perder, fica com um claim no título e ninguém compra outro vassalo dele por 5 anos. A IA tenta isso com menos frequência.
+- **Ambições**: a recompensa agora aparece na descrição das ambições novas e na dica de conclusão de todas as ambições com prêmio. Os prêmios não mudaram.
+
 ### Sangue e Lua, etapa 4: a Longa Noite
 - **A Longa Noite**: a guerra final entre vampiros e lobos, inevitável. Há dois avisos antes, os líderes de cada lado recebem um exército e todos da mesma raça são chamados. O vencedor reina por 30 anos e escolhe entre tributo, destruição ou, com Selene, a paz. Depois o relógio recomeça.
 - **Selene**, a criança híbrida: nasce de um lobo e uma vampira na Polônia. Os dois lados tentam comprá-la ou levá-la. Adulta, ela pode proteger quem a criou, ajudar um lado ou acabar com a guerra.

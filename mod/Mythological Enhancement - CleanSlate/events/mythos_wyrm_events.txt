@@ -1039,26 +1039,115 @@ character_event = {
 	}
 }
 
+# O dono do vassalo recebe a noticia antes e pode reagir. O resultado sai no WYRM.86
 character_event = {
 	id = WYRM.81
 	hide_window = yes
-
 	is_triggered_only = yes
-
 	trigger = {
 		independent = no
 		is_playable = yes
 		NOT = { vassal_of = FROM }
 	}
-
 	immediate = {
 		liege = { save_event_target_as = wyrm_old_liege }
 		save_event_target_as = wyrm_wavering
+		FROM = { save_event_target_as = wyrm_suitor }
+		clr_character_flag = wyrm_kept
+		clr_character_flag = wyrm_flattered
+		if = {
+			limit = {
+				event_target:wyrm_old_liege = { has_character_modifier = wyrm_betrayed }
+			}
+			FROM = {
+				character_event = { id = WYRM.84 }
+			}
+		}
+		else = {
+			event_target:wyrm_old_liege = {
+				character_event = { id = WYRM.85 days = 5 }
+			}
+			character_event = { id = WYRM.86 days = 45 }
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.85
+	title = EVTNAME_WYRM_85
+	desc = EVTDESC_WYRM_85
+	picture = GFX_evt_spymaster
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		event_target:wyrm_wavering = { vassal_of = ROOT }
+	}
+	option = {
+		name = EVTOPTA_WYRM_85
+		trigger = { scaled_wealth >= 1 }
+		custom_tooltip = { text = wyrm_keep_gold_tt }
+		scaled_wealth = -1
+		hidden_effect = {
+			event_target:wyrm_wavering = { set_character_flag = wyrm_kept }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_WYRM_85
+		custom_tooltip = { text = wyrm_keep_word_tt }
+		hidden_effect = {
+			event_target:wyrm_wavering = {
+				set_character_flag = wyrm_flattered
+				opinion = { name = opinion_grateful who = ROOT years = 5 }
+			}
+		}
+		prestige = -50
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_WYRM_85
+		custom_tooltip = { text = wyrm_keep_none_tt }
+		prestige = 50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.86
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_playable = yes
+		event_target:wyrm_old_liege = { is_alive = yes }
+		vassal_of = event_target:wyrm_old_liege
+		event_target:wyrm_suitor = {
+			is_alive = yes
+			independent = yes
+			NOT = { war_with = event_target:wyrm_old_liege }
+		}
+	}
+	immediate = {
 		random_list = {
 			40 = {
 				modifier = {
+					factor = 0.1
+					has_character_flag = wyrm_kept
+				}
+				modifier = {
+					factor = 0.5
+					has_character_flag = wyrm_flattered
+				}
+				modifier = {
 					factor = 2
-					NOT = { opinion = { who = event_target:wyrm_old_liege value = 0 } }
+					NOT = {
+						opinion = { who = event_target:wyrm_old_liege value = 0 }
+					}
 				}
 				modifier = {
 					factor = 0.5
@@ -1066,27 +1155,46 @@ character_event = {
 				}
 				modifier = {
 					factor = 1.5
-					FROM = { diplomacy >= 20 }
+					event_target:wyrm_suitor = { diplomacy >= 20 }
 				}
 				modifier = {
 					factor = 1.5
-					FROM = { culture = jadescale }
+					event_target:wyrm_suitor = { culture = jadescale }
 				}
-				set_defacto_liege = FROM
-				opinion = { name = opinion_grateful who = FROM years = 10 }
+				set_defacto_liege = event_target:wyrm_suitor
+				opinion = { name = opinion_grateful who = event_target:wyrm_suitor years = 10 }
+				primary_title = { add_claim = event_target:wyrm_old_liege }
 				event_target:wyrm_old_liege = {
-					opinion = { name = opinion_hate who = FROM years = 20 }
+					opinion = { name = opinion_hate who = event_target:wyrm_suitor years = 20 }
 					character_event = { id = WYRM.82 }
 				}
-				FROM = { character_event = { id = WYRM.83 } }
+				event_target:wyrm_suitor = {
+					character_event = { id = WYRM.83 }
+				}
 			}
 			60 = {
 				event_target:wyrm_old_liege = {
-					opinion = { name = opinion_angry who = FROM years = 10 }
+					opinion = { name = opinion_angry who = event_target:wyrm_suitor years = 10 }
+					character_event = { id = WYRM.87 }
 				}
-				FROM = { character_event = { id = WYRM.84 } }
+				event_target:wyrm_suitor = {
+					character_event = { id = WYRM.84 }
+				}
 			}
 		}
+	}
+}
+
+character_event = {
+	id = WYRM.87
+	title = EVTNAME_WYRM_87
+	desc = EVTDESC_WYRM_87
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_WYRM_87
+		prestige = 50
 	}
 }
 
@@ -1101,6 +1209,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WYRM_82
+		custom_tooltip = { text = wyrm_lost_tt }
 		prestige = -100
 		add_character_modifier = { name = wyrm_betrayed years = 5 }
 	}
