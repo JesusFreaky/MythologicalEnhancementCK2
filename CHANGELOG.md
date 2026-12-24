@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Vida de vampiro e de lobo
+
+- Linhagem do lobo: cada alfa que governa por 10 anos passa a força para o próximo lobo da família, até cinco gerações. Vilkas começa com duas. O filho de lobo tem chance bem maior de virar lobo ao crescer.
+- Lua cheia: acorrentar a fera, correr para longe, soltar ou levar para o acampamento inimigo. Soltar dá força, mas pode custar um cortesão, uma aldeia ou o segredo.
+- Fome do vampiro: a partir do nível 3 ela enfraquece em vez de fortalecer. Matar demais traz caçadores.
+- Quem você transforma pode ser leal, brigar pela sua atenção ou tentar te matar.
+- Vlad ganha um traço só dele quando a Noite Sem Fim começa: apaga o sol sobre condados por anos, cobra sangue das cortes dos vassalos e perde a cabeça pela Lisa.
+- Castelos do Vlad com cidadela, catacumbas e rede de espiões, e covis do Vilkas em Marienburg e Sambia, que não tinham nenhuma construção.
+- Eventos antigos de vampiro e lobo: 178 ganharam título, dezenas de erros de texto foram corrigidos e os textos mais fracos foram reescritos.
+- Correção: expandir a influência na capital com sucesso mostrava o texto de fracasso e nunca chegava ao nível máximo.
+
 ### Tiamat manifestada
 - **Nome e traço próprios**: quem vira o avatar passa a se chamar Tiamat e recebe o traço Tiamat, com ícone próprio, fora do Ruler Designer. O mundo inteiro a odeia; os vassalos obedecem por medo.
 - **O Grande Fogo**: Tiamat escolhe um condado inimigo e o reduz a cinzas por 15 anos, com perda de construções. O dono é avisado e pode socorrer os sobreviventes. Em cerca de 30% das vezes, o fogo cai dentro do próprio reino dela, sobre as terras de um vassalo, e também quando não sobra inimigo na Ibéria. Nas outras vezes, em guerra, ela mira primeiro as terras do inimigo.

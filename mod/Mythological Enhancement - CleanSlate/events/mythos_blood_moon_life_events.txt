@@ -1,0 +1,1721 @@
+namespace = BLOODLIFE
+# Mythological Enhancement: Sangue e Lua, a vida de vampiro e de lobo
+# 1-3 linhagem do lobo (variavel pack_line), 20-27 lua cheia, 30-35 fome (variavel bm_bodies)
+# 40-47 laco com quem foi transformado, 60-69 Vlad depois da Noite Sem Fim
+
+character_event = {
+	id = BLOODLIFE.2
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+		is_ruler = yes
+		higher_tier_than = BARON
+		ruled_years = 10
+	}
+	immediate = {
+		any_child = {
+			limit = {
+				OR = {
+					trait = werewolf
+					trait = pup
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = pack_line value >= 5 }
+					}
+				}
+				set_variable = { which = pack_line which = ROOT }
+				change_variable = { which = pack_line value = 1 }
+				if = {
+					limit = {
+						check_variable = { which = pack_line value >= 5 }
+					}
+					set_variable = { which = pack_line value = 5 }
+				}
+			}
+		}
+		current_heir = {
+			if = {
+				limit = {
+					OR = {
+						trait = werewolf
+						trait = pup
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							check_variable = { which = pack_line value >= 5 }
+						}
+					}
+					set_variable = { which = pack_line which = ROOT }
+					change_variable = { which = pack_line value = 1 }
+					if = {
+						limit = {
+							check_variable = { which = pack_line value >= 5 }
+						}
+						set_variable = { which = pack_line value = 5 }
+					}
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.1
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		trait = werewolf
+		higher_tier_than = BARON
+	}
+	immediate = {
+		if = {
+			limit = {
+				character = 268952
+				NOT = {
+					check_variable = { which = pack_line value >= 1 }
+				}
+			}
+			set_variable = { which = pack_line value = 2 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = pack_line value >= 5 }
+			}
+			if = {
+				limit = {
+					NOT = { has_character_modifier = bm_line_5 }
+				}
+				remove_character_modifier = bm_line_1
+				remove_character_modifier = bm_line_2
+				remove_character_modifier = bm_line_3
+				remove_character_modifier = bm_line_4
+				add_character_modifier = { name = bm_line_5 duration = -1 }
+				if = {
+					limit = {
+						ai = no
+					}
+					character_event = { id = BLOODLIFE.3 days = 20 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = pack_line value >= 4 }
+			}
+			if = {
+				limit = {
+					NOT = { has_character_modifier = bm_line_4 }
+				}
+				remove_character_modifier = bm_line_1
+				remove_character_modifier = bm_line_2
+				remove_character_modifier = bm_line_3
+				remove_character_modifier = bm_line_5
+				add_character_modifier = { name = bm_line_4 duration = -1 }
+				if = {
+					limit = {
+						ai = no
+					}
+					character_event = { id = BLOODLIFE.3 days = 20 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = pack_line value >= 3 }
+			}
+			if = {
+				limit = {
+					NOT = { has_character_modifier = bm_line_3 }
+				}
+				remove_character_modifier = bm_line_1
+				remove_character_modifier = bm_line_2
+				remove_character_modifier = bm_line_4
+				remove_character_modifier = bm_line_5
+				add_character_modifier = { name = bm_line_3 duration = -1 }
+				if = {
+					limit = {
+						ai = no
+					}
+					character_event = { id = BLOODLIFE.3 days = 20 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = pack_line value >= 2 }
+			}
+			if = {
+				limit = {
+					NOT = { has_character_modifier = bm_line_2 }
+				}
+				remove_character_modifier = bm_line_1
+				remove_character_modifier = bm_line_3
+				remove_character_modifier = bm_line_4
+				remove_character_modifier = bm_line_5
+				add_character_modifier = { name = bm_line_2 duration = -1 }
+				if = {
+					limit = {
+						ai = no
+					}
+					character_event = { id = BLOODLIFE.3 days = 20 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = pack_line value >= 1 }
+			}
+			if = {
+				limit = {
+					NOT = { has_character_modifier = bm_line_1 }
+				}
+				remove_character_modifier = bm_line_2
+				remove_character_modifier = bm_line_3
+				remove_character_modifier = bm_line_4
+				remove_character_modifier = bm_line_5
+				add_character_modifier = { name = bm_line_1 duration = -1 }
+				if = {
+					limit = {
+						ai = no
+					}
+					character_event = { id = BLOODLIFE.3 days = 20 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+			}
+			random = {
+				chance = 40
+				character_event = { id = BLOODLIFE.20 days = 30 random = 200 }
+			}
+			random = {
+				chance = 25
+				character_event = { id = BLOODLIFE.40 days = 60 random = 200 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.3
+	title = EVTNAME_BLOODLIFE_3
+	desc = EVTDESC_BLOODLIFE_3
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_3
+		custom_tooltip = { text = bm_line_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.20
+	title = EVTNAME_BLOODLIFE_20
+	desc = EVTDESC_BLOODLIFE_20
+	picture = GFX_evt_werewolf_moon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_20
+		trigger = {
+			NOT = { trait = control_1 }
+		}
+		increase_control = yes
+		add_character_modifier = { name = bm_moon_chained years = 2 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_20
+		prestige = 100
+		add_character_modifier = { name = bm_moon_ran years = 2 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_20
+		trigger = {
+			war = no
+		}
+		decrease_control = yes
+		add_character_modifier = { name = bm_moon_loose years = 2 }
+		custom_tooltip = { text = bm_loose_tt }
+		hidden_effect = {
+			character_event = { id = BLOODLIFE.21 days = 3 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = {
+		name = EVTOPTD_BLOODLIFE_20
+		trigger = {
+			war = yes
+		}
+		decrease_control = yes
+		prestige = 200
+		add_character_modifier = { name = bm_moon_war years = 1 }
+		random = {
+			chance = 25
+			add_trait = wounded
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.21
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+	}
+	immediate = {
+		random_list = {
+			30 = {
+				character_event = { id = BLOODLIFE.22 }
+			}
+			30 = {
+				character_event = { id = BLOODLIFE.23 }
+			}
+			20 = {
+				character_event = { id = BLOODLIFE.24 }
+			}
+			20 = {
+				modifier = {
+					factor = 2
+					check_variable = { which = pack_line value >= 3 }
+				}
+				character_event = { id = BLOODLIFE.25 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.22
+	title = EVTNAME_BLOODLIFE_22
+	desc = EVTDESC_BLOODLIFE_22
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+		any_courtier = {
+			ai = yes
+			is_adult = yes
+			is_ruler = no
+			NOR = {
+				trait = werewolf
+				trait = vampire
+				trait = dragon
+				trait = god
+			}
+			NOT = { is_close_relative = ROOT }
+			NOT = { is_married = ROOT }
+		}
+	}
+	immediate = {
+		random_courtier = {
+			limit = {
+				ai = yes
+				is_adult = yes
+				is_ruler = no
+				NOR = {
+					trait = werewolf
+					trait = vampire
+					trait = dragon
+					trait = god
+				}
+				NOT = { is_close_relative = ROOT }
+				NOT = { is_married = ROOT }
+			}
+			save_event_target_as = bl_prey
+			death = {
+				death_reason = death_werewolf
+				killer = ROOT
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_22
+		trigger = {
+			wealth >= 50
+		}
+		wealth = -50
+		piety = -25
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_22
+		hidden_effect = {
+			any_courtier = {
+				limit = {
+					ai = yes
+				}
+				opinion = { name = bm_moon_fear who = ROOT years = 5 }
+			}
+		}
+		custom_tooltip = { text = bm_fear_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_22
+		increase_control = yes
+		prestige = -50
+		random = {
+			chance = 30
+			add_trait = stressed
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.23
+	title = EVTNAME_BLOODLIFE_23
+	desc = EVTDESC_BLOODLIFE_23
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+		any_demesne_province = {
+			NOT = { has_province_modifier = bm_moon_scar }
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_23
+		trigger = {
+			wealth >= 75
+		}
+		wealth = -75
+		random_demesne_province = {
+			add_province_modifier = { name = bm_moon_scar years = 2 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_23
+		prestige = 50
+		random_demesne_province = {
+			add_province_modifier = { name = bm_moon_scar years = 5 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.24
+	title = EVTNAME_BLOODLIFE_24
+	desc = EVTDESC_BLOODLIFE_24
+	picture = GFX_evt_hunt
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_24
+		trigger = {
+			wealth >= 100
+		}
+		wealth = -100
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_24
+		prestige = 150
+		if = {
+			limit = {
+				NOT = { trait = known_werewolf }
+			}
+			remove_trait = secret_werewolf
+			add_trait = known_werewolf
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_24
+		piety = -50
+		random_list = {
+			60 = {
+				custom_tooltip = { text = bm_wit_ok_tt }
+			}
+			40 = {
+				custom_tooltip = { text = bm_wit_bad_tt }
+				prestige = -100
+				if = {
+					limit = {
+						NOT = { trait = known_werewolf }
+					}
+					remove_trait = secret_werewolf
+					add_trait = known_werewolf
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.25
+	title = EVTNAME_BLOODLIFE_25
+	desc = EVTDESC_BLOODLIFE_25
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		trait = werewolf
+		is_landed = yes
+		NOT = { has_character_flag = bl_ran_with }
+	}
+	immediate = {
+		set_character_flag = bl_ran_with
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_25
+		capital_scope = { save_event_target_as = bl_yard }
+		spawn_unit = {
+			province = event_target:bl_yard
+			home = event_target:bl_yard
+			owner = THIS
+			troops = {
+				light_infantry = { 200 200 }
+				heavy_infantry = { 200 200 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			cannot_inherit = yes
+			earmark = bm_moon_pack
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_25
+		prestige = 150
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.30
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		trait = vampire
+		higher_tier_than = BARON
+	}
+	immediate = {
+		if = {
+			limit = {
+				check_variable = { which = bm_bodies value >= 4 }
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+			}
+			random = {
+				chance = 50
+				character_event = { id = BLOODLIFE.31 days = 20 random = 60 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = bm_bodies value >= 1 }
+			}
+			change_variable = { which = bm_bodies value = -2 }
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = bm_bodies value >= 0 }
+					}
+				}
+				set_variable = { which = bm_bodies value = 0 }
+			}
+		}
+		if = {
+			limit = {
+				ai = no
+				OR = {
+					trait = hunger_4
+					trait = hunger_5
+				}
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+			}
+			character_event = { id = BLOODLIFE.34 days = 100 random = 100 }
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+			}
+			random = {
+				chance = 25
+				character_event = { id = BLOODLIFE.40 days = 60 random = 200 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.31
+	title = EVTNAME_BLOODLIFE_31
+	desc = EVTDESC_BLOODLIFE_31
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = vampire
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_31
+		hidden_effect = {
+			set_variable = { which = bm_bodies value = 0 }
+		}
+		add_character_modifier = { name = bm_fasting years = 2 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_31
+		trigger = {
+			scaled_wealth >= 1
+		}
+		scaled_wealth = -1
+		hidden_effect = {
+			set_variable = { which = bm_bodies value = 0 }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_31
+		trigger = {
+			intrigue >= 18
+		}
+		random_list = {
+			65 = {
+				custom_tooltip = { text = bm_plague_ok_tt }
+				hidden_effect = {
+					set_variable = { which = bm_bodies value = 0 }
+				}
+			}
+			35 = {
+				custom_tooltip = { text = bm_plague_bad_tt }
+				character_event = { id = BLOODLIFE.32 days = 30 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTD_BLOODLIFE_31
+		prestige = 100
+		character_event = { id = BLOODLIFE.32 days = 30 }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.32
+	title = EVTNAME_BLOODLIFE_32
+	desc = EVTDESC_BLOODLIFE_32
+	picture = GFX_evt_riders_night_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = vampire
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_32
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					combat_rating >= 100
+				}
+				custom_tooltip = { text = bm_eleven_tt }
+				prestige = 200
+				hidden_effect = {
+					set_variable = { which = bm_bodies value = 0 }
+				}
+			}
+			40 = {
+				custom_tooltip = { text = bm_stake_tt }
+				add_trait = wounded
+				add_character_modifier = { name = bm_staked years = 3 }
+				if = {
+					limit = {
+						NOT = { trait = known_vampire }
+					}
+					remove_trait = secret_vampire
+					add_trait = known_vampire
+				}
+				hidden_effect = {
+					set_variable = { which = bm_bodies value = 0 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.34
+	title = EVTNAME_BLOODLIFE_34
+	desc = EVTDESC_BLOODLIFE_34
+	picture = GFX_evt_woman_at_window_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		trait = vampire
+		OR = {
+			trait = hunger_4
+			trait = hunger_5
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_34
+		custom_tooltip = { text = bm_hungry_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_34
+		piety = 25
+		add_character_modifier = { name = bm_iron_will years = 2 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.40
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+	immediate = {
+		random_realm_character = {
+			limit = {
+				persistent_event_target:sire = { character = ROOT }
+				ai = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+			}
+			save_event_target_as = bl_childe
+		}
+		if = {
+			limit = {
+				event_target:bl_childe = { always = yes }
+			}
+			random_realm_character = {
+				limit = {
+					persistent_event_target:sire = { character = ROOT }
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					NOT = { character = event_target:bl_childe }
+				}
+				save_event_target_as = bl_other
+			}
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2
+						event_target:bl_childe = {
+							opinion = { who = ROOT value >= 50 }
+						}
+					}
+					character_event = { id = BLOODLIFE.41 }
+				}
+				30 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							event_target:bl_other = { always = yes }
+						}
+					}
+					character_event = { id = BLOODLIFE.42 }
+				}
+				15 = {
+					modifier = {
+						factor = 3
+						event_target:bl_childe = {
+							NOT = {
+								opinion = { who = ROOT value >= 0 }
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						event_target:bl_childe = {
+							OR = {
+								trait = ambitious
+								trait = deceitful
+								trait = envious
+							}
+						}
+					}
+					modifier = {
+						factor = 0.2
+						event_target:bl_childe = {
+							OR = {
+								trait = content
+								trait = honest
+								trait = kind
+							}
+						}
+					}
+					character_event = { id = BLOODLIFE.44 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.41
+	title = EVTNAME_BLOODLIFE_41
+	desc = EVTDESC_BLOODLIFE_41
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:bl_childe = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_41
+		prestige = 100
+		event_target:bl_childe = {
+			opinion = { name = bm_proud_maker who = ROOT years = 15 }
+		}
+		add_character_modifier = { name = bm_loyal_brood years = 5 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_41
+		add_friend = event_target:bl_childe
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_41
+		wealth = 100
+		event_target:bl_childe = {
+			opinion = { name = bm_cold_maker who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.42
+	title = EVTNAME_BLOODLIFE_42
+	desc = EVTDESC_BLOODLIFE_42
+	picture = GFX_evt_quarrel
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:bl_childe = { is_alive = yes }
+		event_target:bl_other = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_42
+		event_target:bl_childe = {
+			opinion = { name = bm_proud_maker who = ROOT years = 10 }
+		}
+		event_target:bl_other = {
+			opinion = { name = bm_cold_maker who = ROOT years = 15 }
+			add_rival = event_target:bl_childe
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_42
+		event_target:bl_other = {
+			opinion = { name = bm_proud_maker who = ROOT years = 10 }
+		}
+		event_target:bl_childe = {
+			opinion = { name = bm_cold_maker who = ROOT years = 15 }
+			add_rival = event_target:bl_other
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_42
+		random_list = {
+			60 = {
+				custom_tooltip = { text = bm_both_ok_tt }
+				prestige = 150
+			}
+			40 = {
+				custom_tooltip = { text = bm_both_bad_tt }
+				add_trait = wounded
+				prestige = 50
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.44
+	title = EVTNAME_BLOODLIFE_44
+	desc = EVTDESC_BLOODLIFE_44
+	picture = GFX_evt_bloody_knife_hf
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		event_target:bl_childe = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_44
+		event_target:bl_childe = {
+			death = {
+				death_reason = death_murder
+				killer = ROOT
+			}
+		}
+		custom_tooltip = { text = bm_brood_fear_tt }
+		add_character_modifier = { name = bm_feared_brood years = 5 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_44
+		event_target:bl_childe = { imprison = ROOT }
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_44
+		prestige = 50
+		random_list = {
+			55 = {
+				custom_tooltip = { text = bm_mercy_ok_tt }
+				event_target:bl_childe = {
+					opinion = { name = bm_proud_maker who = ROOT years = 20 }
+				}
+			}
+			45 = {
+				custom_tooltip = { text = bm_mercy_bad_tt }
+				character_event = { id = BLOODLIFE.45 days = 300 random = 200 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.45
+	title = EVTNAME_BLOODLIFE_45
+	desc = EVTDESC_BLOODLIFE_45
+	picture = GFX_evt_cornered_duel_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:bl_childe = { is_alive = yes }
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_45
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					combat_rating >= 100
+				}
+				custom_tooltip = { text = bm_strike_win_tt }
+				prestige = 150
+				event_target:bl_childe = {
+					death = {
+						death_reason = death_duel
+						killer = ROOT
+					}
+				}
+			}
+			40 = {
+				custom_tooltip = { text = bm_strike_lose_tt }
+				add_trait = severely_injured
+				prestige = -200
+				event_target:bl_childe = { add_rival = ROOT }
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.60
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+	}
+	immediate = {
+		if = {
+			limit = {
+				NOT = { trait = bm_night_king }
+			}
+			add_trait = bm_night_king
+		}
+		random = {
+			chance = 55
+			character_event = { id = BLOODLIFE.61 days = 30 }
+		}
+		random_list = {
+			40 = {
+				character_event = { id = BLOODLIFE.65 days = 120 random = 60 }
+			}
+			20 = {
+				character_event = { id = BLOODLIFE.67 days = 120 random = 60 }
+			}
+			20 = {
+				character_event = { id = BLOODLIFE.68 days = 120 random = 60 }
+			}
+			20 = {
+				character_event = { id = BLOODLIFE.69 days = 120 random = 60 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.61
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+	}
+	immediate = {
+		random = {
+			chance = 25
+			random_realm_province = {
+				limit = {
+					has_owner = yes
+					NOT = { has_province_modifier = bm_black_sun }
+					owner = {
+						NOT = { character = ROOT }
+					}
+				}
+				save_event_target_as = bl_dark
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:bl_dark = { always = yes }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					war_with = ROOT
+					NOT = { trait = vampire }
+					any_realm_province = {
+						has_owner = yes
+						NOT = { has_province_modifier = bm_black_sun }
+					}
+				}
+				random_realm_province = {
+					limit = {
+						has_owner = yes
+						NOT = { has_province_modifier = bm_black_sun }
+					}
+					save_event_target_as = bl_dark
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:bl_dark = { always = yes }
+				}
+			}
+			random_neighbor_independent_ruler = {
+				limit = {
+					NOT = { trait = vampire }
+					NOT = { is_allied_with = ROOT }
+					any_realm_province = {
+						has_owner = yes
+						NOT = { has_province_modifier = bm_black_sun }
+					}
+				}
+				random_realm_province = {
+					limit = {
+						has_owner = yes
+						NOT = { has_province_modifier = bm_black_sun }
+					}
+					save_event_target_as = bl_dark
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:bl_dark = { always = yes }
+				}
+			}
+			random_realm_province = {
+				limit = {
+					has_owner = yes
+					NOT = { has_province_modifier = bm_black_sun }
+					owner = {
+						NOT = { character = ROOT }
+					}
+				}
+				save_event_target_as = bl_dark
+			}
+		}
+		if = {
+			limit = {
+				event_target:bl_dark = { always = yes }
+			}
+			long_character_event = { id = BLOODLIFE.62 }
+		}
+	}
+}
+
+long_character_event = {
+	id = BLOODLIFE.62
+	title = EVTNAME_BLOODLIFE_62
+	desc = EVTDESC_BLOODLIFE_62
+	picture = GFX_evt_sun_and_moon
+	border = GFX_event_long_frame_war
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_62
+		event_target:bl_dark = {
+			add_province_modifier = { name = bm_black_sun years = 12 }
+			destroy_random_building = THIS
+			destroy_random_building = THIS
+		}
+		prestige = 300
+		custom_tooltip = { text = bm_cd_up_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 3 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			event_target:bl_dark = {
+				owner = {
+					character_event = { id = BLOODLIFE.63 days = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_62
+		event_target:bl_dark = {
+			add_province_modifier = { name = bm_black_sun years = 4 }
+		}
+		prestige = 100
+		hidden_effect = {
+			event_target:bl_dark = {
+				owner = {
+					character_event = { id = BLOODLIFE.63 days = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_62
+		custom_tooltip = { text = bm_cd_down_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = -5 }
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = court_doubt value >= 0 }
+							}
+						}
+						set_variable = { which = court_doubt value = 0 }
+					}
+				}
+			}
+		}
+		prestige = -100
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.63
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		NOT = { character = FROM }
+	}
+	immediate = {
+		if = {
+			limit = {
+				ai = yes
+			}
+			opinion = { name = bm_stole_sun who = FROM years = 25 }
+		}
+		else = {
+			character_event = { id = BLOODLIFE.64 }
+		}
+		if = {
+			limit = {
+				independent = no
+				top_liege = {
+					NOT = { character = FROM }
+				}
+			}
+			top_liege = {
+				if = {
+					limit = {
+						ai = yes
+					}
+					opinion = { name = bm_stole_sun who = FROM years = 25 }
+				}
+				else = {
+					character_event = { id = BLOODLIFE.64 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.64
+	title = EVTNAME_BLOODLIFE_64
+	desc = EVTDESC_BLOODLIFE_64
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:bl_dark = { always = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_64
+		trigger = {
+			wealth >= 100
+		}
+		wealth = -100
+		piety = 100
+		event_target:bl_dark = {
+			add_province_modifier = { name = bm_candles years = 5 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_64
+		prestige = 50
+		add_character_modifier = { name = bm_sworn_dawn years = 10 }
+		ai_chance = {
+			factor = 55
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.65
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				any_close_relative = {
+					ai = yes
+					is_ruler = no
+					is_adult = yes
+					prisoner = no
+					NOR = {
+						trait = vampire
+						trait = werewolf
+					}
+					NOT = { is_close_relative = ROOT }
+				}
+			}
+			save_event_target_as = bl_house
+			random_close_relative = {
+				limit = {
+					ai = yes
+					is_ruler = no
+					is_adult = yes
+					prisoner = no
+					NOR = {
+						trait = vampire
+						trait = werewolf
+					}
+					NOT = { is_close_relative = ROOT }
+				}
+				save_event_target_as = bl_tithe
+			}
+		}
+		if = {
+			limit = {
+				event_target:bl_tithe = { always = yes }
+			}
+			character_event = { id = BLOODLIFE.66 }
+		}
+		else = {
+			character_event = { id = BLOODLIFE.69 }
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.66
+	title = EVTNAME_BLOODLIFE_66
+	desc = EVTDESC_BLOODLIFE_66
+	picture = GFX_evt_dark_love
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+		event_target:bl_tithe = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_66
+		event_target:bl_tithe = {
+			death = {
+				death_reason = death_vampire
+				killer = ROOT
+			}
+		}
+		event_target:bl_house = {
+			opinion = { name = bm_took_ours who = ROOT years = 30 }
+			if = {
+				limit = {
+					ai = no
+				}
+				hidden_effect = {
+					character_event = { id = BLOODLIFE.70 days = 1 }
+				}
+			}
+		}
+		add_character_modifier = { name = bm_royal_blood years = 3 }
+		custom_tooltip = { text = bm_cd_up_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 4 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_66
+		event_target:bl_house = {
+			opinion = { name = bm_sent_back who = ROOT years = 10 }
+		}
+		custom_tooltip = { text = bm_cd_down_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = -6 }
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = court_doubt value >= 0 }
+							}
+						}
+						set_variable = { which = court_doubt value = 0 }
+					}
+				}
+			}
+		}
+		prestige = -50
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.70
+	title = EVTNAME_BLOODLIFE_70
+	desc = EVTDESC_BLOODLIFE_70
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODLIFE_70
+		prestige = -100
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_70
+		prestige = 100
+		add_character_modifier = { name = bm_sworn_dawn years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.67
+	title = EVTNAME_BLOODLIFE_67
+	desc = EVTDESC_BLOODLIFE_67
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_67
+		add_character_modifier = { name = bm_two_plates years = 3 }
+		custom_tooltip = { text = bm_cd_up_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 4 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_67
+		custom_tooltip = { text = bm_cd_down_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = -8 }
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = court_doubt value >= 0 }
+							}
+						}
+						set_variable = { which = court_doubt value = 0 }
+					}
+				}
+			}
+		}
+		piety = 100
+		random = {
+			chance = 40
+			add_trait = stressed
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.68
+	title = EVTNAME_BLOODLIFE_68
+	desc = EVTDESC_BLOODLIFE_68
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+		event_target:bm_adrian = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_68
+		prestige = 100
+		custom_tooltip = { text = bm_cd_up_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 2 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_68
+		add_character_modifier = { name = bm_unsent years = 3 }
+		custom_tooltip = { text = bm_cd_down_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = -5 }
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = court_doubt value >= 0 }
+							}
+						}
+						set_variable = { which = court_doubt value = 0 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = BLOODLIFE.69
+	title = EVTNAME_BLOODLIFE_69
+	desc = EVTDESC_BLOODLIFE_69
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		character = 268286
+		trait = vampire
+		has_character_modifier = bm_en_reign
+		independent = yes
+		prisoner = no
+		is_incapable = no
+	}
+	option = {
+		name = EVTOPTA_BLOODLIFE_69
+		add_character_modifier = { name = bm_thirsty_host years = 3 }
+		custom_tooltip = { text = bm_cd_up_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 3 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 55
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODLIFE_69
+		custom_tooltip = { text = bm_cd_up_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 8 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		piety = 50
+		ai_chance = {
+			factor = 15
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODLIFE_69
+		trigger = {
+			scaled_wealth >= 1
+		}
+		scaled_wealth = -1
+		custom_tooltip = { text = bm_cd_down_tt2 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = -8 }
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = court_doubt value >= 0 }
+							}
+						}
+						set_variable = { which = court_doubt value = 0 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
