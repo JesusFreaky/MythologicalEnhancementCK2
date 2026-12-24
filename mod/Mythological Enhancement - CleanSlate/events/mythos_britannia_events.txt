@@ -492,6 +492,36 @@ character_event = {
 					NOT = { war_with = ROOT }
 				}
 			}
+			# Paz entre os aliados antes da guerra: quem ja luta ao lado do lider noutra guerra nao consegue entrar
+			any_independent_ruler = {
+				limit = {
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+				}
+				any_war = {
+					limit = {
+						attacker = {
+							ai = yes
+							capital_scope = { region = custom_england }
+							NOT = { character = ROOT }
+						}
+						defender = {
+							capital_scope = { region = custom_england }
+							NOT = { character = ROOT }
+						}
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:saxon_coalition_leader = {
+				any_war = {
+					limit = {
+						attacker = { character = event_target:saxon_coalition_leader }
+						NOT = { defender = { character = ROOT } }
+					}
+					end_war = whitepeace
+				}
+			}
 			event_target:saxon_coalition_leader = {
 				set_character_flag = saxon_coalition_leader
 				capital_scope = { save_event_target_as = saxon_muster }
@@ -534,9 +564,45 @@ character_event = {
 			}
 			set_global_flag = saxon_coalition_done
 			character_event = { id = BRITANNIA.24 }
+			character_event = { id = BRITANNIA.90 days = 2 }
+			character_event = { id = BRITANNIA.90 days = 45 }
+			character_event = { id = BRITANNIA.90 days = 120 }
 		}
 		else = {
 			clr_character_flag = saxon_coalition_pending
+		}
+	}
+}
+
+# Os reis ingleses da coalizao entram na guerra
+character_event = {
+	id = BRITANNIA.90
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				is_landed = yes
+				prisoner = no
+				capital_scope = { region = custom_england }
+				NOT = { character = ROOT }
+				NOT = { character = event_target:saxon_coalition_leader }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:saxon_coalition_leader }
+				NOT = { is_allied_with = ROOT }
+				NOT = { suzerain = { character = ROOT } }
+			}
+			join_attacker_wars = event_target:saxon_coalition_leader
 		}
 	}
 }

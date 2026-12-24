@@ -583,13 +583,40 @@ character_event = {
 					NOT = { war_with = ROOT }
 				}
 			}
+			# Paz entre os aliados antes da guerra: quem ja luta ao lado do lider noutra guerra nao consegue entrar
+			any_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = council_wings_asked
+				any_war = {
+					limit = {
+						attacker = {
+							ai = yes
+							is_iberian_power_trigger = yes
+							NOT = { character = ROOT }
+						}
+						defender = {
+							capital_scope = { region = world_europe_west_iberia }
+							NOT = { character = ROOT }
+						}
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:council_wings_leader = {
+				any_war = {
+					limit = {
+						attacker = { character = event_target:council_wings_leader }
+						NOT = { defender = { character = ROOT } }
+					}
+					end_war = whitepeace
+				}
+			}
 			event_target:council_wings_leader = {
 				set_character_flag = council_wings_leader
 				clr_character_flag = council_wings_busy
-				if = {
-					limit = { is_primary_war_attacker = yes }
-					set_character_flag = council_wings_busy
-				}
 				capital_scope = { save_event_target_as = council_wings_muster }
 				wealth = 200
 				if = {
@@ -630,6 +657,8 @@ character_event = {
 			}
 			character_event = { id = WYRM.24 }
 			character_event = { id = WYRM.29 days = 2 }
+			character_event = { id = WYRM.29 days = 45 }
+			character_event = { id = WYRM.29 days = 120 }
 		}
 		else = {
 			clr_character_flag = council_wings_pending
@@ -3590,7 +3619,9 @@ character_event = {
 				limit = { ai = yes }
 				join_attacker_wars = event_target:council_wings_leader
 			}
-			else = {
+			else_if = {
+				limit = { NOT = { has_character_flag = council_wings_asked } }
+				set_character_flag = council_wings_asked
 				character_event = { id = WYRM.90 }
 			}
 		}
