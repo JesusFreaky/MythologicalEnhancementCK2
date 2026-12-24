@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Gilgamesh, parte 2: os deuses, a Suméria e o mundo
+- **Seis deuses:** com a decisão Light the Seventh Floor, Anu, Enlil, Enki, Ishtar, Shamash e Ereshkigal visitam o rei, um a cada um ou dois anos. Cada um dá uma bênção para a vida e cobra um preço. Dá para aceitar o pacto, fazer uma oferta pequena ou recusar.
+- **Religião nova, a Mesopotâmica:** adotar é escolha. Dá para ter os deuses em casa e manter a fé. Tem cinco lugares sagrados e uma decisão para espalhar.
+- **Assembleia dos Deuses, com três finais:** virar semideus e juiz dos mortos, mandar os deuses embora ou pedir o segundo Dilúvio.
+- **Suméria:** com 8 dos condados entre os rios, Kufa incluída, dá para fundar o império e reconstruir Uruk em três etapas. Se o rei adotou a fé antiga, um grande rei muçulmano pode marchar contra ele.
+- **Sete cidades antigas** com história própria e **oito eventos** da vida com deuses.
+- **O mundo:** ele ajuda contra a Tiamat de longe, sem uma segunda guerra na Ibéria. Ramesses e Necrontyr escrevem para ele, e dá para brigar com os dois pela War of the Closed Gate.
+- Os herdeiros fazem os próprios pactos. Um livro em decisão explica tudo.
+- As decisões do Gilgamesh, das satrapias e da busca pelo Graal ganharam ícone.
+- Sem teste em jogo.
+
 ### Gilgamesh, parte 1: o rei que voltou e o reino das satrapias
 - **Evento inicial:** o player ou a IA escolhe o rumo: herói, construtor ou tirano.
 - **Jornada em 13 capítulos**, cerca de um por ano: o Enkidu, o Humbaba, a Ishtar, o Touro do Céu, a Siduri e o Utnapishtim. A Ira do Céu cresce com as ofensas aos deuses e encarece a vida do Enkidu.
