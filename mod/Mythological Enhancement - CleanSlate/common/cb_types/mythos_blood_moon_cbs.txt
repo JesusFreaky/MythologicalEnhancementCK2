@@ -127,7 +127,15 @@ blood_moon_march = {
 					who = FROM
 				}
 				crimson_expose_effect = yes
-				FROM = { crimson_expose_effect = yes }
+				FROM = {
+					crimson_expose_effect = yes
+					if = {
+						limit = {
+							has_character_flag = bm_league
+						}
+						character_event = { id = BLOODMOON.526 days = 5 }
+					}
+				}
 			}
 		}
 	}
@@ -293,7 +301,15 @@ blood_moon_feud = {
 					who = FROM
 				}
 				crimson_expose_effect = yes
-				FROM = { crimson_expose_effect = yes }
+				FROM = {
+					crimson_expose_effect = yes
+					if = {
+						limit = {
+							has_character_flag = bm_league
+						}
+						character_event = { id = BLOODMOON.526 days = 5 }
+					}
+				}
 			}
 		}
 	}

@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Sangue e Lua, etapa 4: a Longa Noite
+- **A Longa Noite**: a guerra final entre vampiros e lobos, inevitável. Há dois avisos antes, os líderes de cada lado recebem um exército e todos da mesma raça são chamados. O vencedor reina por 30 anos e escolhe entre tributo, destruição ou, com Selene, a paz. Depois o relógio recomeça.
+- **Selene**, a criança híbrida: nasce de um lobo e uma vampira na Polônia. Os dois lados tentam comprá-la ou levá-la. Adulta, ela pode proteger quem a criou, ajudar um lado ou acabar com a guerra.
+- **Polônia no meio**: vender prata aos dois lados, abrir a porta a um deles ou entrar na **Silver League**, em que os membros são chamados quando um monstro marcha contra um deles. Quatro eventos próprios.
+- **Cinco relíquias disputadas**: The First Collar, The Sky Iron, The Cup of Styria, The Vampire Killer e The Crown of Popiel. Nova decisão para tomá-las com ladrões ou em duelo.
+- Duas páginas novas na crônica Blood and Moon.
+
 ### A queda do Vlad
 - Nova decisão **Swear to Kill Vlad** para reis lobos, governantes cristãos, o Papa e a família da Pomerânia. São cinco passos, cerca de um por ano: descobrir como ele morre, conseguir a arma, levantar o povo dele, achar uma porta e entrar.
 - Cada escolha certa prepara a caçada. Com 6 ou mais de preparação o Vlad morre com certeza; com menos, é uma aposta. Ele pode perceber e se defender.

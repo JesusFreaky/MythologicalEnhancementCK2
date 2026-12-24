@@ -261,6 +261,16 @@ character_event = {
 	}
 	immediate = {
 		set_character_flag = bm_h2
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { trait = werewolf }
+					NOT = { has_global_flag = bm_vampire_killer_given }
+				}
+				set_global_flag = bm_vampire_killer_given
+				add_artifact = bm_vampire_killer
+			}
+		}
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_382
