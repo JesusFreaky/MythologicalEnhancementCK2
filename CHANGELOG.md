@@ -1,6 +1,6 @@
 # Changelog
 
-## Em develop
+## Britannia do Arthur e Ibéria dos dragões (23/12/2026, noite)
 
 - Corte de Jade (Lindwyr, Portugal): espiões juntam segredos, que pagam chantagem, reis fantoches e a decisão final Pull Every Thread. Embaixadas à China e ao Arthur. Ele pode descobrir Tiamat e expor, vender, usar ou esconder o segredo. Não testado no jogo.
 - Clãs do Norte: Rugarth e Cuélebre disputam os juramentos dos clãs, e quem tem três pode chamar a Grande Reunião e virar High King of the Clans. Em 769, Carlos Magno atravessa os Pireneus uma vez, com Roland, na guerra de Roncesvalles. Não testado no jogo.
