@@ -14,6 +14,13 @@ set_new_character_race = {
 		set_graphical_culture = castilian
 	}
 	else_if = {
+		limit = {
+			culture = dragonborn_culture
+			NOT = { trait = dragon }
+		}
+		add_trait = dragonborn
+	}
+	else_if = {
 		limit = { graphical_culture = dragongfx }
 		add_trait = dragon
 	}

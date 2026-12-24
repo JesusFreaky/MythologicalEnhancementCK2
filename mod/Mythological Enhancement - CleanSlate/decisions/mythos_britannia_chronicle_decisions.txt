@@ -1,0 +1,21 @@
+# Guia de lore e mecanicas da regiao. So informa. ai = no
+decisions = {
+	britannia_chronicle = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			OR = {
+				capital_scope = { region = world_europe_west_british_isles }
+				any_owned_bloodline = { has_bloodline_flag = pendragon }
+			}
+		}
+
+		effect = {
+			character_event = { id = BRCHRON.1 tooltip = britannia_chronicle_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

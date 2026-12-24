@@ -28,7 +28,10 @@ character_event = {
 		set_variable = { which = dborn_slain value = 0 }
 		# Ninguem engole o heroi logo no comeco
 		any_independent_ruler = {
-			limit = { is_iberian_power_trigger = yes }
+			limit = {
+				is_iberian_power_trigger = yes
+				NOT = { character = ROOT }
+			}
 			set_truce = { who = ROOT years = 10 }
 		}
 		# Guarda de Montserrat: sem custo e recompoe as perdas devagar
