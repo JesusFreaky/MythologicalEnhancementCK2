@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Sangue e Lua, Tiamat e escolhas explicadas (24/12/2026)
+
 ### Tudo explicado para o jogador
 
 - Britannia, Ibéria, Tiamat e Leste: as escolhas que escondiam o resultado agora dizem o que acontece, a chance, quanto dura e o que pode dar errado.
