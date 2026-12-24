@@ -2,6 +2,10 @@
 
 ## Em develop
 
+## Ragnarr Lodbrok (24/12/2026)
+
+- Ragnarr recebe o nome Lodbrok 10 dias depois do início da campanha de 769, em vez de esperar até 780. Com ele vêm a linhagem de sangue, 10 de prestígio e os traços Brawny e Diligent. A linhagem precisa do Holy Fury e o evento precisa do Charlemagne.
+
 ## Sangue e Lua, Tiamat e escolhas explicadas (24/12/2026)
 
 ### Tudo explicado para o jogador

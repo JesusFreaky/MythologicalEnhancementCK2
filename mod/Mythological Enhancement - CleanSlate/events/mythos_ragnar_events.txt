@@ -25,3 +25,23 @@ character_event = {
 		}
 	}
 }
+
+# RAGNAR.2 - Ragnarr vira Lodbrok e funda a linhagem 10 dias depois do inicio (CM.5000)
+character_event = {
+	id = RAGNAR.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = is_ragnar_lodbrok
+		year < 795
+		NOT = { has_nickname = nick_lodbrok }
+		NOT = { has_character_flag = mythos_lodbrok_scheduled }
+	}
+
+	immediate = {
+		set_character_flag = mythos_lodbrok_scheduled
+		character_event = { id = CM.5000 days = 10 }
+	}
+}
