@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### IA mais inteligente, etapas 1 e 2
+
+- Construções: a IA passa a preferir renda, depois tropas e prédios da própria raça. Muralhas avançadas e estaleiros ficam por último.
+- Uma vez por ano, a IA em paz e com ouro guardado investe em uma construção, com o mesmo custo, tecnologia e requisitos do jogador. A obra feita assim fica pronta na hora. Reis e imperadores guardam uma reserva maior para a guerra.
+- Corte: a IA de duque para cima contrata conselheiros quando o cargo está vago ou com alguém fraco, pelo mesmo preço do jogador, e no máximo uma vez a cada três anos por cargo.
+- Conselheiro fraco é trocado por cortesão capaz. Vassalos poderosos não são demitidos.
+- Reis e duques independentes da IA contratam soldados quando faltam bons comandantes.
+- Governante homem da IA, solteiro e com 25 anos ou mais, pode apresentar uma dama na corte e se casar com ela.
+
 ## Ragnarr Lodbrok (24/12/2026)
 
 - Ragnarr recebe o nome Lodbrok 10 dias depois do início da campanha de 769, em vez de esperar até 780. Com ele vêm a linhagem de sangue, 10 de prestígio e os traços Brawny e Diligent. A linhagem precisa do Holy Fury e o evento precisa do Charlemagne.
