@@ -2,6 +2,12 @@
 
 ## Em develop
 
+### Ícones de traços nos moldes do CK2
+
+- Os ícones de traços do Mythos agora seguem o molde de cada grupo do jogo: congênitos no coração (verde, azul ou dourado), líderes no quadro laranja, combate, ordens e estilo de vida no escudo, doenças no coração vermelho e padres indignos no selo preto.
+- **Raças** ganharam um molde próprio, o hexágono, com uma cor para cada família: vampiro, lobo, gigante, dragão, divino, morto-vivo e espírito. Idade, fome, controle, tamanho e pureza usam o mesmo molde.
+- **Magia** ganhou um molde próprio, a estrela arcana, com cruzes brancas marcando o nível. Talentos de magia que passam pelo sangue usam um coração roxo.
+
 ### Tiber Septim: a jornada do Last Dragonborn
 
 - **Nove capítulos, um por ano:** Tiber começa como um duque pequeno e vai se preparando, da palavra na parede até o salão dos mortos. Cada capítulo tem escolhas que mudam os traços, os atributos e os Gritos dele.
