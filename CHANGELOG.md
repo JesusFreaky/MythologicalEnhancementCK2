@@ -5,7 +5,8 @@
 - As repúblicas da Ibéria são o refúgio dos Dragonborn que se opuseram à tirania dos dragões: os vassalos dragões de Sevilla e Barcelona deram lugar a duas casas Dragonborn, nas quatro datas, e quem o jogo gera nessas terras no início também é Dragonborn. Os textos do Pacto das Brasas e da Liga contam essa história.
 - Order of Saint Michael: o botão de entrar não tinha nenhum evento ligado a ele, então ninguém conseguia se juntar. Agora entra quem cumpre os requisitos. Ainda sem teste no jogo.
 - Dragonborn com rosto humano em vez de dragão: castelhano nas repúblicas da Ibéria e nórdico na linhagem Septim. Vale para os personagens do history, os filhos e os cortesãos gerados em cortes de Dragonborn.
-- Correção da principal suspeita do crash nos primeiros dias: as culturas Hel Draconic e Jade Draconic não tinham nenhuma dinastia própria, então o jogo não tinha de onde tirar casas para gerar nobres. Cada uma ganhou 30. Ainda sem teste no jogo.
+- Correção do crash nos primeiros dias: a ambição Learn to Command usava uma condição que o CK2 não reconhece e ficava com a meta vazia. O jogo dividia por zero e fechava quando um personagem da IA a escolhia. Causa confirmada nos relatórios de crash do Windows.
+- As culturas Hel Draconic e Jade Draconic ganharam 30 dinastias cada, porque não tinham nenhuma própria.
 - Título de cavaleiro da Távola Redonda: removido um campo inválido que gerava erro no log.
 
 ## Britannia do Arthur e Ibéria dos dragões (23/12/2026, noite)
