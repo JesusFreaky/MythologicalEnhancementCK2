@@ -2443,6 +2443,13 @@ character_event = {
 			40 = {
 				modifier = {
 					factor = 1.4
+					OR = {
+						has_artifact = dragonbane
+						has_artifact = tooth_of_tiamat
+					}
+				}
+				modifier = {
+					factor = 1.4
 					check_variable = { which = dborn_edge value >= 1 }
 				}
 				modifier = {
@@ -2519,6 +2526,7 @@ long_character_event = {
 	}
 
 	immediate = {
+		character_event = { id = IBREL.51 days = 12 }
 		clr_character_flag = dborn_crown_open
 		event_target:dborn_foe = {
 			clr_character_flag = tiamat_host

@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Relíquias e guerras da Ibéria
+- Novo motivo de guerra entre as potências da Ibéria, **Flight of Conquest**: toma um ducado vizinho. Custa 150 de prestígio e só pode ser repetido depois de 6 anos. O hospedeiro de Tiamat não paga e espera só 2 anos.
+- Atritos de fronteira: gado roubado, dois dragões no mesmo pico e um mapa antigo. Dão reivindicações ou uma Blood Debt, que libera a guerra na hora e sem custo.
+- Oito relíquias: Crown of Five Heads, Tooth of Tiamat, Dragonbane (reforjada em etapas), Amulet of Kings, Jade Pearl, Shell of the Tarasque, Tizona e Durendal.
+- As relíquias podem ser roubadas com espiões ou exigidas em duelo, clicando com o botão direito no dono. A IA também tenta. A coroa fica de fora, e a concha só sai em luta.
+- A crônica da Ibéria mostra quem está com cada relíquia.
+
 ### O Reinado de Tiamat
 - Quando o avatar vence o Conselho das Asas, começa o reinado: cada governante da Ibéria paga tributo, foge para o exílio ou resiste, e o avatar ganha um motivo de guerra para tomar ducados de quem resiste.
 - Cerca de quatro anos depois, com dois avisos antes, o Papa reúne a Gália, a Britannia, os vampiros do leste, o Último Dragonborn e os resistentes numa grande guerra contra o avatar. Vencida, ela só volta depois de 15 anos.

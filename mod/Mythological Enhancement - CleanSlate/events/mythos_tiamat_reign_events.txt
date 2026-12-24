@@ -415,7 +415,13 @@ character_event = {
 			else_if = {
 				limit = {
 					has_character_modifier = reign_grip_1
-					had_character_flag = { flag = tiamat_reign years >= 7 }
+					OR = {
+						had_character_flag = { flag = tiamat_reign years >= 7 }
+						AND = {
+							has_artifact = crown_five_heads
+							had_character_flag = { flag = tiamat_reign years >= 5 }
+						}
+					}
 					NOT = { has_character_flag = reign_fought }
 				}
 				character_event = { id = REIGN.41 days = 100 }
@@ -423,7 +429,13 @@ character_event = {
 			else_if = {
 				limit = {
 					has_character_modifier = reign_grip_2
-					had_character_flag = { flag = tiamat_reign years >= 13 }
+					OR = {
+						had_character_flag = { flag = tiamat_reign years >= 13 }
+						AND = {
+							has_artifact = crown_five_heads
+							had_character_flag = { flag = tiamat_reign years >= 9 }
+						}
+					}
 					NOT = { has_character_flag = reign_fought }
 				}
 				character_event = { id = REIGN.42 days = 100 }
@@ -1215,6 +1227,7 @@ character_event = {
 	immediate = {
 		prestige = -1000
 		disband_event_forces = tiamat_brood
+		event_target:reign_leader = { character_event = { id = IBREL.50 days = 10 } }
 		clr_character_flag = tiamat_reign
 		clr_character_flag = reign_omen_1
 		clr_character_flag = reign_omen_2
@@ -1417,6 +1430,11 @@ long_character_event = {
 		add_character_modifier = { name = reign_empire duration = -1 }
 		hidden_effect = {
 			set_character_flag = tiamat_empire
+			if = {
+				limit = { NOT = { has_global_flag = relic_crown } }
+				set_global_flag = relic_crown
+				add_artifact = crown_five_heads
+			}
 			if = {
 				limit = {
 					e_hispania = { has_holder = no }
