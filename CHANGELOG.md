@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Tudo explicado para o jogador
+
+- Britannia, Ibéria, Tiamat e Leste: as escolhas que escondiam o resultado agora dizem o que acontece, a chance, quanto dura e o que pode dar errado.
+- Duelos, roubos, espiões e subornos mostram a porcentagem e quais atributos ajudam.
+- Fome e loucura da Tiamat, corrente do Fenrir, Noite Sem Fim, dúvida na corte do Vlad e alarme de Roma e Asgard mostram quanto sobem ou descem e o que cada medidor causa.
+- Decisões das três regiões, e as da Ordem de Saint Michael, explicam custo, prazo, chance e recompensa.
+- Traços de vampiro, lobisomem e Rei da Noite Sem Fim reescritos. O de vampiro ainda dizia que toda fome fortalece, e a partir do nível 3 ela enfraquece.
+- Nova página no livro da guerra antiga sobre fome, lua cheia, linhagem e os que você transformou.
+- Caçadas e reuniões de família dos focos também explicam as escolhas.
+
 ### Vida de vampiro e de lobo
 
 - Linhagem do lobo: cada alfa que governa por 10 anos passa a força para o próximo lobo da família, até cinco gerações. Vilkas começa com duas. O filho de lobo tem chance bem maior de virar lobo ao crescer.

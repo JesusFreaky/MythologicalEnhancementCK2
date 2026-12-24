@@ -153,6 +153,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_502
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_502_TT }
 		event_target:bm_prize = {
 			transfer_artifact = {
 				from = event_target:bm_owner
@@ -193,6 +194,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_503
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_503_TT }
 		prestige = -100
 		hidden_effect = {
 			event_target:bm_owner = {
@@ -221,6 +223,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_504
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_504_TT }
 		event_target:bm_prize = {
 			transfer_artifact = {
 				from = event_target:bm_owner
@@ -261,6 +264,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_505
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_505_TT }
 		prestige = -150
 		add_trait = wounded
 		hidden_effect = {
@@ -395,6 +399,7 @@ long_character_event = {
 	}
 	option = {
 		name = EVTOPTC_BLOODMOON_521
+		custom_tooltip = { text = EVTOPTC_BLOODMOON_521_TT }
 		clr_character_flag = bm_league
 		remove_character_modifier = bm_silver_league
 		remove_character_modifier = bm_silver_trade
@@ -409,6 +414,7 @@ long_character_event = {
 	}
 	option = {
 		name = EVTOPTD_BLOODMOON_521
+		custom_tooltip = { text = EVTOPTD_BLOODMOON_521_TT }
 		clr_character_flag = bm_league
 		remove_character_modifier = bm_silver_league
 		remove_character_modifier = bm_silver_trade
@@ -567,6 +573,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTC_BLOODMOON_525
+		custom_tooltip = { text = EVTOPTC_BLOODMOON_525_TT }
 		prestige = 50
 		hidden_effect = { bm_moon_small_effect = yes }
 		ai_chance = {
@@ -639,6 +646,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTB_BLOODMOON_527
+		custom_tooltip = { text = EVTOPTB_BLOODMOON_527_TT }
 		scaled_wealth = -0.35
 		hidden_effect = {
 			event_target:bm_member = { scaled_wealth = 0.35 }
@@ -923,6 +931,7 @@ character_event = {
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_543
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_543_TT }
 		piety = 100
 		prestige = 100
 		hidden_effect = {
@@ -2354,6 +2363,13 @@ long_character_event = {
 	border = GFX_event_long_frame_diplomacy
 	is_triggered_only = yes
 	option = {
+		name = EVTOPTC_BLOODMOON_576
+		long_character_event = { id = BLOODMOON.577 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
 		name = EVTOPTA_BLOODMOON_576
 		long_character_event = { id = BLOODMOON.575 }
 		ai_chance = {
@@ -2362,6 +2378,28 @@ long_character_event = {
 	}
 	option = {
 		name = EVTOPTB_BLOODMOON_576
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+long_character_event = {
+	id = BLOODMOON.577
+	title = EVTNAME_BLOODMOON_577
+	desc = EVTDESC_BLOODMOON_577
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_577
+		long_character_event = { id = BLOODMOON.576 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_577
 		ai_chance = {
 			factor = 1
 		}

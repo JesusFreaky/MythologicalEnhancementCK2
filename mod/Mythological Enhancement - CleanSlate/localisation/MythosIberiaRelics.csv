@@ -24,9 +24,11 @@ EVTOPTA_IBREL_11;Then I know what to bring back.;;;;;;;;;;;;;x
 EVTNAME_IBREL_12;The First Fire;;;;;;;;;;;;;x
 EVTDESC_IBREL_12;The smith worked for two nights with fire that you had brought in an iron box, and cursed it in three languages.\n\nThe pieces hold together now. The seams are gold, and they have not cooled.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_12;One more fire.;;;;;;;;;;;;;x
+EVTOPTA_IBREL_12_TT;The shards become §YDragonbane, reforged§!. One more step makes it whole.\n;;;;;;;;;;;;;x
 EVTNAME_IBREL_13;Dragonbane;;;;;;;;;;;;;x
 EVTDESC_IBREL_13;When the smith took it out of the fire, every dog in the valley began to bark.\n\nYou held it up. Far to the south, in Córdoba, something turned its head.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_13;It is whole.;;;;;;;;;;;;;x
+EVTOPTA_IBREL_13_TT;The reforged blade becomes §YDragonbane§!, at its full power.\n;;;;;;;;;;;;;x
 ibrel_debt_tt;§YBlood Debt:§! you may start a Flight of Conquest against [relic_neighbor.GetTitledFirstName] at once and at no cost.\n;;;;;;;;;;;;;x
 ibrel_bill_tt;They pay, or you gain a §YBlood Debt§!.\n;;;;;;;;;;;;;x
 EVTNAME_IBREL_21;Cattle and Ash;;;;;;;;;;;;;x
@@ -35,7 +37,7 @@ EVTOPTA_IBREL_21;They will pay for it in land.;;;;;;;;;;;;;x
 EVTOPTB_IBREL_21;Send them the bill.;;;;;;;;;;;;;x
 EVTOPTC_IBREL_21;It was only cows.;;;;;;;;;;;;;x
 ibrel_claim_tt;You gain a claim on a county of [relic_neighbor.GetTitledFirstName], who gains a §YBlood Debt§! against you.\n;;;;;;;;;;;;;x
-ibrel_peak_tt;The better fighter usually wins. The winner takes the glory, and you take a claim if you win.\n;;;;;;;;;;;;;x
+ibrel_peak_tt;§Y50%§! chance if you are equal, §G67%§! if your §YPersonal Combat Skill§! is 20 higher and §G80%§! if 60 higher, or the reverse if theirs is. If you win, you also gain a claim.\n;;;;;;;;;;;;;x
 EVTNAME_IBREL_22;Two Dragons on One Peak;;;;;;;;;;;;;x
 EVTDESC_IBREL_22;There is a peak on the border with room for one dragon. This spring there were two.\n\n[relic_neighbor.GetTitledFirstName] has not left it, and is waiting to see what you will do.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_22;That peak is mine. So is the valley.;;;;;;;;;;;;;x
@@ -66,6 +68,7 @@ EVTOPTA_IBREL_27;Then I will collect it myself.;;;;;;;;;;;;;x
 EVTNAME_IBREL_31;It Fits in a Bread Basket;;;;;;;;;;;;;x
 EVTDESC_IBREL_31;The basket came in with the morning bread, and your spymaster carried it up in person.\n\nIn the treasury of [relic_owner.GetTitledFirstName] there is a very good copy on the cushion. It may take them years.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_31;Nobody asks where a king gets things.;;;;;;;;;;;;;x
+EVTOPTA_IBREL_31_TT;The owner will find out within 7 to 20 months, and may gain a §YBlood Debt§! against you.\n;;;;;;;;;;;;;x
 ibrel_caught_tt;[relic_owner.GetTitledFirstName] gains a §YBlood Debt§! against you.\n;;;;;;;;;;;;;x
 EVTNAME_IBREL_32;A Hand Came Back;;;;;;;;;;;;;x
 EVTDESC_IBREL_32;[relic_owner.GetTitledFirstName] has sent you a box. There is a hand in it, wearing the ring of your best thief.\n\nThe letter only says §Rnot yours§!. It is not clear which of the two things it means.;;;;;;;;;;;;;x
@@ -77,7 +80,7 @@ EVTOPTA_IBREL_33;They will hear from me.;;;;;;;;;;;;;x
 EVTNAME_IBREL_34;A Very Good Copy;;;;;;;;;;;;;x
 EVTDESC_IBREL_34;The jeweller was called to polish it, and has been weeping since noon.\n\nIt is glass and lead. The real one is with [relic_thief.GetTitledFirstName], and has been for a long time.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_34;Get my wings.;;;;;;;;;;;;;x
-ibrel_accept_tt;You duel. The better fighter usually wins, and the winner keeps the relic.\n;;;;;;;;;;;;;x
+ibrel_accept_tt;A duel, and the winner keeps the relic. §Y50%§! chance if you are equal, much higher if your §YPersonal Combat Skill§! is 20 or 60 above theirs, and much lower if it is below.\n;;;;;;;;;;;;;x
 ibrel_coward_tt;[relic_thief.GetTitledFirstName] gains a §YBlood Debt§! against you.\n;;;;;;;;;;;;;x
 EVTNAME_IBREL_35;You Have Something of Mine;;;;;;;;;;;;;x
 EVTDESC_IBREL_35;[relic_thief.GetTitledFirstName] is standing in front of your gate, alone, and has been shouting since dawn.\n\nThe shouting is about a relic in your treasury, and about who deserves it. The whole city has come out to listen.;;;;;;;;;;;;;x
@@ -86,6 +89,7 @@ EVTOPTB_IBREL_35;Close the shutters.;;;;;;;;;;;;;x
 EVTNAME_IBREL_37;The Winner Keeps It;;;;;;;;;;;;;x
 EVTDESC_IBREL_37;[relic_owner.GetTitledFirstName] knelt, because the legs had stopped working, and held it out to you with both hands.\n\nThe crowd was quiet. Then somebody at the back began to clap, and could not stop.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_37;It was always mine.;;;;;;;;;;;;;x
+EVTOPTA_IBREL_37_TT;[relic_owner.GetTitledFirstName] is wounded, and loses the relic and 200 prestige.\n;;;;;;;;;;;;;x
 EVTNAME_IBREL_38;The Gate Closes Again;;;;;;;;;;;;;x
 EVTDESC_IBREL_38;They carried you to the edge of the city and set you down gently, with your weapon next to you, as one does for a guest.\n\nThe relic stays where it was.;;;;;;;;;;;;;x
 EVTOPTA_IBREL_38;...;;;;;;;;;;;;;x
@@ -128,9 +132,9 @@ wyrm_blood_debt;Blood Debt;;;;;;;;;;;;;x
 CB_NAME_DRAGON_FLIGHT;Flight of Conquest;;;;;;;;;;;;;x
 WAR_NAME_DRAGON_FLIGHT;Flight of Conquest for $TITLE$;;;;;;;;;;;;;x
 relic_steal;Steal the Relic;;;;;;;;;;;;;x
-relic_steal_desc;Send thieves for the relic in this treasury.;;;;;;;;;;;;;x
+relic_steal_desc;Send thieves for the relic in this treasury.\n§YWhat it does:§! the answer comes in 2 to 4 months. §Y35%§! chance, §Y45%§! with 15 Intrigue, §Y55%§! with 22. If they are caught, the owner gains a §YBlood Debt§! against you.;;;;;;;;;;;;;x
 relic_challenge;Demand the Relic in a Duel;;;;;;;;;;;;;x
-relic_challenge_desc;Stand in front of the gate and demand the relic, in a duel.;;;;;;;;;;;;;x
+relic_challenge_desc;Stand in front of the gate and demand the relic, in a duel.\n§YWhat it does:§! if they accept, the better fighter usually wins and keeps the relic. If they refuse, they lose 300 prestige and you gain a §YBlood Debt§! against them.;;;;;;;;;;;;;x
 relic_steal_cd_tt;Five years have passed since your last theft;;;;;;;;;;;;;x
 relic_challenge_cd_tt;Five years have passed since your last challenge;;;;;;;;;;;;;x
 relic_steal_tt;Your thieves need a few months. Intrigue helps. If they are caught, the owner gains a §YBlood Debt§! against you.\n;;;;;;;;;;;;;x

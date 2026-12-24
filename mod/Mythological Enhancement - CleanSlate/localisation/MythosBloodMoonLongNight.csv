@@ -8,8 +8,8 @@ bm_vampire_killer;The Vampire Killer;;;;;;;;;;;;;x
 bm_vampire_killer_desc;A chain, a star and a dead woman. The Belmonts say goodnight to it.;;;;;;;;;;;;;x
 bm_popiel_crown;The Crown of Popiel;;;;;;;;;;;;;x
 bm_popiel_crown_desc;He was a duke, and he was eaten by mice in his own tower. There are small teeth marks all around the edge.;;;;;;;;;;;;;x
-bm_rel_thief_tt;Your chances depend on your §YIntrigue§!: 12 or more helps, 18 or more helps a lot.\n;;;;;;;;;;;;;x
-bm_rel_duel_tt;A duel at the gate. It depends on §YPersonal Combat Skill§!, yours and theirs.\n;;;;;;;;;;;;;x
+bm_rel_thief_tt;§Y40%§! chance to steal it, §Y53%§! with 12 Intrigue, §Y66%§! with 18. If they are caught, you lose prestige and get nothing. Either way, the owner may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
+bm_rel_duel_tt;A duel for the relic. §Y50%§! chance if you are equal, §G67%§! if your §YPersonal Combat Skill§! is 20 higher, §G80%§! if 60 higher and §R33%§! if theirs is 20 higher. If you lose, you are wounded.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_501;Somebody Else's Treasure;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_501;It is in the house of §Y[bm_owner.GetTitledFirstName]§!, behind three doors, and one of them breathes.\n\nPeople have died for that thing on both sides of the old war. It has never seemed to mind.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_501;Thieves. The quiet ones.;;;;;;;;;;;;;x
@@ -18,16 +18,20 @@ EVTOPTC_BLOODMOON_501;Let it breathe.;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_502;Wrapped in a Shirt;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_502;He came back alone, with a white streak in his hair that he did not have before. He put it on my table, wrapped in a shirt, and asked for a chair.\n\nIt is heavier than I thought. It is also a little warm.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_502;Lock the door behind you.;;;;;;;;;;;;;x
+EVTOPTA_BLOODMOON_502_TT;The old owner may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_503;The Second Door;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_503;They got through the first door. We know, because the first door has sent us a letter, in very good handwriting, with my name spelled correctly.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_503;How much for the bodies?;;;;;;;;;;;;;x
+EVTOPTA_BLOODMOON_503_TT;The owner keeps the relic, gains 100 prestige and may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_504;Mine Now;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_504;§Y[bm_owner.GetTitledFirstName]§! is sitting on the ground with a broken sword, looking up at me, and still not letting go of it.\n\nThen the fingers open, one by one.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_504;You held it well.;;;;;;;;;;;;;x
+EVTOPTA_BLOODMOON_504_TT;The old owner may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_505;The Wrong Gate;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_505;I remember the gate. I remember thinking that they looked tired. After that I remember the sky, for a long time, and somebody putting my glove on my chest.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_505;It is only blood.;;;;;;;;;;;;;x
-bm_rel_debt_tt;§YOld Debt:§! if you share a war with their kind, you may start it at no cost.\n;;;;;;;;;;;;;x
+EVTOPTA_BLOODMOON_505_TT;The owner keeps the relic, gains 100 prestige and may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
+bm_rel_debt_tt;§YOld Debt§! against them: if you are a vampire and they are a lycan, or the reverse, you may start a war against them at no cost for 6 years.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_506;The Empty Hook;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_506;The hook is still on the wall, and there is nothing on it. §Y[From.GetTitledFirstName]§! has it now, and everybody already knows.\n\nThis war is made of things like this. Somebody took something from somebody, and nobody remembers who was first.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_506;I will remember.;;;;;;;;;;;;;x
@@ -47,9 +51,11 @@ EVTDESC_BLOODMOON_521;There are two men in my yard who want to buy all of my sil
 EVTOPTA_BLOODMOON_521;Sell to both. Weigh the gold twice.;;;;;;;;;;;;;x
 EVTOPTB_BLOODMOON_521;Keep the silver. Ring the bells.;;;;;;;;;;;;;x
 EVTOPTC_BLOODMOON_521;Ask the southern one to stay for dinner.;;;;;;;;;;;;;x
+EVTOPTC_BLOODMOON_521_TT;The balance of the old war moves §Y5 points§! towards the vampires.\n;;;;;;;;;;;;;x
 EVTOPTD_BLOODMOON_521;Give the northern one a forest.;;;;;;;;;;;;;x
-bm_inn_a_tt;They were playing cards.\n;;;;;;;;;;;;;x
-bm_inn_b_tt;There is very little left of the room.\n;;;;;;;;;;;;;x
+EVTOPTD_BLOODMOON_521_TT;The balance of the old war moves §Y5 points§! towards the lycans.\n;;;;;;;;;;;;;x
+bm_inn_a_tt;§GNo danger§!: they were playing cards, and you take the money.\n;;;;;;;;;;;;;x
+bm_inn_b_tt;§RA fight breaks out§!, and you pay for the damage.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_522;One Room Left;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_522;The innkeeper is here, crying. There was one room left, and he rented it to a pale lord with a trunk and, by mistake, to a large man with no shoes.\n\nThat was yesterday. Nobody has come out. There is no sound at all, and he would like to know who is going to pay for the door.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_522;Open it.;;;;;;;;;;;;;x
@@ -70,12 +76,14 @@ EVTDESC_BLOODMOON_525;His name is Bolko, he is a miller, and he killed something
 EVTOPTA_BLOODMOON_525;Pay him. Bury it with a name.;;;;;;;;;;;;;x
 EVTOPTB_BLOODMOON_525;Make him a captain.;;;;;;;;;;;;;x
 EVTOPTC_BLOODMOON_525;Send the ring back where it came from.;;;;;;;;;;;;;x
+EVTOPTC_BLOODMOON_525_TT;The balance of the old war moves §Y5 points§! towards the lycans.\n;;;;;;;;;;;;;x
 bm_league_join_tt;You join the defence of [bm_member.GetTitledFirstName].\n;;;;;;;;;;;;;x
 bm_league_leave_tt;You leave the Silver League.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_527;The Bells of Our Neighbours;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_527;First one bell, then six, then all of them, from the river to the forest. That is the sign. §Y[bm_attacker.GetTitledFirstName]§! has crossed the border of §Y[bm_member.GetTitledFirstName]§!.\n\nWe all put our hands on the same silver and swore. It was summer, and there was a lot of beer.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_527;An oath is an oath.;;;;;;;;;;;;;x
 EVTOPTB_BLOODMOON_527;Send them silver.;;;;;;;;;;;;;x
+EVTOPTB_BLOODMOON_527_TT;[bm_member.GetTitledFirstName] receives your gold. You stay in the League, but you do not join the war.\n;;;;;;;;;;;;;x
 EVTOPTC_BLOODMOON_527;I heard nothing.;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_528;Every Bell We Have;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_528;They came out of the houses with axes, hooks and one silver candlestick on a pole. Nobody told them where to stand. They stood between the forest and the children.;;;;;;;;;;;;;x
@@ -95,7 +103,7 @@ EVTOPTA_BLOODMOON_541;No. It is over. Give her some soup.;;;;;;;;;;;;;x
 EVTOPTB_BLOODMOON_541;Let both of them come and look at her.;;;;;;;;;;;;;x
 EVTOPTC_BLOODMOON_541;Somebody will pay a fortune for this.;;;;;;;;;;;;;x
 bm_child_buy_tt;You make an offer. They may refuse.\n;;;;;;;;;;;;;x
-bm_child_raid_tt;Your chances depend on your §YIntrigue§! and §YMartial§!, and on theirs.\n;;;;;;;;;;;;;x
+bm_child_raid_tt;§Y35%§! chance, §Y45%§! if you have 15 Intrigue or 18 Martial. It is lower if they have it too. If you fail, they may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_542;Half of Her Is Ours;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_542_A;There is a girl in the house of §Y[From.GetTitledFirstName]§! who drinks from a cup and walks in the sun. She is one of us. She is also one of them, and nobody here can stop talking about her.\n\nWhoever raises her will win this war in twenty years, or end it.;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_542_B;There is a pup in the house of §Y[From.GetTitledFirstName]§! who does not need the moon. She smells of us. She also smells of the crypt, and the old ones cannot agree on what to do about it.\n\nWhoever raises her will win this war in twenty years, or end it.;;;;;;;;;;;;;x
@@ -106,6 +114,7 @@ bm_child_go_tt;§YSelene§! leaves your court.\n;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_543;A Very Good Offer;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_543;The envoy of §Y[From.GetTitledFirstName]§! put a chest on my table and opened it. Then he put another one next to it.\n\nSelene was sitting on the stairs. She already knows how to be very quiet.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_543;Close the chests. Show him the door.;;;;;;;;;;;;;x
+EVTOPTA_BLOODMOON_543_TT;§YSelene§! stays with you. [From.GetTitledFirstName] may start a war against you at no cost for 6 years.\n;;;;;;;;;;;;;x
 EVTOPTB_BLOODMOON_543;Count it.;;;;;;;;;;;;;x
 EVTNAME_BLOODMOON_544;She Bit Three of Them;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_544;They brought her in wrapped in a blanket, and set her down in front of me very carefully. She has bitten three of them. One of them is asking if he is going to be all right.\n\nShe looks at my teeth, and then at my hands. She asks if it is my turn now.;;;;;;;;;;;;;x
@@ -201,10 +210,15 @@ EVTNAME_BLOODMOON_576;Poland and the Relics;;;;;;;;;;;;;x
 EVTDESC_BLOODMOON_576;§YPoland§! is in the middle. Its rulers may sell silver to both sides, open the door to one of them, or join the §YSilver League§!. When a monster marches on a member, bells ring, and the others are called.\n\n§YFive relics§! change hands. Right-click the owner to take one, with thieves or in a duel:\n§Y-§! The First Collar, with Vlad.\n§Y-§! The Sky Iron, with Vilkas.\n§Y-§! The Cup of Styria, with Carmilla.\n§Y-§! The Crown of Popiel, in Kraków.\n§Y-§! The Vampire Killer, with whoever hunts Vlad.\n\nA relic also brings more troops to the Long Night.;;;;;;;;;;;;;x
 EVTOPTA_BLOODMOON_576;Turn the page;;;;;;;;;;;;;x
 EVTOPTB_BLOODMOON_576;Close the book;;;;;;;;;;;;;x
+EVTOPTC_BLOODMOON_576;Hunger, moon and blood;;;;;;;;;;;;;x
+EVTNAME_BLOODMOON_577;The Thirst and the Moon;;;;;;;;;;;;;x
+EVTDESC_BLOODMOON_577;§YHunger§! has five levels. The first two make a vampire stronger. From the third it costs health and judgement. Drink Blood lowers it, but too many victims bring §Rhunters§! to the door.\n\n§YThe full moon§! wakes the beast in a wolf. Chain it for control, run for prestige, or open the gate and risk your own people.\n\n§YThe lineage§! of the wolves grows when an alpha rules for ten years. The heir is stronger, up to five generations.\n\n§YThe ones you turned§! remember who made them. They may love you, fight for your favour, or try to kill you.;;;;;;;;;;;;;x
+EVTOPTA_BLOODMOON_577;Turn the page;;;;;;;;;;;;;x
+EVTOPTB_BLOODMOON_577;Close the book;;;;;;;;;;;;;x
 CB_NAME_LONG_NIGHT;The Long Night;;;;;;;;;;;;;x
 WAR_NAME_LONG_NIGHT;The Long Night;;;;;;;;;;;;;x
 long_night_win_tt;The winner decides what happens to the losing kind, and reigns for a generation.\n;;;;;;;;;;;;;x
 bm_relic_take;Take the Relic;;;;;;;;;;;;;x
-bm_relic_take_desc;Something from the old war is in this treasury. It could be in ours.;;;;;;;;;;;;;x
+bm_relic_take_desc;Something from the old war is in this treasury. It could be in ours.\n§YWhat it does:§! you choose between thieves (§YIntrigue§!) and a duel at the gate (§YCombat§!). Win, and the relic is yours. Its owner may start a war against you at no cost for 6 years.;;;;;;;;;;;;;x
 bm_relic_take_tt;You choose between thieves and a duel. The owner will hold an §YOld Debt§! against you.\n;;;;;;;;;;;;;x
 bm_relic_wait_tt;Five years have passed since your last attempt;;;;;;;;;;;;;x
