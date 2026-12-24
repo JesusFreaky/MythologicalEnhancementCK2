@@ -1,0 +1,166 @@
+# Mythological Enhancement: reliquias da Iberia. As que tem a flag iberia_relic podem ser roubadas ou exigidas em duelo
+crown_five_heads = {
+	martial = 4
+	global_levy_size = 0.15
+	land_morale = 0.1
+	vassal_opinion = 10
+	monthly_character_prestige = 3
+	flags = { unique crown jewelry crown_jewel fantasy }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = crown
+	picture = "GFX_mythos_crown_five_heads"
+	active = {
+		OR = {
+			has_character_flag = tiamat_empire
+			AND = {
+				has_landed_title = e_hispania
+				culture_group = dragon_culture_group
+			}
+		}
+	}
+	allowed_gift = { always = no }
+}
+
+tooth_of_tiamat = {
+	combat_rating = 45
+	martial = 3
+	land_morale = 0.1
+	monthly_character_prestige = 1
+	flags = { combat_weapon mythic unique fantasy iberia_relic }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	picture = "GFX_mythos_tooth_of_tiamat"
+	active = { is_adult = yes }
+	allowed_gift = { always = no }
+}
+
+dragonbane_shards = {
+	combat_rating = 8
+	flags = { combat_weapon sword unique fantasy }
+	quality = 3
+	stacking = no
+	slot = weapon
+	picture = "GFX_mythos_dragonbane"
+	active = {
+		is_adult = yes
+		is_septim_line_trigger = yes
+	}
+	allowed_gift = { always = no }
+}
+
+dragonbane_reforged = {
+	combat_rating = 25
+	martial = 2
+	flags = { combat_weapon sword unique fantasy }
+	quality = 4
+	stacking = no
+	slot = weapon
+	picture = "GFX_mythos_dragonbane"
+	active = {
+		is_adult = yes
+		is_septim_line_trigger = yes
+	}
+	allowed_gift = { always = no }
+}
+
+dragonbane = {
+	combat_rating = 45
+	martial = 4
+	land_morale = 0.1
+	monthly_character_prestige = 1
+	flags = { combat_weapon sword mythic unique fantasy iberia_relic }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	picture = "GFX_mythos_dragonbane"
+	active = {
+		is_adult = yes
+		is_septim_line_trigger = yes
+	}
+	allowed_gift = { always = no }
+}
+
+amulet_of_kings = {
+	diplomacy = 3
+	health = 1
+	vassal_opinion = 10
+	monthly_character_piety = 1
+	monthly_character_prestige = 1
+	flags = { necklace jewelry unique fantasy iberia_relic }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = neck
+	picture = "GFX_dragon_amulet"
+	active = {
+		is_adult = yes
+		is_septim_line_trigger = yes
+	}
+	allowed_gift = { always = no }
+}
+
+jade_pearl = {
+	intrigue = 4
+	diplomacy = 3
+	monthly_character_prestige = 0.5
+	flags = { necklace jewelry unique fantasy iberia_relic }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = neck
+	picture = "GFX_pearl_necklace"
+	active = { is_adult = yes }
+	allowed_gift = { always = no }
+}
+
+tarasque_shell = {
+	combat_rating = 25
+	health = 2
+	global_garrison_size = 0.2
+	flags = { unique fantasy armor iberia_relic }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = torso
+	picture = "GFX_suit_of_armor_black"
+	active = {
+		is_adult = yes
+		NOT = { character = 268470 }
+	}
+	allowed_gift = { always = no }
+}
+
+tizona = {
+	combat_rating = 30
+	martial = 2
+	levy_reinforce_rate = 0.15
+	flags = { combat_weapon sword unique fantasy iberia_relic }
+	quality = 4
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	picture = "GFX_sword_T2"
+	active = { is_adult = yes }
+	allowed_gift = { always = no }
+}
+
+durendal = {
+	combat_rating = 35
+	martial = 2
+	monthly_character_piety = 0.5
+	monthly_character_prestige = 0.5
+	flags = { combat_weapon sword mythic unique fantasy iberia_relic }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	picture = "GFX_sword_golden"
+	active = { is_adult = yes }
+	allowed_gift = { always = no }
+}
+

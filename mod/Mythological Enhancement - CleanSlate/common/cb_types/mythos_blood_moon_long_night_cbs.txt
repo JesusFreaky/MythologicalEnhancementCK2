@@ -1,0 +1,71 @@
+# Sangue e Lua: a guerra final. So comeca pelo BLOODMOON.555
+long_night_war = {
+	name = CB_NAME_LONG_NIGHT
+	war_name = WAR_NAME_LONG_NIGHT
+	sprite = 12
+	truce_days = 3650
+	hostile_against_others = yes
+	can_ask_to_join_war = yes
+	allow_whitepeace = no
+	can_use = { always = no }
+	on_success = {
+		custom_tooltip = { text = long_night_win_tt }
+		defender = { save_event_target_as = bm_loser }
+		attacker = {
+			show_scope_change = no
+			prestige = 1000
+			hidden_effect = {
+				character_event = { id = BLOODMOON.560 days = 3 }
+			}
+		}
+		defender = {
+			show_scope_change = no
+			prestige = -500
+			add_character_modifier = { name = bm_reign_lost years = 10 }
+		}
+	}
+	on_fail = {
+		custom_tooltip = { text = long_night_win_tt }
+		attacker = { save_event_target_as = bm_loser }
+		defender = {
+			show_scope_change = no
+			prestige = 1000
+			hidden_effect = {
+				character_event = { id = BLOODMOON.560 days = 3 }
+			}
+		}
+		attacker = {
+			show_scope_change = no
+			prestige = -500
+			add_character_modifier = { name = bm_reign_lost years = 10 }
+		}
+	}
+	on_reverse_demand = {
+		custom_tooltip = { text = long_night_win_tt }
+		attacker = { save_event_target_as = bm_loser }
+		defender = {
+			show_scope_change = no
+			prestige = 1000
+			hidden_effect = {
+				character_event = { id = BLOODMOON.560 days = 3 }
+			}
+		}
+		attacker = {
+			show_scope_change = no
+			prestige = -500
+			add_character_modifier = { name = bm_reign_lost years = 10 }
+		}
+	}
+	on_invalidation = {
+		attacker = {
+			show_scope_change = no
+			hidden_effect = {
+				character_event = { id = BLOODMOON.569 }
+			}
+		}
+	}
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+}

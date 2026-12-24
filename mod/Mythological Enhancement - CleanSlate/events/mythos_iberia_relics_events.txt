@@ -1,0 +1,1192 @@
+namespace = IBREL
+# Mythological Enhancement: reliquias da Iberia e atritos de fronteira
+# 1-2 donos iniciais | 10-13 Dragonbane | 20-27 atritos | 30-34 roubo | 35-41 duelo | 50-53 origem | 60 cronica
+
+character_event = {
+	id = IBREL.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+		OR = {
+			AND = {
+				character = 268470
+				NOT = { has_global_flag = relic_shell }
+			}
+			AND = {
+				character = 268471
+				NOT = { has_global_flag = relic_pearl }
+			}
+		}
+	}
+	immediate = {
+		if = {
+			limit = {
+				character = 268470
+				NOT = { has_global_flag = relic_shell }
+			}
+			set_global_flag = relic_shell
+			add_artifact = tarasque_shell
+		}
+		if = {
+			limit = {
+				character = 268471
+				NOT = { has_global_flag = relic_pearl }
+			}
+			set_global_flag = relic_pearl
+			add_artifact = jade_pearl
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.2
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		character = 268470
+		killer = {
+			is_alive = yes
+			NOT = { character = ROOT }
+		}
+	}
+	immediate = {
+		killer = { save_event_target_as = relic_killer }
+		if = {
+			limit = {
+				has_artifact = tarasque_shell
+			}
+			random_artifact = {
+				limit = {
+					artifact_type = tarasque_shell
+				}
+				transfer_artifact = {
+					from = ROOT
+					to = event_target:relic_killer
+				}
+			}
+		}
+		else = {
+			random_playable_ruler = {
+				limit = {
+					has_artifact = tarasque_shell
+					NOT = { character = event_target:relic_killer }
+				}
+				random_artifact = {
+					limit = {
+						artifact_type = tarasque_shell
+					}
+					transfer_artifact = {
+						from = PREV
+						to = event_target:relic_killer
+					}
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.10
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_septim_line_trigger = yes
+		is_adult = yes
+		prisoner = no
+		OR = {
+			has_character_flag = last_dragonborn
+			has_artifact = dragonbane_shards
+			has_artifact = dragonbane_reforged
+		}
+	}
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = last_dragonborn
+				NOT = { has_global_flag = relic_dragonbane }
+			}
+			character_event = { id = IBREL.11 days = 40 }
+		}
+		else_if = {
+			limit = {
+				has_artifact = dragonbane_shards
+				check_variable = { which = dborn_slain value >= 2 }
+			}
+			character_event = { id = IBREL.12 days = 40 }
+		}
+		else_if = {
+			limit = {
+				has_artifact = dragonbane_reforged
+				check_variable = { which = dborn_slain value >= 5 }
+			}
+			character_event = { id = IBREL.13 days = 40 }
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.11
+	title = EVTNAME_IBREL_11
+	desc = EVTDESC_IBREL_11
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = last_dragonborn
+		NOT = { has_global_flag = relic_dragonbane }
+	}
+	immediate = {
+		set_global_flag = relic_dragonbane
+	}
+	option = {
+		name = EVTOPTA_IBREL_11
+		add_artifact = dragonbane_shards
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.12
+	title = EVTNAME_IBREL_12
+	desc = EVTDESC_IBREL_12
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_artifact = dragonbane_shards
+	}
+	option = {
+		name = EVTOPTA_IBREL_12
+		custom_tooltip = { text = EVTOPTA_IBREL_12_TT }
+		hidden_effect = {
+			random_artifact = {
+				limit = {
+					artifact_type = dragonbane_shards
+				}
+				destroy_artifact = yes
+			}
+		}
+		add_artifact = dragonbane_reforged
+		prestige = 200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.13
+	title = EVTNAME_IBREL_13
+	desc = EVTDESC_IBREL_13
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_artifact = dragonbane_reforged
+	}
+	option = {
+		name = EVTOPTA_IBREL_13
+		custom_tooltip = { text = EVTOPTA_IBREL_13_TT }
+		hidden_effect = {
+			random_artifact = {
+				limit = {
+					artifact_type = dragonbane_reforged
+				}
+				destroy_artifact = yes
+			}
+		}
+		add_artifact = dragonbane
+		prestige = 1000
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.20
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		is_iberian_power_trigger = yes
+		prisoner = no
+		is_adult = yes
+		is_incapable = no
+		NOT = { has_character_flag = tiamat_avatar }
+	}
+	immediate = {
+		random = {
+			chance = 14
+			modifier = {
+				factor = 1.5
+				has_character_flag = tiamat_host
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { war_with = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					any_realm_province = {
+						any_neighbor_province = {
+							has_owner = yes
+							owner = {
+								OR = {
+									character = ROOT
+									is_vassal_or_below_of = ROOT
+								}
+							}
+						}
+					}
+				}
+				save_event_target_as = relic_neighbor
+				ROOT = {
+					random_list = {
+						40 = {
+							character_event = { id = IBREL.21 days = 60 random = 120 }
+						}
+						30 = {
+							character_event = { id = IBREL.22 days = 60 random = 120 }
+						}
+						30 = {
+							character_event = { id = IBREL.23 days = 60 random = 120 }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.21
+	title = EVTNAME_IBREL_21
+	desc = EVTDESC_IBREL_21
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:relic_neighbor = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			NOT = { war_with = ROOT }
+			NOT = {
+				suzerain = { character = ROOT }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_IBREL_21
+		custom_tooltip = { text = ibrel_debt_tt }
+		hidden_effect = {
+			opinion = { name = wyrm_blood_debt who = event_target:relic_neighbor years = 5 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_IBREL_21
+		custom_tooltip = { text = ibrel_bill_tt }
+		hidden_effect = {
+			event_target:relic_neighbor = {
+				character_event = { id = IBREL.24 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_IBREL_21
+		piety = 100
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.22
+	title = EVTNAME_IBREL_22
+	desc = EVTDESC_IBREL_22
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:relic_neighbor = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			NOT = { war_with = ROOT }
+			NOT = {
+				suzerain = { character = ROOT }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_IBREL_22
+		custom_tooltip = { text = ibrel_claim_tt }
+		prestige = -50
+		hidden_effect = {
+			event_target:relic_neighbor = {
+				random_demesne_title = {
+					limit = {
+						real_tier = COUNT
+					}
+					add_claim = ROOT
+				}
+				opinion = { name = wyrm_blood_debt who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_IBREL_22
+		custom_tooltip = { text = ibrel_peak_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						factor = 2
+						combat_rating_diff = {
+							who = event_target:relic_neighbor
+							value >= 20
+						}
+					}
+					modifier = {
+						factor = 2
+						combat_rating_diff = {
+							who = event_target:relic_neighbor
+							value >= 60
+						}
+					}
+					character_event = { id = IBREL.25 days = 1 }
+				}
+				50 = {
+					modifier = {
+						factor = 2
+						event_target:relic_neighbor = {
+							combat_rating_diff = {
+								who = ROOT
+								value >= 20
+							}
+						}
+					}
+					modifier = {
+						factor = 2
+						event_target:relic_neighbor = {
+							combat_rating_diff = {
+								who = ROOT
+								value >= 60
+							}
+						}
+					}
+					character_event = { id = IBREL.26 days = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_IBREL_22
+		event_target:relic_neighbor = {
+			opinion = { name = opinion_grateful who = ROOT years = 10 }
+		}
+		prestige = -25
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.23
+	title = EVTNAME_IBREL_23
+	desc = EVTDESC_IBREL_23
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:relic_neighbor = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			NOT = { war_with = ROOT }
+			NOT = {
+				suzerain = { character = ROOT }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_IBREL_23
+		trigger = {
+			scaled_wealth >= 1.5
+		}
+		scaled_wealth = -1.5
+		custom_tooltip = { text = ibrel_map_tt }
+		hidden_effect = {
+			event_target:relic_neighbor = {
+				if = {
+					limit = {
+						any_demesne_title = { real_tier = DUKE }
+					}
+					random_demesne_title = {
+						limit = {
+							real_tier = DUKE
+						}
+						add_claim = ROOT
+					}
+				}
+				else = {
+					random_demesne_title = {
+						limit = {
+							real_tier = COUNT
+						}
+						add_claim = ROOT
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_IBREL_23
+		event_target:relic_neighbor = {
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 0.5
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_IBREL_23
+		piety = 50
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.24
+	title = EVTNAME_IBREL_24
+	desc = EVTDESC_IBREL_24
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_24
+		transfer_scaled_wealth = {
+			to = FROM
+			value = 1
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_IBREL_24
+		custom_tooltip = { text = ibrel_refuse_tt }
+		prestige = 100
+		hidden_effect = {
+			FROM = {
+				opinion = { name = wyrm_blood_debt who = ROOT years = 5 }
+				character_event = { id = IBREL.27 days = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.25
+	title = EVTNAME_IBREL_25
+	desc = EVTDESC_IBREL_25
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_25
+		prestige = 300
+		custom_tooltip = { text = ibrel_won_claim_tt }
+		hidden_effect = {
+			event_target:relic_neighbor = {
+				random_demesne_title = {
+					limit = {
+						real_tier = COUNT
+					}
+					add_claim = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.26
+	title = EVTNAME_IBREL_26
+	desc = EVTDESC_IBREL_26
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_26
+		add_trait = wounded
+		prestige = -150
+		custom_tooltip = { text = ibrel_debt_tt }
+		hidden_effect = {
+			opinion = { name = wyrm_blood_debt who = event_target:relic_neighbor years = 5 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.27
+	title = EVTNAME_IBREL_27
+	desc = EVTDESC_IBREL_27
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_27
+		custom_tooltip = { text = ibrel_debt2_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.30
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = {
+				has_artifact_flag = iberia_relic
+				NOT = { artifact_type = tarasque_shell }
+			}
+		}
+	}
+	immediate = {
+		random_list = {
+			35 = {
+				modifier = {
+					factor = 1.5
+					intrigue >= 15
+				}
+				modifier = {
+					factor = 1.5
+					intrigue >= 22
+				}
+				modifier = {
+					factor = 1.5
+					culture = jadescale
+				}
+				modifier = {
+					factor = 0.6
+					event_target:relic_owner = { intrigue >= 18 }
+				}
+				character_event = { id = IBREL.31 }
+			}
+			65 = {
+				character_event = { id = IBREL.32 }
+				event_target:relic_owner = {
+					character_event = { id = IBREL.33 days = 2 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.31
+	title = EVTNAME_IBREL_31
+	desc = EVTDESC_IBREL_31
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = {
+				has_artifact_flag = iberia_relic
+				NOT = { artifact_type = tarasque_shell }
+			}
+		}
+	}
+	immediate = {
+		event_target:relic_owner = {
+			random_artifact = {
+				limit = {
+					has_artifact_flag = iberia_relic
+					NOT = { artifact_type = tarasque_shell }
+				}
+				save_event_target_as = relic_prize
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_IBREL_31
+		custom_tooltip = { text = EVTOPTA_IBREL_31_TT }
+		event_target:relic_prize = {
+			transfer_artifact = {
+				from = event_target:relic_owner
+				to = ROOT
+			}
+		}
+		hidden_effect = {
+			event_target:relic_owner = {
+				character_event = { id = IBREL.34 days = 200 random = 400 }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.32
+	title = EVTNAME_IBREL_32
+	desc = EVTDESC_IBREL_32
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_32
+		custom_tooltip = { text = ibrel_caught_tt }
+		prestige = -200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.33
+	title = EVTNAME_IBREL_33
+	desc = EVTDESC_IBREL_33
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_thief = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_IBREL_33
+		custom_tooltip = { text = ibrel_debt3_tt }
+		hidden_effect = {
+			opinion = { name = wyrm_blood_debt who = event_target:relic_thief years = 8 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.34
+	title = EVTNAME_IBREL_34
+	desc = EVTDESC_IBREL_34
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_thief = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_IBREL_34
+		custom_tooltip = { text = ibrel_debt3_tt }
+		prestige = -100
+		hidden_effect = {
+			opinion = { name = wyrm_blood_debt who = event_target:relic_thief years = 8 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.35
+	title = EVTNAME_IBREL_35
+	desc = EVTDESC_IBREL_35
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_artifact = { has_artifact_flag = iberia_relic }
+		event_target:relic_thief = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_IBREL_35
+		custom_tooltip = { text = ibrel_accept_tt }
+		hidden_effect = {
+			event_target:relic_thief = {
+				character_event = { id = IBREL.36 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				combat_rating_diff = {
+					who = event_target:relic_thief
+					value >= 20
+				}
+			}
+			modifier = {
+				factor = 0.3
+				event_target:relic_thief = {
+					combat_rating_diff = {
+						who = ROOT
+						value >= 30
+					}
+				}
+			}
+			modifier = {
+				factor = 0.4
+				trait = craven
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_IBREL_35
+		custom_tooltip = { text = ibrel_coward_tt }
+		prestige = -300
+		hidden_effect = {
+			event_target:relic_thief = {
+				opinion = { name = wyrm_blood_debt who = ROOT years = 8 }
+				character_event = { id = IBREL.39 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.36
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = { has_artifact_flag = iberia_relic }
+		}
+	}
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					combat_rating_diff = {
+						who = event_target:relic_owner
+						value >= 20
+					}
+				}
+				modifier = {
+					factor = 3
+					combat_rating_diff = {
+						who = event_target:relic_owner
+						value >= 60
+					}
+				}
+				character_event = { id = IBREL.37 }
+			}
+			50 = {
+				modifier = {
+					factor = 2
+					event_target:relic_owner = {
+						combat_rating_diff = {
+							who = ROOT
+							value >= 20
+						}
+					}
+				}
+				modifier = {
+					factor = 3
+					event_target:relic_owner = {
+						combat_rating_diff = {
+							who = ROOT
+							value >= 60
+						}
+					}
+				}
+				character_event = { id = IBREL.38 }
+				event_target:relic_owner = {
+					character_event = { id = IBREL.41 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.37
+	title = EVTNAME_IBREL_37
+	desc = EVTDESC_IBREL_37
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = { has_artifact_flag = iberia_relic }
+		}
+	}
+	immediate = {
+		event_target:relic_owner = {
+			random_artifact = {
+				limit = {
+					has_artifact_flag = iberia_relic
+				}
+				save_event_target_as = relic_prize
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_IBREL_37
+		custom_tooltip = { text = EVTOPTA_IBREL_37_TT }
+		event_target:relic_prize = {
+			transfer_artifact = {
+				from = event_target:relic_owner
+				to = ROOT
+			}
+		}
+		prestige = 500
+		hidden_effect = {
+			event_target:relic_owner = {
+				add_trait = wounded
+				prestige = -200
+				character_event = { id = IBREL.40 days = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.38
+	title = EVTNAME_IBREL_38
+	desc = EVTDESC_IBREL_38
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_38
+		add_trait = wounded
+		prestige = -200
+		transfer_scaled_wealth = {
+			to = event_target:relic_owner
+			value = 1
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.39
+	title = EVTNAME_IBREL_39
+	desc = EVTDESC_IBREL_39
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_39
+		custom_tooltip = { text = ibrel_debt4_tt }
+		prestige = 200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.40
+	title = EVTNAME_IBREL_40
+	desc = EVTDESC_IBREL_40
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_40
+		prestige = 25
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.41
+	title = EVTNAME_IBREL_41
+	desc = EVTDESC_IBREL_41
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_IBREL_41
+		prestige = 400
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.50
+	title = EVTNAME_IBREL_50
+	desc = EVTDESC_IBREL_50
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_global_flag = relic_tooth }
+	}
+	immediate = {
+		set_global_flag = relic_tooth
+	}
+	option = {
+		name = EVTOPTA_IBREL_50
+		add_artifact = tooth_of_tiamat
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.51
+	title = EVTNAME_IBREL_51
+	desc = EVTDESC_IBREL_51
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_global_flag = relic_amulet }
+	}
+	immediate = {
+		set_global_flag = relic_amulet
+	}
+	option = {
+		name = EVTOPTA_IBREL_51
+		add_artifact = amulet_of_kings
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.52
+	title = EVTNAME_IBREL_52
+	desc = EVTDESC_IBREL_52
+	picture = GFX_evt_died_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_global_flag = relic_durendal }
+	}
+	immediate = {
+		set_global_flag = relic_durendal
+	}
+	option = {
+		name = EVTOPTA_IBREL_52
+		add_artifact = durendal
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = IBREL.53
+	title = EVTNAME_IBREL_53
+	desc = EVTDESC_IBREL_53
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_global_flag = relic_tizona }
+	}
+	immediate = {
+		set_global_flag = relic_tizona
+	}
+	option = {
+		name = EVTOPTA_IBREL_53
+		add_artifact = tizona
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+long_character_event = {
+	id = IBREL.60
+	title = EVTNAME_IBREL_60
+	desc = EVTDESC_IBREL_60
+	picture = GFX_evt_relic_box
+	border = GFX_event_long_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		clr_global_flag = rel_seen_crown
+		clr_global_flag = rel_seen_tooth
+		clr_global_flag = rel_seen_bane
+		clr_global_flag = rel_seen_amulet
+		clr_global_flag = rel_seen_pearl
+		clr_global_flag = rel_seen_shell
+		clr_global_flag = rel_seen_tizona
+		clr_global_flag = rel_seen_durendal
+		random_playable_ruler = {
+			limit = {
+				has_artifact = crown_five_heads
+			}
+			save_event_target_as = rel_crown
+			set_global_flag = rel_seen_crown
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = tooth_of_tiamat
+			}
+			save_event_target_as = rel_tooth
+			set_global_flag = rel_seen_tooth
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = dragonbane
+			}
+			save_event_target_as = rel_bane
+			set_global_flag = rel_seen_bane
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = amulet_of_kings
+			}
+			save_event_target_as = rel_amulet
+			set_global_flag = rel_seen_amulet
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = jade_pearl
+			}
+			save_event_target_as = rel_pearl
+			set_global_flag = rel_seen_pearl
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = tarasque_shell
+			}
+			save_event_target_as = rel_shell
+			set_global_flag = rel_seen_shell
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = tizona
+			}
+			save_event_target_as = rel_tizona
+			set_global_flag = rel_seen_tizona
+		}
+		random_playable_ruler = {
+			limit = {
+				has_artifact = durendal
+			}
+			save_event_target_as = rel_durendal
+			set_global_flag = rel_seen_durendal
+		}
+	}
+	option = {
+		name = ibrel_who
+		if = {
+			limit = {
+				has_global_flag = rel_seen_crown
+			}
+			custom_tooltip = { text = ibrel_own_crown }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_tooth
+			}
+			custom_tooltip = { text = ibrel_own_tooth }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_bane
+			}
+			custom_tooltip = { text = ibrel_own_bane }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_amulet
+			}
+			custom_tooltip = { text = ibrel_own_amulet }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_pearl
+			}
+			custom_tooltip = { text = ibrel_own_pearl }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_shell
+			}
+			custom_tooltip = { text = ibrel_own_shell }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_tizona
+			}
+			custom_tooltip = { text = ibrel_own_tizona }
+		}
+		if = {
+			limit = {
+				has_global_flag = rel_seen_durendal
+			}
+			custom_tooltip = { text = ibrel_own_durendal }
+		}
+		custom_tooltip = { text = ibrel_none_tt }
+		character_event = { id = IBCHRON.1 }
+	}
+	option = { name = iberia_chronicle_close }
+}

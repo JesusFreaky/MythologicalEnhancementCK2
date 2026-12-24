@@ -1,0 +1,130 @@
+# Mythological Enhancement: disputa pelas reliquias da Iberia
+targeted_decisions = {
+	relic_steal = {
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 24
+		only_playable = yes
+		from_potential = {
+			is_iberian_power_trigger = yes
+			prisoner = no
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			any_artifact = {
+				has_artifact_flag = iberia_relic
+				NOT = { artifact_type = tarasque_shell }
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			FROM = {
+				is_adult = yes
+				is_incapable = no
+				NOT = { war_with = ROOT }
+				NOT = { is_allied_with = ROOT }
+				scaled_wealth >= 1
+				custom_tooltip = {
+					text = relic_steal_cd_tt
+					OR = {
+						NOT = { has_character_flag = relic_steal }
+						had_character_flag = { flag = relic_steal years >= 5 }
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				clr_character_flag = relic_steal
+				set_character_flag = relic_steal
+				scaled_wealth = -1
+			}
+			custom_tooltip = { text = relic_steal_tt }
+			hidden_effect = {
+				save_event_target_as = relic_owner
+				FROM = { save_event_target_as = relic_thief }
+				FROM = {
+					character_event = { id = IBREL.30 days = 60 random = 60 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = {
+				factor = 2
+				FROM = { intrigue >= 15 }
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					NOT = { intrigue >= 10 }
+				}
+			}
+		}
+	}
+	relic_challenge = {
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 24
+		only_playable = yes
+		from_potential = {
+			is_iberian_power_trigger = yes
+			prisoner = no
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			any_artifact = { has_artifact_flag = iberia_relic }
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			FROM = {
+				is_adult = yes
+				is_incapable = no
+				NOT = { war_with = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { trait = wounded }
+				custom_tooltip = {
+					text = relic_challenge_cd_tt
+					OR = {
+						NOT = { has_character_flag = relic_challenge }
+						had_character_flag = { flag = relic_challenge years >= 5 }
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				clr_character_flag = relic_challenge
+				set_character_flag = relic_challenge
+				prestige = -50
+			}
+			custom_tooltip = { text = relic_challenge_tt }
+			hidden_effect = {
+				save_event_target_as = relic_owner
+				FROM = { save_event_target_as = relic_thief }
+				character_event = { id = IBREL.35 days = 5 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = {
+				factor = 2
+				FROM = { trait = brave }
+			}
+			modifier = {
+				factor = 0
+				ROOT = {
+					combat_rating_diff = {
+						who = FROM
+						value >= 10
+					}
+				}
+			}
+		}
+	}
+}

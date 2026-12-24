@@ -1,0 +1,48 @@
+# Sangue e Lua: desafia outro lycan pela alcateia dele. So o jogador usa; a IA desafia pelo BLOODMOON.230
+targeted_decisions = {
+	blood_moon_challenge = {
+		only_playable = yes
+		ai = no
+		from_potential = {
+			trait = werewolf
+			ai = no
+			is_landed = yes
+		}
+		potential = {
+			trait = werewolf
+			is_landed = yes
+			is_adult = yes
+			NOT = { character = FROM }
+			NOT = { is_vassal_or_below_of = FROM }
+			NOT = {
+				has_opinion_modifier = {
+					name = bm_pack_oath
+					who = FROM
+				}
+			}
+		}
+		allow = {
+			prisoner = no
+			is_incapable = no
+			NOT = { war_with = FROM }
+			FROM = {
+				prisoner = no
+				is_incapable = no
+				is_adult = yes
+				independent = yes
+				custom_tooltip = {
+					text = bm_no_wait_tt
+					NOT = { has_character_modifier = bm_challenge_wait }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = bm_rival
+			FROM = {
+				add_character_modifier = { name = bm_challenge_wait years = 3 }
+				character_event = { id = BLOODMOON.200 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

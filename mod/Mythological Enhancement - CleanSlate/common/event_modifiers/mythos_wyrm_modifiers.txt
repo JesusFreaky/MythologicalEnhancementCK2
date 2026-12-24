@@ -27,6 +27,13 @@ wyrm_stand = {
 	icon = 25
 }
 
+wyrm_council_drilled = {
+	martial = 2
+	land_morale = 0.1
+	global_levy_size = 0.15
+	icon = 25
+}
+
 wyrm_strike = {
 	martial = 3
 	land_morale = 0.05
@@ -40,8 +47,9 @@ wyrm_clipped = {
 }
 
 wyrm_one_sky = {
-	land_morale = 0.1
-	monthly_character_prestige = 1
+	land_morale = 0.15
+	vassal_opinion = 10
+	monthly_character_prestige = 3
 	icon = 28
 }
 
@@ -58,37 +66,43 @@ wyrm_betrayed = {
 }
 
 wyrm_whisper = {
-	intrigue = 1
+	martial = 1
 	learning = 1
+	combat_rating = 5
+	land_morale = 0.05
 	icon = 24
 }
 
 wyrm_ember = {
 	martial = 2
 	learning = 2
-	land_morale = 0.05
-	vassal_opinion = -5
+	combat_rating = 10
+	land_morale = 0.1
+	global_levy_size = 0.1
 	icon = 24
 }
 
 wyrm_flame = {
-	martial = 4
-	learning = 3
-	combat_rating = 15
-	land_morale = 0.1
-	global_levy_size = 0.1
-	vassal_opinion = -15
+	martial = 6
+	learning = 4
+	combat_rating = 30
+	health = 1
+	land_morale = 0.2
+	global_levy_size = 0.2
+	vassal_opinion = -5
+	general_opinion = -20
 	icon = 24
 }
 
 wyrm_inferno = {
-	martial = 6
+	martial = 8
 	learning = 5
-	combat_rating = 30
-	land_morale = 0.2
-	global_levy_size = 0.2
-	vassal_opinion = -30
-	general_opinion = -20
+	combat_rating = 40
+	health = 2
+	land_morale = 0.25
+	global_levy_size = 0.3
+	vassal_opinion = -10
+	general_opinion = -35
 	icon = 24
 }
 
@@ -191,14 +205,14 @@ wyrm_waited = {
 }
 
 wyrm_avatar = {
-	martial = 8
-	learning = 6
-	combat_rating = 50
-	land_morale = 0.3
-	global_levy_size = 0.25
-	health = 2
-	vassal_opinion = -30
-	general_opinion = -50
+	martial = 12
+	learning = 8
+	combat_rating = 60
+	health = 5
+	land_morale = 0.4
+	global_levy_size = 0.5
+	global_garrison_size = 0.5
+	general_opinion = -60
 	icon = 24
 }
 
@@ -226,4 +240,79 @@ wyrm_hide = {
 	global_garrison_size = 0.25
 	monthly_character_piety = 0.5
 	icon = 10
+}
+
+wyrm_storm = {
+	martial = 4
+	learning = 3
+	combat_rating = 20
+	health = 1
+	land_morale = 0.15
+	global_levy_size = 0.15
+	general_opinion = -10
+	icon = 24
+}
+
+wyrm_avatar_wounded = {
+	martial = 4
+	combat_rating = 25
+	health = 1
+	land_morale = 0.05
+	general_opinion = -60
+	vassal_opinion = -15
+	icon = 24
+}
+
+wyrm_dread = {
+	vassal_opinion = 20
+	land_morale = 0.1
+	global_levy_size = 0.15
+	global_garrison_size = 0.25
+	icon = 24
+}
+
+wyrm_blood_price = {
+	combat_rating = 10
+	martial = 1
+	icon = 24
+}
+
+wyrm_culling = {
+	global_levy_size = -0.05
+	land_morale = 0.1
+	icon = 24
+}
+
+wyrm_terror = {
+	vassal_opinion = 15
+	general_opinion = -10
+	icon = 24
+}
+
+wyrm_united_fear = {
+	land_morale = 0.05
+	global_garrison_size = 0.2
+	levy_reinforce_rate = 0.15
+	icon = 25
+}
+
+wyrm_beloved_ash = {
+	martial = 3
+	combat_rating = 15
+	health = 1
+	icon = 24
+}
+
+wyrm_defied = {
+	martial = -2
+	health = -1
+	vassal_opinion = 10
+	icon = 9
+}
+
+wyrm_shared_skin = {
+	combat_rating = 10
+	learning = 2
+	diplomacy = -2
+	icon = 24
 }

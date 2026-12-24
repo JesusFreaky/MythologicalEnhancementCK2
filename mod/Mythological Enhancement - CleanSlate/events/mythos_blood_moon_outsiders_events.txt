@@ -1,0 +1,3279 @@
+namespace = BLOODMOON
+# Mythological Enhancement: Sangue e Lua, os de fora
+# Etapas nas variaveis church_alarm, asgard_alarm e belmont_rank, na provincia de Targoviste. Guerra so na etapa 4
+# 100-118 Igreja, 120-137 Asgard, 140-143 cacadores, 160-161 cronica, 170-186 vida
+
+# A Igreja age quando a Noite avanca
+character_event = {
+	id = BLOODMOON.100
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		has_landed_title = k_papal_state
+		religion_group = christian
+		NOT = { sm_creature_trigger = yes }
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+		OR = {
+			NOT = { has_global_flag = bm_church_step }
+			had_global_flag = { flag = bm_church_step days >= 1095 }
+		}
+		any_independent_ruler = {
+			trait = vampire
+			bm_ruler_trigger = yes
+			higher_tier_than = COUNT
+		}
+	}
+	immediate = {
+		random_list = {
+			5 = {
+				modifier = {
+					factor = 8
+					bm_night_high_trigger = yes
+				}
+				modifier = {
+					factor = 5
+					bm_night_mid_trigger = yes
+				}
+				modifier = {
+					factor = 0
+					c_targoviste = {
+						location = {
+							check_variable = { which = church_alarm value >= 2 }
+						}
+					}
+					NOR = {
+						bm_night_high_trigger = yes
+						bm_night_mid_trigger = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					c_targoviste = {
+						location = {
+							check_variable = { which = church_alarm value >= 3 }
+						}
+					}
+					NOT = { bm_night_high_trigger = yes }
+				}
+				clr_global_flag = bm_church_step
+				set_global_flag = bm_church_step
+				random_independent_ruler = {
+					limit = {
+						trait = vampire
+						bm_ruler_trigger = yes
+						higher_tier_than = COUNT
+						character = 268286
+					}
+					save_event_target_as = bm_prey
+				}
+				if = {
+					limit = {
+						NOT = {
+							event_target:bm_prey = { always = yes }
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							trait = vampire
+							bm_ruler_trigger = yes
+							higher_tier_than = COUNT
+						}
+						save_event_target_as = bm_prey
+					}
+				}
+				if = {
+					limit = {
+						c_targoviste = {
+							location = {
+								check_variable = { which = church_alarm value >= 3 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.112 days = 5 }
+				}
+				else_if = {
+					limit = {
+						c_targoviste = {
+							location = {
+								check_variable = { which = church_alarm value >= 2 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.111 days = 5 }
+				}
+				else_if = {
+					limit = {
+						c_targoviste = {
+							location = {
+								check_variable = { which = church_alarm value >= 1 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.110 days = 5 }
+				}
+				else = {
+					character_event = { id = BLOODMOON.101 days = 5 }
+				}
+				c_targoviste = {
+					location = {
+						if = {
+							limit = {
+								NOT = {
+									check_variable = { which = church_alarm value >= 4 }
+								}
+							}
+							change_variable = { which = church_alarm value = 1 }
+						}
+					}
+				}
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					OR = {
+						bm_night_high_trigger = yes
+						bm_night_mid_trigger = yes
+					}
+				}
+				c_targoviste = {
+					location = {
+						if = {
+							limit = {
+								check_variable = { which = church_alarm value >= 1 }
+							}
+							change_variable = { which = church_alarm value = -1 }
+						}
+					}
+				}
+			}
+			60 = { }
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.101
+	title = EVTNAME_BLOODMOON_101
+	desc = EVTDESC_BLOODMOON_101
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_101
+		custom_tooltip = { text = bm_sermon_tt }
+		piety = 50
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = vampire
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.113 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 85
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_101
+		prestige = 25
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = BLOODMOON.110
+	title = EVTNAME_BLOODMOON_110
+	desc = EVTDESC_BLOODMOON_110
+	picture = GFX_evt_church_council
+	border = GFX_event_long_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_110
+		custom_tooltip = { text = bm_council_silver_tt }
+		piety = 150
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					OR = {
+						trait = vampire
+						trait = werewolf
+					}
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.114 days = 10 }
+			}
+		}
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					ai = no
+					NOT = { sm_creature_trigger = yes }
+					religion_group = christian
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.116 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_110
+		custom_tooltip = { text = bm_council_silence_tt }
+		piety = 150
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					OR = {
+						trait = vampire
+						trait = werewolf
+					}
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.115 days = 10 }
+			}
+		}
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					ai = no
+					NOT = { sm_creature_trigger = yes }
+					religion_group = christian
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.116 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_110
+		custom_tooltip = { text = bm_belmont_up_tt }
+		scaled_wealth = -0.35
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.141 days = 40 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.111
+	title = EVTNAME_BLOODMOON_111
+	desc = EVTDESC_BLOODMOON_111
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_111
+		custom_tooltip = { text = bm_raids_big_tt }
+		scaled_wealth = -0.35
+		piety = 100
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = vampire
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.117 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_111
+		custom_tooltip = { text = bm_raids_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = vampire
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.117 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.113
+	title = EVTNAME_BLOODMOON_113
+	desc = EVTDESC_BLOODMOON_113
+	picture = GFX_evt_witch_burning
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_113
+		add_character_modifier = { name = bm_sermons years = 5 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_113
+		scaled_wealth = -0.35
+		add_character_modifier = { name = bm_sermons years = 1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.114
+	title = EVTNAME_BLOODMOON_114
+	desc = EVTDESC_BLOODMOON_114
+	picture = GFX_evt_church_council
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_114
+		add_character_modifier = { name = bm_canon_silver years = 8 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_114
+		scaled_wealth = -0.35
+		add_character_modifier = { name = bm_canon_silver years = 2 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.115
+	title = EVTNAME_BLOODMOON_115
+	desc = EVTDESC_BLOODMOON_115
+	picture = GFX_evt_church_council
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_115
+		add_character_modifier = { name = bm_canon_interdict years = 8 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_115
+		scaled_wealth = -0.35
+		add_character_modifier = { name = bm_canon_interdict years = 2 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.117
+	title = EVTNAME_BLOODMOON_117
+	desc = EVTDESC_BLOODMOON_117
+	picture = GFX_evt_burning_house
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_117
+		add_character_modifier = { name = bm_day_raids years = 5 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_117
+		scaled_wealth = -0.35
+		add_character_modifier = { name = bm_day_raids years = 1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.116
+	title = EVTNAME_BLOODMOON_116
+	desc = EVTDESC_BLOODMOON_116
+	picture = GFX_evt_church_council
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_116
+		add_character_modifier = { name = bm_canon_enforced years = 8 }
+		scaled_wealth = -0.15
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_116
+		custom_tooltip = { text = bm_belmont_gold_tt }
+		scaled_wealth = -0.35
+		piety = 75
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_116
+		prestige = 25
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Etapa 4, so com a Noite muito a frente
+long_character_event = {
+	id = BLOODMOON.112
+	title = EVTNAME_BLOODMOON_112
+	desc = EVTDESC_BLOODMOON_112
+	picture = GFX_evt_pope
+	border = GFX_event_long_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_prey = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_112
+		custom_tooltip = { text = bm_bull_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					set_variable = { which = church_alarm value = 1 }
+				}
+			}
+		}
+		piety = 200
+		hidden_effect = {
+			character_event = { id = BLOODMOON.102 days = 5 }
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_112
+		custom_tooltip = { text = bm_hunters_tt }
+		scaled_wealth = -0.25
+		piety = 50
+		hidden_effect = {
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.141 days = 40 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_112
+		custom_tooltip = { text = bm_dukes_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					set_variable = { which = church_alarm value = 1 }
+				}
+			}
+		}
+		scaled_wealth = -0.5
+		piety = 100
+		hidden_effect = {
+			character_event = { id = BLOODMOON.396 days = 5 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTD_BLOODMOON_112
+		piety = -100
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.102
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_prey = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+		}
+	}
+	immediate = {
+		random_independent_ruler = {
+			limit = {
+				NOT = { sm_creature_trigger = yes }
+				religion_group = christian
+				ai = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				war = no
+				higher_tier_than = COUNT
+				capital_scope = { region = world_europe }
+				NOT = { has_landed_title = k_papal_state }
+				NOT = { is_allied_with = event_target:bm_prey }
+				lower_tier_than = EMPEROR
+				NOT = { realm_size >= 45 }
+				realm_size >= 20
+			}
+			save_event_target_as = bm_champion
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:bm_champion = { is_alive = yes }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					NOT = { sm_creature_trigger = yes }
+					religion_group = christian
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					war = no
+					higher_tier_than = COUNT
+					capital_scope = { region = world_europe }
+					NOT = { has_landed_title = k_papal_state }
+					NOT = { is_allied_with = event_target:bm_prey }
+					lower_tier_than = EMPEROR
+					NOT = { realm_size >= 45 }
+					realm_size >= 8
+				}
+				save_event_target_as = bm_champion
+			}
+		}
+		if = {
+			limit = {
+				event_target:bm_champion = { is_alive = yes }
+			}
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.103 days = 5 }
+			}
+		}
+		else = {
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.141 days = 20 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.103
+	title = EVTNAME_BLOODMOON_103
+	desc = EVTDESC_BLOODMOON_103
+	picture = GFX_evt_mounted_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:bm_champion = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_103
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_103_TT }
+		add_character_modifier = { name = bm_braced years = 2 }
+		hidden_effect = {
+			character_event = { id = BLOODMOON.104 days = 60 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_103
+		custom_tooltip = { text = bm_bribe_tt }
+		scaled_wealth = -1
+		hidden_effect = {
+			random_list = {
+				25 = {
+					modifier = {
+						factor = 4
+						intrigue >= 16
+					}
+					character_event = { id = BLOODMOON.105 days = 30 }
+				}
+				75 = {
+					character_event = { id = BLOODMOON.104 days = 60 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_103
+		custom_tooltip = { text = EVTOPTC_BLOODMOON_103_TT }
+		scaled_wealth = 0.5
+		piety = -200
+		custom_tooltip = { text = bm_dare_tt }
+		bm_night_small_effect = yes
+		hidden_effect = {
+			character_event = { id = BLOODMOON.104 days = 60 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.104
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:bm_champion = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			prisoner = no
+			NOT = { war_with = ROOT }
+		}
+	}
+	immediate = {
+		event_target:bm_champion = {
+			capital_scope = { save_event_target_as = bm_muster }
+			scaled_wealth = 0.5
+			spawn_unit = {
+				province = event_target:bm_muster
+				home = event_target:bm_muster
+				owner = THIS
+				match_character = ROOT
+				match_mult = 0.3
+				match_min = 1000
+				match_max = 4000
+				attrition = 0.25
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = bm_silver_host
+			}
+			unsafe_war = {
+				target = ROOT
+				casus_belli = blood_moon_silver_war
+			}
+		}
+		character_event = { id = BLOODMOON.106 days = 2 }
+	}
+}
+
+character_event = {
+	id = BLOODMOON.105
+	title = EVTNAME_BLOODMOON_105
+	desc = EVTDESC_BLOODMOON_105
+	picture = GFX_evt_pope
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_105
+		prestige = 100
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Um aliado da IA. Imperios ficam de fora
+character_event = {
+	id = BLOODMOON.106
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_champion = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+	immediate = {
+		random_independent_ruler = {
+			limit = {
+				NOT = { sm_creature_trigger = yes }
+				religion_group = christian
+				lower_tier_than = EMPEROR
+				NOT = { character = event_target:bm_champion }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:bm_champion }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+				war = no
+				higher_tier_than = COUNT
+				realm_size >= 12
+				NOT = { realm_size >= 45 }
+				capital_scope = { region = world_europe }
+			}
+			join_attacker_wars = event_target:bm_champion
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { sm_creature_trigger = yes }
+				religion_group = christian
+				lower_tier_than = EMPEROR
+				NOT = { character = event_target:bm_champion }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:bm_champion }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = no
+				OR = {
+					NOT = { has_character_flag = bm_asked }
+					had_character_flag = { flag = bm_asked years >= 3 }
+				}
+			}
+			clr_character_flag = bm_asked
+			set_character_flag = bm_asked
+			character_event = { id = BLOODMOON.107 }
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.107
+	title = EVTNAME_BLOODMOON_107
+	desc = EVTDESC_BLOODMOON_107
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_champion = {
+			is_alive = yes
+			war_with = FROM
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_107
+		custom_tooltip = { text = bm_join_tt }
+		piety = 100
+		hidden_effect = { join_attacker_wars = event_target:bm_champion }
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_107
+		custom_tooltip = { text = EVTOPTB_BLOODMOON_107_TT }
+		scaled_wealth = -0.25
+		piety = 50
+		hidden_effect = {
+			event_target:bm_champion = { scaled_wealth = 0.25 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_107
+		prestige = -50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Asgard age quando a Lua avanca
+character_event = {
+	id = BLOODMOON.120
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		has_landed_title = e_asgard
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { trait = werewolf }
+		NOT = { trait = vampire }
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+		war = no
+		OR = {
+			NOT = { has_global_flag = bm_asgard_step }
+			had_global_flag = { flag = bm_asgard_step days >= 1095 }
+		}
+		any_independent_ruler = {
+			trait = werewolf
+			bm_ruler_trigger = yes
+			higher_tier_than = COUNT
+		}
+	}
+	immediate = {
+		random_list = {
+			5 = {
+				modifier = {
+					factor = 8
+					bm_moon_high_trigger = yes
+				}
+				modifier = {
+					factor = 5
+					bm_moon_mid_trigger = yes
+				}
+				modifier = {
+					factor = 0
+					c_targoviste = {
+						location = {
+							check_variable = { which = asgard_alarm value >= 2 }
+						}
+					}
+					NOR = {
+						bm_moon_high_trigger = yes
+						bm_moon_mid_trigger = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					c_targoviste = {
+						location = {
+							check_variable = { which = asgard_alarm value >= 3 }
+						}
+					}
+					NOT = { bm_moon_high_trigger = yes }
+				}
+				clr_global_flag = bm_asgard_step
+				set_global_flag = bm_asgard_step
+				random_independent_ruler = {
+					limit = {
+						trait = werewolf
+						bm_ruler_trigger = yes
+						higher_tier_than = COUNT
+						character = 268952
+					}
+					save_event_target_as = bm_prey
+				}
+				if = {
+					limit = {
+						NOT = {
+							event_target:bm_prey = { always = yes }
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							trait = werewolf
+							bm_ruler_trigger = yes
+							higher_tier_than = COUNT
+						}
+						save_event_target_as = bm_prey
+					}
+				}
+				if = {
+					limit = {
+						c_targoviste = {
+							location = {
+								check_variable = { which = asgard_alarm value >= 3 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.135 days = 5 }
+				}
+				else_if = {
+					limit = {
+						c_targoviste = {
+							location = {
+								check_variable = { which = asgard_alarm value >= 2 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.134 days = 5 }
+				}
+				else_if = {
+					limit = {
+						c_targoviste = {
+							location = {
+								check_variable = { which = asgard_alarm value >= 1 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.132 days = 5 }
+				}
+				else = {
+					character_event = { id = BLOODMOON.121 days = 5 }
+				}
+				c_targoviste = {
+					location = {
+						if = {
+							limit = {
+								NOT = {
+									check_variable = { which = asgard_alarm value >= 4 }
+								}
+							}
+							change_variable = { which = asgard_alarm value = 1 }
+						}
+					}
+				}
+			}
+			8 = {
+				modifier = {
+					factor = 0
+					OR = {
+						bm_moon_high_trigger = yes
+						bm_moon_mid_trigger = yes
+					}
+				}
+				c_targoviste = {
+					location = {
+						if = {
+							limit = {
+								check_variable = { which = asgard_alarm value >= 1 }
+							}
+							change_variable = { which = asgard_alarm value = -1 }
+						}
+					}
+				}
+			}
+			60 = { }
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.121
+	title = EVTNAME_BLOODMOON_121
+	desc = EVTDESC_BLOODMOON_121
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_121
+		custom_tooltip = { text = bm_ravens_tt }
+		prestige = 50
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = werewolf
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.131 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 85
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_121
+		prestige = 25
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.132
+	title = EVTNAME_BLOODMOON_132
+	desc = EVTDESC_BLOODMOON_132
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_132
+		add_character_modifier = { name = bm_host years = 10 }
+		custom_tooltip = { text = bm_winter_wolf_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = werewolf
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.133 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 55
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_132
+		add_character_modifier = { name = bm_host years = 10 }
+		custom_tooltip = { text = bm_winter_both_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					OR = {
+						trait = vampire
+						trait = werewolf
+					}
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.133 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.131
+	title = EVTNAME_BLOODMOON_131
+	desc = EVTDESC_BLOODMOON_131
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_131
+		add_character_modifier = { name = bm_ravens years = 5 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_131
+		scaled_wealth = -0.35
+		add_character_modifier = { name = bm_ravens years = 1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.133
+	title = EVTNAME_BLOODMOON_133
+	desc = EVTDESC_BLOODMOON_133
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_133
+		add_character_modifier = { name = bm_long_winter years = 5 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_133
+		scaled_wealth = -0.35
+		add_character_modifier = { name = bm_long_winter years = 1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.134
+	title = EVTNAME_BLOODMOON_134
+	desc = EVTDESC_BLOODMOON_134
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_prey = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_134
+		custom_tooltip = { text = bm_chain_send_tt }
+		prestige = 50
+		hidden_effect = {
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.125 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_134
+		custom_tooltip = { text = bm_hound_send_tt }
+		hidden_effect = {
+			save_event_target_as = bm_champion
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.128 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Etapa 4, so com a Lua muito a frente
+long_character_event = {
+	id = BLOODMOON.135
+	title = EVTNAME_BLOODMOON_135
+	desc = EVTDESC_BLOODMOON_135
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_prey = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_135
+		custom_tooltip = { text = bm_asgard_war_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					set_variable = { which = asgard_alarm value = 1 }
+				}
+			}
+		}
+		hidden_effect = {
+			save_event_target_as = bm_champion
+			event_target:bm_prey = {
+				character_event = { id = BLOODMOON.122 days = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_135
+		custom_tooltip = { text = bm_winter_wolf_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = werewolf
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.133 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.122
+	title = EVTNAME_BLOODMOON_122
+	desc = EVTDESC_BLOODMOON_122
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:bm_champion = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_122
+		custom_tooltip = { text = EVTOPTA_BLOODMOON_122_TT }
+		add_character_modifier = { name = bm_braced years = 2 }
+		hidden_effect = {
+			character_event = { id = BLOODMOON.123 days = 60 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_122
+		custom_tooltip = { text = bm_howl_tt }
+		prestige = 150
+		bm_moon_small_effect = yes
+		hidden_effect = {
+			character_event = { id = BLOODMOON.123 days = 60 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.123
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:bm_champion = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			prisoner = no
+			NOT = { war_with = ROOT }
+		}
+	}
+	immediate = {
+		event_target:bm_champion = {
+			capital_scope = { save_event_target_as = bm_muster }
+			scaled_wealth = 0.5
+			spawn_unit = {
+				province = event_target:bm_muster
+				home = event_target:bm_muster
+				owner = THIS
+				troops = {
+					einherjar = { 500 500 }
+					heavy_infantry = { 2000 2000 }
+					archers = { 1000 1000 }
+				}
+				attrition = 0.25
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = bm_einherjar
+			}
+			unsafe_war = {
+				target = ROOT
+				casus_belli = blood_moon_binding_war
+			}
+		}
+		character_event = { id = BLOODMOON.124 days = 2 }
+	}
+}
+
+character_event = {
+	id = BLOODMOON.124
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_champion = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+	immediate = {
+		random_independent_ruler = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+				NOT = { trait = werewolf }
+				NOT = { trait = vampire }
+				lower_tier_than = EMPEROR
+				NOT = { character = event_target:bm_champion }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:bm_champion }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = yes
+				war = no
+				higher_tier_than = COUNT
+				realm_size >= 6
+				NOT = { realm_size >= 45 }
+				capital_scope = { region = world_europe }
+			}
+			join_attacker_wars = event_target:bm_champion
+		}
+		any_independent_ruler = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+				NOT = { trait = werewolf }
+				NOT = { trait = vampire }
+				lower_tier_than = EMPEROR
+				NOT = { character = event_target:bm_champion }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:bm_champion }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				ai = no
+				OR = {
+					NOT = { has_character_flag = bm_asked }
+					had_character_flag = { flag = bm_asked years >= 3 }
+				}
+			}
+			clr_character_flag = bm_asked
+			set_character_flag = bm_asked
+			character_event = { id = BLOODMOON.129 }
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.125
+	title = EVTNAME_BLOODMOON_125
+	desc = EVTDESC_BLOODMOON_125
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_125
+		custom_tooltip = { text = bm_tear_tt }
+		hidden_effect = {
+			random_list = {
+				35 = {
+					modifier = {
+						factor = 2
+						combat_rating >= 60
+					}
+					modifier = {
+						factor = 2
+						combat_rating >= 120
+					}
+					character_event = { id = BLOODMOON.126 }
+				}
+				65 = {
+					character_event = { id = BLOODMOON.127 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_125
+		prestige = -150
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.126
+	title = EVTNAME_BLOODMOON_126
+	desc = EVTDESC_BLOODMOON_126
+	picture = GFX_evt_werewolf_fight
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_126
+		add_character_modifier = { name = bm_gleipnir_broken duration = -1 }
+		prestige = 300
+		bm_own_big_effect = yes
+		custom_tooltip = { text = bm_chain_torn_tt_10 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = fenrir_chain value = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.127
+	title = EVTNAME_BLOODMOON_127
+	desc = EVTDESC_BLOODMOON_127
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_127
+		add_character_modifier = { name = bm_gleipnir years = 5 }
+		prestige = -100
+		bm_night_small_effect = yes
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.128
+	title = EVTNAME_BLOODMOON_128
+	desc = EVTDESC_BLOODMOON_128
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		event_target:bm_champion = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_128
+		custom_tooltip = { text = bm_hound_tt }
+		add_character_modifier = { name = bm_odin_hound years = 10 }
+		scaled_wealth = 1
+		prestige = -200
+		hidden_effect = {
+			if = {
+				limit = {
+					independent = yes
+					is_tributary = no
+				}
+				make_tributary = { who = event_target:bm_champion }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_128
+		custom_tooltip = { text = bm_refuse_tt }
+		prestige = 200
+		add_character_modifier = { name = bm_ravens years = 3 }
+		ai_chance = {
+			factor = 75
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.129
+	title = EVTNAME_BLOODMOON_129
+	desc = EVTDESC_BLOODMOON_129
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_champion = {
+			is_alive = yes
+			war_with = FROM
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_129
+		custom_tooltip = { text = bm_join_tt }
+		piety = 100
+		hidden_effect = { join_attacker_wars = event_target:bm_champion }
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_129
+		custom_tooltip = { text = EVTOPTB_BLOODMOON_129_TT }
+		scaled_wealth = -0.25
+		piety = 50
+		hidden_effect = {
+			event_target:bm_champion = { scaled_wealth = 0.25 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_129
+		prestige = -50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.108
+	title = EVTNAME_BLOODMOON_108
+	desc = EVTDESC_BLOODMOON_108
+	picture = GFX_evt_burning_house
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_loser = {
+			is_alive = yes
+			is_landed = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_108
+		piety = 200
+		custom_tooltip = { text = bm_burn_tt2 }
+		hidden_effect = {
+			event_target:bm_loser = {
+				capital_scope = {
+					add_province_modifier = { name = bm_ravaged years = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_108
+		piety = 300
+		custom_tooltip = { text = bm_free_tt }
+		hidden_effect = {
+			event_target:bm_loser = {
+				any_vassal = {
+					limit = {
+						higher_tier_than = BARON
+						NOT = { trait = vampire }
+					}
+					set_defacto_liege = THIS
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_108
+		piety = -50
+		custom_tooltip = { text = bm_gold_tt }
+		transfer_scaled_wealth = {
+			from = event_target:bm_loser
+			to = ROOT
+			value = 2
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.130
+	title = EVTNAME_BLOODMOON_130
+	desc = EVTDESC_BLOODMOON_130
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:bm_loser = {
+			is_alive = yes
+			is_landed = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_130
+		custom_tooltip = { text = bm_bind_tt }
+		prestige = 200
+		hidden_effect = {
+			event_target:bm_loser = {
+				add_character_modifier = { name = bm_gleipnir years = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_130
+		custom_tooltip = { text = bm_free_tt }
+		hidden_effect = {
+			event_target:bm_loser = {
+				any_vassal = {
+					limit = {
+						higher_tier_than = BARON
+						NOT = { trait = werewolf }
+					}
+					set_defacto_liege = THIS
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_130
+		custom_tooltip = { text = bm_gold_tt }
+		transfer_scaled_wealth = {
+			from = event_target:bm_loser
+			to = ROOT
+			value = 2
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Cacadores: preferem quem esta vencendo
+character_event = {
+	id = BLOODMOON.140
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		bm_ruler_trigger = yes
+		higher_tier_than = COUNT
+		is_incapable = no
+		OR = {
+			NOT = { has_character_flag = bm_hunted }
+			had_character_flag = { flag = bm_hunted years >= 8 }
+		}
+	}
+	immediate = {
+		random_list = {
+			3 = {
+				modifier = {
+					factor = 1.5
+					c_targoviste = {
+						location = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+					}
+				}
+				modifier = {
+					factor = 1.5
+					c_targoviste = {
+						location = {
+							check_variable = { which = belmont_rank value >= 3 }
+						}
+					}
+				}
+				modifier = {
+					factor = 5
+					OR = {
+						AND = {
+							trait = vampire
+							bm_night_high_trigger = yes
+						}
+						AND = {
+							trait = werewolf
+							bm_moon_high_trigger = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 3
+					OR = {
+						AND = {
+							trait = vampire
+							bm_night_mid_trigger = yes
+						}
+						AND = {
+							trait = werewolf
+							bm_moon_mid_trigger = yes
+						}
+					}
+				}
+				character_event = { id = BLOODMOON.141 days = 30 random = 200 }
+			}
+			97 = { }
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.141
+	title = EVTNAME_BLOODMOON_141
+	desc = {
+		text = EVTDESC_BLOODMOON_141_A
+		trigger = {
+			c_targoviste = {
+				location = {
+					check_variable = { which = belmont_rank value >= 2 }
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_BLOODMOON_141_B
+		trigger = {
+			trait = vampire
+			NOT = {
+				c_targoviste = {
+					location = {
+						check_variable = { which = belmont_rank value >= 2 }
+					}
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_BLOODMOON_141_C
+		trigger = {
+			trait = werewolf
+			NOT = {
+				c_targoviste = {
+					location = {
+						check_variable = { which = belmont_rank value >= 2 }
+					}
+				}
+			}
+		}
+	}
+	picture = GFX_evt_hunting_scene
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			trait = vampire
+			trait = werewolf
+		}
+		is_landed = yes
+	}
+	immediate = {
+		clr_character_flag = bm_hunted
+		set_character_flag = bm_hunted
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_141
+		custom_tooltip = { text = bm_meet_tt }
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2
+						combat_rating >= 60
+					}
+					modifier = {
+						factor = 2
+						combat_rating >= 120
+					}
+					modifier = {
+						factor = 0.6
+						c_targoviste = {
+							location = {
+								check_variable = { which = belmont_rank value >= 2 }
+							}
+						}
+					}
+					modifier = {
+						factor = 0.7
+						c_targoviste = {
+							location = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.142 days = 5 }
+				}
+				60 = {
+					character_event = { id = BLOODMOON.143 days = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_141
+		trigger = {
+			any_independent_ruler = {
+				bm_ruler_trigger = yes
+				higher_tier_than = COUNT
+				NOT = { character = ROOT }
+				OR = {
+					AND = {
+						trait = vampire
+						ROOT = { trait = werewolf }
+					}
+					AND = {
+						trait = werewolf
+						ROOT = { trait = vampire }
+					}
+				}
+				OR = {
+					NOT = { has_character_flag = bm_hunted }
+					had_character_flag = { flag = bm_hunted years >= 8 }
+				}
+			}
+		}
+		scaled_wealth = -0.5
+		custom_tooltip = { text = bm_pay_tt }
+		hidden_effect = {
+			random_independent_ruler = {
+				limit = {
+					bm_ruler_trigger = yes
+					higher_tier_than = COUNT
+					NOT = { character = ROOT }
+					OR = {
+						AND = {
+							trait = vampire
+							ROOT = { trait = werewolf }
+						}
+						AND = {
+							trait = werewolf
+							ROOT = { trait = vampire }
+						}
+					}
+					OR = {
+						NOT = { has_character_flag = bm_hunted }
+						had_character_flag = { flag = bm_hunted years >= 8 }
+					}
+				}
+				character_event = { id = BLOODMOON.141 days = 60 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_141
+		add_character_modifier = { name = bm_closed_doors years = 3 }
+		custom_tooltip = { text = bm_doors_tt }
+		hidden_effect = {
+			random = {
+				chance = 30
+				character_event = { id = BLOODMOON.143 days = 90 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.142
+	title = EVTNAME_BLOODMOON_142
+	desc = EVTDESC_BLOODMOON_142
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_142
+		add_character_modifier = { name = bm_trophy duration = -1 }
+		prestige = 150
+		bm_own_small_effect = yes
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+						change_variable = { which = belmont_rank value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_142
+		add_character_modifier = { name = bm_hunter_spared years = 10 }
+		piety = 100
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_142
+		prestige = 250
+		piety = -100
+		bm_own_small_effect = yes
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+						change_variable = { which = belmont_rank value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.143
+	title = EVTNAME_BLOODMOON_143
+	desc = EVTDESC_BLOODMOON_143
+	picture = GFX_evt_hiding_from_pursuers
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_143
+		add_trait = wounded
+		prestige = -100
+		add_character_modifier = { name = bm_hunter_wound years = 3 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				trait = vampire
+			}
+			bm_moon_small_effect = yes
+		}
+		else = { bm_night_small_effect = yes }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+long_character_event = {
+	id = BLOODMOON.160
+	title = EVTNAME_BLOODMOON_160
+	desc = EVTDESC_BLOODMOON_160
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_160
+		long_character_event = { id = BLOODMOON.161 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_160
+		long_character_event = { id = BLOODMOON.240 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_160
+		character_event = { id = BLOODMOON.60 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTD_BLOODMOON_160
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+long_character_event = {
+	id = BLOODMOON.161
+	title = EVTNAME_BLOODMOON_161
+	desc = EVTDESC_BLOODMOON_161
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_BLOODMOON_161
+		long_character_event = { id = BLOODMOON.370 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_161
+		character_event = { id = BLOODMOON.60 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_161
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Vida: eventos soltos que acompanham cada etapa
+
+character_event = {
+	id = BLOODMOON.171
+	title = EVTNAME_BLOODMOON_171
+	desc = EVTDESC_BLOODMOON_171
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_171
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_171
+		add_character_modifier = { name = bm_confessed years = 10 }
+		custom_tooltip = { text = bm_ca_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = church_alarm value >= 1 }
+						}
+						change_variable = { which = church_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_171
+		prestige = 75
+		piety = -100
+		custom_tooltip = { text = bm_ca_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = church_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = church_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_171
+		piety = 50
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.172
+	title = EVTNAME_BLOODMOON_172
+	desc = EVTDESC_BLOODMOON_172
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_172
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_172
+		scaled_wealth = 0.35
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_172
+		prestige = 150
+		custom_tooltip = { text = bm_ca_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = church_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = church_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_172
+		custom_tooltip = { text = bm_ca_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = church_alarm value >= 1 }
+						}
+						change_variable = { which = church_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.173
+	title = EVTNAME_BLOODMOON_173
+	desc = EVTDESC_BLOODMOON_173
+	picture = GFX_evt_outside_tavern_hf
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_173
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_173
+		add_character_modifier = { name = bm_knows_belmont years = 10 }
+		scaled_wealth = -0.1
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_173
+		custom_tooltip = { text = bm_meet_tt2 }
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2
+						combat_rating >= 60
+					}
+					character_event = { id = BLOODMOON.142 }
+				}
+				60 = {
+					character_event = { id = BLOODMOON.143 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_173
+		scaled_wealth = -0.2
+		custom_tooltip = { text = bm_br_down_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+						change_variable = { which = belmont_rank value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.174
+	title = EVTNAME_BLOODMOON_174
+	desc = EVTDESC_BLOODMOON_174
+	picture = GFX_evt_suspicious_noble
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_174
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_174
+		prestige = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_174
+		piety = -50
+		custom_tooltip = { text = bm_ca_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = church_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = church_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_174
+		scaled_wealth = -0.15
+		add_character_modifier = { name = bm_confessed years = 5 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.175
+	title = EVTNAME_BLOODMOON_175
+	desc = EVTDESC_BLOODMOON_175
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_175
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_175
+		trigger = {
+			learning >= 8
+		}
+		add_character_modifier = { name = bm_riddle years = 10 }
+		custom_tooltip = { text = bm_aa_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = asgard_alarm value >= 1 }
+						}
+						change_variable = { which = asgard_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_175
+		scaled_wealth = 0.25
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_175
+		prestige = 200
+		custom_tooltip = { text = bm_aa_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = asgard_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = asgard_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.176
+	title = EVTNAME_BLOODMOON_176
+	desc = EVTDESC_BLOODMOON_176
+	picture = GFX_evt_werewolf_moon
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_176
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_176
+		prestige = 150
+		custom_tooltip = { text = bm_aa_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = asgard_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = asgard_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_176
+		scaled_wealth = 0.2
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_176
+		add_character_modifier = { name = bm_confessed years = 5 }
+		custom_tooltip = { text = bm_aa_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = asgard_alarm value >= 1 }
+						}
+						change_variable = { which = asgard_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.177
+	title = EVTNAME_BLOODMOON_177
+	desc = EVTDESC_BLOODMOON_177
+	picture = GFX_evt_wolf
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_177
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_177
+		add_character_modifier = { name = bm_remembered years = 10 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_177
+		prestige = 100
+		custom_tooltip = { text = bm_aa_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = asgard_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = asgard_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_177
+		custom_tooltip = { text = bm_aa_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = asgard_alarm value >= 1 }
+						}
+						change_variable = { which = asgard_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.178
+	title = EVTNAME_BLOODMOON_178
+	desc = EVTDESC_BLOODMOON_178
+	picture = GFX_evt_merchant_caravan
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_178
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_178
+		scaled_wealth = -0.1
+		piety = 75
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_178
+		prestige = 100
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_178
+		custom_tooltip = { text = bm_br_down_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+						change_variable = { which = belmont_rank value = -1 }
+					}
+				}
+			}
+		}
+		scaled_wealth = -0.2
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.179
+	title = EVTNAME_BLOODMOON_179
+	desc = EVTDESC_BLOODMOON_179
+	picture = GFX_evt_into_the_dungeon
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_179
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_179
+		add_character_modifier = { name = bm_ward years = 10 }
+		custom_tooltip = { text = bm_br_down_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+						change_variable = { which = belmont_rank value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_179
+		piety = 100
+		add_character_modifier = { name = bm_hunter_spared years = 5 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_179
+		scaled_wealth = 0.5
+		custom_tooltip = { text = bm_br_up_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.180
+	title = EVTNAME_BLOODMOON_180
+	desc = EVTDESC_BLOODMOON_180
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_180
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_180
+		scaled_wealth = -0.2
+		add_character_modifier = { name = bm_bestiary years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_180
+		scaled_wealth = -0.1
+		piety = 75
+		custom_tooltip = { text = bm_br_up_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_180
+		prestige = 25
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.181
+	title = EVTNAME_BLOODMOON_181
+	desc = EVTDESC_BLOODMOON_181
+	picture = GFX_evt_witch_burning
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_181
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_181
+		prestige = 100
+		piety = 75
+		ai_chance = {
+			factor = 55
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_181
+		piety = 50
+		prestige = -50
+		custom_tooltip = { text = bm_ca_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = church_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = church_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_181
+		scaled_wealth = -0.1
+		piety = 125
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.182
+	title = EVTNAME_BLOODMOON_182
+	desc = EVTDESC_BLOODMOON_182
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_182
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_182
+		scaled_wealth = -0.2
+		piety = 100
+		custom_tooltip = { text = bm_br_up_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_182
+		add_character_modifier = { name = bm_bestiary years = 5 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_182
+		prestige = 25
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.183
+	title = EVTNAME_BLOODMOON_183
+	desc = EVTDESC_BLOODMOON_183
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_183
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_183
+		add_character_modifier = { name = bm_empty_chair years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_183
+		prestige = 150
+		custom_tooltip = { text = bm_aa_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = asgard_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = asgard_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_183
+		piety = -50
+		scaled_wealth = 0.2
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.184
+	title = EVTNAME_BLOODMOON_184
+	desc = EVTDESC_BLOODMOON_184
+	picture = GFX_evt_pope_feast
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_184
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_184
+		piety = 150
+		custom_tooltip = { text = bm_ca_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = church_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = church_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 55
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_184
+		trigger = {
+			intrigue >= 10
+		}
+		custom_tooltip = { text = bm_br_up_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = belmont_rank value >= 3 }
+							}
+						}
+						change_variable = { which = belmont_rank value = 1 }
+					}
+				}
+			}
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_184
+		scaled_wealth = 0.5
+		piety = -100
+		custom_tooltip = { text = bm_ca_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = church_alarm value >= 1 }
+						}
+						change_variable = { which = church_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.185
+	title = EVTNAME_BLOODMOON_185
+	desc = EVTDESC_BLOODMOON_185
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_185
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_185
+		add_character_modifier = { name = bm_tyr_advice years = 10 }
+		custom_tooltip = { text = bm_aa_down_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							check_variable = { which = asgard_alarm value >= 1 }
+						}
+						change_variable = { which = asgard_alarm value = -1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_185
+		prestige = 100
+		custom_tooltip = { text = bm_aa_up_tt_1 }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = asgard_alarm value >= 3 }
+							}
+						}
+						change_variable = { which = asgard_alarm value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_185
+		piety = 50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = BLOODMOON.186
+	title = EVTNAME_BLOODMOON_186
+	desc = EVTDESC_BLOODMOON_186
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	immediate = {
+		set_character_flag = bm_fl_186
+	}
+	option = {
+		name = EVTOPTA_BLOODMOON_186
+		custom_tooltip = { text = bm_thor_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					trait = werewolf
+					NOT = { character = ROOT }
+				}
+				character_event = { id = BLOODMOON.131 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_186
+		add_character_modifier = { name = bm_host years = 5 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_186
+		scaled_wealth = -0.1
+		prestige = 50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Uma vez a cada 4 anos ou mais por governante. Cristaos e nordicos comuns so quando sao jogadores
+character_event = {
+	id = BLOODMOON.170
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+		independent = yes
+		OR = {
+			NOT = { has_character_flag = bm_life }
+			had_character_flag = { flag = bm_life years >= 4 }
+		}
+		OR = {
+			bm_ruler_trigger = yes
+			AND = {
+				NOT = { sm_creature_trigger = yes }
+				OR = {
+					c_targoviste = {
+						location = {
+							check_variable = { which = church_alarm value >= 1 }
+						}
+					}
+					c_targoviste = {
+						location = {
+							check_variable = { which = belmont_rank value >= 1 }
+						}
+					}
+				}
+				OR = {
+					has_landed_title = k_papal_state
+					ai = no
+				}
+				religion_group = christian
+			}
+			AND = {
+				NOT = {
+					OR = {
+						trait = vampire
+						trait = werewolf
+					}
+				}
+				c_targoviste = {
+					location = {
+						check_variable = { which = asgard_alarm value >= 1 }
+					}
+				}
+				OR = {
+					has_landed_title = e_asgard
+					ai = no
+				}
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					ai = no
+					NOT = {
+						OR = {
+							trait = vampire
+							trait = werewolf
+						}
+					}
+				}
+			}
+			random = {
+				chance = 40
+				set_character_flag = bm_life_go
+			}
+		}
+		else = {
+			random = {
+				chance = 12
+				set_character_flag = bm_life_go
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = bm_life_go
+			}
+			clr_character_flag = bm_life_go
+			clr_character_flag = bm_life
+			set_character_flag = bm_life
+			if = {
+				limit = {
+					trait = vampire
+				}
+				random_list = {
+					75 = {
+						random_list = {
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_171
+								}
+								character_event = { id = BLOODMOON.171 days = 20 random = 200 }
+							}
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_172
+								}
+								character_event = { id = BLOODMOON.172 days = 20 random = 200 }
+							}
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_173
+								}
+								character_event = { id = BLOODMOON.173 days = 20 random = 200 }
+							}
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_174
+								}
+								character_event = { id = BLOODMOON.174 days = 20 random = 200 }
+							}
+						}
+					}
+					25 = {
+						random_list = {
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_179
+								}
+								character_event = { id = BLOODMOON.179 days = 20 random = 200 }
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					trait = werewolf
+				}
+				random_list = {
+					75 = {
+						random_list = {
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_175
+								}
+								character_event = { id = BLOODMOON.175 days = 20 random = 200 }
+							}
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_176
+								}
+								character_event = { id = BLOODMOON.176 days = 20 random = 200 }
+							}
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_177
+								}
+								character_event = { id = BLOODMOON.177 days = 20 random = 200 }
+							}
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_178
+								}
+								character_event = { id = BLOODMOON.178 days = 20 random = 200 }
+							}
+						}
+					}
+					25 = {
+						random_list = {
+							10 = {
+								modifier = {
+									factor = 0.1
+									has_character_flag = bm_fl_179
+								}
+								character_event = { id = BLOODMOON.179 days = 20 random = 200 }
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_landed_title = k_papal_state
+				}
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_184
+						}
+						character_event = { id = BLOODMOON.184 days = 20 random = 200 }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_landed_title = e_asgard
+				}
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_185
+						}
+						character_event = { id = BLOODMOON.185 days = 20 random = 200 }
+					}
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_186
+						}
+						character_event = { id = BLOODMOON.186 days = 20 random = 200 }
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					religion_group = christian
+				}
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_180
+						}
+						character_event = { id = BLOODMOON.180 days = 20 random = 200 }
+					}
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_181
+						}
+						character_event = { id = BLOODMOON.181 days = 20 random = 200 }
+					}
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_182
+						}
+						character_event = { id = BLOODMOON.182 days = 20 random = 200 }
+					}
+				}
+			}
+			else = {
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0.1
+							has_character_flag = bm_fl_183
+						}
+						character_event = { id = BLOODMOON.183 days = 20 random = 200 }
+					}
+				}
+			}
+		}
+	}
+}

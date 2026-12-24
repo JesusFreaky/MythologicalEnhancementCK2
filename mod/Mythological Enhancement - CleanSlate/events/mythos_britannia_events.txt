@@ -413,10 +413,14 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_BRITANNIA_21
-		scaled_wealth = -0.75
+		trigger = { scaled_wealth >= 4 }
+		scaled_wealth = -4
+		prestige = -200
 		set_character_flag = saxon_coalition_weak
+		set_character_flag = saxon_coalition_ready
 		hidden_effect = {
 			character_event = { id = BRITANNIA.27 days = 420 random = 120 }
+			character_event = { id = BRITANNIA.39 days = 600 random = 90 }
 			character_event = { id = BRITANNIA.28 days = 870 random = 300 }
 		}
 		custom_tooltip = { text = britannia_war_later_tt }
@@ -425,12 +429,14 @@ character_event = {
 	option = {
 		name = EVTOPTC_BRITANNIA_21
 		trigger = {
+			scaled_wealth >= 1.5
 			any_courtier = {
 				has_character_flag = is_merlin
 				prisoner = no
 			}
 		}
-		prestige = -50
+		scaled_wealth = -1.5
+		prestige = -300
 		hidden_effect = {
 			random = {
 				chance = 60
@@ -488,6 +494,36 @@ character_event = {
 					NOT = { war_with = ROOT }
 				}
 			}
+			# Paz entre os aliados antes da guerra: quem ja luta ao lado do lider noutra guerra nao consegue entrar
+			any_independent_ruler = {
+				limit = {
+					capital_scope = { region = custom_england }
+					NOT = { character = ROOT }
+				}
+				any_war = {
+					limit = {
+						attacker = {
+							ai = yes
+							capital_scope = { region = custom_england }
+							NOT = { character = ROOT }
+						}
+						defender = {
+							capital_scope = { region = custom_england }
+							NOT = { character = ROOT }
+						}
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:saxon_coalition_leader = {
+				any_war = {
+					limit = {
+						attacker = { character = event_target:saxon_coalition_leader }
+						NOT = { defender = { character = ROOT } }
+					}
+					end_war = whitepeace
+				}
+			}
 			event_target:saxon_coalition_leader = {
 				set_character_flag = saxon_coalition_leader
 				capital_scope = { save_event_target_as = saxon_muster }
@@ -529,10 +565,193 @@ character_event = {
 				}
 			}
 			set_global_flag = saxon_coalition_done
+			if = {
+				limit = { has_character_flag = saxon_coalition_ready }
+				event_target:saxon_coalition_leader = { character_event = { id = BRITANNIA.38 } }
+			}
 			character_event = { id = BRITANNIA.24 }
+			character_event = { id = BRITANNIA.90 days = 2 }
+			character_event = { id = BRITANNIA.90 days = 45 }
+			character_event = { id = BRITANNIA.90 days = 120 }
 		}
 		else = {
 			clr_character_flag = saxon_coalition_pending
+		}
+	}
+}
+
+# Coalizao Saxa adiada com ouro: os reis usam os anos para se preparar. ROOT = lider, FROM = alvo
+character_event = {
+	id = BRITANNIA.38
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 46
+			attributes = {
+				diplomacy = 6
+				martial = 16
+				stewardship = 6
+				intrigue = 7
+				learning = 6
+			}
+			health = 6
+			trait = brilliant_strategist
+			trait = strong_1
+			trait = brave
+			trait = inspiring_leader
+			trait = heavy_infantry_leader
+		}
+		new_character = {
+			give_minor_title = title_commander
+			set_character_flag = saxon_captain
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 54
+			attributes = {
+				diplomacy = 6
+				martial = 15
+				stewardship = 6
+				intrigue = 7
+				learning = 6
+			}
+			health = 6
+			trait = brilliant_strategist
+			trait = patient
+			trait = diligent
+			trait = organizer
+			trait = defensive_leader
+		}
+		new_character = {
+			give_minor_title = title_commander
+			set_character_flag = saxon_captain
+		}
+		if = {
+			limit = {
+				FROM = {
+					NOT = { has_character_flag = saxon_coalition_bribed }
+				}
+			}
+			create_character = {
+				random_traits = no
+				dynasty = random
+				religion = ROOT
+				culture = ROOT
+				female = no
+				age = 35
+				attributes = {
+					diplomacy = 6
+					martial = 17
+					stewardship = 6
+					intrigue = 7
+					learning = 6
+				}
+				health = 6
+				trait = brilliant_strategist
+				trait = genius_1
+				trait = wroth
+				trait = trickster
+				trait = flanker
+			}
+			new_character = {
+				give_minor_title = title_commander
+				set_character_flag = saxon_captain
+			}
+		}
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				is_landed = yes
+				capital_scope = { region = custom_england }
+				NOT = { character = FROM }
+				NOT = { is_allied_with = FROM }
+				NOT = {
+					suzerain = { character = FROM }
+				}
+			}
+			add_character_modifier = { name = saxon_drilled years = 4 }
+		}
+	}
+}
+
+character_event = {
+	id = BRITANNIA.39
+	title = EVTNAME_BRITANNIA_39
+	desc = EVTDESC_BRITANNIA_39
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = saxon_coalition_pending
+		has_character_flag = saxon_coalition_ready
+		has_landed_title = k_wales
+		independent = yes
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			independent = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_BRITANNIA_39
+		custom_tooltip = { text = saxon_captains_all_tt }
+		prestige = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_BRITANNIA_39
+		trigger = {
+			scaled_wealth >= 2
+		}
+		scaled_wealth = -2
+		set_character_flag = saxon_coalition_bribed
+		custom_tooltip = { text = saxon_captains_bribed_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Os reis ingleses da coalizao entram na guerra
+character_event = {
+	id = BRITANNIA.90
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:saxon_coalition_leader = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				is_landed = yes
+				prisoner = no
+				capital_scope = { region = custom_england }
+				NOT = { character = ROOT }
+				NOT = { character = event_target:saxon_coalition_leader }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:saxon_coalition_leader }
+				NOT = { is_allied_with = ROOT }
+				NOT = { suzerain = { character = ROOT } }
+			}
+			join_attacker_wars = event_target:saxon_coalition_leader
 		}
 	}
 }

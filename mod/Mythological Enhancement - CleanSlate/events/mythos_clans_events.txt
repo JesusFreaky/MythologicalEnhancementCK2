@@ -211,8 +211,8 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_CLANS_11
-		trigger = { scaled_wealth >= 0.75 }
-		scaled_wealth = -0.75
+		trigger = { scaled_wealth >= 2 }
+		scaled_wealth = -2
 		custom_tooltip = { text = clans_hoard_tt }
 		hidden_effect = { character_event = { id = CLANS.13 } }
 		ai_chance = {
@@ -949,7 +949,8 @@ character_event = {
 
 	option = {
 		name = EVTOPTC_CLANS_42
-		scaled_wealth = -1
+		trigger = { scaled_wealth >= 4 }
+		scaled_wealth = -4
 		custom_tooltip = { text = clans_buy_off_tt }
 		hidden_effect = {
 			random_list = {
@@ -1228,6 +1229,7 @@ character_event = {
 	}
 
 	immediate = {
+		character_event = { id = IBREL.52 days = 8 }
 		set_character_flag = ronce_over
 		any_war = {
 			limit = {
@@ -1284,6 +1286,7 @@ character_event = {
 	}
 
 	immediate = {
+		character_event = { id = IBREL.52 days = 8 }
 		set_character_flag = ronce_over
 		any_war = {
 			limit = {

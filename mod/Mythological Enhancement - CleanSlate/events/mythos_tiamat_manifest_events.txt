@@ -1,0 +1,1033 @@
+namespace = MTIAMAT
+# Mythological Enhancement: Tiamat manifestada (nome, traco, loucura, fome, fogo e conquista)
+# No avatar: tiamat_madness (0 a 6) e tiamat_broods (ninhadas extras, ate 4)
+
+character_event = {
+	id = MTIAMAT.1
+	title = EVTNAME_MTIAMAT_1
+	desc = EVTDESC_MTIAMAT_1
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		NOT = { trait = tiamat }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_1
+		add_trait = tiamat
+		set_name = "Tiamat"
+		custom_tooltip = { text = tiamat_name_tt }
+		hidden_effect = {
+			set_variable = { which = tiamat_madness value = 0 }
+			set_variable = { which = tiamat_broods value = 0 }
+			any_player = {
+				limit = {
+					NOT = { character = ROOT }
+				}
+				character_event = { id = MTIAMAT.2 days = 3 }
+			}
+			character_event = { id = MTIAMAT.9 days = 60 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.2
+	title = EVTNAME_MTIAMAT_2
+	desc = EVTDESC_MTIAMAT_2
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_MTIAMAT_2
+		custom_tooltip = { text = tiamat_heard_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.5
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		is_adult = yes
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	immediate = {
+		if = {
+			limit = {
+				NOT = { trait = tiamat }
+			}
+			character_event = { id = MTIAMAT.1 days = 1 }
+		}
+		else = {
+			random = {
+				chance = 60
+				character_event = { id = MTIAMAT.9 days = 30 }
+			}
+			random_list = {
+				22 = {
+					character_event = { id = MTIAMAT.19 days = 120 }
+				}
+				16 = {
+					character_event = { id = MTIAMAT.23 days = 120 }
+				}
+				12 = {
+					character_event = { id = MTIAMAT.21 days = 120 }
+				}
+				12 = {
+					character_event = { id = MTIAMAT.25 days = 120 }
+				}
+				12 = {
+					character_event = { id = MTIAMAT.26 days = 120 }
+				}
+				12 = {
+					character_event = { id = MTIAMAT.27 days = 120 }
+				}
+				14 = {
+					character_event = { id = MTIAMAT.28 days = 120 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 5 }
+				}
+				character_event = { id = MTIAMAT.30 days = 240 }
+			}
+			if = {
+				limit = {
+					ai = yes
+					war = no
+				}
+				random = {
+					chance = 60
+					character_event = { id = MTIAMAT.40 days = 200 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.9
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		trait = tiamat
+	}
+	immediate = {
+		random = {
+			chance = 30
+			random_realm_province = {
+				limit = {
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
+						NOT = { character = ROOT }
+					}
+				}
+				save_event_target_as = tiamat_pyre_target
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:tiamat_pyre_target = { always = yes }
+				}
+			}
+			random_province = {
+				limit = {
+					OR = {
+						region = world_europe_west_iberia
+						region = world_europe_west_gaul
+						region = world_africa_north_west
+					}
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
+						top_liege = {
+							NOT = { character = ROOT }
+							NOT = { is_allied_with = ROOT }
+							NOT = {
+								suzerain = { character = ROOT }
+							}
+							war_with = ROOT
+						}
+					}
+				}
+				save_event_target_as = tiamat_pyre_target
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:tiamat_pyre_target = { always = yes }
+				}
+			}
+			random_province = {
+				limit = {
+					region = world_europe_west_iberia
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
+						top_liege = {
+							NOT = { character = ROOT }
+							NOT = { is_allied_with = ROOT }
+							NOT = {
+								suzerain = { character = ROOT }
+							}
+						}
+					}
+				}
+				save_event_target_as = tiamat_pyre_target
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:tiamat_pyre_target = { always = yes }
+				}
+			}
+			random_realm_province = {
+				limit = {
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
+						NOT = { character = ROOT }
+					}
+				}
+				save_event_target_as = tiamat_pyre_target
+			}
+		}
+		if = {
+			limit = {
+				event_target:tiamat_pyre_target = { always = yes }
+			}
+			long_character_event = { id = MTIAMAT.10 }
+		}
+	}
+}
+
+long_character_event = {
+	id = MTIAMAT.10
+	title = EVTNAME_MTIAMAT_10
+	desc = EVTDESC_MTIAMAT_10
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_long_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_10
+		custom_tooltip = { text = EVTOPTA_MTIAMAT_10_TT }
+		event_target:tiamat_pyre_target = {
+			add_province_modifier = { name = tiamat_pyre years = 15 }
+			remove_province_modifier = wyrm_scorched
+			destroy_random_building = THIS
+			destroy_random_building = THIS
+			destroy_random_building = THIS
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		prestige = 300
+		hidden_effect = {
+			event_target:tiamat_pyre_target = {
+				owner = {
+					character_event = { id = MTIAMAT.12 days = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_10
+		custom_tooltip = { text = EVTOPTB_MTIAMAT_10_TT }
+		event_target:tiamat_pyre_target = {
+			add_province_modifier = { name = tiamat_pyre years = 6 }
+			remove_province_modifier = wyrm_scorched
+		}
+		prestige = 100
+		hidden_effect = {
+			event_target:tiamat_pyre_target = {
+				owner = {
+					character_event = { id = MTIAMAT.12 days = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_MTIAMAT_10
+		custom_tooltip = { text = EVTOPTC_MTIAMAT_10_TT }
+		remove_character_modifier = tiamat_fed
+		add_character_modifier = { name = tiamat_starving years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 1 }
+				}
+				change_variable = { which = tiamat_madness value = -1 }
+			}
+		}
+		health = -0.5
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.12
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				ai = yes
+			}
+			opinion = { name = tiamat_ashes who = FROM years = 30 }
+		}
+		else = {
+			character_event = { id = MTIAMAT.11 }
+		}
+		if = {
+			limit = {
+				independent = no
+				top_liege = {
+					NOT = { character = FROM }
+				}
+			}
+			top_liege = {
+				if = {
+					limit = {
+						ai = yes
+					}
+					opinion = { name = tiamat_ashes who = FROM years = 30 }
+				}
+				else = {
+					character_event = { id = MTIAMAT.11 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.11
+	title = EVTNAME_MTIAMAT_11
+	desc = EVTDESC_MTIAMAT_11
+	picture = GFX_evt_burning_castle_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_MTIAMAT_11
+		prestige = 50
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_11
+		trigger = {
+			wealth >= 100
+		}
+		wealth = -100
+		piety = 100
+		event_target:tiamat_pyre_target = {
+			add_province_modifier = { name = tiamat_mercy years = 6 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.19
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				any_close_relative = {
+					ai = yes
+					is_ruler = no
+					is_adult = yes
+					prisoner = no
+					NOT = { is_close_relative = ROOT }
+				}
+			}
+			save_event_target_as = tiamat_bereaved
+			random_close_relative = {
+				limit = {
+					ai = yes
+					is_ruler = no
+					is_adult = yes
+					prisoner = no
+					NOT = { is_close_relative = ROOT }
+				}
+				save_event_target_as = tiamat_meal
+			}
+		}
+		if = {
+			limit = {
+				event_target:tiamat_meal = { always = yes }
+			}
+			character_event = { id = MTIAMAT.20 }
+		}
+		else = {
+			character_event = { id = MTIAMAT.23 }
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.20
+	title = EVTNAME_MTIAMAT_20
+	desc = EVTDESC_MTIAMAT_20
+	picture = GFX_evt_fancy_feast
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		event_target:tiamat_meal = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_20
+		custom_tooltip = { text = EVTOPTA_MTIAMAT_20_TT }
+		event_target:tiamat_meal = {
+			death = {
+				death_reason = death_dragon
+				killer = ROOT
+			}
+		}
+		event_target:tiamat_bereaved = {
+			opinion = { name = tiamat_ate_my_kin who = ROOT years = 30 }
+		}
+		remove_character_modifier = tiamat_starving
+		add_character_modifier = { name = tiamat_fed years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		hidden_effect = {
+			any_vassal = {
+				limit = {
+					NOT = { character = event_target:tiamat_bereaved }
+				}
+				opinion = { name = tiamat_table who = ROOT years = 5 }
+			}
+			event_target:tiamat_bereaved = {
+				if = {
+					limit = {
+						ai = no
+					}
+					character_event = { id = MTIAMAT.22 days = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_20
+		custom_tooltip = { text = EVTOPTB_MTIAMAT_20_TT }
+		remove_character_modifier = tiamat_fed
+		add_character_modifier = { name = tiamat_starving years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 1 }
+				}
+				change_variable = { which = tiamat_madness value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.22
+	title = EVTNAME_MTIAMAT_22
+	desc = EVTDESC_MTIAMAT_22
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_MTIAMAT_22
+		prestige = -100
+		add_character_modifier = { name = tiamat_swallowed_grief years = 5 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_22
+		prestige = 100
+		add_character_modifier = { name = tiamat_vengeance years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.23
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	immediate = {
+		random_courtier = {
+			limit = {
+				ai = yes
+				is_adult = yes
+				is_ruler = no
+				NOT = { is_close_relative = ROOT }
+				NOT = { is_married = ROOT }
+			}
+			save_event_target_as = tiamat_meal
+		}
+		if = {
+			limit = {
+				event_target:tiamat_meal = { always = yes }
+			}
+			character_event = { id = MTIAMAT.24 }
+		}
+		else = {
+			character_event = { id = MTIAMAT.27 }
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.24
+	title = EVTNAME_MTIAMAT_24
+	desc = EVTDESC_MTIAMAT_24
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		event_target:tiamat_meal = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_24
+		event_target:tiamat_meal = {
+			death = {
+				death_reason = death_dragon
+				killer = ROOT
+			}
+		}
+		remove_character_modifier = tiamat_starving
+		add_character_modifier = { name = tiamat_fed years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_24
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		remove_character_modifier = tiamat_starving
+		add_character_modifier = { name = tiamat_fed years = 1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_MTIAMAT_24
+		remove_character_modifier = tiamat_fed
+		add_character_modifier = { name = tiamat_starving years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 1 }
+				}
+				change_variable = { which = tiamat_madness value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.21
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	immediate = {
+		random_close_relative = {
+			limit = {
+				ai = yes
+				is_ruler = no
+				is_adult = yes
+				is_alive = yes
+			}
+			save_event_target_as = tiamat_kin
+		}
+		if = {
+			limit = {
+				event_target:tiamat_kin = { always = yes }
+			}
+			character_event = { id = MTIAMAT.29 }
+		}
+		else = {
+			character_event = { id = MTIAMAT.28 }
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.29
+	title = EVTNAME_MTIAMAT_29
+	desc = EVTDESC_MTIAMAT_29
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		event_target:tiamat_kin = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_29
+		custom_tooltip = { text = EVTOPTA_MTIAMAT_29_TT }
+		event_target:tiamat_kin = {
+			death = {
+				death_reason = death_dragon
+				killer = ROOT
+			}
+		}
+		remove_character_modifier = tiamat_starving
+		add_character_modifier = { name = tiamat_fed years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		hidden_effect = {
+			any_close_relative = {
+				limit = {
+					NOT = { character = ROOT }
+				}
+				opinion = { name = tiamat_ate_my_kin who = ROOT years = 30 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_29
+		custom_tooltip = { text = EVTOPTB_MTIAMAT_29_TT }
+		remove_character_modifier = tiamat_fed
+		add_character_modifier = { name = tiamat_starving years = 2 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 1 }
+				}
+				change_variable = { which = tiamat_madness value = -1 }
+			}
+		}
+		event_target:tiamat_kin = {
+			opinion = { name = tiamat_spared_me who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 55
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.25
+	title = EVTNAME_MTIAMAT_25
+	desc = EVTDESC_MTIAMAT_25
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_25
+		add_character_modifier = { name = tiamat_head_red years = 3 }
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_25
+		add_character_modifier = { name = tiamat_head_white years = 3 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_MTIAMAT_25
+		add_character_modifier = { name = tiamat_head_green years = 3 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTD_MTIAMAT_25
+		random_list = {
+			40 = {
+				add_character_modifier = { name = tiamat_silence years = 2 }
+				hidden_effect = {
+					if = {
+						limit = {
+							check_variable = { which = tiamat_madness value >= 1 }
+						}
+						change_variable = { which = tiamat_madness value = -1 }
+					}
+				}
+			}
+			60 = {
+				add_character_modifier = { name = tiamat_raving years = 2 }
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = {
+								check_variable = { which = tiamat_madness value >= 6 }
+							}
+						}
+						change_variable = { which = tiamat_madness value = 1 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.26
+	title = EVTNAME_MTIAMAT_26
+	desc = EVTDESC_MTIAMAT_26
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		any_demesne_province = {
+			NOT = { has_province_modifier = tiamat_pyre }
+		}
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_26
+		random_demesne_province = {
+			add_province_modifier = { name = tiamat_pyre years = 4 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_26
+		trigger = {
+			wealth >= 200
+		}
+		wealth = -200
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 1 }
+				}
+				change_variable = { which = tiamat_madness value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.27
+	title = EVTNAME_MTIAMAT_27
+	desc = EVTDESC_MTIAMAT_27
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_27
+		add_character_modifier = { name = tiamat_hollow_court years = 4 }
+		prestige = 200
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_27
+		add_character_modifier = { name = tiamat_chained_court years = 4 }
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.28
+	title = EVTNAME_MTIAMAT_28
+	desc = EVTDESC_MTIAMAT_28
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_28
+		piety = -200
+		add_character_modifier = { name = tiamat_fed years = 1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = { which = tiamat_madness value >= 6 }
+					}
+				}
+				change_variable = { which = tiamat_madness value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_MTIAMAT_28
+		add_character_modifier = { name = tiamat_silence years = 3 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = tiamat_madness value >= 1 }
+				}
+				change_variable = { which = tiamat_madness value = -1 }
+			}
+		}
+		health = -0.5
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.30
+	title = EVTNAME_MTIAMAT_30
+	desc = EVTDESC_MTIAMAT_30
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+	}
+	option = {
+		name = EVTOPTA_MTIAMAT_30
+		custom_tooltip = { text = EVTOPTA_MTIAMAT_30_TT }
+		add_character_modifier = { name = tiamat_raving years = 3 }
+		hidden_effect = {
+			set_variable = { which = tiamat_madness value = 3 }
+			character_event = { id = MTIAMAT.9 days = 10 }
+			character_event = { id = MTIAMAT.19 days = 40 }
+			character_event = { id = MTIAMAT.31 days = 5 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.31
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		NOT = {
+			check_variable = { which = tiamat_broods value >= 4 }
+		}
+	}
+	immediate = {
+		change_variable = { which = tiamat_broods value = 1 }
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				dragon_cavalry = { 60 60 }
+				heavy_infantry = { 1500 1500 }
+				knights = { 300 300 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			cannot_inherit = yes
+			earmark = tiamat_brood
+		}
+	}
+}
+
+character_event = {
+	id = MTIAMAT.40
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		NOT = { has_character_flag = tiamat_wounded }
+		is_adult = yes
+		independent = yes
+		ai = yes
+		war = no
+		trait = tiamat
+	}
+	immediate = {
+		random_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				NOT = { has_truce = ROOT }
+				NOT = { reverse_has_truce = ROOT }
+				prisoner = no
+				capital_scope = { region = world_europe_west_iberia }
+			}
+			capital_scope = {
+				kingdom = { save_event_target_as = tiamat_crown }
+			}
+			ROOT = {
+				war = {
+					target = PREV
+					casus_belli = tiamat_conquest
+					thirdparty_title = event_target:tiamat_crown
+				}
+			}
+		}
+	}
+}

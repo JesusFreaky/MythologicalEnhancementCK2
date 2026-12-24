@@ -1,0 +1,80 @@
+# Mythological Enhancement: Sangue e Lua. A balanca fica na provincia de Targoviste: positivo e Noite (vampiros), negativo e Lua (lycans)
+bm_ruler_trigger = {
+	OR = {
+		trait = vampire
+		trait = werewolf
+	}
+	independent = yes
+	is_playable = yes
+	is_adult = yes
+	prisoner = no
+}
+
+bm_night_high_trigger = {
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value >= 60 }
+		}
+	}
+}
+
+bm_night_mid_trigger = {
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value >= 25 }
+		}
+	}
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value < 60 }
+		}
+	}
+}
+
+bm_even_trigger = {
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value >= -24 }
+		}
+	}
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value < 25 }
+		}
+	}
+}
+
+bm_moon_mid_trigger = {
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value >= -59 }
+		}
+	}
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value < -24 }
+		}
+	}
+}
+
+bm_moon_high_trigger = {
+	c_targoviste = {
+		location = {
+			check_variable = { which = night_moon value < -59 }
+		}
+	}
+}
+
+# O lado de ROOT esta acuado
+bm_cornered_trigger = {
+	OR = {
+		AND = {
+			trait = vampire
+			bm_moon_high_trigger = yes
+		}
+		AND = {
+			trait = werewolf
+			bm_night_high_trigger = yes
+		}
+	}
+}

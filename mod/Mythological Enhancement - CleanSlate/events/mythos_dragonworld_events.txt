@@ -188,6 +188,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WDRAG_12
+		custom_tooltip = { text = EVTOPTB_WDRAG_12_TT }
 		scaled_wealth = -0.25
 		add_character_modifier = { name = wdrag_careful years = 2 }
 		hidden_effect = { character_event = { id = WDRAG.14 days = 40 } }
@@ -198,10 +199,10 @@ character_event = {
 
 	option = {
 		name = EVTOPTC_WDRAG_12
-		trigger = { scaled_wealth >= 0.75 }
-		scaled_wealth = -0.75
+		trigger = { scaled_wealth >= 2 }
+		scaled_wealth = -2
 		custom_tooltip = { text = wdrag_hunt_pay_tt }
-		prestige = -50
+		prestige = -100
 		ai_chance = {
 			factor = 20
 		}
@@ -257,6 +258,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WDRAG_15
+		custom_tooltip = { text = EVTOPTA_WDRAG_15_TT }
 		prestige = 600
 		add_character_modifier = { name = wdrag_ribbons years = 10 }
 		hidden_effect = {
@@ -510,6 +512,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WDRAG_21
+		custom_tooltip = { text = EVTOPTB_WDRAG_21_TT }
 		scaled_wealth = -0.75
 		prestige = -100
 		hidden_effect = {
@@ -531,15 +534,15 @@ character_event = {
 		random_list = {
 			40 = {
 				modifier = {
-					factor = 1.5
+					factor = 0.2
 					event_target:wdrag_fafnir = {
-						NOT = { combat_rating_diff = { who = ROOT value >= 100 } }
+						combat_rating_diff = { who = ROOT value >= 100 }
 					}
 				}
 				modifier = {
-					factor = 1.5
+					factor = 0.4
 					event_target:wdrag_fafnir = {
-						NOT = { combat_rating_diff = { who = ROOT value >= 50 } }
+						combat_rating_diff = { who = ROOT value >= 50 }
 					}
 				}
 				modifier = {
@@ -570,9 +573,6 @@ character_event = {
 		event_target:wdrag_fafnir = {
 			if = {
 				limit = { is_alive = yes }
-				add_trait = wounded
-				scaled_wealth = -1
-				prestige = -500
 				character_event = { id = WDRAG.26 days = 3 }
 			}
 		}
@@ -600,6 +600,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WDRAG_24
+		custom_tooltip = { text = EVTOPTA_WDRAG_24_TT }
 		prestige = -300
 		random_list = {
 			65 = { add_trait = wounded }
@@ -644,7 +645,9 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WDRAG_26
-		prestige = -50
+		add_trait = wounded
+		scaled_wealth = -1
+		prestige = -500
 		ai_chance = {
 			factor = 100
 		}
@@ -741,7 +744,8 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WDRAG_31
-		scaled_wealth = -0.5
+		trigger = { scaled_wealth >= 2 }
+		scaled_wealth = -2
 		add_character_modifier = { name = wdrag_valley years = 10 }
 		custom_tooltip = { text = wdrag_cova_peace_tt }
 		hidden_effect = {
@@ -932,6 +936,7 @@ character_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		character_event = { id = IBREL.53 days = 8 }
 		any_independent_ruler = {
 			limit = {
 				NOT = { character = ROOT }
@@ -1001,6 +1006,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WDRAG_35
+		custom_tooltip = { text = EVTOPTA_WDRAG_35_TT }
 		scaled_wealth = -0.25
 		piety = 200
 		hidden_effect = {
@@ -1049,6 +1055,10 @@ character_event = {
 	border = GFX_event_normal_frame_war
 
 	is_triggered_only = yes
+
+	immediate = {
+		character_event = { id = IBREL.53 days = 8 }
+	}
 
 	option = {
 		name = EVTOPTA_WDRAG_37
@@ -1735,6 +1745,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WDRAG_61
+		custom_tooltip = { text = EVTOPTA_WDRAG_61_TT }
 		transfer_scaled_wealth = {
 			to = FROM
 			value = 1.0
@@ -1752,6 +1763,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WDRAG_61
+		custom_tooltip = { text = EVTOPTB_WDRAG_61_TT }
 		prestige = 50
 		hidden_effect = {
 			FROM = { character_event = { id = WDRAG.63 days = 5 } }

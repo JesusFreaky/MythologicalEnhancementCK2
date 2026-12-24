@@ -1,0 +1,24 @@
+# Quem pode jurar matar o Vlad
+bm_hunter_trigger = {
+	independent = yes
+	is_landed = yes
+	NOT = { character = 268286 }
+	OR = {
+		has_landed_title = k_papal_state
+		AND = {
+			higher_tier_than = COUNT
+			OR = {
+				trait = werewolf
+				OR = {
+					character = 268441
+					character = 268442
+					character = 268443
+				}
+				AND = {
+					religion_group = christian
+					NOT = { sm_creature_trigger = yes }
+				}
+			}
+		}
+	}
+}

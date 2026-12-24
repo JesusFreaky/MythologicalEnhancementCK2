@@ -2,6 +2,136 @@
 
 ## Em develop
 
+## Sangue e Lua, Tiamat e escolhas explicadas (24/12/2026)
+
+### Tudo explicado para o jogador
+
+- Britannia, Ibéria, Tiamat e Leste: as escolhas que escondiam o resultado agora dizem o que acontece, a chance, quanto dura e o que pode dar errado.
+- Duelos, roubos, espiões e subornos mostram a porcentagem e quais atributos ajudam.
+- Fome e loucura da Tiamat, corrente do Fenrir, Noite Sem Fim, dúvida na corte do Vlad e alarme de Roma e Asgard mostram quanto sobem ou descem e o que cada medidor causa.
+- Decisões das três regiões, e as da Ordem de Saint Michael, explicam custo, prazo, chance e recompensa.
+- Traços de vampiro, lobisomem e Rei da Noite Sem Fim reescritos. O de vampiro ainda dizia que toda fome fortalece, e a partir do nível 3 ela enfraquece.
+- Nova página no livro da guerra antiga sobre fome, lua cheia, linhagem e os que você transformou.
+- Caçadas e reuniões de família dos focos também explicam as escolhas.
+
+### Vida de vampiro e de lobo
+
+- Linhagem do lobo: cada alfa que governa por 10 anos passa a força para o próximo lobo da família, até cinco gerações. Vilkas começa com duas. O filho de lobo tem chance bem maior de virar lobo ao crescer.
+- Lua cheia: acorrentar a fera, correr para longe, soltar ou levar para o acampamento inimigo. Soltar dá força, mas pode custar um cortesão, uma aldeia ou o segredo.
+- Fome do vampiro: a partir do nível 3 ela enfraquece em vez de fortalecer. Matar demais traz caçadores.
+- Quem você transforma pode ser leal, brigar pela sua atenção ou tentar te matar.
+- Vlad ganha um traço só dele quando a Noite Sem Fim começa: apaga o sol sobre condados por anos, cobra sangue das cortes dos vassalos e perde a cabeça pela Lisa.
+- Castelos do Vlad com cidadela, catacumbas e rede de espiões, e covis do Vilkas em Marienburg e Sambia, que não tinham nenhuma construção.
+- Eventos antigos de vampiro e lobo: 178 ganharam título, dezenas de erros de texto foram corrigidos e os textos mais fracos foram reescritos.
+- Correção: expandir a influência na capital com sucesso mostrava o texto de fracasso e nunca chegava ao nível máximo.
+
+### Tiamat manifestada
+- **Nome e traço próprios**: quem vira o avatar passa a se chamar Tiamat e recebe o traço Tiamat, com ícone próprio, fora do Ruler Designer. O mundo inteiro a odeia; os vassalos obedecem por medo.
+- **O Grande Fogo**: Tiamat escolhe um condado inimigo e o reduz a cinzas por 15 anos, com perda de construções. O dono é avisado e pode socorrer os sobreviventes. Em cerca de 30% das vezes, o fogo cai dentro do próprio reino dela, sobre as terras de um vassalo, e também quando não sobra inimigo na Ibéria. Nas outras vezes, em guerra, ela mira primeiro as terras do inimigo.
+- **Fome**: ela devora parentes na corte dos vassalos, cortesãos e a própria família. Comer dá força e aumenta a loucura; recusar enfraquece o corpo.
+- **Loucura**: vozes das cinco cabeças, noites sem memória, corte vazia. No limite, ela perde o controle, queima, come e recebe uma nova ninhada.
+- **Avanço sobre a Ibéria**: novo casus belli que toma um reino inteiro por guerra. A IA o usa por conta própria.
+- Nada disso acontece enquanto o avatar está ferido ou preso.
+
+### Correções do teste
+- **Force Vassalization**: vencer a guerra cobrava o prestígio e não entregava o vassalo. Agora o derrotado vira vassalo de quem venceu.
+- **Revisão de todos os 133 casus belli**, com mais cinco correções:
+  - Conquista pagã de condado: agora leva também os castelos, cidades e templos do condado que eram do derrotado.
+  - Usurpação por decadência (muçulmanos): quem vencia tentava prender a si mesmo. Agora prende o derrotado.
+  - Ascensão do califado xiita: o derrotado que virar vassalo agora é preso, como a regra previa.
+  - Facções de gavelkind e ultimogeniture: o líder que perde a revolta agora perde 200 de prestígio, como nas outras facções.
+  - Force Vassalization: o direito ganho por hostilidade agora é gasto ao declarar a guerra.
+- **Conselho das Asas**: adiar a guerra com ouro agora também dá tempo ao Conselho. Ele chega com metade das tropas extras, mas com três grandes generais, e todos os membros lutam com exércitos treinados. No meio do caminho dá para pagar para um dos generais ir embora.
+- **Coalizão Saxã**: a mesma regra vale para quem adia a coalizão com ouro, com três generais ingleses, exércitos treinados e a chance de pagar para um deles sair.
+- **Compra de vassalos na Ibéria**: a decisão Buy a Wavering Dragon não transfere mais o vassalo. Se der certo, ele passa a odiar o próprio rei por 10 anos e o comprador ganha um claim no título, que precisa ser tomado em guerra. O dono recebe um aviso cerca de 40 dias antes do resultado e pode pagar mais, apelar para a lealdade ou arriscar. A IA tenta isso com menos frequência.
+- **Ambições**: a recompensa agora aparece na descrição das ambições novas e na dica de conclusão de todas as ambições com prêmio. Os prêmios não mudaram.
+
+### Sangue e Lua, etapa 4: a Longa Noite
+- **A Longa Noite**: a guerra final entre vampiros e lobos, inevitável. Há dois avisos antes, os líderes de cada lado recebem um exército e todos da mesma raça são chamados. O vencedor reina por 30 anos e escolhe entre tributo, destruição ou, com Selene, a paz. Depois o relógio recomeça.
+- **Selene**, a criança híbrida: nasce de um lobo e uma vampira na Polônia. Os dois lados tentam comprá-la ou levá-la. Adulta, ela pode proteger quem a criou, ajudar um lado ou acabar com a guerra.
+- **Polônia no meio**: vender prata aos dois lados, abrir a porta a um deles ou entrar na **Silver League**, em que os membros são chamados quando um monstro marcha contra um deles. Quatro eventos próprios.
+- **Cinco relíquias disputadas**: The First Collar, The Sky Iron, The Cup of Styria, The Vampire Killer e The Crown of Popiel. Nova decisão para tomá-las com ladrões ou em duelo.
+- Duas páginas novas na crônica Blood and Moon.
+
+### A queda do Vlad
+- Nova decisão **Swear to Kill Vlad** para reis lobos, governantes cristãos, o Papa e a família da Pomerânia. São cinco passos, cerca de um por ano: descobrir como ele morre, conseguir a arma, levantar o povo dele, achar uma porta e entrar.
+- Cada escolha certa prepara a caçada. Com 6 ou mais de preparação o Vlad morre com certeza; com menos, é uma aposta. Ele pode perceber e se defender.
+- Alucard pode abrir o caminho, Carmilla vende um portão, e dá para financiar rebeliões nas terras do Vlad.
+- O Papa e os reis podem pagar **duques do maior rei cristão** para marchar contra o Vlad sem envolver o rei. O Silver Bull ganhou essa opção também.
+- Alucard ficou muito mais forte em duelo.
+- Pomerânia: governantes com traços novos, uma família fixa de vampiros pacíficos (Estera, Edmund, Alina, Emeryk e Rozalia) e três eventos próprios.
+
+### Sangue e Lua, etapa 3: Vlad e a Noite Sem Fim
+- Depois da fogueira, a **Noite Sem Fim** cresce todo ano, em quatro etapas: a biblioteca apagada, o sol atrasado, a Crown of Night e o reinado sem sol. Misericórdia atrasa, crueldade acelera, mas ela é inevitável enquanto o Vlad governar.
+- O mundo sente: jogadores da Europa e vizinhos do Vlad perdem colheitas, acendem fogueiras ou mandam prata aos Belmont.
+- **A corte conspira**: Carmilla e os outros vampiros escolhem entre lealdade, sussurros ou vender segredos. Se a confiança cai demais, vem o golpe no jantar. O Vlad pode lutar, se antecipar ou conversar.
+- A família de vampiros da Pomerânia vive em paz com os humanos e tende a entregar os segredos do Vlad para os caçadores.
+- **Alucard**, o filho meio humano do Vlad: pode ser ouvido ou expulso. Expulso, foge para uma corte cristã, de preferência a de um jogador. O confronto final acontece no quarto de infância dele. Se o Vlad cai, o sol volta.
+- Quatro eventos soltos só do Vlad, e uma página nova na crônica Blood and Moon.
+
+### Sangue e Lua, etapa 2: as alcateias e a corrente do Fenrir
+- **Challenge for the Pack**: clique com o botão direito em um governante lycan para disputar a alcateia dele no duelo, na conversa ou com ouro. O vencedor escolhe juramento, tributo ou pagamento. Uma vez a cada 3 anos.
+- Quem ganha três alcateias primeiro vira **King of Wolves**. O rei pode ser desafiado e perde o título com a luta. A IA também disputa, com mais vontade no Vilkas e nos lordes de Vladimir.
+- **Fenrir**, força da natureza, fala com o Vilkas em quatro sonhos. O Vilkas pode querer soltar, usar a força dele ou manter a corrente presa. Se o Vilkas não governa mais, os sonhos passam para o King of Wolves.
+- A corrente afrouxa com alcateias unidas e com as escolhas do sonhador. O dono de Asgard escuta e pode apertar de novo. Ela ainda não quebra: isso fica para o Ragnarök.
+- Nove eventos soltos: cinco só do Vilkas e quatro de qualquer alcateia.
+- A crônica Blood and Moon mostra o estado da corrente.
+
+### Sangue e Lua: intervenções de fora
+- A Igreja, os Belmont e Asgard reagem em etapas ao lado que está vencendo e recuam quando a balança volta ao meio.
+- **Igreja**: sermões, depois um concílio contra os monstros, com cânones que enfraquecem vampiros e lycans, e ataques de dia. A guerra santa só vem com a Noite muito à frente, liderada por um reino pequeno ou médio. Impérios ficam de fora.
+- **Belmont**: começam como caçadores soltos e viram uma casa organizada com cada vitória e com o ouro de Roma. Ficam mais difíceis de vencer, e perdem força quando são derrotados.
+- **Asgard**: corvos, um inverno fora de época e a hoste de Einherjar crescendo aos poucos. Depois, a Gleipnir ou um lugar entre os lobos do Óðinn. A marcha só vem com a Lua muito à frente.
+- 16 eventos soltos para vampiros, lycans, o Papa, Óðinn e jogadores cristãos ou nórdicos. Várias escolhas aumentam ou diminuem a preocupação de Roma e de Asgard, ou a força dos Belmont.
+- A crônica Blood and Moon ganhou páginas sobre os de fora e os personagens principais.
+
+### Mais vampiros e lycans no leste
+- Personagens fixos nas quatro datas, com atributos, traços e história próprios.
+- **Carmilla**, duquesa vampira independente de Galich, com o conde Orlok. **Dragomira** em Suceava e **Radu**, irmão do Vlad, em Craiova.
+- **Stoyan** em Vidin, na Bulgária, e **Ubyr** em Sarkel, na Khazária: vampiros escondidos entre os humanos.
+- **Volkh**, dos Neuri, governa os lycans de Turov, na Ucrânia.
+- Vilkas ganhou irmãos e um filho guerreiro, e os lycans de Vladimir ganharam um guerreiro em cada data.
+- Vale só em campanha nova.
+
+### Sangue e Lua, etapa 1: vampiros contra lycans
+- História da guerra antiga: a revolta dos lycans escravizados, a fogueira que fez o Vlad jurar vingança e a primeira corrente quebrada pelo Vilkas.
+- Balança entre Noite e Lua, movida por mortes entre as raças, guerras vencidas e atritos. O lado da frente ganha moral e tropas. O lado acuado ganha muralhas mais fortes, guerras sem custo e reforços.
+- **March of Blood and Moon**: toma um ducado vizinho do inimigo, ou dos humanos entre a Valáquia e a Polônia. Custa 200 de prestígio, uma vez a cada 8 anos.
+- **The Old War**: guerra contra o inimigo a qualquer distância, sem tomar terra. O vencedor escolhe corrente, fogo ou resgate. Custa 100 de prestígio, uma vez a cada 8 anos.
+- Atritos com prata, desertores, espiões e vilas atacadas. Podem dar uma Old Debt, que libera as duas guerras sem custo.
+- Decisão Blood and Moon, que mostra quem está vencendo e explica as regras.
+
+### Relíquias e guerras da Ibéria
+- Novo motivo de guerra entre as potências da Ibéria, **Flight of Conquest**: toma um ducado vizinho. Custa 150 de prestígio e só pode ser repetido depois de 6 anos. O hospedeiro de Tiamat não paga e espera só 2 anos.
+- Atritos de fronteira: gado roubado, dois dragões no mesmo pico e um mapa antigo. Dão reivindicações ou uma Blood Debt, que libera a guerra na hora e sem custo.
+- Oito relíquias: Crown of Five Heads, Tooth of Tiamat, Dragonbane (reforjada em etapas), Amulet of Kings, Jade Pearl, Shell of the Tarasque, Tizona e Durendal.
+- As relíquias podem ser roubadas com espiões ou exigidas em duelo, clicando com o botão direito no dono. A IA também tenta. A coroa fica de fora, e a concha só sai em luta.
+- A crônica da Ibéria mostra quem está com cada relíquia.
+
+### O Reinado de Tiamat
+- Quando o avatar vence o Conselho das Asas, começa o reinado: cada governante da Ibéria paga tributo, foge para o exílio ou resiste, e o avatar ganha um motivo de guerra para tomar ducados de quem resiste.
+- Cerca de quatro anos depois, com dois avisos antes, o Papa reúne a Gália, a Britannia, os vampiros do leste, o Último Dragonborn e os resistentes numa grande guerra contra o avatar. Vencida, ela só volta depois de 15 anos.
+- Depois da vitória, a escolha final: servir Tiamat e fundar o Empire of the Five Heads, ou tentar devorá-la. Dá para adiar e voltar por uma decisão.
+- O domínio dela sobre o corpo cresce em três etapas, e a corte conspira: punhal, vassalo que rompe ou um mapa entregue ao Dragonborn.
+- Durante o reinado, a grande guerra substitui o retorno do Conselho das Asas. A crônica da Ibéria ganhou uma página sobre isso.
+
+### Personagens fixos e duelo de dragões
+- Todos os personagens próprios do Mythos têm atributos e traços definidos no history, sem sorteio.
+- Corrigida a conta do duelo entre dragões rivais, em que o primeiro golpe decidia a luta.
+- Conselho das Asas e Coalizão Saxã: os aliados encerram as guerras entre si antes de marchar e são chamados mais de uma vez, então toda a região entra na guerra.
+- Vencer o Conselho das Asas agora vale a pena: reparações de todos os aliados e escolha entre tomar um grande vassalo do líder, torná-lo tributário ou ser misericordioso.
+- Preços mais altos: adiar o Conselho das Asas ou a Coalizão Saxã, mandar Carlos Magno embora, comprar vassalos, caçadores e clãs, e preparar a defesa. As saídas mais caras exigem ter o ouro.
+- Herdeiros de Sigurd: deuses não participam mais, a força pesa mais no resultado e o evento mostra o que o dragão perdeu.
+
+- **Tiamat é inevitável:** cinco cabeças acordam uma a uma, cada uma com evento, poder maior e preço mais alto. Alimentá-la acelera, acorrentá-la só atrasa, e na quinta a última porta se abre. Se o hospedeiro morre, ela procura outro dragão.
+- **Sacrifícios nivelados:** ouro, inimigo, cortesão e só na quarta cabeça alguém amado, sempre com escolha. Corrigido o "Feed the Voice", que podia matar a esposa presa por outro reino.
+- **Davakonus vilão:** Legião das Cinzas permanente em Córdoba, vassalos que o temem e reivindicações sobre as coroas da Ibéria conforme as cabeças acordam.
+- **União contra ele:** na terceira cabeça todos descobrem, na quarta as potências se aliam, e a guerra do Conselho das Asas agora chama todas elas. Contra o avatar entram também o Papa, a Gália e o Último Dragonborn. A segunda derrota do avatar encerra Tiamat.
+- **Construções da Ibéria:** as 67 províncias começam com construções básicas, capitais mais fortes e Córdoba acima de todas.
+
+- Textos que não cabiam na janela: os dossiês de lobisomens e vampiros agora têm 12 páginas cada, e as páginas maiores do guia de traços e mais 4 eventos usam a janela longa.
+- As 19 ambições do Mythos ganharam ícones próprios. Antes apareciam com um retrato grande e repetido.
+
 ## Crônicas, ícones e família Septim (23/12/2026, fim da noite)
 
 - Seis imagens de evento de dragão refeitas em pintura sombria, no lugar das antigas em 3D. Aparecem também nos eventos antigos de dragão.
@@ -196,7 +326,7 @@
 - A França controlada pela IA começa em trégua com os dragões da Ibéria, renovada durante a campanha.
 - Ferragut foi para a corte de Fez, e os vampiros Guaxa e Arnald para a corte de Toulouse.
 - Dragões da Ibéria na tela inicial: Davakonus, Tarasque, Cuélebre e Herensuge em 769, 867, 936 e 1066, e Apalala, Lindwyr e Rugarth em datas próprias. Todos esses, menos Davakonus, ficaram mais fortes.
-- **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Adrianople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
+- **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Alucardople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
 - Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
 - Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
 - Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder.

@@ -922,6 +922,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_JADE_31
+		custom_tooltip = { text = EVTOPTA_JADE_31_TT }
 		custom_tooltip = { text = jade_secm3_tt }
 		hidden_effect = { subtract_variable = { which = jade_secrets value = 3 } }
 		hidden_effect = {
@@ -934,6 +935,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_31
+		custom_tooltip = { text = EVTOPTB_JADE_31_TT }
 		custom_tooltip = { text = jade_secm3_tt }
 		hidden_effect = { subtract_variable = { which = jade_secrets value = 3 } }
 		hidden_effect = {
@@ -946,6 +948,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTC_JADE_31
+		custom_tooltip = { text = EVTOPTC_JADE_31_TT }
 		trigger = {
 			check_variable = { which = jade_secrets value >= 5 }
 			event_target:jade_target = {
@@ -970,6 +973,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTD_JADE_31
+		custom_tooltip = { text = EVTOPTD_JADE_31_TT }
 		hidden_effect = { clr_character_flag = jade_blackmailed }
 		ai_chance = {
 			factor = 1
@@ -992,6 +996,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_JADE_32
+		custom_tooltip = { text = EVTOPTA_JADE_32_TT }
 		prestige = -50
 		transfer_scaled_wealth = {
 			to = FROM
@@ -1020,6 +1025,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_32
+		custom_tooltip = { text = EVTOPTB_JADE_32_TT }
 		prestige = -300
 		piety = -100
 		add_character_modifier = { name = jade_exposed years = 5 }
@@ -1048,6 +1054,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_JADE_33
+		custom_tooltip = { text = EVTOPTA_JADE_33_TT }
 		prestige = -50
 		set_truce = { who = FROM years = 10 }
 		FROM = { add_favor = ROOT }
@@ -1074,6 +1081,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_33
+		custom_tooltip = { text = EVTOPTB_JADE_33_TT }
 		prestige = -300
 		piety = -100
 		add_character_modifier = { name = jade_exposed years = 5 }
@@ -1102,6 +1110,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_JADE_34
+		custom_tooltip = { text = EVTOPTA_JADE_34_TT }
 		prestige = -200
 		FROM = {
 			make_tributary = {
@@ -1132,6 +1141,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_34
+		custom_tooltip = { text = EVTOPTB_JADE_34_TT }
 		prestige = -300
 		piety = -100
 		add_character_modifier = { name = jade_exposed years = 5 }
@@ -1693,6 +1703,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_JADE_55
+		custom_tooltip = { text = EVTOPTA_JADE_55_TT }
 		add_alliance = { who = FROM years = 10 }
 		prestige = 100
 		opinion = { name = opinion_grateful who = FROM years = 10 }
@@ -1706,6 +1717,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_55
+		custom_tooltip = { text = EVTOPTB_JADE_55_TT }
 		prestige = 50
 		hidden_effect = {
 			FROM = { character_event = { id = JADE.57 days = 20 } }
@@ -1948,6 +1960,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_20
+		custom_tooltip = { text = EVTOPTB_JADE_20_TT }
 		trigger = {
 			event_target:jade_mark_host = { is_alive = yes }
 		}
@@ -2333,6 +2346,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_JADE_25
+		custom_tooltip = { text = EVTOPTB_JADE_25_TT }
 		prestige = 300
 		hidden_effect = {
 			change_variable = { which = tiamat_hunger value = 1 }

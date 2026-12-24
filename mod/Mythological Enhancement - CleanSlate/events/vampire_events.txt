@@ -661,6 +661,7 @@ letter_event = {
 # ROOT is feeder, FROMFROM is being fed on
 character_event = {
 	id = VAMPIRE.9
+	title = EVTNAME_VAMPIRE.9
 	picture = GFX_evt_dark_love
 	border = GFX_event_normal_frame_war
 	
@@ -2680,6 +2681,10 @@ character_event = {
 	
 	immediate = {
 		add_character_modifier = { modifier = recently_fed days = 7 }
+		if = { # Sangue e Lua: vitimas demais chamam os cacadores
+			limit = { NOT = { has_character_flag = vampire_feed_minor } }
+			change_variable = { which = bm_bodies value = 1 }
+		}
 		evaluate_duel_result_score_effect = yes
 		# Prisoner secret werewolves escape
 		if = {
@@ -3548,6 +3553,7 @@ character_event = {
 # VAMPIRE.11 - A vampire tried to feed on you
 character_event = {
 	id = VAMPIRE.11
+	title = EVTNAME_VAMPIRE.11
 	desc = EVTDESC_VAMPIRE.11
 	picture = GFX_evt_bloody_man
 	border = GFX_event_normal_frame_war
@@ -3570,6 +3576,7 @@ character_event = {
 # Replaced by VAMPIRE.25
 character_event = {
 	id = VAMPIRE.12
+	title = EVTNAME_VAMPIRE.12
 	desc = EVTDESC_VAMPIRE.12
 	picture = GFX_evt_battle
 	border = GFX_event_normal_frame_war
@@ -3595,6 +3602,7 @@ character_event = {
 # VAMPIRE.13 - Your victim escaped
 character_event = {
 	id = VAMPIRE.13
+	title = EVTNAME_VAMPIRE.13
 	desc = EVTDESC_VAMPIRE.13
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -4248,6 +4256,7 @@ character_event = {
 # VAMPIRE.19 - Blackmailed for being a vampire - join faction
 character_event = {
 	id = VAMPIRE.19
+	title = EVTNAME_VAMPIRE.19
 	picture = GFX_evt_eavesdropping
 	border = GFX_event_normal_frame_intrigue
 	
@@ -4324,6 +4333,7 @@ character_event = {
 # VAMPIRE.20 - Blackmailed for being a vampire - stay out of factions
 character_event = {
 	id = VAMPIRE.20
+	title = EVTNAME_VAMPIRE.20
 	picture = GFX_evt_eavesdropping
 	border = GFX_event_normal_frame_intrigue
 	
@@ -4401,6 +4411,7 @@ character_event = {
 # VAMPIRE.21 - Blackmailer notified of faction join refusal
 character_event = {
 	id = VAMPIRE.21
+	title = EVTNAME_VAMPIRE.21
 	picture = GFX_evt_eavesdropping
 	border = GFX_event_normal_frame_intrigue
 	
@@ -4659,6 +4670,7 @@ character_event = {
 # VAMPIRE.25 - Caught trying to feed on someone
 character_event = {
 	id = VAMPIRE.25
+	title = EVTNAME_VAMPIRE.25
 	desc = EVTDESC_VAMPIRE.25
 	picture = GFX_evt_shadow
 	border = GFX_event_normal_frame_intrigue
@@ -4689,6 +4701,7 @@ character_event = {
 # VAMPIRE.26 - Old vampires can get caught
 character_event = {
 	id = VAMPIRE.26
+	title = EVTNAME_VAMPIRE.26
 	desc = EVTDESC_VAMPIRE.26
 	picture = GFX_evt_peasants
 	border = GFX_event_normal_frame_intrigue
@@ -5582,6 +5595,7 @@ character_event = {
 # VAMPIRE.29 - Automatic feeding successful, but caught
 character_event = {
 	id = VAMPIRE.29
+	title = EVTNAME_VAMPIRE.29
 	desc = EVTDESC_VAMPIRE.29
 	picture = GFX_evt_house_arrest_escape
 	border = GFX_event_normal_frame_intrigue
@@ -5609,6 +5623,7 @@ character_event = {
 # VAMPIRE.30 - Automatic feeding failed and caught
 character_event = {
 	id = VAMPIRE.30
+	title = EVTNAME_VAMPIRE.30
 	desc = EVTDESC_VAMPIRE.30
 	picture = GFX_evt_house_arrest_escape
 	border = GFX_event_normal_frame_intrigue
@@ -5635,6 +5650,7 @@ character_event = {
 # VAMPIRE.31 - Automatic feeding successful, people know of killing but not vampirism
 character_event = {
 	id = VAMPIRE.31
+	title = EVTNAME_VAMPIRE.31
 	desc = EVTDESC_VAMPIRE.31
 	picture = GFX_evt_bloody_man
 	border = GFX_event_normal_frame_intrigue
@@ -5656,6 +5672,7 @@ character_event = {
 # VAMPIRE.32 - Automatic feeding successful, people are suspicious
 character_event = {
 	id = VAMPIRE.32
+	title = EVTNAME_VAMPIRE.32
 	desc = EVTDESC_VAMPIRE.32
 	picture = GFX_evt_state_diplomacy
 	border = GFX_event_normal_frame_intrigue
@@ -5683,6 +5700,7 @@ character_event = {
 # VAMPIRE.33 - Automatic feeding failed, not caught
 character_event = {
 	id = VAMPIRE.33
+	title = EVTNAME_VAMPIRE.33
 	desc = EVTDESC_VAMPIRE.33
 	picture = GFX_evt_shadow
 	border = GFX_event_normal_frame_intrigue
@@ -5697,6 +5715,7 @@ character_event = {
 # VAMPIRE.34 - Automatic feeding successful, not caught
 character_event = {
 	id = VAMPIRE.34
+	title = EVTNAME_VAMPIRE.34
 	desc = EVTDESC_VAMPIRE.34
 	picture = GFX_evt_dark_love
 	border = GFX_event_normal_frame_intrigue
@@ -5711,6 +5730,7 @@ character_event = {
 # VAMPIRE.35 - Increase hunger
 character_event = {
 	id = VAMPIRE.35
+	title = EVTNAME_VAMPIRE.35
 	desc = EVTDESC_VAMPIRE.35
 	picture = GFX_evt_lunatic
 	border = GFX_event_normal_frame_intrigue
@@ -5753,6 +5773,7 @@ character_event = {
 # VAMPIRE.36 - Vampire tried to feed on you. Vampire already alerted to failure
 character_event = {
 	id = VAMPIRE.36
+	title = EVTNAME_VAMPIRE.36
 	desc = EVTDESC_VAMPIRE.11
 	picture = GFX_evt_bloody_man
 	border = GFX_event_normal_frame_war
@@ -5772,6 +5793,7 @@ character_event = {
 # VAMPIRE.37 - Automatic feeing successful. Not caught, but injured
 character_event = {
 	id = VAMPIRE.37
+	title = EVTNAME_VAMPIRE.37
 	desc = EVTDESC_VAMPIRE.37
 	picture = GFX_evt_bloody_man
 	border = GFX_event_normal_frame_intrigue
@@ -5794,6 +5816,7 @@ character_event = {
 # VAMPIRE.38 - Vampire loses Drunkard "I don't drink... wine." On actions, timed
 character_event = {
 	id = VAMPIRE.38
+	title = EVTNAME_VAMPIRE.38
 	desc = EVTDESC_VAMPIRE.38
 	picture = GFX_evt_noble_in_castle
 	border = GFX_event_normal_frame_intrigue
@@ -5821,6 +5844,7 @@ character_event = {
 # VAMPIRE.43 - Suspected failing feeding
 character_event = {
 	id = VAMPIRE.43
+	title = EVTNAME_VAMPIRE.43
 	desc = EVTDESC_VAMPIRE.43
 	picture = GFX_evt_jailbreak
 	border = GFX_event_normal_frame_intrigue
@@ -5868,6 +5892,7 @@ character_event = {
 # VAMPIRE.45 - Attempted to feed on secret werewolf prisoner
 character_event = {
 	id = VAMPIRE.45
+	title = EVTNAME_VAMPIRE.45
 	desc = EVTDESC_VAMPIRE.45
 	picture = GFX_evt_werewolf_shadowed
 	border = GFX_event_normal_frame_intrigue
@@ -5893,6 +5918,7 @@ character_event = {
 # VAMPIRE.46 - Secret Werewolf escapes during feeding attempt
 character_event = {
 	id = VAMPIRE.46
+	title = EVTNAME_VAMPIRE.46
 	desc = EVTDESC_VAMPIRE.46
 	picture = GFX_evt_werewolf_shadowed
 	border = GFX_event_normal_frame_intrigue
@@ -5916,6 +5942,7 @@ character_event = {
 # VAMPIRE.47 - Suspect FROM was up to something, stalking you (werewolf or vampire)
 character_event = {
 	id = VAMPIRE.47
+	title = EVTNAME_VAMPIRE.47
 	desc = EVTDESC_VAMPIRE.47
 	picture = GFX_evt_hiding_from_pursuers
 	border = GFX_event_normal_frame_intrigue
@@ -6378,6 +6405,7 @@ character_event = {
 # VAMPIRE.53 - Vampire becomes more ambitious
 character_event = {
 	id = VAMPIRE.53
+	title = EVTNAME_VAMPIRE.53
 	desc = EVTDESC_VAMPIRE.53
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -6413,6 +6441,7 @@ character_event = {
 # VAMPIRE.54 - Vampire becomes envious
 character_event = {
 	id = VAMPIRE.54
+	title = EVTNAME_VAMPIRE.54
 	desc = EVTDESC_VAMPIRE.54
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -6442,6 +6471,7 @@ character_event = {
 # VAMPIRE.55 - Voter can make some private dealings to gain more political power
 character_event = {
 	id = VAMPIRE.55
+	title = EVTNAME_VAMPIRE.55
 	desc = EVTDESC_VAMPIRE.55
 	picture = GFX_evt_war_planning
 	border = GFX_event_normal_frame_intrigue
@@ -6490,7 +6520,7 @@ character_event = {
 				NOT = {
 					any_realm_character = {
 						is_voter = yes
-						has_character_modifier = major_political_influence
+						has_character_modifier = major_economic_influence
 					}
 				}
 			}
@@ -6610,6 +6640,7 @@ character_event = {
 # VAMPIRE.56 - Level of investment in influence
 character_event = {
 	id = VAMPIRE.56
+	title = EVTNAME_VAMPIRE.56
 	desc = EVTDESC_VAMPIRE.56
 	picture = GFX_evt_relaxed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -6825,6 +6856,7 @@ character_event = {
 # VAMPIRE.58 - Another voter can intevene
 character_event = {
 	id = VAMPIRE.58
+	title = EVTNAME_VAMPIRE.58
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
 	desc = {
@@ -7153,6 +7185,7 @@ character_event = {
 # VAMPIRE.66 - Results of your work
 character_event = {
 	id = VAMPIRE.66
+	title = EVTNAME_VAMPIRE.66
 	picture = GFX_evt_powerful_ruler
 	border = GFX_event_normal_frame_diplomacy
 	
@@ -7496,6 +7529,7 @@ character_event = {
 # VAMPIRE.67 - Helper reaps benefits
 character_event = {
 	id = VAMPIRE.67
+	title = EVTNAME_VAMPIRE.67
 	desc = EVTDESC_VAMPIRE.67
 	picture = GFX_evt_powerful_ruler
 	border = GFX_event_normal_frame_diplomacy
@@ -7718,6 +7752,7 @@ character_event = {
 # VAMPIRE.69 - How do you want to consolidate your power?
 character_event = {
 	id = VAMPIRE.69
+	title = EVTNAME_VAMPIRE.69
 	desc = EVTDESC_VAMPIRE.69
 	picture = GFX_evt_noble_in_castle
 	border = GFX_event_normal_frame_intrigue
@@ -7757,6 +7792,7 @@ character_event = {
 # VAMPIRE.70 - Pay a bribe
 character_event = {
 	id = VAMPIRE.70
+	title = EVTNAME_VAMPIRE.70
 	desc = EVTDESC_VAMPIRE.70
 	picture = GFX_evt_bribe_accepted
 	border = GFX_event_normal_frame_intrigue
@@ -7831,6 +7867,7 @@ character_event = {
 # VAMPIRE.72 - Other voter receives favor offer
 character_event = {
 	id = VAMPIRE.72
+	title = EVTNAME_VAMPIRE.72
 	desc = EVTDESC_VAMPIRE.72
 	picture = GFX_evt_bribe_accepted
 	border = GFX_event_normal_frame_intrigue
@@ -7889,6 +7926,7 @@ letter_event = {
 # VAMPIRE.74 - Call in favor for support
 character_event = {
 	id = VAMPIRE.74
+	title = EVTNAME_VAMPIRE.74
 	desc = EVTDESC_VAMPIRE.74
 	picture = GFX_evt_noble_in_castle
 	border = GFX_event_normal_frame_intrigue
@@ -7939,6 +7977,7 @@ letter_event = {
 # VAMPIRE.76 - Assassination needed
 character_event = {
 	id = VAMPIRE.76
+	title = EVTNAME_VAMPIRE.76
 	desc = EVTDESC_VAMPIRE.76
 	picture = GFX_evt_shadow
 	border = GFX_event_normal_frame_intrigue
@@ -8064,6 +8103,7 @@ character_event = {
 # VAMPIRE.77 - Assassination caught
 character_event = {
 	id = VAMPIRE.77
+	title = EVTNAME_VAMPIRE.77
 	desc = EVTDESC_VAMPIRE.77
 	picture = GFX_evt_into_the_dungeon
 	border = GFX_event_normal_frame_intrigue
@@ -8082,14 +8122,15 @@ character_event = {
 # VAMPIRE.78 - Success
 character_event = {
 	id = VAMPIRE.78
-	desc = EVTDESC_VAMPIRE.77
+	title = EVTNAME_VAMPIRE.78
+	desc = EVTDESC_VAMPIRE.78
 	picture = GFX_evt_powerful_ruler
 	border = GFX_event_normal_frame_intrigue
 	
 	is_triggered_only = yes
 	
 	option = {
-		name = EVTOPTA_VAMPIRE.77
+		name = EVTOPTA_VAMPIRE.78
 		if = {
 			limit = { has_character_flag = improve_political_influence }
 			if = {
@@ -8099,8 +8140,8 @@ character_event = {
 			}
 			else_if = {
 				limit = { has_character_modifier = political_influence }
-				hidden_tooltip = { remove_character_modifier = minor_political_influence }
-				add_character_modifier = { modifier = political_influence years = 6 }
+				hidden_tooltip = { remove_character_modifier = political_influence }
+				add_character_modifier = { modifier = major_political_influence years = 6 }
 			}
 			hidden_tooltip = { liege = { character_event = { id = VAMPIRE.84 } } }
 		}
@@ -8113,8 +8154,8 @@ character_event = {
 			}
 			else_if = {
 				limit = { has_character_modifier = military_influence }
-				hidden_tooltip = { remove_character_modifier = minor_military_influence }
-				add_character_modifier = { modifier = military_influence years = 6 }
+				hidden_tooltip = { remove_character_modifier = military_influence }
+				add_character_modifier = { modifier = major_military_influence years = 6 }
 			}
 			hidden_tooltip = { liege = { character_event = { id = VAMPIRE.85 } } }
 		}
@@ -8126,8 +8167,8 @@ character_event = {
 			}
 			else_if = {
 				limit = { has_character_modifier = economic_influence }
-				hidden_tooltip = { remove_character_modifier = minor_economic_influence }
-				add_character_modifier = { modifier = economic_influence years = 6 }
+				hidden_tooltip = { remove_character_modifier = economic_influence }
+				add_character_modifier = { modifier = major_economic_influence years = 6 }
 			}
 			hidden_tooltip = { liege = { character_event = { id = VAMPIRE.86 } } }
 		}
@@ -8143,6 +8184,7 @@ character_event = {
 # VAMPIRE.79 - Favor called in for support
 character_event = {
 	id = VAMPIRE.79
+	title = EVTNAME_VAMPIRE.79
 	desc = EVTDESC_VAMPIRE.79
 	picture = GFX_evt_noble_in_castle
 	border = GFX_event_normal_frame_intrigue
@@ -8183,6 +8225,7 @@ letter_event = {
 # VAMPIRE.82 - No characters interested in favor
 character_event = {
 	id = VAMPIRE.82
+	title = EVTNAME_VAMPIRE.82
 	desc = EVTDESC_VAMPIRE.82
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8205,6 +8248,7 @@ character_event = {
 # VAMPIRE.83 - Liege informed of your murder
 character_event = {
 	id = VAMPIRE.83
+	title = EVTNAME_VAMPIRE.83
 	desc = EVTDESC_VAMPIRE.83
 	picture = GFX_evt_into_the_dungeon
 	border = GFX_event_normal_frame_intrigue
@@ -8274,6 +8318,7 @@ character_event = {
 # VAMPIRE.84 - Liege gets undermined bueracracy
 character_event = {
 	id = VAMPIRE.84
+	title = EVTNAME_VAMPIRE.84
 	desc = EVTDESC_VAMPIRE.84
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8289,6 +8334,7 @@ character_event = {
 # VAMPIRE.85 - Liege gets loss of military control
 character_event = {
 	id = VAMPIRE.85
+	title = EVTNAME_VAMPIRE.85
 	desc = EVTDESC_VAMPIRE.85
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8304,6 +8350,7 @@ character_event = {
 # VAMPIRE.86 - Liege gets operating losses
 character_event = {
 	id = VAMPIRE.86
+	title = EVTNAME_VAMPIRE.86
 	desc = EVTDESC_VAMPIRE.86
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8321,6 +8368,7 @@ character_event = {
 # VAMPIRE.87 - Extend political control
 character_event = {
 	id = VAMPIRE.87
+	title = EVTNAME_VAMPIRE.87
 	desc = EVTDESC_VAMPIRE.87
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8367,6 +8415,7 @@ character_event = {
 # VAMPIRE.88 - Extend military control
 character_event = {
 	id = VAMPIRE.88
+	title = EVTNAME_VAMPIRE.88
 	desc = EVTDESC_VAMPIRE.88
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8413,6 +8462,7 @@ character_event = {
 # VAMPIRE.89 - Extend economic control
 character_event = {
 	id = VAMPIRE.89
+	title = EVTNAME_VAMPIRE.89
 	desc = EVTDESC_VAMPIRE.89
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -8459,6 +8509,7 @@ character_event = {
 # VAMPIRE.90 - Political Influence exterts more control
 character_event = {
 	id = VAMPIRE.90
+	title = EVTNAME_VAMPIRE.90
 	desc = EVTDESC_VAMPIRE.90
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
@@ -8626,6 +8677,7 @@ character_event = {
 # VAMPIRE.91 - Liege gains undermined_diplomacy
 character_event = {
 	id = VAMPIRE.91
+	title = EVTNAME_VAMPIRE.91
 	desc = EVTDESC_VAMPIRE.91
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
@@ -8652,6 +8704,7 @@ character_event = {
 # VAMPIRE.92 - Liege gains hostile_court
 character_event = {
 	id = VAMPIRE.92
+	title = EVTNAME_VAMPIRE.92
 	desc = EVTDESC_VAMPIRE.92
 	picture = GFX_evt_scandal
 	border = GFX_event_normal_frame_intrigue
@@ -8667,6 +8720,7 @@ character_event = {
 # VAMPIRE.93 - Liege gains access_comprimised
 character_event = {
 	id = VAMPIRE.93
+	title = EVTNAME_VAMPIRE.93
 	desc = EVTDESC_VAMPIRE.93
 	picture = GFX_evt_shadow
 	border = GFX_event_normal_frame_intrigue
@@ -8693,6 +8747,7 @@ character_event = {
 # VAMPIRE.94 - Expand military control
 character_event = {
 	id = VAMPIRE.94
+	title = EVTNAME_VAMPIRE.94
 	desc = EVTDESC_VAMPIRE.94
 	picture = GFX_evt_crusaders
 	border = GFX_event_normal_frame_intrigue
@@ -8824,6 +8879,7 @@ character_event = {
 # VAMPIRE.95 - Liege gets disloyal_guards for 9 years
 character_event = {
 	id = VAMPIRE.95
+	title = EVTNAME_VAMPIRE.95
 	desc = EVTDESC_VAMPIRE.95
 	picture = GFX_evt_melee
 	border = GFX_event_normal_frame_intrigue
@@ -8839,6 +8895,7 @@ character_event = {
 # VAMPIRE.96 - Liege gets diverted_supplies for 9 years
 character_event = {
 	id = VAMPIRE.96
+	title = EVTNAME_VAMPIRE.96
 	desc = EVTDESC_VAMPIRE.96
 	picture = GFX_evt_merchant_caravan
 	border = GFX_event_normal_frame_intrigue
@@ -8854,6 +8911,7 @@ character_event = {
 # VAMPIRE.97 - Liege gets unguarded_roads for 9 years
 character_event = {
 	id = VAMPIRE.97
+	title = EVTNAME_VAMPIRE.97
 	desc = EVTDESC_VAMPIRE.97
 	picture = GFX_evt_merchant_caravan
 	border = GFX_event_normal_frame_intrigue
@@ -8869,6 +8927,7 @@ character_event = {
 # VAMPIRE.98 - Expand economic control
 character_event = {
 	id = VAMPIRE.98
+	title = EVTNAME_VAMPIRE.98
 	desc = EVTDESC_VAMPIRE.98
 	picture = GFX_evt_merchant_caravan
 	border = GFX_event_normal_frame_intrigue
@@ -8934,6 +8993,7 @@ character_event = {
 # VAMPIRE.99 - Liege gains poor_trade_negotiations
 character_event = {
 	id = VAMPIRE.99
+	title = EVTNAME_VAMPIRE.99
 	desc = EVTDESC_VAMPIRE.99
 	picture = GFX_evt_busy_trading_dock_republic
 	border = GFX_event_normal_frame_intrigue
@@ -8949,6 +9009,7 @@ character_event = {
 # VAMPIRE.100 - Liege gains poorly_controlled_ports
 character_event = {
 	id = VAMPIRE.100
+	title = EVTNAME_VAMPIRE.100
 	desc = EVTDESC_VAMPIRE.100
 	picture = GFX_evt_busy_trading_dock_republic
 	border = GFX_event_normal_frame_intrigue
@@ -8964,6 +9025,7 @@ character_event = {
 # VAMPIRE.101 - Swap skilled worker penalty
 character_event = {
 	id = VAMPIRE.101
+	title = EVTNAME_VAMPIRE.101
 	desc = EVTDESC_VAMPIRE.101
 	picture = GFX_evt_culture_change
 	border = GFX_event_normal_frame_intrigue
@@ -8982,6 +9044,7 @@ character_event = {
 # VAMPIRE.102 - Liege gained loss_of_skilled_workers
 character_event = {
 	id = VAMPIRE.102
+	title = EVTNAME_VAMPIRE.102
 	desc = EVTDESC_VAMPIRE.102
 	picture = GFX_evt_castle_construction
 	border = GFX_event_normal_frame_intrigue
@@ -9314,6 +9377,7 @@ character_event = {
 # VAMPIRE.107 - Begin bid to sieze the throne
 character_event = {
 	id = VAMPIRE.107
+	title = EVTNAME_VAMPIRE.107
 	desc = EVTDESC_VAMPIRE.107
 	picture = GFX_evt_noble_in_castle
 	border = GFX_event_normal_frame_intrigue
@@ -9510,6 +9574,7 @@ character_event = {
 # VAMPIRE.108 - Prepare funds for coup
 character_event = {
 	id = VAMPIRE.108
+	title = EVTNAME_VAMPIRE.108
 	desc = EVTDESC_VAMPIRE.108
 	picture = GFX_evt_bribe_accepted
 	border = GFX_event_normal_frame_intrigue
@@ -9913,6 +9978,7 @@ character_event = {
 # VAMPIRE.109 - Call in favor for coup
 character_event = {
 	id = VAMPIRE.109
+	title = EVTNAME_VAMPIRE.109
 	desc = EVTDESC_VAMPIRE.109
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -10218,6 +10284,7 @@ character_event = {
 # VAMPIRE.110 - Prepare troops for coup
 character_event = {
 	id = VAMPIRE.110
+	title = EVTNAME_VAMPIRE.110
 	desc = EVTDESC_VAMPIRE.110
 	picture = GFX_evt_crusaders
 	border = GFX_event_normal_frame_war
@@ -10351,6 +10418,7 @@ character_event = {
 # VAMPIRE.111 - Sieze throne
 character_event = {
 	id = VAMPIRE.111
+	title = EVTNAME_VAMPIRE.111
 	desc = EVTDESC_VAMPIRE.111
 	picture = GFX_evt_powerful_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -10433,6 +10501,7 @@ character_event = {
 # VAMPIRE.112 - Liege catches usurper
 character_event = {
 	id = VAMPIRE.112
+	title = EVTNAME_VAMPIRE.112
 	desc = EVTDESC_VAMPIRE.112
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
@@ -10449,6 +10518,7 @@ character_event = {
 # VAMPIRE.113 - Liege suspects usurption
 character_event = {
 	id = VAMPIRE.113
+	title = EVTNAME_VAMPIRE.113
 	desc = EVTDESC_VAMPIRE.113
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -10464,6 +10534,7 @@ character_event = {
 # VAMPIRE.114 - Liege is usurped
 character_event = {
 	id = VAMPIRE.114
+	title = EVTNAME_VAMPIRE.114
 	desc = EVTDESC_VAMPIRE.114
 	picture = GFX_evt_drunk
 	border = GFX_event_normal_frame_intrigue
@@ -10481,6 +10552,7 @@ character_event = {
 # VAMPIRE.115 - Character had a favor called in
 character_event = {
 	id = VAMPIRE.115
+	title = EVTNAME_VAMPIRE.115
 	desc = EVTDESC_VAMPIRE.115
 	picture = GFX_evt_noble_in_castle
 	border = GFX_event_normal_frame_intrigue
@@ -10496,6 +10568,7 @@ character_event = {
 # VAMPIRE.116 - Imprisonment removes bonuses and ends coup
 character_event = {
 	id = VAMPIRE.116
+	title = EVTNAME_VAMPIRE.116
 	desc = EVTDESC_VAMPIRE.116
 	picture = GFX_evt_into_the_dungeon
 	border = GFX_event_normal_frame_intrigue
@@ -10534,6 +10607,7 @@ character_event = {
 # VAMPIRE.117 - Gained a claim on liege title - informed
 character_event = {
 	id = VAMPIRE.117
+	title = EVTNAME_VAMPIRE.117
 	desc = EVTDESC_VAMPIRE.117
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
@@ -10666,6 +10740,7 @@ character_event = {
 # VAMPIRE.121 - Become aware of influence rival
 character_event = {
 	id = VAMPIRE.121
+	title = EVTNAME_VAMPIRE.121
 	picture = GFX_evt_throne_room
 	border = GFX_event_normal_frame_diplomacy
 	desc = {
@@ -10878,6 +10953,7 @@ character_event = {
 # VAMPIRE.122 - Assassin caught, but successful
 character_event = {
 	id = VAMPIRE.122
+	title = EVTNAME_VAMPIRE.122
 	desc = EVTDESC_VAMPIRE.122
 	picture = GFX_evt_hiding_from_pursuers
 	border = GFX_event_normal_frame_intrigue
@@ -10991,6 +11067,7 @@ character_event = {
 # VAMPIRE.123 - Assassin caught, but successful - informed
 character_event = {
 	id = VAMPIRE.123
+	title = EVTNAME_VAMPIRE.123
 	desc = EVTDESC_VAMPIRE.123
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -11007,6 +11084,7 @@ character_event = {
 # VAMPIRE.124 - Assassin caught
 character_event = {
 	id = VAMPIRE.124
+	title = EVTNAME_VAMPIRE.124
 	desc = EVTDESC_VAMPIRE.124
 	picture = GFX_evt_into_the_dungeon
 	border = GFX_event_normal_frame_intrigue
@@ -11025,6 +11103,7 @@ character_event = {
 # VAMPIRE.125 - Assassin caught - informed
 character_event = {
 	id = VAMPIRE.125
+	title = EVTNAME_VAMPIRE.125
 	desc = EVTDESC_VAMPIRE.125
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -11041,6 +11120,7 @@ character_event = {
 # VAMPIRE.126 - Success
 character_event = {
 	id = VAMPIRE.126
+	title = EVTNAME_VAMPIRE.126
 	desc = EVTDESC_VAMPIRE.126
 	picture = GFX_evt_relaxed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -11154,6 +11234,7 @@ character_event = {
 # VAMPIRE.127 - Power weakened
 character_event = {
 	id = VAMPIRE.127
+	title = EVTNAME_VAMPIRE.127
 	desc = EVTDESC_VAMPIRE.127
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -11168,6 +11249,7 @@ character_event = {
 # VAMPIRE.128 - Bribe failed
 character_event = {
 	id = VAMPIRE.128
+	title = EVTNAME_VAMPIRE.128
 	desc = EVTDESC_VAMPIRE.128
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -11183,6 +11265,7 @@ character_event = {
 # VAMPIRE.129 - Informed of political power
 character_event = {
 	id = VAMPIRE.129
+	title = EVTNAME_VAMPIRE.129
 	desc = EVTDESC_VAMPIRE.129
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -11199,6 +11282,7 @@ character_event = {
 # VAMPIRE.130 - Liege becomes aware of someone stealing power
 character_event = {
 	id = VAMPIRE.130
+	title = EVTNAME_VAMPIRE.130
 	desc = EVTDESC_VAMPIRE.130
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
@@ -11260,6 +11344,7 @@ character_event = {
 # VAMPIRE.140 - Able to build spy network in the capital
 character_event = {
 	id = VAMPIRE.140
+	title = EVTNAME_VAMPIRE.140
 	desc = EVTDESC_VAMPIRE.140
 	picture = GFX_evt_shadow
 	border = GFX_event_normal_frame_intrigue
@@ -11304,6 +11389,7 @@ character_event = {
 # VAMPIRE.141 - Spy network needs extra funds
 character_event = {
 	id = VAMPIRE.141
+	title = EVTNAME_VAMPIRE.141
 	desc = EVTDESC_VAMPIRE.141
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -11542,6 +11628,7 @@ character_event = {
 # VAMPIRE.142 - Spy network needs attention
 character_event = {
 	id = VAMPIRE.142
+	title = EVTNAME_VAMPIRE.142
 	desc = EVTDESC_VAMPIRE.142
 	picture = GFX_evt_scientist
 	border = GFX_event_normal_frame_intrigue
@@ -11780,6 +11867,7 @@ character_event = {
 # VAMPIRE.143 - Successful spy network
 character_event = {
 	id = VAMPIRE.143
+	title = EVTNAME_VAMPIRE.143
 	desc = EVTDESC_VAMPIRE.143
 	picture = GFX_evt_shadow
 	border = GFX_event_normal_frame_intrigue
@@ -11800,6 +11888,7 @@ character_event = {
 # VAMPIRE.144 - Caught by liege
 character_event = {
 	id = VAMPIRE.144
+	title = EVTNAME_VAMPIRE.144
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
 	desc = {
@@ -11862,6 +11951,7 @@ character_event = {
 # VAMPIRE.145 - Caught by councillor
 character_event = {
 	id = VAMPIRE.145
+	title = EVTNAME_VAMPIRE.145
 	desc = EVTDESC_VAMPIRE.145
 	picture = GFX_evt_accused
 	border = GFX_event_normal_frame_intrigue
@@ -11950,6 +12040,7 @@ letter_event = {
 # VAMPIRE.147 - Inform
 character_event = {
 	id = VAMPIRE.147
+	title = EVTNAME_VAMPIRE.147
 	picture = GFX_evt_bribe_accepted
 	border = GFX_event_normal_frame_intrigue
 	desc = {
@@ -11979,6 +12070,7 @@ character_event = {
 # VAMPIRE.148 - Blood Bonded
 character_event = {
 	id = VAMPIRE.148
+	title = EVTNAME_VAMPIRE.148
 	desc = EVTDESC_VAMPIRE.148
 	picture = GFX_evt_judged_by_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -11994,6 +12086,7 @@ character_event = {
 # VAMPIRE.149 - Beginning to turn
 character_event = {
 	id = VAMPIRE.149
+	title = EVTNAME_VAMPIRE.149
 	picture = GFX_evt_bad_news
 	border = GFX_event_normal_frame_diplomacy
 	
@@ -12051,6 +12144,7 @@ character_event = {
 # VAMPIRE.150 - Beginning to turn
 character_event = {
 	id = VAMPIRE.150
+	title = EVTNAME_VAMPIRE.150
 	picture = GFX_evt_bad_news
 	border = GFX_event_normal_frame_diplomacy
 	
@@ -12112,6 +12206,7 @@ character_event = {
 # VAMPIRE.151 - Did not turn
 character_event = {
 	id = VAMPIRE.151
+	title = EVTNAME_VAMPIRE.151
 	desc = EVTDESC_VAMPIRE.151
 	picture = GFX_evt_recovery
 	border = GFX_event_normal_frame_diplomacy
@@ -12139,6 +12234,7 @@ character_event = {
 # VAMPIRE.152 - Turned
 character_event = {
 	id = VAMPIRE.152
+	title = EVTNAME_VAMPIRE.152
 	desc = EVTDESC_VAMPIRE.152
 	picture = GFX_evt_powerful_ruler
 	border = GFX_event_normal_frame_intrigue
@@ -12610,6 +12706,7 @@ character_event = {
 # VAMPIRE.157 - Vampire gains a rival
 character_event = {
 	id = VAMPIRE.157
+	title = EVTNAME_VAMPIRE.157
 	desc = EVTDESC_VAMPIRE.157
 	picture = GFX_evt_rival_rulers
 	border = GFX_event_normal_frame_intrigue
@@ -12698,6 +12795,7 @@ character_event = {
 
 character_event = {
 	id = VAMPIRE.158
+	title = EVTNAME_VAMPIRE.158
 	desc = EVTDESC_VAMPIRE.158
 	picture = GFX_evt_rival_rulers
 	border = GFX_event_normal_frame_intrigue
@@ -12768,6 +12866,7 @@ narrative_event = {
 # Feeding on someone protected
 character_event = {
 	id = VAMPIRE.160
+	title = EVTNAME_VAMPIRE.160
 	desc = EVTDESC_VAMPIRE.160
 	picture = GFX_evt_dark_love
 	border = GFX_event_normal_frame_intrigue
@@ -12786,6 +12885,7 @@ character_event = {
 
 character_event = {
 	id = VAMPIRE.161
+	title = EVTNAME_VAMPIRE.161
 	desc = EVTDESC_VAMPIRE.161
 	picture = GFX_evt_suspicious_noble
 	border = GFX_event_normal_frame_intrigue
@@ -12799,6 +12899,7 @@ character_event = {
 }
 character_event = {
 	id = VAMPIRE.162
+	title = EVTNAME_VAMPIRE.162
 	desc = EVTDESC_VAMPIRE.162
 	picture = GFX_evt_catching_heretic
 	border = GFX_event_normal_frame_intrigue
@@ -12823,6 +12924,7 @@ character_event = {
 }
 character_event = {
 	id = VAMPIRE.164
+	title = EVTNAME_VAMPIRE.164
 	desc = EVTDESC_VAMPIRE.164
 	picture = GFX_evt_catching_heretic
 	border = GFX_event_normal_frame_intrigue
@@ -12837,6 +12939,7 @@ character_event = {
 
 character_event = {
 	id = VAMPIRE.165
+	title = EVTNAME_VAMPIRE.165
 	desc = EVTDESC_VAMPIRE.165
 	picture = GFX_evt_stressed_ruler
 	
@@ -12851,6 +12954,7 @@ character_event = {
 
 character_event = {
 	id = VAMPIRE.166
+	title = EVTNAME_VAMPIRE.166
 	desc = EVTDESC_VAMPIRE.166
 	picture = GFX_evt_powerful_ruler
 	
@@ -12885,6 +12989,7 @@ character_event = {
 # Blood Feast
 character_event = {
 	id = VAMPIRE.168
+	title = EVTNAME_VAMPIRE.168
 	desc = EVTDESC_VAMPIRE.168
 	picture = GFX_evt_feast
 	
@@ -12975,6 +13080,7 @@ letter_event = {
 # Blood Feast begins (Liege)
 character_event = {
 	id = VAMPIRE.171
+	title = EVTNAME_VAMPIRE.171
 	desc = EVTDESC_VAMPIRE.171
 	picture = GFX_evt_feast
 	
@@ -13025,6 +13131,7 @@ character_event = {
 # 172 - Blood Feast started (Guest)
 character_event = {
 	id = VAMPIRE.172
+	title = EVTNAME_VAMPIRE.172
 	desc = EVTDESC_VAMPIRE.172
 	picture = GFX_evt_feast
 	
@@ -13049,6 +13156,7 @@ character_event = {
 # 174 - Liege sacrifices and feeds
 character_event = {
 	id = VAMPIRE.174
+	title = EVTNAME_VAMPIRE.174
 	desc = EVTDESC_VAMPIRE.174
 	picture = GFX_evt_sacrifice
 	is_triggered_only = yes
@@ -13103,6 +13211,7 @@ character_event = {
 # 175 - Guests feed
 character_event = {
 	id = VAMPIRE.175
+	title = EVTNAME_VAMPIRE.175
 	desc = EVTDESC_VAMPIRE.175
 	picture = GFX_evt_sacrifice
 	is_triggered_only = yes
@@ -13146,6 +13255,7 @@ character_event = {
 # 176 - Werewolf attempted feeding. Expose and escape
 character_event = {
 	id = VAMPIRE.176
+	title = EVTNAME_VAMPIRE.176
 	desc = EVTDESC_VAMPIRE.176
 	picture = GFX_evt_werewolf_shadowed
 	is_triggered_only = yes
@@ -13173,6 +13283,7 @@ character_event = {
 # 177 - Everyone informed of werewolf. Each has chance to be wounded
 character_event = {
 	id = VAMPIRE.177
+	title = EVTNAME_VAMPIRE.177
 	desc = EVTDESC_VAMPIRE.177
 	picture = GFX_evt_werewolf_shadowed
 	is_triggered_only = yes
@@ -13454,6 +13565,7 @@ character_event = {
 # 180 - Guests feed on courtier - liege
 character_event = {
 	id = VAMPIRE.180
+	title = EVTNAME_VAMPIRE.180
 	desc = EVTDESC_VAMPIRE.180
 	picture = GFX_evt_catching_heretic
 	is_triggered_only = yes
@@ -13476,6 +13588,7 @@ character_event = {
 # 181 - Guests feed on courtier - guests
 character_event = {
 	id = VAMPIRE.181
+	title = EVTNAME_VAMPIRE.181
 	desc = EVTDESC_VAMPIRE.181
 	picture = GFX_evt_catching_heretic
 	is_triggered_only = yes
@@ -13522,6 +13635,7 @@ character_event = {
 # 182 - Rumors spread about feast - gain suspected monster or bad opinion
 character_event = {
 	id = VAMPIRE.182
+	title = EVTNAME_VAMPIRE.182
 	desc = EVTDESC_VAMPIRE.182
 	picture = GFX_evt_scandal
 	is_triggered_only = yes
@@ -13594,6 +13708,7 @@ character_event = {
 # 184 - Make a friend
 character_event = {
 	id = VAMPIRE.184
+	title = EVTNAME_VAMPIRE.184
 	desc = EVTDESC_VAMPIRE.184
 	picture = GFX_evt_courtiers_talking
 	
@@ -13632,6 +13747,7 @@ character_event = {
 # 185 - Made a friend - inform friend
 character_event = {
 	id = VAMPIRE.185
+	title = EVTNAME_VAMPIRE.185
 	desc = EVTDESC_VAMPIRE.185
 	picture = GFX_evt_courtiers_talking
 	
@@ -13646,6 +13762,7 @@ character_event = {
 # 186 - Make a new rival
 character_event = {
 	id = VAMPIRE.186
+	title = EVTNAME_VAMPIRE.186
 	desc = EVTDESC_VAMPIRE.186
 	picture = GFX_evt_poke_king_in_chest
 	
@@ -13685,6 +13802,7 @@ character_event = {
 # 187 - Made a new rival - inform rival
 character_event = {
 	id = VAMPIRE.187
+	title = EVTNAME_VAMPIRE.187
 	desc = EVTDESC_VAMPIRE.187
 	picture = GFX_evt_poke_king_in_chest
 	
@@ -13703,6 +13821,7 @@ character_event = {
 # 188 - End a rivalry
 character_event = {
 	id = VAMPIRE.188
+	title = EVTNAME_VAMPIRE.188
 	desc = EVTDESC_VAMPIRE.188
 	picture = GFX_evt_courtiers_talking
 	
@@ -13735,6 +13854,7 @@ character_event = {
 # 189 - Ended rivalry - inform rival
 character_event = {
 	id = VAMPIRE.189
+	title = EVTNAME_VAMPIRE.189
 	desc = EVTDESC_VAMPIRE.189
 	picture = GFX_evt_courtiers_talking
 	
@@ -13749,6 +13869,7 @@ character_event = {
 # 190 - Overeating
 character_event = {
 	id = VAMPIRE.190
+	title = EVTNAME_VAMPIRE.190
 	desc = EVTDESC_VAMPIRE.190
 	picture = GFX_evt_feast
 	
@@ -13774,6 +13895,7 @@ character_event = {
 # 191 - End of festivities
 character_event = {
 	id = VAMPIRE.191
+	title = EVTNAME_VAMPIRE.191
 	desc = EVTDESC_VAMPIRE.191
 	picture = GFX_evt_noble_in_castle
 	
@@ -13877,6 +13999,7 @@ character_event = {
 # 193 - Actual event for mini feeding chance
 character_event = {
 	id = VAMPIRE.193
+	title = EVTNAME_VAMPIRE.193
 	desc = {
 		trigger = { has_character_flag = vampire_mini_feed_maid }
 		text = EVTDESCA_VAMPIRE.193
@@ -14295,6 +14418,7 @@ character_event = {
 # 194 - Mini-feed success
 character_event = {
 	id = VAMPIRE.194
+	title = EVTNAME_VAMPIRE.194
 	desc = {
 		trigger = { has_character_flag = vampire_mini_feed_maid }
 		text = EVTDESCA_VAMPIRE.194
@@ -14603,6 +14727,7 @@ character_event = {
 # 195 - Mini-feed caught
 character_event = {
 	id = VAMPIRE.195
+	title = EVTNAME_VAMPIRE.195
 	desc = {
 		trigger = { has_character_flag = vampire_mini_feed_maid }
 		text = EVTDESCA_VAMPIRE.195
@@ -14714,6 +14839,7 @@ character_event = {
 # 196 - Mini-feed suspected
 character_event = {
 	id = VAMPIRE.196
+	title = EVTNAME_VAMPIRE.196
 	desc = EVTDESC_VAMPIRE.196
 	picture = GFX_evt_eavesdropping
 	border = GFX_event_normal_frame_intrigue
@@ -15016,6 +15142,7 @@ character_event = {
 # 197 - Mini-feed failure
 character_event = {
 	id = VAMPIRE.197
+	title = EVTNAME_VAMPIRE.197
 	desc = {
 		trigger = { has_character_flag = vampire_mini_feed_maid }
 		text = EVTDESCA_VAMPIRE.197
@@ -15069,6 +15196,7 @@ character_event = {
 # 198 - Lose stats or traits from being fed upon
 character_event = {
 	id = VAMPIRE.198
+	title = EVTNAME_VAMPIRE.198
 	desc = EVTDESC_VAMPIRE.198
 	picture = GFX_evt_bad_news
 	
@@ -15287,6 +15415,7 @@ narrative_event = {
 # VAMPIRE.200 - Founding Blood of Nosferatu 
 character_event = {
 	id = VAMPIRE.200
+	title = EVTNAME_VAMPIRE.200
 	desc = EVTDESC_VAMPIRE.200
 	picture = GFX_evt_lunatic
 	
@@ -15396,6 +15525,7 @@ character_event = {
 # VAMPIRE.201 - Found new noble vampire house
 character_event = {
 	id = VAMPIRE.201
+	title = EVTNAME_VAMPIRE.201
 	desc = EVTDESC_VAMPIRE.201
 	picture = GFX_evt_powerful_ruler
 	
@@ -15483,6 +15613,7 @@ character_event = {
 # Hunger increases
 character_event = {
 	id = VAMPIRE.203
+	title = EVTNAME_VAMPIRE.203
 	desc = {
 		trigger = { trait = hunger_5 }
 		text = EVTDESCA_VAMPIRE.203
@@ -15515,6 +15646,7 @@ character_event = {
 # Vampire.204 - Sire gained Blood of Nosferatu
 character_event = {
 	id = VAMPIRE.204
+	title = EVTNAME_VAMPIRE.204
 	desc = EVTDESC_VAMPIRE.204
 	picture = GFX_evt_lunatic
 	
@@ -15549,6 +15681,7 @@ character_event = {
 # Vampire.205 - Sire gained Highborn Vampire Blood
 character_event = {
 	id = VAMPIRE.205
+	title = EVTNAME_VAMPIRE.205
 	desc = EVTDESC_VAMPIRE.205
 	picture = GFX_evt_powerful_ruler
 	
@@ -15575,6 +15708,7 @@ character_event = {
 # Vampire.206 - Sire gained Vile Blood
 character_event = {
 	id = VAMPIRE.206
+	title = EVTNAME_VAMPIRE.206
 	desc = EVTDESC_VAMPIRE.206
 	picture = GFX_evt_lunatic
 	
@@ -15685,6 +15819,7 @@ character_event = {
 # VAMPIRE.208 - Jogador vampiro sobe de idade
 character_event = {
 	id = VAMPIRE.208
+	title = EVTNAME_VAMPIRE.208
 	desc = EVTDESC_VAMPIRE.208
 	picture = GFX_evt_lunatic
 	border = GFX_event_normal_frame_intrigue

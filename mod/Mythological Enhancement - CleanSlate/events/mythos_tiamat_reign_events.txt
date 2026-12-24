@@ -1,0 +1,2066 @@
+namespace = REIGN
+# Mythological Enhancement: o Reinado de Tiamat, depois que o avatar vence o Conselho das Asas
+# 1-9 Iberia de joelhos | 10-17 o mundo reage | 21-25 fim da grande guerra | 30-33 a escolha final | 40-50 o preco | 60 cronica
+
+long_character_event = {
+	id = REIGN.1
+	title = EVTNAME_REIGN_1
+	desc = EVTDESC_REIGN_1
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_long_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		NOT = { has_character_flag = tiamat_reign }
+	}
+	immediate = {
+		set_character_flag = tiamat_reign
+		any_player = {
+			limit = {
+				NOT = { character = ROOT }
+			}
+			character_event = { id = REIGN.3 days = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_1
+		custom_tooltip = { text = reign_ultimatum_tt }
+		prestige = 500
+		hidden_effect = {
+			character_event = { id = REIGN.4 days = 3 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_1
+		custom_tooltip = { text = reign_ultimatum_tt }
+		custom_tooltip = { text = reign_burn_tt }
+		piety = -200
+		hidden_effect = {
+			set_character_flag = reign_burned
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					capital_scope = {
+						NOT = { has_province_modifier = wyrm_scorched }
+					}
+				}
+				capital_scope = {
+					add_province_modifier = { name = wyrm_scorched years = 5 }
+				}
+			}
+			character_event = { id = REIGN.4 days = 3 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = tiamat_reign
+	}
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				is_iberian_power_trigger = yes
+				NOT = { character = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				NOT = { has_character_flag = tiamat_resist }
+			}
+			character_event = { id = REIGN.2 days = 5 random = 20 }
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.2
+	title = EVTNAME_REIGN_2
+	desc = EVTDESC_REIGN_2
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		independent = yes
+		NOT = {
+			suzerain = { character = FROM }
+		}
+		FROM = {
+			is_alive = yes
+			has_character_flag = tiamat_avatar
+			has_character_flag = tiamat_reign
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_2
+		trigger = {
+			NOT = { has_character_flag = last_dragonborn }
+		}
+		custom_tooltip = { text = reign_kneel_tt }
+		prestige = -300
+		hidden_effect = {
+			FROM = {
+				make_tributary = { who = ROOT tributary_type = default }
+			}
+			FROM = {
+				character_event = { id = REIGN.6 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				NOT = { realm_size >= 10 }
+			}
+			modifier = {
+				factor = 1.5
+				trait = craven
+			}
+			modifier = {
+				factor = 0.5
+				trait = proud
+			}
+			modifier = {
+				factor = 0.5
+				trait = brave
+			}
+			modifier = {
+				factor = 1.5
+				FROM = { has_character_flag = reign_burned }
+			}
+			modifier = {
+				factor = 0.4
+				is_merchant_republic = yes
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_2
+		trigger = {
+			NOT = { has_character_flag = last_dragonborn }
+			is_merchant_republic = no
+			k_papal_state = { has_holder = yes }
+			current_heir = {
+				is_alive = yes
+				prisoner = no
+			}
+		}
+		custom_tooltip = { text = reign_exile_tt }
+		hidden_effect = {
+			FROM = {
+				change_variable = { which = reign_exiles value = 1 }
+				character_event = { id = REIGN.8 days = 5 }
+			}
+			current_heir = { save_event_target_as = reign_heir }
+			event_target:reign_heir = {
+				character_event = { id = REIGN.9 days = 5 }
+			}
+			k_papal_state = {
+				holder_scope = { save_event_target_as = reign_host }
+			}
+		}
+		abdicate = yes
+		move_character = event_target:reign_host
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+			modifier = {
+				factor = 0
+				trait = brave
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_REIGN_2
+		custom_tooltip = { text = reign_resist_tt }
+		prestige = 300
+		set_character_flag = tiamat_resist
+		add_character_modifier = { name = wyrm_stand years = 5 }
+		hidden_effect = {
+			FROM = {
+				character_event = { id = REIGN.7 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+			modifier = {
+				factor = 1.5
+				trait = proud
+			}
+			modifier = {
+				factor = 1.5
+				realm_size >= 20
+			}
+			modifier = {
+				factor = 0.5
+				trait = craven
+			}
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.3
+	title = EVTNAME_REIGN_3
+	desc = EVTDESC_REIGN_3
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_REIGN_3
+		piety = 50
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_3
+		prestige = 50
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.6
+	title = EVTNAME_REIGN_6
+	desc = EVTDESC_REIGN_6
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_6
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.7
+	title = EVTNAME_REIGN_7
+	desc = EVTDESC_REIGN_7
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_7
+		custom_tooltip = { text = reign_target_tt }
+		prestige = 50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.8
+	title = EVTNAME_REIGN_8
+	desc = EVTDESC_REIGN_8
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_8
+		custom_tooltip = { text = reign_exile_from_tt }
+		prestige = 50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.9
+	title = EVTNAME_REIGN_9
+	desc = EVTDESC_REIGN_9
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+		independent = yes
+		any_independent_ruler = {
+			has_character_flag = tiamat_avatar
+			has_character_flag = tiamat_reign
+			NOT = { character = ROOT }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_9
+		custom_tooltip = { text = reign_kneel_tt }
+		hidden_effect = {
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = tiamat_avatar
+					has_character_flag = tiamat_reign
+					NOT = { character = ROOT }
+				}
+				make_tributary = { who = ROOT tributary_type = default }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.5
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+		is_adult = yes
+		independent = yes
+		NOT = { has_character_flag = tiamat_wounded }
+		OR = {
+			has_character_flag = tiamat_reign
+			has_character_flag = council_wings_beaten
+			AND = {
+				has_global_flag = council_of_wings
+				had_global_flag = { flag = council_of_wings years >= 1 }
+				NOT = { has_character_flag = council_wings_pending }
+				NOT = { has_character_flag = tiamat_fell_once }
+			}
+		}
+	}
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_character_flag = tiamat_reign }
+			}
+			long_character_event = { id = REIGN.1 days = 15 }
+		}
+		else = {
+			character_event = { id = REIGN.4 days = 10 }
+			if = {
+				limit = {
+					has_character_flag = reign_war
+					war = no
+					had_character_flag = { flag = reign_war years >= 1 }
+				}
+				clr_character_flag = reign_war
+			}
+			if = {
+				limit = {
+					NOT = { has_character_flag = reign_omen_1 }
+					had_character_flag = { flag = tiamat_reign years >= 2 }
+					OR = {
+						NOT = { has_character_flag = reign_victor }
+						had_character_flag = { flag = reign_victor years >= 15 }
+					}
+				}
+				set_character_flag = reign_omen_1
+				character_event = { id = REIGN.10 days = 20 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = reign_omen_2 }
+					had_character_flag = { flag = reign_omen_1 years >= 1 }
+				}
+				set_character_flag = reign_omen_2
+				character_event = { id = REIGN.11 days = 20 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = reign_war }
+					had_character_flag = { flag = reign_omen_2 years >= 1 }
+				}
+				character_event = { id = REIGN.12 days = 30 }
+			}
+			if = {
+				limit = {
+					NOT = { has_character_modifier = reign_grip_1 }
+					NOT = { has_character_modifier = reign_grip_2 }
+					NOT = { has_character_modifier = reign_grip_3 }
+					had_character_flag = { flag = tiamat_reign years >= 2 }
+					NOT = { has_character_flag = reign_fought }
+				}
+				character_event = { id = REIGN.40 days = 100 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = reign_grip_1
+					OR = {
+						had_character_flag = { flag = tiamat_reign years >= 7 }
+						AND = {
+							has_artifact = crown_five_heads
+							had_character_flag = { flag = tiamat_reign years >= 5 }
+						}
+					}
+					NOT = { has_character_flag = reign_fought }
+				}
+				character_event = { id = REIGN.41 days = 100 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = reign_grip_2
+					OR = {
+						had_character_flag = { flag = tiamat_reign years >= 13 }
+						AND = {
+							has_artifact = crown_five_heads
+							had_character_flag = { flag = tiamat_reign years >= 9 }
+						}
+					}
+					NOT = { has_character_flag = reign_fought }
+				}
+				character_event = { id = REIGN.42 days = 100 }
+			}
+			else_if = {
+				limit = {
+					had_character_flag = { flag = reign_fought years >= 4 }
+				}
+				clr_character_flag = reign_fought
+			}
+			if = {
+				limit = {
+					OR = {
+						has_character_modifier = reign_grip_1
+						has_character_modifier = reign_grip_2
+						has_character_modifier = reign_grip_3
+					}
+					OR = {
+						NOT = { has_character_flag = reign_plot }
+						had_character_flag = { flag = reign_plot years >= 6 }
+					}
+				}
+				random = {
+					chance = 40
+					character_event = { id = REIGN.44 days = 200 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.10
+	title = EVTNAME_REIGN_10
+	desc = EVTDESC_REIGN_10
+	picture = GFX_evt_pope
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = tiamat_reign
+	}
+	immediate = {
+		any_player = {
+			limit = {
+				independent = yes
+				is_landed = yes
+				prisoner = no
+				is_adult = yes
+				NOT = { character = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				OR = {
+					has_landed_title = k_papal_state
+					has_character_flag = last_dragonborn
+					OR = {
+						has_character_flag = is_arthur_pendragon
+						has_landed_title = e_britannia
+					}
+					AND = {
+						trait = vampire
+						trait = impaler
+						ROOT = {
+							NOT = { has_character_flag = reign_vlad_out }
+						}
+					}
+					AND = {
+						is_iberian_power_trigger = yes
+						has_character_flag = tiamat_resist
+					}
+					AND = {
+						capital_scope = { region = world_europe_west_gaul }
+						realm_size >= 10
+						ROOT = {
+							NOT = { has_character_flag = reign_gaul_out }
+						}
+					}
+				}
+			}
+			character_event = { id = REIGN.13 days = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_10
+		scaled_wealth = -1
+		add_character_modifier = { name = wyrm_walls years = 4 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_10
+		scaled_wealth = -1
+		add_character_modifier = { name = wyrm_muster years = 4 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+	option = {
+		name = EVTOPTC_REIGN_10
+		trigger = {
+			scaled_wealth >= 5
+		}
+		scaled_wealth = -5
+		prestige = -300
+		custom_tooltip = { text = reign_gaul_tt }
+		hidden_effect = { set_character_flag = reign_gaul_out }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.11
+	title = EVTNAME_REIGN_11
+	desc = EVTDESC_REIGN_11
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = tiamat_reign
+	}
+	option = {
+		name = EVTOPTA_REIGN_11
+		custom_tooltip = { text = reign_brood_tt }
+		add_character_modifier = { name = reign_blood years = 10 }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = tiamat_gate }
+			spawn_unit = {
+				province = event_target:tiamat_gate
+				home = event_target:tiamat_gate
+				owner = THIS
+				troops = {
+					dragon_cavalry = { 100 100 }
+					heavy_infantry = { 3000 3000 }
+				}
+				attrition = 0.25
+				maintenance_multiplier = 0
+				reinforce_rate_multiplier = 0.25
+				cannot_inherit = yes
+				earmark = tiamat_brood
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_11
+		trigger = {
+			scaled_wealth >= 2
+			any_independent_ruler = {
+				trait = vampire
+				trait = impaler
+				NOT = { character = ROOT }
+			}
+		}
+		scaled_wealth = -2
+		prestige = -500
+		custom_tooltip = { text = reign_vlad_tt }
+		hidden_effect = { set_character_flag = reign_vlad_out }
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_REIGN_11
+		prestige = 500
+		add_character_modifier = { name = wyrm_strike years = 3 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.13
+	title = EVTNAME_REIGN_13
+	desc = EVTDESC_REIGN_13
+	picture = GFX_evt_pope
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_REIGN_13
+		piety = 100
+		add_character_modifier = { name = wyrm_against_mother years = 4 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_13
+		prestige = -25
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.12
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = tiamat_reign
+		independent = yes
+		NOT = { has_character_flag = reign_war }
+	}
+	immediate = {
+		clr_global_flag = reign_leader_found
+		random_independent_ruler = {
+			limit = {
+				ai = yes
+				NOT = { war_with = ROOT }
+				independent = yes
+				is_landed = yes
+				prisoner = no
+				is_adult = yes
+				NOT = { character = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				OR = {
+					has_landed_title = k_papal_state
+					has_character_flag = last_dragonborn
+					OR = {
+						has_character_flag = is_arthur_pendragon
+						has_landed_title = e_britannia
+					}
+					AND = {
+						trait = vampire
+						trait = impaler
+						ROOT = {
+							NOT = { has_character_flag = reign_vlad_out }
+						}
+					}
+					AND = {
+						is_iberian_power_trigger = yes
+						has_character_flag = tiamat_resist
+					}
+					AND = {
+						capital_scope = { region = world_europe_west_gaul }
+						realm_size >= 10
+						ROOT = {
+							NOT = { has_character_flag = reign_gaul_out }
+						}
+					}
+				}
+				has_landed_title = k_papal_state
+			}
+			save_global_event_target_as = reign_leader
+			set_global_flag = reign_leader_found
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = reign_leader_found }
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					NOT = { war_with = ROOT }
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					OR = {
+						has_landed_title = k_papal_state
+						has_character_flag = last_dragonborn
+						OR = {
+							has_character_flag = is_arthur_pendragon
+							has_landed_title = e_britannia
+						}
+						AND = {
+							trait = vampire
+							trait = impaler
+							ROOT = {
+								NOT = { has_character_flag = reign_vlad_out }
+							}
+						}
+						AND = {
+							is_iberian_power_trigger = yes
+							has_character_flag = tiamat_resist
+						}
+						AND = {
+							capital_scope = { region = world_europe_west_gaul }
+							realm_size >= 10
+							ROOT = {
+								NOT = { has_character_flag = reign_gaul_out }
+							}
+						}
+					}
+					OR = {
+						has_character_flag = is_arthur_pendragon
+						has_landed_title = e_britannia
+					}
+				}
+				save_global_event_target_as = reign_leader
+				set_global_flag = reign_leader_found
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = reign_leader_found }
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					NOT = { war_with = ROOT }
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					OR = {
+						has_landed_title = k_papal_state
+						has_character_flag = last_dragonborn
+						OR = {
+							has_character_flag = is_arthur_pendragon
+							has_landed_title = e_britannia
+						}
+						AND = {
+							trait = vampire
+							trait = impaler
+							ROOT = {
+								NOT = { has_character_flag = reign_vlad_out }
+							}
+						}
+						AND = {
+							is_iberian_power_trigger = yes
+							has_character_flag = tiamat_resist
+						}
+						AND = {
+							capital_scope = { region = world_europe_west_gaul }
+							realm_size >= 10
+							ROOT = {
+								NOT = { has_character_flag = reign_gaul_out }
+							}
+						}
+					}
+					capital_scope = { region = world_europe_west_gaul }
+				}
+				save_global_event_target_as = reign_leader
+				set_global_flag = reign_leader_found
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = reign_leader_found }
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					NOT = { war_with = ROOT }
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					OR = {
+						has_landed_title = k_papal_state
+						has_character_flag = last_dragonborn
+						OR = {
+							has_character_flag = is_arthur_pendragon
+							has_landed_title = e_britannia
+						}
+						AND = {
+							trait = vampire
+							trait = impaler
+							ROOT = {
+								NOT = { has_character_flag = reign_vlad_out }
+							}
+						}
+						AND = {
+							is_iberian_power_trigger = yes
+							has_character_flag = tiamat_resist
+						}
+						AND = {
+							capital_scope = { region = world_europe_west_gaul }
+							realm_size >= 10
+							ROOT = {
+								NOT = { has_character_flag = reign_gaul_out }
+							}
+						}
+					}
+					trait = vampire
+					trait = impaler
+				}
+				save_global_event_target_as = reign_leader
+				set_global_flag = reign_leader_found
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = reign_leader_found }
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					NOT = { war_with = ROOT }
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					OR = {
+						has_landed_title = k_papal_state
+						has_character_flag = last_dragonborn
+						OR = {
+							has_character_flag = is_arthur_pendragon
+							has_landed_title = e_britannia
+						}
+						AND = {
+							trait = vampire
+							trait = impaler
+							ROOT = {
+								NOT = { has_character_flag = reign_vlad_out }
+							}
+						}
+						AND = {
+							is_iberian_power_trigger = yes
+							has_character_flag = tiamat_resist
+						}
+						AND = {
+							capital_scope = { region = world_europe_west_gaul }
+							realm_size >= 10
+							ROOT = {
+								NOT = { has_character_flag = reign_gaul_out }
+							}
+						}
+					}
+					is_iberian_power_trigger = yes
+				}
+				save_global_event_target_as = reign_leader
+				set_global_flag = reign_leader_found
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = reign_leader_found
+			}
+			clr_global_flag = reign_leader_found
+			set_character_flag = reign_war
+			save_global_event_target_as = reign_avatar
+			any_independent_ruler = {
+				limit = {
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = {
+						suzerain = { character = ROOT }
+					}
+					OR = {
+						has_landed_title = k_papal_state
+						has_character_flag = last_dragonborn
+						OR = {
+							has_character_flag = is_arthur_pendragon
+							has_landed_title = e_britannia
+						}
+						AND = {
+							trait = vampire
+							trait = impaler
+							ROOT = {
+								NOT = { has_character_flag = reign_vlad_out }
+							}
+						}
+						AND = {
+							is_iberian_power_trigger = yes
+							has_character_flag = tiamat_resist
+						}
+						AND = {
+							capital_scope = { region = world_europe_west_gaul }
+							realm_size >= 10
+							ROOT = {
+								NOT = { has_character_flag = reign_gaul_out }
+							}
+						}
+					}
+				}
+				clr_character_flag = world_alliance_joined
+				clr_character_flag = world_alliance_asked
+				set_character_flag = world_alliance
+			}
+# Paz entre os aliados, para que todos consigam entrar
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = world_alliance
+					ai = yes
+				}
+				any_war = {
+					limit = {
+						attacker = {
+							ai = yes
+							has_character_flag = world_alliance
+						}
+						defender = { has_character_flag = world_alliance }
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:reign_leader = {
+				any_war = {
+					limit = {
+						attacker = { character = event_target:reign_leader }
+						NOT = {
+							defender = { character = ROOT }
+						}
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:reign_leader = {
+				capital_scope = { save_event_target_as = reign_muster }
+			}
+			c_toulouse = {
+				location = {
+					if = {
+						limit = {
+							has_owner = yes
+							owner = {
+								NOT = { character = ROOT }
+								NOT = { is_vassal_or_below_of = ROOT }
+								NOT = {
+									suzerain = { character = ROOT }
+								}
+							}
+						}
+						save_event_target_as = reign_muster
+					}
+				}
+			}
+			event_target:reign_leader = {
+				set_character_flag = reign_leader
+				set_character_flag = world_alliance_joined
+				wealth = 500
+				spawn_unit = {
+					province = event_target:reign_muster
+					home = event_target:reign_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.6
+					match_min = 5000
+					match_max = 16000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = world_alliance
+				}
+				if = {
+					limit = {
+						ROOT = {
+							check_variable = { which = reign_exiles value >= 1 }
+						}
+					}
+					spawn_unit = {
+						province = event_target:reign_muster
+						home = event_target:reign_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.1
+						match_min = 1000
+						match_max = 2500
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = world_alliance
+					}
+				}
+				if = {
+					limit = {
+						ROOT = {
+							check_variable = { which = reign_exiles value >= 3 }
+						}
+					}
+					spawn_unit = {
+						province = event_target:reign_muster
+						home = event_target:reign_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.1
+						match_min = 1000
+						match_max = 2500
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = world_alliance
+					}
+				}
+				unsafe_war = {
+					target = ROOT
+					casus_belli = world_against_tiamat
+				}
+			}
+			set_variable = { which = reign_exiles value = 0 }
+			character_event = { id = REIGN.14 }
+			character_event = { id = REIGN.15 days = 2 }
+			character_event = { id = REIGN.15 days = 45 }
+			character_event = { id = REIGN.15 days = 120 }
+		}
+	}
+}
+
+long_character_event = {
+	id = REIGN.14
+	title = EVTNAME_REIGN_14
+	desc = EVTDESC_REIGN_14
+	picture = GFX_evt_crusaders
+	border = GFX_event_long_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_14
+		add_character_modifier = { name = wyrm_stand years = 3 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_14
+		prestige = 200
+		add_character_modifier = { name = wyrm_strike years = 3 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.15
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		event_target:reign_leader = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = world_alliance
+				NOT = { character = event_target:reign_leader }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:reign_leader }
+				prisoner = no
+				NOT = {
+					suzerain = { character = ROOT }
+				}
+				NOT = { is_allied_with = ROOT }
+			}
+			if = {
+				limit = {
+					ai = yes
+				}
+				join_attacker_wars = event_target:reign_leader
+				character_event = { id = REIGN.16 days = 1 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = world_alliance_asked }
+				}
+				set_character_flag = world_alliance_asked
+				character_event = { id = REIGN.17 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.16
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+		war_with = event_target:reign_avatar
+		NOT = { has_character_flag = world_alliance_joined }
+	}
+	immediate = {
+		set_character_flag = world_alliance_joined
+		capital_scope = { save_event_target_as = reign_camp }
+		c_toulouse = {
+			location = {
+				if = {
+					limit = {
+						has_owner = yes
+						owner = {
+							NOT = { war_with = ROOT }
+						}
+					}
+					save_event_target_as = reign_camp
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { is_iberian_power_trigger = yes }
+			}
+			spawn_unit = {
+				province = event_target:reign_camp
+				home = event_target:reign_camp
+				owner = THIS
+				match_character = event_target:reign_avatar
+				match_mult = 0.12
+				match_min = 1200
+				match_max = 4000
+				attrition = 0.25
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = world_alliance
+			}
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.17
+	title = EVTNAME_REIGN_17
+	desc = EVTDESC_REIGN_17
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:reign_leader = {
+			is_alive = yes
+			war_with = FROM
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_17
+		custom_tooltip = { text = EVTOPTA_REIGN_17_TT }
+		trigger = {
+			NOT = { war_with = event_target:reign_leader }
+		}
+		prestige = 300
+		join_attacker_wars = event_target:reign_leader
+		hidden_effect = {
+			character_event = { id = REIGN.16 days = 1 }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_17
+		prestige = -100
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.21
+	title = EVTNAME_REIGN_21
+	desc = EVTDESC_REIGN_21
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	immediate = {
+		prestige = -1000
+		disband_event_forces = tiamat_brood
+		event_target:reign_leader = { character_event = { id = IBREL.50 days = 10 } }
+		clr_character_flag = tiamat_reign
+		clr_character_flag = reign_omen_1
+		clr_character_flag = reign_omen_2
+		clr_character_flag = reign_war
+		clr_character_flag = reign_victor
+		clr_character_flag = reign_plot
+		clr_character_flag = reign_gaul_out
+		clr_character_flag = reign_vlad_out
+		remove_character_modifier = reign_grip_1
+		remove_character_modifier = reign_grip_2
+		remove_character_modifier = reign_grip_3
+		clr_character_flag = council_wings_beaten
+		clr_character_flag = reign_burned
+		clr_character_flag = reign_fought
+		any_tributary = { remove_tributary = suzerain }
+		any_vassal = {
+			limit = {
+				real_tier = DUKE
+				capital_scope = { region = world_europe_west_iberia }
+			}
+			set_defacto_liege = THIS
+		}
+		any_independent_ruler = {
+			limit = {
+				OR = {
+					has_character_flag = tiamat_resist
+					has_character_flag = world_alliance
+				}
+			}
+			clr_character_flag = tiamat_resist
+			clr_character_flag = world_alliance
+			clr_character_flag = world_alliance_joined
+		}
+		if = {
+			limit = {
+				has_character_flag = tiamat_empire
+			}
+			clr_character_flag = tiamat_empire
+			remove_character_modifier = reign_empire
+			if = {
+				limit = {
+					has_landed_title = e_hispania
+				}
+				e_hispania = {
+					set_name = ""
+					adjective = ""
+					destroy_landed_title = THIS
+				}
+			}
+		}
+		any_player = {
+			limit = {
+				NOT = { character = ROOT }
+			}
+			character_event = { id = REIGN.25 days = 5 }
+		}
+		if = {
+			limit = {
+				has_character_flag = tiamat_fell_once
+			}
+			long_character_event = { id = WYRM.92 days = 5 }
+		}
+		else = {
+			set_character_flag = tiamat_fell_once
+			set_character_flag = tiamat_wounded
+			remove_character_modifier = wyrm_avatar
+			add_character_modifier = { name = wyrm_avatar_wounded duration = -1 }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_21
+		add_character_modifier = { name = wyrm_clipped years = 10 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.25
+	title = EVTNAME_REIGN_25
+	desc = EVTDESC_REIGN_25
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_REIGN_25
+		prestige = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_25
+		piety = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+long_character_event = {
+	id = REIGN.22
+	title = EVTNAME_REIGN_22
+	desc = EVTDESC_REIGN_22
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_long_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	immediate = {
+		disband_event_forces = world_alliance
+		clr_character_flag = reign_war
+		clr_character_flag = reign_omen_1
+		clr_character_flag = reign_omen_2
+		clr_character_flag = reign_gaul_out
+		clr_character_flag = reign_vlad_out
+		clr_character_flag = reign_victor
+		set_character_flag = reign_victor
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = world_alliance_joined
+				NOT = { character = ROOT }
+			}
+			clr_character_flag = world_alliance_joined
+			prestige = -300
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 1
+			}
+		}
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = world_alliance
+			}
+			clr_character_flag = world_alliance
+		}
+		any_player = {
+			limit = {
+				NOT = { character = ROOT }
+			}
+			character_event = { id = REIGN.24 days = 5 }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_22
+		prestige = 2000
+		custom_tooltip = { text = reign_ransom_tt }
+		hidden_effect = {
+			long_character_event = { id = REIGN.30 days = 30 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.24
+	title = EVTNAME_REIGN_24
+	desc = EVTDESC_REIGN_24
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_REIGN_24
+		prestige = 50
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_24
+		piety = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+long_character_event = {
+	id = REIGN.30
+	title = EVTNAME_REIGN_30
+	desc = EVTDESC_REIGN_30
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_long_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = reign_victor
+	}
+	option = {
+		name = EVTOPTA_REIGN_30
+		trigger = {
+			NOT = { has_character_flag = tiamat_empire }
+		}
+		custom_tooltip = { text = reign_serve_tt }
+		prestige = 2000
+		add_character_modifier = { name = reign_empire duration = -1 }
+		hidden_effect = {
+			set_character_flag = tiamat_empire
+			if = {
+				limit = { NOT = { has_global_flag = relic_crown } }
+				set_global_flag = relic_crown
+				add_artifact = crown_five_heads
+			}
+			if = {
+				limit = {
+					e_hispania = { has_holder = no }
+				}
+				e_hispania = { grant_title = ROOT }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_landed_title = e_hispania }
+				}
+				e_hispania = { usurp_title = ROOT }
+			}
+			e_hispania = {
+				set_name = EMPIRE_FIVE_HEADS
+				adjective = EMPIRE_FIVE_HEADS_ADJ
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_30
+		custom_tooltip = { text = reign_betray_tt }
+		hidden_effect = {
+			character_event = { id = REIGN.31 days = 3 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_REIGN_30
+		custom_tooltip = { text = reign_wait_tt }
+		piety = 100
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.31
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 1.5
+					learning >= 25
+				}
+				modifier = {
+					factor = 1.4
+					combat_rating >= 200
+				}
+				modifier = {
+					factor = 1.4
+					NOT = { has_character_modifier = reign_grip_2 }
+					NOT = { has_character_modifier = reign_grip_3 }
+				}
+				modifier = {
+					factor = 0.6
+					has_character_modifier = reign_grip_3
+				}
+				long_character_event = { id = REIGN.32 days = 4 }
+			}
+			60 = {
+				long_character_event = { id = REIGN.33 days = 4 }
+			}
+		}
+	}
+}
+
+long_character_event = {
+	id = REIGN.32
+	title = EVTNAME_REIGN_32
+	desc = EVTDESC_REIGN_32
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_long_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	immediate = {
+		clr_character_flag = tiamat_reign
+		clr_character_flag = reign_omen_1
+		clr_character_flag = reign_omen_2
+		clr_character_flag = reign_war
+		clr_character_flag = reign_victor
+		clr_character_flag = reign_plot
+		clr_character_flag = reign_gaul_out
+		clr_character_flag = reign_vlad_out
+		remove_character_modifier = reign_grip_1
+		remove_character_modifier = reign_grip_2
+		remove_character_modifier = reign_grip_3
+		clr_character_flag = council_wings_beaten
+		clr_character_flag = tiamat_avatar
+		clr_global_flag = tiamat_released
+		set_global_flag = tiamat_devoured
+		remove_character_modifier = wyrm_avatar
+		remove_character_modifier = reign_blood
+		if = {
+			limit = {
+				trait = possessed
+			}
+			remove_trait = possessed
+		}
+		if = {
+			limit = {
+				trait = demi_god
+			}
+			remove_trait = demi_god
+		}
+		if = {
+			limit = { trait = tiamat }
+			remove_trait = tiamat
+		}
+		remove_character_modifier = tiamat_fed
+		remove_character_modifier = tiamat_starving
+		remove_character_modifier = tiamat_raving
+		if = {
+			limit = { character = 268302 }
+			set_name = "Davakonus"
+		}
+		add_trait = god
+		any_player = {
+			limit = {
+				NOT = { character = ROOT }
+			}
+			character_event = { id = WYRM.67 days = 5 }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_32
+		add_character_modifier = { name = wyrm_devourer duration = -1 }
+		prestige = 3000
+		piety = 3000
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+long_character_event = {
+	id = REIGN.33
+	title = EVTNAME_REIGN_33
+	desc = EVTDESC_REIGN_33
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_long_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	immediate = {
+		any_tributary = { remove_tributary = suzerain }
+		any_vassal = {
+			limit = {
+				real_tier = DUKE
+				capital_scope = { region = world_europe_west_iberia }
+			}
+			set_defacto_liege = THIS
+		}
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = tiamat_resist
+			}
+			clr_character_flag = tiamat_resist
+		}
+		clr_global_flag = tiamat_released
+		clr_global_flag = council_of_wings
+	}
+	option = {
+		name = EVTOPTA_REIGN_33
+		prestige = 500
+		death = { death_reason = death_battle }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.40
+	title = EVTNAME_REIGN_40
+	desc = EVTDESC_REIGN_40
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_40
+		add_character_modifier = { name = reign_grip_1 duration = -1 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_40
+		trigger = {
+			piety >= 500
+		}
+		piety = -500
+		custom_tooltip = { text = reign_fight_tt }
+		hidden_effect = { set_character_flag = reign_fought }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.41
+	title = EVTNAME_REIGN_41
+	desc = EVTDESC_REIGN_41
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_41
+		remove_character_modifier = reign_grip_1
+		add_character_modifier = { name = reign_grip_2 duration = -1 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_41
+		trigger = {
+			piety >= 750
+		}
+		piety = -750
+		custom_tooltip = { text = reign_fight_tt }
+		hidden_effect = { set_character_flag = reign_fought }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.42
+	title = EVTNAME_REIGN_42
+	desc = EVTDESC_REIGN_42
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_42
+		remove_character_modifier = reign_grip_2
+		add_character_modifier = { name = reign_grip_3 duration = -1 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_42
+		trigger = {
+			piety >= 1000
+		}
+		piety = -1000
+		custom_tooltip = { text = reign_fight_tt }
+		hidden_effect = { set_character_flag = reign_fought }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.44
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = tiamat_reign
+		prisoner = no
+	}
+	immediate = {
+		clr_character_flag = reign_plot
+		set_character_flag = reign_plot
+		clr_character_flag = reign_plot_on
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						any_vassal = {
+							is_playable = yes
+							is_adult = yes
+							prisoner = no
+							higher_tier_than = COUNT
+						}
+					}
+				}
+				random_vassal = {
+					limit = {
+						is_playable = yes
+						is_adult = yes
+						prisoner = no
+						higher_tier_than = COUNT
+					}
+					save_event_target_as = reign_traitor
+				}
+				set_character_flag = reign_plot_on
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						any_child = {
+							is_alive = yes
+							is_adult = yes
+							prisoner = no
+							NOT = { has_character_flag = tiamat_host }
+						}
+					}
+				}
+				random_child = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { has_character_flag = tiamat_host }
+					}
+					save_event_target_as = reign_traitor
+				}
+				set_character_flag = reign_plot_on
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						any_spouse = {
+							is_alive = yes
+							is_adult = yes
+							prisoner = no
+							NOT = { has_character_flag = tiamat_host }
+						}
+					}
+				}
+				random_spouse = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { has_character_flag = tiamat_host }
+					}
+					save_event_target_as = reign_traitor
+				}
+				set_character_flag = reign_plot_on
+			}
+			5 = { clr_character_flag = reign_plot_on }
+		}
+		if = {
+			limit = {
+				has_character_flag = reign_plot_on
+			}
+			clr_character_flag = reign_plot_on
+			random_list = {
+				60 = {
+					modifier = {
+						factor = 2
+						intrigue >= 15
+					}
+					modifier = {
+						factor = 0.5
+						has_character_modifier = reign_grip_3
+					}
+					character_event = { id = REIGN.45 days = 5 }
+				}
+				40 = {
+					character_event = { id = REIGN.46 days = 120 random = 120 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.45
+	title = EVTNAME_REIGN_45
+	desc = EVTDESC_REIGN_45
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		event_target:reign_traitor = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_REIGN_45
+		trigger = {
+			event_target:reign_traitor = { is_alive = yes }
+		}
+		event_target:reign_traitor = { imprison = ROOT }
+		add_character_modifier = { name = reign_purge years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_45
+		trigger = {
+			event_target:reign_traitor = { is_alive = yes }
+		}
+		event_target:reign_traitor = {
+			death = {
+				death_reason = death_sacrificed
+				killer = ROOT
+			}
+		}
+		add_character_modifier = { name = wyrm_terror years = 5 }
+		piety = -200
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = EVTOPTC_REIGN_45
+		custom_tooltip = { text = reign_plot_tt }
+		piety = 300
+		hidden_effect = {
+			character_event = { id = REIGN.46 days = 120 random = 120 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.46
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		event_target:reign_traitor = { is_alive = yes }
+		event_target:reign_traitor = { prisoner = no }
+	}
+	immediate = {
+		random_list = {
+			35 = {
+				character_event = { id = REIGN.47 }
+			}
+			35 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						any_independent_ruler = {
+							has_character_flag = last_dragonborn
+							NOT = { character = ROOT }
+						}
+					}
+				}
+				character_event = { id = REIGN.48 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						event_target:reign_traitor = {
+							vassal_of = ROOT
+							is_playable = yes
+							higher_tier_than = COUNT
+						}
+					}
+				}
+				character_event = { id = REIGN.49 }
+			}
+			20 = {
+				character_event = { id = REIGN.45 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.47
+	title = EVTNAME_REIGN_47
+	desc = EVTDESC_REIGN_47
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	option = {
+		name = EVTOPTA_REIGN_47
+		add_trait = wounded
+		prestige = -200
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_47
+		add_trait = wounded
+		piety = 300
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = {
+		name = EVTOPTC_REIGN_47
+		trigger = {
+			event_target:reign_traitor = { is_alive = yes }
+		}
+		add_trait = wounded
+		event_target:reign_traitor = { imprison = ROOT }
+		add_character_modifier = { name = reign_purge years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.48
+	title = EVTNAME_REIGN_48
+	desc = EVTDESC_REIGN_48
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+	immediate = {
+		random_independent_ruler = {
+			limit = {
+				has_character_flag = last_dragonborn
+				NOT = { character = ROOT }
+			}
+			clr_character_flag = dborn_challenged
+			add_character_modifier = { name = reign_gate years = 10 }
+			character_event = { id = REIGN.50 days = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_48
+		custom_tooltip = { text = reign_gate_tt }
+		prestige = 200
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_REIGN_48
+		custom_tooltip = { text = reign_gate_tt }
+		scaled_wealth = -0.5
+		add_character_modifier = { name = wyrm_walls years = 5 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.50
+	title = EVTNAME_REIGN_50
+	desc = EVTDESC_REIGN_50
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+	option = {
+		name = EVTOPTA_REIGN_50
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = REIGN.49
+	title = EVTNAME_REIGN_49
+	desc = EVTDESC_REIGN_49
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = tiamat_avatar
+		event_target:reign_traitor = { is_alive = yes }
+		event_target:reign_traitor = { vassal_of = ROOT }
+	}
+	immediate = {
+		event_target:reign_traitor = {
+			set_defacto_liege = THIS
+			set_character_flag = tiamat_resist
+		}
+	}
+	option = {
+		name = EVTOPTA_REIGN_49
+		custom_tooltip = { text = reign_target_tt }
+		prestige = -100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+long_character_event = {
+	id = REIGN.60
+	title = EVTNAME_REIGN_60
+	desc = EVTDESC_REIGN_60
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_long_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = iberia_chronicle_back
+		character_event = { id = IBCHRON.1 }
+	}
+	option = { name = iberia_chronicle_close }
+}

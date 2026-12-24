@@ -1,0 +1,86 @@
+# Sangue e Lua: disputa pelas reliquias. ROOT e o dono, FROM quem quer
+targeted_decisions = {
+	bm_relic_take = {
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 24
+		only_playable = yes
+		from_potential = {
+			independent = yes
+			prisoner = no
+			OR = {
+				trait = vampire
+				trait = werewolf
+				has_character_flag = bm_league
+				has_character_flag = bm_hunt
+			}
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			any_artifact = { has_artifact_flag = bm_relic }
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			FROM = {
+				is_adult = yes
+				is_incapable = no
+				NOT = { war_with = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { trait = wounded }
+				scaled_wealth >= 1
+				custom_tooltip = {
+					text = bm_relic_wait_tt
+					OR = {
+						NOT = { has_character_flag = bm_relic_wait }
+						had_character_flag = { flag = bm_relic_wait years >= 5 }
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = { text = bm_relic_take_tt }
+			hidden_effect = {
+				save_event_target_as = bm_owner
+				random_artifact = {
+					limit = {
+						has_artifact_flag = bm_relic
+					}
+					save_event_target_as = bm_prize
+				}
+				FROM = {
+					clr_character_flag = bm_relic_wait
+					set_character_flag = bm_relic_wait
+					character_event = { id = BLOODMOON.501 days = 3 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						trait = vampire
+						FROM = { trait = werewolf }
+					}
+					AND = {
+						trait = werewolf
+						FROM = { trait = vampire }
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					NOR = {
+						intrigue >= 12
+						combat_rating >= 100
+					}
+				}
+			}
+		}
+	}
+}
