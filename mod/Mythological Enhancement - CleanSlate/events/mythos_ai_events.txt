@@ -38,6 +38,16 @@ character_event = {
 			character_event = { id = MAI.2 days = 5 random = 330 }
 		}
 		character_event = { id = MAI.3 days = 5 random = 330 }
+		# Em guerra, quem tem reserva contrata profissionais
+		if = {
+			limit = {
+				war = yes
+				wealth >= 400
+				higher_tier_than = COUNT
+				independent = yes
+			}
+			character_event = { id = MAI.5 days = 5 random = 90 }
+		}
 	}
 }
 
@@ -136,6 +146,63 @@ character_event = {
 				prisoner = no
 			}
 			add_spouse = ROOT
+		}
+	}
+}
+
+# MAI.5 - Reserva de guerra: rei ou duque independente da IA paga soldados profissionais ate o fim da guerra
+character_event = {
+	id = MAI.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = yes
+	only_rulers = yes
+
+	trigger = {
+		war = yes
+		wealth >= 400
+		independent = yes
+		capital_scope = { controlled_by = ROOT }
+	}
+
+	immediate = {
+		if = {
+			limit = { wealth >= 1000 }
+			wealth = -500
+			capital_scope = { save_event_target_as = mythos_ai_muster }
+			spawn_unit = {
+				province = event_target:mythos_ai_muster
+				home = event_target:mythos_ai_muster
+				owner = THIS
+				troops = {
+					heavy_infantry = { 1000 1000 }
+					pikemen = { 400 400 }
+					archers = { 400 400 }
+					knights = { 200 200 }
+				}
+				attrition = 1.0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
+		}
+		else = {
+			wealth = -250
+			capital_scope = { save_event_target_as = mythos_ai_muster }
+			spawn_unit = {
+				province = event_target:mythos_ai_muster
+				home = event_target:mythos_ai_muster
+				owner = THIS
+				troops = {
+					heavy_infantry = { 500 500 }
+					pikemen = { 200 200 }
+					archers = { 200 200 }
+					knights = { 100 100 }
+				}
+				attrition = 1.0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
 		}
 	}
 }

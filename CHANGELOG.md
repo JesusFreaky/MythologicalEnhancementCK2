@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### IA mais inteligente, etapas 3 e 4
+
+- Nova decisão "Raise a Royal Guard": duques, reis e imperadores independentes pagam 150 de ouro e ganham 1.000 de limite de retinue por 15 anos. Antes, reinos pequenos não tinham limite nem para uma retinue. Vale para jogador e IA, pelo mesmo preço.
+- Reis e imperadores da IA não escolhem mais as duas retinues comuns de arqueiros, e as tribos da IA deixam de lado as duas só de infantaria leve ou arqueiros.
+- Reserva de guerra: em guerra, duque, rei ou imperador independente da IA com 400 de ouro ou mais paga 250 por 1.000 soldados profissionais, até o fim da guerra. Com 1.000 de ouro, paga 500 por 2.000. No máximo uma vez por ano.
+- Dificuldade Hard: a IA passa a ter +15% de moral (era 25%), +15% de imposto (era 10%) e +25% de limite de retinue.
+- Dificuldade Very Hard: a IA passa a ter +30% de moral (era 50%), +30% de imposto (era 20%), +50% de limite de retinue e +10% de tropas. O jogador perde 10% de moral (era 25%).
+
 ### Arthur, Ragnarr e as linhagens da Tiamat
 
 - Arthur: ao virar Rei de Gales, escolhe como preparar o reino. A IA espera 5 anos antes de receber as claims da Inglaterra, e a Coalizão Saxã só aparece 3 anos depois das claims e fora de outra guerra.
