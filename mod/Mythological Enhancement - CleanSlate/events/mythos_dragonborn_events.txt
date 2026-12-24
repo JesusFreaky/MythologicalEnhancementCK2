@@ -2500,8 +2500,10 @@ character_event = {
 					event_target:dborn_foe = { has_character_modifier = wyrm_devourer }
 				}
 				event_target:dborn_foe = { character_event = { id = DBORN.69 days = 1 } }
+				# A primeira derrota nunca mata: o heroi volta mais forte
 				if = {
 					limit = {
+						has_character_flag = dborn_fell_once
 						any_child = {
 							is_alive = yes
 							prisoner = no
@@ -2571,7 +2573,7 @@ long_character_event = {
 			character_event = { id = DBORN.49 days = 5 }
 		}
 		ai_chance = {
-			factor = 50
+			factor = 200
 		}
 	}
 
@@ -2650,6 +2652,7 @@ character_event = {
 	option = {
 		name = EVTOPTA_DBORN_68
 		add_trait = maimed
+		hidden_effect = { set_character_flag = dborn_fell_once }
 		prestige = -500
 		custom_tooltip = { text = dborn_souls_lost_tt }
 		hidden_effect = { set_variable = { which = dborn_souls value = 0 } }

@@ -44,13 +44,12 @@ decisions = {
 			prisoner = no
 			is_incapable = no
 			is_inaccessible_trigger = no
-			war = no
 			NOT = { trait = wounded }
 			custom_tooltip = {
 				text = dborn_hunt_cd_tt
 				OR = {
 					NOT = { has_character_flag = dborn_hunting }
-					had_character_flag = { flag = dborn_hunting days >= 540 }
+					had_character_flag = { flag = dborn_hunting days >= 365 }
 				}
 			}
 		}
@@ -250,7 +249,7 @@ decisions = {
 		}
 
 		ai_will_do = {
-			factor = 0.4
+			factor = 1
 			modifier = {
 				factor = 0
 				NOT = { has_character_modifier = dborn_fall_2 }

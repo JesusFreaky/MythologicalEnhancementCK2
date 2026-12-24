@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### Tiber Septim: a ascensão inevitável
+
+- **Tiber entre os mais fortes do mundo:** gênio, poderoso, estrategista brilhante e grande guerreiro desde o começo. Depois do terceiro ano vira guerreiro formidável, e cresce em quatro etapas até o sétimo ano. A linhagem Septim também ficou mais forte.
+- **War of the Bell:** a cada dois anos, mais ou menos, ele marcha contra um rei dragão da Ibéria, a começar por Aragão, com um exército sem custo que vai embora na paz. Se vencer, toma a coroa. Se perder, não perde terra e tenta de novo.
+- **War against Tiamat:** quando a quinta cabeça acorda, ele marcha contra o corpo de Tiamat e volta a cada 4 anos, até um dos dois cair. Se vencer, ela dorme.
+- **Ele não some mais:** a IA sai da prisão, da vassalagem e da dívida. Sem terra, ele retoma Lleida. A primeira derrota em duelo nunca mata.
+- **Septim Dominion:** depois de vencer Tiamat, com 10 condados na Ibéria e uma coroa de rei, ele pode fundar um império.
+- A caça a dragões agora pode ser feita uma vez por ano, mesmo em guerra.
+
 ### Ramesses: três escolhas no começo e nove tramas novas
 
 - **Três escolhas quando ele acorda**, para o jogador e para a IA: como tomar o Egito, como pôr o mundo em ordem (os quatro caminhos) e quem ele procura primeiro.
