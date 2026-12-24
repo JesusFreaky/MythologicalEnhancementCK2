@@ -31,6 +31,22 @@ character_event = {
 			limit = { is_iberian_power_trigger = yes }
 			set_truce = { who = ROOT years = 10 }
 		}
+		# Guarda de Montserrat: sem custo e recompoe as perdas devagar
+		capital_scope = { save_event_target_as = dborn_home }
+		spawn_unit = {
+			province = event_target:dborn_home
+			home = event_target:dborn_home
+			owner = THIS
+			troops = {
+				heavy_infantry = { 450 450 }
+				archers = { 200 200 }
+				knights = { 150 150 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = dborn_guard
+		}
 		character_event = { id = DBORN.2 days = 20 }
 	}
 }
@@ -2440,18 +2456,22 @@ character_event = {
 				}
 				modifier = {
 					factor = 1.3
-					combat_rating_diff = { who = event_target:dborn_foe value >= 10 }
+					event_target:dborn_foe = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 50 } }
+					}
 				}
 				modifier = {
 					factor = 1.3
-					combat_rating_diff = { who = event_target:dborn_foe value >= 40 }
+					event_target:dborn_foe = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 20 } }
+					}
 				}
 				character_event = { id = DBORN.66 days = 1 }
 			}
 			60 = {
 				modifier = {
 					factor = 1.3
-					event_target:dborn_foe = { combat_rating_diff = { who = ROOT value >= 40 } }
+					event_target:dborn_foe = { combat_rating_diff = { who = ROOT value >= 100 } }
 				}
 				modifier = {
 					factor = 1.3

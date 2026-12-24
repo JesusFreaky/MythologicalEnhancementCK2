@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- Dragões equilibrados: Hel, Long e High somam +8 em atributos, cada um com um ponto forte e um preço. Hel vence batalhas e perde vassalos, Long tem ouro e tramas e comanda mal, High tem vassalos leais e muralhas e é fraco em intriga. Não testado no jogo.
+- Linhagem Septim: mais saúde, vantagem em duelos contra dragões e uma guarda de 800 homens sem custo no início. Os Gritos dão cerca de metade do Combat Rating de antes.
 - O último Dragonborn, nas quatro datas: Tiber Septim em 769, e os descendentes Wulfharth, Uriel e Martin em 867, 936 e 1066. É um conde jogável em Lleida, que sai da república de Barcelona. Os monges mudos de Montserrat o chamam, e só a linhagem Septim pode carregar almas e falar os Gritos. Não testado no jogo.
 - Caça a dragões e almas: cada dragão morto dá uma alma, e as almas compram os Gritos Fire, Force, Storm e Dragonfall, com três palavras cada. Fire, Force e Storm também podem ser usados na guerra. Outros quatro, Body, Blade, Mind e Heart, melhoram o próprio personagem: corpo, combate, educação, inteligência e personalidade.
 - As repúblicas Dragonborn decidem se apoiam ou vendem o herói, peregrinos defendem Montserrat, e Davakonus reage quando o herói cresce.
