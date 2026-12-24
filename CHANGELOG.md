@@ -3,7 +3,7 @@
 ## Em develop
 
 - Order of Saint Michael: o botão de entrar não tinha nenhum evento ligado a ele, então ninguém conseguia se juntar. Agora entra quem cumpre os requisitos. Ainda sem teste no jogo.
-- Linhagem Septim: Tiber e os descendentes têm rosto humano (nórdico) em vez de dragão.
+- Dragonborn com rosto humano em vez de dragão: castelhano nas repúblicas da Ibéria e nórdico na linhagem Septim. Vale para os personagens do history, os filhos e os cortesãos gerados em cortes de Dragonborn.
 - Correção da principal suspeita do crash nos primeiros dias: as culturas Hel Draconic e Jade Draconic não tinham nenhuma dinastia própria, então o jogo não tinha de onde tirar casas para gerar nobres. Cada uma ganhou 30. Ainda sem teste no jogo.
 - Título de cavaleiro da Távola Redonda: removido um campo inválido que gerava erro no log.
 

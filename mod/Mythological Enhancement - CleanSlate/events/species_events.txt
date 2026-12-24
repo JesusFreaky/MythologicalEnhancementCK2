@@ -1492,7 +1492,22 @@ character_event = {
 		# No parents
 		else = {
 			set_character_flag = test_no_parents
+			# Cortes de Dragonborn: gente com rosto humano, nao dragoes
 			if = {
+				limit = {
+					graphical_culture = dragongfx
+					OR = {
+						trait = dragonborn
+						employer = {
+							trait = dragonborn
+							NOT = { trait = dragon }
+						}
+					}
+				}
+				add_trait = dragonborn
+				set_graphical_culture = castilian
+			}
+			else_if = {
 				limit = { graphical_culture = dragongfx }
 				add_trait = dragon
 			}

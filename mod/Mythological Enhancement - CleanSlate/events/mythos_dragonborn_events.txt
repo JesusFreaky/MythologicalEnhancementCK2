@@ -2711,7 +2711,7 @@ character_event = {
 	}
 }
 
-# Filhos da linhagem Septim nascem com rosto humano, nao de dragao
+# Filhos de Dragonborn nascem com rosto humano: nordico na linhagem Septim, castelhano nos demais
 character_event = {
 	id = DBORN.5
 	hide_window = yes
@@ -2721,12 +2721,25 @@ character_event = {
 		NOT = { trait = dragon }
 		graphical_culture = dragongfx
 		OR = {
-			father_even_if_dead = { is_septim_line_trigger = yes }
-			mother_even_if_dead = { is_septim_line_trigger = yes }
+			father_even_if_dead = { trait = dragonborn }
+			mother_even_if_dead = { trait = dragonborn }
 		}
+		NOT = { father_even_if_dead = { trait = dragon } }
+		NOT = { mother_even_if_dead = { trait = dragon } }
 	}
 
 	immediate = {
-		set_graphical_culture = norse
+		if = {
+			limit = {
+				OR = {
+					father_even_if_dead = { is_septim_line_trigger = yes }
+					mother_even_if_dead = { is_septim_line_trigger = yes }
+				}
+			}
+			set_graphical_culture = norse
+		}
+		else = {
+			set_graphical_culture = castilian
+		}
 	}
 }

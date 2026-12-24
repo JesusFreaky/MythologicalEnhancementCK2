@@ -1,7 +1,19 @@
 # Mythological Enhancement: blocos novos de common/scripted_effects/00_scripted_effects.txt
 
 set_new_character_race = {
+	# Cortes de Dragonborn: gente com rosto humano, nao dragoes
 	if = {
+		limit = {
+			graphical_culture = dragongfx
+			ROOT = {
+				trait = dragonborn
+				NOT = { trait = dragon }
+			}
+		}
+		add_trait = dragonborn
+		set_graphical_culture = castilian
+	}
+	else_if = {
 		limit = { graphical_culture = dragongfx }
 		add_trait = dragon
 	}
