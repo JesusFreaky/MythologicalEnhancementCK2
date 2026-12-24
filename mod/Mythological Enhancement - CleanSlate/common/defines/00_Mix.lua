@@ -106,10 +106,10 @@ NDefines.NMilitary.MORALELOSS_FACTOR = 1.0
 NDefines.NMilitary.NUMBER_OF_RETREAT_DAYS = 4
 NDefines.NMilitary.LEVY_PERCENT_BEFORE_CAN_RAISE = 0.2
 
-NDefines.NTechnology.BASE_NEIGHBOUR_SPREAD_BONUS = 0.10		-- bonus for each neighbour with the tech
-NDefines.NTechnology.IDEAL_YEAR_LEVEL_0 = 850				-- the chance to get a progress to this level will increase after this date and decrease before it
-NDefines.NTechnology.IDEAL_YEAR_LEVEL_8 = 1600
-NDefines.NTechnology.IDEAL_YEAR_AHEAD_PENALTY_INVEST = 2.0	-- Percent increase in cost pre level ahead of ideal date
+NDefines.NTechnology.BASE_NEIGHBOUR_SPREAD_BONUS = 0.05		-- bonus for each neighbour with the tech
+NDefines.NTechnology.IDEAL_YEAR_LEVEL_0 = 500				-- the chance to get a progress to this level will increase after this date and decrease before it
+NDefines.NTechnology.IDEAL_YEAR_LEVEL_8 = 1250
+NDefines.NTechnology.IDEAL_YEAR_AHEAD_PENALTY_INVEST = 0.6	-- Percent increase in cost pre level ahead of ideal date
 
 NDefines.NDisease.SMALL_TOWN_INCOME = 40.0 -- A coastal town with this income has no chance of starting an outbreak
 NDefines.NDisease.BIG_TOWN_INCOME = 70.0 -- A coastal town with this income is always a candidate for starting an outbreak

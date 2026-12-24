@@ -2,6 +2,8 @@
 
 ## Em develop
 
+- **Ritmo da tecnologia:** um arquivo antigo de ajustes anulava o ritmo que tínhamos combinado. O nível 0 "ideal" volta para 500 e o nível 8 para 1250 (estava em 850 e 1600), e cada nível adiantado encarece 60% em vez de 200%. A difusão entre vizinhos fica em 0,05 (estava em 0,10), como planejado.
+
 ### Correções do primeiro teste do Garshasp
 
 - **Gigantes com tipo fixo:** o Garshasp agora é sempre Frost Giant. O jogo sorteava o tipo dele e de outros 27 gigantes, que também ficaram fixos conforme a lenda de cada um.
