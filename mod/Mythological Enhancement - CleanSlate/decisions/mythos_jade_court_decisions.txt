@@ -1,0 +1,229 @@
+# Mythological Enhancement: Lindwyr e a Corte de Jade
+decisions = {
+	jade_spies = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = jade_court
+			independent = yes
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = jade_spied_cd_tt
+				OR = {
+					NOT = { has_character_flag = jade_spied }
+					had_character_flag = { flag = jade_spied years >= 2 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			clr_character_flag = jade_spied
+			set_character_flag = jade_spied
+			hidden_effect = { character_event = { id = JADE.10 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	jade_blackmail = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = jade_court
+			independent = yes
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = jade_need3_tt
+				check_variable = { which = jade_secrets value >= 3 }
+			}
+			custom_tooltip = {
+				text = jade_blackmailed_cd_tt
+				OR = {
+					NOT = { has_character_flag = jade_blackmailed }
+					had_character_flag = { flag = jade_blackmailed years >= 3 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = jade_blackmailed
+			set_character_flag = jade_blackmailed
+			hidden_effect = { character_event = { id = JADE.30 } }
+		}
+
+		ai_will_do = {
+			factor = 0.7
+		}
+	}
+
+	jade_crown_puppet = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = jade_court
+			independent = yes
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = jade_need6_tt
+				check_variable = { which = jade_secrets value >= 6 }
+			}
+			scaled_wealth >= 0.75
+			custom_tooltip = {
+				text = jade_crowned_cd_tt
+				OR = {
+					NOT = { has_character_flag = jade_crowned }
+					had_character_flag = { flag = jade_crowned years >= 12 }
+				}
+			}
+			custom_tooltip = {
+				text = jade_puppet_tt
+				any_independent_ruler = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = { text = jade_secm6_tt }
+			hidden_effect = { subtract_variable = { which = jade_secrets value = 6 } }
+			scaled_wealth = -0.75
+			clr_character_flag = jade_crowned
+			set_character_flag = jade_crowned
+			hidden_effect = { character_event = { id = JADE.40 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	jade_embassy = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = jade_court
+			independent = yes
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			scaled_wealth >= 1
+			prestige >= 200
+			custom_tooltip = {
+				text = jade_embassy_sent_cd_tt
+				OR = {
+					NOT = { has_character_flag = jade_embassy_sent }
+					had_character_flag = { flag = jade_embassy_sent years >= 12 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -1
+			clr_character_flag = jade_embassy_sent
+			set_character_flag = jade_embassy_sent
+			hidden_effect = { character_event = { id = JADE.50 } }
+		}
+
+		ai_will_do = {
+			factor = 0.8
+		}
+	}
+
+	jade_web = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			has_character_flag = jade_court
+			independent = yes
+			has_character_flag = jade_truth_known
+			NOT = { has_global_flag = jade_web_pulled }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			prestige >= 1000
+			custom_tooltip = {
+				text = jade_need12_tt
+				check_variable = { which = jade_secrets value >= 12 }
+			}
+		}
+
+		effect = {
+			custom_tooltip = { text = jade_secm12_tt }
+			hidden_effect = { subtract_variable = { which = jade_secrets value = 12 } }
+			prestige = -500
+			set_global_flag = jade_web_pulled
+			hidden_effect = { character_event = { id = JADE.70 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

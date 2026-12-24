@@ -1,0 +1,2808 @@
+namespace = JADE
+# Mythological Enhancement: Lindwyr e a Corte de Jade
+# 1-4 inicio e heranca | 10-13 espioes | 19-28 segredo de Tiamat | 30-37 chantagem | 40-44 rei fantoche | 50-57 embaixadas | 60-66 vida na corte | 70 a teia
+# IA: decisoes checadas uma vez por ano, eventos de rotina so no on_yearly_pulse
+
+character_event = {
+	id = JADE.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268661
+		is_landed = yes
+		is_save_game = no
+		NOT = { has_global_flag = jade_court_open }
+	}
+
+	immediate = {
+		set_global_flag = jade_court_open
+		set_character_flag = jade_court
+		set_variable = { which = jade_secrets value = 2 }
+		set_variable = { which = jade_truth value = 0 }
+		character_event = { id = JADE.2 days = 25 }
+	}
+}
+
+character_event = {
+	id = JADE.2
+	title = EVTNAME_JADE_2
+	desc = EVTDESC_JADE_2
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_2
+		add_character_modifier = { name = jade_masks years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_2
+		scaled_wealth = 0.5
+		add_character_modifier = { name = jade_harbour years = 10 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_2
+		add_character_modifier = { name = jade_host years = 10 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = JADE.3
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				current_heir = { culture_group = dragon_culture_group }
+			}
+			current_heir = { character_event = { id = JADE.4 days = 20 } }
+		}
+	}
+}
+
+character_event = {
+	id = JADE.4
+	title = EVTNAME_JADE_4
+	desc = EVTDESC_JADE_4
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_flag = jade_court }
+	}
+
+	option = {
+		name = EVTOPTA_JADE_4
+		hidden_effect = {
+			set_character_flag = jade_court
+			set_variable = { which = jade_secrets value = 2 }
+			set_variable = { which = jade_truth value = 0 }
+		}
+		custom_tooltip = { text = jade_heir_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.10
+	title = EVTNAME_JADE_10
+	desc = EVTDESC_JADE_10
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+				save_event_target_as = jade_mark_host
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 40
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 40
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 15
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 15
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					higher_tier_than = COUNT
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					higher_tier_than = COUNT
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					has_character_flag = is_arthur_pendragon
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					has_character_flag = is_arthur_pendragon
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					realm_size >= 10
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					realm_size >= 10
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					higher_tier_than = COUNT
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					higher_tier_than = COUNT
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		if = {
+			limit = {
+				k_papal_state = {
+					holder_scope = {
+						is_landed = yes
+						NOT = { character = ROOT }
+					}
+				}
+			}
+			k_papal_state = {
+				holder_scope = { save_event_target_as = jade_mark_pope }
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 9
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 9
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 5
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 5
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 1
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 1
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_10
+		trigger = {
+			event_target:jade_mark_host = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_host_tt }
+		hidden_effect = {
+			event_target:jade_mark_host = { save_event_target_as = jade_target }
+			character_event = { id = JADE.11 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_10
+		trigger = {
+			event_target:jade_mark_gaul = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_gaul_tt }
+		hidden_effect = {
+			event_target:jade_mark_gaul = { save_event_target_as = jade_target }
+			character_event = { id = JADE.11 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_10
+		trigger = {
+			event_target:jade_mark_isles = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_isles_tt }
+		hidden_effect = {
+			event_target:jade_mark_isles = { save_event_target_as = jade_target }
+			character_event = { id = JADE.11 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTD_JADE_10
+		trigger = {
+			event_target:jade_mark_pope = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_pope_tt }
+		hidden_effect = {
+			event_target:jade_mark_pope = { save_event_target_as = jade_target }
+			character_event = { id = JADE.11 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTE_JADE_10
+		trigger = {
+			event_target:jade_mark_iberia = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_iberia_tt }
+		hidden_effect = {
+			event_target:jade_mark_iberia = { save_event_target_as = jade_target }
+			character_event = { id = JADE.11 days = 90 random = 60 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = JADE.11
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:jade_target = { is_alive = yes }
+			}
+			random_list = {
+				65 = {
+					modifier = {
+						factor = 1.3
+						intrigue >= 18
+					}
+					modifier = {
+						factor = 1.5
+						intrigue >= 25
+					}
+					character_event = { id = JADE.12 days = 1 }
+				}
+				35 = {
+					modifier = {
+						factor = 1.5
+						event_target:jade_target = { intrigue >= 20 }
+					}
+					character_event = { id = JADE.13 days = 1 }
+				}
+			}
+		}
+		else = {
+			clr_character_flag = jade_spied
+		}
+	}
+}
+
+character_event = {
+	id = JADE.12
+	title = EVTNAME_JADE_12
+	desc = EVTDESC_JADE_12
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+		event_target:jade_target = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_JADE_12
+		custom_tooltip = { text = jade_sec2_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 2 } }
+		if = {
+			limit = {
+				event_target:jade_target = { has_character_flag = tiamat_host }
+				NOT = { has_character_flag = jade_truth_known }
+			}
+			custom_tooltip = { text = jade_truth_up_tt }
+			hidden_effect = {
+				change_variable = { which = jade_truth value = 1 }
+				character_event = { id = JADE.19 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_12
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		add_favor = event_target:jade_target
+		if = {
+			limit = {
+				event_target:jade_target = { has_character_flag = tiamat_host }
+				NOT = { has_character_flag = jade_truth_known }
+			}
+			custom_tooltip = { text = jade_truth_up_tt }
+			hidden_effect = {
+				change_variable = { which = jade_truth value = 1 }
+				character_event = { id = JADE.19 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_12
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		scaled_wealth = 0.5
+		if = {
+			limit = {
+				event_target:jade_target = { has_character_flag = tiamat_host }
+				NOT = { has_character_flag = jade_truth_known }
+			}
+			custom_tooltip = { text = jade_truth_up_tt }
+			hidden_effect = {
+				change_variable = { which = jade_truth value = 1 }
+				character_event = { id = JADE.19 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = JADE.13
+	title = EVTNAME_JADE_13
+	desc = EVTDESC_JADE_13
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+		event_target:jade_target = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_JADE_13
+		prestige = -100
+		event_target:jade_target = {
+			opinion = { name = opinion_angry who = ROOT years = 5 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_13
+		scaled_wealth = -0.5
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_13
+		piety = -100
+		custom_tooltip = { text = jade_silent_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = JADE.30
+	title = EVTNAME_JADE_30
+	desc = EVTDESC_JADE_30
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+				save_event_target_as = jade_mark_host
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 40
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 40
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 15
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 15
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					higher_tier_than = COUNT
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					higher_tier_than = COUNT
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					has_character_flag = is_arthur_pendragon
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					has_character_flag = is_arthur_pendragon
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					realm_size >= 10
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					realm_size >= 10
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					higher_tier_than = COUNT
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					higher_tier_than = COUNT
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		if = {
+			limit = {
+				k_papal_state = {
+					holder_scope = {
+						is_landed = yes
+						NOT = { character = ROOT }
+					}
+				}
+			}
+			k_papal_state = {
+				holder_scope = { save_event_target_as = jade_mark_pope }
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 9
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 9
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 5
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 5
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 1
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 1
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_30
+		trigger = {
+			event_target:jade_mark_host = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_host_tt }
+		hidden_effect = {
+			event_target:jade_mark_host = { save_event_target_as = jade_target }
+			character_event = { id = JADE.31 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_30
+		trigger = {
+			event_target:jade_mark_gaul = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_gaul_tt }
+		hidden_effect = {
+			event_target:jade_mark_gaul = { save_event_target_as = jade_target }
+			character_event = { id = JADE.31 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_30
+		trigger = {
+			event_target:jade_mark_isles = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_isles_tt }
+		hidden_effect = {
+			event_target:jade_mark_isles = { save_event_target_as = jade_target }
+			character_event = { id = JADE.31 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTD_JADE_30
+		trigger = {
+			event_target:jade_mark_pope = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_pope_tt }
+		hidden_effect = {
+			event_target:jade_mark_pope = { save_event_target_as = jade_target }
+			character_event = { id = JADE.31 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTE_JADE_30
+		trigger = {
+			event_target:jade_mark_iberia = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_go_iberia_tt }
+		hidden_effect = {
+			event_target:jade_mark_iberia = { save_event_target_as = jade_target }
+			character_event = { id = JADE.31 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = JADE.31
+	title = EVTNAME_JADE_31
+	desc = EVTDESC_JADE_31
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+		event_target:jade_target = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_JADE_31
+		custom_tooltip = { text = jade_secm3_tt }
+		hidden_effect = { subtract_variable = { which = jade_secrets value = 3 } }
+		hidden_effect = {
+			event_target:jade_target = { character_event = { id = JADE.32 days = 15 random = 10 } }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_31
+		custom_tooltip = { text = jade_secm3_tt }
+		hidden_effect = { subtract_variable = { which = jade_secrets value = 3 } }
+		hidden_effect = {
+			event_target:jade_target = { character_event = { id = JADE.33 days = 15 random = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_31
+		trigger = {
+			check_variable = { which = jade_secrets value >= 5 }
+			event_target:jade_target = {
+				is_alive = yes
+				independent = yes
+				NOT = { war_with = ROOT }
+				NOT = { realm_size >= 20 }
+				NOT = { has_character_flag = tiamat_host }
+				is_tributary = no
+				higher_tier_than = BARON
+			}
+		}
+		custom_tooltip = { text = jade_secm5_tt }
+		hidden_effect = { subtract_variable = { which = jade_secrets value = 5 } }
+		hidden_effect = {
+			event_target:jade_target = { character_event = { id = JADE.34 days = 15 random = 10 } }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTD_JADE_31
+		hidden_effect = { clr_character_flag = jade_blackmailed }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = JADE.32
+	title = EVTNAME_JADE_32
+	desc = EVTDESC_JADE_32
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_JADE_32
+		prestige = -50
+		transfer_scaled_wealth = {
+			to = FROM
+			value = 1.0
+		}
+		opinion = { name = opinion_blackmailed who = FROM years = 10 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.36 days = 15 } }
+		}
+		ai_chance = {
+			factor = 65
+			modifier = {
+				factor = 0.6
+				trait = brave
+			}
+			modifier = {
+				factor = 0.6
+				trait = proud
+			}
+			modifier = {
+				factor = 1.5
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_32
+		prestige = -300
+		piety = -100
+		add_character_modifier = { name = jade_exposed years = 5 }
+		opinion = { name = opinion_hate who = FROM years = 20 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.37 days = 15 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+character_event = {
+	id = JADE.33
+	title = EVTNAME_JADE_33
+	desc = EVTDESC_JADE_33
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_JADE_33
+		prestige = -50
+		set_truce = { who = FROM years = 10 }
+		FROM = { add_favor = ROOT }
+		opinion = { name = opinion_blackmailed who = FROM years = 10 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.36 days = 15 } }
+		}
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 0.6
+				trait = brave
+			}
+			modifier = {
+				factor = 0.6
+				trait = proud
+			}
+			modifier = {
+				factor = 1.5
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_33
+		prestige = -300
+		piety = -100
+		add_character_modifier = { name = jade_exposed years = 5 }
+		opinion = { name = opinion_hate who = FROM years = 20 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.37 days = 15 } }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = JADE.34
+	title = EVTNAME_JADE_34
+	desc = EVTDESC_JADE_34
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_JADE_34
+		prestige = -200
+		FROM = {
+			make_tributary = {
+				who = ROOT
+				tributary_type = default
+			}
+		}
+		opinion = { name = opinion_blackmailed who = FROM years = 20 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.36 days = 15 } }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 0.6
+				trait = brave
+			}
+			modifier = {
+				factor = 0.6
+				trait = proud
+			}
+			modifier = {
+				factor = 1.5
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_34
+		prestige = -300
+		piety = -100
+		add_character_modifier = { name = jade_exposed years = 5 }
+		opinion = { name = opinion_hate who = FROM years = 20 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.37 days = 15 } }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+}
+
+character_event = {
+	id = JADE.36
+	title = EVTNAME_JADE_36
+	desc = EVTDESC_JADE_36
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_36
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.37
+	title = EVTNAME_JADE_37
+	desc = EVTDESC_JADE_37
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_37
+		prestige = -50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.40
+	title = EVTNAME_JADE_40
+	desc = EVTDESC_JADE_40
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+					realm_size >= 12
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+					realm_size >= 12
+				}
+				save_event_target_as = jade_old
+				current_heir = { save_event_target_as = jade_heir }
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+					realm_size >= 6
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+					realm_size >= 6
+				}
+				save_event_target_as = jade_old
+				current_heir = { save_event_target_as = jade_heir }
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+					realm_size >= 1
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					war = no
+					ai = yes
+					higher_tier_than = COUNT
+					is_merchant_republic = no
+					is_theocracy = no
+					is_tributary = no
+					NOT = { realm_size >= 30 }
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					NOT = { trait = lich }
+					NOT = { trait = vampire }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_flag = jade_puppet }
+					current_heir = {
+						is_alive = yes
+						prisoner = no
+						is_ruler = no
+					}
+					OR = {
+						capital_scope = { region = world_europe_west_gaul }
+						capital_scope = { region = world_europe_west_british_isles }
+						capital_scope = { region = world_africa_north_west }
+					}
+					realm_size >= 1
+				}
+				save_event_target_as = jade_old
+				current_heir = { save_event_target_as = jade_heir }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_40
+		custom_tooltip = { text = jade_puppet_try_tt }
+		hidden_effect = { character_event = { id = JADE.41 days = 60 random = 40 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_40
+		custom_tooltip = { text = jade_sec4_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 4 } }
+		event_target:jade_heir = {
+			opinion = { name = opinion_angry who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+character_event = {
+	id = JADE.41
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:jade_old = {
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					current_heir = { character = event_target:jade_heir }
+				}
+				event_target:jade_heir = {
+					is_alive = yes
+					prisoner = no
+				}
+			}
+			random_list = {
+				70 = {
+					event_target:jade_heir = { set_character_flag = jade_puppet }
+					event_target:jade_old = { abdicate = yes }
+					character_event = { id = JADE.42 days = 5 }
+				}
+				30 = {
+					event_target:jade_old = {
+						opinion = { name = opinion_hate who = ROOT years = 20 }
+					}
+					character_event = { id = JADE.43 days = 3 }
+				}
+			}
+		}
+		else = {
+			clr_character_flag = jade_crowned
+			character_event = { id = JADE.44 days = 3 }
+		}
+	}
+}
+
+character_event = {
+	id = JADE.42
+	title = EVTNAME_JADE_42
+	desc = EVTDESC_JADE_42
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:jade_heir = {
+					is_landed = yes
+					independent = yes
+					is_tributary = no
+				}
+			}
+			make_tributary = {
+				who = event_target:jade_heir
+				tributary_type = default
+			}
+			event_target:jade_heir = {
+				opinion = { name = opinion_grateful who = ROOT years = 10 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_42
+		prestige = 300
+		add_character_modifier = { name = jade_strings years = 15 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.43
+	title = EVTNAME_JADE_43
+	desc = EVTDESC_JADE_43
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_43
+		prestige = -200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.44
+	title = EVTNAME_JADE_44
+	desc = EVTDESC_JADE_44
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_44
+		custom_tooltip = { text = jade_sec6_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 6 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.50
+	title = EVTNAME_JADE_50
+	desc = EVTDESC_JADE_50
+	picture = GFX_evt_chinese_emissary
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_character_flag = is_arthur_pendragon
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					is_landed = yes
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = is_arthur_pendragon
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					is_landed = yes
+				}
+				save_event_target_as = jade_arthur
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_50
+		trigger = {
+			has_dlc = "Jade Dragon"
+		}
+		custom_tooltip = { text = jade_east_tt }
+		hidden_effect = { character_event = { id = JADE.51 days = 600 random = 200 } }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_50
+		trigger = {
+			event_target:jade_arthur = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_north_tt }
+		hidden_effect = {
+			event_target:jade_arthur = { character_event = { id = JADE.55 days = 40 random = 20 } }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_50
+		scaled_wealth = 0.75
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+character_event = {
+	id = JADE.51
+	title = EVTNAME_JADE_51
+	desc = EVTDESC_JADE_51
+	picture = GFX_evt_throne_room_chinese_group
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_51
+		add_character_modifier = { name = jade_silk years = 20 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_51
+		add_character_modifier = { name = jade_books years = 20 }
+		custom_tooltip = { text = jade_sec2_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 2 } }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_51
+		if = {
+			limit = {
+				has_dlc = "Jade Dragon"
+			}
+			add_offmap_currency = {
+				offmap = offmap_china
+				value = 500
+			}
+		}
+		prestige = 300
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = JADE.55
+	title = EVTNAME_JADE_55
+	desc = EVTDESC_JADE_55
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_JADE_55
+		add_alliance = { who = FROM years = 10 }
+		prestige = 100
+		opinion = { name = opinion_grateful who = FROM years = 10 }
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.56 days = 20 } }
+		}
+		ai_chance = {
+			factor = 75
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_55
+		prestige = 50
+		hidden_effect = {
+			FROM = { character_event = { id = JADE.57 days = 20 } }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = JADE.56
+	title = EVTNAME_JADE_56
+	desc = EVTDESC_JADE_56
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_56
+		prestige = 200
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.57
+	title = EVTNAME_JADE_57
+	desc = EVTDESC_JADE_57
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_57
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.19
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+		NOT = { has_character_flag = jade_truth_known }
+		any_independent_ruler = {
+			has_character_flag = tiamat_host
+			NOT = { character = ROOT }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+				save_event_target_as = jade_mark_host
+			}
+		}
+		if = {
+			limit = {
+				d_granada = {
+					holder_scope = {
+						culture = jadescale
+						independent = yes
+						NOT = { character = ROOT }
+					}
+				}
+			}
+			d_granada = {
+				holder_scope = { save_event_target_as = jade_apalala }
+			}
+		}
+		if = {
+			limit = { check_variable = { which = jade_truth value >= 3 } }
+			character_event = { id = JADE.20 days = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = jade_truth value >= 2 }
+				event_target:jade_apalala = { is_alive = yes }
+				NOT = { has_character_flag = jade_apalala_wrote }
+			}
+			character_event = { id = JADE.22 days = 1 }
+		}
+		else = {
+			character_event = { id = JADE.21 days = 1 }
+		}
+	}
+}
+
+character_event = {
+	id = JADE.21
+	title = EVTNAME_JADE_21
+	desc = EVTDESC_JADE_21
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_21
+		add_character_modifier = { name = jade_crack years = 5 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.22
+	title = EVTNAME_JADE_22
+	desc = EVTDESC_JADE_22
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		set_character_flag = jade_apalala_wrote
+	}
+
+	option = {
+		name = EVTOPTA_JADE_22
+		hidden_effect = {
+			subtract_variable = { which = jade_truth value = 1 }
+		}
+		add_alliance = { who = event_target:jade_apalala years = 10 }
+		custom_tooltip = { text = jade_sec2_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 2 } }
+		custom_tooltip = { text = jade_truth_down_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_22
+		event_target:jade_apalala = {
+			opinion = { name = opinion_angry who = ROOT years = 20 }
+		}
+		custom_tooltip = { text = jade_truth_up2_tt }
+		hidden_effect = {
+			change_variable = { which = jade_truth value = 1 }
+			character_event = { id = JADE.19 days = 20 }
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+}
+
+character_event = {
+	id = JADE.20
+	title = EVTNAME_JADE_20
+	desc = EVTDESC_JADE_20
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		set_character_flag = jade_truth_known
+	}
+
+	option = {
+		name = EVTOPTA_JADE_20
+		trigger = {
+			event_target:jade_mark_host = { is_alive = yes }
+		}
+		prestige = 1000
+		piety = 200
+		set_global_flag = tiamat_exposed
+		custom_tooltip = { text = jade_expose_tt }
+		event_target:jade_mark_host = { add_character_modifier = { name = jade_unmasked years = 20 } }
+		hidden_effect = {
+			event_target:jade_mark_host = {
+				opinion = { name = opinion_hate who = ROOT years = 50 }
+				character_event = { id = JADE.25 days = 10 }
+			}
+			any_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					NOT = { character = event_target:jade_mark_host }
+					OR = {
+						is_iberian_power_trigger = yes
+						has_landed_title = k_papal_state
+					}
+				}
+				opinion = { name = opinion_angry who = event_target:jade_mark_host years = 20 }
+				opinion = { name = opinion_grateful who = ROOT years = 10 }
+				character_event = { id = JADE.26 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_20
+		trigger = {
+			event_target:jade_mark_host = { is_alive = yes }
+		}
+		hidden_effect = { character_event = { id = JADE.23 days = 1 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_20
+		trigger = {
+			event_target:jade_mark_host = { is_alive = yes }
+		}
+		add_character_modifier = { name = jade_listener duration = -1 }
+		custom_tooltip = { text = jade_use_tt }
+		hidden_effect = {
+			event_target:jade_mark_host = {
+				change_variable = { which = tiamat_hunger value = 2 }
+				character_event = { id = WYRM.39 }
+			}
+			d_granada = {
+				holder_scope = {
+					if = {
+						limit = { culture = jadescale }
+						opinion = { name = opinion_hate who = ROOT years = 50 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTD_JADE_20
+		piety = 500
+		add_character_modifier = { name = jade_lid duration = -1 }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = JADE.23
+	title = EVTNAME_JADE_23
+	desc = EVTDESC_JADE_23
+	picture = GFX_evt_shady_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+				save_event_target_as = jade_mark_host
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 40
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 40
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 15
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					realm_size >= 15
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					higher_tier_than = COUNT
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { culture_group = dragon_culture_group }
+					capital_scope = { region = world_europe_west_gaul }
+					higher_tier_than = COUNT
+				}
+				save_event_target_as = jade_mark_gaul
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					has_character_flag = is_arthur_pendragon
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					has_character_flag = is_arthur_pendragon
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					realm_size >= 10
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					realm_size >= 10
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					higher_tier_than = COUNT
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_west_british_isles }
+					higher_tier_than = COUNT
+				}
+				save_event_target_as = jade_mark_isles
+			}
+		}
+		if = {
+			limit = {
+				k_papal_state = {
+					holder_scope = {
+						is_landed = yes
+						NOT = { character = ROOT }
+					}
+				}
+			}
+			k_papal_state = {
+				holder_scope = { save_event_target_as = jade_mark_pope }
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 9
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 9
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 5
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 5
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 1
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					realm_size >= 1
+				}
+				save_event_target_as = jade_mark_iberia
+			}
+		}
+		if = {
+			limit = {
+				k_castille = {
+					holder_scope = {
+						culture = helscale
+						NOT = { character = ROOT }
+						NOT = { has_character_flag = tiamat_host }
+					}
+				}
+			}
+			k_castille = {
+				holder_scope = { save_event_target_as = jade_tarasque }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_23
+		trigger = {
+			event_target:jade_mark_pope = { is_alive = yes }
+		}
+		scaled_wealth = 2
+		piety = 300
+		set_global_flag = tiamat_exposed
+		custom_tooltip = { text = jade_sell_pope_tt }
+		hidden_effect = {
+			event_target:jade_mark_pope = { character_event = { id = JADE.26 days = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_23
+		trigger = {
+			event_target:jade_tarasque = {
+				is_alive = yes
+				independent = yes
+			}
+		}
+		scaled_wealth = 1
+		add_alliance = { who = event_target:jade_tarasque years = 10 }
+		custom_tooltip = { text = jade_sell_tarasque_tt }
+		hidden_effect = {
+			event_target:jade_tarasque = {
+				add_claim = k_andalusia
+				character_event = { id = JADE.27 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_23
+		trigger = {
+			event_target:jade_mark_host = { is_alive = yes }
+		}
+		set_truce = { who = event_target:jade_mark_host years = 10 }
+		custom_tooltip = { text = jade_sell_host_tt }
+		event_target:jade_mark_host = {
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 2.0
+			}
+			opinion = { name = opinion_blackmailed who = ROOT years = 30 }
+		}
+		add_favor = event_target:jade_mark_host
+		hidden_effect = {
+			event_target:jade_mark_host = { character_event = { id = JADE.28 days = 10 } }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = JADE.25
+	title = EVTNAME_JADE_25
+	desc = EVTDESC_JADE_25
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	option = {
+		name = EVTOPTA_JADE_25
+		prestige = -300
+		add_character_modifier = { name = jade_hunt_lindwyr years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_25
+		prestige = 300
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = JADE.26
+	title = EVTNAME_JADE_26
+	desc = EVTDESC_JADE_26
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_JADE_26
+		prestige = 50
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_26
+		piety = 25
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = JADE.27
+	title = EVTNAME_JADE_27
+	desc = EVTDESC_JADE_27
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_JADE_27
+		prestige = 200
+		add_character_modifier = { name = jade_page years = 10 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.28
+	title = EVTNAME_JADE_28
+	desc = EVTDESC_JADE_28
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_JADE_28
+		prestige = -100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.70
+	title = EVTNAME_JADE_70
+	desc = EVTDESC_JADE_70
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_70
+		prestige = 1500
+		custom_tooltip = { text = jade_web_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					ai = yes
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					is_tributary = no
+					NOT = { has_character_flag = tiamat_host }
+					NOT = { realm_size >= 15 }
+				}
+				save_event_target_as = jade_thread
+				random_list = {
+					65 = {
+						ROOT = {
+							make_tributary = {
+								who = event_target:jade_thread
+								tributary_type = default
+							}
+						}
+					}
+					35 = {
+						ROOT = { add_favor = event_target:jade_thread }
+					}
+				}
+			}
+		}
+		add_character_modifier = { name = jade_hand duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = JADE.60
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_character_flag = jade_court
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		random = {
+			chance = 65
+			random_list = {
+				12 = {
+					character_event = { id = JADE.61 days = 5 random = 200 }
+				}
+				12 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							d_beja = {
+								holder_scope = {
+									character = 268663
+									vassal_of = ROOT
+								}
+							}
+						}
+					}
+					character_event = { id = JADE.62 days = 5 random = 200 }
+				}
+				12 = {
+					character_event = { id = JADE.63 days = 5 random = 200 }
+				}
+				12 = {
+					character_event = { id = JADE.64 days = 5 random = 200 }
+				}
+				12 = {
+					character_event = { id = JADE.65 days = 5 random = 200 }
+				}
+				12 = {
+					character_event = { id = JADE.66 days = 5 random = 200 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = JADE.61
+	title = EVTNAME_JADE_61
+	desc = EVTDESC_JADE_61
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_61
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_61
+		scaled_wealth = -0.2
+		add_character_modifier = { name = jade_double years = 5 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_61
+		piety = 50
+		prestige = 25
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = JADE.62
+	title = EVTNAME_JADE_62
+	desc = EVTDESC_JADE_62
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				d_beja = {
+					holder_scope = {
+						is_landed = yes
+					}
+				}
+			}
+			d_beja = {
+				holder_scope = { save_event_target_as = jade_melusine }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_62
+		custom_tooltip = { text = jade_sec2_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 2 } }
+		event_target:jade_melusine = {
+			opinion = { name = opinion_hate who = ROOT years = 10 }
+		}
+		custom_tooltip = { text = jade_mel_look_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_62
+		event_target:jade_melusine = {
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		piety = 100
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_62
+		prestige = 50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = JADE.63
+	title = EVTNAME_JADE_63
+	desc = EVTDESC_JADE_63
+	picture = GFX_evt_spymaster
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_63
+		scaled_wealth = -0.2
+		custom_tooltip = { text = jade_sec2_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 2 } }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_63
+		piety = -50
+		add_character_modifier = { name = jade_river years = 5 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_63
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		prestige = -25
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = JADE.64
+	title = EVTNAME_JADE_64
+	desc = EVTDESC_JADE_64
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_64
+		piety = 100
+		scaled_wealth = -0.1
+		add_character_modifier = { name = jade_kind years = 5 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_64
+		custom_tooltip = { text = jade_sec2_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 2 } }
+		piety = -50
+		ai_chance = {
+			factor = 55
+		}
+	}
+}
+
+character_event = {
+	id = JADE.65
+	title = EVTNAME_JADE_65
+	desc = EVTDESC_JADE_65
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+				}
+				save_event_target_as = jade_forge_a
+			}
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { character = event_target:jade_forge_a }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { character = event_target:jade_forge_a }
+				}
+				save_event_target_as = jade_forge_b
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_JADE_65
+		trigger = {
+			event_target:jade_forge_a = { is_alive = yes }
+			event_target:jade_forge_b = { is_alive = yes }
+		}
+		custom_tooltip = { text = jade_forge_tt }
+		hidden_effect = {
+			event_target:jade_forge_a = {
+				opinion = { name = opinion_hate who = event_target:jade_forge_b years = 10 }
+			}
+			event_target:jade_forge_b = {
+				opinion = { name = opinion_hate who = event_target:jade_forge_a years = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_65
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = JADE.66
+	title = EVTNAME_JADE_66
+	desc = EVTDESC_JADE_66
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = jade_court
+	}
+
+	option = {
+		name = EVTOPTA_JADE_66
+		custom_tooltip = { text = jade_sec1_tt }
+		hidden_effect = { change_variable = { which = jade_secrets value = 1 } }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_JADE_66
+		piety = 75
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_JADE_66
+		scaled_wealth = 0.25
+		ai_chance = {
+			factor = 20
+		}
+	}
+}

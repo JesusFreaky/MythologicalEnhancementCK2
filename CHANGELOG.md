@@ -2,6 +2,11 @@
 
 ## Em develop
 
+- Corte de Jade (Lindwyr, Portugal): espiões juntam segredos, que pagam chantagem, reis fantoches e a decisão final Pull Every Thread. Embaixadas à China e ao Arthur. Ele pode descobrir Tiamat e expor, vender, usar ou esconder o segredo. Não testado no jogo.
+- Clãs do Norte: Rugarth e Cuélebre disputam os juramentos dos clãs, e quem tem três pode chamar a Grande Reunião e virar High King of the Clans. Em 769, Carlos Magno atravessa os Pireneus uma vez, com Roland, na guerra de Roncesvalles. Não testado no jogo.
+- O mundo reage aos dragões: caçadores enviados pelo Papa, governantes nórdicos que navegam para duelar com um dragão, e a revolta de Covadonga, em que Pelayo pode virar um conde cristão jogável em Oviedo. Não testado no jogo.
+- Tarasque pode reivindicar o trono da Andaluzia e recebe a visita de Santa Marta. Cuélebre negocia com as xanas. Apalala leiloa a própria aliança e comanda as águas.
+- Conselho das Asas: se o segredo de Tiamat for exposto, o Conselho age contra o hospedeiro com 15 condados em vez de 23.
 - Dragões equilibrados: Hel, Long e High somam +8 em atributos, cada um com um ponto forte e um preço. Hel vence batalhas e perde vassalos, Long tem ouro e tramas e comanda mal, High tem vassalos leais e muralhas e é fraco em intriga. Não testado no jogo.
 - Linhagem Septim: mais saúde, vantagem em duelos contra dragões e uma guarda de 800 homens sem custo no início. Os Gritos dão cerca de metade do Combat Rating de antes.
 - O último Dragonborn, nas quatro datas: Tiber Septim em 769, e os descendentes Wulfharth, Uriel e Martin em 867, 936 e 1066. É um conde jogável em Lleida, que sai da república de Barcelona. Os monges mudos de Montserrat o chamam, e só a linhagem Septim pode carregar almas e falar os Gritos. Não testado no jogo.

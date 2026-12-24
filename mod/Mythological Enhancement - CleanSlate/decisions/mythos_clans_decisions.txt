@@ -1,0 +1,173 @@
+# Mythological Enhancement: Rugarth, Cuelebre e os clas do norte
+decisions = {
+	clan_oath = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = draconic
+			independent = yes
+			is_merchant_republic = no
+			OR = {
+				has_landed_title = k_aragon
+				has_landed_title = k_asturias
+			}
+			OR = {
+				d_navarra = {
+					holder_scope = {
+						culture = draconic
+						is_alive = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { has_character_flag = clan_sworn }
+					}
+				}
+				d_leon = {
+					holder_scope = {
+						culture = draconic
+						is_alive = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { has_character_flag = clan_sworn }
+					}
+				}
+				d_galicia = {
+					holder_scope = {
+						culture = draconic
+						is_alive = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { has_character_flag = clan_sworn }
+					}
+				}
+				c_rosello = {
+					holder_scope = {
+						culture = draconic
+						is_alive = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { has_character_flag = clan_sworn }
+					}
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			custom_tooltip = {
+				text = clan_asked_cd_tt
+				OR = {
+					NOT = { has_character_flag = clan_asked }
+					had_character_flag = { flag = clan_asked years >= 2 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = clan_asked
+			set_character_flag = clan_asked
+			hidden_effect = { character_event = { id = CLANS.10 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	clan_gathering = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = draconic
+			independent = yes
+			is_merchant_republic = no
+			OR = {
+				has_landed_title = k_aragon
+				has_landed_title = k_asturias
+			}
+			NOT = { has_global_flag = clans_high_king }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			prestige >= 500
+			custom_tooltip = {
+				text = clans_oaths3_tt
+				check_variable = { which = clan_oaths value >= 3 }
+			}
+			custom_tooltip = {
+				text = clan_gathered_cd_tt
+				OR = {
+					NOT = { has_character_flag = clan_gathered }
+					had_character_flag = { flag = clan_gathered years >= 8 }
+				}
+			}
+		}
+
+		effect = {
+			prestige = -250
+			clr_character_flag = clan_gathered
+			set_character_flag = clan_gathered
+			hidden_effect = { character_event = { id = CLANS.30 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cuelebre_xanas = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = draconic
+			independent = yes
+			is_merchant_republic = no
+			has_landed_title = k_asturias
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			scaled_wealth >= 0.5
+			custom_tooltip = {
+				text = cuelebre_spring_cd_tt
+				OR = {
+					NOT = { has_character_flag = cuelebre_spring }
+					had_character_flag = { flag = cuelebre_spring years >= 7 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.5
+			clr_character_flag = cuelebre_spring
+			set_character_flag = cuelebre_spring
+			hidden_effect = { character_event = { id = CLANS.70 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

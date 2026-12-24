@@ -1,0 +1,1518 @@
+namespace = CLANS
+# Mythological Enhancement: Rugarth, Cuelebre e os clas do norte
+# 1-2 inicio | 10-17 juramentos | 30-36 Grande Reuniao | 40-53 Roncesvalles | 70-71 fonte das xanas
+# IA: decisoes checadas uma vez por ano, eventos de rotina so no on_yearly_pulse
+
+character_event = {
+	id = CLANS.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			character = 268649
+			character = 268651
+		}
+		is_landed = yes
+		is_save_game = no
+		NOT = { has_character_flag = clans_ready }
+	}
+
+	immediate = {
+		set_character_flag = clans_ready
+		set_variable = { which = clan_oaths value = 0 }
+		character_event = { id = CLANS.2 days = 35 }
+	}
+}
+
+character_event = {
+	id = CLANS.2
+	title = EVTNAME_CLANS_2
+	desc = EVTDESC_CLANS_2
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_2
+		add_character_modifier = { name = clans_climb years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_2
+		add_character_modifier = { name = clans_stone years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.10
+	title = EVTNAME_CLANS_10
+	desc = EVTDESC_CLANS_10
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_10
+		trigger = {
+			d_navarra = {
+				holder_scope = {
+					culture = draconic
+					is_alive = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = clan_sworn }
+				}
+			}
+		}
+		d_navarra = {
+			holder_scope = { save_event_target_as = clan_dragon }
+		}
+		hidden_effect = { character_event = { id = CLANS.11 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_10
+		trigger = {
+			d_leon = {
+				holder_scope = {
+					culture = draconic
+					is_alive = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = clan_sworn }
+				}
+			}
+		}
+		d_leon = {
+			holder_scope = { save_event_target_as = clan_dragon }
+		}
+		hidden_effect = { character_event = { id = CLANS.11 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CLANS_10
+		trigger = {
+			d_galicia = {
+				holder_scope = {
+					culture = draconic
+					is_alive = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = clan_sworn }
+				}
+			}
+		}
+		d_galicia = {
+			holder_scope = { save_event_target_as = clan_dragon }
+		}
+		hidden_effect = { character_event = { id = CLANS.11 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CLANS_10
+		trigger = {
+			c_rosello = {
+				holder_scope = {
+					culture = draconic
+					is_alive = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = clan_sworn }
+				}
+			}
+		}
+		c_rosello = {
+			holder_scope = { save_event_target_as = clan_dragon }
+		}
+		hidden_effect = { character_event = { id = CLANS.11 } }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.11
+	title = EVTNAME_CLANS_11
+	desc = EVTDESC_CLANS_11
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+		event_target:clan_dragon = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_11
+		custom_tooltip = { text = clans_claw_tt }
+		hidden_effect = { character_event = { id = CLANS.12 } }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				event_target:clan_dragon = {
+					NOT = { combat_rating_diff = { who = ROOT value >= 0 } }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_11
+		trigger = { scaled_wealth >= 0.75 }
+		scaled_wealth = -0.75
+		custom_tooltip = { text = clans_hoard_tt }
+		hidden_effect = { character_event = { id = CLANS.13 } }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CLANS_11
+		custom_tooltip = { text = clans_word_tt }
+		hidden_effect = { character_event = { id = CLANS.14 } }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				diplomacy >= 18
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.12
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.5
+					event_target:clan_dragon = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 10 } }
+					}
+				}
+				modifier = {
+					factor = 1.5
+					event_target:clan_dragon = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 0 } }
+					}
+				}
+				character_event = { id = CLANS.15 days = 1 }
+			}
+			50 = {
+				character_event = { id = CLANS.17 days = 1 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.13
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		random_list = {
+			75 = {
+				character_event = { id = CLANS.15 days = 1 }
+			}
+			25 = {
+				character_event = { id = CLANS.16 days = 1 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.14
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		random_list = {
+			45 = {
+				modifier = {
+					factor = 1.5
+					diplomacy >= 15
+				}
+				modifier = {
+					factor = 1.5
+					diplomacy >= 22
+				}
+				modifier = {
+					factor = 1.3
+					learning >= 18
+				}
+				character_event = { id = CLANS.15 days = 1 }
+			}
+			55 = {
+				character_event = { id = CLANS.16 days = 1 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.15
+	title = EVTNAME_CLANS_15
+	desc = EVTDESC_CLANS_15
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+		event_target:clan_dragon = {
+			is_alive = yes
+			NOT = { has_character_flag = clan_sworn }
+		}
+	}
+
+	immediate = {
+		event_target:clan_dragon = { set_character_flag = clan_sworn }
+		change_variable = { which = clan_oaths value = 1 }
+		add_character_modifier = { name = clans_sworn duration = -1 }
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_15
+		prestige = 300
+		custom_tooltip = { text = clans_oath_tt }
+		event_target:clan_dragon = {
+			opinion = { name = opinion_grateful who = ROOT years = 50 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.16
+	title = EVTNAME_CLANS_16
+	desc = EVTDESC_CLANS_16
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+		event_target:clan_dragon = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_16
+		prestige = -50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.17
+	title = EVTNAME_CLANS_17
+	desc = EVTDESC_CLANS_17
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+		event_target:clan_dragon = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_17
+		prestige = -100
+		add_trait = wounded
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.30
+	title = EVTNAME_CLANS_30
+	desc = EVTDESC_CLANS_30
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					culture = draconic
+					independent = yes
+					is_merchant_republic = no
+					OR = {
+						has_landed_title = k_aragon
+						has_landed_title = k_asturias
+					}
+					NOT = { character = ROOT }
+					prisoner = no
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					culture = draconic
+					independent = yes
+					is_merchant_republic = no
+					OR = {
+						has_landed_title = k_aragon
+						has_landed_title = k_asturias
+					}
+					NOT = { character = ROOT }
+					prisoner = no
+				}
+				save_event_target_as = clan_rival
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_30
+		trigger = {
+			event_target:clan_rival = {
+				is_alive = yes
+				is_landed = yes
+				independent = yes
+			}
+		}
+		hidden_effect = {
+			event_target:clan_rival = { character_event = { id = CLANS.31 days = 5 } }
+		}
+		custom_tooltip = { text = clans_call_rival_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_30
+		trigger = {
+			NOT = {
+				event_target:clan_rival = {
+					is_alive = yes
+					is_landed = yes
+					independent = yes
+				}
+			}
+		}
+		hidden_effect = { character_event = { id = CLANS.34 days = 1 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.31
+	title = EVTNAME_CLANS_31
+	desc = EVTDESC_CLANS_31
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_31
+		custom_tooltip = { text = clans_duel_tt }
+		hidden_effect = {
+			FROM = { character_event = { id = CLANS.32 days = 2 } }
+		}
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 0.3
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_31
+		prestige = -300
+		piety = 300
+		hidden_effect = {
+			FROM = { character_event = { id = CLANS.33 days = 2 } }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.32
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.3
+					event_target:clan_rival = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 30 } }
+					}
+				}
+				modifier = {
+					factor = 1.4
+					event_target:clan_rival = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 0 } }
+					}
+				}
+				modifier = {
+					factor = 1.2
+					check_variable = { which = clan_oaths value >= 4 }
+				}
+				character_event = { id = CLANS.33 days = 1 }
+			}
+			50 = {
+				character_event = { id = CLANS.35 days = 1 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.33
+	title = EVTNAME_CLANS_33
+	desc = EVTDESC_CLANS_33
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				event_target:clan_rival = {
+					is_landed = yes
+					independent = yes
+					is_tributary = no
+				}
+				is_tributary = no
+			}
+			make_tributary = {
+				who = event_target:clan_rival
+				tributary_type = default
+			}
+		}
+		add_alliance = { who = event_target:clan_rival years = 20 }
+		event_target:clan_rival = { character_event = { id = CLANS.36 days = 3 } }
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_33
+		custom_tooltip = { text = clans_rival_kneels_tt }
+		hidden_effect = { character_event = { id = CLANS.34 days = 2 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.34
+	title = EVTNAME_CLANS_34
+	desc = EVTDESC_CLANS_34
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_34
+		prestige = 2000
+		custom_tooltip = { text = clans_clans_come_tt }
+		hidden_effect = {
+			set_global_flag = clans_high_king
+			set_character_flag = clan_high_king
+			d_navarra = {
+				holder_scope = {
+					if = {
+						limit = {
+							has_character_flag = clan_sworn
+							culture = draconic
+							ai = yes
+							is_playable = yes
+							NOT = { character = ROOT }
+							NOT = { vassal_of = ROOT }
+							NOT = { higher_tier_than = DUKE }
+						}
+						set_defacto_liege = ROOT
+					}
+				}
+			}
+			d_leon = {
+				holder_scope = {
+					if = {
+						limit = {
+							has_character_flag = clan_sworn
+							culture = draconic
+							ai = yes
+							is_playable = yes
+							NOT = { character = ROOT }
+							NOT = { vassal_of = ROOT }
+							NOT = { higher_tier_than = DUKE }
+						}
+						set_defacto_liege = ROOT
+					}
+				}
+			}
+			d_galicia = {
+				holder_scope = {
+					if = {
+						limit = {
+							has_character_flag = clan_sworn
+							culture = draconic
+							ai = yes
+							is_playable = yes
+							NOT = { character = ROOT }
+							NOT = { vassal_of = ROOT }
+							NOT = { higher_tier_than = DUKE }
+						}
+						set_defacto_liege = ROOT
+					}
+				}
+			}
+			c_rosello = {
+				holder_scope = {
+					if = {
+						limit = {
+							has_character_flag = clan_sworn
+							culture = draconic
+							ai = yes
+							is_playable = yes
+							NOT = { character = ROOT }
+							NOT = { vassal_of = ROOT }
+							NOT = { higher_tier_than = DUKE }
+						}
+						set_defacto_liege = ROOT
+					}
+				}
+			}
+		}
+		add_character_modifier = { name = clans_high duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.35
+	title = EVTNAME_CLANS_35
+	desc = EVTDESC_CLANS_35
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		OR = {
+			has_landed_title = k_aragon
+			has_landed_title = k_asturias
+		}
+	}
+
+	immediate = {
+		event_target:clan_rival = { prestige = 1000 }
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_35
+		prestige = -500
+		add_trait = wounded
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.36
+	title = EVTNAME_CLANS_36
+	desc = EVTDESC_CLANS_36
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CLANS_36
+		add_character_modifier = { name = clans_kin years = 20 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.40
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+		NOT = { has_global_flag = roncesvalles }
+		had_global_flag = { flag = iberia_powers_setup years >= 5 }
+		is_adult = yes
+		prisoner = no
+		OR = {
+			NOT = { has_global_flag = roland_spawned }
+			event_target:roland = { is_alive = yes }
+		}
+		any_independent_ruler = {
+			OR = {
+				has_character_flag = is_charlemagne
+				character = 6392
+			}
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			realm_size >= 15
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 30
+			set_global_flag = roncesvalles
+			random_independent_ruler = {
+				limit = {
+					OR = {
+						has_character_flag = is_charlemagne
+						character = 6392
+					}
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					realm_size >= 15
+					NOT = { war_with = ROOT }
+				}
+				save_event_target_as = ronce_karl
+				character_event = { id = CLANS.41 days = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.41
+	title = EVTNAME_CLANS_41
+	desc = EVTDESC_CLANS_41
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_41
+		prestige = 200
+		custom_tooltip = { text = clans_cross_tt }
+		hidden_effect = {
+			FROM = { character_event = { id = CLANS.42 days = 15 } }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_41
+		piety = 100
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.42
+	title = EVTNAME_CLANS_42
+	desc = EVTDESC_CLANS_42
+	picture = GFX_evt_large_army
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_42
+		scaled_wealth = -0.25
+		set_character_flag = ronce_trap
+		custom_tooltip = { text = clans_trap_tt }
+		hidden_effect = { character_event = { id = CLANS.44 days = 120 random = 60 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_42
+		prestige = -100
+		set_character_flag = ronce_clans
+		custom_tooltip = { text = clans_clans_help_tt }
+		hidden_effect = { character_event = { id = CLANS.44 days = 120 random = 60 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CLANS_42
+		scaled_wealth = -1
+		custom_tooltip = { text = clans_buy_off_tt }
+		hidden_effect = {
+			random_list = {
+				50 = { character_event = { id = CLANS.44 days = 120 random = 60 } }
+				50 = { character_event = { id = CLANS.43 days = 60 } }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.43
+	title = EVTNAME_CLANS_43
+	desc = EVTDESC_CLANS_43
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_43
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.44
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				culture = draconic
+				independent = yes
+				is_merchant_republic = no
+				has_landed_title = k_aragon
+				event_target:ronce_karl = {
+					is_alive = yes
+					is_landed = yes
+					independent = yes
+					prisoner = no
+					NOT = { war_with = ROOT }
+				}
+				OR = {
+					c_alto_aragon = { holder_scope = { OR = { character = ROOT same_realm = ROOT } } }
+					c_navarra = { holder_scope = { OR = { character = ROOT same_realm = ROOT } } }
+				}
+			}
+			if = {
+				limit = {
+					c_alto_aragon = { holder_scope = { OR = { character = ROOT same_realm = ROOT } } }
+				}
+				c_alto_aragon = { save_event_target_as = ronce_prize }
+			}
+			else = {
+				c_navarra = { save_event_target_as = ronce_prize }
+			}
+			event_target:ronce_karl = {
+				set_character_flag = ronce_attacker
+				if = {
+					limit = {
+						NOT = { has_global_flag = roland_spawned }
+					}
+					set_global_flag = roland_spawned
+					create_character = {
+						random_traits = no
+						dynasty = 726
+						religion = catholic
+						culture = breton
+						age = 25
+						trait = honest
+						trait = brave
+						trait = brilliant_strategist
+						trait = master_warrior
+						trait = strong_1
+						trait = brawny
+						flag = is_roland
+						flag = hero_knight
+						attributes = {
+							diplomacy = 11
+							martial = 20
+							stewardship = 8
+							intrigue = 5
+							learning = 8
+						}
+					}
+					new_character = {
+						set_name = roland_name
+						save_global_event_target_as = roland
+					}
+				}
+				unsafe_war = {
+					target = ROOT
+					casus_belli = roncesvalles_war
+					thirdparty_title = event_target:ronce_prize
+				}
+			}
+			if = {
+				limit = { has_character_flag = ronce_clans }
+				any_independent_ruler = {
+					limit = {
+						is_iberian_power_trigger = yes
+						culture = draconic
+						is_merchant_republic = no
+						ai = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+						NOT = { war_with = event_target:ronce_karl }
+					}
+					join_defender_wars = ROOT
+				}
+			}
+			character_event = { id = CLANS.45 days = 1 }
+			character_event = { id = CLANS.46 days = 90 random = 60 }
+		}
+		else = {
+			clr_character_flag = ronce_trap
+			clr_character_flag = ronce_clans
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.45
+	title = EVTNAME_CLANS_45
+	desc = EVTDESC_CLANS_45
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_45
+		add_character_modifier = { name = clans_pass years = 2 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_45
+		prestige = 100
+		add_character_modifier = { name = clans_wings years = 2 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.46
+	title = EVTNAME_CLANS_46
+	desc = EVTDESC_CLANS_46
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+		war_with = event_target:ronce_karl
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_46
+		custom_tooltip = { text = clans_ambush_go_tt }
+		hidden_effect = { character_event = { id = CLANS.47 } }
+		ai_chance = {
+			factor = 85
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_46
+		trigger = { combat_rating >= 40 }
+		custom_tooltip = { text = clans_ambush_duel_tt }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						factor = 1.5
+						combat_rating >= 100
+					}
+					character_event = { id = CLANS.50 days = 1 }
+				}
+				40 = { character_event = { id = CLANS.51 days = 1 } }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CLANS_46
+		piety = 300
+		prestige = -100
+		event_target:ronce_karl = {
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.47
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+		war_with = event_target:ronce_karl
+	}
+
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 4
+					has_character_flag = ronce_trap
+				}
+				character_event = { id = CLANS.52 days = 1 }
+			}
+			60 = { character_event = { id = CLANS.51 days = 1 } }
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.52
+	title = EVTNAME_CLANS_52
+	desc = EVTDESC_CLANS_52
+	picture = GFX_evt_died_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+		war_with = event_target:ronce_karl
+	}
+
+	immediate = {
+		set_character_flag = ronce_over
+		any_war = {
+			limit = {
+				using_cb = roncesvalles_war
+				defender = { character = ROOT }
+			}
+			end_war = invalid
+		}
+		set_truce = { who = event_target:ronce_karl years = 10 }
+		clr_character_flag = ronce_trap
+		clr_character_flag = ronce_clans
+		if = {
+			limit = {
+				event_target:roland = { is_alive = yes }
+			}
+			event_target:roland = {
+				death = {
+					death_reason = death_battle
+					killer = ROOT
+				}
+			}
+		}
+		event_target:ronce_karl = {
+			prestige = -500
+			character_event = { id = CLANS.53 days = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_52
+		prestige = 2000
+		add_character_modifier = { name = clans_ronce duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.50
+	title = EVTNAME_CLANS_50
+	desc = EVTDESC_CLANS_50
+	picture = GFX_evt_died_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+		war_with = event_target:ronce_karl
+	}
+
+	immediate = {
+		set_character_flag = ronce_over
+		any_war = {
+			limit = {
+				using_cb = roncesvalles_war
+				defender = { character = ROOT }
+			}
+			end_war = invalid
+		}
+		set_truce = { who = event_target:ronce_karl years = 10 }
+		clr_character_flag = ronce_trap
+		clr_character_flag = ronce_clans
+		if = {
+			limit = {
+				event_target:roland = { is_alive = yes }
+			}
+			event_target:roland = {
+				death = {
+					death_reason = death_battle
+					killer = ROOT
+				}
+			}
+		}
+		event_target:ronce_karl = {
+			prestige = -500
+			character_event = { id = CLANS.53 days = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_50
+		prestige = 1500
+		piety = 500
+		add_character_modifier = { name = clans_sir duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.51
+	title = EVTNAME_CLANS_51
+	desc = EVTDESC_CLANS_51
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_aragon
+		war_with = event_target:ronce_karl
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_51
+		prestige = -200
+		add_trait = wounded
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.53
+	title = EVTNAME_CLANS_53
+	desc = EVTDESC_CLANS_53
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CLANS_53
+		piety = 200
+		add_character_modifier = { name = clans_grief years = 5 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.48
+	title = EVTNAME_CLANS_48
+	desc = EVTDESC_CLANS_48
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ronce_trap
+		clr_character_flag = ronce_clans
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_48
+		prestige = -300
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.49
+	title = EVTNAME_CLANS_49
+	desc = EVTDESC_CLANS_49
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_character_flag = ronce_over }
+	}
+
+	immediate = {
+		clr_character_flag = ronce_trap
+		clr_character_flag = ronce_clans
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_49
+		prestige = 1000
+		add_character_modifier = { name = clans_ronce duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.70
+	title = EVTNAME_CLANS_70
+	desc = EVTDESC_CLANS_70
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_asturias
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_70
+		add_character_modifier = { name = clans_weave years = 7 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_70
+		add_character_modifier = { name = clans_rivers years = 7 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CLANS_70
+		trigger = {
+			NOT = { has_global_flag = clans_high_king }
+		}
+		custom_tooltip = { text = clans_xana_word_tt }
+		hidden_effect = { clr_character_flag = clan_asked }
+		add_character_modifier = { name = clans_words years = 3 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CLANS_70
+		scaled_wealth = 2
+		piety = -300
+		custom_tooltip = { text = clans_combs_tt }
+		hidden_effect = { character_event = { id = CLANS.71 days = 400 random = 300 } }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 4
+				trait = greedy
+			}
+		}
+	}
+}
+
+character_event = {
+	id = CLANS.71
+	title = EVTNAME_CLANS_71
+	desc = EVTDESC_CLANS_71
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = draconic
+		independent = yes
+		is_merchant_republic = no
+		has_landed_title = k_asturias
+	}
+
+	option = {
+		name = EVTOPTA_CLANS_71
+		scaled_wealth = -2.5
+		add_character_modifier = { name = clans_leaves years = 7 }
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CLANS_71
+		scaled_wealth = -1.5
+		prestige = -200
+		piety = 300
+		ai_chance = {
+			factor = 30
+		}
+	}
+}

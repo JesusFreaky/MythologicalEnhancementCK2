@@ -1,0 +1,1991 @@
+namespace = WDRAG
+# Mythological Enhancement: o mundo reage aos dragoes da Iberia, Tarasque e Apalala
+# 10-18 cacadores de Roma | 20-27 herdeiros de Sigurd | 30-39 Covadonga | 50-56 Tarasque | 60-66 Apalala
+# IA: decisoes checadas uma vez por ano, eventos de rotina so no on_yearly_pulse
+
+character_event = {
+	id = WDRAG.10
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_landed_title = k_papal_state
+		NOT = { culture_group = dragon_culture_group }
+		prisoner = no
+		is_incapable = no
+		OR = {
+			NOT = { has_global_flag = wdrag_hunters }
+			had_global_flag = { flag = wdrag_hunters years >= 20 }
+		}
+		had_global_flag = { flag = iberia_powers_setup years >= 8 }
+		any_independent_ruler = {
+			is_iberian_power_trigger = yes
+			is_merchant_republic = no
+			is_adult = yes
+			prisoner = no
+			OR = {
+				realm_size >= 10
+				has_character_flag = tiamat_host
+			}
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 20
+			modifier = {
+				factor = 3
+				has_global_flag = tiamat_exposed
+			}
+			clr_global_flag = wdrag_hunters
+			set_global_flag = wdrag_hunters
+			if = {
+				limit = {
+					has_global_flag = tiamat_exposed
+					any_independent_ruler = {
+						has_character_flag = tiamat_host
+						prisoner = no
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						has_character_flag = tiamat_host
+						prisoner = no
+					}
+					save_event_target_as = wdrag_beast
+				}
+			}
+			else_if = {
+				limit = {
+					any_independent_ruler = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						realm_size >= 16
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						realm_size >= 16
+					}
+					save_event_target_as = wdrag_beast
+				}
+			}
+			else_if = {
+				limit = {
+					any_independent_ruler = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						realm_size >= 10
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						realm_size >= 10
+					}
+					save_event_target_as = wdrag_beast
+				}
+			}
+			else_if = {
+				limit = {
+					any_independent_ruler = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						has_character_flag = tiamat_host
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						has_character_flag = tiamat_host
+					}
+					save_event_target_as = wdrag_beast
+				}
+			}
+			character_event = { id = WDRAG.11 days = 5 }
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.11
+	title = EVTNAME_WDRAG_11
+	desc = EVTDESC_WDRAG_11
+	picture = GFX_evt_pope
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:wdrag_beast = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_11
+		piety = 200
+		custom_tooltip = { text = wdrag_hunters_go_tt }
+		hidden_effect = {
+			event_target:wdrag_beast = { character_event = { id = WDRAG.12 days = 60 random = 30 } }
+		}
+		ai_chance = {
+			factor = 85
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_11
+		prestige = -50
+		piety = 50
+		event_target:wdrag_beast = {
+			opinion = { name = opinion_grateful who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.12
+	title = EVTNAME_WDRAG_12
+	desc = EVTDESC_WDRAG_12
+	picture = GFX_evt_mounted_knights_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_12
+		custom_tooltip = { text = wdrag_hunt_fight_tt }
+		hidden_effect = { character_event = { id = WDRAG.13 days = 5 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_12
+		scaled_wealth = -0.25
+		add_character_modifier = { name = wdrag_careful years = 2 }
+		hidden_effect = { character_event = { id = WDRAG.14 days = 40 } }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WDRAG_12
+		trigger = { scaled_wealth >= 0.75 }
+		scaled_wealth = -0.75
+		custom_tooltip = { text = wdrag_hunt_pay_tt }
+		prestige = -50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.13
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				modifier = {
+					factor = 1.5
+					combat_rating >= 150
+				}
+				character_event = { id = WDRAG.15 days = 1 }
+			}
+			40 = { character_event = { id = WDRAG.16 days = 1 } }
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.14
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			75 = { character_event = { id = WDRAG.17 days = 1 } }
+			25 = { character_event = { id = WDRAG.16 days = 1 } }
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.15
+	title = EVTNAME_WDRAG_15
+	desc = EVTDESC_WDRAG_15
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_15
+		prestige = 600
+		add_character_modifier = { name = wdrag_ribbons years = 10 }
+		hidden_effect = {
+			k_papal_state = {
+				holder_scope = { character_event = { id = WDRAG.18 days = 10 } }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.16
+	title = EVTNAME_WDRAG_16
+	desc = EVTDESC_WDRAG_16
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_16
+		add_trait = wounded
+		prestige = -300
+		add_character_modifier = { name = wdrag_spear years = 5 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.17
+	title = EVTNAME_WDRAG_17
+	desc = EVTDESC_WDRAG_17
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_17
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.18
+	title = EVTNAME_WDRAG_18
+	desc = EVTDESC_WDRAG_18
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_18
+		piety = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_18
+		piety = 50
+		prestige = 25
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.20
+	title = EVTNAME_WDRAG_20
+	desc = EVTDESC_WDRAG_20
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				k_asturias = {
+					holder_scope = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+					}
+				}
+			}
+			k_asturias = {
+				holder_scope = { save_event_target_as = wdrag_north }
+			}
+		}
+		if = {
+			limit = {
+				k_portugal = {
+					holder_scope = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+					}
+				}
+			}
+			k_portugal = {
+				holder_scope = { save_event_target_as = wdrag_west }
+			}
+		}
+		if = {
+			limit = {
+				k_andalusia = {
+					holder_scope = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+					}
+				}
+			}
+			k_andalusia = {
+				holder_scope = { save_event_target_as = wdrag_south }
+			}
+		}
+		if = {
+			limit = {
+				k_castille = {
+					holder_scope = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+					}
+				}
+			}
+			k_castille = {
+				holder_scope = { save_event_target_as = wdrag_centre }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_20
+		trigger = {
+			event_target:wdrag_north = { is_alive = yes }
+		}
+		custom_tooltip = { text = wdrag_land_north_tt }
+		hidden_effect = {
+			event_target:wdrag_north = {
+				save_event_target_as = wdrag_fafnir
+				character_event = { id = WDRAG.21 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_20
+		trigger = {
+			event_target:wdrag_west = { is_alive = yes }
+		}
+		custom_tooltip = { text = wdrag_land_west_tt }
+		hidden_effect = {
+			event_target:wdrag_west = {
+				save_event_target_as = wdrag_fafnir
+				character_event = { id = WDRAG.21 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WDRAG_20
+		trigger = {
+			event_target:wdrag_south = { is_alive = yes }
+		}
+		custom_tooltip = { text = wdrag_land_south_tt }
+		hidden_effect = {
+			event_target:wdrag_south = {
+				save_event_target_as = wdrag_fafnir
+				character_event = { id = WDRAG.21 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTD_WDRAG_20
+		trigger = {
+			event_target:wdrag_centre = { is_alive = yes }
+		}
+		custom_tooltip = { text = wdrag_land_centre_tt }
+		hidden_effect = {
+			event_target:wdrag_centre = {
+				save_event_target_as = wdrag_fafnir
+				character_event = { id = WDRAG.21 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.21
+	title = EVTNAME_WDRAG_21
+	desc = EVTDESC_WDRAG_21
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_21
+		custom_tooltip = { text = wdrag_north_duel_tt }
+		hidden_effect = {
+			FROM = { character_event = { id = WDRAG.22 days = 3 } }
+		}
+		ai_chance = {
+			factor = 75
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_21
+		scaled_wealth = -0.75
+		prestige = -100
+		hidden_effect = {
+			FROM = { character_event = { id = WDRAG.25 days = 3 } }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.22
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 1.5
+					event_target:wdrag_fafnir = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 100 } }
+					}
+				}
+				modifier = {
+					factor = 1.5
+					event_target:wdrag_fafnir = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 50 } }
+					}
+				}
+				modifier = {
+					factor = 1.5
+					event_target:wdrag_fafnir = {
+						NOT = { combat_rating_diff = { who = ROOT value >= 0 } }
+					}
+				}
+				character_event = { id = WDRAG.23 days = 1 }
+			}
+			60 = {
+				character_event = { id = WDRAG.24 days = 1 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.23
+	title = EVTNAME_WDRAG_23
+	desc = EVTDESC_WDRAG_23
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:wdrag_fafnir = {
+			if = {
+				limit = { is_alive = yes }
+				add_trait = wounded
+				scaled_wealth = -1
+				prestige = -500
+				character_event = { id = WDRAG.26 days = 3 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_23
+		prestige = 1000
+		scaled_wealth = 2
+		add_character_modifier = { name = wdrag_bane duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.24
+	title = EVTNAME_WDRAG_24
+	desc = EVTDESC_WDRAG_24
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_24
+		prestige = -300
+		random_list = {
+			65 = { add_trait = wounded }
+			35 = { add_trait = maimed }
+		}
+		hidden_effect = {
+			event_target:wdrag_fafnir = { character_event = { id = WDRAG.27 days = 3 } }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.25
+	title = EVTNAME_WDRAG_25
+	desc = EVTDESC_WDRAG_25
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_25
+		scaled_wealth = 0.75
+		prestige = 200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.26
+	title = EVTNAME_WDRAG_26
+	desc = EVTDESC_WDRAG_26
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_26
+		prestige = -50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.27
+	title = EVTNAME_WDRAG_27
+	desc = EVTDESC_WDRAG_27
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_27
+		prestige = 400
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.30
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		independent = yes
+		culture_group = dragon_culture_group
+		NOT = { has_global_flag = covadonga }
+		had_global_flag = { flag = iberia_powers_setup years >= 12 }
+		is_adult = yes
+		prisoner = no
+		c_asturias_de_oviedo = {
+			holder_scope = {
+				culture_group = dragon_culture_group
+				OR = {
+					character = ROOT
+					same_realm = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 12
+			set_global_flag = covadonga
+			character_event = { id = WDRAG.31 days = 10 }
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.31
+	title = EVTNAME_WDRAG_31
+	desc = EVTDESC_WDRAG_31
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		culture_group = dragon_culture_group
+		is_landed = yes
+		c_asturias_de_oviedo = {
+			holder_scope = {
+				culture_group = dragon_culture_group
+				OR = {
+					character = ROOT
+					same_realm = ROOT
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_31
+		piety = -100
+		set_character_flag = covadonga_hunted
+		custom_tooltip = { text = wdrag_cova_hunt_tt }
+		hidden_effect = { character_event = { id = WDRAG.32 days = 60 random = 30 } }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_31
+		scaled_wealth = -0.5
+		add_character_modifier = { name = wdrag_valley years = 10 }
+		custom_tooltip = { text = wdrag_cova_peace_tt }
+		hidden_effect = {
+			random_list = {
+				60 = { character_event = { id = WDRAG.39 days = 300 } }
+				40 = { character_event = { id = WDRAG.32 days = 500 random = 200 } }
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WDRAG_31
+		prestige = 50
+		custom_tooltip = { text = wdrag_cova_ignore_tt }
+		hidden_effect = { character_event = { id = WDRAG.32 days = 250 random = 150 } }
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.39
+	title = EVTNAME_WDRAG_39
+	desc = EVTDESC_WDRAG_39
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		culture_group = dragon_culture_group
+		is_landed = yes
+		c_asturias_de_oviedo = {
+			holder_scope = {
+				culture_group = dragon_culture_group
+				OR = {
+					character = ROOT
+					same_realm = ROOT
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_39
+		piety = 200
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.32
+	title = EVTNAME_WDRAG_32
+	desc = EVTDESC_WDRAG_32
+	picture = GFX_evt_burning_house
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		culture_group = dragon_culture_group
+		is_landed = yes
+		c_asturias_de_oviedo = {
+			holder_scope = {
+				culture_group = dragon_culture_group
+				OR = {
+					character = ROOT
+					same_realm = ROOT
+				}
+			}
+		}
+	}
+
+	immediate = {
+		c_asturias_de_oviedo = {
+			save_event_target_as = covadonga_prize
+			location = { save_event_target_as = covadonga_muster }
+		}
+		create_character = {
+			name = "Pelayo"
+			age = 28
+			female = no
+			dynasty = NONE
+			random_traits = no
+			religion = catholic
+			culture = visigothic
+			attributes = {
+				diplomacy = 12
+				martial = 17
+				stewardship = 9
+				intrigue = 7
+				learning = 8
+			}
+			trait = brilliant_strategist
+			trait = brave
+			trait = stubborn
+			trait = zealous
+			trait = strong_1
+		}
+		new_character = {
+			set_character_flag = is_pelayo
+			save_event_target_as = pelayo
+			save_global_event_target_as = pelayo_global
+		}
+		event_target:covadonga_prize = {
+			event_target:pelayo = { add_claim = PREV }
+		}
+		event_target:pelayo = {
+			set_defacto_liege = THIS
+			create_title = {
+				tier = DUKE
+				landless = yes
+				temporary = yes
+				adventurer = yes
+				culture = THIS
+				name = "PELAYO_HOST"
+				holder = THIS
+			}
+			set_character_flag = covadonga_rebel
+			wealth = 200
+			if = {
+				limit = {
+					ROOT = { has_character_flag = covadonga_hunted }
+				}
+				spawn_unit = {
+					province = event_target:covadonga_muster
+					home = event_target:covadonga_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.35
+					match_min = 1200
+					match_max = 4000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = covadonga_war
+				}
+			}
+			else = {
+				spawn_unit = {
+					province = event_target:covadonga_muster
+					home = event_target:covadonga_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.55
+					match_min = 2500
+					match_max = 7000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = covadonga_war
+				}
+			}
+			unsafe_war = {
+				target = ROOT
+				casus_belli = covadonga_war
+				thirdparty_title = event_target:covadonga_prize
+			}
+		}
+		clr_character_flag = covadonga_hunted
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_32
+		prestige = 50
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.34
+	title = EVTNAME_WDRAG_34
+	desc = EVTDESC_WDRAG_34
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				culture_group = dragon_culture_group
+				capital_scope = { region = world_europe_west_iberia }
+			}
+			set_truce = { who = ROOT years = 10 }
+		}
+		c_asturias_de_oviedo = {
+			location = {
+				culture = visigothic
+				religion = catholic
+			}
+		}
+		if = {
+			limit = {
+				is_landed = yes
+				independent = no
+			}
+			set_defacto_liege = THIS
+		}
+		if = {
+			limit = { is_married = no }
+			create_character = {
+				name = "Gaudiosa"
+				age = 22
+				female = yes
+				dynasty = NONE
+				random_traits = yes
+				religion = catholic
+				culture = visigothic
+			}
+			new_character = { add_spouse = ROOT }
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { culture_group = dragon_culture_group }
+				religion_group = christian
+				higher_tier_than = DUKE
+			}
+			character_event = { id = WDRAG.35 days = 20 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_34
+		add_character_modifier = { name = wdrag_cave duration = -1 }
+		custom_tooltip = { text = wdrag_pelayo_truce_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.35
+	title = EVTNAME_WDRAG_35
+	desc = EVTDESC_WDRAG_35
+	picture = GFX_evt_religious_exultation
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:pelayo_global = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_35
+		scaled_wealth = -0.25
+		piety = 200
+		hidden_effect = {
+			event_target:pelayo_global = {
+				scaled_wealth = 0.5
+				opinion = { name = opinion_grateful who = ROOT years = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_35
+		piety = 25
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.36
+	title = EVTNAME_WDRAG_36
+	desc = EVTDESC_WDRAG_36
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_36
+		prestige = -200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.37
+	title = EVTNAME_WDRAG_37
+	desc = EVTDESC_WDRAG_37
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_37
+		piety = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_37
+		prestige = 200
+		piety = -100
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.38
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_pelayo
+		is_landed = no
+	}
+
+	immediate = {
+		death = { death_reason = death_battle }
+	}
+}
+
+character_event = {
+	id = WDRAG.50
+	title = EVTNAME_WDRAG_50
+	desc = EVTDESC_WDRAG_50
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = helscale
+		has_landed_title = k_castille
+		independent = yes
+		NOT = { has_character_flag = tiamat_host }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_50
+		add_claim = k_andalusia
+		add_character_modifier = { name = wdrag_embers years = 5 }
+		custom_tooltip = { text = wdrag_embers_tt }
+		hidden_effect = {
+			k_andalusia = {
+				holder_scope = {
+					opinion = { name = opinion_hate who = ROOT years = 30 }
+					character_event = { id = WDRAG.51 days = 5 }
+				}
+			}
+			d_badajoz = {
+				holder_scope = { character_event = { id = WDRAG.52 days = 10 random = 20 } }
+			}
+			d_murcia = {
+				holder_scope = { character_event = { id = WDRAG.52 days = 10 random = 20 } }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.51
+	title = EVTNAME_WDRAG_51
+	desc = EVTDESC_WDRAG_51
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_51
+		scaled_wealth = -0.5
+		any_vassal = {
+			limit = { culture = helscale }
+			opinion = { name = opinion_grateful who = ROOT years = 5 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_51
+		prestige = 300
+		add_character_modifier = { name = wdrag_loyal years = 5 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.52
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = helscale
+		independent = no
+		is_playable = yes
+		NOT = { vassal_of = FROM }
+		NOT = { character = FROM }
+	}
+
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 1.5
+					FROM = { diplomacy >= 15 }
+				}
+				modifier = {
+					factor = 1.5
+					FROM = { prestige >= 2000 }
+				}
+				modifier = {
+					factor = 0.3
+					ai = no
+				}
+				save_event_target_as = wdrag_turned
+				set_defacto_liege = FROM
+				opinion = { name = opinion_grateful who = FROM years = 10 }
+				FROM = { character_event = { id = WDRAG.53 days = 1 } }
+			}
+			60 = {
+				opinion = { name = opinion_angry who = FROM years = 5 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.53
+	title = EVTNAME_WDRAG_53
+	desc = EVTDESC_WDRAG_53
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_53
+		prestige = 200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.55
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		culture = helscale
+		has_landed_title = k_castille
+		independent = yes
+		NOT = { has_character_flag = tiamat_host }
+		NOT = { has_global_flag = tarasque_saint }
+		had_global_flag = { flag = iberia_powers_setup years >= 3 }
+		is_adult = yes
+		prisoner = no
+	}
+
+	immediate = {
+		random = {
+			chance = 20
+			set_global_flag = tarasque_saint
+			character_event = { id = WDRAG.56 days = 10 }
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.56
+	title = EVTNAME_WDRAG_56
+	desc = EVTDESC_WDRAG_56
+	picture = GFX_evt_religious_exultation
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = helscale
+		has_landed_title = k_castille
+		independent = yes
+		NOT = { has_character_flag = tiamat_host }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_56
+		piety = 1000
+		prestige = -500
+		add_character_modifier = { name = wdrag_tamed duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_56
+		piety = -500
+		prestige = 500
+		add_character_modifier = { name = wdrag_ate_saint duration = -1 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WDRAG_56
+		prestige = 100
+		add_character_modifier = { name = wdrag_song duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.60
+	title = EVTNAME_WDRAG_60
+	desc = EVTDESC_WDRAG_60
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = jadescale
+		has_landed_title = d_granada
+		independent = yes
+		NOT = { has_character_flag = jade_court }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_60
+		trigger = {
+			k_andalusia = {
+				holder_scope = {
+					culture_group = dragon_culture_group
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+				}
+			}
+		}
+		custom_tooltip = { text = wdrag_offer_andalusia_tt }
+		hidden_effect = {
+			k_andalusia = {
+				holder_scope = { character_event = { id = WDRAG.61 days = 5 } }
+			}
+			k_castille = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_andalusia = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_asturias = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_andalusia = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_portugal = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_andalusia = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_aragon = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_andalusia = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_60
+		trigger = {
+			k_castille = {
+				holder_scope = {
+					culture_group = dragon_culture_group
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+				}
+			}
+		}
+		custom_tooltip = { text = wdrag_offer_castile_tt }
+		hidden_effect = {
+			k_castille = {
+				holder_scope = { character_event = { id = WDRAG.61 days = 5 } }
+			}
+			k_andalusia = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_castille = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_asturias = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_castille = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_portugal = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_castille = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_aragon = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_castille = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WDRAG_60
+		trigger = {
+			k_asturias = {
+				holder_scope = {
+					culture_group = dragon_culture_group
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+				}
+			}
+		}
+		custom_tooltip = { text = wdrag_offer_asturias_tt }
+		hidden_effect = {
+			k_asturias = {
+				holder_scope = { character_event = { id = WDRAG.61 days = 5 } }
+			}
+			k_andalusia = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_asturias = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_castille = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_asturias = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_portugal = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_asturias = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_aragon = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_asturias = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTD_WDRAG_60
+		trigger = {
+			k_portugal = {
+				holder_scope = {
+					culture_group = dragon_culture_group
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+				}
+			}
+		}
+		custom_tooltip = { text = wdrag_offer_portugal_tt }
+		hidden_effect = {
+			k_portugal = {
+				holder_scope = { character_event = { id = WDRAG.61 days = 5 } }
+			}
+			k_andalusia = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_portugal = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_castille = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_portugal = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_asturias = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_portugal = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_aragon = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_portugal = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTE_WDRAG_60
+		trigger = {
+			k_aragon = {
+				holder_scope = {
+					culture_group = dragon_culture_group
+					independent = yes
+					is_landed = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+				}
+			}
+		}
+		custom_tooltip = { text = wdrag_offer_aragon_tt }
+		hidden_effect = {
+			k_aragon = {
+				holder_scope = { character_event = { id = WDRAG.61 days = 5 } }
+			}
+			k_andalusia = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_aragon = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_castille = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_aragon = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_asturias = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_aragon = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+			k_portugal = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							culture_group = dragon_culture_group
+							k_aragon = {
+								NOT = { holder = PREV }
+							}
+						}
+						opinion = { name = opinion_angry who = ROOT years = 5 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTF_WDRAG_60
+		prestige = 300
+		piety = 100
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.61
+	title = EVTNAME_WDRAG_61
+	desc = EVTDESC_WDRAG_61
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_61
+		transfer_scaled_wealth = {
+			to = FROM
+			value = 1.0
+		}
+		add_alliance = { who = FROM years = 10 }
+		prestige = 200
+		add_character_modifier = { name = wdrag_rain years = 10 }
+		hidden_effect = {
+			FROM = { character_event = { id = WDRAG.62 days = 5 } }
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_61
+		prestige = 50
+		hidden_effect = {
+			FROM = { character_event = { id = WDRAG.63 days = 5 } }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.62
+	title = EVTNAME_WDRAG_62
+	desc = EVTDESC_WDRAG_62
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = jadescale
+		has_landed_title = d_granada
+		independent = yes
+		NOT = { has_character_flag = jade_court }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_62
+		prestige = 200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.63
+	title = EVTNAME_WDRAG_63
+	desc = EVTDESC_WDRAG_63
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = jadescale
+		has_landed_title = d_granada
+		independent = yes
+		NOT = { has_character_flag = jade_court }
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_63
+		prestige = -50
+		hidden_effect = { clr_character_flag = apalala_auctioned }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.65
+	title = EVTNAME_WDRAG_65
+	desc = EVTDESC_WDRAG_65
+	picture = GFX_evt_river
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		culture = jadescale
+		has_landed_title = d_granada
+		independent = yes
+		NOT = { has_character_flag = jade_court }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					has_character_flag = tiamat_host
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					has_character_flag = tiamat_host
+				}
+				save_event_target_as = apalala_dry
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					realm_size >= 10
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					realm_size >= 10
+				}
+				save_event_target_as = apalala_dry
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					realm_size >= 5
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					realm_size >= 5
+				}
+				save_event_target_as = apalala_dry
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WDRAG_65
+		add_character_modifier = { name = wdrag_blessed years = 5 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_65
+		trigger = {
+			event_target:apalala_dry = { is_alive = yes }
+		}
+		custom_tooltip = { text = wdrag_dry_tt }
+		hidden_effect = {
+			event_target:apalala_dry = {
+				capital_scope = { add_province_modifier = { name = wdrag_drought years = 5 } }
+				random_realm_province = {
+					limit = {
+						NOT = { has_province_modifier = wdrag_drought }
+					}
+					add_province_modifier = { name = wdrag_drought years = 5 }
+				}
+				random_realm_province = {
+					limit = {
+						NOT = { has_province_modifier = wdrag_drought }
+					}
+					add_province_modifier = { name = wdrag_drought years = 5 }
+				}
+				random_realm_province = {
+					limit = {
+						NOT = { has_province_modifier = wdrag_drought }
+					}
+					add_province_modifier = { name = wdrag_drought years = 5 }
+				}
+				random_realm_province = {
+					limit = {
+						NOT = { has_province_modifier = wdrag_drought }
+					}
+					add_province_modifier = { name = wdrag_drought years = 5 }
+				}
+				opinion = { name = opinion_hate who = ROOT years = 10 }
+				character_event = { id = WDRAG.66 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WDRAG_65
+		hidden_effect = {
+			remove_trait = wounded
+			remove_trait = maimed
+		}
+		custom_tooltip = { text = wdrag_heal_tt }
+		add_character_modifier = { name = wdrag_deep years = 5 }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 4
+				OR = {
+					trait = wounded
+					trait = maimed
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WDRAG.66
+	title = EVTNAME_WDRAG_66
+	desc = EVTDESC_WDRAG_66
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WDRAG_66
+		scaled_wealth = -0.25
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WDRAG_66
+		prestige = -200
+		custom_tooltip = { text = wdrag_polite_tt }
+		hidden_effect = {
+			capital_scope = { remove_province_modifier = wdrag_drought }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}

@@ -1,0 +1,250 @@
+# Mythological Enhancement: o mundo reage aos dragoes da Iberia, Tarasque e Apalala
+decisions = {
+	wdrag_sigurd = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture_group = north_germanic
+			independent = yes
+			higher_tier_than = COUNT
+			is_merchant_republic = no
+			NOT = { trait = dragon }
+			any_independent_ruler = {
+				is_iberian_power_trigger = yes
+				is_merchant_republic = no
+				is_adult = yes
+				prisoner = no
+				NOT = { character = ROOT }
+				NOT = { war_with = ROOT }
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			prestige >= 300
+			combat_rating >= 10
+			NOT = { trait = wounded }
+			NOT = { trait = maimed }
+			custom_tooltip = {
+				text = wdrag_sailed_cd_tt
+				OR = {
+					NOT = { has_character_flag = wdrag_sailed }
+					had_character_flag = { flag = wdrag_sailed years >= 15 }
+				}
+			}
+		}
+
+		effect = {
+			prestige = -100
+			clr_character_flag = wdrag_sailed
+			set_character_flag = wdrag_sailed
+			hidden_effect = { character_event = { id = WDRAG.20 } }
+		}
+
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 0
+				trait = craven
+			}
+			modifier = {
+				factor = 0
+				NOT = { combat_rating >= 25 }
+			}
+		}
+	}
+
+	wdrag_faithful = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			capital_scope = { region = world_europe_west_iberia }
+			religion_group = christian
+			independent = yes
+			NOT = { culture_group = dragon_culture_group }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = yes
+			piety >= 200
+			custom_tooltip = {
+				text = wdrag_called_cd_tt
+				OR = {
+					NOT = { has_character_flag = wdrag_called }
+					had_character_flag = { flag = wdrag_called years >= 5 }
+				}
+			}
+		}
+
+		effect = {
+			piety = -200
+			clr_character_flag = wdrag_called
+			set_character_flag = wdrag_called
+			custom_tooltip = { text = wdrag_faithful_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = wdrag_hill }
+				spawn_unit = {
+					province = event_target:wdrag_hill
+					home = event_target:wdrag_hill
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.5
+					match_min = 2500
+					match_max = 5000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = wdrag_faithful
+				}
+			}
+			add_character_modifier = { name = wdrag_fire years = 2 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	tarasque_throne = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = helscale
+			has_landed_title = k_castille
+			independent = yes
+			NOT = { has_character_flag = tiamat_host }
+			k_andalusia = {
+				holder_scope = {
+					is_landed = yes
+					independent = yes
+					culture_group = dragon_culture_group
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			war = no
+			prestige >= 750
+			scaled_wealth >= 0.5
+			custom_tooltip = {
+				text = tarasque_claimed_cd_tt
+				OR = {
+					NOT = { has_character_flag = tarasque_claimed }
+					had_character_flag = { flag = tarasque_claimed years >= 15 }
+				}
+			}
+		}
+
+		effect = {
+			prestige = -500
+			scaled_wealth = -0.5
+			clr_character_flag = tarasque_claimed
+			set_character_flag = tarasque_claimed
+			hidden_effect = { character_event = { id = WDRAG.50 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	apalala_auction = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = jadescale
+			has_landed_title = d_granada
+			independent = yes
+			NOT = { has_character_flag = jade_court }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = apalala_auctioned_cd_tt
+				OR = {
+					NOT = { has_character_flag = apalala_auctioned }
+					had_character_flag = { flag = apalala_auctioned years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			clr_character_flag = apalala_auctioned
+			set_character_flag = apalala_auctioned
+			hidden_effect = { character_event = { id = WDRAG.60 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	apalala_waters = {
+		ai_check_interval = 12
+		is_high_prio = yes
+		only_playable = yes
+
+		potential = {
+			culture = jadescale
+			has_landed_title = d_granada
+			independent = yes
+			NOT = { has_character_flag = jade_court }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			is_inaccessible_trigger = no
+			piety >= 200
+			custom_tooltip = {
+				text = apalala_spoke_cd_tt
+				OR = {
+					NOT = { has_character_flag = apalala_spoke }
+					had_character_flag = { flag = apalala_spoke years >= 5 }
+				}
+			}
+		}
+
+		effect = {
+			piety = -200
+			clr_character_flag = apalala_spoke
+			set_character_flag = apalala_spoke
+			hidden_effect = { character_event = { id = WDRAG.65 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
