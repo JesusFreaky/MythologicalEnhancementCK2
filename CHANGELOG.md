@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Correção do crash e refúgio dos Dragonborn (23/12/2026, fim da noite)
+
 - As repúblicas da Ibéria são o refúgio dos Dragonborn que se opuseram à tirania dos dragões: os vassalos dragões de Sevilla e Barcelona deram lugar a duas casas Dragonborn, nas quatro datas, e quem o jogo gera nessas terras no início também é Dragonborn. Os textos do Pacto das Brasas e da Liga contam essa história.
 - Order of Saint Michael: o botão de entrar não tinha nenhum evento ligado a ele, então ninguém conseguia se juntar. Agora entra quem cumpre os requisitos. Ainda sem teste no jogo.
 - Dragonborn com rosto humano em vez de dragão: castelhano nas repúblicas da Ibéria e nórdico na linhagem Septim. Vale para os personagens do history, os filhos e os cortesãos gerados em cortes de Dragonborn.
