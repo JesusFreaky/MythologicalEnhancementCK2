@@ -26,10 +26,14 @@ character_event = {
 	}
 
 	immediate = {
+		# Em guerra, so investe quem tem ouro de sobra
 		if = {
 			limit = {
-				war = no
 				wealth >= 125
+				OR = {
+					war = no
+					wealth >= 800
+				}
 			}
 			character_event = { id = MAI.2 days = 5 random = 330 }
 		}
@@ -47,8 +51,11 @@ character_event = {
 	only_rulers = yes
 
 	trigger = {
-		war = no
 		wealth >= 125
+		OR = {
+			war = no
+			wealth >= 800
+		}
 		OR = {
 			NOT = { higher_tier_than = DUKE }
 			wealth >= 300
@@ -66,6 +73,8 @@ character_event = {
 				limit = { mythos_ai_can_build_econ = yes }
 				mythos_ai_build_econ = yes
 			}
+			# Enquanto sobrar ouro, continua a cada dois meses. O preco e a reserva fazem parar sozinho
+			character_event = { id = MAI.2 days = 60 }
 		}
 		else_if = {
 			limit = { any_demesne_title = { mythos_ai_can_build_army = yes } }
@@ -73,6 +82,7 @@ character_event = {
 				limit = { mythos_ai_can_build_army = yes }
 				mythos_ai_build_army = yes
 			}
+			character_event = { id = MAI.2 days = 60 }
 		}
 	}
 }

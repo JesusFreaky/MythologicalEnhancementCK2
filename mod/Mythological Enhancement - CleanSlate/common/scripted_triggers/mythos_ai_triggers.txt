@@ -13,6 +13,8 @@ mythos_ai_can_build_econ = {
 				AND = {
 					NOT = { has_building = ca_wall_1 }
 					NOT = { is_building = ca_wall_1 }
+					NOT = { has_building = ca_town_2 }
+					has_building = ca_town_1
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -27,6 +29,9 @@ mythos_ai_can_build_econ = {
 					NOT = { is_building = ca_wall_2 }
 					has_building = ca_wall_1
 					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = ca_town_3 }
+					has_building = ca_town_2
+					location = { TECH_CASTLE_CONSTRUCTION >= 2 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -71,6 +76,8 @@ mythos_ai_can_build_econ = {
 				AND = {
 					NOT = { has_building = ct_wall_1 }
 					NOT = { is_building = ct_wall_1 }
+					NOT = { has_building = ct_marketplace_2 }
+					has_building = ct_marketplace_1
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -85,6 +92,9 @@ mythos_ai_can_build_econ = {
 					NOT = { is_building = ct_wall_2 }
 					has_building = ct_wall_1
 					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = ct_marketplace_3 }
+					has_building = ct_marketplace_2
+					location = { TECH_CITY_CONSTRUCTION >= 1 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -129,6 +139,8 @@ mythos_ai_can_build_econ = {
 				AND = {
 					NOT = { has_building = tp_wall_1 }
 					NOT = { is_building = tp_wall_1 }
+					NOT = { has_building = tp_town_2 }
+					has_building = tp_town_1
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -143,6 +155,9 @@ mythos_ai_can_build_econ = {
 					NOT = { is_building = tp_wall_2 }
 					has_building = tp_wall_1
 					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = tp_town_3 }
+					has_building = tp_town_2
+					location = { TECH_CITY_CONSTRUCTION >= 1 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -232,6 +247,8 @@ mythos_ai_can_build_army = {
 				AND = {
 					NOT = { has_building = ca_wall_1 }
 					NOT = { is_building = ca_wall_1 }
+					NOT = { has_building = ca_barracks_2 }
+					has_building = ca_barracks_1
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -242,11 +259,26 @@ mythos_ai_can_build_army = {
 					ROOT = { wealth >= 220 }
 				}
 				AND = {
+					NOT = { has_building = ca_wall_1 }
+					NOT = { is_building = ca_wall_1 }
+					NOT = { has_building = ca_keep_2 }
+					has_building = ca_keep_1
+					ROOT = { wealth >= 150 }
+				}
+				AND = {
 					NOT = { has_building = ca_keep_2 }
 					NOT = { is_building = ca_keep_2 }
 					has_building = ca_keep_1
 					has_building = ca_wall_1
 					ROOT = { wealth >= 300 }
+				}
+				AND = {
+					NOT = { has_building = ca_wall_1 }
+					NOT = { is_building = ca_wall_1 }
+					NOT = { has_building = ca_militia_barracks_2 }
+					has_building = ca_militia_barracks_1
+					location = { TECH_CASTLE_CONSTRUCTION >= 1 }
+					ROOT = { wealth >= 150 }
 				}
 				AND = {
 					NOT = { has_building = ca_militia_barracks_2 }
@@ -261,6 +293,9 @@ mythos_ai_can_build_army = {
 					NOT = { is_building = ca_wall_2 }
 					has_building = ca_wall_1
 					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = ca_barracks_3 }
+					has_building = ca_barracks_2
+					location = { TECH_CASTLE_CONSTRUCTION >= 1 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -270,6 +305,16 @@ mythos_ai_can_build_army = {
 					has_building = ca_wall_2
 					location = { TECH_CASTLE_CONSTRUCTION >= 1 }
 					ROOT = { wealth >= 300 }
+				}
+				AND = {
+					NOT = { has_building = ca_wall_2 }
+					NOT = { is_building = ca_wall_2 }
+					has_building = ca_wall_1
+					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = ca_keep_3 }
+					has_building = ca_keep_2
+					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					ROOT = { wealth >= 150 }
 				}
 				AND = {
 					NOT = { has_building = ca_keep_3 }
@@ -353,6 +398,9 @@ mythos_ai_can_build_army = {
 				AND = {
 					NOT = { has_building = ct_wall_1 }
 					NOT = { is_building = ct_wall_1 }
+					NOT = { has_building = ct_guard_2 }
+					has_building = ct_guard_1
+					location = { TECH_CITY_CONSTRUCTION >= 2 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -362,6 +410,13 @@ mythos_ai_can_build_army = {
 					has_building = ct_wall_1
 					location = { TECH_CITY_CONSTRUCTION >= 2 }
 					ROOT = { wealth >= 220 }
+				}
+				AND = {
+					NOT = { has_building = ct_wall_1 }
+					NOT = { is_building = ct_wall_1 }
+					NOT = { has_building = ct_barracks_2 }
+					has_building = ct_barracks_1
+					ROOT = { wealth >= 150 }
 				}
 				AND = {
 					NOT = { has_building = ct_barracks_2 }
@@ -375,6 +430,9 @@ mythos_ai_can_build_army = {
 					NOT = { is_building = ct_wall_2 }
 					has_building = ct_wall_1
 					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = ct_guard_3 }
+					has_building = ct_guard_2
+					location = { TECH_CITY_CONSTRUCTION >= 4 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -384,6 +442,16 @@ mythos_ai_can_build_army = {
 					has_building = ct_wall_2
 					location = { TECH_CITY_CONSTRUCTION >= 4 }
 					ROOT = { wealth >= 300 }
+				}
+				AND = {
+					NOT = { has_building = ct_wall_2 }
+					NOT = { is_building = ct_wall_2 }
+					has_building = ct_wall_1
+					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = ct_barracks_3 }
+					has_building = ct_barracks_2
+					location = { TECH_CITY_CONSTRUCTION >= 1 }
+					ROOT = { wealth >= 150 }
 				}
 				AND = {
 					NOT = { has_building = ct_barracks_3 }
@@ -446,6 +514,8 @@ mythos_ai_can_build_army = {
 				AND = {
 					NOT = { has_building = tp_wall_1 }
 					NOT = { is_building = tp_wall_1 }
+					NOT = { has_building = tp_elite_barracks_2 }
+					has_building = tp_elite_barracks_1
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -454,6 +524,13 @@ mythos_ai_can_build_army = {
 					has_building = tp_elite_barracks_1
 					has_building = tp_wall_1
 					ROOT = { wealth >= 220 }
+				}
+				AND = {
+					NOT = { has_building = tp_wall_1 }
+					NOT = { is_building = tp_wall_1 }
+					NOT = { has_building = tp_barracks_2 }
+					has_building = tp_barracks_1
+					ROOT = { wealth >= 150 }
 				}
 				AND = {
 					NOT = { has_building = tp_barracks_2 }
@@ -467,6 +544,9 @@ mythos_ai_can_build_army = {
 					NOT = { is_building = tp_wall_2 }
 					has_building = tp_wall_1
 					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = tp_elite_barracks_3 }
+					has_building = tp_elite_barracks_2
+					location = { TECH_CITY_CONSTRUCTION >= 2 }
 					ROOT = { wealth >= 150 }
 				}
 				AND = {
@@ -476,6 +556,16 @@ mythos_ai_can_build_army = {
 					has_building = tp_wall_2
 					location = { TECH_CITY_CONSTRUCTION >= 2 }
 					ROOT = { wealth >= 300 }
+				}
+				AND = {
+					NOT = { has_building = tp_wall_2 }
+					NOT = { is_building = tp_wall_2 }
+					has_building = tp_wall_1
+					location = { TECH_FORTIFICATIONS_CONSTRUCTION >= 2 }
+					NOT = { has_building = tp_barracks_3 }
+					has_building = tp_barracks_2
+					location = { TECH_CITY_CONSTRUCTION >= 1 }
+					ROOT = { wealth >= 150 }
 				}
 				AND = {
 					NOT = { has_building = tp_barracks_3 }
@@ -567,7 +657,7 @@ mythos_ai_needs_chancellor = {
 	OR = {
 		NOT = { job_chancellor = { always = yes } }
 		job_chancellor = {
-			NOT = { diplomacy >= 9 }
+			NOT = { diplomacy >= 11 }
 			is_powerful_vassal = no
 		}
 	}
@@ -575,7 +665,7 @@ mythos_ai_needs_chancellor = {
 
 mythos_ai_has_chancellor_candidate = {
 	any_courtier = {
-		diplomacy >= 11
+		diplomacy >= 13
 		has_job_title = no
 		prisoner = no
 		can_hold_title = job_chancellor
@@ -586,7 +676,7 @@ mythos_ai_needs_marshal = {
 	OR = {
 		NOT = { job_marshal = { always = yes } }
 		job_marshal = {
-			NOT = { martial >= 9 }
+			NOT = { martial >= 11 }
 			is_powerful_vassal = no
 		}
 	}
@@ -594,7 +684,7 @@ mythos_ai_needs_marshal = {
 
 mythos_ai_has_marshal_candidate = {
 	any_courtier = {
-		martial >= 11
+		martial >= 13
 		has_job_title = no
 		prisoner = no
 		can_hold_title = job_marshal
@@ -605,7 +695,7 @@ mythos_ai_needs_treasurer = {
 	OR = {
 		NOT = { job_treasurer = { always = yes } }
 		job_treasurer = {
-			NOT = { stewardship >= 9 }
+			NOT = { stewardship >= 11 }
 			is_powerful_vassal = no
 		}
 	}
@@ -613,7 +703,7 @@ mythos_ai_needs_treasurer = {
 
 mythos_ai_has_treasurer_candidate = {
 	any_courtier = {
-		stewardship >= 11
+		stewardship >= 13
 		has_job_title = no
 		prisoner = no
 		can_hold_title = job_treasurer
@@ -624,7 +714,7 @@ mythos_ai_needs_spymaster = {
 	OR = {
 		NOT = { job_spymaster = { always = yes } }
 		job_spymaster = {
-			NOT = { intrigue >= 9 }
+			NOT = { intrigue >= 11 }
 			is_powerful_vassal = no
 		}
 	}
@@ -632,7 +722,7 @@ mythos_ai_needs_spymaster = {
 
 mythos_ai_has_spymaster_candidate = {
 	any_courtier = {
-		intrigue >= 11
+		intrigue >= 13
 		has_job_title = no
 		prisoner = no
 		can_hold_title = job_spymaster
@@ -647,7 +737,7 @@ mythos_ai_needs_spiritual = {
 	OR = {
 		NOT = { job_spiritual = { always = yes } }
 		job_spiritual = {
-			NOT = { learning >= 9 }
+			NOT = { learning >= 11 }
 			is_powerful_vassal = no
 		}
 	}
@@ -655,7 +745,7 @@ mythos_ai_needs_spiritual = {
 
 mythos_ai_has_spiritual_candidate = {
 	any_courtier = {
-		learning >= 11
+		learning >= 13
 		has_job_title = no
 		prisoner = no
 		can_hold_title = job_spiritual
