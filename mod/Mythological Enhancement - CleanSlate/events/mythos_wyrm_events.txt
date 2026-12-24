@@ -240,6 +240,7 @@ character_event = {
 		independent = yes
 		is_adult = yes
 		prisoner = no
+		NOT = { has_character_flag = tiamat_reign }
 		capital_scope = { region = world_europe_west_iberia }
 		OR = {
 			NOT = { has_global_flag = council_of_wings }
@@ -279,6 +280,7 @@ character_event = {
 
 	immediate = {
 		set_character_flag = council_wings_pending
+		clr_character_flag = council_wings_beaten
 		clr_character_flag = council_wings_weak
 		clr_global_flag = council_of_wings
 		set_global_flag = council_of_wings
@@ -771,6 +773,11 @@ character_event = {
 	immediate = {
 		clr_character_flag = council_wings_pending
 		event_target:council_wings_leader = { clr_character_flag = council_wings_leader }
+		if = {
+			limit = { has_character_flag = tiamat_avatar }
+			set_character_flag = council_wings_beaten
+			long_character_event = { id = REIGN.1 days = 15 }
+		}
 	}
 
 	option = {

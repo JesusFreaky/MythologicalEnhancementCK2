@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### O Reinado de Tiamat
+- Quando o avatar vence o Conselho das Asas, começa o reinado: cada governante da Ibéria paga tributo, foge para o exílio ou resiste, e o avatar ganha um motivo de guerra para tomar ducados de quem resiste.
+- Cerca de quatro anos depois, com dois avisos antes, o Papa reúne a Gália, a Britannia, os vampiros do leste, o Último Dragonborn e os resistentes numa grande guerra contra o avatar. Vencida, ela só volta depois de 15 anos.
+- Depois da vitória, a escolha final: servir Tiamat e fundar o Empire of the Five Heads, ou tentar devorá-la. Dá para adiar e voltar por uma decisão.
+- O domínio dela sobre o corpo cresce em três etapas, e a corte conspira: punhal, vassalo que rompe ou um mapa entregue ao Dragonborn.
+- Durante o reinado, a grande guerra substitui o retorno do Conselho das Asas. A crônica da Ibéria ganhou uma página sobre isso.
+
 ### Personagens fixos e duelo de dragões
 - Todos os personagens próprios do Mythos têm atributos e traços definidos no history, sem sorteio.
 - Corrigida a conta do duelo entre dragões rivais, em que o primeiro golpe decidia a luta.
