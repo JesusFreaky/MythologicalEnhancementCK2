@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Mais vampiros e lycans no leste
+- Personagens fixos nas quatro datas, com atributos, traços e história próprios.
+- **Mircalla**, duquesa vampira independente de Galich, com o conde Orlok. **Dragomira** em Suceava e **Radu**, irmão do Vlad, em Craiova.
+- **Stoyan** em Vidin, na Bulgária, e **Ubyr** em Sarkel, na Khazária: vampiros escondidos entre os humanos.
+- **Volkh**, dos Neuri, governa os lycans de Turov, na Ucrânia.
+- Vilkas ganhou irmãos e um filho guerreiro, e os lycans de Vladimir ganharam um guerreiro em cada data.
+- Vale só em campanha nova.
+
 ### Sangue e Lua, etapa 1: vampiros contra lycans
 - História da guerra antiga: a revolta dos lycans escravizados, a fogueira que fez o Vlad jurar vingança e a primeira corrente quebrada pelo Vilkas.
 - Balança entre Noite e Lua, movida por mortes entre as raças, guerras vencidas e atritos. O lado da frente ganha moral e tropas. O lado acuado ganha muralhas mais fortes, guerras sem custo e reforços.
