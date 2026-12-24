@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### Necrontyr: construções e tecnologia
+
+- Os 25 condados de Necrontyr começam com castelos em vez de tribos, em todas as datas.
+- As sedes dos oito lordes já têm castelo de dois níveis, muralhas, quartéis, criptas rituais, túmulo da Deathless Guard, obelisco e salina.
+- Os outros condados começam com o básico: cidade do castelo, muralha, milícia, quartel e túmulo. Os condados do deserto do norte também têm salina.
+- Os templos da região começam com construções.
+- A tecnologia inicial da região sobe para perto da Ibéria. Antes era o piso do mapa em qualquer data.
+- Só vale em campanha nova.
+
 ### Necrontyr: revisão de balanceamento
 
 - A coroa pede mais: 4 lordes vassalos (juramento), 15 condados (guerra e ouro) ou 4 filactérios (segredos). Juramento, roubo e compra passam a 1 vez a cada 3 anos.
