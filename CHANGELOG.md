@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Sangue e Lua, etapa 3: Vlad e a Noite Sem Fim
+- Depois da fogueira, a **Noite Sem Fim** cresce todo ano, em quatro etapas: a biblioteca apagada, o sol atrasado, a Crown of Night e o reinado sem sol. Misericórdia atrasa, crueldade acelera, mas ela é inevitável enquanto o Vlad governar.
+- O mundo sente: jogadores da Europa e vizinhos do Vlad perdem colheitas, acendem fogueiras ou mandam prata aos Belmont.
+- **A corte conspira**: Mircalla e os outros vampiros escolhem entre lealdade, sussurros ou vender segredos. Se a confiança cai demais, vem o golpe no jantar. O Vlad pode lutar, se antecipar ou conversar.
+- O vampiro escondido da Pomerânia pode se ajoelhar, entregar a corte ou abrir uma corte própria no Báltico.
+- **Adrian**, o filho meio humano do Vlad: pode ser ouvido ou expulso. Expulso, foge para uma corte cristã, de preferência a de um jogador. O confronto final acontece no quarto de infância dele. Se o Vlad cai, o sol volta.
+- Quatro eventos soltos só do Vlad, e uma página nova na crônica Blood and Moon.
+
 ### Sangue e Lua, etapa 2: as alcateias e a corrente do Fenrir
 - **Challenge for the Pack**: clique com o botão direito em um governante lycan para disputar a alcateia dele no duelo, na conversa ou com ouro. O vencedor escolhe juramento, tributo ou pagamento. Uma vez a cada 3 anos.
 - Quem ganha três alcateias primeiro vira **King of Wolves**. O rei pode ser desafiado e perde o título com a luta. A IA também disputa, com mais vontade no Vilkas e nos lordes de Vladimir.
