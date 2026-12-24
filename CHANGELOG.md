@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Sangue e Lua, etapa 2: as alcateias e a corrente do Fenrir
+- **Challenge for the Pack**: clique com o botão direito em um governante lycan para disputar a alcateia dele no duelo, na conversa ou com ouro. O vencedor escolhe juramento, tributo ou pagamento. Uma vez a cada 3 anos.
+- Quem ganha três alcateias primeiro vira **King of Wolves**. O rei pode ser desafiado e perde o título com a luta. A IA também disputa, com mais vontade no Vilkas e nos lordes de Vladimir.
+- **Fenrir**, força da natureza, fala com o Vilkas em quatro sonhos. O Vilkas pode querer soltar, usar a força dele ou manter a corrente presa. Se o Vilkas não governa mais, os sonhos passam para o King of Wolves.
+- A corrente afrouxa com alcateias unidas e com as escolhas do sonhador. O dono de Asgard escuta e pode apertar de novo. Ela ainda não quebra: isso fica para o Ragnarök.
+- Nove eventos soltos: cinco só do Vilkas e quatro de qualquer alcateia.
+- A crônica Blood and Moon mostra o estado da corrente.
+
 ### Sangue e Lua: intervenções de fora
 - A Igreja, os Belmont e Asgard reagem em etapas ao lado que está vencendo e recuam quando a balança volta ao meio.
 - **Igreja**: sermões, depois um concílio contra os monstros, com cânones que enfraquecem vampiros e lycans, e ataques de dia. A guerra santa só vem com a Noite muito à frente, liderada por um reino pequeno ou médio. Impérios ficam de fora.

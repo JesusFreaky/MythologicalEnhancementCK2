@@ -1446,6 +1446,14 @@ character_event = {
 		add_character_modifier = { name = bm_gleipnir_broken duration = -1 }
 		prestige = 300
 		bm_own_big_effect = yes
+		custom_tooltip = { text = bm_chain_torn_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = fenrir_chain value = 10 }
+				}
+			}
+		}
 		ai_chance = {
 			factor = 1
 		}
@@ -2017,13 +2025,20 @@ long_character_event = {
 	}
 	option = {
 		name = EVTOPTB_BLOODMOON_160
-		character_event = { id = BLOODMOON.60 }
+		long_character_event = { id = BLOODMOON.240 }
 		ai_chance = {
 			factor = 1
 		}
 	}
 	option = {
 		name = EVTOPTC_BLOODMOON_160
+		character_event = { id = BLOODMOON.60 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTD_BLOODMOON_160
 		ai_chance = {
 			factor = 1
 		}
