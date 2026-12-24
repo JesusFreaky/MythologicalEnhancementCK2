@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Tiamat manifestada
+- **Nome e traço próprios**: quem vira o avatar passa a se chamar Tiamat e recebe o traço Tiamat, com ícone próprio, fora do Ruler Designer. O mundo inteiro a odeia; os vassalos obedecem por medo.
+- **O Grande Fogo**: Tiamat escolhe um condado inimigo e o reduz a cinzas por 15 anos, com perda de construções. O dono é avisado e pode socorrer os sobreviventes. Em guerra, ela mira primeiro as terras do inimigo.
+- **Fome**: ela devora parentes na corte dos vassalos, cortesãos e a própria família. Comer dá força e aumenta a loucura; recusar enfraquece o corpo.
+- **Loucura**: vozes das cinco cabeças, noites sem memória, corte vazia. No limite, ela perde o controle, queima, come e recebe uma nova ninhada.
+- **Avanço sobre a Ibéria**: novo casus belli que toma um reino inteiro por guerra. A IA o usa por conta própria.
+- Nada disso acontece enquanto o avatar está ferido ou preso.
+
 ### Correções do teste
 - **Force Vassalization**: vencer a guerra cobrava o prestígio e não entregava o vassalo. Agora o derrotado vira vassalo de quem venceu.
 - **Revisão de todos os 133 casus belli**, com mais cinco correções:

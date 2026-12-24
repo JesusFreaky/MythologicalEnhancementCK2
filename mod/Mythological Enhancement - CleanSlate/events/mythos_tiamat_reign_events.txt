@@ -1552,6 +1552,17 @@ long_character_event = {
 			}
 			remove_trait = demi_god
 		}
+		if = {
+			limit = { trait = tiamat }
+			remove_trait = tiamat
+		}
+		remove_character_modifier = tiamat_fed
+		remove_character_modifier = tiamat_starving
+		remove_character_modifier = tiamat_raving
+		if = {
+			limit = { character = 268302 }
+			set_name = "Davakonus"
+		}
 		add_trait = god
 		any_player = {
 			limit = {
