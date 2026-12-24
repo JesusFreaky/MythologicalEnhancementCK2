@@ -1,0 +1,3197 @@
+namespace = URUK
+# Mythological Enhancement: Gilgamesh, o rei que voltou
+# 1-9 relogios | 101-119 jornada | 120-122 submundo | 130-134 a planta | 140-146 Bagda | 201-219 o reino das satrapias | 301-319 descendentes
+
+# Relogio anual do Gilgamesh
+character_event = {
+	id = URUK.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+		is_adult = yes
+		is_incapable = no
+	}
+
+	immediate = {
+		save_global_event_target_as = uruk_king
+		set_character_flag = plot_immune
+		# A IA nao fica presa em cela, divida ou ferida
+		if = {
+			limit = { ai = yes }
+			if = {
+				limit = { prisoner = yes }
+				imprison = no
+			}
+			if = {
+				limit = { wealth < 0 }
+				wealth = 100
+			}
+			if = {
+				limit = { trait = wounded }
+				remove_trait = wounded
+			}
+			if = {
+				limit = { trait = maimed }
+				remove_trait = maimed
+			}
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = uruk_chapter value >= 1 } } }
+			set_variable = { which = uruk_chapter value = 0 }
+			set_variable = { which = uruk_wrath value = 0 }
+		}
+		# O Enkidu tem de estar vivo ate os deuses cobrarem a vida dele
+		if = {
+			limit = { NOT = { check_variable = { which = uruk_chapter value >= 7 } } }
+			character_event = { id = URUK.2 }
+		}
+		if = {
+			limit = {
+				prisoner = no
+				NOT = { check_variable = { which = uruk_chapter value >= 13 } }
+			}
+			if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 1 } } }
+				set_variable = { which = uruk_chapter value = 1 }
+				long_character_event = { id = URUK.101 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 2 } } }
+				set_variable = { which = uruk_chapter value = 2 }
+				long_character_event = { id = URUK.102 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 3 } } }
+				set_variable = { which = uruk_chapter value = 3 }
+				long_character_event = { id = URUK.103 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 4 } } }
+				set_variable = { which = uruk_chapter value = 4 }
+				long_character_event = { id = URUK.104 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 5 } } }
+				set_variable = { which = uruk_chapter value = 5 }
+				long_character_event = { id = URUK.105 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 6 } } }
+				set_variable = { which = uruk_chapter value = 6 }
+				long_character_event = { id = URUK.106 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 7 } } }
+				set_variable = { which = uruk_chapter value = 7 }
+				long_character_event = { id = URUK.107 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 8 } } }
+				set_variable = { which = uruk_chapter value = 8 }
+				if = {
+					limit = { has_character_flag = uruk_enkidu_doomed }
+					long_character_event = { id = URUK.108 days = 15 random = 60 }
+				}
+				else_if = {
+					limit = { has_character_flag = uruk_descent }
+					long_character_event = { id = URUK.120 days = 15 random = 60 }
+				}
+				else = { long_character_event = { id = URUK.113 days = 15 random = 60 } }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 9 } } }
+				set_variable = { which = uruk_chapter value = 9 }
+				long_character_event = { id = URUK.109 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 10 } } }
+				set_variable = { which = uruk_chapter value = 10 }
+				long_character_event = { id = URUK.110 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 11 } } }
+				set_variable = { which = uruk_chapter value = 11 }
+				long_character_event = { id = URUK.111 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 12 } } }
+				set_variable = { which = uruk_chapter value = 12 }
+				long_character_event = { id = URUK.112 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = uruk_chapter value >= 13 } } }
+				set_variable = { which = uruk_chapter value = 13 }
+				long_character_event = { id = URUK.130 days = 15 random = 60 }
+			}
+		}
+		# Bagda: a carta sai no quarto capitulo
+		if = {
+			limit = {
+				ai = yes
+				is_landed = yes
+				independent = no
+				war = no
+				prisoner = no
+				check_variable = { which = uruk_chapter value >= 4 }
+				OR = {
+					NOT = { has_character_flag = uruk_letter }
+					had_character_flag = { flag = uruk_letter years >= 6 }
+				}
+			}
+			clr_character_flag = uruk_letter
+			set_character_flag = uruk_letter
+			long_character_event = { id = URUK.140 days = 30 }
+		}
+		# O maior rei mortal: trinta anos e a ultima linha
+		if = {
+			limit = { had_character_flag = { flag = uruk_mortal years >= 30 } }
+			long_character_event = { id = URUK.134 days = 30 }
+		}
+	}
+}
+
+# Guarda o Enkidu, ou traz outro se ele se perdeu
+character_event = {
+	id = URUK.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	immediate = {
+		if = {
+			limit = { any_courtier = { has_character_flag = is_enkidu } }
+			random_courtier = {
+				limit = { has_character_flag = is_enkidu }
+				save_global_event_target_as = uruk_enkidu
+				set_character_flag = plot_immune
+			}
+		}
+		else = {
+			create_character = {
+				name = "Enkidu"
+				age = 21
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 5 martial = 18 stewardship = 5 intrigue = 4 learning = 4 }
+				trait = brilliant_strategist
+				trait = brave
+				trait = strong_1
+				trait = wroth
+			}
+			new_character = {
+				set_character_flag = is_enkidu
+				set_character_flag = plot_immune
+				save_global_event_target_as = uruk_enkidu
+			}
+		}
+	}
+}
+
+# I. O sonho
+long_character_event = {
+	id = URUK.101
+	title = EVTNAME_URUK_101
+	desc = EVTDESC_URUK_101
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_101
+		hidden_effect = {
+			set_character_flag = uruk_way_hero
+			set_global_flag = uruk_dreamed
+		}
+		custom_tooltip = { text = uruk_way_hero_tt }
+		add_character_modifier = { name = uruk_hero duration = -1 }
+		change_martial = 1
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_101
+		hidden_effect = {
+			set_character_flag = uruk_way_builder
+			set_global_flag = uruk_dreamed
+		}
+		custom_tooltip = { text = uruk_way_builder_tt }
+		add_character_modifier = { name = uruk_builder duration = -1 }
+		change_stewardship = 3
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_101
+		hidden_effect = {
+			set_character_flag = uruk_way_tyrant
+			set_global_flag = uruk_dreamed
+		}
+		custom_tooltip = { text = uruk_way_tyrant_tt }
+		add_character_modifier = { name = uruk_tyrant duration = -1 }
+		change_intrigue = 2
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# II. A luta
+long_character_event = {
+	id = URUK.102
+	title = EVTNAME_URUK_102
+	desc = EVTDESC_URUK_102
+	picture = GFX_evt_duel_scene
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_102
+		custom_tooltip = { text = uruk_friend_tt }
+		hidden_effect = {
+			event_target:uruk_enkidu = { add_friend = ROOT }
+			set_character_flag = uruk_brothers
+		}
+		add_character_modifier = { name = uruk_brothers duration = -1 }
+		prestige = 100
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_hero
+			}
+			modifier = {
+				factor = 0.4
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_102
+		custom_tooltip = { text = uruk_friend2_tt }
+		hidden_effect = {
+			event_target:uruk_enkidu = { add_friend = ROOT }
+			set_character_flag = uruk_brothers
+		}
+		change_diplomacy = 3
+		wealth = -25
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_102
+		custom_tooltip = { text = uruk_enkidu_fear_tt }
+		change_martial = 2
+		prestige = 50
+		hidden_effect = {
+			event_target:uruk_enkidu = { opinion = { name = opinion_angry who = ROOT years = 10 } }
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 10
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# III. A estrada dos cedros
+long_character_event = {
+	id = URUK.103
+	title = EVTNAME_URUK_103
+	desc = EVTDESC_URUK_103
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_103
+		wealth = -75
+		custom_tooltip = { text = uruk_axes_tt }
+		hidden_effect = { set_character_flag = uruk_ready }
+		add_character_modifier = { name = uruk_axe duration = -1 }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_103
+		piety = 75
+		custom_tooltip = { text = uruk_sun_tt }
+		hidden_effect = { set_character_flag = uruk_ready }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_103
+		prestige = 150
+		custom_tooltip = { text = uruk_light_tt }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_hero
+			}
+		}
+	}
+}
+
+# IV. Humbaba
+long_character_event = {
+	id = URUK.104
+	title = EVTNAME_URUK_104
+	desc = EVTDESC_URUK_104
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_104
+		custom_tooltip = { text = uruk_humbaba_kill_tt }
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 2
+					has_character_flag = uruk_ready
+				}
+				prestige = 400
+			}
+			30 = {
+				prestige = 200
+				add_trait = wounded
+			}
+		}
+		add_character_modifier = { name = uruk_humbaba_head duration = -1 }
+		custom_tooltip = { text = uruk_wrath_2_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 2 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.4
+				has_character_flag = uruk_way_hero
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_104
+		piety = 150
+		custom_tooltip = { text = uruk_humbaba_live_tt }
+		add_character_modifier = { name = uruk_humbaba_oath duration = -1 }
+		custom_tooltip = { text = uruk_wrath_1_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 1 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_104
+		wealth = 200
+		custom_tooltip = { text = uruk_humbaba_wood_tt }
+		add_character_modifier = { name = uruk_cedar duration = -1 }
+		custom_tooltip = { text = uruk_wrath_2_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 2 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 4
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+}
+
+# V. Ishtar
+long_character_event = {
+	id = URUK.105
+	title = EVTNAME_URUK_105
+	desc = EVTDESC_URUK_105
+	picture = GFX_evt_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_105
+		prestige = 300
+		change_diplomacy = 1
+		custom_tooltip = { text = uruk_ishtar_no_tt }
+		custom_tooltip = { text = uruk_wrath_2_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 2 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.3
+				has_character_flag = uruk_way_hero
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_105
+		change_intrigue = 2
+		custom_tooltip = { text = uruk_ishtar_polite_tt }
+		custom_tooltip = { text = uruk_wrath_1_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_105
+		add_character_modifier = { name = uruk_ishtar duration = -1 }
+		custom_tooltip = { text = uruk_ishtar_yes_tt }
+		custom_tooltip = { text = uruk_wrath_3_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 3 }
+		}
+		hidden_effect = { set_character_flag = uruk_ishtar_lover }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# VI. O Touro do Ceu
+long_character_event = {
+	id = URUK.106
+	title = EVTNAME_URUK_106
+	desc = EVTDESC_URUK_106
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_106
+		custom_tooltip = { text = uruk_bull_tt }
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 2
+					has_character_flag = uruk_ready
+				}
+				prestige = 500
+			}
+			30 = {
+				prestige = 300
+				add_trait = wounded
+			}
+		}
+		add_character_modifier = { name = uruk_bull duration = -1 }
+		custom_tooltip = { text = uruk_wrath_1_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 1 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_hero
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_106
+		prestige = 100
+		custom_tooltip = { text = uruk_bull_army_tt }
+		change_stewardship = 1
+		capital_scope = { add_province_modifier = { name = uruk_bull_fields years = 5 } }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_106
+		custom_tooltip = { text = uruk_bull_yoke_tt }
+		wealth = 300
+		change_martial = 1
+		add_character_modifier = { name = uruk_bull_yoke years = 10 }
+		custom_tooltip = { text = uruk_wrath_3_tt }
+		hidden_effect = {
+			change_variable = { which = uruk_wrath value = 3 }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				has_character_flag = uruk_way_builder
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# VII. O veredito
+long_character_event = {
+	id = URUK.107
+	title = EVTNAME_URUK_107
+	desc = EVTDESC_URUK_107
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_107
+		custom_tooltip = { text = uruk_doomed_tt }
+		hidden_effect = {
+			set_character_flag = uruk_enkidu_doomed
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_107
+		custom_tooltip = { text = uruk_pay_tt }
+		if = {
+			limit = { check_variable = { which = uruk_wrath value >= 5 } }
+			prestige = -600
+			piety = -300
+			wealth = -250
+		}
+		else = {
+			prestige = -300
+			wealth = -150
+		}
+		if = {
+			limit = { NOT = { has_character_flag = uruk_brothers } }
+			prestige = -200
+		}
+		add_character_modifier = { name = uruk_price duration = -1 }
+		hidden_effect = {
+			set_character_flag = uruk_enkidu_saved
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_107
+		custom_tooltip = { text = uruk_descent_tt }
+		hidden_effect = {
+			set_character_flag = uruk_descent
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_hero
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# VIII. O lamento
+long_character_event = {
+	id = URUK.108
+	title = EVTNAME_URUK_108
+	desc = EVTDESC_URUK_108
+	picture = GFX_evt_death
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	immediate = {
+		event_target:uruk_enkidu = { death = { death_reason = death_natural } }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_108
+		wealth = -100
+		prestige = 300
+		add_character_modifier = { name = uruk_grief_stone duration = -1 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_108
+		change_learning = 3
+		change_martial = 1
+		add_character_modifier = { name = uruk_grief_road duration = -1 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.3
+				has_character_flag = uruk_way_hero
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_108
+		change_martial = 3
+		add_character_modifier = { name = uruk_grief_war duration = -1 }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# VIII. O amigo que ficou
+long_character_event = {
+	id = URUK.113
+	title = EVTNAME_URUK_113
+	desc = EVTDESC_URUK_113
+	picture = GFX_evt_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_113
+		custom_tooltip = { text = uruk_enkidu_road_tt }
+		change_martial = 1
+		change_learning = 2
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_113
+		add_character_modifier = { name = uruk_enkidu_keeps duration = -1 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# VIII. As sete portas
+long_character_event = {
+	id = URUK.120
+	title = EVTNAME_URUK_120
+	desc = EVTDESC_URUK_120
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_120
+		prestige = -500
+		custom_tooltip = { text = uruk_gate_crown_tt }
+		hidden_effect = {
+			set_character_flag = uruk_gate_good
+			long_character_event = { id = URUK.121 days = 10 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_120
+		change_martial = -2
+		custom_tooltip = { text = uruk_gate_axe_tt }
+		hidden_effect = {
+			set_character_flag = uruk_gate_good
+			long_character_event = { id = URUK.121 days = 10 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_120
+		prestige = 300
+		custom_tooltip = { text = uruk_gate_force_tt }
+		hidden_effect = {
+			long_character_event = { id = URUK.121 days = 10 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# O tribunal de Ereshkigal
+long_character_event = {
+	id = URUK.121
+	title = EVTNAME_URUK_121
+	desc = EVTDESC_URUK_121
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_121
+		custom_tooltip = { text = uruk_plead_tt }
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 3
+					has_character_flag = uruk_gate_good
+				}
+				hidden_effect = {
+					long_character_event = { id = URUK.122 days = 10 }
+				}
+			}
+			30 = {
+				hidden_effect = {
+					long_character_event = { id = URUK.123 days = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_121
+		custom_tooltip = { text = uruk_trade_tt }
+		add_character_modifier = { name = uruk_price duration = -1 }
+		hidden_effect = {
+			long_character_event = { id = URUK.122 days = 10 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_121
+		custom_tooltip = { text = uruk_run_tt }
+		add_trait = wounded
+		change_martial = 1
+		random_list = {
+			50 = {
+				hidden_effect = {
+					long_character_event = { id = URUK.122 days = 10 }
+				}
+			}
+			50 = {
+				hidden_effect = {
+					long_character_event = { id = URUK.123 days = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_hero
+			}
+		}
+	}
+}
+
+# Os dois voltam
+long_character_event = {
+	id = URUK.122
+	title = EVTNAME_URUK_122
+	desc = EVTDESC_URUK_122
+	picture = GFX_evt_river
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_122
+		custom_tooltip = { text = uruk_back_tt }
+		prestige = 500
+		add_character_modifier = { name = uruk_descended duration = -1 }
+		hidden_effect = {
+			set_character_flag = uruk_enkidu_saved
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Uma noite so
+long_character_event = {
+	id = URUK.123
+	title = EVTNAME_URUK_123
+	desc = EVTDESC_URUK_123
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_123
+		custom_tooltip = { text = uruk_alone_tt }
+		hidden_effect = {
+			event_target:uruk_enkidu = { death = { death_reason = death_natural } }
+		}
+		change_learning = 3
+		add_character_modifier = { name = uruk_sevensons duration = -1 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# IX. O caminho do Sol
+long_character_event = {
+	id = URUK.109
+	title = EVTNAME_URUK_109
+	desc = EVTDESC_URUK_109
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_109
+		prestige = 200
+		change_martial = 1
+		custom_tooltip = { text = uruk_tunnel_run_tt }
+		add_character_modifier = { name = uruk_sunroad duration = -1 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				has_character_flag = uruk_way_hero
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_109
+		change_learning = 3
+		piety = 100
+		custom_tooltip = { text = uruk_tunnel_ask_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_109
+		change_martial = 2
+		custom_tooltip = { text = uruk_tunnel_door_tt }
+		prestige = -100
+		wealth = 150
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2.5
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# X. Siduri
+long_character_event = {
+	id = URUK.110
+	title = EVTNAME_URUK_110
+	desc = EVTDESC_URUK_110
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_110
+		change_learning = 1
+		change_martial = 1
+		custom_tooltip = { text = uruk_siduri_go_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_110
+		add_character_modifier = { name = uruk_siduri duration = -1 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.3
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_110
+		change_diplomacy = 2
+		change_stewardship = 1
+		custom_tooltip = { text = uruk_siduri_write_tt }
+		hidden_effect = {
+			set_global_flag = uruk_siduri_tablet
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# XI. A travessia
+long_character_event = {
+	id = URUK.111
+	title = EVTNAME_URUK_111
+	desc = EVTDESC_URUK_111
+	picture = GFX_evt_ocean_blue
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_111
+		change_stewardship = 2
+		custom_tooltip = { text = uruk_poles_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_111
+		change_intrigue = 1
+		change_diplomacy = 1
+		prestige = 150
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_111
+		custom_tooltip = { text = uruk_swim_tt }
+		add_trait = wounded
+		change_martial = 2
+		add_character_modifier = { name = uruk_deathwater duration = -1 }
+		ai_chance = {
+			factor = 8
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_hero
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# XII. Utnapishtim
+long_character_event = {
+	id = URUK.112
+	title = EVTNAME_URUK_112
+	desc = EVTDESC_URUK_112
+	picture = GFX_evt_ship_voyage_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_112
+		custom_tooltip = { text = uruk_sleep_tt }
+		change_learning = 2
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_112
+		custom_tooltip = { text = uruk_flood_tt }
+		change_learning = 1
+		prestige = 100
+		add_character_modifier = { name = uruk_flood duration = -1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_112
+		change_intrigue = 2
+		custom_tooltip = { text = uruk_cheat_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# XIII. A planta
+long_character_event = {
+	id = URUK.130
+	title = EVTNAME_URUK_130
+	desc = EVTDESC_URUK_130
+	picture = GFX_evt_river
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_130
+		custom_tooltip = { text = uruk_eat_tt }
+		hidden_effect = {
+			long_character_event = { id = URUK.131 days = 10 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 1.3
+				has_character_flag = uruk_way_hero
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_130
+		custom_tooltip = { text = uruk_snake_tt }
+		hidden_effect = {
+			long_character_event = { id = URUK.132 days = 10 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = uruk_way_builder
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_130
+		custom_tooltip = { text = uruk_people_tt }
+		hidden_effect = {
+			long_character_event = { id = URUK.133 days = 10 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.2
+				has_character_flag = uruk_way_hero
+			}
+			modifier = {
+				factor = 0.2
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+# Final: o rei que nao morre
+long_character_event = {
+	id = URUK.131
+	title = EVTNAME_URUK_131
+	desc = EVTDESC_URUK_131
+	picture = GFX_evt_holy_light_basic
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_131
+		add_character_modifier = { name = uruk_undying duration = -1 }
+		prestige = 1000
+		hidden_effect = {
+			set_character_flag = uruk_end_undying
+			set_character_flag = uruk_legend
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Final: o maior rei mortal
+long_character_event = {
+	id = URUK.132
+	title = EVTNAME_URUK_132
+	desc = EVTDESC_URUK_132
+	picture = GFX_evt_construction_site
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_132
+		add_character_modifier = { name = uruk_mortal duration = -1 }
+		prestige = 1500
+		custom_tooltip = { text = uruk_mortal_tt }
+		hidden_effect = {
+			set_character_flag = uruk_end_mortal
+			set_character_flag = uruk_mortal
+			set_character_flag = uruk_legend
+			any_child = { add_character_modifier = { name = uruk_heir_blood duration = -1 } }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Final: a planta nos pocos
+long_character_event = {
+	id = URUK.133
+	title = EVTNAME_URUK_133
+	desc = EVTDESC_URUK_133
+	picture = GFX_evt_river
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_133
+		add_character_modifier = { name = uruk_shared duration = -1 }
+		prestige = 750
+		piety = 500
+		custom_tooltip = { text = uruk_shared_tt }
+		hidden_effect = {
+			set_character_flag = uruk_end_shared
+			set_character_flag = uruk_legend
+			any_child = { add_character_modifier = { name = uruk_well_blood duration = -1 } }
+			any_demesne_province = { add_province_modifier = { name = uruk_wells duration = -1 } }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# A ultima linha, trinta anos depois
+long_character_event = {
+	id = URUK.134
+	title = EVTNAME_URUK_134
+	desc = EVTDESC_URUK_134
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+		has_character_flag = uruk_mortal
+	}
+
+	option = {
+		name = EVTOPTA_URUK_134
+		custom_tooltip = { text = uruk_last_tt }
+		hidden_effect = {
+			any_child = {
+				prestige = 2000
+				add_character_modifier = { name = uruk_heir_blood duration = -1 }
+			}
+			death = { death_reason = death_natural }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { any_child = { is_adult = yes } }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_134
+		prestige = 300
+		custom_tooltip = { text = uruk_later_tt }
+		hidden_effect = {
+			clr_character_flag = uruk_mortal
+			set_character_flag = uruk_mortal
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+}
+
+# A carta para Bagda
+long_character_event = {
+	id = URUK.140
+	title = EVTNAME_URUK_140
+	desc = EVTDESC_URUK_140
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+		independent = no
+		war = no
+	}
+
+	option = {
+		name = EVTOPTA_URUK_140
+		custom_tooltip = { text = uruk_break_tt }
+		prestige = 200
+		hidden_effect = {
+			liege = { save_event_target_as = uruk_old_liege }
+			set_defacto_liege = THIS
+			event_target:uruk_old_liege = { long_character_event = { id = URUK.141 days = 10 } }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_140
+		wealth = -50
+		custom_tooltip = { text = uruk_break_wait_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O suserano responde
+long_character_event = {
+	id = URUK.141
+	title = EVTNAME_URUK_141
+	desc = EVTDESC_URUK_141
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		FROM = { is_landed = yes }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_141
+		custom_tooltip = { text = uruk_caliph_war_tt }
+		hidden_effect = {
+			set_character_flag = uruk_caliph
+			war = {
+				target = FROM
+				casus_belli = uruk_return_to_the_fold
+			}
+			FROM = { long_character_event = { id = URUK.142 days = 1 } }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.3
+				war = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_141
+		prestige = -200
+		custom_tooltip = { text = uruk_caliph_free_tt }
+		set_truce = { who = FROM years = 5 }
+		hidden_effect = {
+			FROM = { character_event = { id = URUK.143 days = 1 } }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Bagda marcha
+long_character_event = {
+	id = URUK.142
+	title = EVTNAME_URUK_142
+	desc = EVTDESC_URUK_142
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_URUK_142
+		custom_tooltip = { text = uruk_clans_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = uruk_muster }
+			spawn_unit = {
+				province = event_target:uruk_muster
+				home = event_target:uruk_muster
+				owner = THIS
+				match_character = FROM
+				match_mult = 0.5
+				match_min = 4000
+				match_max = 9000
+				attrition = 0.25
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = uruk_clans
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Livre sem guerra
+character_event = {
+	id = URUK.143
+	title = EVTNAME_URUK_143
+	desc = EVTDESC_URUK_143
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_URUK_143
+		prestige = 300
+		custom_tooltip = { text = uruk_free_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Relogio anual do rei das satrapias
+character_event = {
+	id = URUK.3
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		trait = satrap_king
+		is_adult = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { check_variable = { which = satrap_order value >= 1 } } }
+			set_variable = { which = satrap_order value = 1 }
+		}
+		# Muitos satrapas cansam a ordem. Estrada real e bons administradores a sustentam
+		if = {
+			limit = { has_character_modifier = satrap_seats_2 }
+			change_variable = { which = satrap_order value = -1 }
+		}
+		if = {
+			limit = { has_character_modifier = satrap_seats_3 }
+			change_variable = { which = satrap_order value = -2 }
+		}
+		if = {
+			limit = { has_character_modifier = satrap_seats_4 }
+			change_variable = { which = satrap_order value = -4 }
+		}
+		if = {
+			limit = { stewardship >= 15 }
+			change_variable = { which = satrap_order value = 1 }
+		}
+		if = {
+			limit = { has_character_modifier = satrap_road }
+			change_variable = { which = satrap_order value = 2 }
+		}
+		# A IA nomeia um satrapa por ano e manda os Olhos e Ouvidos quando a ordem cai
+		if = {
+			limit = { ai = yes }
+			random_vassal = {
+				limit = {
+					higher_tier_than = COUNT
+					is_adult = yes
+					prisoner = no
+					NOT = { has_character_modifier = satrap_seal }
+					opinion = { who = ROOT value >= 0 }
+				}
+				add_character_modifier = { name = satrap_seal duration = -1 }
+				opinion = { name = satrap_chosen who = ROOT years = 20 }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { which = satrap_order value >= 45 } }
+					wealth >= 100
+				}
+				wealth = -50
+				change_variable = { which = satrap_order value = 10 }
+			}
+		}
+		satrap_order_effect = yes
+		satrap_seats_effect = yes
+		if = {
+			limit = {
+				prisoner = no
+				OR = {
+					NOT = { has_character_flag = satrap_news }
+					had_character_flag = { flag = satrap_news years >= 2 }
+				}
+			}
+			clr_character_flag = satrap_news
+			set_character_flag = satrap_news
+			if = {
+				limit = {
+					war = no
+					NOT = { check_variable = { which = satrap_order value >= 35 } }
+					any_vassal = {
+						has_character_modifier = satrap_seal
+						war = no
+						prisoner = no
+						NOT = { opinion = { who = ROOT value >= 30 } }
+					}
+				}
+				character_event = { id = URUK.7 days = 30 random = 60 }
+			}
+			else = {
+				random_list = {
+					10 = { long_character_event = { id = URUK.201 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.202 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.203 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.204 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.205 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.206 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.207 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.208 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.209 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.210 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.211 days = 30 random = 200 } }
+					10 = { long_character_event = { id = URUK.212 days = 30 random = 200 } }
+				}
+			}
+		}
+	}
+}
+
+# Relogio anual dos descendentes com terra
+character_event = {
+	id = URUK.4
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+		is_landed = yes
+		is_adult = yes
+		is_incapable = no
+		prisoner = no
+		has_global_flag = uruk_dreamed
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = uruk_oath } }
+			set_character_flag = uruk_oath
+			set_character_flag = uruk_tale
+			long_character_event = { id = URUK.302 days = 20 random = 40 }
+		}
+		else_if = {
+			limit = { had_character_flag = { flag = uruk_tale years >= 3 } }
+			clr_character_flag = uruk_tale
+			set_character_flag = uruk_tale
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = uruk_new_enkidu
+					}
+					long_character_event = { id = URUK.303 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = uruk_tomb
+					}
+					long_character_event = { id = URUK.304 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = uruk_ishtar_heir
+					}
+					long_character_event = { id = URUK.305 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = uruk_flood_heir
+					}
+					long_character_event = { id = URUK.306 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = uruk_monster_heir
+					}
+					long_character_event = { id = URUK.307 days = 20 random = 200 }
+				}
+				6 = { long_character_event = { id = URUK.308 days = 20 random = 200 } }
+				6 = { long_character_event = { id = URUK.309 days = 20 random = 200 } }
+			}
+		}
+	}
+}
+
+# O herdeiro do rei das satrapias segura a vara e o anel
+character_event = {
+	id = URUK.5
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+		independent = yes
+		NOT = { trait = satrap_king }
+		FROMFROM = { trait = satrap_king }
+	}
+
+	immediate = {
+		satrap_crown_effect = yes
+		change_variable = { which = global_uruk_kings value = 1 }
+		long_character_event = { id = URUK.301 days = 5 }
+	}
+}
+
+# O selo cai quando o suserano nao e mais rei das satrapias
+character_event = {
+	id = URUK.6
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		has_character_modifier = satrap_seal
+		NOT = { liege = { trait = satrap_king } }
+	}
+
+	immediate = {
+		remove_character_modifier = satrap_seal
+	}
+}
+
+# Escolhe o satrapa que vai se rebelar
+character_event = {
+	id = URUK.7
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	immediate = {
+		random_vassal = {
+			limit = {
+				has_character_modifier = satrap_seal
+				war = no
+				prisoner = no
+				NOT = { opinion = { who = ROOT value >= 30 } }
+			}
+			save_event_target_as = satrap_rebel
+		}
+		if = {
+			limit = { event_target:satrap_rebel = { is_alive = yes } }
+			long_character_event = { id = URUK.220 }
+		}
+	}
+}
+
+# A fundacao
+long_character_event = {
+	id = URUK.200
+	title = EVTNAME_URUK_200
+	desc = EVTDESC_URUK_200
+	picture = GFX_evt_throne_room
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_200
+		custom_tooltip = { text = satrap_order_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_200
+		wealth = 200
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_200
+		prestige = 300
+		custom_tooltip = { text = satrap_dinner_tt }
+		hidden_effect = {
+			any_vassal = { opinion = { name = satrap_chosen who = ROOT years = 5 } }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.201
+	title = EVTNAME_URUK_201
+	desc = EVTDESC_URUK_201
+	picture = GFX_evt_market
+	border = GFX_event_long_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_201
+		wealth = -75
+		custom_tooltip = { text = satrap_order_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 15 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_201
+		wealth = 150
+		custom_tooltip = { text = satrap_order_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_201
+		change_diplomacy = 1
+		custom_tooltip = { text = satrap_order_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 3 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.202
+	title = EVTNAME_URUK_202
+	desc = EVTDESC_URUK_202
+	picture = GFX_evt_carriage
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_202
+		wealth = -100
+		custom_tooltip = { text = satrap_order_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 12 }
+			satrap_order_effect = yes
+		}
+		add_character_modifier = { name = satrap_couriers years = 10 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_202
+		wealth = 125
+		custom_tooltip = { text = satrap_order_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 4 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_202
+		prestige = 75
+		custom_tooltip = { text = satrap_order_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 2 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.203
+	title = EVTNAME_URUK_203
+	desc = EVTDESC_URUK_203
+	picture = GFX_evt_construction_site
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_203
+		wealth = -100
+		custom_tooltip = { text = satrap_qanat_tt }
+		hidden_effect = {
+			random_demesne_province = { add_province_modifier = { name = satrap_qanat years = 20 } }
+		}
+		custom_tooltip = { text = satrap_order_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 3 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_203
+		wealth = -200
+		custom_tooltip = { text = satrap_qanat2_tt }
+		capital_scope = { add_province_modifier = { name = satrap_qanat years = 30 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_203
+		wealth = 50
+		custom_tooltip = { text = satrap_order_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -6 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.204
+	title = EVTNAME_URUK_204
+	desc = EVTDESC_URUK_204
+	picture = GFX_evt_throne_room
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_204
+		change_learning = 1
+		prestige = 150
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_204
+		change_martial = 1
+		add_character_modifier = { name = satrap_brother_arms years = 15 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_204
+		wealth = -150
+		add_character_modifier = { name = satrap_apples years = 15 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.205
+	title = EVTNAME_URUK_205
+	desc = EVTDESC_URUK_205
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_205
+		change_diplomacy = 1
+		custom_tooltip = { text = satrap_order_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_205
+		wealth = 200
+		prestige = 50
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_205
+		piety = 100
+		custom_tooltip = { text = satrap_dinner_tt }
+		hidden_effect = {
+			any_vassal = { opinion = { name = satrap_chosen who = ROOT years = 5 } }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.206
+	title = EVTNAME_URUK_206
+	desc = EVTDESC_URUK_206
+	picture = GFX_evt_sun_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_206
+		piety = 200
+		custom_tooltip = { text = satrap_order_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 12 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_206
+		prestige = 200
+		custom_tooltip = { text = satrap_order_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_206
+		prestige = -100
+		change_martial = 1
+		custom_tooltip = { text = satrap_slap_tt }
+		add_character_modifier = { name = satrap_slap years = 5 }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 4
+				has_character_flag = uruk_way_tyrant
+			}
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.207
+	title = EVTNAME_URUK_207
+	desc = EVTDESC_URUK_207
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_207
+		change_stewardship = 1
+		custom_tooltip = { text = satrap_order_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_207
+		custom_tooltip = { text = satrap_order_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 15 }
+			satrap_order_effect = yes
+		}
+		prestige = -100
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_207
+		change_diplomacy = 1
+		prestige = 100
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.208
+	title = EVTNAME_URUK_208
+	desc = EVTDESC_URUK_208
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_208
+		custom_tooltip = { text = satrap_order_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 8 }
+			satrap_order_effect = yes
+		}
+		wealth = -30
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_208
+		wealth = 175
+		custom_tooltip = { text = satrap_order_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 4 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_coin_tt }
+		hidden_effect = {
+			random_vassal = {
+				limit = { has_character_modifier = satrap_seal }
+				opinion = { name = opinion_angry who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_208
+		wealth = 50
+		custom_tooltip = { text = satrap_order_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.209
+	title = EVTNAME_URUK_209
+	desc = EVTDESC_URUK_209
+	picture = GFX_evt_sun_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_209
+		piety = 250
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_209
+		wealth = -200
+		add_character_modifier = { name = satrap_eighth years = 20 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_209
+		custom_tooltip = { text = satrap_bed_tt }
+		random_list = {
+			60 = { change_learning = 2 }
+			40 = { add_trait = stressed }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.210
+	title = EVTNAME_URUK_210
+	desc = EVTDESC_URUK_210
+	picture = GFX_evt_garden
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_210
+		prestige = 100
+		add_character_modifier = { name = satrap_garden years = 10 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_210
+		change_diplomacy = 1
+		health = 0.1
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_210
+		custom_tooltip = { text = satrap_order_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 8 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.211
+	title = EVTNAME_URUK_211
+	desc = EVTDESC_URUK_211
+	picture = GFX_evt_zoroastrian_fire
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_211
+		custom_tooltip = { text = satrap_order_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 8 }
+			satrap_order_effect = yes
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_211
+		piety = 200
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_211
+		change_learning = 2
+		piety = -50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = URUK.212
+	title = EVTNAME_URUK_212
+	desc = EVTDESC_URUK_212
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_212
+		custom_tooltip = { text = satrap_daughter_tt }
+		hidden_effect = {
+			create_character = {
+				random_traits = no
+				dynasty = NONE
+				female = yes
+				age = 24
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 10 martial = 6 stewardship = 17 intrigue = 12 learning = 10 }
+				trait = midas_touched
+				trait = diligent
+				trait = honest
+				trait = brave
+			}
+			new_character = { opinion = { name = satrap_chosen who = ROOT years = 20 } }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_212
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		change_intrigue = 1
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_212
+		wealth = 200
+		custom_tooltip = { text = satrap_order_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -8 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# A revolta do satrapa
+long_character_event = {
+	id = URUK.220
+	title = EVTNAME_URUK_220
+	desc = EVTDESC_URUK_220
+	picture = GFX_evt_bad_news
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+		event_target:satrap_rebel = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_220
+		custom_tooltip = { text = satrap_revolt_war_tt }
+		custom_tooltip = { text = satrap_order_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 15 }
+			satrap_order_effect = yes
+		}
+		hidden_effect = {
+			event_target:satrap_rebel = {
+				remove_character_modifier = satrap_seal
+				war = {
+					target = ROOT
+					casus_belli = bid_for_independence
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_220
+		wealth = -200
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_revolt_pay_tt }
+		hidden_effect = {
+			event_target:satrap_rebel = { opinion = { name = satrap_chosen who = ROOT years = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_220
+		prestige = -200
+		custom_tooltip = { text = satrap_order_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -5 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_revolt_seal_tt }
+		hidden_effect = {
+			event_target:satrap_rebel = { remove_character_modifier = satrap_seal }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# O herdeiro escreve o nome
+long_character_event = {
+	id = URUK.301
+	title = EVTNAME_URUK_301
+	desc = EVTDESC_URUK_301
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_301
+		custom_tooltip = { text = uruk_oath_builder_tt }
+		add_character_modifier = { name = uruk_oath_builder duration = -1 }
+		hidden_effect = {
+			set_character_flag = uruk_oath
+			set_character_flag = uruk_tale
+			if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 3 }
+					NOT = { has_global_flag = uruk_line_3 }
+				}
+				set_global_flag = uruk_line_3
+				long_character_event = { id = URUK.310 days = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 5 }
+					NOT = { has_global_flag = uruk_line_5 }
+				}
+				set_global_flag = uruk_line_5
+				long_character_event = { id = URUK.311 days = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 7 }
+					NOT = { has_global_flag = uruk_line_7 }
+				}
+				set_global_flag = uruk_line_7
+				long_character_event = { id = URUK.312 days = 60 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_301
+		custom_tooltip = { text = uruk_oath_hunter_tt }
+		add_character_modifier = { name = uruk_oath_hunter duration = -1 }
+		hidden_effect = {
+			set_character_flag = uruk_oath
+			set_character_flag = uruk_tale
+			if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 3 }
+					NOT = { has_global_flag = uruk_line_3 }
+				}
+				set_global_flag = uruk_line_3
+				long_character_event = { id = URUK.310 days = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 5 }
+					NOT = { has_global_flag = uruk_line_5 }
+				}
+				set_global_flag = uruk_line_5
+				long_character_event = { id = URUK.311 days = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 7 }
+					NOT = { has_global_flag = uruk_line_7 }
+				}
+				set_global_flag = uruk_line_7
+				long_character_event = { id = URUK.312 days = 60 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_301
+		custom_tooltip = { text = uruk_oath_judge_tt }
+		add_character_modifier = { name = uruk_oath_judge duration = -1 }
+		hidden_effect = {
+			set_character_flag = uruk_oath
+			set_character_flag = uruk_tale
+			if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 3 }
+					NOT = { has_global_flag = uruk_line_3 }
+				}
+				set_global_flag = uruk_line_3
+				long_character_event = { id = URUK.310 days = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 5 }
+					NOT = { has_global_flag = uruk_line_5 }
+				}
+				set_global_flag = uruk_line_5
+				long_character_event = { id = URUK.311 days = 60 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = global_uruk_kings value = 7 }
+					NOT = { has_global_flag = uruk_line_7 }
+				}
+				set_global_flag = uruk_line_7
+				long_character_event = { id = URUK.312 days = 60 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# O descendente com terra
+long_character_event = {
+	id = URUK.302
+	title = EVTNAME_URUK_302
+	desc = EVTDESC_URUK_302
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_302
+		custom_tooltip = { text = uruk_oath_builder_tt }
+		add_character_modifier = { name = uruk_oath_builder duration = -1 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_302
+		custom_tooltip = { text = uruk_oath_hunter_tt }
+		add_character_modifier = { name = uruk_oath_hunter duration = -1 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_302
+		custom_tooltip = { text = uruk_oath_judge_tt }
+		add_character_modifier = { name = uruk_oath_judge duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Um novo Enkidu
+long_character_event = {
+	id = URUK.303
+	title = EVTNAME_URUK_303
+	desc = EVTDESC_URUK_303
+	picture = GFX_evt_hunting_scene
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_303
+		hidden_effect = {
+			set_character_flag = uruk_new_enkidu
+		}
+		custom_tooltip = { text = uruk_new_enkidu_tt }
+		hidden_effect = {
+			create_character = {
+				random_traits = no
+				dynasty = NONE
+				female = no
+				age = 22
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 6 martial = 17 stewardship = 6 intrigue = 5 learning = 7 }
+				trait = inspiring_leader
+				trait = brave
+				trait = strong_1
+				trait = honest
+			}
+			new_character = { add_friend = ROOT }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_303
+		hidden_effect = {
+			set_character_flag = uruk_new_enkidu
+		}
+		change_martial = 2
+		custom_tooltip = { text = uruk_new_enkidu2_tt }
+		add_character_modifier = { name = uruk_wild_friend duration = -1 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_303
+		hidden_effect = {
+			set_character_flag = uruk_new_enkidu
+		}
+		piety = 100
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# O tumulo sob o rio
+long_character_event = {
+	id = URUK.304
+	title = EVTNAME_URUK_304
+	desc = EVTDESC_URUK_304
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_304
+		hidden_effect = {
+			set_character_flag = uruk_tomb
+		}
+		wealth = 200
+		piety = 50
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_304
+		hidden_effect = {
+			set_character_flag = uruk_tomb
+		}
+		change_learning = 3
+		if = {
+			limit = { has_global_flag = uruk_siduri_tablet }
+			custom_tooltip = { text = uruk_siduri_find_tt }
+			change_diplomacy = 1
+			health = 0.5
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_304
+		hidden_effect = {
+			set_character_flag = uruk_tomb
+		}
+		add_character_modifier = { name = uruk_river_kept duration = -1 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Ishtar cobra da familia
+long_character_event = {
+	id = URUK.305
+	title = EVTNAME_URUK_305
+	desc = EVTDESC_URUK_305
+	picture = GFX_evt_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_305
+		hidden_effect = {
+			set_character_flag = uruk_ishtar_heir
+		}
+		piety = -50
+		add_character_modifier = { name = uruk_ishtar_smile years = 15 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_305
+		hidden_effect = {
+			set_character_flag = uruk_ishtar_heir
+		}
+		prestige = 250
+		custom_tooltip = { text = uruk_ishtar_heir_tt }
+		hidden_effect = {
+			random_demesne_province = { add_province_modifier = { name = uruk_bull_fields years = 3 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_305
+		hidden_effect = {
+			set_character_flag = uruk_ishtar_heir
+		}
+		random_list = {
+			50 = { add_character_modifier = { name = uruk_ishtar duration = -1 } }
+			50 = { add_trait = stressed }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A agua volta
+long_character_event = {
+	id = URUK.306
+	title = EVTNAME_URUK_306
+	desc = EVTDESC_URUK_306
+	picture = GFX_evt_river
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_306
+		hidden_effect = {
+			set_character_flag = uruk_flood_heir
+		}
+		wealth = -100
+		change_stewardship = 2
+		custom_tooltip = { text = uruk_flood_boat_tt }
+		add_character_modifier = { name = uruk_boats duration = -1 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_306
+		hidden_effect = {
+			set_character_flag = uruk_flood_heir
+		}
+		change_martial = 1
+		prestige = 200
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_306
+		hidden_effect = {
+			set_character_flag = uruk_flood_heir
+		}
+		custom_tooltip = { text = uruk_flood_wait_tt }
+		piety = 100
+		capital_scope = { add_province_modifier = { name = uruk_bull_fields years = 3 } }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# O filho de Humbaba
+long_character_event = {
+	id = URUK.307
+	title = EVTNAME_URUK_307
+	desc = EVTDESC_URUK_307
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_307
+		hidden_effect = {
+			set_character_flag = uruk_monster_heir
+		}
+		random_list = {
+			65 = {
+				prestige = 400
+				add_character_modifier = { name = uruk_humbaba_head duration = -1 }
+			}
+			35 = {
+				prestige = 100
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = uruk_young_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_307
+		hidden_effect = {
+			set_character_flag = uruk_monster_heir
+		}
+		change_diplomacy = 1
+		add_character_modifier = { name = uruk_humbaba_oath duration = -1 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_307
+		hidden_effect = {
+			set_character_flag = uruk_monster_heir
+		}
+		wealth = -75
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A crianca no muro
+long_character_event = {
+	id = URUK.308
+	title = EVTNAME_URUK_308
+	desc = EVTDESC_URUK_308
+	picture = GFX_evt_construction_site
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_308
+		prestige = 100
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_308
+		piety = 100
+		health = 0.1
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_308
+		change_learning = 1
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O cantor errado
+long_character_event = {
+	id = URUK.309
+	title = EVTNAME_URUK_309
+	desc = EVTDESC_URUK_309
+	picture = GFX_evt_market
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = nephilim_descendant }
+		NOT = { has_character_flag = is_gilgamesh }
+	}
+
+	option = {
+		name = EVTOPTA_URUK_309
+		change_learning = 1
+		prestige = 50
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_URUK_309
+		wealth = -20
+		prestige = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTC_URUK_309
+		change_diplomacy = 1
+		prestige = -25
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Tres reis
+long_character_event = {
+	id = URUK.310
+	title = EVTNAME_URUK_310
+	desc = EVTDESC_URUK_310
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_310
+		prestige = 500
+		add_character_modifier = { name = uruk_line_3 duration = -1 }
+		custom_tooltip = { text = satrap_order_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Cinco reis
+long_character_event = {
+	id = URUK.311
+	title = EVTNAME_URUK_311
+	desc = EVTDESC_URUK_311
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_311
+		prestige = 1000
+		add_character_modifier = { name = uruk_line_5 duration = -1 }
+		custom_tooltip = { text = satrap_order_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 15 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Sete reis
+long_character_event = {
+	id = URUK.312
+	title = EVTNAME_URUK_312
+	desc = EVTDESC_URUK_312
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_312
+		prestige = 2500
+		piety = 1000
+		add_character_modifier = { name = uruk_line_7 duration = -1 }
+		custom_tooltip = { text = satrap_order_up_25_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 25 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# O livro da jornada
+long_character_event = {
+	id = URUK.10
+	title = EVTNAME_URUK_10
+	desc = EVTDESC_URUK_10
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = is_gilgamesh
+	}
+
+	option = {
+		name = EVTOPTA_URUK_10
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# O livro do reino
+long_character_event = {
+	id = URUK.11
+	title = EVTNAME_URUK_11
+	desc = EVTDESC_URUK_11
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_URUK_11
+		ai_chance = {
+			factor = 100
+		}
+	}
+}

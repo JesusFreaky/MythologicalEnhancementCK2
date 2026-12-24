@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Gilgamesh, parte 1: o rei que voltou e o reino das satrapias
+- **Evento inicial:** o player ou a IA escolhe o rumo: herói, construtor ou tirano.
+- **Jornada em 13 capítulos**, cerca de um por ano: o Enkidu, o Humbaba, a Ishtar, o Touro do Céu, a Siduri e o Utnapishtim. A Ira do Céu cresce com as ofensas aos deuses e encarece a vida do Enkidu.
+- **O Enkidu:** dá para perdê-lo, pagar por ele ou descer ao submundo para buscá-lo.
+- **A planta, com três finais:** o rei que não morre, o maior rei mortal ou o rei que dividiu.
+- **Bagdá:** a partir do quarto capítulo ele pode romper com o suserano, que o deixa ir ou marcha contra ele.
+- **War of the Four Quarters:** toma um ducado por vez na Pérsia e entre os rios.
+- **Governo novo, a Satrapia:** com 8 condados na região. Vassalos viram sátrapas, a Ordem Real vai de 0 a 100, e sátrapas se rebelam quando ela cai. Tem 12 eventos próprios, zigurate, palácio, quartel e os Imortais como tropa e retinue.
+- **Descendentes:** cada herdeiro faz um juramento e escreve o nome na lista dos reis, com bônus no terceiro, quinto e sétimo rei. Parentes com terra têm sete tramas próprias, incluindo um novo Enkidu.
+- Dois livros em decisões explicam a jornada e o governo.
+
 ### Ícones das ambições no molde do CK2
 
 - Os 19 ícones das nossas ambições foram refeitos no molde do jogo base: disco com aro chanfrado, fundo fosco na cor do tema e ilustração sombreada, no lugar dos desenhos chapados.
