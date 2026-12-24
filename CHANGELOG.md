@@ -2,6 +2,12 @@
 
 ## Em develop
 
+- **Tiamat é inevitável:** cinco cabeças acordam uma a uma, cada uma com evento, poder maior e preço mais alto. Alimentá-la acelera, acorrentá-la só atrasa, e na quinta a última porta se abre. Se o hospedeiro morre, ela procura outro dragão.
+- **Sacrifícios nivelados:** ouro, inimigo, cortesão e só na quarta cabeça alguém amado, sempre com escolha. Corrigido o "Feed the Voice", que podia matar a esposa presa por outro reino.
+- **Davakonus vilão:** Legião das Cinzas permanente em Córdoba, vassalos que o temem e reivindicações sobre as coroas da Ibéria conforme as cabeças acordam.
+- **União contra ele:** na terceira cabeça todos descobrem, na quarta as potências se aliam, e a guerra do Conselho das Asas agora chama todas elas. Contra o avatar entram também o Papa, a Gália e o Último Dragonborn. A segunda derrota do avatar encerra Tiamat.
+- **Construções da Ibéria:** as 67 províncias começam com construções básicas, capitais mais fortes e Córdoba acima de todas.
+
 - Textos que não cabiam na janela: os dossiês de lobisomens e vampiros agora têm 12 páginas cada, e as páginas maiores do guia de traços e mais 4 eventos usam a janela longa.
 - As 19 ambições do Mythos ganharam ícones próprios. Antes apareciam com um retrato grande e repetido.
 

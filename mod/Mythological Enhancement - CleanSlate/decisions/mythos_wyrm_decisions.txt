@@ -104,7 +104,8 @@ decisions = {
 
 		potential = {
 			has_character_flag = tiamat_host
-			check_variable = { which = tiamat_hunger value >= 2 }
+			check_variable = { which = tiamat_hunger value >= 1 }
+			NOT = { has_global_flag = tiamat_head_5 }
 		}
 
 		allow = {
@@ -146,7 +147,13 @@ decisions = {
 
 		potential = {
 			has_character_flag = tiamat_host
-			any_courtier = { prisoner = yes }
+			any_courtier = {
+				prisoner = yes
+				host = { character = ROOT }
+				NOT = { is_close_relative = ROOT }
+				NOT = { is_friend = ROOT }
+				NOT = { any_spouse = { character = ROOT } }
+			}
 		}
 
 		allow = {
@@ -162,7 +169,13 @@ decisions = {
 
 		effect = {
 			random_courtier = {
-				limit = { prisoner = yes }
+				limit = {
+					prisoner = yes
+					host = { character = ROOT }
+					NOT = { is_close_relative = ROOT }
+					NOT = { is_friend = ROOT }
+					NOT = { any_spouse = { character = ROOT } }
+				}
 				death = {
 					death_reason = death_sacrificed
 					killer = ROOT
@@ -228,7 +241,8 @@ decisions = {
 
 		potential = {
 			has_character_flag = tiamat_host
-			check_variable = { which = tiamat_hunger value >= 6 }
+			has_global_flag = tiamat_head_5
+			NOT = { has_character_flag = tiamat_door_open }
 		}
 
 		allow = {
@@ -237,10 +251,6 @@ decisions = {
 			is_incapable = no
 			is_inaccessible_trigger = no
 			war = no
-			custom_tooltip = {
-				text = wyrm_door_tt
-				check_variable = { which = tiamat_hunger value >= 10 }
-			}
 		}
 
 		effect = {
@@ -248,11 +258,7 @@ decisions = {
 		}
 
 		ai_will_do = {
-			factor = 0.3
-			modifier = {
-				factor = 0
-				NOT = { had_character_flag = { flag = tiamat_host years >= 40 } }
-			}
+			factor = 1
 		}
 	}
 }

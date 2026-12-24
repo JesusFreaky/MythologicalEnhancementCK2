@@ -1,6 +1,6 @@
 namespace = WYRM
 # Mythological Enhancement: Iberia, as seis potencias
-# 1-2 Pacto das Brasas | 10-13 Liga Dragonborn | 20-28 Conselho das Asas | 30-72 Davakonus e Tiamat | 80-84 vassalos que trocam de lado
+# 1-2 Pacto das Brasas | 10-13 Liga Dragonborn | 20-28 Conselho das Asas | 30-72 e 100-112 Davakonus e as cinco cabecas de Tiamat | 80-84 vassalos que trocam de lado
 # IA: decisoes checadas uma vez por ano, eventos de rotina so no on_yearly_pulse
 
 character_event = {
@@ -51,8 +51,25 @@ character_event = {
 			limit = { character = 268471 }
 			opinion = { name = opinion_angry who = 268661 years = 20 }
 		}
+		# Legiao das Cinzas e o medo do tirano: Davakonus comeca como a maior ameaca
+		add_character_modifier = { name = wyrm_dread duration = -1 }
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				heavy_infantry = { 1200 1200 }
+				archers = { 500 500 }
+				dragon_cavalry = { 20 20 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = ash_legion
+		}
 		set_character_flag = tiamat_host
-		set_variable = { which = tiamat_hunger value = 1 }
+		set_variable = { which = tiamat_hunger value = 0 }
 		long_character_event = { id = WYRM.30 days = 12 }
 	}
 }
@@ -227,6 +244,10 @@ character_event = {
 		OR = {
 			NOT = { has_global_flag = council_of_wings }
 			had_global_flag = { flag = council_of_wings years >= 20 }
+			AND = {
+				has_character_flag = tiamat_avatar
+				had_global_flag = { flag = council_of_wings years >= 8 }
+			}
 		}
 		OR = {
 			has_character_flag = tiamat_avatar
@@ -560,6 +581,11 @@ character_event = {
 			}
 			event_target:council_wings_leader = {
 				set_character_flag = council_wings_leader
+				clr_character_flag = council_wings_busy
+				if = {
+					limit = { is_primary_war_attacker = yes }
+					set_character_flag = council_wings_busy
+				}
 				capital_scope = { save_event_target_as = council_wings_muster }
 				wealth = 200
 				if = {
@@ -599,6 +625,7 @@ character_event = {
 				}
 			}
 			character_event = { id = WYRM.24 }
+			character_event = { id = WYRM.29 days = 2 }
 		}
 		else = {
 			clr_character_flag = council_wings_pending
@@ -654,6 +681,20 @@ character_event = {
 			set_defacto_liege = THIS
 		}
 		event_target:council_wings_leader = { clr_character_flag = council_wings_leader }
+		if = {
+			limit = { has_character_flag = tiamat_avatar }
+			disband_event_forces = tiamat_brood
+			if = {
+				limit = { has_character_flag = tiamat_fell_once }
+				long_character_event = { id = WYRM.92 days = 5 }
+			}
+			else = {
+				set_character_flag = tiamat_fell_once
+				set_character_flag = tiamat_wounded
+				remove_character_modifier = wyrm_avatar
+				add_character_modifier = { name = wyrm_avatar_wounded duration = -1 }
+			}
+		}
 	}
 
 	option = {
@@ -947,33 +988,91 @@ character_event = {
 		}
 		remove_character_modifier = wyrm_whisper
 		remove_character_modifier = wyrm_ember
+		remove_character_modifier = wyrm_storm
 		remove_character_modifier = wyrm_flame
 		remove_character_modifier = wyrm_inferno
 		if = {
-			limit = {
-				NOT = { check_variable = { which = tiamat_hunger value >= 3 } }
-			}
-			add_character_modifier = { name = wyrm_whisper duration = -1 }
+			limit = { has_global_flag = tiamat_head_5 }
+			add_character_modifier = { name = wyrm_inferno duration = -1 }
 		}
 		else_if = {
-			limit = {
-				check_variable = { which = tiamat_hunger value >= 3 }
-				NOT = { check_variable = { which = tiamat_hunger value >= 6 } }
-			}
-			add_character_modifier = { name = wyrm_ember duration = -1 }
-		}
-		else_if = {
-			limit = {
-				check_variable = { which = tiamat_hunger value >= 6 }
-				NOT = { check_variable = { which = tiamat_hunger value >= 10 } }
-			}
+			limit = { has_global_flag = tiamat_head_4 }
 			add_character_modifier = { name = wyrm_flame duration = -1 }
 		}
 		else_if = {
+			limit = { has_global_flag = tiamat_head_3 }
+			add_character_modifier = { name = wyrm_storm duration = -1 }
+		}
+		else_if = {
+			limit = { has_global_flag = tiamat_head_2 }
+			add_character_modifier = { name = wyrm_ember duration = -1 }
+		}
+		else_if = {
+			limit = { has_global_flag = tiamat_head_1 }
+			add_character_modifier = { name = wyrm_whisper duration = -1 }
+		}
+		# Uma cabeca por ano, no maximo
+		if = {
 			limit = {
-				check_variable = { which = tiamat_hunger value >= 10 }
+				OR = {
+					NOT = { has_character_flag = tiamat_woke }
+					had_character_flag = { flag = tiamat_woke years >= 1 }
+				}
 			}
-			add_character_modifier = { name = wyrm_inferno duration = -1 }
+			if = {
+				limit = {
+					NOT = { has_global_flag = tiamat_head_1 }
+					check_variable = { which = tiamat_hunger value >= 2 }
+				}
+				clr_character_flag = tiamat_woke
+				set_character_flag = tiamat_woke
+				set_global_flag = tiamat_head_1
+				long_character_event = { id = WYRM.101 days = 3 }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = tiamat_head_1
+					NOT = { has_global_flag = tiamat_head_2 }
+					check_variable = { which = tiamat_hunger value >= 4 }
+				}
+				clr_character_flag = tiamat_woke
+				set_character_flag = tiamat_woke
+				set_global_flag = tiamat_head_2
+				long_character_event = { id = WYRM.102 days = 3 }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = tiamat_head_2
+					NOT = { has_global_flag = tiamat_head_3 }
+					check_variable = { which = tiamat_hunger value >= 6 }
+				}
+				clr_character_flag = tiamat_woke
+				set_character_flag = tiamat_woke
+				set_global_flag = tiamat_head_3
+				long_character_event = { id = WYRM.103 days = 3 }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = tiamat_head_3
+					NOT = { has_global_flag = tiamat_head_4 }
+					check_variable = { which = tiamat_hunger value >= 8 }
+				}
+				clr_character_flag = tiamat_woke
+				set_character_flag = tiamat_woke
+				set_global_flag = tiamat_head_4
+				long_character_event = { id = WYRM.104 days = 3 }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = tiamat_head_4
+					NOT = { has_global_flag = tiamat_head_5 }
+					check_variable = { which = tiamat_hunger value >= 10 }
+				}
+				clr_character_flag = tiamat_woke
+				set_character_flag = tiamat_woke
+				set_global_flag = tiamat_head_5
+				long_character_event = { id = WYRM.105 days = 3 }
+			}
 		}
 	}
 }
@@ -982,7 +1081,7 @@ long_character_event = {
 	id = WYRM.30
 	title = EVTNAME_WYRM_30
 	desc = EVTDESC_WYRM_30
-	picture = GFX_evt_dragon_face
+	picture = GFX_evt_tiamat_eye
 	border = GFX_event_long_frame_religion
 
 	is_triggered_only = yes
@@ -1855,7 +1954,7 @@ character_event = {
 
 	immediate = {
 		random_list = {
-			55 = {
+			30 = {
 			}
 			8 = {
 				modifier = {
@@ -1936,7 +2035,7 @@ character_event = {
 			15 = {
 				modifier = {
 					factor = 0
-					NOT = { check_variable = { which = tiamat_hunger value >= 6 } }
+					NOT = { has_global_flag = tiamat_head_3 }
 				}
 				character_event = { id = WYRM.57 days = 10 random = 100 }
 			}
@@ -2282,13 +2381,18 @@ character_event = {
 	id = WYRM.60
 	title = EVTNAME_WYRM_60
 	desc = EVTDESC_WYRM_60
-	picture = GFX_evt_dragon_face
+	picture = GFX_evt_tiamat_eye
 	border = GFX_event_normal_frame_religion
 
 	is_triggered_only = yes
 
 	trigger = {
 		has_character_flag = tiamat_host
+		NOT = { has_character_flag = tiamat_door_open }
+	}
+
+	immediate = {
+		set_character_flag = tiamat_door_open
 	}
 
 	option = {
@@ -2309,20 +2413,13 @@ character_event = {
 		}
 	}
 
-	option = {
-		name = EVTOPTC_WYRM_60
-		add_character_modifier = { name = wyrm_waited years = 2 }
-		ai_chance = {
-			factor = 5
-		}
-	}
 }
 
 character_event = {
 	id = WYRM.61
 	title = EVTNAME_WYRM_61
 	desc = EVTDESC_WYRM_61
-	picture = GFX_evt_dragon_horde
+	picture = GFX_evt_tiamat_rises
 	border = GFX_event_normal_frame_war
 
 	is_triggered_only = yes
@@ -2339,18 +2436,58 @@ character_event = {
 		clr_character_flag = council_wings_pending
 		remove_character_modifier = wyrm_whisper
 		remove_character_modifier = wyrm_ember
+		remove_character_modifier = wyrm_storm
 		remove_character_modifier = wyrm_flame
 		remove_character_modifier = wyrm_inferno
+		if = {
+			limit = { NOT = { has_landed_title = k_castille } }
+			k_castille = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_portugal } }
+			k_portugal = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_aragon } }
+			k_aragon = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_asturias } }
+			k_asturias = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_badajoz } }
+			k_badajoz = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_leon } }
+			k_leon = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_navarra } }
+			k_navarra = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_galicia } }
+			k_galicia = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_valencia } }
+			k_valencia = { add_claim = ROOT }
+		}
 		capital_scope = { save_event_target_as = tiamat_gate }
 		spawn_unit = {
 			province = event_target:tiamat_gate
 			home = event_target:tiamat_gate
 			owner = THIS
 			troops = {
-				dragon_cavalry = { 60 60 }
-				heavy_infantry = { 2000 2000 }
+				dragon_cavalry = { 150 150 }
+				heavy_infantry = { 4000 4000 }
+				knights = { 800 800 }
 			}
 			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
 			cannot_inherit = yes
 			earmark = tiamat_brood
 		}
@@ -2436,6 +2573,7 @@ long_character_event = {
 		set_global_flag = tiamat_devoured
 		remove_character_modifier = wyrm_whisper
 		remove_character_modifier = wyrm_ember
+		remove_character_modifier = wyrm_storm
 		remove_character_modifier = wyrm_flame
 		remove_character_modifier = wyrm_inferno
 		if = {
@@ -2489,7 +2627,7 @@ character_event = {
 	id = WYRM.64
 	title = EVTNAME_WYRM_64
 	desc = EVTDESC_WYRM_64
-	picture = GFX_evt_dragon_face
+	picture = GFX_evt_tiamat_rises
 	border = GFX_event_normal_frame_religion
 
 	is_triggered_only = yes
@@ -2506,18 +2644,58 @@ character_event = {
 		clr_character_flag = council_wings_pending
 		remove_character_modifier = wyrm_whisper
 		remove_character_modifier = wyrm_ember
+		remove_character_modifier = wyrm_storm
 		remove_character_modifier = wyrm_flame
 		remove_character_modifier = wyrm_inferno
+		if = {
+			limit = { NOT = { has_landed_title = k_castille } }
+			k_castille = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_portugal } }
+			k_portugal = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_aragon } }
+			k_aragon = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_asturias } }
+			k_asturias = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_badajoz } }
+			k_badajoz = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_leon } }
+			k_leon = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_navarra } }
+			k_navarra = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_galicia } }
+			k_galicia = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_valencia } }
+			k_valencia = { add_claim = ROOT }
+		}
 		capital_scope = { save_event_target_as = tiamat_gate }
 		spawn_unit = {
 			province = event_target:tiamat_gate
 			home = event_target:tiamat_gate
 			owner = THIS
 			troops = {
-				dragon_cavalry = { 60 60 }
-				heavy_infantry = { 1000 1000 }
+				dragon_cavalry = { 100 100 }
+				heavy_infantry = { 2500 2500 }
+				knights = { 500 500 }
 			}
 			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
 			cannot_inherit = yes
 			earmark = tiamat_brood
 		}
@@ -2556,7 +2734,7 @@ character_event = {
 	id = WYRM.66
 	title = EVTNAME_WYRM_66
 	desc = EVTDESC_WYRM_66
-	picture = GFX_evt_comet
+	picture = GFX_evt_tiamat_rises
 	border = GFX_event_normal_frame_war
 
 	is_triggered_only = yes
@@ -2601,16 +2779,40 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		has_character_flag = tiamat_host
+		OR = {
+			has_character_flag = tiamat_host
+			has_character_flag = tiamat_avatar
+		}
+		NOT = { has_global_flag = tiamat_sleeps }
 	}
 
 	immediate = {
 		if = {
-			limit = { check_variable = { which = tiamat_hunger value >= 6 } }
-			current_heir = { character_event = { id = WYRM.71 days = 15 } }
+			limit = {
+				current_heir = {
+					is_alive = yes
+					prisoner = no
+					culture_group = dragon_culture_group
+				}
+			}
+			if = {
+				limit = { has_global_flag = tiamat_head_3 }
+				current_heir = { character_event = { id = WYRM.71 days = 15 } }
+			}
+			else = {
+				current_heir = { character_event = { id = WYRM.72 days = 15 } }
+			}
 		}
 		else = {
-			current_heir = { character_event = { id = WYRM.72 days = 15 } }
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_merchant_republic = no
+					NOT = { character = ROOT }
+					NOT = { has_character_flag = last_dragonborn }
+				}
+				character_event = { id = WYRM.71 days = 15 }
+			}
 		}
 	}
 }
@@ -2619,7 +2821,7 @@ character_event = {
 	id = WYRM.71
 	title = EVTNAME_WYRM_71
 	desc = EVTDESC_WYRM_71
-	picture = GFX_evt_dragon_face
+	picture = GFX_evt_tiamat_eye
 	border = GFX_event_normal_frame_religion
 
 	is_triggered_only = yes
@@ -2647,7 +2849,11 @@ character_event = {
 		name = EVTOPTB_WYRM_71
 		scaled_wealth = -0.5
 		piety = 300
-		hidden_effect = { set_global_flag = tiamat_sleeps }
+		hidden_effect = {
+			set_character_flag = tiamat_host
+			set_variable = { which = tiamat_hunger value = 0 }
+			character_event = { id = WYRM.39 }
+		}
 		custom_tooltip = { text = wyrm_heir_no_tt }
 		ai_chance = {
 			factor = 30
@@ -2659,7 +2865,7 @@ character_event = {
 	id = WYRM.72
 	title = EVTNAME_WYRM_72
 	desc = EVTDESC_WYRM_72
-	picture = GFX_evt_dragon_face
+	picture = GFX_evt_tiamat_eye
 	border = GFX_event_normal_frame_religion
 
 	is_triggered_only = yes
@@ -2687,10 +2893,893 @@ character_event = {
 		name = EVTOPTB_WYRM_72
 		scaled_wealth = -0.5
 		piety = 300
-		hidden_effect = { set_global_flag = tiamat_sleeps }
+		hidden_effect = {
+			set_character_flag = tiamat_host
+			set_variable = { which = tiamat_hunger value = 0 }
+			character_event = { id = WYRM.39 }
+		}
 		custom_tooltip = { text = wyrm_heir_no_tt }
 		ai_chance = {
 			factor = 30
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.100
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	immediate = {
+		random = {
+			chance = 60
+			change_variable = { which = tiamat_hunger value = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = tiamat_head_1 }
+				had_character_flag = { flag = tiamat_host years >= 3 }
+				NOT = { check_variable = { which = tiamat_hunger value >= 2 } }
+			}
+			set_variable = { which = tiamat_hunger value = 2 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = tiamat_head_2 }
+				had_global_flag = { flag = tiamat_head_1 years >= 5 }
+				NOT = { check_variable = { which = tiamat_hunger value >= 4 } }
+			}
+			set_variable = { which = tiamat_hunger value = 4 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = tiamat_head_3 }
+				had_global_flag = { flag = tiamat_head_2 years >= 5 }
+				NOT = { check_variable = { which = tiamat_hunger value >= 6 } }
+			}
+			set_variable = { which = tiamat_hunger value = 6 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = tiamat_head_4 }
+				had_global_flag = { flag = tiamat_head_3 years >= 5 }
+				NOT = { check_variable = { which = tiamat_hunger value >= 8 } }
+			}
+			set_variable = { which = tiamat_hunger value = 8 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = tiamat_head_5 }
+				had_global_flag = { flag = tiamat_head_4 years >= 5 }
+				NOT = { check_variable = { which = tiamat_hunger value >= 10 } }
+			}
+			set_variable = { which = tiamat_hunger value = 10 }
+		}
+		if = {
+			limit = { had_global_flag = { flag = tiamat_head_5 years >= 1 } }
+			character_event = { id = WYRM.60 days = 20 }
+		}
+		character_event = { id = WYRM.39 }
+	}
+}
+
+long_character_event = {
+	id = WYRM.101
+	title = EVTNAME_WYRM_101
+	desc = EVTDESC_WYRM_101
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	immediate = {
+		character_event = { id = WYRM.39 }
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_101
+		scaled_wealth = -0.5
+		prestige = 200
+		custom_tooltip = { text = wyrm_hunger_up_tt }
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_101
+		add_trait = wounded
+		piety = 100
+		add_character_modifier = { name = wyrm_blood_price years = 10 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WYRM_101
+		prestige = -100
+		custom_tooltip = { text = wyrm_inevitable_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.102
+	title = EVTNAME_WYRM_102
+	desc = EVTDESC_WYRM_102
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	immediate = {
+		character_event = { id = WYRM.39 }
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				dragon_cavalry = { 10 10 }
+				heavy_infantry = { 600 600 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = ash_legion
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_castille } }
+			k_castille = { add_claim = ROOT }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_102
+		trigger = {
+			any_courtier = {
+				prisoner = yes
+				host = { character = ROOT }
+				NOT = { is_close_relative = ROOT }
+				NOT = { is_friend = ROOT }
+				NOT = { any_spouse = { character = ROOT } }
+			}
+		}
+		random_courtier = {
+			limit = {
+				prisoner = yes
+				host = { character = ROOT }
+				NOT = { is_close_relative = ROOT }
+				NOT = { is_friend = ROOT }
+				NOT = { any_spouse = { character = ROOT } }
+			}
+			death = {
+				death_reason = death_sacrificed
+				killer = ROOT
+			}
+		}
+		prestige = 200
+		custom_tooltip = { text = wyrm_hunger_up_tt }
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_102
+		add_character_modifier = { name = wyrm_culling years = 5 }
+		piety = 100
+		custom_tooltip = { text = wyrm_hunger_up_tt }
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WYRM_102
+		custom_tooltip = { text = wyrm_own_city_tt }
+		hidden_effect = {
+			capital_scope = { add_province_modifier = { name = wyrm_scorched years = 2 } }
+		}
+		custom_tooltip = { text = wyrm_inevitable_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.103
+	title = EVTNAME_WYRM_103
+	desc = EVTDESC_WYRM_103
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	immediate = {
+		character_event = { id = WYRM.39 }
+		set_global_flag = tiamat_exposed
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				dragon_cavalry = { 15 15 }
+				heavy_infantry = { 800 800 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = ash_legion
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_portugal } }
+			k_portugal = { add_claim = ROOT }
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_aragon } }
+			k_aragon = { add_claim = ROOT }
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				OR = {
+					capital_scope = { region = world_europe_west_iberia }
+					capital_scope = { region = world_europe_west_gaul }
+					capital_scope = { region = world_africa_north_west }
+					has_landed_title = k_papal_state
+					has_character_flag = last_dragonborn
+				}
+			}
+			opinion = { name = opinion_angry who = ROOT years = 20 }
+			if = {
+				limit = { ai = no }
+				character_event = { id = WYRM.110 days = 5 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_103
+		prestige = 500
+		add_character_modifier = { name = wyrm_terror years = 10 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_103
+		trigger = {
+			any_courtier = {
+				is_adult = yes
+				is_ruler = no
+				host = { character = ROOT }
+				NOT = { is_close_relative = ROOT }
+				NOT = { any_spouse = { character = ROOT } }
+			}
+		}
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				is_ruler = no
+				host = { character = ROOT }
+				NOT = { is_close_relative = ROOT }
+				NOT = { any_spouse = { character = ROOT } }
+			}
+			death = {
+				death_reason = death_sacrificed
+				killer = ROOT
+			}
+		}
+		add_character_modifier = { name = wyrm_black_steel years = 15 }
+		custom_tooltip = { text = wyrm_hunger_up_tt }
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WYRM_103
+		piety = 200
+		add_character_modifier = { name = wyrm_own_master years = 10 }
+		custom_tooltip = { text = wyrm_inevitable_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.104
+	title = EVTNAME_WYRM_104
+	desc = EVTDESC_WYRM_104
+	picture = GFX_evt_dragon_face
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	immediate = {
+		character_event = { id = WYRM.39 }
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				dragon_cavalry = { 20 20 }
+				heavy_infantry = { 1000 1000 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = ash_legion
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_asturias } }
+			k_asturias = { add_claim = ROOT }
+		}
+		clr_character_flag = wyrm_beloved_found
+		if = {
+			limit = {
+				any_spouse = {
+					is_alive = yes
+					is_landed = no
+					prisoner = no
+				}
+			}
+			random_spouse = {
+				limit = {
+					is_alive = yes
+					is_landed = no
+					prisoner = no
+				}
+				save_event_target_as = wyrm_beloved
+			}
+			set_character_flag = wyrm_beloved_found
+		}
+		else_if = {
+			limit = {
+				any_child = {
+					is_alive = yes
+					is_adult = yes
+					is_landed = no
+					prisoner = no
+					is_primary_heir = no
+				}
+			}
+			random_child = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_landed = no
+					prisoner = no
+					is_primary_heir = no
+				}
+				save_event_target_as = wyrm_beloved
+			}
+			set_character_flag = wyrm_beloved_found
+		}
+		else_if = {
+			limit = {
+				any_friend = {
+					is_alive = yes
+					is_landed = no
+					prisoner = no
+				}
+			}
+			random_friend = {
+				limit = {
+					is_alive = yes
+					is_landed = no
+					prisoner = no
+				}
+				save_event_target_as = wyrm_beloved
+			}
+			set_character_flag = wyrm_beloved_found
+		}
+		any_independent_ruler = {
+			limit = {
+				is_iberian_power_trigger = yes
+				NOT = { character = ROOT }
+			}
+			add_character_modifier = { name = wyrm_united_fear years = 10 }
+			opinion = { name = opinion_hate who = ROOT years = 20 }
+			any_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					ai = yes
+					NOT = { character = ROOT }
+					NOT = { character = PREV }
+					NOT = { is_allied_with = PREV }
+					NOT = { war_with = PREV }
+				}
+				add_alliance = { who = PREV years = 10 }
+			}
+		}
+		any_independent_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				OR = {
+					capital_scope = { region = world_europe_west_iberia }
+					capital_scope = { region = world_europe_west_gaul }
+					capital_scope = { region = world_africa_north_west }
+					has_landed_title = k_papal_state
+					has_character_flag = last_dragonborn
+				}
+			}
+			character_event = { id = WYRM.111 days = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_104
+		trigger = {
+			has_character_flag = wyrm_beloved_found
+		}
+		event_target:wyrm_beloved = {
+			death = {
+				death_reason = death_sacrificed
+				killer = ROOT
+			}
+		}
+		add_character_modifier = { name = wyrm_beloved_ash duration = -1 }
+		custom_tooltip = { text = wyrm_hunger_up_tt }
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_104
+		add_character_modifier = { name = wyrm_defied years = 5 }
+		piety = 300
+		custom_tooltip = { text = wyrm_inevitable_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_WYRM_104
+		add_character_modifier = { name = wyrm_shared_skin duration = -1 }
+		custom_tooltip = { text = wyrm_hunger_up_tt }
+		hidden_effect = {
+			change_variable = { which = tiamat_hunger value = 1 }
+			character_event = { id = WYRM.39 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.105
+	title = EVTNAME_WYRM_105
+	desc = EVTDESC_WYRM_105
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_host
+	}
+
+	immediate = {
+		character_event = { id = WYRM.39 }
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				dragon_cavalry = { 30 30 }
+				heavy_infantry = { 1500 1500 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = ash_legion
+		}
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			long_character_event = { id = WYRM.112 days = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_105
+		hidden_effect = { character_event = { id = WYRM.60 days = 10 } }
+		prestige = 500
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_105
+		add_character_modifier = { name = wyrm_waited years = 1 }
+		custom_tooltip = { text = wyrm_last_year_tt }
+		hidden_effect = { character_event = { id = WYRM.60 days = 365 } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.110
+	title = EVTNAME_WYRM_110
+	desc = EVTDESC_WYRM_110
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WYRM_110
+		prestige = 50
+		add_character_modifier = { name = wyrm_against_mother years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_110
+		piety = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.111
+	title = EVTNAME_WYRM_111
+	desc = EVTDESC_WYRM_111
+	picture = GFX_evt_dragon_horde
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WYRM_111
+		opinion = { name = opinion_hate who = FROM years = 20 }
+		add_character_modifier = { name = wyrm_against_mother years = 10 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_111
+		add_character_modifier = { name = wyrm_hide years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.112
+	title = EVTNAME_WYRM_112
+	desc = EVTDESC_WYRM_112
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WYRM_112
+		prestige = 100
+		add_character_modifier = { name = wyrm_against_mother years = 5 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_112
+		piety = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.29
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:council_wings_leader = {
+			is_alive = yes
+			war_with = ROOT
+			NOT = { has_character_flag = council_wings_busy }
+		}
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOT = { character = event_target:council_wings_leader }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:council_wings_leader }
+				NOT = { is_allied_with = ROOT }
+				NOT = { suzerain = { character = ROOT } }
+				prisoner = no
+				OR = {
+					is_iberian_power_trigger = yes
+					AND = {
+						ROOT = { has_character_flag = tiamat_avatar }
+						OR = {
+							has_landed_title = k_papal_state
+							has_character_flag = last_dragonborn
+							AND = {
+								capital_scope = { region = world_europe_west_gaul }
+								realm_size >= 10
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { ai = yes }
+				join_attacker_wars = event_target:council_wings_leader
+			}
+			else = {
+				character_event = { id = WYRM.90 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.90
+	title = EVTNAME_WYRM_90
+	desc = EVTDESC_WYRM_90
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:council_wings_leader = {
+			is_alive = yes
+			war_with = FROM
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_90
+		trigger = {
+			NOT = { war_with = event_target:council_wings_leader }
+		}
+		prestige = 200
+		join_attacker_wars = event_target:council_wings_leader
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_90
+		prestige = -50
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.92
+	title = EVTNAME_WYRM_92
+	desc = EVTDESC_WYRM_92
+	picture = GFX_evt_dragon_immolation
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_avatar
+	}
+
+	immediate = {
+		set_global_flag = tiamat_sleeps
+		clr_global_flag = tiamat_released
+		clr_character_flag = tiamat_avatar
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = WYRM.95 days = 10 }
+		}
+		character_event = { id = WYRM.96 days = 3 }
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_92
+		prestige = -1000
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.96
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		death = { death_reason = death_battle }
+	}
+}
+
+character_event = {
+	id = WYRM.95
+	title = EVTNAME_WYRM_95
+	desc = EVTDESC_WYRM_95
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_WYRM_95
+		prestige = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_WYRM_95
+		piety = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+long_character_event = {
+	id = WYRM.93
+	title = EVTNAME_WYRM_93
+	desc = EVTDESC_WYRM_93
+	picture = GFX_evt_tiamat_rises
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = tiamat_avatar
+		has_character_flag = tiamat_wounded
+	}
+
+	immediate = {
+		clr_character_flag = tiamat_wounded
+		remove_character_modifier = wyrm_avatar_wounded
+		add_character_modifier = { name = wyrm_avatar duration = -1 }
+		capital_scope = { save_event_target_as = tiamat_gate }
+		spawn_unit = {
+			province = event_target:tiamat_gate
+			home = event_target:tiamat_gate
+			owner = THIS
+			troops = {
+				dragon_cavalry = { 100 100 }
+				heavy_infantry = { 2500 2500 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = tiamat_brood
+		}
+	}
+
+	option = {
+		name = EVTOPTA_WYRM_93
+		prestige = 500
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.94
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_character_flag = tiamat_avatar
+		prisoner = no
+	}
+
+	immediate = {
+		if = {
+			limit = { had_character_flag = { flag = tiamat_wounded years >= 8 } }
+			long_character_event = { id = WYRM.93 days = 20 }
+		}
+		else_if = {
+			limit = { NOT = { has_character_flag = tiamat_wounded } }
+			random = {
+				chance = 30
+				random_independent_ruler = {
+					limit = {
+						is_iberian_power_trigger = yes
+						NOT = { character = ROOT }
+						NOT = { is_allied_with = ROOT }
+						NOT = { suzerain = { character = ROOT } }
+						capital_scope = { NOT = { has_province_modifier = wyrm_scorched } }
+					}
+					capital_scope = { add_province_modifier = { name = wyrm_scorched years = 5 } }
+					if = {
+						limit = { ai = no }
+						character_event = { id = WYRM.48 days = 1 }
+					}
+				}
+			}
 		}
 	}
 }
