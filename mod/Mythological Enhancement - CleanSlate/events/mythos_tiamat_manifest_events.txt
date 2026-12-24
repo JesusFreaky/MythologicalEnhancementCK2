@@ -18,6 +18,10 @@ character_event = {
 		add_trait = tiamat
 		set_name = "Tiamat"
 		custom_tooltip = { text = tiamat_name_tt }
+		if = {
+			limit = { has_dlc = "Holy Fury" }
+			create_bloodline = { type = BL_tiamat }
+		}
 		hidden_effect = {
 			set_variable = { which = tiamat_madness value = 0 }
 			set_variable = { which = tiamat_broods value = 0 }

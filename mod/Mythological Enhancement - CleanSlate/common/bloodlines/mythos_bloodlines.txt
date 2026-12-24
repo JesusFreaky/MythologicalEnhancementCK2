@@ -802,3 +802,36 @@ BL_septim = {
 	picture = GFX_bloodlines_symbol_eternal_flame
 	flags = { duel_advantage_dragon septim historical_bloodline }
 }
+
+# Tiamat: quem virou o corpo dela
+BL_tiamat = {
+	martial = 3
+	learning = 2
+	health = 2
+	combat_rating = 20
+	general_opinion = -10
+	command_modifier = {
+		morale_offence = 0.05
+	}
+	inheritance = all_descendants
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_eternal_flame
+	flags = { tiamat_blood historical_bloodline }
+}
+
+# O dragao que devorou Tiamat e virou deus
+BL_devourer = {
+	martial = 2
+	diplomacy = 2
+	health = 3
+	combat_rating = 15
+	vassal_opinion = 10
+	draconic_pagan_opinion = 15
+	draconic_pagan_reformed_opinion = 15
+	monthly_character_prestige = 1
+	monthly_character_piety = 1
+	inheritance = all_descendants
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_eternal_flame_blue
+	flags = { devourer_blood historical_bloodline }
+}

@@ -3051,6 +3051,10 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_WYRM_63
+		if = {
+			limit = { has_dlc = "Holy Fury" }
+			create_bloodline = { type = BL_devourer }
+		}
 		add_character_modifier = { name = wyrm_devourer duration = -1 }
 		prestige = 3000
 		piety = 3000
