@@ -4,6 +4,12 @@
 
 ### Correções do teste
 - **Force Vassalization**: vencer a guerra cobrava o prestígio e não entregava o vassalo. Agora o derrotado vira vassalo de quem venceu.
+- **Revisão de todos os 133 casus belli**, com mais cinco correções:
+  - Conquista pagã de condado: agora leva também os castelos, cidades e templos do condado que eram do derrotado.
+  - Usurpação por decadência (muçulmanos): quem vencia tentava prender a si mesmo. Agora prende o derrotado.
+  - Ascensão do califado xiita: o derrotado que virar vassalo agora é preso, como a regra previa.
+  - Facções de gavelkind e ultimogeniture: o líder que perde a revolta agora perde 200 de prestígio, como nas outras facções.
+  - Force Vassalization: o direito ganho por hostilidade agora é gasto ao declarar a guerra.
 - **Compra de vassalos na Ibéria**: a decisão Buy a Wavering Dragon não transfere mais o vassalo. Se der certo, ele passa a odiar o próprio rei por 10 anos e o comprador ganha um claim no título, que precisa ser tomado em guerra. O dono recebe um aviso cerca de 40 dias antes do resultado e pode pagar mais, apelar para a lealdade ou arriscar. A IA tenta isso com menos frequência.
 - **Ambições**: a recompensa agora aparece na descrição das ambições novas e na dica de conclusão de todas as ambições com prêmio. Os prêmios não mudaram.
 
