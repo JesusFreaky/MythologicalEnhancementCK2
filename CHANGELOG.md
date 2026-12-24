@@ -2,6 +2,7 @@
 
 ## Em develop
 
+- Mallorca independente: Drac, dragão Jade, é duque de Mallorca nas quatro datas, com Mallorca e Menorca. Apalala fica com Granada.
 - Lobby: os condados dos duques vassalos da Ibéria estavam sem liege no history e apareciam separados do reino. 26 condados ligados às coroas, nas quatro datas. Não testado no jogo.
 - Ícones para 84 decisões do Mythos que apareciam sem imagem, com 48 desenhos novos.
 - Textos cortados: as crônicas e 11 eventos da Ibéria passam para a janela longa do CK2, que mostra cerca de 14 linhas. Não testado no jogo.
