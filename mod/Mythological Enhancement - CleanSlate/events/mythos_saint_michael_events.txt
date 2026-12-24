@@ -726,3 +726,22 @@ character_event = {
 		name = EVTOPTA_SMICHAEL.82
 	}
 }
+
+# Botao de entrar na Ordem (ordem vazia fica com MNM.10024)
+character_event = {
+	id = SMICHAEL.1
+	hide_window = yes
+	is_triggered_only = yes # on_character_switch_society_interest, on_character_ask_to_join_society
+
+	is_in_society = no
+
+	trigger = {
+		interested_in_society = order_of_saint_michael
+		can_join_society = order_of_saint_michael
+		order_of_saint_michael = { society_has_members = yes }
+	}
+
+	immediate = {
+		join_society = order_of_saint_michael
+	}
+}
