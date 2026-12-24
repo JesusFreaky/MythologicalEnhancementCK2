@@ -4,7 +4,7 @@
 
 ### Correções do teste
 - **Force Vassalization**: vencer a guerra cobrava o prestígio e não entregava o vassalo. Agora o derrotado vira vassalo de quem venceu.
-- **Compra de vassalos na Ibéria**: o dono do vassalo recebe um aviso cerca de 40 dias antes do resultado e pode pagar mais, apelar para a lealdade ou arriscar. Se perder, fica com um claim no título e ninguém compra outro vassalo dele por 5 anos. A IA tenta isso com menos frequência.
+- **Compra de vassalos na Ibéria**: a decisão Buy a Wavering Dragon não transfere mais o vassalo. Se der certo, ele passa a odiar o próprio rei por 10 anos e o comprador ganha um claim no título, que precisa ser tomado em guerra. O dono recebe um aviso cerca de 40 dias antes do resultado e pode pagar mais, apelar para a lealdade ou arriscar. A IA tenta isso com menos frequência.
 - **Ambições**: a recompensa agora aparece na descrição das ambições novas e na dica de conclusão de todas as ambições com prêmio. Os prêmios não mudaram.
 
 ### Sangue e Lua, etapa 4: a Longa Noite

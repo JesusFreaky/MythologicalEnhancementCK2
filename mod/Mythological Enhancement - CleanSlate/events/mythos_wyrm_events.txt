@@ -1161,9 +1161,9 @@ character_event = {
 					factor = 1.5
 					event_target:wyrm_suitor = { culture = jadescale }
 				}
-				set_defacto_liege = event_target:wyrm_suitor
+				opinion = { name = opinion_hate who = event_target:wyrm_old_liege years = 10 }
 				opinion = { name = opinion_grateful who = event_target:wyrm_suitor years = 10 }
-				primary_title = { add_claim = event_target:wyrm_old_liege }
+				primary_title = { add_claim = event_target:wyrm_suitor }
 				event_target:wyrm_old_liege = {
 					opinion = { name = opinion_hate who = event_target:wyrm_suitor years = 20 }
 					character_event = { id = WYRM.82 }
@@ -1209,7 +1209,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WYRM_82
-		custom_tooltip = { text = wyrm_lost_tt }
+		custom_tooltip = { text = wyrm_sold_tt }
 		prestige = -100
 		add_character_modifier = { name = wyrm_betrayed years = 5 }
 	}
@@ -1226,6 +1226,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WYRM_83
+		custom_tooltip = { text = wyrm_bought_tt }
 		prestige = 200
 		ai_chance = {
 			factor = 100
