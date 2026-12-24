@@ -128,27 +128,47 @@ character_event = {
 		trait = tiamat
 	}
 	immediate = {
-		random_province = {
-			limit = {
-				OR = {
-					region = world_europe_west_iberia
-					region = world_europe_west_gaul
-					region = world_africa_north_west
-				}
-				has_owner = yes
-				NOT = { has_province_modifier = tiamat_pyre }
-				owner = {
-					top_liege = {
+		random = {
+			chance = 30
+			random_realm_province = {
+				limit = {
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
 						NOT = { character = ROOT }
-						NOT = { is_allied_with = ROOT }
-						NOT = {
-							suzerain = { character = ROOT }
-						}
-						war_with = ROOT
 					}
 				}
+				save_event_target_as = tiamat_pyre_target
 			}
-			save_event_target_as = tiamat_pyre_target
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:tiamat_pyre_target = { always = yes }
+				}
+			}
+			random_province = {
+				limit = {
+					OR = {
+						region = world_europe_west_iberia
+						region = world_europe_west_gaul
+						region = world_africa_north_west
+					}
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
+						top_liege = {
+							NOT = { character = ROOT }
+							NOT = { is_allied_with = ROOT }
+							NOT = {
+								suzerain = { character = ROOT }
+							}
+							war_with = ROOT
+						}
+					}
+				}
+				save_event_target_as = tiamat_pyre_target
+			}
 		}
 		if = {
 			limit = {
@@ -169,6 +189,23 @@ character_event = {
 								suzerain = { character = ROOT }
 							}
 						}
+					}
+				}
+				save_event_target_as = tiamat_pyre_target
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					event_target:tiamat_pyre_target = { always = yes }
+				}
+			}
+			random_realm_province = {
+				limit = {
+					has_owner = yes
+					NOT = { has_province_modifier = tiamat_pyre }
+					owner = {
+						NOT = { character = ROOT }
 					}
 				}
 				save_event_target_as = tiamat_pyre_target

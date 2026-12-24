@@ -4,7 +4,7 @@
 
 ### Tiamat manifestada
 - **Nome e traço próprios**: quem vira o avatar passa a se chamar Tiamat e recebe o traço Tiamat, com ícone próprio, fora do Ruler Designer. O mundo inteiro a odeia; os vassalos obedecem por medo.
-- **O Grande Fogo**: Tiamat escolhe um condado inimigo e o reduz a cinzas por 15 anos, com perda de construções. O dono é avisado e pode socorrer os sobreviventes. Em guerra, ela mira primeiro as terras do inimigo.
+- **O Grande Fogo**: Tiamat escolhe um condado inimigo e o reduz a cinzas por 15 anos, com perda de construções. O dono é avisado e pode socorrer os sobreviventes. Em cerca de 30% das vezes, o fogo cai dentro do próprio reino dela, sobre as terras de um vassalo, e também quando não sobra inimigo na Ibéria. Nas outras vezes, em guerra, ela mira primeiro as terras do inimigo.
 - **Fome**: ela devora parentes na corte dos vassalos, cortesãos e a própria família. Comer dá força e aumenta a loucura; recusar enfraquece o corpo.
 - **Loucura**: vozes das cinco cabeças, noites sem memória, corte vazia. No limite, ela perde o controle, queima, come e recebe uma nova ninhada.
 - **Avanço sobre a Ibéria**: novo casus belli que toma um reino inteiro por guerra. A IA o usa por conta própria.
