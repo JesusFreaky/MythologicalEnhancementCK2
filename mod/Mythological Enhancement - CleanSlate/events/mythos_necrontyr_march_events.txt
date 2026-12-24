@@ -83,7 +83,7 @@ character_event = {
 				is_incapable = no
 			}
 			random = {
-				chance = 40
+				chance = 60
 				character_event = { id = NECROM.2 days = 60 random = 200 }
 			}
 		}
@@ -178,6 +178,110 @@ character_event = {
 				}
 				set_character_flag = necrom_seen_67
 				character_event = { id = NECROM.67 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_110
+				}
+				set_character_flag = necrom_seen_110
+				character_event = { id = NECROM.110 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_111
+				}
+				set_character_flag = necrom_seen_111
+				character_event = { id = NECROM.111 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s2 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_112
+				}
+				set_character_flag = necrom_seen_112
+				character_event = { id = NECROM.112 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_113
+				}
+				set_character_flag = necrom_seen_113
+				character_event = { id = NECROM.113 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s2 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_114
+				}
+				set_character_flag = necrom_seen_114
+				character_event = { id = NECROM.114 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_115
+				}
+				set_character_flag = necrom_seen_115
+				character_event = { id = NECROM.115 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_hand }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_116
+				}
+				set_character_flag = necrom_seen_116
+				character_event = { id = NECROM.116 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_star }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_117
+				}
+				set_character_flag = necrom_seen_117
+				character_event = { id = NECROM.117 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_king }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_118
+				}
+				set_character_flag = necrom_seen_118
+				character_event = { id = NECROM.118 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_grave }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_119
+				}
+				set_character_flag = necrom_seen_119
+				character_event = { id = NECROM.119 }
 			}
 		}
 	}
@@ -824,6 +928,23 @@ character_event = {
 						earmark = necrom_living
 					}
 				}
+				if = {
+					limit = { has_global_flag = necrom_lamp_free }
+					spawn_unit = {
+						province = event_target:necrom_muster
+						home = event_target:necrom_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.1
+						match_min = 1000
+						match_max = 3000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = necrom_living
+					}
+					add_character_modifier = { name = necrom_lamp_lit years = 5 }
+				}
 				unsafe_war = {
 					target = ROOT
 					casus_belli = necrom_war_of_the_living
@@ -958,6 +1079,17 @@ character_event = {
 			set_variable = { which = necrom_dread value = 0 }
 			clr_character_flag = necrom_rest
 			set_character_flag = necrom_rest
+			clr_character_flag = necrom_crossed
+			clr_character_flag = necrom_crossing
+			clr_character_flag = necrom_x1
+			clr_character_flag = necrom_x1_done
+			remove_character_modifier = necrom_x1_won
+			clr_character_flag = necrom_x2
+			clr_character_flag = necrom_x2_done
+			remove_character_modifier = necrom_x2_won
+			clr_character_flag = necrom_x3
+			clr_character_flag = necrom_x3_done
+			remove_character_modifier = necrom_x3_won
 			remove_character_modifier = necrom_drums
 			remove_character_modifier = necrom_quiet_feet
 			remove_character_modifier = necrom_paid_road
@@ -1439,10 +1571,16 @@ character_event = {
 
 	immediate = {
 		random = {
-			chance = 12
+			chance = 20
 			random_list = {
-				50 = { character_event = { id = NECROM.71 days = 10 random = 300 } }
-				50 = { character_event = { id = NECROM.72 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.71 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.72 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.180 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.181 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.182 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.183 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.184 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.185 days = 10 random = 300 } }
 			}
 		}
 	}
@@ -1533,6 +1671,12 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTB_NECROM_80
+		long_character_event = { id = NECROM.82 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_80
 		custom_tooltip = { text = necrom_book_tt }
 		ai_chance = { factor = 1 }
 	}

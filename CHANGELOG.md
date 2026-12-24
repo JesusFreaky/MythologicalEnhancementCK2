@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Necrontyr, parte 4: o que a Longa Marcha encontra pelo caminho
+
+- **A Portadora da Lâmpada:** Dassine, uma mulher viva que perdeu tudo para a marcha, persegue o imperador dos mortos em encontros que sobem de tom, até um duelo. Você decide se ela morre, vive ou passa a andar com os mortos. Enquanto ela estiver livre, a guerra dos vivos traz um exército a mais. Se ela morrer antes da hora, outra pega a lâmpada.
+- **Os três pedaços do Deus Morto:** a Voz, o Coração e o Nome, três relíquias, uma na areia, uma no mar e uma no Egito. Com as três, você escolhe entre remontar o deus, tomar o lugar dele, enterrar de vez ou guardar tudo.
+- **15 lugares famosos com evento próprio**, como os elefantes de Cartago, a tumba de Alexandre, o oráculo de Siwa, Gizé, Roma, Jerusalém e Córdoba.
+- **O Arauto da Marcha:** clique com o botão direito em um vassalo lich para nomear. Ele dá moral e velocidade de cerco, tem eventos próprios e pode ser comprado pelos vivos. Quem joga com o vassalo recebe o convite e a proposta de traição.
+- **Três poderes de guerra:** Call the Sandstorm, March by Night e Get Up Again.
+- **A travessia:** depois do rio, a decisão **Cross the Sea** leva a marcha para a Ibéria, a Itália ou Jerusalém. Os vivos podem se unir de novo.
+- Dez eventos novos de estrada, quatro deles do patrono escolhido, e seis para os reinos vivos no caminho. Os eventos de estrada ficaram mais frequentes.
+- O livro da marcha ganhou uma terceira parte que explica tudo isso.
+
 ### Necrontyr, parte 3: a Longa Marcha
 
 - Nova decisão **Begin the Long March** para quem tem a coroa de Necrontyr há 1 ano: 500 de Mana e 500 de prestígio. A partida muda conforme o caminho do lorde.

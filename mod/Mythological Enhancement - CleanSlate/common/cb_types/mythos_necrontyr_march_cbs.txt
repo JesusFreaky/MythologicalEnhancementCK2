@@ -39,6 +39,37 @@ necrom_long_march = {
 					location = { region = custom_necrom_nile }
 				}
 			}
+			AND = {
+				ROOT = { has_character_flag = necrom_x1 }
+				any_direct_de_jure_vassal_title = {
+					location = {
+						OR = {
+							region = world_europe_west_iberia
+						}
+					}
+				}
+			}
+			AND = {
+				ROOT = { has_character_flag = necrom_x2 }
+				any_direct_de_jure_vassal_title = {
+					location = {
+						OR = {
+							region = world_europe_south_italy
+							region = world_europe_south_sicily
+						}
+					}
+				}
+			}
+			AND = {
+				ROOT = { has_character_flag = necrom_x3 }
+				any_direct_de_jure_vassal_title = {
+					location = {
+						OR = {
+							region = world_middle_east_levant
+						}
+					}
+				}
+			}
 		}
 		any_direct_de_jure_vassal_title = {
 			OR = {
@@ -56,6 +87,19 @@ necrom_long_march = {
 								character = ROOT
 								is_vassal_or_below_of = ROOT
 							}
+						}
+					}
+				}
+				# Do outro lado do mar, o litoral conta como vizinho
+				AND = {
+					ROOT = { has_character_flag = necrom_crossed }
+					location = {
+						is_coastal = yes
+						OR = {
+							region = world_europe_west_iberia
+							region = world_europe_south_italy
+							region = world_europe_south_sicily
+							region = world_middle_east_levant
 						}
 					}
 				}
