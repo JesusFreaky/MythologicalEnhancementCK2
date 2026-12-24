@@ -282,6 +282,8 @@ character_event = {
 		set_character_flag = council_wings_pending
 		clr_character_flag = council_wings_beaten
 		clr_character_flag = council_wings_weak
+		clr_character_flag = council_wings_ready
+		clr_character_flag = council_wings_bribed
 		clr_global_flag = council_of_wings
 		set_global_flag = council_of_wings
 		if = {
@@ -446,8 +448,10 @@ character_event = {
 		scaled_wealth = -4
 		prestige = -200
 		set_character_flag = council_wings_weak
+		set_character_flag = council_wings_ready
 		custom_tooltip = { text = wyrm_war_later_tt }
 		hidden_effect = { character_event = { id = WYRM.27 days = 420 random = 120 } }
+		hidden_effect = { character_event = { id = WYRM.38 days = 620 random = 90 } }
 		hidden_effect = { character_event = { id = WYRM.28 days = 900 random = 250 } }
 		ai_chance = {
 			factor = 30
@@ -666,6 +670,10 @@ character_event = {
 					target = ROOT
 					casus_belli = council_of_wings
 				}
+			}
+			if = {
+				limit = { has_character_flag = council_wings_ready }
+				event_target:council_wings_leader = { character_event = { id = WYRM.37 } }
 			}
 			character_event = { id = WYRM.24 }
 			character_event = { id = WYRM.29 days = 2 }
@@ -1248,6 +1256,146 @@ character_event = {
 		prestige = -50
 		ai_chance = {
 			factor = 100
+		}
+	}
+}
+
+# Conselho das Asas adiado com ouro: o Conselho usa os anos para se preparar. ROOT = lider, FROM = alvo
+character_event = {
+	id = WYRM.37
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 44
+			attributes = {
+				diplomacy = 6
+				martial = 16
+				stewardship = 6
+				intrigue = 7
+				learning = 6
+			}
+			health = 6
+			trait = brilliant_strategist
+			trait = strong_1
+			trait = brave
+			trait = inspiring_leader
+			trait = aggressive_leader
+		}
+		new_character = {
+			give_minor_title = title_commander
+			set_character_flag = council_wings_captain
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 52
+			attributes = {
+				diplomacy = 6
+				martial = 15
+				stewardship = 6
+				intrigue = 7
+				learning = 6
+			}
+			health = 6
+			trait = brilliant_strategist
+			trait = patient
+			trait = diligent
+			trait = organizer
+			trait = defensive_leader
+		}
+		new_character = {
+			give_minor_title = title_commander
+			set_character_flag = council_wings_captain
+		}
+		if = {
+			limit = {
+				FROM = {
+					NOT = { has_character_flag = council_wings_bribed }
+				}
+			}
+			create_character = {
+				random_traits = no
+				dynasty = random
+				religion = ROOT
+				culture = ROOT
+				female = no
+				age = 37
+				attributes = {
+					diplomacy = 6
+					martial = 17
+					stewardship = 6
+					intrigue = 7
+					learning = 6
+				}
+				health = 6
+				trait = brilliant_strategist
+				trait = genius_1
+				trait = wroth
+				trait = trickster
+				trait = siege_leader
+			}
+			new_character = {
+				give_minor_title = title_commander
+				set_character_flag = council_wings_captain
+			}
+		}
+		any_independent_ruler = {
+			limit = {
+				is_iberian_power_trigger = yes
+				NOT = { character = FROM }
+				NOT = { is_allied_with = FROM }
+				NOT = {
+					suzerain = { character = FROM }
+				}
+			}
+			add_character_modifier = { name = wyrm_council_drilled years = 4 }
+		}
+	}
+}
+
+character_event = {
+	id = WYRM.38
+	title = EVTNAME_WYRM_38
+	desc = EVTDESC_WYRM_38
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = council_wings_pending
+		has_character_flag = council_wings_ready
+		independent = yes
+		event_target:council_wings_leader = {
+			is_alive = yes
+			independent = yes
+		}
+	}
+	option = {
+		name = EVTOPTA_WYRM_38
+		custom_tooltip = { text = wyrm_captains_all_tt }
+		prestige = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTB_WYRM_38
+		trigger = {
+			scaled_wealth >= 2
+		}
+		scaled_wealth = -2
+		set_character_flag = council_wings_bribed
+		custom_tooltip = { text = wyrm_captains_bribed_tt }
+		ai_chance = {
+			factor = 40
 		}
 	}
 }
