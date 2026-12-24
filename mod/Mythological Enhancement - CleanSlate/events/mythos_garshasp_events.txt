@@ -661,8 +661,11 @@ long_character_event = {
 		name = EVTOPTA_GARSH_104
 		custom_tooltip = { text = garsh_fire_1_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_1
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_1 } }
+				set_global_flag = garsh_fire_1
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_maragha = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_gushnasp duration = -1 }
@@ -690,8 +693,11 @@ long_character_event = {
 		wealth = -150
 		custom_tooltip = { text = garsh_fire_1_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_1
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_1 } }
+				set_global_flag = garsh_fire_1
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_maragha = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_gushnasp duration = -1 }
@@ -713,8 +719,11 @@ long_character_event = {
 		name = EVTOPTC_GARSH_104
 		custom_tooltip = { text = garsh_fire_1_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_1
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_1 } }
+				set_global_flag = garsh_fire_1
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_maragha = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_gushnasp duration = -1 }
@@ -842,8 +851,11 @@ long_character_event = {
 		name = EVTOPTA_GARSH_106
 		custom_tooltip = { text = garsh_fire_2_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_2
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_2 } }
+				set_global_flag = garsh_fire_2
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_istakhr = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_farnbag duration = -1 }
@@ -871,8 +883,11 @@ long_character_event = {
 		wealth = -150
 		custom_tooltip = { text = garsh_fire_2_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_2
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_2 } }
+				set_global_flag = garsh_fire_2
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_istakhr = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_farnbag duration = -1 }
@@ -894,8 +909,11 @@ long_character_event = {
 		name = EVTOPTC_GARSH_106
 		custom_tooltip = { text = garsh_fire_2_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_2
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_2 } }
+				set_global_flag = garsh_fire_2
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_istakhr = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_farnbag duration = -1 }
@@ -1120,8 +1138,11 @@ long_character_event = {
 		name = EVTOPTA_GARSH_109
 		custom_tooltip = { text = garsh_fire_3_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_3
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_3 } }
+				set_global_flag = garsh_fire_3
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_nishapur = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_burzen duration = -1 }
@@ -1149,8 +1170,11 @@ long_character_event = {
 		wealth = -150
 		custom_tooltip = { text = garsh_fire_3_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_3
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_3 } }
+				set_global_flag = garsh_fire_3
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_nishapur = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_burzen duration = -1 }
@@ -1172,8 +1196,11 @@ long_character_event = {
 		name = EVTOPTC_GARSH_109
 		custom_tooltip = { text = garsh_fire_3_tt }
 		hidden_effect = {
-			set_global_flag = garsh_fire_3
-			change_variable = { which = global_garsh_fires value = 1 }
+			if = {
+				limit = { NOT = { has_global_flag = garsh_fire_3 } }
+				set_global_flag = garsh_fire_3
+				change_variable = { which = global_garsh_fires value = 1 }
+			}
 			c_nishapur = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
 		}
 		add_character_modifier = { name = garsh_burzen duration = -1 }

@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Zoroastrismo, parte 3: a religião
+
+- Vale para todo governante zoroastrista, mazdaki ou sogdiano, em qualquer data. A IA também usa.
+- **Verdade e Mentira** agora acompanham todos os governantes da fé, não só o Garshasp.
+- **Três festas:** Nowruz, Sadeh e Mehregan, cada uma com escolhas e uma bênção de 3 anos.
+- **Sete patronos:** os Imortais Generosos. Cada um dá um bônus e traz visitas próprias.
+- **Os três Grandes Fogos** podem ser acesos por quem tiver o condado no reino.
+- **Torre do Silêncio** na capital e **a camisa e o cordão**, que trazem condados persas de volta para a fé.
+- **A ponte Chinvat:** quando um governante morre, o herdeiro sonha com a ponte, larga ou fina conforme a Verdade de quem morreu.
+- **Conselho com as outras seitas** e 14 eventos da vida da fé.
+- **O livro da fé:** decisão que explica todas as regras.
+
 ### Zoroastrismo, parte 2: Zahhak e os descendentes
 
 - **Os pregos do Damavand:** depois da jornada, um sinal por ano. Os dois cozinheiros que salvam rapazes, a voz que oferece favores, as aldeias que deixam a porta aberta e o pedido de ajuda aos vizinhos mudam a guerra que vem.
