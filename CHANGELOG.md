@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Necrontyr, parte 3: a Longa Marcha
+
+- Nova decisão **Begin the Long March** para quem tem a coroa de Necrontyr há 1 ano: 500 de Mana e 500 de prestígio. A partida muda conforme o caminho do lorde.
+- **Três etapas:** a areia (Saara, Hausaland e Kanem), o mar (Magreb e África) e o rio (Egito e Cirenaica). A guerra da marcha toma um ducado vizinho por vez, e os lordes de lá viram vassalos.
+- A cada ducado tomado, você escolhe entre poupar os vivos, abrir as covas ou levar só o ouro.
+- **O mundo reage aos poucos:** rumores, refugiados, fogueiras de vigia, tributo em sal e, depois da segunda etapa, uma guerra conjunta dos vivos. O exército deles cresce com o seu Dread.
+- Se os vivos vencem, todo vassalo vivo fora de Necrontyr fica livre, e a próxima marcha só começa em 10 anos.
+- **Ramesses** pode assinar o Tratado das Duas Mortes ou lutar ao lado dos vivos.
+- Três finais, oito eventos de estrada, dois eventos para os reinos vivos no caminho e a decisão **The Book of the Long March**, que explica tudo.
+- A IA marcha com as mesmas regras, no mínimo 3 anos depois da coroa.
+
 ### Necrontyr: construções e tecnologia
 
 - Os 25 condados de Necrontyr começam com castelos em vez de tribos, em todas as datas.

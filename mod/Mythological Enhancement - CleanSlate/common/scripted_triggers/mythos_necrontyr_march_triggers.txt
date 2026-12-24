@@ -1,0 +1,35 @@
+# Mythological Enhancement: a Longa Marcha
+necrom_marcher_trigger = {
+	trait = lich
+	has_landed_title = e_mali
+	has_character_flag = necrom_march
+}
+
+# Quem pode lutar pelos vivos. ROOT e o Imperador dos Mortos
+necrom_alliance_trigger = {
+	independent = yes
+	is_landed = yes
+	prisoner = no
+	is_adult = yes
+	NOT = { character = ROOT }
+	NOR = { trait = lich trait = zombie }
+	NOT = { is_allied_with = ROOT }
+	NOT = {
+		suzerain = { character = ROOT }
+	}
+	NOT = { has_character_flag = tiamat_avatar }
+	NOT = { has_character_modifier = necrom_salt_line }
+	NOT = { has_character_modifier = necrom_two_deaths }
+	OR = {
+		has_character_flag = necrom_ready
+		has_landed_title = k_papal_state
+		AND = {
+			capital_scope = { region = world_africa_north }
+			realm_size >= 3
+		}
+		AND = {
+			capital_scope = { region = world_middle_east }
+			realm_size >= 20
+		}
+	}
+}

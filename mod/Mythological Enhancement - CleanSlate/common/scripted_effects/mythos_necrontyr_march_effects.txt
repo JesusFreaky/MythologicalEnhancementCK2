@@ -1,0 +1,15 @@
+# Mythological Enhancement: a Longa Marcha
+necrom_dread_effect = {
+	custom_tooltip = { text = necrom_dread_tt }
+	hidden_effect = { change_variable = { which = necrom_dread value = 1 } }
+}
+
+necrom_calm_effect = {
+	custom_tooltip = { text = necrom_calm_tt }
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { which = necrom_dread value >= 1 } }
+			change_variable = { which = necrom_dread value = -1 }
+		}
+	}
+}
