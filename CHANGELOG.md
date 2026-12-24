@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Crônicas, ícones e família Septim (23/12/2026, fim da noite)
+
 - Seis imagens de evento de dragão refeitas em pintura sombria, no lugar das antigas em 3D. Aparecem também nos eventos antigos de dragão.
 - Mallorca independente: Drac, dragão Jade, é duque de Mallorca nas quatro datas, com Mallorca e Menorca. Apalala fica com Granada.
 - Lobby: os condados dos duques vassalos da Ibéria estavam sem liege no history e apareciam separados do reino. 26 condados ligados às coroas, nas quatro datas. Não testado no jogo.
