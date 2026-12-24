@@ -132,7 +132,20 @@ character_event = {
 		if = {
 			limit = {
 				has_landed_title = k_wales
+				NOT = { has_character_flag = arthur_quiet_years }
+			}
+			set_character_flag = arthur_quiet_years
+			character_event = { id = ARTHUR.1 }
+		}
+		# A IA espera cinco anos antes das claims, para nao marchar contra a Inglaterra no dia da coroacao
+		if = {
+			limit = {
+				has_landed_title = k_wales
 				NOT = { has_global_flag = pendragon_claims_england }
+				OR = {
+					ai = no
+					had_character_flag = { flag = arthur_quiet_years years >= 5 }
+				}
 			}
 			character_event = { id = BRITANNIA.11 }
 		}
@@ -157,6 +170,8 @@ character_event = {
 
 	immediate = {
 		set_global_flag = pendragon_claims_england
+		set_character_flag = arthur_claimed_england
+		character_event = { id = ARTHUR.3 days = 20 }
 	}
 
 	option = {
@@ -223,6 +238,12 @@ character_event = {
 		is_adult = yes
 		prisoner = no
 		has_global_flag = pendragon_claims_england
+		# A coalizao espera tres anos e nao aparece no meio de outra guerra
+		war = no
+		OR = {
+			NOT = { has_character_flag = arthur_claimed_england }
+			had_character_flag = { flag = arthur_claimed_england years >= 3 }
+		}
 		NOT = { has_global_flag = saxon_coalition_done }
 		NOT = { has_character_flag = saxon_coalition_pending }
 		NOT = { has_landed_title = k_england }
@@ -481,7 +502,16 @@ character_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		# Nao ataca quem ja esta em outra guerra: tenta de novo em seis meses
 		if = {
+			limit = {
+				war = yes
+				has_landed_title = k_wales
+				independent = yes
+			}
+			character_event = { id = BRITANNIA.23 days = 180 }
+		}
+		else_if = {
 			limit = {
 				has_landed_title = k_wales
 				independent = yes
@@ -805,6 +835,7 @@ character_event = {
 			}
 		}
 		event_target:saxon_coalition_leader = { clr_character_flag = saxon_coalition_leader }
+		character_event = { id = ARTHUR.6 days = 1095 random = 365 }
 	}
 
 	option = {

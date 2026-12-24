@@ -2,6 +2,23 @@
 
 ## Em develop
 
+### Arthur, Ragnarr e as linhagens da Tiamat
+
+- Arthur: ao virar Rei de Gales, escolhe como preparar o reino. A IA espera 5 anos antes de receber as claims da Inglaterra, e a Coalizão Saxã só aparece 3 anos depois das claims e fora de outra guerra.
+- Arthur recebe os Companheiros da Távola (1.200 de infantaria pesada e 300 cavaleiros, sem manutenção) junto com as claims da Inglaterra. Se perder para a Coalizão, veteranos voltam entre 3 e 4 anos depois.
+- Nova guerra "The High King's Summons": o Pendragon Rei de Gales gasta 300 de prestígio para vassalizar um governante menor da Inglaterra ou de Gales, uma vez a cada 4 anos. A IA só convoca quem é mais fraco que ela.
+- Quando o Pendragon fica sem ouro, a Távola ou os vassalos cobrem a dívida, no máximo uma vez a cada 5 anos.
+- Caminho do Arthur: treinos e aventuras levam até Formidable Fighter, e outros eventos ensinam cada uma das sete virtudes. Com tudo isso, ele pode sentar no Perilous Seat e ganhar um bônus permanente.
+- Merlin não pode mais ser alvo de conspirações de assassinato.
+- Ragnarr não entra mais na Fellowship of Hel, volta para a Warrior Lodge quando é da IA, e ganha um evento em que Hel tenta recrutá-lo.
+- Duas linhagens novas: Blood of Tiamat, para quem vira Tiamat, e Blood of the Devourer, para quem a devora e vira deus.
+
+### Ajustes na IA depois do teste de observação
+
+- A IA só levanta muralha quando ela libera um prédio que a tecnologia da região já permite.
+- Com ouro sobrando, a IA continua construindo a cada dois meses, e com 800 ou mais constrói até em guerra.
+- Conselheiro com atributo abaixo de 11 já é considerado fraco, e o substituto precisa ter 13 ou mais.
+
 ### IA mais inteligente, etapas 1 e 2
 
 - Construções: a IA passa a preferir renda, depois tropas e prédios da própria raça. Muralhas avançadas e estaleiros ficam por último.
