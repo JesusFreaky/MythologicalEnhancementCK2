@@ -198,10 +198,10 @@ character_event = {
 
 	option = {
 		name = EVTOPTC_WDRAG_12
-		trigger = { scaled_wealth >= 0.75 }
-		scaled_wealth = -0.75
+		trigger = { scaled_wealth >= 2 }
+		scaled_wealth = -2
 		custom_tooltip = { text = wdrag_hunt_pay_tt }
-		prestige = -50
+		prestige = -100
 		ai_chance = {
 			factor = 20
 		}
@@ -740,7 +740,8 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WDRAG_31
-		scaled_wealth = -0.5
+		trigger = { scaled_wealth >= 2 }
+		scaled_wealth = -2
 		add_character_modifier = { name = wdrag_valley years = 10 }
 		custom_tooltip = { text = wdrag_cova_peace_tt }
 		hidden_effect = {

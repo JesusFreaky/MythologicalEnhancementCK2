@@ -413,7 +413,9 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_BRITANNIA_21
-		scaled_wealth = -0.75
+		trigger = { scaled_wealth >= 4 }
+		scaled_wealth = -4
+		prestige = -200
 		set_character_flag = saxon_coalition_weak
 		hidden_effect = {
 			character_event = { id = BRITANNIA.27 days = 420 random = 120 }
@@ -425,12 +427,14 @@ character_event = {
 	option = {
 		name = EVTOPTC_BRITANNIA_21
 		trigger = {
+			scaled_wealth >= 1.5
 			any_courtier = {
 				has_character_flag = is_merlin
 				prisoner = no
 			}
 		}
-		prestige = -50
+		scaled_wealth = -1.5
+		prestige = -300
 		hidden_effect = {
 			random = {
 				chance = 60

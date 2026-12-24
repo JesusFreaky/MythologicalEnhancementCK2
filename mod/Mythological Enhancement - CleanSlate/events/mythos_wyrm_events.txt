@@ -431,7 +431,9 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WYRM_21
-		scaled_wealth = -0.75
+		trigger = { scaled_wealth >= 4 }
+		scaled_wealth = -4
+		prestige = -200
 		set_character_flag = council_wings_weak
 		custom_tooltip = { text = wyrm_war_later_tt }
 		hidden_effect = { character_event = { id = WYRM.27 days = 420 random = 120 } }
@@ -444,12 +446,14 @@ character_event = {
 	option = {
 		name = EVTOPTC_WYRM_21
 		trigger = {
+			scaled_wealth >= 1.5
 			OR = {
 				intrigue >= 18
 				culture = jadescale
 			}
 		}
-		prestige = -50
+		scaled_wealth = -1.5
+		prestige = -300
 		hidden_effect = {
 			random = {
 				chance = 60
@@ -507,7 +511,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_WYRM_27
-		scaled_wealth = -0.25
+		scaled_wealth = -1
 		add_character_modifier = { name = wyrm_walls years = 4 }
 		ai_chance = {
 			factor = 50
@@ -516,7 +520,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WYRM_27
-		scaled_wealth = -0.25
+		scaled_wealth = -1
 		add_character_modifier = { name = wyrm_muster years = 4 }
 		ai_chance = {
 			factor = 50
@@ -762,6 +766,7 @@ character_event = {
 	option = {
 		name = EVTOPTA_WYRM_80
 		trigger = {
+			scaled_wealth >= 2
 			d_badajoz = {
 				holder_scope = {
 					independent = no
@@ -776,8 +781,8 @@ character_event = {
 				}
 			}
 		}
-		scaled_wealth = -0.5
-		prestige = -100
+		scaled_wealth = -2
+		prestige = -200
 		d_badajoz = {
 			holder_scope = { character_event = { id = WYRM.81 days = 30 random = 30 } }
 		}
@@ -789,6 +794,7 @@ character_event = {
 	option = {
 		name = EVTOPTB_WYRM_80
 		trigger = {
+			scaled_wealth >= 2
 			d_murcia = {
 				holder_scope = {
 					independent = no
@@ -803,8 +809,8 @@ character_event = {
 				}
 			}
 		}
-		scaled_wealth = -0.5
-		prestige = -100
+		scaled_wealth = -2
+		prestige = -200
 		d_murcia = {
 			holder_scope = { character_event = { id = WYRM.81 days = 30 random = 30 } }
 		}
@@ -816,6 +822,7 @@ character_event = {
 	option = {
 		name = EVTOPTC_WYRM_80
 		trigger = {
+			scaled_wealth >= 2
 			d_castilla = {
 				holder_scope = {
 					independent = no
@@ -830,8 +837,8 @@ character_event = {
 				}
 			}
 		}
-		scaled_wealth = -0.5
-		prestige = -100
+		scaled_wealth = -2
+		prestige = -200
 		d_castilla = {
 			holder_scope = { character_event = { id = WYRM.81 days = 30 random = 30 } }
 		}
@@ -843,6 +850,7 @@ character_event = {
 	option = {
 		name = EVTOPTD_WYRM_80
 		trigger = {
+			scaled_wealth >= 2
 			d_navarra = {
 				holder_scope = {
 					independent = no
@@ -857,8 +865,8 @@ character_event = {
 				}
 			}
 		}
-		scaled_wealth = -0.5
-		prestige = -100
+		scaled_wealth = -2
+		prestige = -200
 		d_navarra = {
 			holder_scope = { character_event = { id = WYRM.81 days = 30 random = 30 } }
 		}
@@ -1851,7 +1859,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_WYRM_48
-		scaled_wealth = -0.25
+		scaled_wealth = -1
 		add_character_modifier = { name = wyrm_stone years = 10 }
 	}
 }
@@ -2148,7 +2156,7 @@ character_event = {
 			change_variable = { which = tiamat_hunger value = 1 }
 			character_event = { id = WYRM.39 }
 		}
-		scaled_wealth = -0.25
+		scaled_wealth = -1
 		add_character_modifier = { name = wyrm_black_steel years = 15 }
 		ai_chance = {
 			factor = 55
@@ -2256,7 +2264,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTC_WYRM_55
-		scaled_wealth = -0.25
+		scaled_wealth = -1
 		add_character_modifier = { name = wyrm_northern_sword years = 10 }
 		ai_chance = {
 			factor = 20

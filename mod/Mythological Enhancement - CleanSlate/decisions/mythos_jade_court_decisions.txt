@@ -95,7 +95,7 @@ decisions = {
 				text = jade_need6_tt
 				check_variable = { which = jade_secrets value >= 6 }
 			}
-			scaled_wealth >= 0.75
+			scaled_wealth >= 2
 			custom_tooltip = {
 				text = jade_crowned_cd_tt
 				OR = {
@@ -140,7 +140,7 @@ decisions = {
 		effect = {
 			custom_tooltip = { text = jade_secm6_tt }
 			hidden_effect = { subtract_variable = { which = jade_secrets value = 6 } }
-			scaled_wealth = -0.75
+			scaled_wealth = -2
 			clr_character_flag = jade_crowned
 			set_character_flag = jade_crowned
 			hidden_effect = { character_event = { id = JADE.40 } }
