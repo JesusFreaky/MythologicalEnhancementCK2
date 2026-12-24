@@ -556,7 +556,7 @@ character_event = {
 		name ="EVTOPTA_WEREWOLF.4"
 		remove_trait = pup
 		random = {
-			chance = 20
+			chance = 45
 			modifier = {
 				factor = 1.5
 				any_owned_bloodline = { has_bloodline_flag = child_werewolf }
@@ -970,6 +970,8 @@ letter_event = {
 		name = EVTOPTA_WEREWOLF.15
 		FROM = {
 			add_trait = werewolf
+			save_persistent_event_target = { name = sire scope = ROOT }
+			opinion = { modifier = bm_pack_maker who = ROOT years = 50 }
 			hidden_tooltip = {
 				set_variable = { which = control which = ROOT }
 				decrease_control = yes
@@ -3225,6 +3227,7 @@ character_event = {
 # WEREWOLF.50 - Seen howling at moon
 character_event = {
 	id = WEREWOLF.50
+	title = EVTNAME_WEREWOLF.50
 	desc = EVTDESC_WEREWOLF.50
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -3249,6 +3252,7 @@ character_event = {
 # WEREWOLF.51 - Seen hunting
 character_event = {
 	id = WEREWOLF.51
+	title = EVTNAME_WEREWOLF.51
 	desc = EVTDESC_WEREWOLF.51
 	picture = GFX_evt_whispers
 	border = GFX_event_normal_frame_intrigue
@@ -3273,6 +3277,7 @@ character_event = {
 # WEREWOLF.52 - Result of moon frezy
 character_event = {
 	id = WEREWOLF.52
+	title = EVTNAME_WEREWOLF.52
 	picture = GFX_evt_bad_news
 	border = GFX_event_normal_frame_war
 	
@@ -3413,6 +3418,7 @@ character_event = {
 # WEREWOLF.54 - Revolt risk increase from being ruled by a monster
 province_event = {
 	id = WEREWOLF.54
+	title = EVTNAME_WEREWOLF.54
 	desc = EVTDESC_WEREWOLF.54
 	picture = GFX_evt_riots_byzantine
 	border = GFX_event_normal_frame_diplomacy
@@ -3427,6 +3433,7 @@ province_event = {
 # WEREWOLF.55 - People refuse to pay taxes to a monster
 province_event = {
 	id = WEREWOLF.55
+	title = EVTNAME_WEREWOLF.55
 	desc = EVTDESC_WEREWOLF.55
 	picture = GFX_evt_riots_byzantine
 	border = GFX_event_normal_frame_economy
@@ -3445,6 +3452,7 @@ province_event = {
 # WEREWOLF.56 - Soldiers desert rather than work for a monster
 province_event = {
 	id = WEREWOLF.56
+	title = EVTNAME_WEREWOLF.56
 	desc = EVTDESC_WEREWOLF.56
 	picture = GFX_evt_crusaders
 	border = GFX_event_normal_frame_war
@@ -3459,6 +3467,7 @@ province_event = {
 # WEREWOLF.57 - Bandits flee, fearing being hunted by werewolves
 province_event = {
 	id = WEREWOLF.57
+	title = EVTNAME_WEREWOLF.57
 	desc = EVTDESC_WEREWOLF.57
 	picture = GFX_evt_bandits
 	border = GFX_event_normal_frame_economy
@@ -3473,6 +3482,7 @@ province_event = {
 # WEREWOLF.58 - Strong Lycan ruler, people feel safe in their homes
 province_event = {
 	id = WEREWOLF.58
+	title = EVTNAME_WEREWOLF.58
 	desc = EVTDESC_WEREWOLF.58
 	picture = GFX_evt_fishing
 	border = GFX_event_normal_frame_diplomacy
@@ -3487,6 +3497,7 @@ province_event = {
 # WEREWOLF.59 - Recruits hope to become werewolves
 province_event = {
 	id = WEREWOLF.59
+	title = EVTNAME_WEREWOLF.59
 	desc = EVTDESC_WEREWOLF.59
 	picture = GFX_evt_crusaders
 	border = GFX_event_normal_frame_diplomacy
@@ -3503,6 +3514,7 @@ province_event = {
 # WEREWOLF.60 - Child spends lots of time playing in the wild. Talks to wolves.
 character_event = {
 	id = WEREWOLF.60
+	title = EVTNAME_WEREWOLF.60
 	picture = GFX_evt_child_play
 	desc = EVTDESC_WEREWOLF.60
 	border = GFX_event_normal_frame_diplomacy
@@ -3568,6 +3580,7 @@ character_event = {
 # WEREWOLF.61 - Child encounted a wolf in the forest
 character_event = {
 	id = WEREWOLF.61
+	title = EVTNAME_WEREWOLF.61
 	desc = EVTDESC_WEREWOLF.61
 	picture = GFX_evt_child_play
 	border = GFX_event_normal_frame_diplomacy
@@ -3626,6 +3639,7 @@ character_event = {
 # WEREWOLF.62 - Child gets guardian response about outside play
 character_event = {
 	id = WEREWOLF.62
+	title = EVTNAME_WEREWOLF.62
 	desc = {
 		text = EVTDESCA_WEREWOLF.62
 		trigger = {
@@ -3701,6 +3715,7 @@ character_event = {
 # WEREWOLF.64 - Guardian sees strange behavior in ward
 character_event = {
 	id = WEREWOLF.64
+	title = EVTNAME_WEREWOLF.64
 	desc = {
 		text = EVTDESCA_WEREWOLF.64
 		trigger = {
@@ -3752,6 +3767,7 @@ character_event = {
 # WEREWOLF.65 - Child informed of weird behavior
 character_event = {
 	id = WEREWOLF.65
+	title = EVTNAME_WEREWOLF.65
 	desc = {
 		text = EVTDESCA_WEREWOLF.65
 		trigger = {
@@ -3783,6 +3799,7 @@ character_event = {
 # WEREWOLF.66 - Child finds a wolf as a pet
 character_event = {
 	id = WEREWOLF.66
+	title = EVTNAME_WEREWOLF.66
 	desc = EVTDESC_WEREWOLF.66
 	picture = GFX_evt_wolf
 	border = GFX_event_normal_frame_diplomacy
@@ -3836,6 +3853,7 @@ character_event = {
 # WEREWOLF.67 - Child brings a wolf home
 character_event = {
 	id = WEREWOLF.67
+	title = EVTNAME_WEREWOLF.67
 	desc = EVTDESC_WEREWOLF.67
 	picture = GFX_evt_hunting_scene
 	border = GFX_event_normal_frame_diplomacy
@@ -3876,6 +3894,7 @@ character_event = {
 # WEREWOLF.68 - Child keeps wolf
 character_event = {
 	id = WEREWOLF.68
+	title = EVTNAME_WEREWOLF.68
 	desc = EVTDESC_WEREWOLF.68
 	picture = GFX_evt_wolf
 	border = GFX_event_normal_frame_diplomacy
@@ -3901,6 +3920,7 @@ character_event = {
 # WEREWOLF.69 - Wolf dislikes everyone but child
 character_event = {
 	id = WEREWOLF.69
+	title = EVTNAME_WEREWOLF.69
 	desc = EVTDESC_WEREWOLF.69
 	picture = GFX_evt_hunting_scene
 	border = GFX_event_normal_frame_war
@@ -3963,6 +3983,7 @@ character_event = {
 # WEREWOLF.71 - Pet wolf becomes fearful and leaves as werewolf's power begins to awaken
 character_event = {
 	id = WEREWOLF.71
+	title = EVTNAME_WEREWOLF.71
 	desc = EVTDESC_WEREWOLF.71
 	picture = GFX_evt_child_play
 	border = GFX_event_normal_frame_diplomacy
@@ -3981,6 +4002,7 @@ character_event = {
 # WEREWOLF.72 - Pet wolf becomes domesticated
 character_event = {
 	id = WEREWOLF.72
+	title = EVTNAME_WEREWOLF.72
 	desc = EVTDESC_WEREWOLF.72
 	picture = GFX_evt_hunting_scene
 	border = GFX_event_normal_frame_diplomacy
@@ -4007,6 +4029,7 @@ character_event = {
 # WEREWOLF.73 - Guardian becomes concerted over child's behavior - suspects child is a werewolf. Child is FROMFROM
 character_event = {
 	id = WEREWOLF.73
+	title = EVTNAME_WEREWOLF.73
 	desc = EVTDESC_WEREWOLF.73
 	picture = GFX_evt_child_play
 	border = GFX_event_normal_frame_diplomacy
@@ -4164,6 +4187,7 @@ character_event = {
 # WEREWOLF.74 - Child is brought to priest. Child is FROMFROMFROM, guardian is FROM
 character_event = {
 	id = WEREWOLF.74
+	title = EVTNAME_WEREWOLF.74
 	desc = EVTDESC_WEREWOLF.74
 	picture = GFX_evt_child_reading
 	border = GFX_event_normal_frame_religion
@@ -4336,6 +4360,7 @@ character_event = {
 # WEREWOLF.75 - Child locked up in dungeon, informed
 character_event = {
 	id = WEREWOLF.75
+	title = EVTNAME_WEREWOLF.75
 	desc = EVTDESC_WEREWOLF.75
 	picture = GFX_evt_child_reading
 	border = GFX_event_normal_frame_diplomacy
@@ -4352,6 +4377,7 @@ character_event = {
 # WEREWOLF.76 - Priest prayed over you
 character_event = {
 	id = WEREWOLF.76
+	title = EVTNAME_WEREWOLF.76
 	desc = EVTDESC_WEREWOLF.76
 	picture = GFX_evt_bishop
 	border = GFX_event_normal_frame_religion
@@ -4366,6 +4392,7 @@ character_event = {
 # WEREWOLF.77 - Priest prayed over child
 character_event = {
 	id = WEREWOLF.77
+	title = EVTNAME_WEREWOLF.77
 	desc = EVTDESC_WEREWOLF.77
 	picture = GFX_evt_bishop
 	border = GFX_event_normal_frame_religion
@@ -4380,6 +4407,7 @@ character_event = {
 # WEREWOLF.78 - Priest performed a ritual over you
 character_event = {
 	id = WEREWOLF.78
+	title = EVTNAME_WEREWOLF.78
 	desc = EVTDESC_WEREWOLF.78
 	picture = GFX_evt_bishop
 	border = GFX_event_normal_frame_religion
@@ -4394,6 +4422,7 @@ character_event = {
 # WEREWOLF.79 - Priest performed ritual over child
 character_event = {
 	id = WEREWOLF.79
+	title = EVTNAME_WEREWOLF.79
 	desc = EVTDESC_WEREWOLF.79
 	picture = GFX_evt_bishop
 	border = GFX_event_normal_frame_religion
@@ -4408,6 +4437,7 @@ character_event = {
 # WEREWOLF.80 - Priest thinks guardian is overreacting
 character_event = {
 	id = WEREWOLF.80
+	title = EVTNAME_WEREWOLF.80
 	desc = EVTDESC_WEREWOLF.80
 	picture = GFX_evt_bishop
 	border = GFX_event_normal_frame_religion
@@ -4422,6 +4452,7 @@ character_event = {
 # WEREWOLF.81 - Priest thinks you are overreacting
 character_event = {
 	id = WEREWOLF.81
+	title = EVTNAME_WEREWOLF.81
 	desc = EVTDESC_WEREWOLF.81
 	picture = GFX_evt_bishop
 	border = GFX_event_normal_frame_religion
@@ -4436,6 +4467,7 @@ character_event = {
 # WEREWOLF.82 - Ask child to reveal themself
 character_event = {
 	id = WEREWOLF.82
+	title = EVTNAME_WEREWOLF.82
 	desc = EVTDESC_WEREWOLF.82
 	picture = GFX_evt_guardian
 	border = GFX_event_normal_frame_diplomacy
@@ -4459,6 +4491,7 @@ character_event = {
 # WEREWOLF.83 - Child asked to reveal self
 character_event = {
 	id = WEREWOLF.83
+	title = EVTNAME_WEREWOLF.83
 	desc = EVTDESC_WEREWOLF.83
 	picture = GFX_evt_son_asking_father
 	border = GFX_event_normal_frame_diplomacy
@@ -4530,6 +4563,7 @@ character_event = {
 # WEREWOLF.84 - Child is not a werewolf
 character_event = {
 	id = WEREWOLF.84
+	title = EVTNAME_WEREWOLF.84
 	desc = EVTDESC_WEREWOLF.84
 	picture = GFX_evt_son_asking_father
 	border = GFX_event_normal_frame_diplomacy
@@ -4548,6 +4582,7 @@ character_event = {
 # WEREWOLF.85 - Received response from child
 character_event = {
 	id = WEREWOLF.85
+	title = EVTNAME_WEREWOLF.85
 	desc = {
 		text = EVTDESCA_WEREWOLF.85
 		trigger = {
@@ -4583,6 +4618,7 @@ character_event = {
 # WEREWOLF.86 - First turn was in prison.  You are exposed.
 character_event = {
 	id = WEREWOLF.86
+	title = EVTNAME_WEREWOLF.86
 	desc = EVTDESC_WEREWOLF.86
 	picture = GFX_evt_werewolf_shadowed
 	border = GFX_event_normal_frame_intrigue
@@ -4604,6 +4640,7 @@ character_event = {
 # WEREWOLF.87 - Child's first transformation was in prison
 character_event = {
 	id = WEREWOLF.87
+	title = EVTNAME_WEREWOLF.87
 	desc = EVTDESC_WEREWOLF.87
 	picture = GFX_evt_werewolf_shadowed
 	border = GFX_event_normal_frame_intrigue
@@ -4618,6 +4655,7 @@ character_event = {
 # WEREWOLF.88 - Stressed werewolf loses control
 character_event = {
 	id = WEREWOLF.88
+	title = EVTNAME_WEREWOLF.88
 	desc = EVTDESC_WEREWOLF.88
 	picture = GFX_evt_bad_news
 	border = GFX_event_normal_frame_diplomacy
@@ -4646,6 +4684,7 @@ character_event = {
 # WEREWOLF.89 - Depressed werewolf loses control
 character_event = {
 	id = WEREWOLF.89
+	title = EVTNAME_WEREWOLF.89
 	desc = EVTDESC_WEREWOLF.89
 	picture = GFX_evt_bad_news
 	border = GFX_event_normal_frame_diplomacy
@@ -4667,6 +4706,7 @@ character_event = {
 # WEREWOLF.90 - Injured werewolf loses control
 character_event = {
 	id = WEREWOLF.90
+	title = EVTNAME_WEREWOLF.90
 	desc = EVTDESC_WEREWOLF.90
 	picture = GFX_evt_werewolf_moon
 	border = GFX_event_normal_frame_diplomacy
@@ -4732,6 +4772,7 @@ character_event = {
 # WEREWOLF.91 - Wroth or Berserker decreases control
 character_event = {
 	id = WEREWOLF.91
+	title = EVTNAME_WEREWOLF.91
 	desc = EVTDESC_WEREWOLF.91
 	picture = GFX_evt_werewolf_fight
 	border = GFX_event_normal_frame_war
@@ -4756,6 +4797,7 @@ character_event = {
 # WEREWOLF.92 - In combat, focus on commanding troops or shapeshift and fight directly
 character_event = {
 	id = WEREWOLF.92
+	title = EVTNAME_WEREWOLF.92
 	desc = EVTDESC_WEREWOLF.92
 	picture = GFX_evt_werewolf_fight
 	border = GFX_event_normal_frame_war
@@ -4839,6 +4881,7 @@ character_event = {
 # WEREWOLF.93 - Heckeled by peasant
 character_event = {
 	id = WEREWOLF.93
+	title = EVTNAME_WEREWOLF.93
 	desc = EVTDESC_WEREWOLF.93
 	picture = GFX_evt_noble_haughty_talking_to_peasants
 	border = GFX_event_normal_frame_diplomacy
@@ -4917,6 +4960,7 @@ character_event = {
 # WEREWOLF.94 - Had a stressful day
 character_event = {
 	id = WEREWOLF.94
+	title = EVTNAME_WEREWOLF.94
 	desc = EVTDESC_WEREWOLF.94
 	picture = GFX_evt_stressed_ruler
 	border = GFX_event_normal_frame_diplomacy
@@ -5100,6 +5144,7 @@ character_event = {
 # WEREWOLF.97 - Child interested in werewolf heritage
 character_event = {
 	id = WEREWOLF.97
+	title = EVTNAME_WEREWOLF.97
 	desc = {
 		trigger = {
 			father = { trait = known_werewolf }
@@ -5131,6 +5176,7 @@ character_event = {
 # WEREWOLF.98 - Educator can encourage or discourage werewolf culture
 character_event = {
 	id = WEREWOLF.98
+	title = EVTNAME_WEREWOLF.98
 	desc = EVTDESC_WEREWOLF.98
 	picture = GFX_evt_child_play
 	
@@ -5198,6 +5244,7 @@ character_event = {
 # WEREWOLF.99 - Werewolf Encouraged
 character_event = {
 	id = WEREWOLF.99
+	title = EVTNAME_WEREWOLF.99
 	desc = EVTDESC_WEREWOLF.99
 	picture = GFX_evt_child_play
 	
@@ -5212,6 +5259,7 @@ character_event = {
 # WEREWOLF.100 - Werewolf Discouraged
 character_event = {
 	id = WEREWOLF.100
+	title = EVTNAME_WEREWOLF.100
 	desc = EVTDESC_WEREWOLF.100
 	picture = GFX_evt_child_play
 	
@@ -5274,6 +5322,7 @@ character_event = {
 # WEREWOLF.103 - Found new noble werewolf clan
 character_event = {
 	id = WEREWOLF.103
+	title = EVTNAME_WEREWOLF.103
 	desc = EVTDESC_WEREWOLF.103
 	picture = GFX_evt_powerful_ruler
 	
