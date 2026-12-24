@@ -1,0 +1,2503 @@
+namespace = GARSH
+# Mythological Enhancement: Garshasp, o matador de dragoes que dormia no Damavand
+# 1-9 relogios | 10 Livro do Fogo | 101-119 jornada | 140-143 a montanha livre | 201-209 estrada | 301-319 herdeiros
+
+# Relogio anual de quem carrega a historia
+character_event = {
+	id = GARSH.1
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+		is_incapable = no
+	}
+
+	immediate = {
+		save_global_event_target_as = garsh_bearer
+		if = {
+			limit = { NOT = { has_character_flag = garsh_truth_set } }
+			set_character_flag = garsh_truth_set
+			set_variable = { which = garsh_truth value = 50 }
+		}
+		# A IA nao fica presa em cela, divida ou ferida
+		if = {
+			limit = { ai = yes }
+			if = {
+				limit = { prisoner = yes }
+				imprison = no
+			}
+			if = {
+				limit = { wealth < 0 }
+				wealth = 100
+			}
+			if = {
+				limit = { trait = wounded }
+				remove_trait = wounded
+			}
+			if = {
+				limit = { trait = maimed }
+				remove_trait = maimed
+			}
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 14 } } }
+			character_event = { id = GARSH.2 }
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				NOT = { check_variable = { which = global_garsh_chapter value >= 14 } }
+			}
+			if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 1 } } }
+				set_variable = { which = global_garsh_chapter value = 1 }
+				long_character_event = { id = GARSH.101 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 2 } } }
+				set_variable = { which = global_garsh_chapter value = 2 }
+				long_character_event = { id = GARSH.102 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 3 } } }
+				set_variable = { which = global_garsh_chapter value = 3 }
+				long_character_event = { id = GARSH.103 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 4 } } }
+				set_variable = { which = global_garsh_chapter value = 4 }
+				long_character_event = { id = GARSH.104 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 5 } } }
+				set_variable = { which = global_garsh_chapter value = 5 }
+				long_character_event = { id = GARSH.105 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 6 } } }
+				set_variable = { which = global_garsh_chapter value = 6 }
+				long_character_event = { id = GARSH.106 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 7 } } }
+				set_variable = { which = global_garsh_chapter value = 7 }
+				long_character_event = { id = GARSH.107 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 8 } } }
+				set_variable = { which = global_garsh_chapter value = 8 }
+				long_character_event = { id = GARSH.108 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 9 } } }
+				set_variable = { which = global_garsh_chapter value = 9 }
+				long_character_event = { id = GARSH.109 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 10 } } }
+				set_variable = { which = global_garsh_chapter value = 10 }
+				long_character_event = { id = GARSH.110 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 11 } } }
+				set_variable = { which = global_garsh_chapter value = 11 }
+				long_character_event = { id = GARSH.111 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 12 } } }
+				set_variable = { which = global_garsh_chapter value = 12 }
+				long_character_event = { id = GARSH.112 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 13 } } }
+				set_variable = { which = global_garsh_chapter value = 13 }
+				long_character_event = { id = GARSH.113 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = global_garsh_chapter value >= 14 } } }
+				set_variable = { which = global_garsh_chapter value = 14 }
+				long_character_event = { id = GARSH.114 days = 15 random = 60 }
+			}
+		}
+		# Um encontro de estrada a cada tantos anos
+		random = {
+			chance = 45
+			character_event = { id = GARSH.200 days = 120 random = 60 }
+		}
+		# A montanha livre: a IA escreve ao califa a partir do quarto capitulo
+		if = {
+			limit = {
+				ai = yes
+				is_adult = yes
+				is_landed = yes
+				independent = no
+				war = no
+				prisoner = no
+				check_variable = { which = global_garsh_chapter value >= 4 }
+				OR = {
+					NOT = { has_character_flag = garsh_letter }
+					had_character_flag = { flag = garsh_letter years >= 6 }
+				}
+			}
+			clr_character_flag = garsh_letter
+			set_character_flag = garsh_letter
+			long_character_event = { id = GARSH.140 days = 30 }
+		}
+	}
+}
+
+# Guarda o companheiro, ou traz outro se ele se perdeu
+character_event = {
+	id = GARSH.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	immediate = {
+		if = {
+			limit = { any_courtier = { has_character_flag = is_akhrurag } }
+			random_courtier = {
+				limit = { has_character_flag = is_akhrurag }
+				save_global_event_target_as = garsh_friend
+				set_character_flag = plot_immune
+			}
+		}
+		else = {
+			create_character = {
+				name = "Akhrurag"
+				age = 21
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 5 martial = 18 stewardship = 5 intrigue = 4 learning = 4 }
+				trait = brilliant_strategist
+				trait = brave
+				trait = strong_1
+				trait = wroth
+			}
+			new_character = {
+				set_character_flag = is_akhrurag
+				set_character_flag = plot_immune
+				save_global_event_target_as = garsh_friend
+			}
+		}
+	}
+}
+
+# Quem herda de quem carregava a historia espera tres dias
+character_event = {
+	id = GARSH.5
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_character_flag = garsh_bearer }
+		FROMFROM = { has_character_flag = garsh_bearer }
+		OR = {
+			dynasty = FROMFROM
+			is_child_of = FROMFROM
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = garsh_candidate } }
+			set_character_flag = garsh_candidate
+			set_global_flag = garsh_waiting
+			character_event = { id = GARSH.6 days = 3 }
+		}
+	}
+}
+
+# Entre irmaos, a historia fica com o jogador ou com o maior titulo
+character_event = {
+	id = GARSH.6
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+	}
+
+	immediate = {
+		clr_character_flag = garsh_candidate
+		clr_global_flag = garsh_waiting
+		if = {
+			limit = {
+				has_global_flag = garsh_started
+				NOT = { event_target:garsh_bearer = { is_alive = yes } }
+				OR = {
+					ai = no
+					NOT = {
+						any_sibling = {
+							has_character_flag = garsh_candidate
+							OR = {
+								ai = no
+								higher_tier_than = ROOT
+							}
+						}
+					}
+				}
+			}
+			set_character_flag = garsh_bearer
+			clr_character_flag = garsh_candidate
+			save_global_event_target_as = garsh_bearer
+			set_character_flag = garsh_truth_set
+			set_variable = { which = garsh_truth value = 50 }
+			garsh_truth_effect = yes
+			change_variable = { which = global_garsh_heirs value = 1 }
+			if = {
+				limit = { is_adult = yes }
+				long_character_event = { id = GARSH.301 days = 5 }
+			}
+			else = { long_character_event = { id = GARSH.302 days = 5 } }
+		}
+	}
+}
+
+# Se a linhagem perdeu tudo, outro governante da fe assume
+character_event = {
+	id = GARSH.7
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		religion = zoroastrian
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		has_global_flag = garsh_started
+		NOT = { has_global_flag = garsh_over }
+		NOT = { has_global_flag = garsh_waiting }
+		NOT = { has_character_flag = garsh_bearer }
+		NOT = {
+			event_target:garsh_bearer = {
+				is_alive = yes
+				is_landed = yes
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { event_target:garsh_bearer = { is_alive = yes } }
+			event_target:garsh_bearer = { clr_character_flag = garsh_bearer }
+		}
+		set_character_flag = garsh_bearer
+		clr_character_flag = garsh_candidate
+		save_global_event_target_as = garsh_bearer
+		set_character_flag = garsh_truth_set
+		set_variable = { which = garsh_truth value = 50 }
+		garsh_truth_effect = yes
+		long_character_event = { id = GARSH.303 days = 5 }
+	}
+}
+
+# Sorteia o que a estrada traz
+character_event = {
+	id = GARSH.200
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+		is_adult = yes
+		prisoner = no
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_1
+				}
+				set_character_flag = garsh_road_1
+				long_character_event = { id = GARSH.201 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_2
+				}
+				set_character_flag = garsh_road_2
+				long_character_event = { id = GARSH.202 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_3
+				}
+				set_character_flag = garsh_road_3
+				long_character_event = { id = GARSH.203 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_4
+				}
+				set_character_flag = garsh_road_4
+				long_character_event = { id = GARSH.204 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_5
+				}
+				set_character_flag = garsh_road_5
+				long_character_event = { id = GARSH.205 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_6
+				}
+				set_character_flag = garsh_road_6
+				long_character_event = { id = GARSH.206 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_7
+				}
+				set_character_flag = garsh_road_7
+				long_character_event = { id = GARSH.207 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = garsh_road_8
+				}
+				set_character_flag = garsh_road_8
+				long_character_event = { id = GARSH.208 }
+			}
+			10 = { }
+		}
+	}
+}
+
+# I. O gigante acorda
+long_character_event = {
+	id = GARSH.101
+	title = EVTNAME_GARSH_101
+	desc = EVTDESC_GARSH_101
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_101
+		hidden_effect = {
+			set_character_flag = garsh_way_fire
+		}
+		hidden_effect = {
+			set_global_flag = garsh_started
+			set_variable = { which = global_garsh_feathers value = 0 }
+			set_variable = { which = global_garsh_fires value = 0 }
+		}
+		custom_tooltip = { text = garsh_way_fire_tt }
+		add_character_modifier = { name = garsh_mantle_fire duration = -1 }
+		custom_tooltip = { text = garsh_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_101
+		hidden_effect = {
+			set_character_flag = garsh_way_crown
+		}
+		hidden_effect = {
+			set_global_flag = garsh_started
+			set_variable = { which = global_garsh_feathers value = 0 }
+			set_variable = { which = global_garsh_fires value = 0 }
+		}
+		custom_tooltip = { text = garsh_way_crown_tt }
+		add_character_modifier = { name = garsh_mantle_crown duration = -1 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_101
+		hidden_effect = {
+			set_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_global_flag = garsh_started
+			set_variable = { which = global_garsh_feathers value = 0 }
+			set_variable = { which = global_garsh_fires value = 0 }
+		}
+		custom_tooltip = { text = garsh_way_mace_tt }
+		add_character_modifier = { name = garsh_mantle_mace duration = -1 }
+		custom_tooltip = { text = garsh_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# II. O caldeirao
+long_character_event = {
+	id = GARSH.102
+	title = EVTNAME_GARSH_102
+	desc = EVTDESC_GARSH_102
+	picture = GFX_evt_zoroastrian_fire
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_102
+		custom_tooltip = { text = garsh_kettle_true_tt }
+		add_character_modifier = { name = garsh_forgiven duration = -1 }
+		custom_tooltip = { text = garsh_truth_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 15 }
+			garsh_truth_effect = yes
+		}
+		prestige = -100
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_102
+		prestige = 200
+		change_intrigue = 1
+		custom_tooltip = { text = garsh_kettle_lie_tt }
+		custom_tooltip = { text = garsh_truth_down_15_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -15 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_debt_fire
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_102
+		piety = 150
+		change_learning = 1
+		custom_tooltip = { text = garsh_kettle_work_tt }
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# III. Akhrurag
+long_character_event = {
+	id = GARSH.103
+	title = EVTNAME_GARSH_103
+	desc = EVTDESC_GARSH_103
+	picture = GFX_evt_duel_scene
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_103
+		custom_tooltip = { text = garsh_friend_tt }
+		hidden_effect = {
+			event_target:garsh_friend = { add_friend = ROOT }
+		}
+		add_character_modifier = { name = garsh_brothers duration = -1 }
+		prestige = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_103
+		custom_tooltip = { text = garsh_friend2_tt }
+		hidden_effect = {
+			event_target:garsh_friend = { add_friend = ROOT }
+		}
+		wealth = -50
+		change_stewardship = 1
+		change_diplomacy = 2
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_103
+		change_martial = 2
+		prestige = 50
+		custom_tooltip = { text = garsh_friend_no_tt }
+		hidden_effect = {
+			event_target:garsh_friend = { opinion = { name = opinion_angry who = ROOT years = 10 } }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+}
+
+# IV. The Fire of the Warriors
+long_character_event = {
+	id = GARSH.104
+	title = EVTNAME_GARSH_104
+	desc = EVTDESC_GARSH_104
+	picture = GFX_evt_sun_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_104
+		custom_tooltip = { text = garsh_fire_1_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_1
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_maragha = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_gushnasp duration = -1 }
+		piety = 100
+		change_intrigue = 1
+		custom_tooltip = { text = garsh_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_104
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		custom_tooltip = { text = garsh_fire_1_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_1
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_maragha = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_gushnasp duration = -1 }
+		change_stewardship = 1
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_104
+		custom_tooltip = { text = garsh_fire_1_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_1
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_maragha = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_gushnasp duration = -1 }
+		prestige = 250
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_fire_force_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_GARSH_104
+		wealth = 250
+		custom_tooltip = { text = garsh_fire_no_tt }
+		custom_tooltip = { text = garsh_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# V. A feiticeira
+long_character_event = {
+	id = GARSH.105
+	title = EVTNAME_GARSH_105
+	desc = EVTDESC_GARSH_105
+	picture = GFX_evt_dark_love
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_105
+		custom_tooltip = { text = garsh_witch_no_tt }
+		piety = 100
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = garsh_unmoved duration = -1 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.6
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_105
+		custom_tooltip = { text = garsh_witch_yes_tt }
+		add_character_modifier = { name = garsh_witch_gift duration = -1 }
+		custom_tooltip = { text = garsh_truth_down_12_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -12 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_debt_witch
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 1.8
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_105
+		custom_tooltip = { text = garsh_witch_lid_tt }
+		prestige = 200
+		add_character_modifier = { name = garsh_lid years = 20 }
+		hidden_effect = {
+			set_global_flag = garsh_witch_lid
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# VI. The Fire of the Priests
+long_character_event = {
+	id = GARSH.106
+	title = EVTNAME_GARSH_106
+	desc = EVTDESC_GARSH_106
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_106
+		custom_tooltip = { text = garsh_fire_2_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_2
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_istakhr = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_farnbag duration = -1 }
+		piety = 100
+		change_intrigue = 1
+		custom_tooltip = { text = garsh_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_106
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		custom_tooltip = { text = garsh_fire_2_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_2
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_istakhr = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_farnbag duration = -1 }
+		change_stewardship = 1
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_106
+		custom_tooltip = { text = garsh_fire_2_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_2
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_istakhr = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_farnbag duration = -1 }
+		prestige = 250
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_fire_force_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_GARSH_106
+		wealth = 250
+		custom_tooltip = { text = garsh_fire_no_tt }
+		custom_tooltip = { text = garsh_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# VII. Os sete gigantes
+long_character_event = {
+	id = GARSH.107
+	title = EVTNAME_GARSH_107
+	desc = EVTDESC_GARSH_107
+	picture = GFX_evt_bandits
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_107
+		prestige = 400
+		custom_tooltip = { text = garsh_giants_all_tt }
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_debt_giants
+		}
+		add_character_modifier = { name = garsh_seven duration = -1 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.6
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_107
+		prestige = 250
+		custom_tooltip = { text = garsh_giants_six_tt }
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_giant_boy
+		}
+		add_character_modifier = { name = garsh_barn_boy duration = -1 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_107
+		trigger = {
+			wealth >= 200
+		}
+		wealth = -200
+		custom_tooltip = { text = garsh_giants_hire_tt }
+		add_character_modifier = { name = garsh_toll duration = -1 }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+}
+
+# VIII. O Simurgh
+long_character_event = {
+	id = GARSH.108
+	title = EVTNAME_GARSH_108
+	desc = EVTDESC_GARSH_108
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_108
+		custom_tooltip = { text = garsh_feather_three_tt }
+		hidden_effect = {
+			set_variable = { which = global_garsh_feathers value = 3 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_108
+		custom_tooltip = { text = garsh_feather_one_tt }
+		hidden_effect = {
+			set_variable = { which = global_garsh_feathers value = 1 }
+			set_global_flag = garsh_simurgh_friend
+		}
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = garsh_simurgh duration = -1 }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 1.8
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_108
+		change_learning = 3
+		custom_tooltip = { text = garsh_feather_ask_tt }
+		hidden_effect = {
+			set_variable = { which = global_garsh_feathers value = 1 }
+		}
+		add_character_modifier = { name = garsh_end_known duration = -1 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# IX. The Fire of the Farmers
+long_character_event = {
+	id = GARSH.109
+	title = EVTNAME_GARSH_109
+	desc = EVTDESC_GARSH_109
+	picture = GFX_evt_autumn_harvest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_109
+		custom_tooltip = { text = garsh_fire_3_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_3
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_nishapur = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_burzen duration = -1 }
+		piety = 100
+		change_intrigue = 1
+		custom_tooltip = { text = garsh_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_109
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		custom_tooltip = { text = garsh_fire_3_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_3
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_nishapur = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_burzen duration = -1 }
+		change_stewardship = 1
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_109
+		custom_tooltip = { text = garsh_fire_3_tt }
+		hidden_effect = {
+			set_global_flag = garsh_fire_3
+			change_variable = { which = global_garsh_fires value = 1 }
+			c_nishapur = { location = { add_province_modifier = { name = garsh_holy_fire duration = -1 } } }
+		}
+		add_character_modifier = { name = garsh_burzen duration = -1 }
+		prestige = 250
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_fire_force_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_GARSH_109
+		wealth = 250
+		custom_tooltip = { text = garsh_fire_no_tt }
+		custom_tooltip = { text = garsh_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# X. O avental de Kaveh
+long_character_event = {
+	id = GARSH.110
+	title = EVTNAME_GARSH_110
+	desc = EVTDESC_GARSH_110
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_110
+		custom_tooltip = { text = garsh_kaveh_yes_tt }
+		hidden_effect = {
+			add_artifact = derafsh_kaviani
+			set_character_flag = garsh_kaveh_open
+		}
+		hidden_effect = {
+			set_global_flag = garsh_debt_kaveh
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_110
+		piety = 100
+		custom_tooltip = { text = garsh_kaveh_leave_tt }
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = garsh_smiths duration = -1 }
+		hidden_effect = {
+			set_global_flag = garsh_smiths_friend
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_110
+		custom_tooltip = { text = garsh_kaveh_take_tt }
+		hidden_effect = {
+			add_artifact = derafsh_kaviani
+			set_character_flag = garsh_kaveh_open
+		}
+		custom_tooltip = { text = garsh_truth_down_12_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -12 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_debt_kaveh
+		}
+		ai_chance = {
+			factor = 12
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_mace
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+}
+
+# XI. Gandarw
+long_character_event = {
+	id = GARSH.111
+	title = EVTNAME_GARSH_111
+	desc = EVTDESC_GARSH_111
+	picture = GFX_evt_ocean_blue
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_111
+		custom_tooltip = { text = garsh_gandarw_tt }
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				prestige = 500
+				change_martial = 1
+			}
+			30 = {
+				prestige = 300
+				add_trait = wounded
+			}
+		}
+		add_character_modifier = { name = garsh_gandarw duration = -1 }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.6
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_111
+		change_intrigue = 2
+		prestige = 200
+		add_trait = wounded
+		custom_tooltip = { text = garsh_gandarw_in_tt }
+		wealth = 250
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_111
+		trigger = {
+			wealth >= 200
+		}
+		wealth = -200
+		change_diplomacy = 2
+		custom_tooltip = { text = garsh_gandarw_trade_tt }
+		custom_tooltip = { text = garsh_truth_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -6 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+}
+
+# XII. O Div Branco
+long_character_event = {
+	id = GARSH.112
+	title = EVTNAME_GARSH_112
+	desc = EVTDESC_GARSH_112
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_112
+		prestige = 350
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_div_kill_tt }
+		custom_tooltip = { text = garsh_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = garsh_div_blood duration = -1 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_112
+		change_intrigue = 1
+		custom_tooltip = { text = garsh_div_build_tt }
+		custom_tooltip = { text = garsh_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = garsh_div_masons duration = -1 }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 1.8
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_112
+		piety = 200
+		change_learning = 2
+		custom_tooltip = { text = garsh_div_read_tt }
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 1.8
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+}
+
+# XIII. A maca
+long_character_event = {
+	id = GARSH.113
+	title = EVTNAME_GARSH_113
+	desc = EVTDESC_GARSH_113
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_113
+		custom_tooltip = { text = garsh_mace_oath_tt }
+		custom_tooltip = { text = garsh_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			add_artifact = garsh_mace
+			set_global_flag = garsh_mace_oath
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.6
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_113
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		custom_tooltip = { text = garsh_mace_gold_tt }
+		prestige = 500
+		hidden_effect = {
+			add_artifact = garsh_mace
+			set_global_flag = garsh_mace_gold
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_113
+		add_trait = wounded
+		custom_tooltip = { text = garsh_mace_blood_tt }
+		add_character_modifier = { name = garsh_mace_bond duration = -1 }
+		hidden_effect = {
+			add_artifact = garsh_mace
+			set_global_flag = garsh_mace_blood
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+}
+
+# XIV. O homem na montanha
+long_character_event = {
+	id = GARSH.114
+	title = EVTNAME_GARSH_114
+	desc = EVTDESC_GARSH_114
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_114
+		custom_tooltip = { text = garsh_ready_tt }
+		prestige = 500
+		custom_tooltip = { text = garsh_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_prepared
+		}
+		if = {
+			limit = { check_variable = { which = global_garsh_fires value >= 3 } }
+			add_character_modifier = { name = garsh_three_fires duration = -1 }
+		}
+		else = {
+			add_character_modifier = { name = garsh_ready duration = -1 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_114
+		custom_tooltip = { text = garsh_nail_tt }
+		change_martial = 1
+		hidden_effect = {
+			set_global_flag = garsh_prepared
+			set_global_flag = garsh_nail_back
+		}
+		add_character_modifier = { name = garsh_ready duration = -1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_114
+		change_intrigue = 3
+		custom_tooltip = { text = garsh_listen_tt }
+		custom_tooltip = { text = garsh_truth_down_15_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -15 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_global_flag = garsh_prepared
+			set_global_flag = garsh_listened
+		}
+		add_character_modifier = { name = garsh_ready duration = -1 }
+		ai_chance = {
+			factor = 12
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+}
+
+# A carta para o suserano
+long_character_event = {
+	id = GARSH.140
+	title = EVTNAME_GARSH_140
+	desc = EVTDESC_GARSH_140
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+		independent = no
+		war = no
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_140
+		custom_tooltip = { text = garsh_break_tt }
+		prestige = 200
+		hidden_effect = {
+			liege = { save_event_target_as = garsh_old_liege }
+			set_defacto_liege = THIS
+			event_target:garsh_old_liege = { long_character_event = { id = GARSH.141 days = 10 } }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_140
+		wealth = -50
+		custom_tooltip = { text = garsh_break_wait_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O suserano responde
+long_character_event = {
+	id = GARSH.141
+	title = EVTNAME_GARSH_141
+	desc = EVTDESC_GARSH_141
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		FROM = { is_landed = yes }
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_141
+		custom_tooltip = { text = garsh_caliph_war_tt }
+		hidden_effect = {
+			set_character_flag = garsh_caliph
+			war = {
+				target = FROM
+				casus_belli = garsh_return_to_the_fold
+			}
+			FROM = { long_character_event = { id = GARSH.142 days = 1 } }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.3
+				war = yes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_141
+		prestige = -200
+		custom_tooltip = { text = garsh_caliph_free_tt }
+		set_truce = { who = FROM years = 5 }
+		hidden_effect = {
+			FROM = { long_character_event = { id = GARSH.143 days = 1 } }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# O exercito vem
+long_character_event = {
+	id = GARSH.142
+	title = EVTNAME_GARSH_142
+	desc = EVTDESC_GARSH_142
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_142
+		custom_tooltip = { text = garsh_clans_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = garsh_muster }
+			spawn_unit = {
+				province = event_target:garsh_muster
+				home = event_target:garsh_muster
+				owner = THIS
+				match_character = FROM
+				match_mult = 0.5
+				match_min = 4000
+				match_max = 9000
+				attrition = 0.25
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = garsh_clans
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Livre sem guerra
+long_character_event = {
+	id = GARSH.143
+	title = EVTNAME_GARSH_143
+	desc = EVTDESC_GARSH_143
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_143
+		prestige = 300
+		custom_tooltip = { text = garsh_free_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# O dragao pequeno
+long_character_event = {
+	id = GARSH.201
+	title = EVTNAME_GARSH_201
+	desc = EVTDESC_GARSH_201
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_201
+		custom_tooltip = { text = garsh_hill_right_tt }
+		prestige = 200
+		random_list = {
+			70 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				change_martial = 1
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_201
+		piety = 50
+		change_learning = 1
+		custom_tooltip = { text = garsh_hill_move_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_201
+		prestige = 300
+		add_trait = wounded
+		custom_tooltip = { text = garsh_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+}
+
+# O juiz
+long_character_event = {
+	id = GARSH.202
+	title = EVTNAME_GARSH_202
+	desc = EVTDESC_GARSH_202
+	picture = GFX_evt_judged_by_ruler
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_202
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		change_stewardship = 1
+		prestige = 50
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_202
+		wealth = 100
+		change_intrigue = 1
+		custom_tooltip = { text = garsh_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_202
+		wealth = 200
+		custom_tooltip = { text = garsh_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# A crianca de cabelo branco
+long_character_event = {
+	id = GARSH.203
+	title = EVTNAME_GARSH_203
+	desc = EVTDESC_GARSH_203
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_203
+		custom_tooltip = { text = garsh_white_child_tt }
+		hidden_effect = {
+			change_variable = { which = global_garsh_feathers value = 1 }
+		}
+		wealth = -50
+		custom_tooltip = { text = garsh_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_203
+		piety = 100
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# O cantor errado
+long_character_event = {
+	id = GARSH.204
+	title = EVTNAME_GARSH_204
+	desc = EVTDESC_GARSH_204
+	picture = GFX_evt_jugglers
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_204
+		prestige = 100
+		change_diplomacy = 1
+		custom_tooltip = { text = garsh_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_204
+		wealth = -40
+		prestige = 300
+		custom_tooltip = { text = garsh_truth_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -6 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+}
+
+# Terremoto
+long_character_event = {
+	id = GARSH.205
+	title = EVTNAME_GARSH_205
+	desc = EVTDESC_GARSH_205
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_205
+		wealth = -100
+		custom_tooltip = { text = garsh_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		piety = 100
+		add_character_modifier = { name = garsh_dug years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_205
+		prestige = 100
+		change_martial = 1
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_205
+		custom_tooltip = { text = garsh_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# O cachorro da ponte
+long_character_event = {
+	id = GARSH.206
+	title = EVTNAME_GARSH_206
+	desc = EVTDESC_GARSH_206
+	picture = GFX_evt_horse_friend
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_206
+		piety = 75
+		add_character_modifier = { name = garsh_dog years = 15 }
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_206
+		prestige = 75
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Cobras no poco
+long_character_event = {
+	id = GARSH.207
+	title = EVTNAME_GARSH_207
+	desc = EVTDESC_GARSH_207
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_207
+		change_intrigue = 1
+		change_learning = 1
+		custom_tooltip = { text = garsh_snakes_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_207
+		prestige = 50
+		custom_tooltip = { text = garsh_grass_tt }
+		wealth = -30
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_207
+		piety = 50
+		custom_tooltip = { text = garsh_truth_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 4 }
+			garsh_truth_effect = yes
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# O comerciante de cerebros
+long_character_event = {
+	id = GARSH.208
+	title = EVTNAME_GARSH_208
+	desc = EVTDESC_GARSH_208
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_208
+		prestige = 75
+		change_martial = 1
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_208
+		change_intrigue = 2
+		wealth = -40
+		custom_tooltip = { text = garsh_truth_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 3 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_208
+		wealth = 150
+		custom_tooltip = { text = garsh_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+}
+
+# O herdeiro escolhe
+long_character_event = {
+	id = GARSH.301
+	title = EVTNAME_GARSH_301
+	desc = EVTDESC_GARSH_301
+	picture = GFX_evt_family
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_301
+		custom_tooltip = { text = garsh_heir_fire_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_fire
+		}
+		add_character_modifier = { name = garsh_mantle_fire duration = -1 }
+		custom_tooltip = { text = garsh_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_301
+		custom_tooltip = { text = garsh_heir_crown_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_crown
+		}
+		add_character_modifier = { name = garsh_mantle_crown duration = -1 }
+		ai_chance = {
+			factor = 34
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_301
+		custom_tooltip = { text = garsh_heir_mace_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_mace
+		}
+		add_character_modifier = { name = garsh_mantle_mace duration = -1 }
+		custom_tooltip = { text = garsh_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+}
+
+# O herdeiro crianca
+long_character_event = {
+	id = GARSH.302
+	title = EVTNAME_GARSH_302
+	desc = EVTDESC_GARSH_302
+	picture = GFX_evt_child_reading
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_302
+		custom_tooltip = { text = garsh_heir_fire_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_fire
+		}
+		add_character_modifier = { name = garsh_mantle_fire duration = -1 }
+		custom_tooltip = { text = garsh_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_302
+		custom_tooltip = { text = garsh_heir_crown_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_crown
+		}
+		add_character_modifier = { name = garsh_mantle_crown duration = -1 }
+		ai_chance = {
+			factor = 34
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_302
+		custom_tooltip = { text = garsh_heir_mace_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_mace
+		}
+		add_character_modifier = { name = garsh_mantle_mace duration = -1 }
+		custom_tooltip = { text = garsh_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+}
+
+# A historia muda de casa
+long_character_event = {
+	id = GARSH.303
+	title = EVTNAME_GARSH_303
+	desc = EVTDESC_GARSH_303
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_303
+		custom_tooltip = { text = garsh_heir_fire_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_fire
+		}
+		add_character_modifier = { name = garsh_mantle_fire duration = -1 }
+		custom_tooltip = { text = garsh_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_303
+		custom_tooltip = { text = garsh_heir_crown_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_crown
+		}
+		add_character_modifier = { name = garsh_mantle_crown duration = -1 }
+		ai_chance = {
+			factor = 34
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_303
+		custom_tooltip = { text = garsh_heir_mace_tt }
+		hidden_effect = {
+			clr_character_flag = garsh_way_fire
+			clr_character_flag = garsh_way_crown
+			clr_character_flag = garsh_way_mace
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_mace
+		}
+		add_character_modifier = { name = garsh_mantle_mace duration = -1 }
+		custom_tooltip = { text = garsh_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+}
+
+# Conselho do antepassado
+long_character_event = {
+	id = GARSH.304
+	title = EVTNAME_GARSH_304
+	desc = EVTDESC_GARSH_304
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_304
+		change_diplomacy = 1
+		change_stewardship = 1
+		custom_tooltip = { text = garsh_ask_rule_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_304
+		change_martial = 1
+		add_character_modifier = { name = garsh_advice years = 5 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_GARSH_304
+		piety = 150
+		custom_tooltip = { text = garsh_ask_sorry_tt }
+		custom_tooltip = { text = garsh_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_fire
+			}
+		}
+	}
+}
+
+# A maca sob o pano
+long_character_event = {
+	id = GARSH.305
+	title = EVTNAME_GARSH_305
+	desc = EVTDESC_GARSH_305
+	picture = GFX_evt_armory
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_GARSH_305
+		custom_tooltip = { text = garsh_lift_tt }
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					OR = {
+						trait = mythos_giant
+						trait = strong_1
+						trait = strong_2
+						martial >= 20
+					}
+				}
+				modifier = {
+					factor = 2
+					has_global_flag = garsh_mace_oath
+					check_variable = { which = garsh_truth value >= 60 }
+				}
+				prestige = 500
+				hidden_effect = {
+					set_character_flag = garsh_wielder
+				}
+				add_character_modifier = { name = garsh_wields duration = -1 }
+			}
+			50 = {
+				add_trait = wounded
+				prestige = -50
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_GARSH_305
+		custom_tooltip = { text = garsh_lift_no_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Livro do Fogo
+long_character_event = {
+	id = GARSH.10
+
+	title = EVTNAME_GARSH_10
+	desc = {
+		text = garsh_book_0
+		trigger = {
+			NOT = { check_variable = { which = global_garsh_chapter value >= 1 } }
+		}
+	}
+	desc = {
+		text = garsh_book_1
+		trigger = {
+			check_variable = { which = global_garsh_chapter value >= 1 }
+			NOT = { check_variable = { which = global_garsh_chapter value >= 8 } }
+		}
+	}
+	desc = {
+		text = garsh_book_2
+		trigger = {
+			check_variable = { which = global_garsh_chapter value >= 8 }
+			NOT = { has_global_flag = garsh_prepared }
+		}
+	}
+	desc = {
+		text = garsh_book_3
+		trigger = {
+			has_global_flag = garsh_prepared
+		}
+	}
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_GARSH_10
+	}
+}

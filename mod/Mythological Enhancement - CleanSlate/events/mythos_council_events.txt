@@ -183,13 +183,13 @@ character_event = {
 	}
 }
 
-# COUNCIL.3 - Gilgamesh: Enkidu marechal e a corte de Uruk
+# COUNCIL.3 - Garshasp: Akhrurag marechal e a corte do Tabaristao
 character_event = {
 	id = COUNCIL.3
 	hide_window = yes
 	is_triggered_only = yes # on_startup
 
-	has_character_flag = is_gilgamesh
+	has_character_flag = is_garshasp
 
 	trigger = {
 		is_save_game = no
@@ -198,7 +198,7 @@ character_event = {
 
 	immediate = {
 		create_character = {
-			name = "Ziusudra"
+			name = "Farrukh"
 			age = 60
 			female = no
 			dynasty = NONE
@@ -213,7 +213,7 @@ character_event = {
 		}
 		new_character = { give_job_title = job_chancellor opinion = { who = ROOT modifier = opinion_loyal_servant } }
 		create_character = {
-			name = "Enkidu"
+			name = "Akhrurag"
 			age = 20
 			female = no
 			dynasty = NONE
@@ -226,7 +226,7 @@ character_event = {
 			trait = strong_1
 			trait = wroth
 		}
-		new_character = { give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
+		new_character = { set_character_flag = is_akhrurag give_job_title = job_marshal opinion = { who = ROOT modifier = opinion_loyal_servant } }
 		create_character = {
 			name = "Ardashir"
 			age = 38
@@ -256,7 +256,7 @@ character_event = {
 		}
 		new_character = { give_job_title = job_spymaster opinion = { who = ROOT modifier = opinion_loyal_servant } }
 		create_character = {
-			name = "Urshanabi"
+			name = "Adurbad"
 			age = 50
 			female = no
 			dynasty = NONE

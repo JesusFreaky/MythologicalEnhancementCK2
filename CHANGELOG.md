@@ -2,8 +2,17 @@
 
 ## Em develop
 
-### Gilgamesh: parte suméria retirada
-- A jornada de Uruk, a Suméria, a religião mesopotâmica e o governo das satrapias saíram do develop. O personagem vai ganhar conteúdo novo, focado no zoroastrismo.
+### Zoroastrismo, parte 1: Garshasp
+
+- **Garshasp no lugar de Gilgamesh:** o gigante do Tabaristão agora é o matador de dragões persa que dormia na neve do Monte Damavand. A corte dele também ganhou nomes persas.
+- **Escolha no começo:** Guardião do Fogo, Rei dos Reis ou herói sem dono. Cada rumo muda os bônus e as escolhas da IA.
+- **Jornada de 14 capítulos, um por ano:** o caldeirão, os três grandes fogos, a feiticeira do poço, os sete gigantes, o Simurgh, o avental de Kaveh, o monstro do mar, o Div Branco, a maça com cabeça de touro e, no fim, Zahhak dentro da montanha.
+- **Verdade e Mentira:** uma medida de 0 a 100 que muda conforme as escolhas. Os dois lados dão poder.
+- **A montanha livre:** decisão para romper com Bagdá e guerra para tomar a Pérsia, um ducado por vez.
+- **A história passa para o herdeiro:** ele escolhe entre o Fogo, a Coroa e a Maça, pode pedir conselho ao Garshasp e tentar erguer a maça dele. Se a linhagem perder tudo, outro governante zoroastrista assume.
+- **O Livro do Fogo:** decisão que mostra onde a história está e o que vem depois.
+
+### Ícone da busca pelo Graal
 - A decisão da busca pelo Graal ganhou ícone.
 
 

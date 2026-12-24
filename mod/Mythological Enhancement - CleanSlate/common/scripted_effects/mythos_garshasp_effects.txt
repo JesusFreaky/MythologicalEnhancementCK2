@@ -1,0 +1,31 @@
+# Mythological Enhancement: Verdade e Mentira, de 0 a 100. Entre 40 e 59 nao ha faixa
+garsh_truth_effect = {
+	if = {
+		limit = { check_variable = { which = garsh_truth value >= 100 } }
+		set_variable = { which = garsh_truth value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = garsh_truth value >= 0 } } }
+		set_variable = { which = garsh_truth value = 0 }
+	}
+	remove_character_modifier = garsh_truth_1
+	remove_character_modifier = garsh_truth_2
+	remove_character_modifier = garsh_truth_3
+	remove_character_modifier = garsh_truth_4
+	if = {
+		limit = { check_variable = { which = garsh_truth value >= 80 } }
+		add_character_modifier = { name = garsh_truth_4 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = garsh_truth value >= 60 } }
+		add_character_modifier = { name = garsh_truth_3 duration = -1 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = garsh_truth value >= 20 } } }
+		add_character_modifier = { name = garsh_truth_1 duration = -1 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = garsh_truth value >= 40 } } }
+		add_character_modifier = { name = garsh_truth_2 duration = -1 }
+	}
+}
