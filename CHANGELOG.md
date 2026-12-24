@@ -1,5 +1,10 @@
 # Changelog
 
+## Em develop
+
+- Correção da principal suspeita do crash nos primeiros dias: as culturas Hel Draconic e Jade Draconic não tinham nenhuma dinastia própria, então o jogo não tinha de onde tirar casas para gerar nobres. Cada uma ganhou 30. Ainda sem teste no jogo.
+- Título de cavaleiro da Távola Redonda: removido um campo inválido que gerava erro no log.
+
 ## Britannia do Arthur e Ibéria dos dragões (23/12/2026, noite)
 
 - Corte de Jade (Lindwyr, Portugal): espiões juntam segredos, que pagam chantagem, reis fantoches e a decisão final Pull Every Thread. Embaixadas à China e ao Arthur. Ele pode descobrir Tiamat e expor, vender, usar ou esconder o segredo. Não testado no jogo.
