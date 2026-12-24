@@ -19,6 +19,7 @@
   - Facções de gavelkind e ultimogeniture: o líder que perde a revolta agora perde 200 de prestígio, como nas outras facções.
   - Force Vassalization: o direito ganho por hostilidade agora é gasto ao declarar a guerra.
 - **Conselho das Asas**: adiar a guerra com ouro agora também dá tempo ao Conselho. Ele chega com metade das tropas extras, mas com três grandes generais, e todos os membros lutam com exércitos treinados. No meio do caminho dá para pagar para um dos generais ir embora.
+- **Coalizão Saxã**: a mesma regra vale para quem adia a coalizão com ouro, com três generais ingleses, exércitos treinados e a chance de pagar para um deles sair.
 - **Compra de vassalos na Ibéria**: a decisão Buy a Wavering Dragon não transfere mais o vassalo. Se der certo, ele passa a odiar o próprio rei por 10 anos e o comprador ganha um claim no título, que precisa ser tomado em guerra. O dono recebe um aviso cerca de 40 dias antes do resultado e pode pagar mais, apelar para a lealdade ou arriscar. A IA tenta isso com menos frequência.
 - **Ambições**: a recompensa agora aparece na descrição das ambições novas e na dica de conclusão de todas as ambições com prêmio. Os prêmios não mudaram.
 
