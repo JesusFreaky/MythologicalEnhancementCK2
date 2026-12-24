@@ -328,7 +328,7 @@ character_event = {
 			set_variable = { which = local_damage which = ROOT }
 			subtract_variable = { which = local_damage which = draconic_raid_def }
 			if = {
-				limit = { check_variable = { which = local_damage value = 1 } }
+				limit = { check_variable = { which = local_damage value < 1 } }
 				set_variable = { which = local_damage value = 1 }
 			}
 			else = { 
@@ -424,7 +424,7 @@ character_event = {
 			set_variable = { which = local_damage which = ROOT }
 			subtract_variable = { which = local_damage which = draconic_raid_def }
 			if = {
-				limit = { check_variable = { which = local_damage value = 1 } }
+				limit = { check_variable = { which = local_damage value < 1 } }
 				set_variable = { which = local_damage value = 1 }
 			}
 			else = { # Non-trivial damage increases chance of being wounded

@@ -1810,7 +1810,7 @@ set_draconic_raid_morale = {
 	if = {
 		limit = { trait = misguided_warrior }
 		multiply_variable = { which = draconic_raid_morale value = 11 }
-		divide_variable = { which = draconic_raid_initiative value = 10 }
+		divide_variable = { which = draconic_raid_morale value = 10 }
 	}
 	else_if = {
 		limit = { trait = tough_soldier }
@@ -1916,10 +1916,10 @@ draconic_raid_get_damage = {
 	}
 	if = {
 		limit = { trait = master_of_flame }
-		multiply_variable = { which = physical_damage value = 11 }
-		divide_variable = { which = physical_damage value = 10 }
+		multiply_variable = { which = local_damage value = 11 }
+		divide_variable = { which = local_damage value = 10 }
 	}
-	divide_variable = { which = combat_damage value = 10 }
+	divide_variable = { which = local_damage value = 10 }
 	set_variable = { which = physical_damage which = local_damage }
 	if = {
 		limit = { is_strong_trigger = yes }
@@ -1964,12 +1964,12 @@ draconic_raid_get_damage = {
 	if = {
 		limit = { trait = cruel }
 		multiply_variable = { which = morale_damage value = 11 }
-		divide_variable = { which = physical_damage value = 10 }
+		divide_variable = { which = morale_damage value = 10 }
 	}
 	if = {
 		limit = { trait = impaler }
 		multiply_variable = { which = morale_damage value = 11 }
-		divide_variable = { which = physical_damage value = 10 }
+		divide_variable = { which = morale_damage value = 10 }
 	}
 }
 

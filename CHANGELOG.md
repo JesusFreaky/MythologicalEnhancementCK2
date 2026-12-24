@@ -2,6 +2,11 @@
 
 ## Em develop
 
+### Personagens fixos e duelo de dragões
+- Todos os personagens próprios do Mythos têm atributos e traços definidos no history, sem sorteio.
+- Corrigida a conta do duelo entre dragões rivais, em que o primeiro golpe decidia a luta.
+- Herdeiros de Sigurd: deuses não participam mais, a força pesa mais no resultado e o evento mostra o que o dragão perdeu.
+
 - **Tiamat é inevitável:** cinco cabeças acordam uma a uma, cada uma com evento, poder maior e preço mais alto. Alimentá-la acelera, acorrentá-la só atrasa, e na quinta a última porta se abre. Se o hospedeiro morre, ela procura outro dragão.
 - **Sacrifícios nivelados:** ouro, inimigo, cortesão e só na quarta cabeça alguém amado, sempre com escolha. Corrigido o "Feed the Voice", que podia matar a esposa presa por outro reino.
 - **Davakonus vilão:** Legião das Cinzas permanente em Córdoba, vassalos que o temem e reivindicações sobre as coroas da Ibéria conforme as cabeças acordam.
