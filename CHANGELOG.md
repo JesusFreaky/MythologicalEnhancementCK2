@@ -2,6 +2,9 @@
 
 ## Em develop
 
+- Textos que não cabiam na janela: os dossiês de lobisomens e vampiros agora têm 12 páginas cada, e as páginas maiores do guia de traços e mais 4 eventos usam a janela longa.
+- As 19 ambições do Mythos ganharam ícones próprios. Antes apareciam com um retrato grande e repetido.
+
 ## Crônicas, ícones e família Septim (23/12/2026, fim da noite)
 
 - Seis imagens de evento de dragão refeitas em pintura sombria, no lugar das antigas em 3D. Aparecem também nos eventos antigos de dragão.
