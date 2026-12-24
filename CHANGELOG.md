@@ -2,12 +2,20 @@
 
 ## Em develop
 
+### A queda do Vlad
+- Nova decisão **Swear to Kill Vlad** para reis lobos, governantes cristãos, o Papa e a família da Pomerânia. São cinco passos, cerca de um por ano: descobrir como ele morre, conseguir a arma, levantar o povo dele, achar uma porta e entrar.
+- Cada escolha certa prepara a caçada. Com 6 ou mais de preparação o Vlad morre com certeza; com menos, é uma aposta. Ele pode perceber e se defender.
+- Alucard pode abrir o caminho, Carmilla vende um portão, e dá para financiar rebeliões nas terras do Vlad.
+- O Papa e os reis podem pagar **duques do maior rei cristão** para marchar contra o Vlad sem envolver o rei. O Silver Bull ganhou essa opção também.
+- Alucard ficou muito mais forte em duelo.
+- Pomerânia: governantes com traços novos, uma família fixa de vampiros pacíficos (Estera, Edmund, Alina, Emeryk e Rozalia) e três eventos próprios.
+
 ### Sangue e Lua, etapa 3: Vlad e a Noite Sem Fim
 - Depois da fogueira, a **Noite Sem Fim** cresce todo ano, em quatro etapas: a biblioteca apagada, o sol atrasado, a Crown of Night e o reinado sem sol. Misericórdia atrasa, crueldade acelera, mas ela é inevitável enquanto o Vlad governar.
 - O mundo sente: jogadores da Europa e vizinhos do Vlad perdem colheitas, acendem fogueiras ou mandam prata aos Belmont.
-- **A corte conspira**: Mircalla e os outros vampiros escolhem entre lealdade, sussurros ou vender segredos. Se a confiança cai demais, vem o golpe no jantar. O Vlad pode lutar, se antecipar ou conversar.
-- O vampiro escondido da Pomerânia pode se ajoelhar, entregar a corte ou abrir uma corte própria no Báltico.
-- **Adrian**, o filho meio humano do Vlad: pode ser ouvido ou expulso. Expulso, foge para uma corte cristã, de preferência a de um jogador. O confronto final acontece no quarto de infância dele. Se o Vlad cai, o sol volta.
+- **A corte conspira**: Carmilla e os outros vampiros escolhem entre lealdade, sussurros ou vender segredos. Se a confiança cai demais, vem o golpe no jantar. O Vlad pode lutar, se antecipar ou conversar.
+- A família de vampiros da Pomerânia vive em paz com os humanos e tende a entregar os segredos do Vlad para os caçadores.
+- **Alucard**, o filho meio humano do Vlad: pode ser ouvido ou expulso. Expulso, foge para uma corte cristã, de preferência a de um jogador. O confronto final acontece no quarto de infância dele. Se o Vlad cai, o sol volta.
 - Quatro eventos soltos só do Vlad, e uma página nova na crônica Blood and Moon.
 
 ### Sangue e Lua, etapa 2: as alcateias e a corrente do Fenrir
@@ -28,7 +36,7 @@
 
 ### Mais vampiros e lycans no leste
 - Personagens fixos nas quatro datas, com atributos, traços e história próprios.
-- **Mircalla**, duquesa vampira independente de Galich, com o conde Orlok. **Dragomira** em Suceava e **Radu**, irmão do Vlad, em Craiova.
+- **Carmilla**, duquesa vampira independente de Galich, com o conde Orlok. **Dragomira** em Suceava e **Radu**, irmão do Vlad, em Craiova.
 - **Stoyan** em Vidin, na Bulgária, e **Ubyr** em Sarkel, na Khazária: vampiros escondidos entre os humanos.
 - **Volkh**, dos Neuri, governa os lycans de Turov, na Ucrânia.
 - Vilkas ganhou irmãos e um filho guerreiro, e os lycans de Vladimir ganharam um guerreiro em cada data.
@@ -267,7 +275,7 @@
 - A França controlada pela IA começa em trégua com os dragões da Ibéria, renovada durante a campanha.
 - Ferragut foi para a corte de Fez, e os vampiros Guaxa e Arnald para a corte de Toulouse.
 - Dragões da Ibéria na tela inicial: Davakonus, Tarasque, Cuélebre e Herensuge em 769, 867, 936 e 1066, e Apalala, Lindwyr e Rugarth em datas próprias. Todos esses, menos Davakonus, ficaram mais fortes.
-- **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Adrianople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
+- **Império Bizantino em 769**: toda a religião interna é Orthodox, com o patriarca de Constantinopla no lugar do iconoclasta. O imperador tem Thrace e Alucardople inteiras, e cada duque tem o seu ducado de jure. Epirus, Ohrid, Thessalia e os Addauid de Antioch começam como vassalos Orthodox. O imperador começa com Genius e Brilliant Strategist, e a imperatriz com Genius e Midas Touched.
 - Em 769 o império não tem mais a Itália, a Sardinia, Ragusa, Split e Veglia. A Sicília é um emirado sunita, a Sardinia uma república mercante católica, o sul da Itália é de Benevento, e Amalfi, Ragusa, Split e Veglia são independentes.
 - Peloponeso em 769: os 4 condados formam o ducado de Achaia, vassalo de Bizâncio, com população Hellenic. É a base para os helênicos.
 - Ragnarr governa Uppland em 769, aos 16 anos, no lugar do pai, Sigurdr: Prodigy, Powerful, Brilliant Strategist e Skilled Warrior, com claims em toda a Suécia e já no nível 2 da Warrior Lodge nórdica. É casado com Lagertha, de 16 anos, Powerful e Fortune Builder.

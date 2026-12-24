@@ -556,6 +556,25 @@ long_character_event = {
 	}
 	option = {
 		name = EVTOPTC_BLOODMOON_112
+		custom_tooltip = { text = bm_dukes_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					set_variable = { which = church_alarm value = 1 }
+				}
+			}
+		}
+		scaled_wealth = -0.5
+		piety = 100
+		hidden_effect = {
+			character_event = { id = BLOODMOON.396 days = 5 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = EVTOPTD_BLOODMOON_112
 		piety = -100
 		ai_chance = {
 			factor = 5

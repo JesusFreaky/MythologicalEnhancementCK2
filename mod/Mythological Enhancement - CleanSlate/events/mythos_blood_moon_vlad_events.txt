@@ -1,6 +1,6 @@
 namespace = BLOODMOON
 # Mythological Enhancement: Sangue e Lua, etapa 3. Vlad e a Noite Sem Fim
-# 300-306 a Noite Sem Fim, 310-311 o mundo, 320-329 a corte conspira, 340-349 Adrian, 360-363 vida, 370 cronica
+# 300-306 a Noite Sem Fim, 310-311 o mundo, 320-329 a corte conspira, 340-349 Alucard, 360-363 vida, 370 cronica
 # Na provincia de Targoviste: endless_night (0 a 100) e court_doubt (0 a 100)
 
 # Inevitavel: sobe todo ano. A misericordia so atrasa. Uma etapa por ano
@@ -777,6 +777,17 @@ character_event = {
 				}
 			}
 		}
+		hidden_effect = {
+			random = {
+				chance = 20
+				any_independent_ruler = {
+					limit = {
+						character = 268286
+					}
+					character_event = { id = BLOODMOON.324 days = 10 }
+				}
+			}
+		}
 		ai_chance = {
 			factor = 40
 		}
@@ -858,9 +869,68 @@ long_character_event = {
 	}
 	option = {
 		name = EVTOPTA_BLOODMOON_323
+		custom_tooltip = { text = bm_informant_tt }
+		set_character_flag = bm_conspirator
+		piety = 150
+		custom_tooltip = { text = bm_cd_up_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 15 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			set_global_flag = bm_informant
+			c_targoviste = {
+				location = {
+					change_variable = { which = belmont_rank value = 1 }
+					if = {
+						limit = {
+							check_variable = { which = belmont_rank value >= 3 }
+						}
+						set_variable = { which = belmont_rank value = 3 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+	option = {
+		name = EVTOPTB_BLOODMOON_323
+		set_character_flag = bm_conspirator
+		add_character_modifier = { name = bm_baltic_court duration = -1 }
+		prestige = 150
+		custom_tooltip = { text = bm_cd_up_tt }
+		hidden_effect = {
+			c_targoviste = {
+				location = {
+					change_variable = { which = court_doubt value = 15 }
+					if = {
+						limit = {
+							check_variable = { which = court_doubt value >= 100 }
+						}
+						set_variable = { which = court_doubt value = 100 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_323
 		custom_tooltip = { text = bm_amber_kneel_tt }
 		set_character_flag = bm_loyal
-		scaled_wealth = 0.5
 		custom_tooltip = { text = bm_cd_down_tt }
 		hidden_effect = {
 			c_targoviste = {
@@ -894,63 +964,7 @@ long_character_event = {
 			}
 		}
 		ai_chance = {
-			factor = 25
-		}
-	}
-	option = {
-		name = EVTOPTB_BLOODMOON_323
-		custom_tooltip = { text = bm_amber_sell_tt }
-		set_character_flag = bm_loyal
-		prestige = 100
-		custom_tooltip = { text = bm_cd_down_tt }
-		hidden_effect = {
-			c_targoviste = {
-				location = {
-					change_variable = { which = court_doubt value = -20 }
-					if = {
-						limit = {
-							NOT = {
-								check_variable = { which = court_doubt value >= 0 }
-							}
-						}
-						set_variable = { which = court_doubt value = 0 }
-					}
-				}
-			}
-		}
-		hidden_effect = {
-			any_independent_ruler = {
-				limit = {
-					character = 268286
-				}
-				character_event = { id = BLOODMOON.324 days = 10 }
-			}
-		}
-		ai_chance = {
-			factor = 30
-		}
-	}
-	option = {
-		name = EVTOPTC_BLOODMOON_323
-		set_character_flag = bm_conspirator
-		add_character_modifier = { name = bm_baltic_court duration = -1 }
-		prestige = 150
-		custom_tooltip = { text = bm_cd_up_tt }
-		hidden_effect = {
-			c_targoviste = {
-				location = {
-					change_variable = { which = court_doubt value = 15 }
-					if = {
-						limit = {
-							check_variable = { which = court_doubt value >= 100 }
-						}
-						set_variable = { which = court_doubt value = 100 }
-					}
-				}
-			}
-		}
-		ai_chance = {
-			factor = 45
+			factor = 5
 		}
 	}
 }
@@ -1289,7 +1303,7 @@ long_character_event = {
 	immediate = {
 		set_character_flag = bm_en_boy
 		create_character = {
-			name = "Adrian"
+			name = "Alucard"
 			age = 19
 			female = no
 			dynasty = ROOT
@@ -1298,13 +1312,14 @@ long_character_event = {
 			culture = vlach
 			attributes = {
 				diplomacy = 12
-				martial = 15
+				martial = 22
 				stewardship = 9
-				intrigue = 11
+				intrigue = 14
 				learning = 18
 			}
 			trait = genius_1
 			trait = strong_1
+			trait = brilliant_strategist
 			trait = immortal
 			trait = master_warrior
 			trait = brave
@@ -1315,7 +1330,7 @@ long_character_event = {
 		new_character = {
 			set_father = ROOT
 			set_character_flag = checked_race
-			set_character_flag = is_adrian
+			set_character_flag = is_alucard
 			set_character_flag = plot_immune
 			save_global_event_target_as = bm_adrian
 			add_character_modifier = { name = bm_half_blood duration = -1 }
@@ -1455,7 +1470,7 @@ long_character_event = {
 	}
 }
 
-# Adrian foge para uma corte crista, de preferencia a de um jogador
+# Alucard foge para uma corte crista, de preferencia a de um jogador
 character_event = {
 	id = BLOODMOON.342
 	hide_window = yes
@@ -1611,14 +1626,14 @@ long_character_event = {
 		custom_tooltip = { text = bm_last_fight_tt }
 		hidden_effect = {
 			random_list = {
-				50 = {
+				30 = {
 					modifier = {
 						factor = 2
-						combat_rating >= 180
+						combat_rating >= 260
 					}
 					character_event = { id = BLOODMOON.346 }
 				}
-				50 = {
+				70 = {
 					character_event = { id = BLOODMOON.348 }
 				}
 			}
@@ -1728,6 +1743,8 @@ character_event = {
 			}
 		}
 		clr_global_flag = bm_endless_night
+		clr_global_flag = bm_informant
+		clr_global_flag = bm_ai_hunter
 		bm_moon_big_effect = yes
 	}
 }
@@ -2097,13 +2114,20 @@ long_character_event = {
 	is_triggered_only = yes
 	option = {
 		name = EVTOPTA_BLOODMOON_370
-		character_event = { id = BLOODMOON.60 }
+		long_character_event = { id = BLOODMOON.400 }
 		ai_chance = {
 			factor = 1
 		}
 	}
 	option = {
 		name = EVTOPTB_BLOODMOON_370
+		character_event = { id = BLOODMOON.60 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = EVTOPTC_BLOODMOON_370
 		ai_chance = {
 			factor = 1
 		}

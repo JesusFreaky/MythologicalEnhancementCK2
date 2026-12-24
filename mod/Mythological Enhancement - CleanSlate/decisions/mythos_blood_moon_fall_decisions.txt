@@ -1,0 +1,37 @@
+# Sangue e Lua: jura matar o Vlad. So o jogador usa; a IA comeca pelo BLOODMOON.380
+decisions = {
+	bm_swear_hunt = {
+		only_playable = yes
+		ai = no
+		potential = {
+			ai = no
+			bm_hunter_trigger = yes
+			NOT = { has_character_flag = bm_hunt }
+			any_independent_ruler = {
+				character = 268286
+				trait = vampire
+			}
+		}
+		allow = {
+			prestige = 200
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			OR = {
+				NOT = { has_character_flag = bm_hunt_rest }
+				had_character_flag = { flag = bm_hunt_rest years >= 10 }
+			}
+		}
+		effect = {
+			prestige = -200
+			custom_tooltip = { text = bm_swear_tt }
+			hidden_effect = {
+				clr_character_flag = bm_hunt_rest
+				set_character_flag = bm_hunt
+				set_variable = { which = hunt_edge value = 0 }
+				character_event = { id = BLOODMOON.381 days = 30 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
