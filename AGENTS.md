@@ -14,6 +14,7 @@
 
 ## CK2
 - Tratar scripts como Clausewitz/CK2, não aplicar semântica de CK3 automaticamente.
+- Nunca inventar sintaxe nem trazer comandos do CK3 ou de outros jogos (regra do Arthur). Todo trigger, effect e bloco novo precisa já existir, no mesmo contexto, nos arquivos do CK2 ou do CleanSlate; na dúvida, não usar. Antes de publicar, conferir "Unknown trigger-type" e "Unknown effect" no error.log: em 23/12/2026 um trigger inexistente deixou vazia a meta de uma ambição e derrubou o jogo.
 - Verificar ROOT/FROM/PREV, escopos de personagem/título/província, event_target e variáveis.
 - Avaliar custo de any_character, any_playable_ruler, any_province e verificações em potential/allow e on_actions; evitar varreduras globais repetidas.
 - Conferir IDs, namespaces, triggers/effects, on_actions, condições de encerramento e flags temporárias.
