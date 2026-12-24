@@ -2,6 +2,12 @@
 
 ## Em develop
 
+### Correções do primeiro teste do Garshasp
+
+- **Gigantes com tipo fixo:** o Garshasp agora é sempre Frost Giant. O jogo sorteava o tipo dele e de outros 27 gigantes, que também ficaram fixos conforme a lenda de cada um.
+- **Tropas nas construções:** Medjay, carros de guerra, Imortais e Catafractários não chegavam pelas construções do Egito e da Pérsia. Agora chegam.
+- **Satrapia:** o governo volta a aumentar o limite de vassalos, e cada faixa de sátrapas melhora a opinião dos vassalos.
+
 ### Zoroastrismo, parte 4: as satrapias e o mundo
 
 - **Governo novo, Satrapia:** para todo rei zoroastrista independente com 8 condados na Pérsia, ou para quem escolheu o final Rei dos Reis. O rei nomeia sátrapas, cobra tributo, constrói a Estrada Real e cuida da **Ordem Real**, de 0 a 100. Ordem alta dá renda e obediência. Ordem baixa traz revolta. Os herdeiros mantêm o governo.
