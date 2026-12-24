@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Necrontyr, parte 2: a fé do Deus Morto
+
+- A religião dos mortos ganhou quatro patronos: **The One Who Kept a Hand** (saber e segredos), **The Smiling Star** (ouro e tramas), **The Embalmer King** (exércitos) e **The Gravekeeper** (Mana e resistência).
+- **Devoção:** ritos e visitas do patrono dão pontos. Com 3, a bênção dobra. Com 6, o patrono faz um milagre único e permanente. Trocar de patrono apaga a devoção.
+- **Ritos do Deus Morto:** quatro ritos a cada 5 anos. Um em cada quatro recebe resposta.
+- **A cadeira vazia:** a origem do Deus Morto e o que os oito lordes fizeram com ele. Quem tiver a coroa de Necrontyr recebe um final próprio.
+- 11 eventos da vida de um lich, de necromante e de mestre arcano, e 8 visitas dos patronos.
+- Nova tropa **Deathless Guard**, lenta, pesada e difícil de quebrar, com retinue própria. Nova retinue de mortos em massa, a **Host of the Numberless**.
+- Três construções para lichs, em castelos e tribos: **Barrow of the Deathless**, **Black Obelisk** e **Dead Men's Saltworks**.
+- Novo livro **The Faith of the Dead God** nas decisões, que explica os patronos e mostra a sua devoção.
+- Ainda não testado em jogo.
+
 ### Necrontyr, parte 1: a formação e os quatro caminhos
 
 - Os oito lordes lich agora seguem um caminho. **Nakhtar** (Ghana) une pelos juramentos, **Sethrak** (Tagant) pela guerra, **Nefarath** (Timbuktu) roubando filactérios e **Mandrukh** (Manding) com ouro. Takoi, Bhalakir, Yathmosa e Ghurmekh escolhem um dos quatro.

@@ -1,0 +1,116 @@
+# Mythological Enhancement: a fe do Deus Morto
+necrol_gain_devotion_effect = {
+	custom_tooltip = { text = necrol_devotion_tt }
+	hidden_effect = { change_variable = { which = necrol_devotion value = 1 } }
+}
+
+necrol_deepen_effect = {
+	if = {
+		limit = { has_character_flag = necrol_patron_hand }
+		remove_character_modifier = necrol_hand_1
+		add_character_modifier = { name = necrol_hand_2 duration = -1 }
+	}
+	else_if = {
+		limit = { has_character_flag = necrol_patron_star }
+		remove_character_modifier = necrol_star_1
+		add_character_modifier = { name = necrol_star_2 duration = -1 }
+	}
+	else_if = {
+		limit = { has_character_flag = necrol_patron_king }
+		remove_character_modifier = necrol_king_1
+		add_character_modifier = { name = necrol_king_2 duration = -1 }
+	}
+	else_if = {
+		limit = { has_character_flag = necrol_patron_grave }
+		remove_character_modifier = necrol_grave_1
+		add_character_modifier = { name = necrol_grave_2 duration = -1 }
+	}
+}
+
+necrol_take_hand_effect = {
+	hidden_effect = {
+		remove_character_modifier = necrol_hand_1
+		remove_character_modifier = necrol_hand_2
+		remove_character_modifier = necrol_star_1
+		remove_character_modifier = necrol_star_2
+		remove_character_modifier = necrol_king_1
+		remove_character_modifier = necrol_king_2
+		remove_character_modifier = necrol_grave_1
+		remove_character_modifier = necrol_grave_2
+		clr_character_flag = necrol_patron_hand
+		clr_character_flag = necrol_patron_star
+		clr_character_flag = necrol_patron_king
+		clr_character_flag = necrol_patron_grave
+		clr_character_flag = necrol_deep
+		set_variable = { which = necrol_devotion value = 0 }
+		set_character_flag = necrol_patron_hand
+	}
+	custom_tooltip = { text = necrol_patron_hand_tt }
+	add_character_modifier = { name = necrol_hand_1 duration = -1 }
+}
+
+necrol_take_star_effect = {
+	hidden_effect = {
+		remove_character_modifier = necrol_hand_1
+		remove_character_modifier = necrol_hand_2
+		remove_character_modifier = necrol_star_1
+		remove_character_modifier = necrol_star_2
+		remove_character_modifier = necrol_king_1
+		remove_character_modifier = necrol_king_2
+		remove_character_modifier = necrol_grave_1
+		remove_character_modifier = necrol_grave_2
+		clr_character_flag = necrol_patron_hand
+		clr_character_flag = necrol_patron_star
+		clr_character_flag = necrol_patron_king
+		clr_character_flag = necrol_patron_grave
+		clr_character_flag = necrol_deep
+		set_variable = { which = necrol_devotion value = 0 }
+		set_character_flag = necrol_patron_star
+	}
+	custom_tooltip = { text = necrol_patron_star_tt }
+	add_character_modifier = { name = necrol_star_1 duration = -1 }
+}
+
+necrol_take_king_effect = {
+	hidden_effect = {
+		remove_character_modifier = necrol_hand_1
+		remove_character_modifier = necrol_hand_2
+		remove_character_modifier = necrol_star_1
+		remove_character_modifier = necrol_star_2
+		remove_character_modifier = necrol_king_1
+		remove_character_modifier = necrol_king_2
+		remove_character_modifier = necrol_grave_1
+		remove_character_modifier = necrol_grave_2
+		clr_character_flag = necrol_patron_hand
+		clr_character_flag = necrol_patron_star
+		clr_character_flag = necrol_patron_king
+		clr_character_flag = necrol_patron_grave
+		clr_character_flag = necrol_deep
+		set_variable = { which = necrol_devotion value = 0 }
+		set_character_flag = necrol_patron_king
+	}
+	custom_tooltip = { text = necrol_patron_king_tt }
+	add_character_modifier = { name = necrol_king_1 duration = -1 }
+}
+
+necrol_take_grave_effect = {
+	hidden_effect = {
+		remove_character_modifier = necrol_hand_1
+		remove_character_modifier = necrol_hand_2
+		remove_character_modifier = necrol_star_1
+		remove_character_modifier = necrol_star_2
+		remove_character_modifier = necrol_king_1
+		remove_character_modifier = necrol_king_2
+		remove_character_modifier = necrol_grave_1
+		remove_character_modifier = necrol_grave_2
+		clr_character_flag = necrol_patron_hand
+		clr_character_flag = necrol_patron_star
+		clr_character_flag = necrol_patron_king
+		clr_character_flag = necrol_patron_grave
+		clr_character_flag = necrol_deep
+		set_variable = { which = necrol_devotion value = 0 }
+		set_character_flag = necrol_patron_grave
+	}
+	custom_tooltip = { text = necrol_patron_grave_tt }
+	add_character_modifier = { name = necrol_grave_1 duration = -1 }
+}
