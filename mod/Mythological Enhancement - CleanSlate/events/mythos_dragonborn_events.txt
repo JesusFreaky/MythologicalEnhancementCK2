@@ -2500,8 +2500,10 @@ character_event = {
 					event_target:dborn_foe = { has_character_modifier = wyrm_devourer }
 				}
 				event_target:dborn_foe = { character_event = { id = DBORN.69 days = 1 } }
+				# A primeira derrota nunca mata: o heroi volta mais forte
 				if = {
 					limit = {
+						has_character_flag = dborn_fell_once
 						any_child = {
 							is_alive = yes
 							prisoner = no
@@ -2601,7 +2603,20 @@ long_character_event = {
 			change_variable = { which = dborn_slain value = 5 }
 			character_event = { id = DBORN.49 days = 5 }
 		}
+		# Consumir Tiamat faz dele um semideus, com a voz dela dentro
+		if = {
+			limit = {
+				NOT = { trait = demi_god }
+				NOT = { trait = god }
+			}
+			if = {
+				limit = { trait = blood_of_the_gods }
+				remove_trait = blood_of_the_gods
+			}
+			add_trait = demi_god
+		}
 		add_character_modifier = { name = dborn_vessel duration = -1 }
+		custom_tooltip = { text = septim_demigod_tt }
 		ai_chance = {
 			factor = 25
 		}
@@ -2650,6 +2665,7 @@ character_event = {
 	option = {
 		name = EVTOPTA_DBORN_68
 		add_trait = maimed
+		hidden_effect = { set_character_flag = dborn_fell_once }
 		prestige = -500
 		custom_tooltip = { text = dborn_souls_lost_tt }
 		hidden_effect = { set_variable = { which = dborn_souls value = 0 } }

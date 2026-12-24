@@ -1,0 +1,1468 @@
+namespace = SEPTIM
+# Mythological Enhancement: a jornada de Tiber Septim
+# 1 relogio anual | 9-22 guerra por uma coroa | 30-31 o confronto com Tiamat | 40-42 volta do exilio | 50 o Dominio | 60-62 as tres provacoes de Tiamat | 101-109 os nove capitulos
+
+# Relogio anual do heroi: um capitulo por ano, e depois o confronto
+character_event = {
+	id = SEPTIM.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		is_adult = yes
+		is_incapable = no
+	}
+
+	immediate = {
+		save_global_event_target_as = septim_hero
+		set_character_flag = plot_immune
+		# A IA nao fica presa em cela, suserano, divida ou ferida
+		if = {
+			limit = { ai = yes }
+			if = {
+				limit = { prisoner = yes }
+				imprison = no
+			}
+			if = {
+				limit = {
+					is_landed = yes
+					independent = no
+				}
+				set_defacto_liege = THIS
+			}
+			if = {
+				limit = { wealth < 0 }
+				wealth = 150
+			}
+			if = {
+				limit = { trait = wounded }
+				remove_trait = wounded
+			}
+			if = {
+				limit = { trait = maimed }
+				remove_trait = maimed
+			}
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = septim_chapter value >= 1 } } }
+			set_variable = { which = septim_chapter value = 0 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = septim_chapter value >= 9 } } }
+			if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 1 } } }
+				set_variable = { which = septim_chapter value = 1 }
+				long_character_event = { id = SEPTIM.101 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 2 } } }
+				set_variable = { which = septim_chapter value = 2 }
+				character_event = { id = SEPTIM.102 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 3 } } }
+				set_variable = { which = septim_chapter value = 3 }
+				long_character_event = { id = SEPTIM.103 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 4 } } }
+				set_variable = { which = septim_chapter value = 4 }
+				character_event = { id = SEPTIM.104 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 5 } } }
+				set_variable = { which = septim_chapter value = 5 }
+				long_character_event = { id = SEPTIM.105 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 6 } } }
+				set_variable = { which = septim_chapter value = 6 }
+				long_character_event = { id = SEPTIM.106 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 7 } } }
+				set_variable = { which = septim_chapter value = 7 }
+				character_event = { id = SEPTIM.107 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 8 } } }
+				set_variable = { which = septim_chapter value = 8 }
+				character_event = { id = SEPTIM.108 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { which = septim_chapter value >= 9 } } }
+				set_variable = { which = septim_chapter value = 9 }
+				long_character_event = { id = SEPTIM.109 days = 15 random = 60 }
+			}
+		}
+		# Quem consumiu Tiamat passa por tres provacoes, uma a cada 3 anos
+		if = {
+			limit = {
+				has_character_modifier = dborn_vessel
+				OR = {
+					NOT = { has_character_flag = septim_voice }
+					had_character_flag = { flag = septim_voice years >= 3 }
+				}
+			}
+			clr_character_flag = septim_voice
+			set_character_flag = septim_voice
+			if = {
+				limit = { NOT = { has_character_flag = septim_trial_1 } }
+				character_event = { id = SEPTIM.60 days = 30 random = 60 }
+			}
+			if = {
+				limit = {
+					has_character_flag = septim_trial_1
+					NOT = { has_character_flag = septim_trial_2 }
+				}
+				character_event = { id = SEPTIM.61 days = 30 random = 60 }
+			}
+			if = {
+				limit = { has_character_flag = septim_trial_2 }
+				long_character_event = { id = SEPTIM.62 days = 30 random = 60 }
+			}
+		}
+		# Os filhos que nascem depois da paz tambem recebem a bencao
+		if = {
+			limit = { has_character_modifier = septim_peace }
+			any_child = {
+				limit = { NOT = { has_character_modifier = septim_blessed } }
+				add_character_modifier = { name = septim_blessed duration = -1 }
+			}
+		}
+		if = {
+			limit = {
+				is_landed = yes
+				independent = yes
+				prisoner = no
+			}
+			# O duelo so vem depois da guerra do Conselho, ou 4 anos depois da quinta cabeca se o Conselho nao se formar
+			if = {
+				limit = {
+					has_character_flag = septim_ready
+					NOT = { has_global_flag = tiamat_sleeps }
+					OR = {
+						had_global_flag = { flag = council_of_wings years >= 1 }
+						had_global_flag = { flag = tiamat_head_5 years >= 4 }
+					}
+					OR = {
+						NOT = { has_character_flag = septim_marched }
+						had_character_flag = { flag = septim_marched years >= 5 }
+					}
+					any_independent_ruler = {
+						OR = {
+							has_character_flag = tiamat_avatar
+							has_character_modifier = wyrm_devourer
+							AND = {
+								has_character_flag = tiamat_host
+								has_global_flag = tiamat_head_5
+							}
+						}
+						is_landed = yes
+						NOT = { character = ROOT }
+						is_adult = yes
+						prisoner = no
+						is_incapable = no
+						NOT = { has_character_flag = council_wings_pending }
+					}
+				}
+				long_character_event = { id = SEPTIM.30 days = 20 }
+			}
+			else_if = {
+				limit = {
+					has_character_flag = dborn_victor
+					higher_tier_than = DUKE
+					NOT = { has_landed_title = e_septim }
+					NOT = { has_character_flag = septim_dominion_asked }
+					any_realm_province = {
+						count = 10
+						region = world_europe_west_iberia
+					}
+				}
+				set_character_flag = septim_dominion_asked
+				long_character_event = { id = SEPTIM.50 days = 30 }
+			}
+			# Antes de Tiamat cair ele luta por uma coroa so. Depois, pelas outras, e nunca durante a guerra do Conselho
+			else_if = {
+				limit = {
+					war = no
+					check_variable = { which = septim_chapter value >= 5 }
+					OR = {
+						lower_tier_than = KING
+						has_global_flag = tiamat_sleeps
+					}
+					OR = {
+						NOT = { has_character_flag = septim_struck }
+						had_character_flag = { flag = septim_struck years >= 4 }
+					}
+					NOT = { any_independent_ruler = { has_character_flag = council_wings_pending } }
+					any_independent_ruler = {
+						is_iberian_power_trigger = yes
+						is_merchant_republic = no
+						trait = dragon
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+						NOT = { is_allied_with = ROOT }
+						NOT = { has_character_flag = tiamat_host }
+						NOT = { has_character_flag = tiamat_avatar }
+						NOT = { has_character_modifier = wyrm_devourer }
+						OR = {
+							higher_tier_than = DUKE
+							ROOT = { higher_tier_than = DUKE }
+						}
+						NOT = { has_character_flag = council_wings_leader }
+					}
+				}
+				character_event = { id = SEPTIM.9 days = 20 }
+			}
+		}
+	}
+}
+
+# Escolhe o alvo: primeiro a coroa de Aragao, que fica a volta de Montserrat
+character_event = {
+	id = SEPTIM.9
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		war = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_landed_title = k_aragon
+					is_iberian_power_trigger = yes
+					is_merchant_republic = no
+					trait = dragon
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					NOT = { has_character_flag = tiamat_avatar }
+					NOT = { has_character_modifier = wyrm_devourer }
+					OR = {
+						higher_tier_than = DUKE
+						ROOT = { higher_tier_than = DUKE }
+					}
+					NOT = { has_character_flag = council_wings_leader }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_landed_title = k_aragon
+					is_iberian_power_trigger = yes
+					is_merchant_republic = no
+					trait = dragon
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					NOT = { has_character_flag = tiamat_avatar }
+					NOT = { has_character_modifier = wyrm_devourer }
+					OR = {
+						higher_tier_than = DUKE
+						ROOT = { higher_tier_than = DUKE }
+					}
+					NOT = { has_character_flag = council_wings_leader }
+				}
+				save_event_target_as = septim_target
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_iberian_power_trigger = yes
+					is_merchant_republic = no
+					trait = dragon
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					NOT = { has_character_flag = tiamat_avatar }
+					NOT = { has_character_modifier = wyrm_devourer }
+					OR = {
+						higher_tier_than = DUKE
+						ROOT = { higher_tier_than = DUKE }
+					}
+					NOT = { has_character_flag = council_wings_leader }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_iberian_power_trigger = yes
+					is_merchant_republic = no
+					trait = dragon
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { has_character_flag = tiamat_host }
+					NOT = { has_character_flag = tiamat_avatar }
+					NOT = { has_character_modifier = wyrm_devourer }
+					OR = {
+						higher_tier_than = DUKE
+						ROOT = { higher_tier_than = DUKE }
+					}
+					NOT = { has_character_flag = council_wings_leader }
+				}
+				save_event_target_as = septim_target
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = septim_struck } }
+			long_character_event = { id = SEPTIM.10 days = 1 }
+		}
+		else = { character_event = { id = SEPTIM.11 days = 1 } }
+	}
+}
+
+# O primeiro passo
+long_character_event = {
+	id = SEPTIM.10
+	title = EVTNAME_SEPTIM_10
+	desc = EVTDESC_SEPTIM_10
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		event_target:septim_target = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_10
+		custom_tooltip = { text = septim_march_tt }
+		hidden_effect = {
+			clr_character_flag = septim_struck
+			set_character_flag = septim_struck
+			event_target:septim_target = { character_event = { id = SEPTIM.12 days = 10 } }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_10
+		custom_tooltip = { text = septim_wait_tt }
+		hidden_effect = {
+			clr_character_flag = septim_struck
+			set_character_flag = septim_struck
+		}
+		scaled_wealth = 0.5
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Os passos seguintes
+character_event = {
+	id = SEPTIM.11
+	title = EVTNAME_SEPTIM_11
+	desc = EVTDESC_SEPTIM_11
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		event_target:septim_target = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_11
+		custom_tooltip = { text = septim_march_tt }
+		hidden_effect = {
+			clr_character_flag = septim_struck
+			set_character_flag = septim_struck
+			event_target:septim_target = { character_event = { id = SEPTIM.12 days = 10 } }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_11
+		custom_tooltip = { text = septim_wait_tt }
+		hidden_effect = {
+			clr_character_flag = septim_struck
+			set_character_flag = septim_struck
+		}
+		scaled_wealth = 0.5
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# O alvo decide. ROOT = rei dragao, FROM = heroi
+character_event = {
+	id = SEPTIM.12
+	title = EVTNAME_SEPTIM_12
+	desc = EVTDESC_SEPTIM_12
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { has_character_flag = last_dragonborn }
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_12
+		custom_tooltip = { text = septim_fight_tt }
+		hidden_effect = { FROM = { character_event = { id = SEPTIM.13 days = 20 } } }
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_12
+		trigger = { lower_real_tier_than = FROM }
+		set_defacto_liege = FROM
+		prestige = -300
+		hidden_effect = { FROM = { character_event = { id = SEPTIM.14 days = 5 } } }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 6
+				FROM = { realm_size >= 20 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = proud
+			}
+		}
+	}
+}
+
+# A guerra comeca. ROOT = heroi
+character_event = {
+	id = SEPTIM.13
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		independent = yes
+		prisoner = no
+		event_target:septim_target = {
+			is_alive = yes
+			independent = yes
+			is_landed = yes
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	immediate = {
+		capital_scope = { save_event_target_as = septim_muster }
+		spawn_unit = {
+			province = event_target:septim_muster
+			home = event_target:septim_muster
+			owner = THIS
+			troops = {
+				heavy_infantry = { 1500 1500 }
+				knights = { 300 300 }
+				archers = { 700 700 }
+			}
+			attrition = 0.25
+			maintenance = no
+			disband_on_peace = yes
+			cannot_inherit = yes
+			earmark = septim_host
+		}
+		spawn_unit = {
+			province = event_target:septim_muster
+			home = event_target:septim_muster
+			owner = THIS
+			match_character = event_target:septim_target
+			match_mult = 0.2
+			match_min = 500
+			match_max = 2000
+			attrition = 0.25
+			maintenance = no
+			disband_on_peace = yes
+			cannot_inherit = yes
+			earmark = septim_host
+		}
+		unsafe_war = {
+			target = event_target:septim_target
+			casus_belli = septim_rise
+		}
+	}
+}
+
+# Ajoelhou sem lutar
+character_event = {
+	id = SEPTIM.14
+	title = EVTNAME_SEPTIM_14
+	desc = EVTDESC_SEPTIM_14
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_14
+		prestige = 300
+		add_character_modifier = { name = septim_feared years = 5 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Vitoria sobre um rei dragao
+character_event = {
+	id = SEPTIM.20
+	title = EVTNAME_SEPTIM_20
+	desc = EVTDESC_SEPTIM_20
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	immediate = {
+		event_target:septim_target = {
+			if = {
+				limit = {
+					is_alive = yes
+					independent = yes
+					lower_real_tier_than = ROOT
+				}
+				set_defacto_liege = ROOT
+			}
+		}
+		if = {
+			limit = { trait = dragonborn }
+			change_variable = { which = dborn_souls value = 1 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_20
+		prestige = 500
+		add_character_modifier = { name = septim_feared years = 5 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_20
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { name = opinion_grateful who = ROOT years = 10 }
+		}
+		scaled_wealth = 0.5
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Derrota numa guerra de ascensao
+character_event = {
+	id = SEPTIM.22
+	title = EVTNAME_SEPTIM_22
+	desc = EVTDESC_SEPTIM_22
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_22
+		add_character_modifier = { name = dborn_return years = 5 }
+		custom_tooltip = { text = septim_again_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# O confronto: um duelo, sem guerra propria
+long_character_event = {
+	id = SEPTIM.30
+	title = EVTNAME_SEPTIM_30
+	desc = EVTDESC_SEPTIM_30
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		NOT = { has_global_flag = tiamat_sleeps }
+		any_independent_ruler = {
+			OR = {
+				has_character_flag = tiamat_avatar
+				has_character_modifier = wyrm_devourer
+				AND = {
+					has_character_flag = tiamat_host
+					has_global_flag = tiamat_head_5
+				}
+			}
+			is_landed = yes
+			NOT = { character = ROOT }
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			NOT = { has_character_flag = council_wings_pending }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = septim_marched
+		set_character_flag = septim_marched
+		random_independent_ruler = {
+			limit = {
+				OR = {
+					has_character_flag = tiamat_avatar
+					has_character_modifier = wyrm_devourer
+					AND = {
+						has_character_flag = tiamat_host
+						has_global_flag = tiamat_head_5
+					}
+				}
+				is_landed = yes
+				NOT = { character = ROOT }
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				NOT = { has_character_flag = council_wings_pending }
+			}
+			save_event_target_as = dborn_foe
+		}
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_30
+		prestige = 500
+		custom_tooltip = { text = septim_last_tt }
+		hidden_effect = {
+			set_variable = { which = dborn_edge value = 1 }
+			event_target:dborn_foe = { character_event = { id = DBORN.60 days = 20 } }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_30
+		prestige = -300
+		custom_tooltip = { text = septim_last_wait_tt }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Quem segura Lleida enquanto o heroi esta sem terra. ROOT = dono de Lleida
+character_event = {
+	id = SEPTIM.40
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_lleida
+		has_global_flag = last_dragonborn_lives
+		NOT = { has_character_flag = last_dragonborn }
+		event_target:septim_hero = {
+			is_alive = yes
+			is_landed = no
+			has_character_flag = last_dragonborn
+		}
+	}
+
+	immediate = {
+		save_event_target_as = septim_thief
+		event_target:septim_hero = {
+			if = {
+				limit = { prisoner = yes }
+				imprison = no
+			}
+			c_lleida = {
+				usurp_title_plus_barony_if_unlanded = {
+					target = event_target:septim_hero
+					type = claim
+				}
+			}
+			set_defacto_liege = THIS
+			character_event = { id = SEPTIM.41 days = 2 }
+		}
+		character_event = { id = SEPTIM.42 days = 5 }
+	}
+}
+
+# O heroi volta para casa
+character_event = {
+	id = SEPTIM.41
+	title = EVTNAME_SEPTIM_41
+	desc = EVTDESC_SEPTIM_41
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		is_landed = yes
+	}
+
+	immediate = {
+		capital_scope = { save_event_target_as = septim_muster }
+		spawn_unit = {
+			province = event_target:septim_muster
+			home = event_target:septim_muster
+			owner = THIS
+			troops = {
+				heavy_infantry = { 1200 1200 }
+				knights = { 300 300 }
+				archers = { 500 500 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			reinforce_rate_multiplier = 0.25
+			earmark = dborn_guard
+		}
+		if = {
+			limit = { event_target:septim_thief = { is_alive = yes } }
+			set_truce = { who = event_target:septim_thief years = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_41
+		prestige = 200
+		wealth = 300
+		custom_tooltip = { text = septim_home_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# Aviso a quem perdeu Lleida
+character_event = {
+	id = SEPTIM.42
+	title = EVTNAME_SEPTIM_42
+	desc = EVTDESC_SEPTIM_42
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_42
+		custom_tooltip = { text = septim_lost_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# A fundacao do Dominio
+long_character_event = {
+	id = SEPTIM.50
+	title = EVTNAME_SEPTIM_50
+	desc = EVTDESC_SEPTIM_50
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+		NOT = { has_landed_title = e_septim }
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_50
+		e_septim = { grant_title = ROOT }
+		prestige = 2000
+		add_character_modifier = { name = septim_emperor duration = -1 }
+		hidden_effect = { set_global_flag = septim_dominion_founded }
+		custom_tooltip = { text = septim_dominion_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_50
+		piety = 1000
+		add_character_modifier = { name = dborn_free duration = -1 }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Capitulo 1
+long_character_event = {
+	id = SEPTIM.101
+	title = EVTNAME_SEPTIM_101
+	desc = EVTDESC_SEPTIM_101
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_101
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+		}
+		change_martial = 1
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_101
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+		}
+		change_learning = 1
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SEPTIM_101
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+		}
+		change_stewardship = 1
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Capitulo 2
+character_event = {
+	id = SEPTIM.102
+	title = EVTNAME_SEPTIM_102
+	desc = EVTDESC_SEPTIM_102
+	picture = GFX_evt_dragon_spire
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_102
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+			change_variable = { which = dborn_slain value = 1 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		if = {
+			limit = {
+				NOT = { trait = trained_warrior }
+				NOT = { trait = skilled_warrior }
+				NOT = { trait = master_warrior }
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			add_trait = trained_warrior
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_102
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+			change_variable = { which = dborn_slain value = 1 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		change_diplomacy = 1
+		add_character_modifier = { name = septim_men years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Capitulo 3
+long_character_event = {
+	id = SEPTIM.103
+	title = EVTNAME_SEPTIM_103
+	desc = EVTDESC_SEPTIM_103
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_103
+		if = {
+			limit = { NOT = { trait = strong_1 } }
+			if = {
+				limit = { trait = strong }
+				remove_trait = strong
+			}
+			if = {
+				limit = { trait = weak }
+				remove_trait = weak
+			}
+			if = {
+				limit = { trait = weak_1 }
+				remove_trait = weak_1
+			}
+			add_trait = strong_1
+		}
+		add_character_modifier = { name = septim_act_1 duration = -1 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_103
+		change_learning = 3
+		change_diplomacy = 1
+		add_character_modifier = { name = septim_act_1 duration = -1 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Capitulo 4
+character_event = {
+	id = SEPTIM.104
+	title = EVTNAME_SEPTIM_104
+	desc = EVTDESC_SEPTIM_104
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_104
+		if = {
+			limit = {
+				NOT = { trait = skilled_warrior }
+				NOT = { trait = master_warrior }
+			}
+			if = {
+				limit = { trait = trained_warrior }
+				remove_trait = trained_warrior
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			add_trait = skilled_warrior
+		}
+		add_character_modifier = { name = septim_guard duration = -1 }
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_104
+		change_intrigue = 2
+		piety = 200
+		custom_tooltip = { text = dborn_soul1_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# Capitulo 5
+long_character_event = {
+	id = SEPTIM.105
+	title = EVTNAME_SEPTIM_105
+	desc = EVTDESC_SEPTIM_105
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_105
+		if = {
+			limit = { NOT = { trait = brilliant_strategist } }
+			if = {
+				limit = { trait = skilled_tactician }
+				remove_trait = skilled_tactician
+			}
+			if = {
+				limit = { trait = tough_soldier }
+				remove_trait = tough_soldier
+			}
+			if = {
+				limit = { trait = misguided_warrior }
+				remove_trait = misguided_warrior
+			}
+			add_trait = brilliant_strategist
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_105
+		change_intrigue = 3
+		change_diplomacy = 1
+		scaled_wealth = 0.5
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# Capitulo 6
+long_character_event = {
+	id = SEPTIM.106
+	title = EVTNAME_SEPTIM_106
+	desc = EVTDESC_SEPTIM_106
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_106
+		if = {
+			limit = { NOT = { trait = genius_1 } }
+			if = {
+				limit = { trait = genius }
+				remove_trait = genius
+			}
+			if = {
+				limit = { trait = quick }
+				remove_trait = quick
+			}
+			if = {
+				limit = { trait = slow }
+				remove_trait = slow
+			}
+			add_trait = genius_1
+		}
+		if = {
+			limit = { has_character_modifier = dborn_fall_1 }
+			remove_character_modifier = dborn_fall_1
+			add_character_modifier = { name = dborn_fall_2 duration = -1 }
+		}
+		else_if = {
+			limit = { has_character_modifier = dborn_fall_2 }
+			remove_character_modifier = dborn_fall_2
+			add_character_modifier = { name = dborn_fall_3 duration = -1 }
+		}
+		else_if = {
+			limit = { NOT = { has_character_modifier = dborn_fall_3 } }
+			add_character_modifier = { name = dborn_fall_2 duration = -1 }
+		}
+		remove_character_modifier = septim_act_1
+		add_character_modifier = { name = septim_act_2 duration = -1 }
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_106
+		if = {
+			limit = { has_character_modifier = dborn_fall_1 }
+			remove_character_modifier = dborn_fall_1
+			add_character_modifier = { name = dborn_fall_2 duration = -1 }
+		}
+		else_if = {
+			limit = { has_character_modifier = dborn_fall_2 }
+			remove_character_modifier = dborn_fall_2
+			add_character_modifier = { name = dborn_fall_3 duration = -1 }
+		}
+		else_if = {
+			limit = { NOT = { has_character_modifier = dborn_fall_3 } }
+			add_character_modifier = { name = dborn_fall_2 duration = -1 }
+		}
+		piety = 300
+		change_learning = 2
+		remove_character_modifier = septim_act_1
+		add_character_modifier = { name = septim_act_2 duration = -1 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# Capitulo 7
+character_event = {
+	id = SEPTIM.107
+	title = EVTNAME_SEPTIM_107
+	desc = EVTDESC_SEPTIM_107
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_107
+		custom_tooltip = { text = septim_league_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					is_iberian_league_trigger = yes
+					ai = yes
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+				}
+				add_alliance = { who = ROOT years = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_107
+		scaled_wealth = 1.5
+		prestige = 200
+		ai_chance = {
+			factor = 45
+		}
+	}
+}
+
+# Capitulo 8
+character_event = {
+	id = SEPTIM.108
+	title = EVTNAME_SEPTIM_108
+	desc = EVTDESC_SEPTIM_108
+	picture = GFX_evt_dragon_castle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_108
+		if = {
+			limit = { NOT = { trait = master_warrior } }
+			if = {
+				limit = { trait = skilled_warrior }
+				remove_trait = skilled_warrior
+			}
+			if = {
+				limit = { trait = trained_warrior }
+				remove_trait = trained_warrior
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			add_trait = master_warrior
+		}
+		add_character_modifier = { name = septim_red duration = -1 }
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_108
+		custom_tooltip = { text = dborn_soul2_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 2 }
+			change_variable = { which = dborn_slain value = 2 }
+			character_event = { id = DBORN.49 days = 5 }
+		}
+		if = {
+			limit = { NOT = { trait = master_warrior } }
+			if = {
+				limit = { trait = skilled_warrior }
+				remove_trait = skilled_warrior
+			}
+			if = {
+				limit = { trait = trained_warrior }
+				remove_trait = trained_warrior
+			}
+			if = {
+				limit = { trait = poor_warrior }
+				remove_trait = poor_warrior
+			}
+			add_trait = master_warrior
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# Capitulo 9
+long_character_event = {
+	id = SEPTIM.109
+	title = EVTNAME_SEPTIM_109
+	desc = EVTDESC_SEPTIM_109
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = last_dragonborn
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_109
+		change_martial = 2
+		remove_character_modifier = septim_act_2
+		add_character_modifier = { name = septim_act_3 duration = -1 }
+		custom_tooltip = { text = septim_ready_tt }
+		hidden_effect = { set_character_flag = septim_ready }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_109
+		change_diplomacy = 2
+		custom_tooltip = { text = dborn_soul3_tt }
+		hidden_effect = {
+			change_variable = { which = dborn_souls value = 3 }
+		}
+		remove_character_modifier = septim_act_2
+		add_character_modifier = { name = septim_act_3 duration = -1 }
+		custom_tooltip = { text = septim_ready_tt }
+		hidden_effect = { set_character_flag = septim_ready }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Primeira provacao: ela tenta
+character_event = {
+	id = SEPTIM.60
+	title = EVTNAME_SEPTIM_60
+	desc = EVTDESC_SEPTIM_60
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = dborn_vessel
+	}
+
+	immediate = {
+		set_character_flag = septim_trial_1
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_60
+		piety = 300
+		add_character_modifier = { name = septim_silence years = 3 }
+		custom_tooltip = { text = septim_trial_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_60
+		add_character_modifier = { name = septim_fed years = 3 }
+		custom_tooltip = { text = septim_trial_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Segunda provacao: ela ameaca
+character_event = {
+	id = SEPTIM.61
+	title = EVTNAME_SEPTIM_61
+	desc = EVTDESC_SEPTIM_61
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = dborn_vessel
+	}
+
+	immediate = {
+		set_character_flag = septim_trial_2
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_61
+		any_spouse = {
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		any_child = {
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		change_learning = 1
+		custom_tooltip = { text = septim_trial_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_61
+		change_martial = 1
+		prestige = 500
+		custom_tooltip = { text = septim_trial_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Terceira provacao: ela se cala
+long_character_event = {
+	id = SEPTIM.62
+	title = EVTNAME_SEPTIM_62
+	desc = EVTDESC_SEPTIM_62
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = dborn_vessel
+	}
+
+	immediate = {
+		clr_character_flag = septim_voice
+		remove_character_modifier = dborn_vessel
+		remove_character_modifier = septim_silence
+		remove_character_modifier = septim_fed
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_62
+		add_character_modifier = { name = septim_tamed duration = -1 }
+		prestige = 2000
+		custom_tooltip = { text = septim_tamed_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_62
+		add_character_modifier = { name = septim_peace duration = -1 }
+		piety = 2000
+		any_child = {
+			add_character_modifier = { name = septim_blessed duration = -1 }
+		}
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		any_independent_ruler = {
+			limit = {
+				is_iberian_power_trigger = yes
+				NOT = { character = ROOT }
+			}
+			opinion = { name = opinion_grateful who = ROOT years = 20 }
+		}
+		custom_tooltip = { text = septim_peace_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}

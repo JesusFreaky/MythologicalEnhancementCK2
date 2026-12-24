@@ -1,0 +1,32 @@
+# Mythological Enhancement: caminho do Arthur
+# As sete virtudes e o mais alto nivel de combate
+arthur_pure_heart_trigger = {
+	trait = master_warrior
+	trait = kind
+	trait = humble
+	trait = charitable
+	trait = temperate
+	OR = {
+		trait = chaste
+		trait = celibate
+	}
+	trait = diligent
+	trait = patient
+}
+
+# Quem o Rei de Gales pode convocar. Escopo: alvo. ROOT: Pendragon
+pendragon_summons_target_trigger = {
+	is_landed = yes
+	independent = yes
+	lower_tier_than = ROOT
+	NOT = { character = ROOT }
+	NOT = { culture_group = undead_culture_group }
+	OR = {
+		capital_scope = { region = custom_england }
+		capital_scope = { kingdom = { title = k_wales } }
+		AND = {
+			has_global_flag = pendragon_claims_north
+			capital_scope = { region = world_europe_west_british_isles }
+		}
+	}
+}

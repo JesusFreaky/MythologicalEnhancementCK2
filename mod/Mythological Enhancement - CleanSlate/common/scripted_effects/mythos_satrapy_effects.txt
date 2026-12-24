@@ -1,0 +1,83 @@
+# Mythological Enhancement: o reino das satrapias. So para reis zoroastristas
+# Ajusta a Ordem Real entre 0 e 100 e troca a faixa
+satrap_order_effect = {
+	if = {
+		limit = { check_variable = { which = satrap_order value >= 100 } }
+		set_variable = { which = satrap_order value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = satrap_order value >= 0 } } }
+		set_variable = { which = satrap_order value = 0 }
+	}
+	remove_character_modifier = satrap_order_1
+	remove_character_modifier = satrap_order_2
+	remove_character_modifier = satrap_order_3
+	remove_character_modifier = satrap_order_4
+	if = {
+		limit = { check_variable = { which = satrap_order value >= 75 } }
+		add_character_modifier = { name = satrap_order_4 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = satrap_order value >= 50 } }
+		add_character_modifier = { name = satrap_order_3 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = satrap_order value >= 25 } }
+		add_character_modifier = { name = satrap_order_2 duration = -1 }
+	}
+	else = { add_character_modifier = { name = satrap_order_1 duration = -1 } }
+}
+# Conta os satrapas e troca o bonus do rei
+satrap_seats_effect = {
+	remove_character_modifier = satrap_seats_1
+	remove_character_modifier = satrap_seats_2
+	remove_character_modifier = satrap_seats_3
+	remove_character_modifier = satrap_seats_4
+	if = {
+		limit = {
+			any_vassal = {
+				count = 8
+				has_character_modifier = satrap_seal
+			}
+		}
+		add_character_modifier = { name = satrap_seats_4 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			any_vassal = {
+				count = 5
+				has_character_modifier = satrap_seal
+			}
+		}
+		add_character_modifier = { name = satrap_seats_3 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			any_vassal = {
+				count = 3
+				has_character_modifier = satrap_seal
+			}
+		}
+		add_character_modifier = { name = satrap_seats_2 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			any_vassal = {
+				count = 1
+				has_character_modifier = satrap_seal
+			}
+		}
+		add_character_modifier = { name = satrap_seats_1 duration = -1 }
+	}
+}
+# ROOT ou o escopo atual vira rei das satrapias
+satrap_crown_effect = {
+	add_trait = satrap_king
+	set_government_type = satrapy_government
+	if = {
+		limit = { NOT = { check_variable = { which = satrap_order value >= 1 } } }
+		set_variable = { which = satrap_order value = 60 }
+	}
+	satrap_order_effect = yes
+	satrap_seats_effect = yes
+}

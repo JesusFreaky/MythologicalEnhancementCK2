@@ -1,7 +1,7 @@
 namespace = TABARISTAN
 # Mythological Enhancement: Tabaristan zoroastriano em 769
 
-# TABARISTAN.1 - Tracos de comandante do Gilgamesh (ele comeca vassalo dos Abassidas)
+# TABARISTAN.1 - Tracos de comandante do Garshasp (ele comeca vassalo dos Abassidas)
 character_event = {
 	id = TABARISTAN.1
 	hide_window = yes
@@ -10,11 +10,11 @@ character_event = {
 	trigger = {
 		character = 268589
 		NOT = { year = 770 }
-		NOT = { has_character_flag = gilgamesh_traits_set }
+		NOT = { has_character_flag = garshasp_traits_set }
 	}
 
 	immediate = {
-		set_character_flag = gilgamesh_traits_set
+		set_character_flag = garshasp_traits_set
 		# O jogo completa os tracos de comandante por sorteio; ele fica so com Inspiring Leader e Mountain Expert
 		remove_trait = aggressive_leader
 		remove_trait = cavalry_leader

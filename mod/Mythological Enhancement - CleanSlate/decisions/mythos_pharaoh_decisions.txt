@@ -1,0 +1,384 @@
+# Mythological Enhancement: Ramesses. Eventos em events/mythos_pharaoh_events.txt
+decisions = {
+	pharaoh_book = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			pharaoh_trigger = yes
+		}
+
+		effect = {
+			long_character_event = { id = PHARAOH.130 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	pharaoh_unite_crowns = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			pharaoh_has_path_trigger = yes
+			NOT = { has_character_flag = pharaoh_crowned }
+		}
+
+		allow = {
+			piety >= 300
+			independent = yes
+			war = no
+			prisoner = no
+			is_incapable = no
+			custom_tooltip = {
+				text = pharaoh_crown_ready_tt
+				pharaoh_crown_ready_trigger = yes
+			}
+		}
+
+		effect = {
+			piety = -300
+			e_kemet = { grant_title = ROOT }
+			custom_tooltip = { text = pharaoh_crown_tt }
+			hidden_effect = {
+				pharaoh_crown_done_effect = yes
+				if = {
+					limit = {
+						has_character_flag = pharaoh_path_build
+					}
+					long_character_event = { id = PHARAOH.20 }
+				}
+				else_if = {
+					limit = {
+						has_character_flag = pharaoh_path_war
+					}
+					long_character_event = { id = PHARAOH.21 }
+				}
+				else_if = {
+					limit = {
+						has_character_flag = pharaoh_path_son
+					}
+					long_character_event = { id = PHARAOH.22 }
+				}
+				else = { long_character_event = { id = PHARAOH.23 } }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	pharaoh_sed = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+		}
+
+		allow = {
+			piety >= 50
+			wealth >= 150
+			war = no
+			prisoner = no
+			is_incapable = no
+			custom_tooltip = {
+				text = pharaoh_cd5_tt
+				OR = {
+					NOT = { has_character_flag = pharaoh_sed }
+					had_character_flag = { flag = pharaoh_sed years >= 5 }
+				}
+			}
+		}
+
+		effect = {
+			piety = -50
+			wealth = -150
+			prestige = 200
+			pharaoh_maat_up_10_effect = yes
+			hidden_effect = {
+				clr_character_flag = pharaoh_sed
+				set_character_flag = pharaoh_sed
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 300 }
+			}
+		}
+	}
+
+	pharaoh_granaries = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			NOT = { check_variable = { which = pharaoh_maat value >= 80 } }
+		}
+
+		allow = {
+			wealth >= 100
+			prisoner = no
+			is_incapable = no
+			custom_tooltip = {
+				text = pharaoh_cd3_tt
+				OR = {
+					NOT = { has_character_flag = pharaoh_grain }
+					had_character_flag = { flag = pharaoh_grain years >= 3 }
+				}
+			}
+		}
+
+		effect = {
+			wealth = -100
+			pharaoh_maat_up_5_effect = yes
+			add_character_modifier = { name = pharaoh_wrong_king years = 3 }
+			hidden_effect = {
+				clr_character_flag = pharaoh_grain
+				set_character_flag = pharaoh_grain
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	pharaoh_watch = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			has_character_flag = pharaoh_path_son
+			NOT = { religion = atenist }
+		}
+
+		allow = {
+			piety >= 50
+			prisoner = no
+			is_incapable = no
+			custom_tooltip = {
+				text = pharaoh_cd3_tt
+				OR = {
+					NOT = { has_character_flag = pharaoh_watching }
+					had_character_flag = { flag = pharaoh_watching years >= 3 }
+				}
+			}
+		}
+
+		effect = {
+			piety = -50
+			custom_tooltip = { text = pharaoh_watch_tt }
+			hidden_effect = {
+				clr_character_flag = pharaoh_watching
+				set_character_flag = pharaoh_watching
+				random_list = {
+					60 = {
+						long_character_event = { id = PHARAOH.46 days = 2 }
+					}
+					25 = {
+
+					}
+					15 = {
+						long_character_event = { id = PHARAOH.47 days = 2 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	pharaoh_work_1 = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			has_character_flag = pharaoh_path_build
+			NOT = { has_character_flag = pharaoh_work_1 }
+		}
+
+		allow = {
+			wealth >= 400
+			piety >= 100
+			prisoner = no
+			is_incapable = no
+			completely_controls = c_bilbays
+			custom_tooltip = {
+				text = pharaoh_one_work_tt
+				NOT = { has_character_flag = pharaoh_building }
+			}
+		}
+
+		effect = {
+			wealth = -400
+			piety = -100
+			custom_tooltip = { text = pharaoh_work_3y_tt }
+			custom_tooltip = { text = pharaoh_work_1_tt }
+			custom_tooltip = { text = pharaoh_work_all_tt }
+			hidden_effect = {
+				set_character_flag = pharaoh_building
+				set_character_flag = pharaoh_now_1
+				long_character_event = { id = PHARAOH.33 days = 540 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 600 }
+			}
+		}
+	}
+
+	pharaoh_work_2 = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			has_character_flag = pharaoh_path_build
+			NOT = { has_character_flag = pharaoh_work_2 }
+		}
+
+		allow = {
+			wealth >= 400
+			piety >= 100
+			prisoner = no
+			is_incapable = no
+			completely_controls = c_aswan
+			custom_tooltip = {
+				text = pharaoh_one_work_tt
+				NOT = { has_character_flag = pharaoh_building }
+			}
+		}
+
+		effect = {
+			wealth = -400
+			piety = -100
+			custom_tooltip = { text = pharaoh_work_3y_tt }
+			custom_tooltip = { text = pharaoh_work_2_tt }
+			custom_tooltip = { text = pharaoh_work_all_tt }
+			hidden_effect = {
+				set_character_flag = pharaoh_building
+				set_character_flag = pharaoh_now_2
+				long_character_event = { id = PHARAOH.33 days = 540 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 600 }
+			}
+		}
+	}
+
+	pharaoh_work_3 = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			has_character_flag = pharaoh_path_build
+			NOT = { has_character_flag = pharaoh_work_3 }
+		}
+
+		allow = {
+			wealth >= 400
+			piety >= 100
+			prisoner = no
+			is_incapable = no
+			completely_controls = c_alexandria
+			custom_tooltip = {
+				text = pharaoh_one_work_tt
+				NOT = { has_character_flag = pharaoh_building }
+			}
+		}
+
+		effect = {
+			wealth = -400
+			piety = -100
+			custom_tooltip = { text = pharaoh_work_3y_tt }
+			custom_tooltip = { text = pharaoh_work_3_tt }
+			custom_tooltip = { text = pharaoh_work_all_tt }
+			hidden_effect = {
+				set_character_flag = pharaoh_building
+				set_character_flag = pharaoh_now_3
+				long_character_event = { id = PHARAOH.33 days = 540 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 600 }
+			}
+		}
+	}
+
+	pharaoh_barque = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 12
+
+		potential = {
+			pharaoh_trigger = yes
+			has_character_flag = pharaoh_a4
+			NOT = { has_global_flag = pharaoh_apep_over }
+		}
+
+		allow = {
+			piety >= 300
+			prisoner = no
+			is_incapable = no
+			custom_tooltip = {
+				text = pharaoh_cd3_tt
+				OR = {
+					NOT = { has_character_flag = pharaoh_sailed }
+					had_character_flag = { flag = pharaoh_sailed years >= 3 }
+				}
+			}
+		}
+
+		effect = {
+			piety = -300
+			custom_tooltip = { text = pharaoh_barque_tt }
+			hidden_effect = {
+				clr_character_flag = pharaoh_sailed
+				set_character_flag = pharaoh_sailed
+				long_character_event = { id = PHARAOH.82 days = 2 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # Espera os deuses, mas nao para sempre
+				NOT = { check_variable = { which = pharaoh_gods value >= 4 } }
+				NOT = { had_character_flag = { flag = pharaoh_a4 years >= 6 } }
+			}
+		}
+	}
+}

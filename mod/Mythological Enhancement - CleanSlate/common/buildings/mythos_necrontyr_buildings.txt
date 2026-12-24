@@ -1,0 +1,477 @@
+# Mythological Enhancement: Necrontyr. So lichs com lichdom_government constroem e usam
+castle = {
+	ca_necron_barrow_1 = {
+		desc = necron_barrow_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		deathless_guard = 40
+		deathless_guard_morale = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 2.0
+	}
+	ca_necron_barrow_2 = {
+		desc = necron_barrow_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 3
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = ca_necron_barrow_1
+
+		gold_cost = 350
+		build_time = 1095
+
+		deathless_guard = 55
+		deathless_guard_defensive = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 4.0
+	}
+	ca_necron_barrow_3 = {
+		desc = necron_barrow_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 5
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = ca_necron_barrow_2
+
+		gold_cost = 500
+		build_time = 1095
+
+		deathless_guard = 75
+		deathless_guard_offensive = 0.1
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 6.0
+	}
+	ca_necron_obelisk_1 = {
+		desc = necron_obelisk_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+			is_capital = yes
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		monthly_character_piety = 0.5
+		fort_level = 0.5
+
+		ai_creation_factor = 120
+		extra_tech_building_start = 2.0
+	}
+	ca_necron_obelisk_2 = {
+		desc = necron_obelisk_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 4
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+			is_capital = yes
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = ca_necron_obelisk_1
+
+		gold_cost = 450
+		build_time = 1095
+
+		monthly_character_piety = 1
+		fort_level = 1
+
+		ai_creation_factor = 120
+		extra_tech_building_start = 5.0
+	}
+	ca_necron_saltworks_1 = {
+		desc = necron_saltworks_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+
+		gold_cost = 150
+		build_time = 540
+
+		tax_income = 4
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 2.0
+	}
+	ca_necron_saltworks_2 = {
+		desc = necron_saltworks_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 3
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = ca_necron_saltworks_1
+
+		gold_cost = 300
+		build_time = 900
+
+		tax_income = 6
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 4.0
+	}
+	ca_necron_saltworks_3 = {
+		desc = necron_saltworks_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 5
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = ca_necron_saltworks_2
+
+		gold_cost = 450
+		build_time = 1095
+
+		tax_income = 8
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 6.0
+	}
+}
+tribal = {
+	tb_necron_barrow_1 = {
+		desc = necron_barrow_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		deathless_guard = 24
+		deathless_guard_morale = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 2.0
+	}
+	tb_necron_barrow_2 = {
+		desc = necron_barrow_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 3
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = tb_necron_barrow_1
+
+		gold_cost = 350
+		build_time = 1095
+
+		deathless_guard = 33
+		deathless_guard_defensive = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 4.0
+	}
+	tb_necron_barrow_3 = {
+		desc = necron_barrow_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 5
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = tb_necron_barrow_2
+
+		gold_cost = 500
+		build_time = 1095
+
+		deathless_guard = 45
+		deathless_guard_offensive = 0.1
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 6.0
+	}
+	tb_necron_obelisk_1 = {
+		desc = necron_obelisk_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+			is_capital = yes
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		monthly_character_piety = 0.5
+		fort_level = 0.5
+
+		ai_creation_factor = 120
+		extra_tech_building_start = 2.0
+	}
+	tb_necron_obelisk_2 = {
+		desc = necron_obelisk_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 4
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+			is_capital = yes
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = tb_necron_obelisk_1
+
+		gold_cost = 450
+		build_time = 1095
+
+		monthly_character_piety = 1
+		fort_level = 1
+
+		ai_creation_factor = 120
+		extra_tech_building_start = 5.0
+	}
+	tb_necron_saltworks_1 = {
+		desc = necron_saltworks_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+
+		gold_cost = 150
+		build_time = 540
+
+		tax_income = 2.4
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 2.0
+	}
+	tb_necron_saltworks_2 = {
+		desc = necron_saltworks_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 3
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = tb_necron_saltworks_1
+
+		gold_cost = 300
+		build_time = 900
+
+		tax_income = 3.6
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 4.0
+	}
+	tb_necron_saltworks_3 = {
+		desc = necron_saltworks_desc
+
+		potential = {
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 5
+			holder_scope = {
+				trait = lich
+				government = lichdom_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = lich }
+		}
+		upgrades_from = tb_necron_saltworks_2
+
+		gold_cost = 450
+		build_time = 1095
+
+		tax_income = 4.8
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 6.0
+	}
+}

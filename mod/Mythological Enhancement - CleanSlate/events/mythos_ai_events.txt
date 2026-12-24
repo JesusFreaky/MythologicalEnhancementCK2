@@ -1,0 +1,208 @@
+namespace = MAI
+# IA mais inteligente: investe o ouro parado e cuida do conselho.
+# Tudo e pago pelo preco normal. As checagens sao anuais e espalhadas pelo ano.
+
+# MAI.1 - Agenda as duas revisoes do ano
+character_event = {
+	id = MAI.1
+	hide_window = yes
+	is_triggered_only = yes # on_yearly_pulse
+
+	ai = yes
+	only_rulers = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		higher_tier_than = BARON
+		is_nomadic = no
+		mercenary = no
+		holy_order = no
+		NOR = {
+			government = zombie_horde
+			trait = zombie
+		}
+	}
+
+	immediate = {
+		# Em guerra, so investe quem tem ouro de sobra
+		if = {
+			limit = {
+				wealth >= 125
+				OR = {
+					war = no
+					wealth >= 800
+				}
+			}
+			character_event = { id = MAI.2 days = 5 random = 330 }
+		}
+		character_event = { id = MAI.3 days = 5 random = 330 }
+		# Em guerra, quem tem reserva contrata profissionais
+		if = {
+			limit = {
+				war = yes
+				wealth >= 400
+				higher_tier_than = COUNT
+				independent = yes
+			}
+			character_event = { id = MAI.5 days = 5 random = 90 }
+		}
+	}
+}
+
+# MAI.2 - Investe em uma construcao. Quanto maior o reino, maior a reserva que fica para a guerra
+character_event = {
+	id = MAI.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = yes
+	only_rulers = yes
+
+	trigger = {
+		wealth >= 125
+		OR = {
+			war = no
+			wealth >= 800
+		}
+		OR = {
+			NOT = { higher_tier_than = DUKE }
+			wealth >= 300
+		}
+		OR = {
+			NOT = { higher_tier_than = KING }
+			wealth >= 400
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { any_demesne_title = { mythos_ai_can_build_econ = yes } }
+			random_demesne_title = {
+				limit = { mythos_ai_can_build_econ = yes }
+				mythos_ai_build_econ = yes
+			}
+			# Enquanto sobrar ouro, continua a cada dois meses. O preco e a reserva fazem parar sozinho
+			character_event = { id = MAI.2 days = 60 }
+		}
+		else_if = {
+			limit = { any_demesne_title = { mythos_ai_can_build_army = yes } }
+			random_demesne_title = {
+				limit = { mythos_ai_can_build_army = yes }
+				mythos_ai_build_army = yes
+			}
+			character_event = { id = MAI.2 days = 60 }
+		}
+	}
+}
+
+# MAI.3 - Troca conselheiro fraco por cortesao capaz
+character_event = {
+	id = MAI.3
+	hide_window = yes
+	is_triggered_only = yes # MAI.1 e decisoes de contratar
+
+	ai = yes
+	only_rulers = yes
+
+	trigger = {
+		prisoner = no
+	}
+
+	immediate = {
+		mythos_ai_fix_council = yes
+	}
+}
+
+# MAI.4 - O governante solteiro casa com a dama apresentada na corte
+character_event = {
+	id = MAI.4
+	hide_window = yes
+	is_triggered_only = yes # present_debutante
+
+	ai = yes
+	only_rulers = yes
+
+	trigger = {
+		is_married = no
+		can_marry = yes
+		any_courtier = {
+			has_character_flag = debutante
+			is_female = yes
+			is_married = no
+			can_marry = yes
+			prisoner = no
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				has_character_flag = debutante
+				is_female = yes
+				is_married = no
+				can_marry = yes
+				prisoner = no
+			}
+			add_spouse = ROOT
+		}
+	}
+}
+
+# MAI.5 - Reserva de guerra: rei ou duque independente da IA paga soldados profissionais ate o fim da guerra
+character_event = {
+	id = MAI.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = yes
+	only_rulers = yes
+
+	trigger = {
+		war = yes
+		wealth >= 400
+		independent = yes
+		capital_scope = { controlled_by = ROOT }
+	}
+
+	immediate = {
+		if = {
+			limit = { wealth >= 1000 }
+			wealth = -500
+			capital_scope = { save_event_target_as = mythos_ai_muster }
+			spawn_unit = {
+				province = event_target:mythos_ai_muster
+				home = event_target:mythos_ai_muster
+				owner = THIS
+				troops = {
+					heavy_infantry = { 1000 1000 }
+					pikemen = { 400 400 }
+					archers = { 400 400 }
+					knights = { 200 200 }
+				}
+				attrition = 1.0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
+		}
+		else = {
+			wealth = -250
+			capital_scope = { save_event_target_as = mythos_ai_muster }
+			spawn_unit = {
+				province = event_target:mythos_ai_muster
+				home = event_target:mythos_ai_muster
+				owner = THIS
+				troops = {
+					heavy_infantry = { 500 500 }
+					pikemen = { 200 200 }
+					archers = { 200 200 }
+					knights = { 100 100 }
+				}
+				attrition = 1.0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
+		}
+	}
+}

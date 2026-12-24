@@ -1,0 +1,120 @@
+# Mythological Enhancement: Necrontyr
+# necron_bind_lord_effect: necron_loser vira vassalo de necron_master, com as terras que tem.
+# Duque que vence ganha antes um reino de Necrontyr, porque duque nao pode ter duque como vassalo
+necron_bind_lord_effect = {
+	custom_tooltip = { text = necron_bind_tt }
+	hidden_effect = {
+		# 1. Coroas de rei do derrotado passam para o vencedor, com os vassalos delas
+		event_target:necron_loser = {
+			if = {
+				limit = { higher_tier_than = DUKE }
+				any_demesne_title = {
+					limit = { tier = KING }
+					usurp_title_plus_barony_if_unlanded_and_vassals = event_target:necron_master
+				}
+			}
+		}
+		# 2. Vencedor ainda duque recebe um reino sem dono
+		event_target:necron_master = {
+			if = {
+				limit = {
+					NOT = { higher_tier_than = DUKE }
+					k_ghana = { has_holder = no }
+					capital_scope = { kingdom = { title = k_ghana } }
+				}
+				k_ghana = { grant_title = PREV }
+			}
+			else_if = {
+				limit = {
+					NOT = { higher_tier_than = DUKE }
+					k_mali = { has_holder = no }
+					capital_scope = { kingdom = { title = k_mali } }
+				}
+				k_mali = { grant_title = PREV }
+			}
+			else_if = {
+				limit = {
+					NOT = { higher_tier_than = DUKE }
+					k_songhay = { has_holder = no }
+					capital_scope = { kingdom = { title = k_songhay } }
+				}
+				k_songhay = { grant_title = PREV }
+			}
+			else_if = {
+				limit = {
+					NOT = { higher_tier_than = DUKE }
+					k_ghana = { has_holder = no }
+				}
+				k_ghana = { grant_title = PREV }
+			}
+			else_if = {
+				limit = {
+					NOT = { higher_tier_than = DUKE }
+					k_mali = { has_holder = no }
+				}
+				k_mali = { grant_title = PREV }
+			}
+			else_if = {
+				limit = {
+					NOT = { higher_tier_than = DUKE }
+					k_songhay = { has_holder = no }
+				}
+				k_songhay = { grant_title = PREV }
+			}
+		}
+		# 3. Vassalagem
+		event_target:necron_loser = {
+			if = {
+				limit = { event_target:necron_master = { higher_tier_than = event_target:necron_loser } }
+				set_defacto_liege = event_target:necron_master
+				clr_character_flag = necron_bound
+				set_character_flag = necron_bound
+				clr_character_flag = necron_phylactery_held
+			}
+		}
+	}
+}
+
+# Quem chama salva antes necron_actor (quem age) e necron_subject (o alvo)
+necron_offer_oath_effect = {
+	event_target:necron_actor = {
+		piety = -150
+		clr_character_flag = necron_play
+		set_character_flag = necron_play
+	}
+	event_target:necron_subject = { character_event = { id = NECRON.10 days = 15 } }
+}
+
+necron_steal_soul_effect = {
+	event_target:necron_actor = {
+		piety = -150
+		clr_character_flag = necron_play
+		set_character_flag = necron_play
+	}
+	event_target:necron_actor = { character_event = { id = NECRON.30 days = 60 random = 60 } }
+}
+
+necron_buy_lord_effect = {
+	event_target:necron_actor = {
+		wealth = -150
+		clr_character_flag = necron_play
+		set_character_flag = necron_play
+	}
+	event_target:necron_subject = { character_event = { id = NECRON.41 days = 15 } }
+}
+
+necron_break_oath_effect = {
+	prestige = -50
+	hidden_effect = {
+		save_event_target_as = necron_rebel
+		clr_character_flag = necron_bound
+	}
+	liege = {
+		save_event_target_as = necron_old_master
+		character_event = { id = NECRON.56 }
+	}
+	war = {
+		target = event_target:necron_old_master
+		casus_belli = bid_for_independence
+	}
+}

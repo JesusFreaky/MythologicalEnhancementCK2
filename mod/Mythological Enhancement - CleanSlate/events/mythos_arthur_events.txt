@@ -1,0 +1,654 @@
+namespace = ARTHUR
+# Mythological Enhancement: o caminho do Arthur
+# 1-5 reino | 20-51 guerreiro e virtudes
+
+character_event = {
+	id = ARTHUR.1
+	title = EVTNAME_ARTHUR_1
+	desc = EVTDESC_ARTHUR_1
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARTHUR_1
+		add_character_modifier = { name = arthur_drilled_host years = 6 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_1
+		scaled_wealth = 1
+		add_character_modifier = { name = arthur_full_granaries years = 6 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_ARTHUR_1
+		prestige = 100
+		add_character_modifier = { name = arthur_sworn_lords years = 6 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.3
+	title = EVTNAME_ARTHUR_3
+	desc = EVTDESC_ARTHUR_3
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = arthur_muster }
+		spawn_unit = {
+			province = event_target:arthur_muster
+			home = event_target:arthur_muster
+			owner = THIS
+			troops = {
+				heavy_infantry = { 1200 1200 }
+				knights = { 300 300 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			cannot_inherit = yes
+			earmark = arthur_companions
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_3
+		custom_tooltip = { text = arthur_companions_tt }
+		prestige = 100
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.4
+	title = EVTNAME_ARTHUR_4
+	desc = EVTDESC_ARTHUR_4
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { wealth = 0 }
+	}
+
+	immediate = {
+		clr_character_flag = arthur_empty_chest
+		set_character_flag = arthur_empty_chest
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_4
+		wealth = 350
+		prestige = -100
+		ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_4
+		wealth = 350
+		add_character_modifier = { name = arthur_taxed_lords years = 3 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ARTHUR.2 - Revisao anual do reino: divida e, para a IA, a convocacao contra um rei mais fraco
+character_event = {
+	id = ARTHUR.2
+	hide_window = yes
+
+	is_triggered_only = yes # on_yearly_pulse
+
+	only_rulers = yes
+
+	trigger = {
+		any_owned_bloodline = { has_bloodline_flag = pendragon }
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+		independent = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { wealth = 0 }
+				has_global_flag = round_table_founded
+				OR = {
+					NOT = { has_character_flag = arthur_empty_chest }
+					had_character_flag = { flag = arthur_empty_chest years >= 5 }
+				}
+			}
+			character_event = { id = ARTHUR.4 days = 10 }
+		}
+		if = {
+			limit = {
+				ai = yes
+				war = no
+				wealth >= 100
+				prestige >= 300
+				has_landed_title = k_wales
+				has_global_flag = pendragon_claims_england
+				NOT = { has_character_modifier = britannia_badon_lost }
+				NOT = { has_character_flag = saxon_coalition_pending }
+				OR = {
+					NOT = { has_character_flag = arthur_summons }
+					had_character_flag = { flag = arthur_summons years >= 4 }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					pendragon_summons_target_trigger = yes
+					war = no
+					NOT = { has_truce = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { relative_power = { who = ROOT power >= 0.7 } }
+				}
+				save_event_target_as = arthur_summoned
+				ROOT = {
+					unsafe_war = {
+						target = event_target:arthur_summoned
+						casus_belli = pendragon_summons
+					}
+				}
+			}
+		}
+	}
+}
+
+# ARTHUR.20 - Uma vez por ano, um passo no caminho: combate ou uma virtude que falta
+character_event = {
+	id = ARTHUR.20
+	hide_window = yes
+
+	is_triggered_only = yes # on_yearly_pulse
+
+	has_character_flag = is_arthur_pendragon
+
+	trigger = {
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_flag = arthur_path_done }
+	}
+
+	immediate = {
+		if = {
+			limit = { arthur_pure_heart_trigger = yes }
+			character_event = { id = ARTHUR.50 days = 30 random = 60 }
+		}
+		else = {
+			random_list = {
+				30 = {
+					trigger = {
+						NOT = { trait = trained_warrior }
+						NOT = { trait = skilled_warrior }
+						NOT = { trait = master_warrior }
+					}
+					character_event = { id = ARTHUR.31 days = 30 random = 240 }
+				}
+				30 = {
+					trigger = {
+						trait = trained_warrior
+					}
+					character_event = { id = ARTHUR.32 days = 30 random = 240 }
+				}
+				30 = {
+					trigger = {
+						trait = skilled_warrior
+					}
+					character_event = { id = ARTHUR.33 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = kind }
+					}
+					character_event = { id = ARTHUR.41 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = humble }
+					}
+					character_event = { id = ARTHUR.42 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = charitable }
+					}
+					character_event = { id = ARTHUR.43 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = temperate }
+					}
+					character_event = { id = ARTHUR.44 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = chaste }
+						NOT = { trait = celibate }
+					}
+					character_event = { id = ARTHUR.45 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = diligent }
+					}
+					character_event = { id = ARTHUR.46 days = 30 random = 240 }
+				}
+				10 = {
+					trigger = {
+						NOT = { trait = patient }
+					}
+					character_event = { id = ARTHUR.47 days = 30 random = 240 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ARTHUR.31
+	title = EVTNAME_ARTHUR_31
+	desc = EVTDESC_ARTHUR_31
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = trained_warrior }
+		NOT = { trait = skilled_warrior }
+		NOT = { trait = master_warrior }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_31
+		random = {
+			chance = 60
+			arthur_become_trained_warrior_effect = yes
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_31
+		random = {
+			chance = 90
+			arthur_become_trained_warrior_effect = yes
+		}
+		random = {
+			chance = 25
+			add_trait = wounded
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.32
+	title = EVTNAME_ARTHUR_32
+	desc = EVTDESC_ARTHUR_32
+	picture = GFX_evt_horse_friend
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = trained_warrior
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_32
+		random = {
+			chance = 60
+			arthur_become_skilled_warrior_effect = yes
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_32
+		random = {
+			chance = 90
+			arthur_become_skilled_warrior_effect = yes
+		}
+		random = {
+			chance = 25
+			add_trait = wounded
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.33
+	title = EVTNAME_ARTHUR_33
+	desc = EVTDESC_ARTHUR_33
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = skilled_warrior
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_33
+		random = {
+			chance = 60
+			arthur_become_master_warrior_effect = yes
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_33
+		random = {
+			chance = 90
+			arthur_become_master_warrior_effect = yes
+		}
+		random = {
+			chance = 25
+			add_trait = wounded
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.41
+	title = EVTNAME_ARTHUR_41
+	desc = EVTDESC_ARTHUR_41
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = kind }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_41
+		if = {
+			limit = { trait = cruel }
+			remove_trait = cruel
+		}
+		if = {
+			limit = { trait = envious }
+			remove_trait = envious
+		}
+		add_trait = kind
+		piety = 50
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_41
+		prestige = 75
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.42
+	title = EVTNAME_ARTHUR_42
+	desc = EVTDESC_ARTHUR_42
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = humble }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_42
+		if = {
+			limit = { trait = proud }
+			remove_trait = proud
+		}
+		add_trait = humble
+		piety = 50
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_42
+		prestige = 75
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.43
+	title = EVTNAME_ARTHUR_43
+	desc = EVTDESC_ARTHUR_43
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = charitable }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_43
+		if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+		}
+		add_trait = charitable
+		piety = 50
+		wealth = -30
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_43
+		wealth = 25
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.44
+	title = EVTNAME_ARTHUR_44
+	desc = EVTDESC_ARTHUR_44
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = temperate }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_44
+		if = {
+			limit = { trait = gluttonous }
+			remove_trait = gluttonous
+		}
+		add_trait = temperate
+		piety = 50
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_44
+		prestige = 50
+		add_character_modifier = { name = arthur_merry_night years = 1 }
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.45
+	title = EVTNAME_ARTHUR_45
+	desc = EVTDESC_ARTHUR_45
+	picture = GFX_evt_dark_prayer
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = chaste }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_45
+		if = {
+			limit = { trait = lustful }
+			remove_trait = lustful
+		}
+		add_trait = chaste
+		piety = 50
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_45
+		prestige = 50
+		add_character_modifier = { name = arthur_castle_nights years = 2 }
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.46
+	title = EVTNAME_ARTHUR_46
+	desc = EVTDESC_ARTHUR_46
+	picture = GFX_evt_construction_site
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = diligent }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_46
+		if = {
+			limit = { trait = slothful }
+			remove_trait = slothful
+		}
+		add_trait = diligent
+		piety = 50
+		wealth = -30
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_46
+		wealth = 25
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.47
+	title = EVTNAME_ARTHUR_47
+	desc = EVTDESC_ARTHUR_47
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { trait = patient }
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_47
+		if = {
+			limit = { trait = wroth }
+			remove_trait = wroth
+		}
+		add_trait = patient
+		piety = 50
+		ai_chance = { factor = 95 }
+	}
+
+	option = {
+		name = EVTOPTB_ARTHUR_47
+		prestige = 75
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ARTHUR.50
+	title = EVTNAME_ARTHUR_50
+	desc = EVTDESC_ARTHUR_50
+	picture = GFX_evt_holy_light
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = arthur_path_done
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_50
+		add_character_modifier = { name = arthur_galahad duration = -1 }
+		prestige = 1000
+		piety = 1000
+		ai_chance = { factor = 100 }
+	}
+}
+
+# ARTHUR.6 - Alguns anos depois da derrota para a Coalizao, os veteranos voltam
+character_event = {
+	id = ARTHUR.6
+	title = EVTNAME_ARTHUR_6
+	desc = EVTDESC_ARTHUR_6
+	picture = GFX_evt_knight_kneeling
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		capital_scope = { save_event_target_as = arthur_muster }
+		spawn_unit = {
+			province = event_target:arthur_muster
+			home = event_target:arthur_muster
+			owner = THIS
+			troops = {
+				heavy_infantry = { 1000 1000 }
+				archers = { 500 500 }
+			}
+			attrition = 0.25
+			maintenance_multiplier = 0
+			cannot_inherit = yes
+			earmark = arthur_companions
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ARTHUR_6
+		custom_tooltip = { text = arthur_veterans_tt }
+		add_character_modifier = { name = arthur_drilled_host years = 6 }
+		remove_character_modifier = britannia_badon_lost
+	}
+}

@@ -1,0 +1,36 @@
+# Mythological Enhancement: Ramesses e quem herdar a missao dele
+pharaoh_trigger = {
+	trait = mummy
+	is_landed = yes
+	is_kemetic_faith_trigger = yes
+	has_character_flag = pharaoh_king
+}
+
+pharaoh_has_path_trigger = {
+	OR = {
+		has_character_flag = pharaoh_path_build
+		has_character_flag = pharaoh_path_war
+		has_character_flag = pharaoh_path_son
+		has_character_flag = pharaoh_path_heretic
+	}
+}
+
+pharaoh_crown_ready_trigger = {
+	completely_controls = c_cairo
+	completely_controls = c_asyut
+	completely_controls = c_aswan
+	any_realm_province = {
+		count = 15
+		region = custom_pharaoh_egypt
+	}
+}
+
+pharaoh_has_way_trigger = {
+	OR = {
+		has_character_flag = pharaoh_way_war
+		has_character_flag = pharaoh_way_hidden
+		has_character_flag = pharaoh_way_unmasked
+		has_character_flag = pharaoh_way_free
+		has_character_flag = pharaoh_way_greek
+	}
+}

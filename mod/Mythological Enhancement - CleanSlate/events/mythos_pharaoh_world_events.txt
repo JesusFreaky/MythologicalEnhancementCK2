@@ -1,0 +1,1040 @@
+namespace = PHARAOH
+# Mythological Enhancement: Ramesses, parte 3. O mundo responde, e a vida de um farao
+# 94-102 os reinos muculmanos | 103-105 os coptas | 110-123 vida de farao
+
+# PHARAOH.94 - O califa escreve
+character_event = {
+	id = PHARAOH.94
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				religion_group = muslim
+				NOT = { character = ROOT }
+				realm_size >= 30
+			}
+			add_character_modifier = { name = pharaoh_watching_nile years = 10 }
+		}
+		long_character_event = { id = PHARAOH.95 days = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.95
+	title = EVTNAME_PHARAOH_95
+	desc = EVTDESC_PHARAOH_95
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_95
+		wealth = -50
+		pharaoh_maat_up_5_effect = yes
+		add_character_modifier = { name = pharaoh_polite_war years = 10 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_95
+		prestige = 300
+		pharaoh_maat_down_5_effect = yes
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_PHARAOH_95
+		prestige = 50
+		piety = 50
+		ai_chance = { factor = 20 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.96
+	title = EVTNAME_PHARAOH_96
+	desc = EVTDESC_PHARAOH_96
+	picture = GFX_evt_sultan
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_96
+		wealth = -200
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_pilgrim_peace years = 30 }
+		custom_tooltip = { text = pharaoh_calm_tt }
+		hidden_effect = {
+			set_character_flag = pharaoh_caliph_calm
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_96
+		add_character_modifier = { name = pharaoh_tribute_caliph years = 15 }
+		custom_tooltip = { text = pharaoh_calm_tt }
+		hidden_effect = {
+			set_character_flag = pharaoh_caliph_calm
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = EVTOPTC_PHARAOH_96
+		prestige = 500
+		add_character_modifier = { name = pharaoh_embargo years = 5 }
+		custom_tooltip = { text = pharaoh_threat_tt }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# PHARAOH.97 - O Crescente se une
+character_event = {
+	id = PHARAOH.97
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+		NOT = { has_character_flag = pharaoh_crescent }
+	}
+
+	immediate = {
+		clr_global_flag = pharaoh_leader_found
+		random_independent_ruler = {
+			limit = {
+				independent = yes
+				is_landed = yes
+				is_adult = yes
+				prisoner = no
+				religion_group = muslim
+				NOT = { character = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOR = {
+					trait = lich
+					trait = zombie
+				}
+				realm_size >= 40
+				capital_scope = {
+					OR = {
+						region = world_africa_north
+						region = world_middle_east
+					}
+				}
+				ai = yes
+				NOT = { war_with = ROOT }
+			}
+			save_global_event_target_as = pharaoh_leader
+			set_global_flag = pharaoh_leader_found
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = pharaoh_leader_found }
+			}
+			random_independent_ruler = {
+				limit = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					religion_group = muslim
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOR = {
+						trait = lich
+						trait = zombie
+					}
+					realm_size >= 15
+					capital_scope = {
+						OR = {
+							region = world_africa_north
+							region = world_middle_east
+						}
+					}
+					ai = yes
+					NOT = { war_with = ROOT }
+				}
+				save_global_event_target_as = pharaoh_leader
+				set_global_flag = pharaoh_leader_found
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = pharaoh_leader_found
+			}
+			clr_global_flag = pharaoh_leader_found
+			set_character_flag = pharaoh_crescent
+			any_independent_ruler = {
+				limit = {
+					independent = yes
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					religion_group = muslim
+					NOT = { character = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOR = {
+						trait = lich
+						trait = zombie
+					}
+					realm_size >= 8
+					capital_scope = {
+						OR = {
+							region = world_africa_north
+							region = world_middle_east
+						}
+					}
+				}
+				clr_character_flag = pharaoh_asked
+				set_character_flag = pharaoh_ally
+			}
+			# Paz entre os aliados da IA, para que todos consigam entrar
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = pharaoh_ally
+					ai = yes
+				}
+				any_war = {
+					limit = {
+						attacker = {
+							ai = yes
+							has_character_flag = pharaoh_ally
+						}
+						defender = { has_character_flag = pharaoh_ally }
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:pharaoh_leader = {
+				capital_scope = { save_event_target_as = pharaoh_muster }
+				set_character_flag = pharaoh_leader
+				wealth = 200
+				spawn_unit = {
+					province = event_target:pharaoh_muster
+					home = event_target:pharaoh_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.25
+					match_min = 2000
+					match_max = 8000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = pharaoh_crescent
+				}
+				if = {
+					limit = {
+						ROOT = { has_character_flag = pharaoh_serpent }
+					}
+					spawn_unit = {
+						province = event_target:pharaoh_muster
+						home = event_target:pharaoh_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.35
+						match_min = 4000
+						match_max = 12000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = pharaoh_crescent
+					}
+				}
+				unsafe_war = {
+					target = ROOT
+					casus_belli = pharaoh_war_of_the_crescent
+				}
+			}
+			long_character_event = { id = PHARAOH.98 }
+			character_event = { id = PHARAOH.99 days = 2 }
+			character_event = { id = PHARAOH.99 days = 45 }
+			character_event = { id = PHARAOH.99 days = 120 }
+		}
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.98
+	title = EVTNAME_PHARAOH_98
+	desc = EVTDESC_PHARAOH_98
+	picture = GFX_evt_crusaders
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = pharaoh_copts_friend
+			}
+			long_character_event = { id = PHARAOH.105 days = 20 }
+		}
+		if = {
+			limit = {
+				has_character_flag = pharaoh_dk_ally
+				has_character_modifier = pharaoh_dead_pact
+			}
+			long_character_event = { id = PHARAOH.287 days = 40 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_98
+		custom_tooltip = { text = pharaoh_war_tt }
+		add_character_modifier = { name = pharaoh_war_drums years = 3 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_98
+		custom_tooltip = { text = pharaoh_war_tt }
+		add_character_modifier = { name = pharaoh_come_out years = 3 }
+		ai_chance = { factor = 50 }
+	}
+}
+
+# PHARAOH.99 - Os aliados entram na guerra
+character_event = {
+	id = PHARAOH.99
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+		event_target:pharaoh_leader = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = pharaoh_ally
+				NOT = { character = event_target:pharaoh_leader }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:pharaoh_leader }
+				prisoner = no
+			}
+			if = {
+				limit = { ai = yes }
+				join_attacker_wars = event_target:pharaoh_leader
+			}
+			else_if = {
+				limit = { NOT = { has_character_flag = pharaoh_asked } }
+				set_character_flag = pharaoh_asked
+				long_character_event = { id = PHARAOH.100 }
+			}
+		}
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.100
+	title = EVTNAME_PHARAOH_100
+	desc = EVTDESC_PHARAOH_100
+	picture = GFX_evt_imam
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:pharaoh_leader = {
+			is_alive = yes
+			war_with = FROM
+		}
+		NOT = { war_with = event_target:pharaoh_leader }
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_100
+		custom_tooltip = { text = pharaoh_join_tt }
+		prestige = 200
+		piety = 100
+		join_attacker_wars = event_target:pharaoh_leader
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_100
+		piety = -50
+		ai_chance = { factor = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.101
+	title = EVTNAME_PHARAOH_101
+	desc = EVTDESC_PHARAOH_101
+	picture = GFX_evt_moors
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			any_vassal = {
+				limit = { is_kemetic_faith_trigger = no }
+				set_defacto_liege = THIS
+			}
+			if = {
+				limit = {
+					has_character_flag = pharaoh_serpent
+				}
+				clr_character_flag = pharaoh_serpent
+				remove_character_modifier = pharaoh_serpent
+				add_trait = wounded
+				set_variable = { which = pharaoh_maat value = 20 }
+				pharaoh_maat_band_effect = yes
+			}
+			any_independent_ruler = {
+				limit = { has_character_flag = pharaoh_ally }
+				clr_character_flag = pharaoh_ally
+				clr_character_flag = pharaoh_asked
+				add_character_modifier = { name = pharaoh_crescent_won years = 10 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_101
+		custom_tooltip = { text = pharaoh_free_tt }
+		add_character_modifier = { name = pharaoh_humbled years = 10 }
+		pharaoh_maat_down_5_effect = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.102
+	title = EVTNAME_PHARAOH_102
+	desc = EVTDESC_PHARAOH_102
+	picture = GFX_evt_victory_arch_byzantine
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = { has_character_flag = pharaoh_ally }
+				clr_character_flag = pharaoh_ally
+				clr_character_flag = pharaoh_asked
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_102
+		prestige = 1000
+		add_character_modifier = { name = pharaoh_stood duration = -1 }
+		pharaoh_maat_up_10_effect = yes
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_102
+		prestige = 500
+		add_character_modifier = { name = pharaoh_stood years = 20 }
+		pharaoh_maat_up_20_effect = yes
+		add_character_modifier = { name = pharaoh_pilgrim_peace years = 20 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.103
+	title = EVTNAME_PHARAOH_103
+	desc = EVTDESC_PHARAOH_103
+	picture = GFX_evt_bishop
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_103
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_copts_friend duration = -1 }
+		custom_tooltip = { text = pharaoh_copts_friend_tt }
+		hidden_effect = {
+			set_character_flag = pharaoh_copts_friend
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_103
+		add_character_modifier = { name = pharaoh_old_schools years = 20 }
+		custom_tooltip = { text = pharaoh_convert3_tt }
+		custom_tooltip = { text = pharaoh_copts_angry_tt }
+		hidden_effect = {
+			set_character_flag = pharaoh_copts_angry
+			random_realm_province = {
+				limit = {
+					region = custom_pharaoh_egypt
+					NOR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+						religion = atenist
+					}
+				}
+				religion = ROOT
+			}
+			random_realm_province = {
+				limit = {
+					region = custom_pharaoh_egypt
+					NOR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+						religion = atenist
+					}
+				}
+				religion = ROOT
+			}
+			random_realm_province = {
+				limit = {
+					region = custom_pharaoh_egypt
+					NOR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+						religion = atenist
+					}
+				}
+				religion = ROOT
+			}
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_PHARAOH_103
+		scaled_wealth = 0.5
+		add_character_modifier = { name = pharaoh_copts_taxed years = 15 }
+		pharaoh_maat_down_5_effect = yes
+		custom_tooltip = { text = pharaoh_copts_angry_tt }
+		hidden_effect = {
+			set_character_flag = pharaoh_copts_angry
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.104
+	title = EVTNAME_PHARAOH_104
+	desc = EVTDESC_PHARAOH_104
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_104
+		prestige = -100
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_copts_friend duration = -1 }
+		custom_tooltip = { text = pharaoh_copts_friend_tt }
+		hidden_effect = {
+			set_character_flag = pharaoh_copts_friend
+			remove_character_modifier = pharaoh_copts_taxed
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_104
+		add_character_modifier = { name = pharaoh_copt_revolt years = 5 }
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_PHARAOH_104
+		pharaoh_maat_down_20_effect = yes
+		prestige = 100
+		add_character_modifier = { name = pharaoh_copt_revolt years = 2 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.105
+	title = EVTNAME_PHARAOH_105
+	desc = EVTDESC_PHARAOH_105
+	picture = GFX_evt_longbowman
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_105
+		pharaoh_maat_up_5_effect = yes
+		custom_tooltip = { text = pharaoh_archers_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = pharaoh_muster }
+			spawn_unit = {
+				province = event_target:pharaoh_muster
+				home = event_target:pharaoh_muster
+				owner = THIS
+				troops = {
+						archers = { 3000 3000 }
+				}
+				earmark = pharaoh_ducks
+				reinforces = no
+				maintenance = no
+				merge = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.110
+	title = EVTNAME_PHARAOH_110
+	desc = EVTDESC_PHARAOH_110
+	picture = GFX_evt_courier
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_110
+		pharaoh_maat_up_5_effect = yes
+		add_character_modifier = { name = pharaoh_papers duration = -1 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_110
+		prestige = 100
+		ai_chance = { factor = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.111
+	title = EVTNAME_PHARAOH_111
+	desc = EVTDESC_PHARAOH_111
+	picture = GFX_evt_performing_experiments
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_111
+		wealth = -50
+		add_character_modifier = { name = pharaoh_new_nose duration = -1 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_111
+		prestige = 100
+		add_character_modifier = { name = pharaoh_old_nose duration = -1 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.112
+	title = EVTNAME_PHARAOH_112
+	desc = EVTDESC_PHARAOH_112
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_112
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_ozymandias duration = -1 }
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_112
+		wealth = -50
+		prestige = 250
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_PHARAOH_112
+		pharaoh_maat_down_10_effect = yes
+		prestige = 50
+		ai_chance = { factor = 20 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.113
+	title = EVTNAME_PHARAOH_113
+	desc = EVTDESC_PHARAOH_113
+	picture = GFX_evt_monk_muslim
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_113
+		wealth = -75
+		pharaoh_maat_up_5_effect = yes
+		add_character_modifier = { name = pharaoh_scribe_school duration = -1 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_113
+		prestige = 100
+		pharaoh_maat_down_5_effect = yes
+		ai_chance = { factor = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.114
+	title = EVTNAME_PHARAOH_114
+	desc = EVTDESC_PHARAOH_114
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_114
+		pharaoh_maat_up_5_effect = yes
+		add_character_modifier = { name = pharaoh_story years = 10 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_114
+		prestige = 50
+		ai_chance = { factor = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.115
+	title = EVTNAME_PHARAOH_115
+	desc = EVTDESC_PHARAOH_115
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_115
+		pharaoh_maat_up_5_effect = yes
+		add_character_modifier = { name = pharaoh_tomb_guides duration = -1 }
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_115
+		wealth = 150
+		pharaoh_maat_up_5_effect = yes
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_PHARAOH_115
+		pharaoh_maat_down_10_effect = yes
+		prestige = 150
+		ai_chance = { factor = 10 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.116
+	title = EVTNAME_PHARAOH_116
+	desc = EVTDESC_PHARAOH_116
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_116
+		wealth = 200
+		add_character_modifier = { name = pharaoh_obelisk_lent duration = -1 }
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_116
+		prestige = 250
+		ai_chance = { factor = 45 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.117
+	title = EVTNAME_PHARAOH_117
+	desc = EVTDESC_PHARAOH_117
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_117
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_ptolemy duration = -1 }
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_117
+		scaled_wealth = 0.75
+		prestige = 100
+		pharaoh_maat_down_5_effect = yes
+		ai_chance = { factor = 35 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.118
+	title = EVTNAME_PHARAOH_118
+	desc = EVTDESC_PHARAOH_118
+	picture = GFX_evt_ancient_egypt
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_118
+		wealth = -150
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_sphinx_yes duration = -1 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_118
+		piety = 50
+		ai_chance = { factor = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.119
+	title = EVTNAME_PHARAOH_119
+	desc = EVTDESC_PHARAOH_119
+	picture = GFX_evt_woman_at_window_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_119
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_nefertari duration = -1 }
+		ai_chance = { factor = 75 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_119
+		piety = 100
+		prestige = 50
+		ai_chance = { factor = 25 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.120
+	title = EVTNAME_PHARAOH_120
+	desc = EVTDESC_PHARAOH_120
+	picture = GFX_evt_court_physician
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_120
+		wealth = -100
+		add_character_modifier = { name = pharaoh_restitched years = 20 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_120
+		prestige = 100
+		add_character_modifier = { name = pharaoh_leaking years = 5 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.121
+	title = EVTNAME_PHARAOH_121
+	desc = EVTDESC_PHARAOH_121
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_121
+		pharaoh_maat_up_10_effect = yes
+		add_character_modifier = { name = pharaoh_sons_blessing duration = -1 }
+		ai_chance = { factor = 75 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_121
+		wealth = -50
+		prestige = 100
+		pharaoh_maat_up_5_effect = yes
+		ai_chance = { factor = 25 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.122
+	title = EVTNAME_PHARAOH_122
+	desc = EVTDESC_PHARAOH_122
+	picture = GFX_evt_market
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_122
+		add_character_modifier = { name = pharaoh_sobek years = 15 }
+		piety = 50
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_122
+		pharaoh_maat_up_5_effect = yes
+		piety = -50
+		ai_chance = { factor = 40 }
+	}
+}
+
+long_character_event = {
+	id = PHARAOH.123
+	title = EVTNAME_PHARAOH_123
+	desc = EVTDESC_PHARAOH_123
+	picture = GFX_evt_desert
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		pharaoh_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_PHARAOH_123
+		pharaoh_maat_up_5_effect = yes
+		add_character_modifier = { name = pharaoh_siwa_yes duration = -1 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_PHARAOH_123
+		prestige = 200
+		ai_chance = { factor = 30 }
+	}
+}

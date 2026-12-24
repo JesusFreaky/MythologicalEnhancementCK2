@@ -1,0 +1,182 @@
+# Mythological Enhancement: Ramesses. So mumias com eternal_dynasty_government constroem e usam
+castle = {
+	ca_pharaoh_temple_1 = {
+		desc = pharaoh_temple_desc
+
+		potential = {
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = mummy }
+		}
+
+		gold_cost = 200
+		build_time = 730
+
+		monthly_character_piety = 0.1
+		medjay_guard = 40
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 2.0
+	}
+	ca_pharaoh_temple_2 = {
+		desc = pharaoh_temple_desc
+
+		potential = {
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 3
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = mummy }
+		}
+		upgrades_from = ca_pharaoh_temple_1
+
+		gold_cost = 350
+		build_time = 1095
+
+		monthly_character_piety = 0.1
+		medjay_guard = 50
+		medjay_guard_defensive = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 4.0
+	}
+	ca_pharaoh_temple_3 = {
+		desc = pharaoh_temple_desc
+
+		potential = {
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 5
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = mummy }
+		}
+		upgrades_from = ca_pharaoh_temple_2
+
+		gold_cost = 500
+		build_time = 1095
+
+		monthly_character_piety = 0.15
+		medjay_guard = 70
+		medjay_guard_offensive = 0.1
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 6.0
+	}
+	ca_pharaoh_stables_1 = {
+		desc = pharaoh_stables_desc
+
+		potential = {
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 2
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = mummy }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		pharaoh_chariots = 20
+		pharaoh_chariots_morale = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 3.0
+	}
+	ca_pharaoh_stables_2 = {
+		desc = pharaoh_stables_desc
+
+		potential = {
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 4
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = mummy }
+		}
+		upgrades_from = ca_pharaoh_stables_1
+
+		gold_cost = 400
+		build_time = 1095
+
+		pharaoh_chariots = 35
+		pharaoh_chariots_offensive = 0.1
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 5.0
+	}
+	ca_pharaoh_nilometer = {
+		desc = pharaoh_nilometer_desc
+
+		potential = {
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = mummy
+				government = eternal_dynasty_government
+			}
+			region = custom_pharaoh_egypt
+		}
+		is_active_trigger = {
+			holder_scope = { trait = mummy }
+		}
+
+		gold_cost = 180
+		build_time = 540
+
+		tax_income = 3
+
+		ai_creation_factor = 130
+		extra_tech_building_start = 2.0
+	}
+}

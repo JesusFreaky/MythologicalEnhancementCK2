@@ -1,0 +1,1939 @@
+namespace = MAZDA
+# Mythological Enhancement: a religiao de Ahura Mazda, para todo governante da fe
+# 1-3 relogios | 10-19 festas | 20-39 patronos | 40-44 ponte Chinvat | 50-69 vida da fe | 70-79 outras seitas e povo
+
+# Relogio anual da fe
+character_event = {
+	id = MAZDA.1
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+	min_age = 16
+	prisoner = no
+	religion_group = zoroastrian_group
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = garsh_truth_set } }
+			set_character_flag = garsh_truth_set
+			set_variable = { which = garsh_truth value = 50 }
+		}
+		random = {
+			chance = 20
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_50
+					}
+					long_character_event = { id = MAZDA.50 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_51
+					}
+					long_character_event = { id = MAZDA.51 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_52
+					}
+					long_character_event = { id = MAZDA.52 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_53
+					}
+					long_character_event = { id = MAZDA.53 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_54
+					}
+					long_character_event = { id = MAZDA.54 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_55
+					}
+					long_character_event = { id = MAZDA.55 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_56
+					}
+					long_character_event = { id = MAZDA.56 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_57
+					}
+					long_character_event = { id = MAZDA.57 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_58
+					}
+					long_character_event = { id = MAZDA.58 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_59
+					}
+					long_character_event = { id = MAZDA.59 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_60
+					}
+					long_character_event = { id = MAZDA.60 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_61
+					}
+					long_character_event = { id = MAZDA.61 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_62
+					}
+					long_character_event = { id = MAZDA.62 days = 30 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						has_character_flag = mazda_seen_63
+					}
+					long_character_event = { id = MAZDA.63 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_manah }
+					}
+					long_character_event = { id = MAZDA.31 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_asha }
+					}
+					long_character_event = { id = MAZDA.32 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_xshathra }
+					}
+					long_character_event = { id = MAZDA.33 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_armaiti }
+					}
+					long_character_event = { id = MAZDA.34 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_haurvatat }
+					}
+					long_character_event = { id = MAZDA.35 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_ameretat }
+					}
+					long_character_event = { id = MAZDA.36 days = 30 random = 200 }
+				}
+				14 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_modifier = mazda_spenta }
+					}
+					long_character_event = { id = MAZDA.37 days = 30 random = 200 }
+				}
+				5 = { }
+			}
+		}
+	}
+}
+
+# As tres festas
+long_character_event = {
+	id = MAZDA.10
+	title = EVTNAME_MAZDA_10
+	desc = EVTDESC_MAZDA_10
+	picture = GFX_evt_zoroastrian_fire
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_10
+		hidden_effect = {
+			long_character_event = { id = MAZDA.11 days = 5 }
+		}
+		custom_tooltip = { text = mazda_nowruz_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_10
+		hidden_effect = {
+			long_character_event = { id = MAZDA.12 days = 5 }
+		}
+		custom_tooltip = { text = mazda_sadeh_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_10
+		hidden_effect = {
+			long_character_event = { id = MAZDA.13 days = 5 }
+		}
+		custom_tooltip = { text = mazda_mehregan_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# Nowruz
+long_character_event = {
+	id = MAZDA.11
+	title = EVTNAME_MAZDA_11
+	desc = EVTDESC_MAZDA_11
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_11
+		add_character_modifier = { name = mazda_spring years = 3 }
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_11
+		wealth = -50
+		piety = 150
+		add_character_modifier = { name = mazda_spring years = 3 }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_11
+		prestige = 150
+		add_character_modifier = { name = mazda_spring years = 3 }
+		custom_tooltip = { text = mazda_jump_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Sadeh
+long_character_event = {
+	id = MAZDA.12
+	title = EVTNAME_MAZDA_12
+	desc = EVTDESC_MAZDA_12
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_12
+		add_character_modifier = { name = mazda_midwinter years = 3 }
+		prestige = 100
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_12
+		add_character_modifier = { name = mazda_midwinter years = 3 }
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_12
+		wealth = 40
+		add_character_modifier = { name = mazda_midwinter years = 3 }
+		custom_tooltip = { text = mazda_truth_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -3 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Mehregan
+long_character_event = {
+	id = MAZDA.13
+	title = EVTNAME_MAZDA_13
+	desc = EVTDESC_MAZDA_13
+	picture = GFX_evt_fancy_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_13
+		wealth = -60
+		add_character_modifier = { name = mazda_contracts years = 3 }
+		custom_tooltip = { text = mazda_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 110 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_13
+		change_intrigue = 1
+		add_character_modifier = { name = mazda_contracts years = 3 }
+		custom_tooltip = { text = mazda_truth_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -6 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_13
+		change_stewardship = 1
+		add_character_modifier = { name = mazda_contracts years = 3 }
+		custom_tooltip = { text = mazda_read_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# A escolha do patrono
+long_character_event = {
+	id = MAZDA.20
+	title = EVTNAME_MAZDA_20
+	desc = EVTDESC_MAZDA_20
+	picture = GFX_evt_holy_light
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_20
+		custom_tooltip = { text = mazda_p1_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_manah duration = -1 }
+		ai_chance = {
+			factor = 18
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_20
+		custom_tooltip = { text = mazda_p2_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_asha duration = -1 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_20
+		custom_tooltip = { text = mazda_p3_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_xshathra duration = -1 }
+		ai_chance = {
+			factor = 22
+		}
+	}
+
+	option = {
+		name = EVTOPTD_MAZDA_20
+		custom_tooltip = { text = mazda_p_more_tt }
+		hidden_effect = {
+			long_character_event = { id = MAZDA.21 days = 1 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Os outros quatro
+long_character_event = {
+	id = MAZDA.21
+	title = EVTNAME_MAZDA_21
+	desc = EVTDESC_MAZDA_21
+	picture = GFX_evt_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_21
+		custom_tooltip = { text = mazda_p4_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_armaiti duration = -1 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_21
+		custom_tooltip = { text = mazda_p5_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_haurvatat duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_21
+		custom_tooltip = { text = mazda_p6_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_ameretat duration = -1 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTD_MAZDA_21
+		custom_tooltip = { text = mazda_p7_tt }
+		hidden_effect = {
+			remove_character_modifier = mazda_manah
+			remove_character_modifier = mazda_asha
+			remove_character_modifier = mazda_xshathra
+			remove_character_modifier = mazda_armaiti
+			remove_character_modifier = mazda_haurvatat
+			remove_character_modifier = mazda_ameretat
+			remove_character_modifier = mazda_spenta
+		}
+		add_character_modifier = { name = mazda_spenta duration = -1 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Vohu Manah
+long_character_event = {
+	id = MAZDA.31
+	title = EVTNAME_MAZDA_31
+	desc = EVTDESC_MAZDA_31
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_manah
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_31
+		change_diplomacy = 1
+		prestige = 50
+		custom_tooltip = { text = mazda_truth_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 3 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_31
+		wealth = 30
+		piety = 50
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Asha
+long_character_event = {
+	id = MAZDA.32
+	title = EVTNAME_MAZDA_32
+	desc = EVTDESC_MAZDA_32
+	picture = GFX_evt_judged_by_ruler
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_asha
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_32
+		custom_tooltip = { text = mazda_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		change_learning = 1
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_32
+		piety = 200
+		custom_tooltip = { text = mazda_truth_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -3 }
+			garsh_truth_effect = yes
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# Khshathra
+long_character_event = {
+	id = MAZDA.33
+	title = EVTNAME_MAZDA_33
+	desc = EVTDESC_MAZDA_33
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_xshathra
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_33
+		change_martial = 1
+		prestige = 100
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_33
+		piety = 100
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		change_stewardship = 1
+		ai_chance = {
+			factor = 45
+		}
+	}
+}
+
+# Armaiti
+long_character_event = {
+	id = MAZDA.34
+	title = EVTNAME_MAZDA_34
+	desc = EVTDESC_MAZDA_34
+	picture = GFX_evt_autumn_harvest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_armaiti
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_34
+		change_stewardship = 1
+		piety = 100
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_34
+		prestige = 200
+		custom_tooltip = { text = mazda_truth_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -4 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Haurvatat
+long_character_event = {
+	id = MAZDA.35
+	title = EVTNAME_MAZDA_35
+	desc = EVTDESC_MAZDA_35
+	picture = GFX_evt_river
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_haurvatat
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_35
+		trigger = {
+			wealth >= 50
+		}
+		wealth = -50
+		piety = 100
+		custom_tooltip = { text = mazda_truth_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 4 }
+			garsh_truth_effect = yes
+		}
+		custom_tooltip = { text = mazda_wash_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_35
+		prestige = 75
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Ameretat
+long_character_event = {
+	id = MAZDA.36
+	title = EVTNAME_MAZDA_36
+	desc = EVTDESC_MAZDA_36
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_ameretat
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_36
+		change_diplomacy = 1
+		piety = 200
+		custom_tooltip = { text = mazda_truth_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 4 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_36
+		prestige = 250
+		add_trait = stressed
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_36
+		wealth = 300
+		piety = -200
+		custom_tooltip = { text = mazda_truth_down_12_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -12 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Spenta Mainyu
+long_character_event = {
+	id = MAZDA.37
+	title = EVTNAME_MAZDA_37
+	desc = EVTDESC_MAZDA_37
+	picture = GFX_evt_charity
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+		has_character_modifier = mazda_spenta
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_37
+		custom_tooltip = { text = mazda_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		piety = 100
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_37
+		piety = 50
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# A ponte Chinvat. ROOT = herdeiro, FROMFROM = quem morreu
+character_event = {
+	id = MAZDA.40
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROMFROM = {
+			religion_group = zoroastrian_group
+			NOT = { religion = manichaean }
+			has_character_flag = garsh_truth_set
+		}
+		religion_group = zoroastrian_group
+		NOT = { has_character_flag = mazda_bridge }
+		OR = {
+			dynasty = FROMFROM
+			is_child_of = FROMFROM
+		}
+	}
+
+	immediate = {
+		set_character_flag = mazda_bridge
+		if = {
+			limit = { FROMFROM = { check_variable = { which = garsh_truth value >= 60 } } }
+			long_character_event = { id = MAZDA.41 days = 20 }
+		}
+		else_if = {
+			limit = { FROMFROM = { NOT = { check_variable = { which = garsh_truth value >= 40 } } } }
+			long_character_event = { id = MAZDA.43 days = 20 }
+		}
+		else = {
+			long_character_event = { id = MAZDA.42 days = 20 }
+		}
+	}
+}
+
+# A ponte larga
+long_character_event = {
+	id = MAZDA.41
+	title = EVTNAME_MAZDA_41
+	desc = EVTDESC_MAZDA_41
+	picture = GFX_evt_holy_light
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_41
+		piety = 200
+		add_character_modifier = { name = mazda_bridge_wide years = 15 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# A ponte comum
+long_character_event = {
+	id = MAZDA.42
+	title = EVTNAME_MAZDA_42
+	desc = EVTDESC_MAZDA_42
+	picture = GFX_evt_river
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_42
+		piety = 100
+		custom_tooltip = { text = mazda_bridge_plain_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+# A ponte fina
+long_character_event = {
+	id = MAZDA.43
+	title = EVTNAME_MAZDA_43
+	desc = EVTDESC_MAZDA_43
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_43
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		piety = 200
+		custom_tooltip = { text = mazda_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_43
+		add_trait = stressed
+		piety = 100
+		custom_tooltip = { text = mazda_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_43
+		add_character_modifier = { name = mazda_bridge_thin years = 10 }
+		custom_tooltip = { text = mazda_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A roupa e o cordao
+long_character_event = {
+	id = MAZDA.50
+	title = EVTNAME_MAZDA_50
+	desc = EVTDESC_MAZDA_50
+	picture = GFX_evt_child_reading
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_50
+		custom_tooltip = { text = mazda_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		piety = 75
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = mazda_seen_50
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_50
+		prestige = 50
+		piety = 50
+		hidden_effect = {
+			set_character_flag = mazda_seen_50
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_50
+		change_intrigue = 1
+		hidden_effect = {
+			set_character_flag = mazda_seen_50
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# O imposto
+long_character_event = {
+	id = MAZDA.51
+	title = EVTNAME_MAZDA_51
+	desc = EVTDESC_MAZDA_51
+	picture = GFX_evt_pilgrims_epic_journey
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_51
+		wealth = -75
+		custom_tooltip = { text = mazda_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = mazda_forty years = 15 }
+		hidden_effect = {
+			set_character_flag = mazda_seen_51
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 0
+				NOT = { wealth = 125 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_51
+		change_martial = 1
+		add_character_modifier = { name = mazda_border years = 10 }
+		hidden_effect = {
+			set_character_flag = mazda_seen_51
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_51
+		wealth = 100
+		custom_tooltip = { text = mazda_truth_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -6 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_51
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# O fogo cansado
+long_character_event = {
+	id = MAZDA.52
+	title = EVTNAME_MAZDA_52
+	desc = EVTDESC_MAZDA_52
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_52
+		piety = 200
+		prestige = 50
+		custom_tooltip = { text = mazda_truth_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 4 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_52
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_52
+		change_learning = 1
+		piety = 150
+		custom_tooltip = { text = mazda_carry_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_52
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_52
+		change_stewardship = 1
+		piety = -75
+		hidden_effect = {
+			set_character_flag = mazda_seen_52
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Haoma
+long_character_event = {
+	id = MAZDA.53
+	title = EVTNAME_MAZDA_53
+	desc = EVTDESC_MAZDA_53
+	picture = GFX_evt_magic_ritual
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_53
+		random_list = {
+			60 = {
+				change_learning = 1
+				piety = 100
+			}
+			40 = {
+				add_trait = stressed
+			}
+		}
+		custom_tooltip = { text = mazda_haoma_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_53
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_53
+		change_diplomacy = 1
+		custom_tooltip = { text = mazda_truth_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 3 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_53
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_53
+		change_intrigue = 1
+		custom_tooltip = { text = mazda_truth_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -4 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_53
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Zurvan
+long_character_event = {
+	id = MAZDA.54
+	title = EVTNAME_MAZDA_54
+	desc = EVTDESC_MAZDA_54
+	picture = GFX_evt_quarrel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_54
+		change_learning = 2
+		piety = -50
+		hidden_effect = {
+			set_character_flag = mazda_seen_54
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_54
+		piety = 150
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_54
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_54
+		change_diplomacy = 1
+		custom_tooltip = { text = mazda_locked_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_54
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# O calendario
+long_character_event = {
+	id = MAZDA.55
+	title = EVTNAME_MAZDA_55
+	desc = EVTDESC_MAZDA_55
+	picture = GFX_evt_scientist
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_55
+		change_learning = 1
+		wealth = -50
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = mazda_calendar years = 20 }
+		hidden_effect = {
+			set_character_flag = mazda_seen_55
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_55
+		prestige = 100
+		custom_tooltip = { text = mazda_truth_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -6 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_55
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_55
+		wealth = -80
+		piety = 100
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = mazda_seen_55
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 130 }
+			}
+		}
+	}
+}
+
+# O sapo
+long_character_event = {
+	id = MAZDA.56
+	title = EVTNAME_MAZDA_56
+	desc = EVTDESC_MAZDA_56
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_56
+		custom_tooltip = { text = mazda_truth_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 4 }
+			garsh_truth_effect = yes
+		}
+		custom_tooltip = { text = mazda_frog_tt }
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = mazda_seen_56
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_56
+		piety = 100
+		hidden_effect = {
+			set_character_flag = mazda_seen_56
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# A torre nova
+long_character_event = {
+	id = MAZDA.57
+	title = EVTNAME_MAZDA_57
+	desc = EVTDESC_MAZDA_57
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_57
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		prestige = 75
+		hidden_effect = {
+			set_character_flag = mazda_seen_57
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_57
+		wealth = 200
+		custom_tooltip = { text = mazda_truth_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -6 }
+			garsh_truth_effect = yes
+		}
+		custom_tooltip = { text = mazda_eagle_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_57
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# O homem de vermelho
+long_character_event = {
+	id = MAZDA.58
+	title = EVTNAME_MAZDA_58
+	desc = EVTDESC_MAZDA_58
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_58
+		change_diplomacy = 1
+		wealth = -100
+		custom_tooltip = { text = mazda_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = mazda_red years = 10 }
+		hidden_effect = {
+			set_character_flag = mazda_seen_58
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_58
+		change_intrigue = 2
+		prestige = 100
+		custom_tooltip = { text = mazda_red_west_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_58
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_58
+		change_martial = 1
+		prestige = 100
+		custom_tooltip = { text = mazda_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_58
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O gato e o cao
+long_character_event = {
+	id = MAZDA.59
+	title = EVTNAME_MAZDA_59
+	desc = EVTDESC_MAZDA_59
+	picture = GFX_evt_horse_friend
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_59
+		change_learning = 1
+		prestige = 50
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_59
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_59
+		piety = 150
+		hidden_effect = {
+			set_character_flag = mazda_seen_59
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_59
+		custom_tooltip = { text = mazda_dog_tt }
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = mazda_seen_59
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# O livro perdido
+long_character_event = {
+	id = MAZDA.60
+	title = EVTNAME_MAZDA_60
+	desc = EVTDESC_MAZDA_60
+	picture = GFX_evt_book_carolingian_script
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_60
+		wealth = -40
+		change_learning = 2
+		piety = 150
+		hidden_effect = {
+			set_character_flag = mazda_seen_60
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0
+				NOT = { wealth = 90 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_60
+		piety = 250
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		custom_tooltip = { text = mazda_dough_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_60
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# O casamento do vizinho
+long_character_event = {
+	id = MAZDA.61
+	title = EVTNAME_MAZDA_61
+	desc = EVTDESC_MAZDA_61
+	picture = GFX_evt_marriage
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_61
+		custom_tooltip = { text = mazda_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		change_stewardship = 1
+		piety = 50
+		hidden_effect = {
+			set_character_flag = mazda_seen_61
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_61
+		prestige = 75
+		wealth = -40
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = mazda_seen_61
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_61
+		piety = 100
+		custom_tooltip = { text = mazda_truth_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -3 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_61
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O vento
+long_character_event = {
+	id = MAZDA.62
+	title = EVTNAME_MAZDA_62
+	desc = EVTDESC_MAZDA_62
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_62
+		custom_tooltip = { text = mazda_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		add_trait = stressed
+		custom_tooltip = { text = mazda_wind_tt }
+		hidden_effect = {
+			set_character_flag = mazda_seen_62
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_62
+		wealth = -30
+		piety = 75
+		hidden_effect = {
+			set_character_flag = mazda_seen_62
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_62
+		change_intrigue = 2
+		custom_tooltip = { text = mazda_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = mazda_seen_62
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# O estudante
+long_character_event = {
+	id = MAZDA.63
+	title = EVTNAME_MAZDA_63
+	desc = EVTDESC_MAZDA_63
+	picture = GFX_evt_gathering_of_minds
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_63
+		change_learning = 1
+		piety = 100
+		add_character_modifier = { name = mazda_student years = 15 }
+		hidden_effect = {
+			set_character_flag = mazda_seen_63
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_63
+		custom_tooltip = { text = mazda_truth_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 4 }
+			garsh_truth_effect = yes
+		}
+		prestige = 75
+		hidden_effect = {
+			set_character_flag = mazda_seen_63
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# As outras chamas
+long_character_event = {
+	id = MAZDA.70
+	title = EVTNAME_MAZDA_70
+	desc = EVTDESC_MAZDA_70
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_70
+		custom_tooltip = { text = mazda_truth_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 6 }
+			garsh_truth_effect = yes
+		}
+		piety = -100
+		add_character_modifier = { name = mazda_room years = 10 }
+		custom_tooltip = { text = mazda_room_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_MAZDA_70
+		change_learning = 2
+		piety = 100
+		wealth = -50
+		custom_tooltip = { text = mazda_soup_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_MAZDA_70
+		piety = 200
+		custom_tooltip = { text = mazda_truth_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -4 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = mazda_one_book years = 10 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Uma provincia volta para a fe
+character_event = {
+	id = MAZDA.71
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = {
+				NOT = { religion_group = zoroastrian_group }
+				region = world_middle_east_persia
+			}
+			religion = ROOT
+			add_province_modifier = {
+				name = mazda_shirts
+				years = 10
+			}
+		}
+	}
+}
+
+# O livro da fe
+long_character_event = {
+	id = MAZDA.72
+	title = EVTNAME_MAZDA_72
+	desc = EVTDESC_MAZDA_72
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		NOT = { religion = manichaean }
+	}
+
+	option = {
+		name = EVTOPTA_MAZDA_72
+		ai_chance = {
+			factor = 100
+		}
+	}
+}

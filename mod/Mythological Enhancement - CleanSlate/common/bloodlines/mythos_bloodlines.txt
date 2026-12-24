@@ -744,7 +744,7 @@ BL_house_of_dracula = {
 	flags = { vampiric_inheritance house_of_dracula }
 }
 
-# Gilgamesh de Tabaristan (268589)
+# Garshasp de Tabaristan (268589)
 BL_nephilim_descendant = {
 	martial = 1
 	health = 1
@@ -801,4 +801,64 @@ BL_septim = {
 	allow_bastards = yes
 	picture = GFX_bloodlines_symbol_eternal_flame
 	flags = { duel_advantage_dragon septim historical_bloodline }
+}
+
+# Tiamat: quem virou o corpo dela
+BL_tiamat = {
+	martial = 3
+	learning = 2
+	health = 2
+	combat_rating = 20
+	general_opinion = -10
+	command_modifier = {
+		morale_offence = 0.05
+	}
+	inheritance = all_descendants
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_eternal_flame
+	flags = { tiamat_blood historical_bloodline }
+}
+
+# O dragao que devorou Tiamat e virou deus
+BL_devourer = {
+	martial = 2
+	diplomacy = 2
+	health = 3
+	combat_rating = 15
+	vassal_opinion = 10
+	draconic_pagan_opinion = 15
+	draconic_pagan_reformed_opinion = 15
+	monthly_character_prestige = 1
+	monthly_character_piety = 1
+	inheritance = all_descendants
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_eternal_flame_blue
+	flags = { devourer_blood historical_bloodline }
+}
+
+BL_living_house = {
+	diplomacy = 2
+	stewardship = 2
+	health = 1
+	general_opinion = 5
+	kemetic_pagan_opinion = 15
+	kemetic_pagan_reformed_opinion = 15
+	monthly_character_prestige = 0.5
+	inheritance = all_descendants
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_monumental
+	flags = { living_house_blood historical_bloodline }
+}
+
+# Quem prendeu Zahhak de novo e ficou com o trono
+BL_garsh_kings = {
+	martial = 1
+	diplomacy = 2
+	combat_rating = 8
+	vassal_opinion = 5
+	monthly_character_prestige = 1
+	inheritance = all_descendants
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_zoroastrian
+	flags = { historical_bloodline }
 }

@@ -1,0 +1,41 @@
+# Mythological Enhancement: caminho do Arthur
+arthur_become_trained_warrior_effect = {
+	if = {
+		limit = { trait = poor_warrior }
+		remove_trait = poor_warrior
+	}
+	if = {
+		limit = { trait = skilled_warrior }
+		remove_trait = skilled_warrior
+	}
+	add_trait = trained_warrior
+}
+
+arthur_become_skilled_warrior_effect = {
+	if = {
+		limit = { trait = poor_warrior }
+		remove_trait = poor_warrior
+	}
+	if = {
+		limit = { trait = trained_warrior }
+		remove_trait = trained_warrior
+	}
+	add_trait = skilled_warrior
+}
+
+arthur_become_master_warrior_effect = {
+	if = {
+		limit = { trait = poor_warrior }
+		remove_trait = poor_warrior
+	}
+	if = {
+		limit = { trait = trained_warrior }
+		remove_trait = trained_warrior
+	}
+	if = {
+		limit = { trait = skilled_warrior }
+		remove_trait = skilled_warrior
+	}
+	add_trait = master_warrior
+}
+

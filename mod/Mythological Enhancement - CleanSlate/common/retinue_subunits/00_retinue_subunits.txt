@@ -93,6 +93,11 @@ RETTYPE_SKIR1 = {
 		can_have_retinues = yes
 		is_nomadic = no
 		is_tribal = no
+		# Mythos: rei e imperador da IA nao escolhem as retinues mais fracas
+		OR = {
+			ai = no
+			NOT = { higher_tier_than = DUKE }
+		}
 	NOT = { trait = zombie } }
 
 	modifier = {
@@ -113,6 +118,11 @@ RETTYPE_SKIR2 = {
 		can_have_retinues = yes
 		is_nomadic = no
 		is_tribal = no
+		# Mythos: rei e imperador da IA nao escolhem as retinues mais fracas
+		OR = {
+			ai = no
+			NOT = { higher_tier_than = DUKE }
+		}
 	NOT = { trait = zombie } }
 
 	modifier = {

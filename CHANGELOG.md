@@ -2,6 +2,207 @@
 
 ## Em develop
 
+## Zoroastrismo, Ramesses, Necrontyr, Tiber Septim e IA (24/12/2026, noite)
+
+- **Ritmo da tecnologia:** um arquivo antigo de ajustes anulava o ritmo que tínhamos combinado. O nível 0 "ideal" volta para 500 e o nível 8 para 1250 (estava em 850 e 1600), e cada nível adiantado encarece 60% em vez de 200%. A difusão entre vizinhos fica em 0,05 (estava em 0,10), como planejado.
+
+### Correções do primeiro teste do Garshasp
+
+- **Gigantes com tipo fixo:** o Garshasp agora é sempre Frost Giant. O jogo sorteava o tipo dele e de outros 27 gigantes, que também ficaram fixos conforme a lenda de cada um.
+- **Tropas nas construções:** Medjay, carros de guerra, Imortais e Catafractários não chegavam pelas construções do Egito e da Pérsia. Agora chegam.
+- **Satrapia:** o governo volta a aumentar o limite de vassalos, e cada faixa de sátrapas melhora a opinião dos vassalos.
+
+### Zoroastrismo, parte 4: as satrapias e o mundo
+
+- **Governo novo, Satrapia:** para todo rei zoroastrista independente com 8 condados na Pérsia, ou para quem escolheu o final Rei dos Reis. O rei nomeia sátrapas, cobra tributo, constrói a Estrada Real e cuida da **Ordem Real**, de 0 a 100. Ordem alta dá renda e obediência. Ordem baixa traz revolta. Os herdeiros mantêm o governo.
+- **Olhos do Rei:** inspetores que contam a prata dos sátrapas e podem achar um servo do Zahhak.
+- **Tropas:** Imortais, Catafractários e Daylamitas, em número pequeno.
+- **Construções:** Templo do Fogo, Palácio do Sátrapa, Quartel dos Imortais e Estábulos Reais.
+- **Bagdá reage em etapas:** a cobrança, o governador novo e, depois de duas ofensas, o exército. Dá para pagar, enfrentar ou convencer.
+- **O resto do mundo também:** os outros senhores da fé, Constantinopla, o barco para a Índia, a Ibéria da Tiamat, os reis mortos-vivos e, para quem anda com a Mentira, o Vlad.
+- **867 e 936:** Rostam e Shahriyar carregam a história e podem tentar acordar o Garshasp.
+- **1066:** um nobre persa pode achar um fogo aceso atrás da parede e voltar à fé.
+- **O livro do reino:** decisão que explica todas as regras.
+
+### Zoroastrismo, parte 3: a religião
+
+- Vale para todo governante zoroastrista, mazdaki ou sogdiano, em qualquer data. A IA também usa.
+- **Verdade e Mentira** agora acompanham todos os governantes da fé, não só o Garshasp.
+- **Três festas:** Nowruz, Sadeh e Mehregan, cada uma com escolhas e uma bênção de 3 anos.
+- **Sete patronos:** os Imortais Generosos. Cada um dá um bônus e traz visitas próprias.
+- **Os três Grandes Fogos** podem ser acesos por quem tiver o condado no reino.
+- **Torre do Silêncio** na capital e **a camisa e o cordão**, que trazem condados persas de volta para a fé.
+- **A ponte Chinvat:** quando um governante morre, o herdeiro sonha com a ponte, larga ou fina conforme a Verdade de quem morreu.
+- **Conselho com as outras seitas** e 14 eventos da vida da fé.
+- **O livro da fé:** decisão que explica todas as regras.
+
+### Zoroastrismo, parte 2: Zahhak e os descendentes
+
+- **Os pregos do Damavand:** depois da jornada, um sinal por ano. Os dois cozinheiros que salvam rapazes, a voz que oferece favores, as aldeias que deixam a porta aberta e o pedido de ajuda aos vizinhos mudam a guerra que vem.
+- **Zahhak sempre sai:** entre seis e dez anos depois da jornada. É uma guerra só, contra um exército que cresce com o reino. Os rapazes salvos, os ferreiros e os vizinhos lutam ao lado de quem os ajudou.
+- **Duelo na ponte:** decisão para desafiar Zahhak. A maça, os três fogos e a Verdade pesam no resultado.
+- **Perder não acaba a campanha:** ele come até ficar satisfeito, dorme doze anos e volta para o herdeiro.
+- **Quatro finais:** queimar a Mentira, ficar com o trono, dormir na montanha com ele ou pôr as cobras nos próprios ombros.
+- **As contas dos antepassados:** o que se fez ao Fogo, à feiticeira, aos gigantes, aos ferreiros e ao Simurgh volta para os filhos e netos.
+- **Vida depois do final:** cada final deixa um bônus de família, eventos e uma decisão própria para os descendentes.
+
+### Zoroastrismo, parte 1: Garshasp
+
+- **Garshasp no lugar de Gilgamesh:** o gigante do Tabaristão agora é o matador de dragões persa que dormia na neve do Monte Damavand. A corte dele também ganhou nomes persas.
+- **Escolha no começo:** Guardião do Fogo, Rei dos Reis ou herói sem dono. Cada rumo muda os bônus e as escolhas da IA.
+- **Jornada de 14 capítulos, um por ano:** o caldeirão, os três grandes fogos, a feiticeira do poço, os sete gigantes, o Simurgh, o avental de Kaveh, o monstro do mar, o Div Branco, a maça com cabeça de touro e, no fim, Zahhak dentro da montanha.
+- **Verdade e Mentira:** uma medida de 0 a 100 que muda conforme as escolhas. Os dois lados dão poder.
+- **A montanha livre:** decisão para romper com Bagdá e guerra para tomar a Pérsia, um ducado por vez.
+- **A história passa para o herdeiro:** ele escolhe entre o Fogo, a Coroa e a Maça, pode pedir conselho ao Garshasp e tentar erguer a maça dele. Se a linhagem perder tudo, outro governante zoroastrista assume.
+- **O Livro do Fogo:** decisão que mostra onde a história está e o que vem depois.
+
+### Ícone da busca pelo Graal
+- A decisão da busca pelo Graal ganhou ícone.
+
+
+### Ícones das ambições no molde do CK2
+
+- Os 19 ícones das nossas ambições foram refeitos no molde do jogo base: disco com aro chanfrado, fundo fosco na cor do tema e ilustração sombreada, no lugar dos desenhos chapados.
+
+### Ícones de traços nos moldes do CK2
+
+- Os ícones de traços do Mythos agora seguem o molde de cada grupo do jogo: congênitos no coração (verde, azul ou dourado), líderes no quadro laranja, combate, ordens e estilo de vida no escudo, doenças no coração vermelho e padres indignos no selo preto.
+- **Raças** ganharam um molde próprio, o hexágono, com uma cor para cada família: vampiro, lobo, gigante, dragão, divino, morto-vivo e espírito. Idade, fome, controle, tamanho e pureza usam o mesmo molde.
+- **Magia** ganhou um molde próprio, a estrela arcana, com cruzes brancas marcando o nível. Talentos de magia que passam pelo sangue usam um coração roxo.
+
+### Tiber Septim: a jornada do Last Dragonborn
+
+- **Nove capítulos, um por ano:** Tiber começa como um duque pequeno e vai se preparando, da palavra na parede até o salão dos mortos. Cada capítulo tem escolhas que mudam os traços, os atributos e os Gritos dele.
+- **Um duelo no fim, sem guerra própria:** a guerra contra Tiamat continua sendo a do Conselho das Asas, e Tiber luta nela. Depois dela, ele desafia o corpo de Tiamat para um duelo. Se o Conselho não se formar, o duelo vem 4 anos depois da quinta cabeça.
+- **Consumir Tiamat:** no fim do duelo, ele pode consumi-la e virar semideus. Em troca, abre mão da coroa da Andaluzia. Por ter sangue humano, ele nunca é possuído por ela: passa por três provações, uma a cada 3 anos, e no fim escolhe entre domá-la (o conquistador) e dar paz a ela (o rei, com bênção para os filhos).
+- **War of the Bell:** no meio da jornada ele pode lutar por uma coroa da Ibéria. As outras ficam para depois de Tiamat cair, e nunca durante a guerra do Conselho.
+- **Ele não some mais:** a IA sai da prisão, da vassalagem e da dívida. Sem terra, ele retoma Lleida. A primeira derrota no duelo nunca mata.
+- **Septim Dominion:** depois de vencer Tiamat, com 10 condados na Ibéria e uma coroa de rei, ele pode fundar um império.
+- A caça a dragões agora pode ser feita uma vez por ano, mesmo em guerra.
+
+### Ramesses: três escolhas no começo e nove tramas novas
+
+- **Três escolhas quando ele acorda**, para o jogador e para a IA: como tomar o Egito, como pôr o mundo em ordem (os quatro caminhos) e quem ele procura primeiro.
+- **Quatro jeitos de tomar o Egito:** a Guerra Aberta, como antes; o Faraó Oculto, que junta seguidores em segredo e, ao tirar a máscara, levanta até 6 condados de uma vez; o Libertador, em que os condados se rebelam e entram no reino com lordes coptas; e o Amigo de Constantinopla, com o exército do imperador, o Serapeum, a Biblioteca e uma conta para pagar depois de dez anos.
+- **Nefertari:** ele procura o túmulo dela e escolhe entre acordá-la ou deixá-la dormir. Se o rito falhar, outra coisa acorda com o rosto dela.
+- **Khaemwaset**, o filho mago, volta e quer o Livro de Thoth. Pode ser leal ou se voltar contra o pai.
+- **O Êxodo:** ele pode fazer as pazes com o povo que partiu ou repetir o erro e as pragas.
+- **Pacto com Set:** três preços em troca de força e de ajuda na luta contra Apep.
+- **Os dois reis mortos:** o rei de Necrontyr escreve. Dá para fazer guerra por tributo, um tratado de 20 anos ou uma aliança contra os vivos.
+- **O Último Pôr do Sol:** depois de vencer Apep, ele pode trocar a imortalidade por 15 a 20 anos de vida comum e fundar a linhagem Blood of the Living House.
+- O livro The Book of the Two Lands ganhou páginas sobre os jeitos de tomar o Egito e as novas histórias.
+
+### Ramesses: o rei que acordou sozinho
+
+- **Trama nova:** Ramesses acordou, e os deuses não responderam. Ele precisa juntar as duas coroas, refazer o Egito antigo e descobrir por que só ele se levantou. A decisão **The Book of the Two Lands** explica tudo dentro do jogo.
+- **Ma'at, de 0 a 100:** as escolhas pesam o coração do faraó. Ma'at alta traz renda, lealdade, boas cheias do Nilo e o povo de volta à fé antiga. Ma'at baixa traz cinco pragas e acorda Apep mais cedo.
+- **Quatro caminhos:** o Construtor (três Grandes Obras: Pi-Ramesses, a montanha das quatro faces e a Biblioteca), o Conquistador (Núbia, Levante e a segunda batalha de Kadesh), o Filho de Rá (vigílias no templo e deuses duas vezes mais rápidos) e o Herege (a voz de Akhenaten, com dois finais).
+- **As Duas Coroas:** guerra própria que toma um ducado do Egito por vez, com soldados de barro ao lado do faraó. Com Cairo, Asyut, Aswan e 15 dos 20 condados, a decisão **Take the Double Crown** cria o império de **Kemet**, com coroação e bônus diferentes para cada caminho.
+- **Nove deuses para acordar:** Osíris, Ísis, Hórus, Thoth, Anúbis, Bastet, Sekhmet, Set e Rá. Cada um tem uma condição, um preço e um bônus para a vida toda.
+- **Apep, o vilão do Egito:** três sinais, e um dia o sol não nasce. A decisão **Board the Barque of Ra** leva o faraó pelos três portões da noite até a luta final. Quem tem Ma'at muito baixa pode abrir a porta para Apep e virar o vilão.
+- **O mundo responde em etapas:** carta do califa, portos fechados e, se o Egito crescer demais, a Guerra do Crescente com os reinos muçulmanos juntos. Os coptas podem ser aliados ou se revoltar.
+- **14 eventos de vida de faraó**, como o nariz das estátuas, os Ptolomeus, a Esfinge e a tumba de Nefertari.
+- **Tropas e terras:** retinues War Chariots e Medjay Guard, templos, estábulos de carros e o Nilometer. Os 11 condados iniciais de Ramesses e dos vassalos dele começam com construções melhores.
+- Três relíquias: o cajado e o mangual, o olho de Hórus e a lança de Set.
+- A IA usa as mesmas regras. Quem herdar a missão de Ramesses também continua a trama.
+
+### Necrontyr, parte 4: o que a Longa Marcha encontra pelo caminho
+
+- **A Portadora da Lâmpada:** Dassine, uma mulher viva que perdeu tudo para a marcha, persegue o imperador dos mortos em encontros que sobem de tom, até um duelo. Você decide se ela morre, vive ou passa a andar com os mortos. Enquanto ela estiver livre, a guerra dos vivos traz um exército a mais. Se ela morrer antes da hora, outra pega a lâmpada.
+- **Os três pedaços do Deus Morto:** a Voz, o Coração e o Nome, três relíquias, uma na areia, uma no mar e uma no Egito. Com as três, você escolhe entre remontar o deus, tomar o lugar dele, enterrar de vez ou guardar tudo.
+- **15 lugares famosos com evento próprio**, como os elefantes de Cartago, a tumba de Alexandre, o oráculo de Siwa, Gizé, Roma, Jerusalém e Córdoba.
+- **O Arauto da Marcha:** clique com o botão direito em um vassalo lich para nomear. Ele dá moral e velocidade de cerco, tem eventos próprios e pode ser comprado pelos vivos. Quem joga com o vassalo recebe o convite e a proposta de traição.
+- **Três poderes de guerra:** Call the Sandstorm, March by Night e Get Up Again.
+- **A travessia:** depois do rio, a decisão **Cross the Sea** leva a marcha para a Ibéria, a Itália ou Jerusalém. Os vivos podem se unir de novo.
+- Dez eventos novos de estrada, quatro deles do patrono escolhido, e seis para os reinos vivos no caminho. Os eventos de estrada ficaram mais frequentes.
+- O livro da marcha ganhou uma terceira parte que explica tudo isso.
+
+### Necrontyr, parte 3: a Longa Marcha
+
+- Nova decisão **Begin the Long March** para quem tem a coroa de Necrontyr há 1 ano: 500 de Mana e 500 de prestígio. A partida muda conforme o caminho do lorde.
+- **Três etapas:** a areia (Saara, Hausaland e Kanem), o mar (Magreb e África) e o rio (Egito e Cirenaica). A guerra da marcha toma um ducado vizinho por vez, e os lordes de lá viram vassalos.
+- A cada ducado tomado, você escolhe entre poupar os vivos, abrir as covas ou levar só o ouro.
+- **O mundo reage aos poucos:** rumores, refugiados, fogueiras de vigia, tributo em sal e, depois da segunda etapa, uma guerra conjunta dos vivos. O exército deles cresce com o seu Dread.
+- Se os vivos vencem, todo vassalo vivo fora de Necrontyr fica livre, e a próxima marcha só começa em 10 anos.
+- **Ramesses** pode assinar o Tratado das Duas Mortes ou lutar ao lado dos vivos.
+- Três finais, oito eventos de estrada, dois eventos para os reinos vivos no caminho e a decisão **The Book of the Long March**, que explica tudo.
+- A IA marcha com as mesmas regras, no mínimo 3 anos depois da coroa.
+
+### Necrontyr: construções e tecnologia
+
+- Os 25 condados de Necrontyr começam com castelos em vez de tribos, em todas as datas.
+- As sedes dos oito lordes já têm castelo de dois níveis, muralhas, quartéis, criptas rituais, túmulo da Deathless Guard, obelisco e salina.
+- Os outros condados começam com o básico: cidade do castelo, muralha, milícia, quartel e túmulo. Os condados do deserto do norte também têm salina.
+- Os templos da região começam com construções.
+- A tecnologia inicial da região sobe para perto da Ibéria. Antes era o piso do mapa em qualquer data.
+- Só vale em campanha nova.
+
+### Necrontyr: revisão de balanceamento
+
+- A coroa pede mais: 4 lordes vassalos (juramento), 15 condados (guerra e ouro) ou 4 filactérios (segredos). Juramento, roubo e compra passam a 1 vez a cada 3 anos.
+- A IA joga com mais calma e só pega a coroa depois de 10 anos no caminho.
+- Deathless Guard um pouco mais fraca e mais cara. Retinues de Necrontyr mais caras. O rito das tropas só funciona em guerra, e elas voltam a dormir quando a guerra acaba.
+- Bônus de renda do caminho do ouro e da Smiling Star reduzidos.
+- Um filactério roubado deixa de valer quando o lorde passa para outro senhor por uma nova derrota.
+- Textos servem para lordes de qualquer gênero, e as dicas mostram as chances.
+
+### Necrontyr, parte 2: a fé do Deus Morto
+
+- A religião dos mortos ganhou quatro patronos: **The One Who Kept a Hand** (saber e segredos), **The Smiling Star** (ouro e tramas), **The Embalmer King** (exércitos) e **The Gravekeeper** (Mana e resistência).
+- **Devoção:** ritos e visitas do patrono dão pontos. Com 3, a bênção dobra. Com 6, o patrono faz um milagre único e permanente. Trocar de patrono apaga a devoção.
+- **Ritos do Deus Morto:** quatro ritos a cada 5 anos. Um em cada quatro recebe resposta.
+- **A cadeira vazia:** a origem do Deus Morto e o que os oito lordes fizeram com ele. Quem tiver a coroa de Necrontyr recebe um final próprio.
+- 11 eventos da vida de um lich, de necromante e de mestre arcano, e 8 visitas dos patronos.
+- Nova tropa **Deathless Guard**, lenta, pesada e difícil de quebrar, com retinue própria. Nova retinue de mortos em massa, a **Host of the Numberless**.
+- Três construções para lichs, em castelos e tribos: **Barrow of the Deathless**, **Black Obelisk** e **Dead Men's Saltworks**.
+- Novo livro **The Faith of the Dead God** nas decisões, que explica os patronos e mostra a sua devoção.
+- Ainda não testado em jogo.
+
+### Necrontyr, parte 1: a formação e os quatro caminhos
+
+- Os oito lordes lich agora seguem um caminho. **Nakhtar** (Ghana) une pelos juramentos, **Sethrak** (Tagant) pela guerra, **Nefarath** (Timbuktu) roubando filactérios e **Mandrukh** (Manding) com ouro. Takoi, Bhalakir, Yathmosa e Ghurmekh escolhem um dos quatro.
+- Nova guerra entre lordes: a **Guerra das Coroas**. Quem perde vira vassalo e fica com as terras, em vez de sumir. Se o vencedor ainda é duque, ele vira rei primeiro. Os lordes não têm mais claims em todos os condados uns dos outros.
+- **Juramento:** a tigela de cinzas pede a vassalagem de outro lorde. **Guerra:** depois da vitória, poupar o derrotado ou devorar a alma dele. **Segredos:** roubar o filactério e chantagear, ou beber dele. **Ouro:** caravanas de sal e a compra de um lorde.
+- Um lorde vassalo pode quebrar o juramento depois de 5 anos, menos se o senhor tiver o filactério dele.
+- A coroa de Necrontyr tem uma decisão própria, com condição, evento, bônus permanente e exército diferentes para cada caminho.
+- A IA usa as mesmas jogadas, com os mesmos custos.
+- Nova decisão **The Eight Lords of Necrontyr**, que explica os lordes, os caminhos e as condições da coroa.
+- Precisa de uma campanha nova. Ainda não testado em jogo.
+
+### IA mais inteligente, etapas 3 e 4
+
+- Nova decisão "Raise a Royal Guard": duques, reis e imperadores independentes pagam 150 de ouro e ganham 1.000 de limite de retinue por 15 anos. Antes, reinos pequenos não tinham limite nem para uma retinue. Vale para jogador e IA, pelo mesmo preço.
+- Reis e imperadores da IA não escolhem mais as duas retinues comuns de arqueiros, e as tribos da IA deixam de lado as duas só de infantaria leve ou arqueiros.
+- Reserva de guerra: em guerra, duque, rei ou imperador independente da IA com 400 de ouro ou mais paga 250 por 1.000 soldados profissionais, até o fim da guerra. Com 1.000 de ouro, paga 500 por 2.000. No máximo uma vez por ano.
+- Dificuldade Hard: a IA passa a ter +15% de moral (era 25%), +15% de imposto (era 10%) e +25% de limite de retinue.
+- Dificuldade Very Hard: a IA passa a ter +30% de moral (era 50%), +30% de imposto (era 20%), +50% de limite de retinue e +10% de tropas. O jogador perde 10% de moral (era 25%).
+
+### Arthur, Ragnarr e as linhagens da Tiamat
+
+- Arthur: ao virar Rei de Gales, escolhe como preparar o reino. A IA espera 5 anos antes de receber as claims da Inglaterra, e a Coalizão Saxã só aparece 3 anos depois das claims e fora de outra guerra.
+- Arthur recebe os Companheiros da Távola (1.200 de infantaria pesada e 300 cavaleiros, sem manutenção) junto com as claims da Inglaterra. Se perder para a Coalizão, veteranos voltam entre 3 e 4 anos depois.
+- Nova guerra "The High King's Summons": o Pendragon Rei de Gales gasta 300 de prestígio para vassalizar um governante menor da Inglaterra ou de Gales, uma vez a cada 4 anos. A IA só convoca quem é mais fraco que ela.
+- Quando o Pendragon fica sem ouro, a Távola ou os vassalos cobrem a dívida, no máximo uma vez a cada 5 anos.
+- Caminho do Arthur: treinos e aventuras levam até Formidable Fighter, e outros eventos ensinam cada uma das sete virtudes. Com tudo isso, ele pode sentar no Perilous Seat e ganhar um bônus permanente.
+- Merlin não pode mais ser alvo de conspirações de assassinato.
+- Ragnarr não entra mais na Fellowship of Hel, volta para a Warrior Lodge quando é da IA, e ganha um evento em que Hel tenta recrutá-lo.
+- Duas linhagens novas: Blood of Tiamat, para quem vira Tiamat, e Blood of the Devourer, para quem a devora e vira deus.
+
+### Ajustes na IA depois do teste de observação
+
+- A IA só levanta muralha quando ela libera um prédio que a tecnologia da região já permite.
+- Com ouro sobrando, a IA continua construindo a cada dois meses, e com 800 ou mais constrói até em guerra.
+- Conselheiro com atributo abaixo de 11 já é considerado fraco, e o substituto precisa ter 13 ou mais.
+
+### IA mais inteligente, etapas 1 e 2
+
+- Construções: a IA passa a preferir renda, depois tropas e prédios da própria raça. Muralhas avançadas e estaleiros ficam por último.
+- Uma vez por ano, a IA em paz e com ouro guardado investe em uma construção, com o mesmo custo, tecnologia e requisitos do jogador. A obra feita assim fica pronta na hora. Reis e imperadores guardam uma reserva maior para a guerra.
+- Corte: a IA de duque para cima contrata conselheiros quando o cargo está vago ou com alguém fraco, pelo mesmo preço do jogador, e no máximo uma vez a cada três anos por cargo.
+- Conselheiro fraco é trocado por cortesão capaz. Vassalos poderosos não são demitidos.
+- Reis e duques independentes da IA contratam soldados quando faltam bons comandantes.
+- Governante homem da IA, solteiro e com 25 anos ou mais, pode apresentar uma dama na corte e se casar com ela.
+
 ## Ragnarr Lodbrok (24/12/2026)
 
 - Ragnarr recebe o nome Lodbrok 10 dias depois do início da campanha de 769, em vez de esperar até 780. Com ele vêm a linhagem de sangue, 10 de prestígio e os traços Brawny e Diligent. A linhagem precisa do Holy Fury e o evento precisa do Charlemagne.

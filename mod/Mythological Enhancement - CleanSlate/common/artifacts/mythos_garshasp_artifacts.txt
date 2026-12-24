@@ -1,0 +1,21 @@
+# Mythological Enhancement: a maca de Garshasp. So luta por ele ou por quem ela aceitar (GARSH.305)
+garsh_mace = {
+	combat_rating = 30
+	martial = 2
+	land_morale = 0.05
+	monthly_character_prestige = 0.5
+	flags = { combat_weapon mace mythic unique fantasy }
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	picture = "GFX_mace"
+	active = {
+		is_adult = yes
+		OR = {
+			has_character_flag = is_garshasp
+			has_character_flag = garsh_wielder
+		}
+	}
+	allowed_gift = { always = no }
+}

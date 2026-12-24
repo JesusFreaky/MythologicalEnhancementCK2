@@ -1,0 +1,1365 @@
+namespace = NECROL
+# Mythological Enhancement: Necrontyr, parte 2. Religiao do Deus Morto e a vida de um lich
+# 1-5 ritos | 9 sorteio anual | 10-19 religiao | 20-29 tracos
+
+character_event = {
+	id = NECROL.1
+	title = EVTNAME_NECROL_1
+	desc = EVTDESC_NECROL_1
+	picture = GFX_evt_secret_ceremony
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_1
+		add_character_modifier = { name = necrol_silent_hour years = 5 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_1
+		trigger = { war = yes }
+		custom_tooltip = { text = necrol_bones_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					zombie_troops = { 1000 1000 }
+					deathless_guard = { 300 300 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_1
+		add_character_modifier = { name = necrol_long_table years = 5 }
+		custom_tooltip = { text = necrol_table_tt }
+		hidden_effect = {
+			any_vassal = {
+				limit = { religion = the_damned }
+				opinion = { modifier = necrol_sat_with_me who = ROOT years = 5 }
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = EVTOPTD_NECROL_1
+		add_character_modifier = { name = necrol_sealed_door years = 5 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# NECROL.2 - O Deus Morto responde a um rito em cada quatro
+character_event = {
+	id = NECROL.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		random = {
+			chance = 25
+			character_event = { id = NECROL.3 }
+		}
+	}
+}
+
+character_event = {
+	id = NECROL.3
+	title = EVTNAME_NECROL_3
+	desc = EVTDESC_NECROL_3
+	picture = GFX_evt_sacrifice
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_3
+		piety = 200
+		add_character_modifier = { name = necrol_answered years = 10 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_3
+		piety = -200
+		prestige = 400
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_3
+		random_list = {
+			50 = {
+				prestige = 100
+			}
+			50 = {
+				add_character_modifier = { name = necrol_ignored years = 5 }
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROL.30
+	title = EVTNAME_NECROL_30
+	desc = EVTDESC_NECROL_30
+	picture = GFX_evt_secret_ceremony
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_30
+		necrol_take_hand_effect = yes
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 5
+				has_character_flag = necron_path_secret
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_30
+		necrol_take_star_effect = yes
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 5
+				has_character_flag = necron_path_gold
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_30
+		necrol_take_king_effect = yes
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 5
+				has_character_flag = necron_path_war
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_NECROL_30
+		necrol_take_grave_effect = yes
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 5
+				has_character_flag = necron_path_oath
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECROL.31
+	title = EVTNAME_NECROL_31
+	desc = EVTDESC_NECROL_31
+	picture = GFX_evt_secret_ceremony
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrol_has_patron_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROL_31
+		necrol_deepen_effect = yes
+		piety = 100
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECROL.40
+	title = EVTNAME_NECROL_40
+	desc = EVTDESC_NECROL_40
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_40
+		necrol_gain_devotion_effect = yes
+		piety = 50
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_40
+		random_list = {
+			60 = {
+				custom_tooltip = { text = necrol_hand_good_tt }
+				prestige = 200
+				wealth = 50
+			}
+			40 = {
+				custom_tooltip = { text = necrol_hand_bad_tt }
+				prestige = -100
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.41
+	title = EVTNAME_NECROL_41
+	desc = EVTDESC_NECROL_41
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_41
+		necrol_gain_devotion_effect = yes
+		necrol_gain_devotion_effect = yes
+		add_character_modifier = { name = necrol_one_eye years = 5 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_41
+		random_list = {
+			50 = {
+				necrol_gain_devotion_effect = yes
+			}
+			50 = {
+				custom_tooltip = { text = necrol_eye_tt }
+				prestige = -100
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECROL.42
+	title = EVTNAME_NECROL_42
+	desc = EVTDESC_NECROL_42
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_42
+		wealth = 150
+		necrol_gain_devotion_effect = yes
+		random_list = {
+			50 = {
+				custom_tooltip = { text = necrol_guest_dog_tt }
+			}
+			50 = {
+				custom_tooltip = { text = necrol_guest_soul_tt }
+				add_character_modifier = { name = necron_soul_cut years = 3 }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_42
+		piety = 100
+		prestige = 100
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.43
+	title = EVTNAME_NECROL_43
+	desc = EVTDESC_NECROL_43
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_43
+		necrol_gain_devotion_effect = yes
+		necrol_gain_devotion_effect = yes
+		piety = -150
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_43
+		if = {
+			limit = { learning >= 20 }
+			custom_tooltip = { text = necrol_print_good_tt }
+			wealth = 100
+			necrol_gain_devotion_effect = yes
+		}
+		else = {
+			custom_tooltip = { text = necrol_print_bad_tt }
+			prestige = -50
+		}
+		ai_chance = { factor = 60 }
+	}
+}
+
+character_event = {
+	id = NECROL.44
+	title = EVTNAME_NECROL_44
+	desc = EVTDESC_NECROL_44
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_44
+		wealth = -60
+		necrol_gain_devotion_effect = yes
+		custom_tooltip = { text = necrol_guard_300_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					deathless_guard = { 300 300 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_44
+		necrol_gain_devotion_effect = yes
+		prestige = -50
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.45
+	title = EVTNAME_NECROL_45
+	desc = EVTDESC_NECROL_45
+	picture = GFX_evt_danse_macabre
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_45
+		prestige = 100
+		custom_tooltip = { text = necrol_guard_200_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					deathless_guard = { 200 200 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_45
+		necrol_gain_devotion_effect = yes
+		piety = 100
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECROL.46
+	title = EVTNAME_NECROL_46
+	desc = EVTDESC_NECROL_46
+	picture = GFX_evt_depopulated_town
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_46
+		necrol_gain_devotion_effect = yes
+		necrol_gain_devotion_effect = yes
+		piety = 200
+		capital_scope = { add_province_modifier = { name = necrol_quiet_village years = 5 } }
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_46
+		prestige = 100
+		ai_chance = { factor = 55 }
+	}
+}
+
+character_event = {
+	id = NECROL.47
+	title = EVTNAME_NECROL_47
+	desc = EVTDESC_NECROL_47
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_47
+		necrol_gain_devotion_effect = yes
+		piety = 100
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_47
+		random_list = {
+			50 = {
+				necrol_gain_devotion_effect = yes
+				prestige = 150
+			}
+			50 = {
+				custom_tooltip = { text = necrol_bench_tt }
+				piety = 50
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.50
+	title = EVTNAME_NECROL_50
+	desc = EVTDESC_NECROL_50
+	picture = GFX_evt_sacrifice
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_50
+		custom_tooltip = { text = necrol_forever_tt }
+		add_character_modifier = { name = necrol_hand_given duration = -1 }
+		prestige = 500
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_50
+		piety = 600
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = NECROL.51
+	title = EVTNAME_NECROL_51
+	desc = EVTDESC_NECROL_51
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_51
+		custom_tooltip = { text = necrol_forever_tt }
+		add_character_modifier = { name = necrol_contract duration = -1 }
+		wealth = 300
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_51
+		prestige = 1000
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = NECROL.52
+	title = EVTNAME_NECROL_52
+	desc = EVTDESC_NECROL_52
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_52
+		custom_tooltip = { text = necrol_forever_tt }
+		add_character_modifier = { name = necrol_army_of_sand duration = -1 }
+		custom_tooltip = { text = necrol_legion_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					zombie_troops = { 2000 2000 }
+					deathless_guard = { 1500 1500 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_52
+		piety = 600
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = NECROL.53
+	title = EVTNAME_NECROL_53
+	desc = EVTDESC_NECROL_53
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_53
+		custom_tooltip = { text = necrol_forever_tt }
+		add_character_modifier = { name = necrol_everyone duration = -1 }
+		custom_tooltip = { text = necrol_grey_sleep_tt }
+		hidden_effect = {
+			any_current_enemy = {
+				capital_scope = { add_province_modifier = { name = necrol_grey_sleep years = 5 } }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_53
+		piety = 600
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = NECROL.60
+	title = EVTNAME_NECROL_60
+	desc = EVTDESC_NECROL_60
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_60
+		custom_tooltip = { text = necrol_chair_tt }
+		piety = 100
+		hidden_effect = { character_event = { id = NECROL.61 days = 200 } }
+		ai_chance = { factor = 80 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_60
+		custom_tooltip = { text = necrol_chair_burn_tt }
+		prestige = 150
+		hidden_effect = { character_event = { id = NECROL.61 days = 700 } }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROL.61
+	title = EVTNAME_NECROL_61
+	desc = EVTDESC_NECROL_61
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_61
+		add_character_modifier = { name = necrol_confessed years = 20 }
+		piety = 400
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_61
+		add_character_modifier = { name = necrol_kept_quiet years = 20 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_61
+		add_character_modifier = { name = necrol_again years = 20 }
+		prestige = 200
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = NECROL.62
+	title = EVTNAME_NECROL_62
+	desc = EVTDESC_NECROL_62
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_mali
+	}
+
+	option = {
+		name = EVTOPTA_NECROL_62
+		custom_tooltip = { text = necrol_forever_tt }
+		add_character_modifier = { name = necrol_his_regent duration = -1 }
+		prestige = -300
+		piety = 500
+		set_character_flag = necrol_serves_god
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				has_character_modifier = necrol_confessed
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_62
+		custom_tooltip = { text = necrol_forever_tt }
+		add_character_modifier = { name = necrol_usurper duration = -1 }
+		prestige = 1000
+		piety = -200
+		set_character_flag = necrol_defies_god
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				has_character_modifier = necrol_again
+			}
+		}
+	}
+}
+
+# NECROL.8 - Uma vez por ano: devocao, milagres e a cadeira vazia
+character_event = {
+	id = NECROL.8
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		trait = lich
+		is_landed = yes
+		religion = the_damned
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				necrol_has_patron_trigger = yes
+				check_variable = { which = necrol_devotion value >= 3 }
+				NOT = { has_character_flag = necrol_deep }
+			}
+			set_character_flag = necrol_deep
+			character_event = { id = NECROL.31 }
+		}
+		else_if = {
+			limit = {
+				necrol_has_patron_trigger = yes
+				check_variable = { which = necrol_devotion value >= 6 }
+				NOT = { has_character_flag = necrol_miracle }
+			}
+			set_character_flag = necrol_miracle
+			if = {
+				limit = { has_character_flag = necrol_patron_hand }
+				character_event = { id = NECROL.50 }
+			}
+			else_if = {
+				limit = { has_character_flag = necrol_patron_star }
+				character_event = { id = NECROL.51 }
+			}
+			else_if = {
+				limit = { has_character_flag = necrol_patron_king }
+				character_event = { id = NECROL.52 }
+			}
+			else = {
+				character_event = { id = NECROL.53 }
+			}
+		}
+		else_if = {
+			limit = {
+				necron_has_path_trigger = yes
+				check_variable = { which = necrol_devotion value >= 2 }
+				NOT = { has_character_flag = necrol_chair }
+			}
+			set_character_flag = necrol_chair
+			character_event = { id = NECROL.60 days = 60 }
+		}
+		else_if = {
+			limit = {
+				has_landed_title = e_mali
+				has_character_flag = necrol_chair
+				NOT = { has_character_flag = necrol_knock }
+			}
+			set_character_flag = necrol_knock
+			character_event = { id = NECROL.62 days = 90 }
+		}
+	}
+}
+
+long_character_event = {
+	id = NECROL.70
+	title = EVTNAME_NECROL_70
+	desc = EVTDESC_NECROL_70
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_70
+		custom_tooltip = { text = necron_book_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# NECROL.9 - Uma vez por ano: um evento da vida de um lich
+character_event = {
+	id = NECROL.9
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		trait = lich
+		is_landed = yes
+		government = lichdom_government
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		random = {
+			chance = 50
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = lich }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_10
+					}
+					set_character_flag = necrol_seen_10
+					character_event = { id = NECROL.10 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { religion = the_damned }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_11
+					}
+					set_character_flag = necrol_seen_11
+					character_event = { id = NECROL.11 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = lich }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_12
+					}
+					set_character_flag = necrol_seen_12
+					character_event = { id = NECROL.12 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = lich }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_13
+					}
+					set_character_flag = necrol_seen_13
+					character_event = { id = NECROL.13 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = lich }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_20
+					}
+					set_character_flag = necrol_seen_20
+					character_event = { id = NECROL.20 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = lich }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_21
+					}
+					set_character_flag = necrol_seen_21
+					character_event = { id = NECROL.21 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = lich }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_22
+					}
+					set_character_flag = necrol_seen_22
+					character_event = { id = NECROL.22 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = necromancer }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_23
+					}
+					set_character_flag = necrol_seen_23
+					character_event = { id = NECROL.23 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = necromancer }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_24
+					}
+					set_character_flag = necrol_seen_24
+					character_event = { id = NECROL.24 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = arcane_master }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_25
+					}
+					set_character_flag = necrol_seen_25
+					character_event = { id = NECROL.25 days = 10 random = 300 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = { trait = arcane_master }
+					}
+					modifier = {
+						factor = 0.05
+						has_character_flag = necrol_seen_26
+					}
+					set_character_flag = necrol_seen_26
+					character_event = { id = NECROL.26 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_hand }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_40
+					}
+					set_character_flag = necrol_seen_40
+					character_event = { id = NECROL.40 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_hand }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_41
+					}
+					set_character_flag = necrol_seen_41
+					character_event = { id = NECROL.41 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_star }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_42
+					}
+					set_character_flag = necrol_seen_42
+					character_event = { id = NECROL.42 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_star }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_43
+					}
+					set_character_flag = necrol_seen_43
+					character_event = { id = NECROL.43 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_king }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_44
+					}
+					set_character_flag = necrol_seen_44
+					character_event = { id = NECROL.44 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_king }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_45
+					}
+					set_character_flag = necrol_seen_45
+					character_event = { id = NECROL.45 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_grave }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_46
+					}
+					set_character_flag = necrol_seen_46
+					character_event = { id = NECROL.46 days = 10 random = 300 }
+				}
+				25 = {
+					modifier = {
+						factor = 0
+						NOT = { has_character_flag = necrol_patron_grave }
+					}
+					modifier = {
+						factor = 0.4
+						has_character_flag = necrol_seen_47
+					}
+					set_character_flag = necrol_seen_47
+					character_event = { id = NECROL.47 days = 10 random = 300 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECROL.10
+	title = EVTNAME_NECROL_10
+	desc = EVTDESC_NECROL_10
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_10
+		piety = -50
+		prestige = 150
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_10
+		custom_tooltip = { text = necrol_choir_tt }
+		piety = 150
+		prestige = -50
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_10
+		wealth = -25
+		prestige = 250
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROL.11
+	title = EVTNAME_NECROL_11
+	desc = EVTDESC_NECROL_11
+	picture = GFX_evt_secret_ceremony
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_11
+		add_character_modifier = { name = necrol_firm_faith years = 10 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_11
+		random_list = {
+			60 = {
+				piety = 250
+			}
+			40 = {
+				custom_tooltip = { text = necrol_not_resting_tt }
+				piety = -50
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECROL.12
+	title = EVTNAME_NECROL_12
+	desc = EVTDESC_NECROL_12
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_12
+		add_character_modifier = { name = necrol_flowers years = 10 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_12
+		piety = 100
+		prestige = 50
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.13
+	title = EVTNAME_NECROL_13
+	desc = EVTDESC_NECROL_13
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_13
+		wealth = 80
+		prestige = -50
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_13
+		add_character_modifier = { name = necrol_wells years = 10 }
+		prestige = 150
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_13
+		custom_tooltip = { text = necrol_thirst_tt }
+		prestige = -200
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					zombie_troops = { 400 400 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = NECROL.20
+	title = EVTNAME_NECROL_20
+	desc = EVTDESC_NECROL_20
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_20
+		piety = -150
+		add_character_modifier = { name = necrol_her_name years = 10 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_20
+		add_character_modifier = { name = necrol_forgotten years = 10 }
+		ai_chance = { factor = 60 }
+	}
+}
+
+character_event = {
+	id = NECROL.21
+	title = EVTNAME_NECROL_21
+	desc = EVTDESC_NECROL_21
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_21
+		wealth = -30
+		prestige = 200
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_21
+		random_list = {
+			70 = {
+				add_character_modifier = { name = necrol_borrowed_finger years = 10 }
+			}
+			30 = {
+				custom_tooltip = { text = necrol_finger_tt }
+				prestige = -75
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_21
+		prestige = 75
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROL.22
+	title = EVTNAME_NECROL_22
+	desc = EVTDESC_NECROL_22
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_22
+		random_list = {
+			50 = {
+				add_character_modifier = { name = necrol_new_hobby years = 10 }
+			}
+			50 = {
+				custom_tooltip = { text = necrol_flute_tt }
+				prestige = -50
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_22
+		add_character_modifier = { name = necrol_long_sleep years = 2 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_22
+		piety = 100
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROL.23
+	title = EVTNAME_NECROL_23
+	desc = EVTDESC_NECROL_23
+	picture = GFX_evt_bring_out_your_dead
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_23
+		wealth = 60
+		prestige = -25
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_23
+		piety = 75
+		prestige = 50
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.24
+	title = EVTNAME_NECROL_24
+	desc = EVTDESC_NECROL_24
+	picture = GFX_evt_secret_ceremony
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_24
+		piety = -100
+		random_list = {
+			55 = {
+				add_character_modifier = { name = necrol_apprentice years = 15 }
+			}
+			45 = {
+				custom_tooltip = { text = necrol_apprentice_tt }
+				prestige = -50
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_24
+		prestige = 150
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROL_24
+		piety = 75
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROL.25
+	title = EVTNAME_NECROL_25
+	desc = EVTDESC_NECROL_25
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_25
+		random_list = {
+			60 = {
+				add_character_modifier = { name = necrol_book_open years = 10 }
+			}
+			40 = {
+				add_character_modifier = { name = necrol_book_bite years = 3 }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_25
+		piety = 100
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROL.26
+	title = EVTNAME_NECROL_26
+	desc = EVTDESC_NECROL_26
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROL_26
+		random_list = {
+			40 = {
+				custom_tooltip = { text = necrol_door_good_tt }
+				piety = 400
+			}
+			35 = {
+				custom_tooltip = { text = necrol_door_gold_tt }
+				wealth = 100
+			}
+			25 = {
+				custom_tooltip = { text = necrol_door_bad_tt }
+				piety = -200
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROL_26
+		prestige = 75
+		ai_chance = { factor = 40 }
+	}
+}

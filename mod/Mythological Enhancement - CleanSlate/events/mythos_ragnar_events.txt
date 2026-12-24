@@ -45,3 +45,66 @@ character_event = {
 		character_event = { id = CM.5000 days = 10 }
 	}
 }
+
+# RAGNAR.3 - Uma vez por ano: tira Ragnarr de Hel, devolve a Warrior Lodge e agenda o convite de Hel
+character_event = {
+	id = RAGNAR.3
+	hide_window = yes
+	is_triggered_only = yes # on_yearly_pulse
+
+	trigger = {
+		character = 163109
+		is_adult = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { society_member_of = the_trollcrafters }
+			leave_society = yes
+		}
+		if = {
+			limit = {
+				ai = yes
+				is_in_society = no
+				religion = norse_pagan
+				has_dlc = "Holy Fury"
+			}
+			join_society = warrior_lodge_norse
+		}
+		if = {
+			limit = {
+				year >= 772
+				religion = norse_pagan
+				prisoner = no
+				NOT = { has_character_flag = ragnar_hel_offer }
+			}
+			set_character_flag = ragnar_hel_offer
+			character_event = { id = RAGNAR.4 days = 30 random = 300 }
+		}
+	}
+}
+
+character_event = {
+	id = RAGNAR.4
+	title = EVTNAME_RAGNAR_4
+	desc = EVTDESC_RAGNAR_4
+	picture = GFX_evt_dark_prayer
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_RAGNAR_4
+		prestige = 200
+		add_character_modifier = { name = ragnar_refused_hel duration = -1 }
+		ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = EVTOPTB_RAGNAR_4
+		piety = -100
+		change_learning = 2
+		change_intrigue = 2
+		ai_chance = { factor = 0 }
+	}
+}

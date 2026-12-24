@@ -1,0 +1,1705 @@
+namespace = NECROM
+# Mythological Enhancement: Necrontyr, parte 3. A Longa Marcha
+# 1-2 motor e comeco | 10 terra tomada | 20-22 etapas | 30-35 o mundo | 40-47 a guerra dos vivos | 50-54 Ramesses | 60-67 na estrada | 70-72 os vivos | 80-82 livro
+
+# NECROM.1 - Uma vez por ano: etapas, guerra dos vivos e um evento da estrada
+character_event = {
+	id = NECROM.1
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		trait = lich
+		has_landed_title = e_mali
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = necrom_crowned } }
+			set_character_flag = necrom_crowned
+		}
+		if = {
+			limit = {
+				necrom_marcher_trigger = yes
+				NOT = { has_character_flag = necrom_s2 }
+				any_realm_province = {
+					count = 10
+					region = custom_necrom_sand
+				}
+			}
+			set_character_flag = necrom_s2
+			character_event = { id = NECROM.20 days = 10 }
+		}
+		else_if = {
+			limit = {
+				necrom_marcher_trigger = yes
+				has_character_flag = necrom_s2
+				NOT = { has_character_flag = necrom_s3 }
+				any_realm_province = {
+					count = 15
+					region = custom_necrom_sea
+				}
+			}
+			set_character_flag = necrom_s3
+			character_event = { id = NECROM.21 days = 10 }
+		}
+		else_if = {
+			limit = {
+				necrom_marcher_trigger = yes
+				has_character_flag = necrom_s3
+				NOT = { has_character_flag = necrom_done }
+				any_realm_province = {
+					count = 10
+					region = custom_necrom_nile
+				}
+			}
+			set_character_flag = necrom_done
+			long_character_event = { id = NECROM.22 days = 10 }
+		}
+		else_if = {
+			limit = {
+				necrom_marcher_trigger = yes
+				independent = yes
+				NOT = { has_character_flag = necrom_war }
+				OR = {
+					had_character_flag = { flag = necrom_s3 years >= 1 }
+					AND = {
+						has_character_flag = necrom_s2
+						check_variable = { which = necrom_dread value >= 6 }
+					}
+				}
+			}
+			random = {
+				chance = 35
+				character_event = { id = NECROM.40 days = 30 }
+			}
+		}
+		if = {
+			limit = {
+				necrom_marcher_trigger = yes
+				prisoner = no
+				is_incapable = no
+			}
+			random = {
+				chance = 60
+				character_event = { id = NECROM.2 days = 60 random = 200 }
+			}
+		}
+	}
+}
+
+# NECROM.2 - Sorteia um evento da estrada
+character_event = {
+	id = NECROM.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_60
+				}
+				set_character_flag = necrom_seen_60
+				character_event = { id = NECROM.60 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_61
+				}
+				set_character_flag = necrom_seen_61
+				character_event = { id = NECROM.61 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s2 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_62
+				}
+				set_character_flag = necrom_seen_62
+				character_event = { id = NECROM.62 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_63
+				}
+				set_character_flag = necrom_seen_63
+				character_event = { id = NECROM.63 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s2 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_64
+				}
+				set_character_flag = necrom_seen_64
+				character_event = { id = NECROM.64 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_65
+				}
+				set_character_flag = necrom_seen_65
+				character_event = { id = NECROM.65 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_66
+				}
+				set_character_flag = necrom_seen_66
+				character_event = { id = NECROM.66 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s3 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_67
+				}
+				set_character_flag = necrom_seen_67
+				character_event = { id = NECROM.67 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_110
+				}
+				set_character_flag = necrom_seen_110
+				character_event = { id = NECROM.110 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_111
+				}
+				set_character_flag = necrom_seen_111
+				character_event = { id = NECROM.111 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s2 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_112
+				}
+				set_character_flag = necrom_seen_112
+				character_event = { id = NECROM.112 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_113
+				}
+				set_character_flag = necrom_seen_113
+				character_event = { id = NECROM.113 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrom_s2 }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_114
+				}
+				set_character_flag = necrom_seen_114
+				character_event = { id = NECROM.114 }
+			}
+			10 = {
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_115
+				}
+				set_character_flag = necrom_seen_115
+				character_event = { id = NECROM.115 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_hand }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_116
+				}
+				set_character_flag = necrom_seen_116
+				character_event = { id = NECROM.116 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_star }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_117
+				}
+				set_character_flag = necrom_seen_117
+				character_event = { id = NECROM.117 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_king }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_118
+				}
+				set_character_flag = necrom_seen_118
+				character_event = { id = NECROM.118 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = { has_character_flag = necrol_patron_grave }
+				}
+				modifier = {
+					factor = 0.05
+					has_character_flag = necrom_seen_119
+				}
+				set_character_flag = necrom_seen_119
+				character_event = { id = NECROM.119 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECROM.3
+	title = EVTNAME_NECROM_3
+	desc = EVTDESC_NECROM_3
+	picture = GFX_evt_large_army
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	immediate = {
+		any_player = {
+			limit = {
+				NOT = { character = ROOT }
+				NOR = { trait = lich trait = zombie }
+				capital_scope = {
+					OR = {
+						region = world_africa
+						region = world_middle_east
+						region = world_europe_south
+						region = world_europe_west_iberia
+					}
+				}
+			}
+			character_event = { id = NECROM.30 days = 30 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_3
+		add_character_modifier = { name = necrom_drums years = 10 }
+		necrom_dread_effect = yes
+		custom_tooltip = { text = necrom_army_1_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					zombie_troops = { 3000 3000 }
+					deathless_guard = { 600 600 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_3
+		add_character_modifier = { name = necrom_quiet_feet years = 10 }
+		necrom_calm_effect = yes
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_3
+		trigger = { has_character_flag = necron_path_war }
+		necrom_dread_effect = yes
+		necrom_dread_effect = yes
+		custom_tooltip = { text = necrom_army_2_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					zombie_troops = { 5000 5000 }
+					deathless_guard = { 1000 1000 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTD_NECROM_3
+		trigger = {
+			has_character_flag = necron_path_gold
+			wealth >= 200
+		}
+		wealth = -200
+		add_character_modifier = { name = necrom_paid_road years = 15 }
+		necrom_calm_effect = yes
+		ai_chance = { factor = 60 }
+	}
+}
+
+character_event = {
+	id = NECROM.10
+	title = EVTNAME_NECROM_10
+	desc = EVTDESC_NECROM_10
+	picture = GFX_evt_depopulated_town
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_10
+		custom_tooltip = { text = necrom_tribute_tt }
+		prestige = 50
+		hidden_effect = {
+			any_vassal = {
+				limit = {
+					NOT = { culture_group = undead_culture_group }
+					capital_scope = { de_jure_liege_or_above = event_target:necrom_land }
+				}
+				opinion = { modifier = necrom_let_us_live who = ROOT years = 10 }
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_10
+		trigger = { piety >= 100 }
+		piety = -100
+		necrom_dread_effect = yes
+		custom_tooltip = { text = necrom_raise_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = necron_muster }
+			spawn_unit = {
+				province = event_target:necron_muster
+				home = event_target:necron_muster
+				owner = THIS
+				troops = {
+					zombie_troops = { 600 600 }
+				}
+				reinforces = no
+				maintenance = no
+				merge = no
+			}
+		}
+		hidden_effect = {
+			event_target:necrom_land = {
+				any_de_jure_vassal_title = {
+					limit = { real_tier = COUNT }
+					location = { add_province_modifier = { name = necrom_empty_villages years = 10 } }
+				}
+			}
+			any_vassal = {
+				limit = { NOT = { culture_group = undead_culture_group } }
+				opinion = { modifier = necrom_took_our_dead who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = necron_path_war
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_10
+		wealth = 80
+		prestige = -25
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROM.20
+	title = EVTNAME_NECROM_20
+	desc = EVTDESC_NECROM_20
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	immediate = {
+		any_playable_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOR = { trait = lich trait = zombie }
+				independent = yes
+				prisoner = no
+				is_adult = yes
+				is_landed = yes
+				NOT = { has_character_modifier = necrom_salt_line }
+				capital_scope = {
+					OR = {
+						region = world_africa_north
+						region = custom_necrom_sand
+						region = custom_necrom_nile
+					}
+				}
+			}
+			character_event = { id = NECROM.31 days = 20 random = 40 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_20
+		custom_tooltip = { text = necrom_stage2_tt }
+		prestige = 300
+		add_character_modifier = { name = necrom_sand_crossed duration = -1 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECROM.21
+	title = EVTNAME_NECROM_21
+	desc = EVTDESC_NECROM_21
+	picture = GFX_evt_large_army
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	immediate = {
+		any_playable_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOR = { trait = lich trait = zombie }
+				independent = yes
+				prisoner = no
+				is_adult = yes
+				is_landed = yes
+				NOT = { has_character_modifier = necrom_salt_line }
+				capital_scope = {
+					OR = {
+						region = world_africa_north
+						region = custom_necrom_sand
+						region = custom_necrom_nile
+					}
+				}
+			}
+			character_event = { id = NECROM.33 days = 20 random = 40 }
+		}
+		random_playable_ruler = {
+			limit = {
+				character = 268452
+				independent = yes
+				prisoner = no
+				NOT = { character = ROOT }
+			}
+			set_character_flag = necrom_ramesses
+		}
+		if = {
+			limit = {
+				any_playable_ruler = {
+					character = 268452
+					has_character_flag = necrom_ramesses
+				}
+			}
+			character_event = { id = NECROM.50 days = 60 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_21
+		custom_tooltip = { text = necrom_stage3_tt }
+		prestige = 500
+		add_character_modifier = { name = necrom_sea_seen duration = -1 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+long_character_event = {
+	id = NECROM.22
+	title = EVTNAME_NECROM_22
+	desc = EVTDESC_NECROM_22
+	picture = GFX_evt_large_army
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			any_player = {
+				limit = {
+					NOT = { character = ROOT }
+					NOR = { trait = lich trait = zombie }
+					capital_scope = {
+						OR = {
+							region = world_africa
+							region = world_middle_east
+							region = world_europe_south
+							region = world_europe_west_iberia
+						}
+					}
+				}
+				character_event = { id = NECROM.35 days = 20 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_22
+		trigger = { has_character_flag = necrol_serves_god }
+		custom_tooltip = { text = necrom_done_tt }
+		add_character_modifier = { name = necrom_end_god duration = -1 }
+		custom_tooltip = { text = necrom_forever_tt }
+		piety = 1000
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_22
+		custom_tooltip = { text = necrom_done_tt }
+		add_character_modifier = { name = necrom_end_self duration = -1 }
+		custom_tooltip = { text = necrom_forever_tt }
+		prestige = 1500
+		necrom_dread_effect = yes
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = necrol_defies_god
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_22
+		custom_tooltip = { text = necrom_done_tt }
+		add_character_modifier = { name = necrom_end_peace duration = -1 }
+		custom_tooltip = { text = necrom_forever_tt }
+		prestige = 500
+		necrom_calm_effect = yes
+		necrom_calm_effect = yes
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = NECROM.30
+	title = EVTNAME_NECROM_30
+	desc = EVTDESC_NECROM_30
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_30
+		custom_tooltip = { text = necrom_news_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECROM.31
+	title = EVTNAME_NECROM_31
+	desc = EVTDESC_NECROM_31
+	picture = GFX_evt_depopulated_town
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { character = FROM }
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_31
+		wealth = -30
+		add_character_modifier = { name = necrom_took_them_in years = 10 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_31
+		wealth = -60
+		add_character_modifier = { name = necrom_watchfires years = 10 }
+		custom_tooltip = { text = necrom_prepared_tt }
+		hidden_effect = { set_character_flag = necrom_ready }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_31
+		piety = -50
+		add_character_modifier = { name = necrom_pyres years = 10 }
+		custom_tooltip = { text = necrom_prepared_tt }
+		hidden_effect = { set_character_flag = necrom_ready }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = NECROM.33
+	title = EVTNAME_NECROM_33
+	desc = EVTDESC_NECROM_33
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { character = FROM }
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_33
+		trigger = {
+			wealth >= 100
+			NOT = { has_character_flag = necrom_ramesses }
+		}
+		wealth = -100
+		add_character_modifier = { name = necrom_salt_line years = 5 }
+		custom_tooltip = { text = necrom_salt_tt }
+		hidden_effect = {
+			clr_character_flag = necrom_ready
+			FROM = {
+				wealth = 100
+				opinion = { modifier = necrom_paid_us who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0.3
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_33
+		prestige = 100
+		custom_tooltip = { text = necrom_prepared_tt }
+		hidden_effect = { set_character_flag = necrom_ready }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_33
+		prestige = -25
+		wealth = 10
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = NECROM.35
+	title = EVTNAME_NECROM_35
+	desc = EVTDESC_NECROM_35
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_35
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+# NECROM.40 - Os vivos escolhem um lider e atacam juntos
+character_event = {
+	id = NECROM.40
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+		independent = yes
+		NOT = { has_character_flag = necrom_war }
+	}
+
+	immediate = {
+		clr_global_flag = necrom_leader_found
+		random_independent_ruler = {
+			limit = {
+				ai = yes
+				necrom_alliance_trigger = yes
+				NOT = { war_with = ROOT }
+				capital_scope = { region = world_middle_east }
+				realm_size >= 20
+			}
+			save_global_event_target_as = necrom_leader
+			set_global_flag = necrom_leader_found
+		}
+		if = {
+			limit = { NOT = { has_global_flag = necrom_leader_found } }
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					necrom_alliance_trigger = yes
+					NOT = { war_with = ROOT }
+					capital_scope = { region = world_africa_north }
+					realm_size >= 10
+				}
+				save_global_event_target_as = necrom_leader
+				set_global_flag = necrom_leader_found
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_flag = necrom_leader_found } }
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					necrom_alliance_trigger = yes
+					NOT = { war_with = ROOT }
+					has_landed_title = k_papal_state
+				}
+				save_global_event_target_as = necrom_leader
+				set_global_flag = necrom_leader_found
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_flag = necrom_leader_found } }
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					necrom_alliance_trigger = yes
+					NOT = { war_with = ROOT }
+					capital_scope = { region = world_africa_north }
+					realm_size >= 3
+				}
+				save_global_event_target_as = necrom_leader
+				set_global_flag = necrom_leader_found
+			}
+		}
+		if = {
+			limit = { has_global_flag = necrom_leader_found }
+			clr_global_flag = necrom_leader_found
+			set_character_flag = necrom_war
+			any_independent_ruler = {
+				limit = { necrom_alliance_trigger = yes }
+				clr_character_flag = necrom_asked
+				set_character_flag = necrom_living
+			}
+			# Paz entre os aliados da IA, para que todos consigam entrar
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = necrom_living
+					ai = yes
+				}
+				any_war = {
+					limit = {
+						attacker = {
+							ai = yes
+							has_character_flag = necrom_living
+						}
+						defender = { has_character_flag = necrom_living }
+					}
+					end_war = whitepeace
+				}
+			}
+			event_target:necrom_leader = {
+				any_war = {
+					limit = {
+						attacker = { character = event_target:necrom_leader }
+						NOT = {
+							defender = { character = ROOT }
+						}
+					}
+					end_war = whitepeace
+				}
+				capital_scope = { save_event_target_as = necrom_muster }
+				set_character_flag = necrom_leader
+				wealth = 300
+				spawn_unit = {
+					province = event_target:necrom_muster
+					home = event_target:necrom_muster
+					owner = THIS
+					match_character = ROOT
+					match_mult = 0.35
+					match_min = 3000
+					match_max = 10000
+					attrition = 0.25
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = necrom_living
+				}
+				if = {
+					limit = {
+						ROOT = {
+							check_variable = { which = necrom_dread value >= 3 }
+						}
+					}
+					spawn_unit = {
+						province = event_target:necrom_muster
+						home = event_target:necrom_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.1
+						match_min = 1000
+						match_max = 3000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = necrom_living
+					}
+				}
+				if = {
+					limit = {
+						ROOT = {
+							check_variable = { which = necrom_dread value >= 6 }
+						}
+					}
+					spawn_unit = {
+						province = event_target:necrom_muster
+						home = event_target:necrom_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.15
+						match_min = 1500
+						match_max = 4000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = necrom_living
+					}
+				}
+				if = {
+					limit = { has_global_flag = necrom_lamp_free }
+					spawn_unit = {
+						province = event_target:necrom_muster
+						home = event_target:necrom_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.1
+						match_min = 1000
+						match_max = 3000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = necrom_living
+					}
+					add_character_modifier = { name = necrom_lamp_lit years = 5 }
+				}
+				unsafe_war = {
+					target = ROOT
+					casus_belli = necrom_war_of_the_living
+				}
+			}
+			character_event = { id = NECROM.41 }
+			character_event = { id = NECROM.42 days = 2 }
+			character_event = { id = NECROM.42 days = 45 }
+			character_event = { id = NECROM.42 days = 120 }
+		}
+	}
+}
+
+character_event = {
+	id = NECROM.41
+	title = EVTNAME_NECROM_41
+	desc = EVTDESC_NECROM_41
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_41
+		custom_tooltip = { text = necrom_war_tt }
+		add_character_modifier = { name = necrol_sealed_door years = 3 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_41
+		custom_tooltip = { text = necrom_war_tt }
+		prestige = 200
+		add_character_modifier = { name = necrom_drums years = 3 }
+		ai_chance = { factor = 50 }
+	}
+}
+
+# NECROM.42 - Os aliados entram na guerra
+character_event = {
+	id = NECROM.42
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+		event_target:necrom_leader = {
+			is_alive = yes
+			war_with = ROOT
+		}
+	}
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = necrom_living
+				NOT = { character = event_target:necrom_leader }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = event_target:necrom_leader }
+				NOT = { has_character_modifier = necrom_salt_line }
+				NOT = { has_character_modifier = necrom_two_deaths }
+				prisoner = no
+			}
+			if = {
+				limit = { ai = yes }
+				join_attacker_wars = event_target:necrom_leader
+			}
+			else_if = {
+				limit = { NOT = { has_character_flag = necrom_asked } }
+				set_character_flag = necrom_asked
+				character_event = { id = NECROM.43 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECROM.43
+	title = EVTNAME_NECROM_43
+	desc = EVTDESC_NECROM_43
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:necrom_leader = {
+			is_alive = yes
+			war_with = FROM
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_43
+		trigger = {
+			NOT = { war_with = event_target:necrom_leader }
+		}
+		custom_tooltip = { text = necrom_join_tt }
+		prestige = 200
+		join_attacker_wars = event_target:necrom_leader
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_43
+		prestige = -50
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = NECROM.45
+	title = EVTNAME_NECROM_45
+	desc = EVTDESC_NECROM_45
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_character_flag = necrom_march
+			clr_character_flag = necrom_s2
+			clr_character_flag = necrom_s3
+			clr_character_flag = necrom_done
+			clr_character_flag = necrom_war
+			set_variable = { which = necrom_dread value = 0 }
+			clr_character_flag = necrom_rest
+			set_character_flag = necrom_rest
+			clr_character_flag = necrom_crossed
+			clr_character_flag = necrom_crossing
+			clr_character_flag = necrom_x1
+			clr_character_flag = necrom_x1_done
+			remove_character_modifier = necrom_x1_won
+			clr_character_flag = necrom_x2
+			clr_character_flag = necrom_x2_done
+			remove_character_modifier = necrom_x2_won
+			clr_character_flag = necrom_x3
+			clr_character_flag = necrom_x3_done
+			remove_character_modifier = necrom_x3_won
+			remove_character_modifier = necrom_drums
+			remove_character_modifier = necrom_quiet_feet
+			remove_character_modifier = necrom_paid_road
+			remove_character_modifier = necrom_sand_crossed
+			remove_character_modifier = necrom_sea_seen
+			remove_character_modifier = necrom_unbroken
+			remove_character_modifier = necrom_end_god
+			remove_character_modifier = necrom_end_self
+			remove_character_modifier = necrom_end_peace
+			any_vassal = {
+				limit = {
+					NOT = { culture_group = undead_culture_group }
+					capital_scope = { NOT = { region = custom_necrontyr } }
+				}
+				set_defacto_liege = THIS
+			}
+			any_independent_ruler = {
+				limit = { has_character_flag = necrom_living }
+				clr_character_flag = necrom_living
+				clr_character_flag = necrom_asked
+				clr_character_flag = necrom_ready
+				if = {
+					limit = { NOT = { character = ROOT } }
+					add_character_modifier = { name = necrom_living_won years = 10 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_45
+		custom_tooltip = { text = necrom_free_tt }
+		add_character_modifier = { name = necrom_broken years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECROM.46
+	title = EVTNAME_NECROM_46
+	desc = EVTDESC_NECROM_46
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = lich
+	}
+
+	immediate = {
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = { has_character_flag = necrom_living }
+				clr_character_flag = necrom_living
+				clr_character_flag = necrom_asked
+				clr_character_flag = necrom_ready
+				prestige = -100
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_46
+		prestige = 1000
+		add_character_modifier = { name = necrom_unbroken years = 15 }
+		custom_tooltip = { text = necrom_lose_tt }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_46
+		prestige = 400
+		necrom_calm_effect = yes
+		add_character_modifier = { name = necrol_flowers years = 10 }
+		custom_tooltip = { text = necrom_lose_tt }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = NECROM.50
+	title = EVTNAME_NECROM_50
+	desc = EVTDESC_NECROM_50
+	picture = GFX_evt_ancient_egypt
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_50
+		custom_tooltip = { text = necrom_pact_offer_tt }
+		piety = -100
+		hidden_effect = {
+			random_playable_ruler = {
+				limit = { character = 268452 }
+				character_event = { id = NECROM.51 days = 15 }
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_50
+		custom_tooltip = { text = necrom_defy_rams_tt }
+		prestige = 300
+		hidden_effect = {
+			random_playable_ruler = {
+				limit = { character = 268452 }
+				set_character_flag = necrom_ready
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECROM.51
+	title = EVTNAME_NECROM_51
+	desc = EVTDESC_NECROM_51
+	picture = GFX_evt_ancient_egypt
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_51
+		custom_tooltip = { text = necrom_pact_tt }
+		add_character_modifier = { name = necrom_two_deaths years = 20 }
+		hidden_effect = {
+			clr_character_flag = necrom_ready
+			FROM = { character_event = { id = NECROM.52 days = 10 } }
+		}
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_51
+		custom_tooltip = { text = necrom_no_pact_tt }
+		prestige = 200
+		hidden_effect = {
+			set_character_flag = necrom_ready
+			FROM = { character_event = { id = NECROM.53 days = 10 } }
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = NECROM.52
+	title = EVTNAME_NECROM_52
+	desc = EVTDESC_NECROM_52
+	picture = GFX_evt_ancient_egypt
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_52
+		custom_tooltip = { text = necrom_pact_tt }
+		add_character_modifier = { name = necrom_two_deaths years = 20 }
+		opinion = { modifier = necrom_old_neighbour who = FROM years = 20 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECROM.53
+	title = EVTNAME_NECROM_53
+	desc = EVTDESC_NECROM_53
+	picture = GFX_evt_ancient_egypt
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_53
+		custom_tooltip = { text = necrom_no_pact_tt }
+		prestige = -50
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = NECROM.60
+	title = EVTNAME_NECROM_60
+	desc = EVTDESC_NECROM_60
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_60
+		add_character_modifier = { name = necrom_old_names years = 10 }
+		prestige = -50
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_60
+		add_character_modifier = { name = necrom_no_names years = 10 }
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECROM.61
+	title = EVTNAME_NECROM_61
+	desc = EVTDESC_NECROM_61
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_61
+		add_character_modifier = { name = necrom_living_general years = 10 }
+		piety = -50
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_61
+		piety = 150
+		necrom_dread_effect = yes
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_61
+		prestige = 200
+		necrom_calm_effect = yes
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROM.62
+	title = EVTNAME_NECROM_62
+	desc = EVTDESC_NECROM_62
+	picture = GFX_evt_large_army
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_62
+		random_list = {
+			40 = {
+				prestige = 300
+			}
+			60 = {
+				prestige = -100
+				piety = -50
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_62
+		wealth = -40
+		prestige = 100
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = NECROM.63
+	title = EVTNAME_NECROM_63
+	desc = EVTDESC_NECROM_63
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_63
+		piety = -50
+		wealth = 60
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_63
+		wealth = -20
+		necrom_calm_effect = yes
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_63
+		random_list = {
+			50 = {
+				prestige = 150
+			}
+			50 = {
+				prestige = -25
+			}
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = NECROM.64
+	title = EVTNAME_NECROM_64
+	desc = EVTDESC_NECROM_64
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_64
+		add_character_modifier = { name = necrom_scholars years = 15 }
+		piety = -100
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_64
+		prestige = 250
+		piety = -25
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_64
+		piety = 200
+		necrom_dread_effect = yes
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROM.65
+	title = EVTNAME_NECROM_65
+	desc = EVTDESC_NECROM_65
+	picture = GFX_evt_depopulated_town
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_65
+		add_character_modifier = { name = necrom_homesick years = 5 }
+		necrom_calm_effect = yes
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_65
+		add_character_modifier = { name = necrom_no_rest years = 5 }
+		ai_chance = { factor = 60 }
+	}
+}
+
+character_event = {
+	id = NECROM.66
+	title = EVTNAME_NECROM_66
+	desc = EVTDESC_NECROM_66
+	picture = GFX_evt_desert
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_66
+		prestige = 300
+		necrom_calm_effect = yes
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_66
+		prestige = 100
+		piety = 50
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_66
+		prestige = -200
+		necrom_dread_effect = yes
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROM.67
+	title = EVTNAME_NECROM_67
+	desc = EVTDESC_NECROM_67
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		necrom_marcher_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_NECROM_67
+		prestige = 200
+		piety = 200
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_67
+		add_character_modifier = { name = necrol_her_name years = 10 }
+		piety = -100
+		ai_chance = { factor = 50 }
+	}
+}
+
+# NECROM.70 - Uma vez por ano: os vivos no caminho da marcha
+character_event = {
+	id = NECROM.70
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		prisoner = no
+		NOR = { trait = lich trait = zombie }
+		capital_scope = {
+			OR = {
+				region = world_africa_north
+				region = custom_necrom_sand
+			}
+		}
+		has_global_flag = necrom_walking
+	}
+
+	immediate = {
+		random = {
+			chance = 20
+			random_list = {
+				10 = { character_event = { id = NECROM.71 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.72 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.180 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.181 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.182 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.183 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.184 days = 10 random = 300 } }
+				10 = { character_event = { id = NECROM.185 days = 10 random = 300 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = NECROM.71
+	title = EVTNAME_NECROM_71
+	desc = EVTDESC_NECROM_71
+	picture = GFX_evt_market_north_african
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_71
+		wealth = -25
+		add_character_modifier = { name = necrom_salt_doors years = 5 }
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_71
+		wealth = 40
+		prestige = -75
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_71
+		prestige = 50
+		piety = -25
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = NECROM.72
+	title = EVTNAME_NECROM_72
+	desc = EVTDESC_NECROM_72
+	picture = GFX_evt_shadow
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_72
+		random_list = {
+			50 = {
+				piety = 75
+			}
+			50 = {
+				add_character_modifier = { name = necrom_grandfather years = 3 }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_72
+		wealth = -15
+		piety = 50
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_72
+		prestige = -25
+		add_character_modifier = { name = necrom_grandfather years = 2 }
+		ai_chance = { factor = 15 }
+	}
+}
+
+long_character_event = {
+	id = NECROM.80
+	title = EVTNAME_NECROM_80
+	desc = EVTDESC_NECROM_80
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_80
+		long_character_event = { id = NECROM.81 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_80
+		long_character_event = { id = NECROM.82 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = EVTOPTC_NECROM_80
+		custom_tooltip = { text = necrom_book_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+long_character_event = {
+	id = NECROM.81
+	title = EVTNAME_NECROM_81
+	desc = EVTDESC_NECROM_81
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_NECROM_81
+		long_character_event = { id = NECROM.80 }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = EVTOPTB_NECROM_81
+		custom_tooltip = { text = necrom_book_tt }
+		ai_chance = { factor = 1 }
+	}
+}

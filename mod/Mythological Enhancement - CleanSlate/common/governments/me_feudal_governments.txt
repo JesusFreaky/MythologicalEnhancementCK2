@@ -169,6 +169,7 @@ lichdom_government = {
 			HOSPITAL
 		}
 		accepts_liege_governments = {
+			lichdom_government
 			feudal_government
 			muslim_feudal_government
 			monastic_feudal_government
@@ -255,6 +256,57 @@ eternal_dynasty_government = {
 			vassal_opinion = 5
 			monthly_character_piety = 2
 			levy_size = -0.15
+		}
+	}
+
+# Satrapy: a Persia zoroastrista, com vassalos satrapas
+satrapy_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			TEMPLE
+			TRIBAL
+			FORT
+			HOSPITAL
+		}
+		accepts_liege_governments = {
+			feudal_government
+			muslim_feudal_government
+			monastic_feudal_government
+			chinese_imperial_government
+			draconic_feudal_government
+			blood_court_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			draconic_tribal_government
+		}
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			draconic_tribal_government
+		}
+		potential = {
+			trait = satrap_king
+			religion_group = zoroastrian_group
+			NOT = { trait = mummy }
+			NOT = { trait = lich }
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+		}
+
+		color = { 46 96 172 }
+
+		can_build_tribal = no
+		free_retract_vassalage = yes
+
+		capital_move_delay = 600
+		vassal_limit = 15
+
+		character_modifier = {
+			global_tax_modifier = 0.1
+			build_cost_modifier = -0.1
+			retinuesize_perc = 0.1
 		}
 	}
 
