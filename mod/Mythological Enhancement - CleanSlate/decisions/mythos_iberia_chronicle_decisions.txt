@@ -1,0 +1,24 @@
+# Guia de lore e mecanicas da regiao. So informa. ai = no
+decisions = {
+	iberia_chronicle = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			OR = {
+				capital_scope = { region = world_europe_west_iberia }
+				culture_group = dragon_culture_group
+				trait = dragon
+				trait = dragonborn
+				has_character_flag = is_charlemagne
+			}
+		}
+
+		effect = {
+			character_event = { id = IBCHRON.1 tooltip = iberia_chronicle_tt }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

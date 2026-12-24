@@ -234,6 +234,11 @@ character_event = {
 				}
 				random_list = {
 					5 = {
+						# O povo Dragonborn das republicas nao gera dragoes
+						modifier = {
+							factor = 0
+							event_target:true_father = { culture = dragonborn_culture }
+						}
 						add_trait = dragon
 						remove_trait = dragonborn
 						set_graphical_culture = draconic
@@ -1241,6 +1246,10 @@ character_event = {
 				limit = { event_target:parent = { trait = dragonborn } }
 				random_list = {
 					1 = {
+						modifier = {
+							factor = 0
+							event_target:parent = { culture = dragonborn_culture }
+						}
 						add_trait = dragon
 						set_graphical_culture = draconic
 						remove_trait = dragonborn
@@ -1510,6 +1519,13 @@ character_event = {
 				}
 				add_trait = dragonborn
 				set_graphical_culture = castilian
+			}
+			else_if = {
+				limit = {
+					culture = dragonborn_culture
+					NOT = { trait = dragon }
+				}
+				add_trait = dragonborn
 			}
 			else_if = {
 				limit = { graphical_culture = dragongfx }
