@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Sangue e Lua: intervenções de fora
+- **A Igreja contra os vampiros**: Roma pode proclamar uma guerra santa, liderada por um rei cristão. Outros reis podem entrar, e jogadores cristãos recebem o convite. O vencedor escolhe fogo, liberdade para os vassalos ou ouro. O vampiro pode tentar subornar os cardeais.
+- **Asgard contra os lycans**: Óðinn lembra de Fenrir e escolhe entre a guerra com Einherjar, a fita Gleipnir ou um lugar entre os lobos dele. O lycan pode tentar arrebentar a fita ou recusar a oferta.
+- **Caçadores de monstros**: uma família que caça os dois lados. Podem ser enfrentados, pagos para caçar um inimigo ou evitados com as portas fechadas.
+- Quanto mais um lado vence, mais os de fora aparecem. A Igreja e Asgard agem no máximo uma vez a cada 15 anos, e os caçadores uma vez a cada 8 por governante.
+- A crônica Blood and Moon ganhou páginas sobre os de fora e os personagens principais.
+
 ### Mais vampiros e lycans no leste
 - Personagens fixos nas quatro datas, com atributos, traços e história próprios.
 - **Mircalla**, duquesa vampira independente de Galich, com o conde Orlok. **Dragomira** em Suceava e **Radu**, irmão do Vlad, em Craiova.
