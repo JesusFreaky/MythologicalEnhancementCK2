@@ -29,3 +29,40 @@ garsh_truth_effect = {
 		add_character_modifier = { name = garsh_truth_2 duration = -1 }
 	}
 }
+
+# Zahhak perde: a historia chega ao fim
+garsh_zahhak_falls = {
+	if = {
+		limit = { NOT = { has_global_flag = garsh_victory } }
+		set_global_flag = garsh_victory
+		clr_global_flag = garsh_zahhak_out
+		event_target:garsh_bearer = { long_character_event = { id = GARSH.430 days = 5 } }
+		if = {
+			limit = { event_target:garsh_zahhak = { is_alive = yes } }
+			event_target:garsh_zahhak = { character_event = { id = GARSH.433 days = 1 } }
+		}
+	}
+}
+
+# Zahhak vence: come, dorme doze anos e volta
+garsh_zahhak_feeds = {
+	if = {
+		limit = {
+			has_global_flag = garsh_zahhak_out
+			NOT = { has_global_flag = garsh_victory }
+		}
+		clr_global_flag = garsh_zahhak_out
+		set_global_flag = garsh_fed
+		set_variable = { which = global_garsh_nails value = 0 }
+		event_target:garsh_bearer = {
+			random_realm_province = { increase_depopulation_effect = yes }
+			random_realm_province = { increase_depopulation_effect = yes }
+			random_realm_province = { increase_depopulation_effect = yes }
+			long_character_event = { id = GARSH.424 days = 10 }
+		}
+		if = {
+			limit = { event_target:garsh_zahhak = { is_alive = yes } }
+			event_target:garsh_zahhak = { character_event = { id = GARSH.433 days = 1 } }
+		}
+	}
+}

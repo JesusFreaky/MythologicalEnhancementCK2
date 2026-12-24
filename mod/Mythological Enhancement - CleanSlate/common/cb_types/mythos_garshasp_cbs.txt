@@ -216,3 +216,48 @@ garsh_return_to_the_fold = {
 	defender_ai_victory_worth = { factor = -1 }
 	defender_ai_defeat_worth = { factor = 100 }
 }
+
+# Zahhak. Declarada so pelo evento GARSH.410
+garsh_thousand_years = {
+	name = CB_NAME_GARSH_ZAHHAK
+	war_name = WAR_NAME_GARSH_ZAHHAK
+	sprite = 17
+	truce_days = 0
+	attacker_can_call_allies = no
+
+	can_use = {
+		ROOT = { has_character_flag = is_zahhak }
+	}
+
+	on_success = {
+		custom_tooltip = { text = garsh_zwin_tt }
+		defender = {
+			show_scope_change = no
+			prestige = -500
+		}
+		hidden_effect = { garsh_zahhak_feeds = yes }
+	}
+
+	on_fail = {
+		custom_tooltip = { text = garsh_zlose_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 1000
+		}
+		hidden_effect = { garsh_zahhak_falls = yes }
+	}
+
+	on_reverse_demand = {
+		custom_tooltip = { text = garsh_zlose_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 1000
+		}
+		hidden_effect = { garsh_zahhak_falls = yes }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+}

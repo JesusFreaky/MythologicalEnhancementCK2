@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Zoroastrismo, parte 2: Zahhak e os descendentes
+
+- **Os pregos do Damavand:** depois da jornada, um sinal por ano. Os dois cozinheiros que salvam rapazes, a voz que oferece favores, as aldeias que deixam a porta aberta e o pedido de ajuda aos vizinhos mudam a guerra que vem.
+- **Zahhak sempre sai:** entre seis e dez anos depois da jornada. É uma guerra só, contra um exército que cresce com o reino. Os rapazes salvos, os ferreiros e os vizinhos lutam ao lado de quem os ajudou.
+- **Duelo na ponte:** decisão para desafiar Zahhak. A maça, os três fogos e a Verdade pesam no resultado.
+- **Perder não acaba a campanha:** ele come até ficar satisfeito, dorme doze anos e volta para o herdeiro.
+- **Quatro finais:** queimar a Mentira, ficar com o trono, dormir na montanha com ele ou pôr as cobras nos próprios ombros.
+- **As contas dos antepassados:** o que se fez ao Fogo, à feiticeira, aos gigantes, aos ferreiros e ao Simurgh volta para os filhos e netos.
+- **Vida depois do final:** cada final deixa um bônus de família, eventos e uma decisão própria para os descendentes.
+
 ### Zoroastrismo, parte 1: Garshasp
 
 - **Garshasp no lugar de Gilgamesh:** o gigante do Tabaristão agora é o matador de dragões persa que dormia na neve do Monte Damavand. A corte dele também ganhou nomes persas.
