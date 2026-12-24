@@ -19,6 +19,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_NECROL_1
+		trigger = { war = yes }
 		custom_tooltip = { text = necrol_bones_tt }
 		hidden_effect = {
 			capital_scope = { save_event_target_as = necron_muster }
@@ -33,15 +34,10 @@ character_event = {
 				reinforces = no
 				maintenance = no
 				merge = no
+				disband_on_peace = yes
 			}
 		}
-		ai_chance = {
-			factor = 30
-			modifier = {
-				factor = 3
-				war = yes
-			}
-		}
+		ai_chance = { factor = 90 }
 	}
 
 	option = {

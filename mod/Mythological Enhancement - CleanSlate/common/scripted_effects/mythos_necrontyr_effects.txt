@@ -69,27 +69,24 @@ necron_bind_lord_effect = {
 				set_defacto_liege = event_target:necron_master
 				clr_character_flag = necron_bound
 				set_character_flag = necron_bound
+				clr_character_flag = necron_phylactery_held
 			}
 		}
 	}
 }
 
-# Escopo: o alvo, chamado de dentro do escopo de quem age (PREV e quem age)
+# Quem chama salva antes necron_actor (quem age) e necron_subject (o alvo)
 necron_offer_oath_effect = {
-	save_event_target_as = necron_subject
-	PREV = {
-		save_event_target_as = necron_actor
+	event_target:necron_actor = {
 		piety = -150
 		clr_character_flag = necron_play
 		set_character_flag = necron_play
 	}
-	character_event = { id = NECRON.10 days = 15 }
+	event_target:necron_subject = { character_event = { id = NECRON.10 days = 15 } }
 }
 
 necron_steal_soul_effect = {
-	save_event_target_as = necron_subject
-	PREV = {
-		save_event_target_as = necron_actor
+	event_target:necron_actor = {
 		piety = -150
 		clr_character_flag = necron_play
 		set_character_flag = necron_play
@@ -98,14 +95,12 @@ necron_steal_soul_effect = {
 }
 
 necron_buy_lord_effect = {
-	save_event_target_as = necron_subject
-	PREV = {
-		save_event_target_as = necron_actor
+	event_target:necron_actor = {
 		wealth = -150
 		clr_character_flag = necron_play
 		set_character_flag = necron_play
 	}
-	character_event = { id = NECRON.41 days = 15 }
+	event_target:necron_subject = { character_event = { id = NECRON.41 days = 15 } }
 }
 
 necron_break_oath_effect = {

@@ -23,11 +23,11 @@ necron_target_trigger = {
 	NOT = { character = ROOT }
 }
 
-# Uma jogada a cada dois anos
+# Uma jogada a cada tres anos
 necron_play_ready_trigger = {
 	OR = {
 		NOT = { has_character_flag = necron_play }
-		had_character_flag = { flag = necron_play years >= 2 }
+		had_character_flag = { flag = necron_play years >= 3 }
 	}
 }
 
@@ -48,21 +48,21 @@ necron_crown_ready_trigger = {
 		AND = {
 			has_character_flag = necron_path_oath
 			any_vassal = {
-				count = 3
+				count = 4
 				trait = lich
 			}
 		}
 		AND = {
 			has_character_flag = necron_path_war
 			any_realm_province = {
-				count = 12
+				count = 15
 				region = custom_necrontyr
 			}
 		}
 		AND = {
 			has_character_flag = necron_path_secret
 			any_vassal = {
-				count = 3
+				count = 4
 				has_character_flag = necron_phylactery_held
 			}
 		}
@@ -70,7 +70,7 @@ necron_crown_ready_trigger = {
 			has_character_flag = necron_path_gold
 			wealth >= 300
 			any_realm_province = {
-				count = 10
+				count = 15
 				region = custom_necrontyr
 			}
 		}

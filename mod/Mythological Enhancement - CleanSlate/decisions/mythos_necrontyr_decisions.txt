@@ -129,7 +129,13 @@ decisions = {
 			custom_tooltip = { text = necron_claim_crown_tt }
 		}
 
-		ai_will_do = { factor = 1 }
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # Da tempo ao jogador
+				NOT = { had_character_flag = { flag = necron_path_taken years >= 10 } }
+			}
+		}
 	}
 }
 
@@ -169,7 +175,9 @@ targeted_decisions = {
 
 		effect = {
 			custom_tooltip = { text = necron_offer_oath_tt }
-			FROM = { PREV = { necron_offer_oath_effect = yes } }
+			save_event_target_as = necron_subject
+			FROM = { save_event_target_as = necron_actor }
+			necron_offer_oath_effect = yes
 		}
 
 		ai_will_do = { factor = 0 }
@@ -210,7 +218,9 @@ targeted_decisions = {
 
 		effect = {
 			custom_tooltip = { text = necron_steal_soul_tt }
-			FROM = { PREV = { necron_steal_soul_effect = yes } }
+			save_event_target_as = necron_subject
+			FROM = { save_event_target_as = necron_actor }
+			necron_steal_soul_effect = yes
 		}
 
 		ai_will_do = { factor = 0 }
@@ -251,7 +261,9 @@ targeted_decisions = {
 
 		effect = {
 			custom_tooltip = { text = necron_buy_lord_tt }
-			FROM = { PREV = { necron_buy_lord_effect = yes } }
+			save_event_target_as = necron_subject
+			FROM = { save_event_target_as = necron_actor }
+			necron_buy_lord_effect = yes
 		}
 
 		ai_will_do = { factor = 0 }

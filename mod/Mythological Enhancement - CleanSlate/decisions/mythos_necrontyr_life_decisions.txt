@@ -38,7 +38,16 @@ decisions = {
 			custom_tooltip = { text = necrol_rite_tt }
 		}
 
-		ai_will_do = { factor = 1 }
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0 # Guarda Mana para o caminho da coroa
+				NOT = { piety = 500 }
+				independent = yes
+				necron_has_path_trigger = yes
+				e_mali = { has_holder = no }
+			}
+		}
 	}
 
 	necrol_choose_patron = {

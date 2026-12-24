@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### Necrontyr: revisão de balanceamento
+
+- A coroa pede mais: 4 lordes vassalos (juramento), 15 condados (guerra e ouro) ou 4 filactérios (segredos). Juramento, roubo e compra passam a 1 vez a cada 3 anos.
+- A IA joga com mais calma e só pega a coroa depois de 10 anos no caminho.
+- Deathless Guard um pouco mais fraca e mais cara. Retinues de Necrontyr mais caras. O rito das tropas só funciona em guerra, e elas voltam a dormir quando a guerra acaba.
+- Bônus de renda do caminho do ouro e da Smiling Star reduzidos.
+- Um filactério roubado deixa de valer quando o lorde passa para outro senhor por uma nova derrota.
+- Textos servem para lordes de qualquer gênero, e as dicas mostram as chances.
+
 ### Necrontyr, parte 2: a fé do Deus Morto
 
 - A religião dos mortos ganhou quatro patronos: **The One Who Kept a Hand** (saber e segredos), **The Smiling Star** (ouro e tramas), **The Embalmer King** (exércitos) e **The Gravekeeper** (Mana e resistência).

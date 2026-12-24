@@ -53,6 +53,7 @@ character_event = {
 		name = EVTOPTA_NECRON_3
 		add_character_modifier = { name = necron_path_oath duration = -1 }
 		set_character_flag = necron_path_oath
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_oath_tt }
 		prestige = 100
 		piety = 200
@@ -73,6 +74,7 @@ character_event = {
 		name = EVTOPTA_NECRON_4
 		add_character_modifier = { name = necron_path_war duration = -1 }
 		set_character_flag = necron_path_war
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_war_tt }
 		prestige = 200
 		ai_chance = { factor = 1 }
@@ -92,6 +94,7 @@ character_event = {
 		name = EVTOPTA_NECRON_5
 		add_character_modifier = { name = necron_path_secret duration = -1 }
 		set_character_flag = necron_path_secret
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_secret_tt }
 		piety = 300
 		ai_chance = { factor = 1 }
@@ -111,6 +114,7 @@ character_event = {
 		name = EVTOPTA_NECRON_6
 		add_character_modifier = { name = necron_path_gold duration = -1 }
 		set_character_flag = necron_path_gold
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_gold_tt }
 		wealth = 100
 		ai_chance = { factor = 1 }
@@ -130,6 +134,7 @@ character_event = {
 		name = EVTOPTA_NECRON_7
 		add_character_modifier = { name = necron_path_oath duration = -1 }
 		set_character_flag = necron_path_oath
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_oath_tt }
 		ai_chance = { factor = 25 }
 	}
@@ -138,6 +143,7 @@ character_event = {
 		name = EVTOPTB_NECRON_7
 		add_character_modifier = { name = necron_path_war duration = -1 }
 		set_character_flag = necron_path_war
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_war_tt }
 		ai_chance = { factor = 25 }
 	}
@@ -146,6 +152,7 @@ character_event = {
 		name = EVTOPTC_NECRON_7
 		add_character_modifier = { name = necron_path_secret duration = -1 }
 		set_character_flag = necron_path_secret
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_secret_tt }
 		ai_chance = { factor = 25 }
 	}
@@ -154,6 +161,7 @@ character_event = {
 		name = EVTOPTD_NECRON_7
 		add_character_modifier = { name = necron_path_gold duration = -1 }
 		set_character_flag = necron_path_gold
+		set_character_flag = necron_path_taken
 		custom_tooltip = { text = necron_path_gold_tt }
 		ai_chance = { factor = 25 }
 	}
@@ -191,33 +199,38 @@ character_event = {
 				e_mali = { has_holder = no }
 				necron_play_ready_trigger = yes
 			}
-			random_independent_ruler = {
-				limit = {
-					necron_target_trigger = yes
-					war = no
-					NOT = { has_truce = ROOT }
-				}
-				ROOT = {
-					if = {
-						limit = {
-							has_character_flag = necron_path_oath
-							piety >= 150
-						}
-						PREV = { necron_offer_oath_effect = yes }
+			random = {
+				chance = 20
+				random_independent_ruler = {
+					limit = {
+						necron_target_trigger = yes
+						war = no
+						NOT = { has_truce = ROOT }
 					}
-					else_if = {
-						limit = {
-							has_character_flag = necron_path_secret
-							piety >= 150
+					save_event_target_as = necron_subject
+					ROOT = {
+						save_event_target_as = necron_actor
+						if = {
+							limit = {
+								has_character_flag = necron_path_oath
+								piety >= 150
+							}
+							necron_offer_oath_effect = yes
 						}
-						PREV = { necron_steal_soul_effect = yes }
-					}
-					else_if = {
-						limit = {
-							has_character_flag = necron_path_gold
-							wealth >= 150
+						else_if = {
+							limit = {
+								has_character_flag = necron_path_secret
+								piety >= 150
+							}
+							necron_steal_soul_effect = yes
 						}
-						PREV = { necron_buy_lord_effect = yes }
+						else_if = {
+							limit = {
+								has_character_flag = necron_path_gold
+								wealth >= 150
+							}
+							necron_buy_lord_effect = yes
+						}
 					}
 				}
 			}
