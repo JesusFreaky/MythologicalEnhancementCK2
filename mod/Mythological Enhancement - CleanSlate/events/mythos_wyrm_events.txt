@@ -28,7 +28,7 @@ character_event = {
 				}
 				set_truce = { who = PREV years = 5 }
 			}
-			character_event = { id = WYRM.2 days = 5 }
+			long_character_event = { id = WYRM.2 days = 5 }
 		}
 		# Rivalidades dentro de cada cultura
 		any_independent_ruler = {
@@ -53,11 +53,11 @@ character_event = {
 		}
 		set_character_flag = tiamat_host
 		set_variable = { which = tiamat_hunger value = 1 }
-		character_event = { id = WYRM.30 days = 12 }
+		long_character_event = { id = WYRM.30 days = 12 }
 	}
 }
 
-character_event = {
+long_character_event = {
 	id = WYRM.2
 	title = EVTNAME_WYRM_2
 	desc = {
@@ -69,7 +69,7 @@ character_event = {
 		trigger = { is_merchant_republic = no }
 	}
 	picture = GFX_evt_dragon_meeting
-	border = GFX_event_normal_frame_diplomacy
+	border = GFX_event_long_frame_diplomacy
 
 	is_triggered_only = yes
 
@@ -978,12 +978,12 @@ character_event = {
 	}
 }
 
-character_event = {
+long_character_event = {
 	id = WYRM.30
 	title = EVTNAME_WYRM_30
 	desc = EVTDESC_WYRM_30
 	picture = GFX_evt_dragon_face
-	border = GFX_event_normal_frame_religion
+	border = GFX_event_long_frame_religion
 
 	is_triggered_only = yes
 
@@ -2409,7 +2409,7 @@ character_event = {
 					factor = 1.5
 					combat_rating >= 80
 				}
-				character_event = { id = WYRM.63 days = 7 }
+				long_character_event = { id = WYRM.63 days = 7 }
 			}
 			60 = {
 				character_event = { id = WYRM.64 days = 7 }
@@ -2418,12 +2418,12 @@ character_event = {
 	}
 }
 
-character_event = {
+long_character_event = {
 	id = WYRM.63
 	title = EVTNAME_WYRM_63
 	desc = EVTDESC_WYRM_63
 	picture = GFX_evt_dragon_spire
-	border = GFX_event_normal_frame_religion
+	border = GFX_event_long_frame_religion
 
 	is_triggered_only = yes
 

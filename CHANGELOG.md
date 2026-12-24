@@ -2,6 +2,11 @@
 
 ## Em develop
 
+- Lobby: os condados dos duques vassalos da Ibéria estavam sem liege no history e apareciam separados do reino. 26 condados ligados às coroas, nas quatro datas. Não testado no jogo.
+- Ícones para 84 decisões do Mythos que apareciam sem imagem, com 48 desenhos novos.
+- Textos cortados: as crônicas e 11 eventos da Ibéria passam para a janela longa do CK2, que mostra cerca de 14 linhas. Não testado no jogo.
+- Família Septim: esposas com Midas Touched, Genius, Strong e Attractive, filhos com Genius e Strong, sem sorteio de traços.
+
 - Crônicas da Ibéria e da Britannia: duas decisões só para jogadores, com a lore e as mecânicas de cada região em páginas. Só informam, não mudam nada no jogo. Não testado no jogo.
 - Cultura nova Dragonborn, para as repúblicas da Ibéria e Montserrat: rosto castelhano, nomes humanos e 30 dinastias. Antes elas usavam a cultura dos dragões, e por isso esposas, filhos e cortesãos nasciam com cara e nome de dragão. Filhos de Dragonborn dessa cultura não nascem mais dragões. Não testado no jogo.
 - Linhagem Septim: Tiber, Wulfharth, Uriel e Martin têm esposa e dois filhos próprios no início de cada data.

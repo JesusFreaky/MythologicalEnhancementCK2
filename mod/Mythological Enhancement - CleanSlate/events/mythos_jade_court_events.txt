@@ -21,16 +21,16 @@ character_event = {
 		set_character_flag = jade_court
 		set_variable = { which = jade_secrets value = 2 }
 		set_variable = { which = jade_truth value = 0 }
-		character_event = { id = JADE.2 days = 25 }
+		long_character_event = { id = JADE.2 days = 25 }
 	}
 }
 
-character_event = {
+long_character_event = {
 	id = JADE.2
 	title = EVTNAME_JADE_2
 	desc = EVTDESC_JADE_2
 	picture = GFX_evt_shady_meeting
-	border = GFX_event_normal_frame_intrigue
+	border = GFX_event_long_frame_intrigue
 
 	is_triggered_only = yes
 
@@ -1810,7 +1810,7 @@ character_event = {
 		}
 		if = {
 			limit = { check_variable = { which = jade_truth value >= 3 } }
-			character_event = { id = JADE.20 days = 1 }
+			long_character_event = { id = JADE.20 days = 1 }
 		}
 		else_if = {
 			limit = {
@@ -1895,12 +1895,12 @@ character_event = {
 	}
 }
 
-character_event = {
+long_character_event = {
 	id = JADE.20
 	title = EVTNAME_JADE_20
 	desc = EVTDESC_JADE_20
 	picture = GFX_evt_dragon_face
-	border = GFX_event_normal_frame_intrigue
+	border = GFX_event_long_frame_intrigue
 
 	is_triggered_only = yes
 
