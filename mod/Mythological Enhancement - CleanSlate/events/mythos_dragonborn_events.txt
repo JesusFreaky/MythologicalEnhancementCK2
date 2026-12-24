@@ -2710,3 +2710,23 @@ character_event = {
 		prestige = 25
 	}
 }
+
+# Filhos da linhagem Septim nascem com rosto humano, nao de dragao
+character_event = {
+	id = DBORN.5
+	hide_window = yes
+	is_triggered_only = yes # on_birth
+
+	trigger = {
+		NOT = { trait = dragon }
+		graphical_culture = dragongfx
+		OR = {
+			father_even_if_dead = { is_septim_line_trigger = yes }
+			mother_even_if_dead = { is_septim_line_trigger = yes }
+		}
+	}
+
+	immediate = {
+		set_graphical_culture = norse
+	}
+}
