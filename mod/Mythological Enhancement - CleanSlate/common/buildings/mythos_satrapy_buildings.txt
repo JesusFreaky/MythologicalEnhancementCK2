@@ -1,0 +1,271 @@
+# Mythological Enhancement: Persia. So reis das satrapias constroem e usam
+castle = {
+	ca_satrap_fire_temple_1 = {
+		desc = satrap_fire_temple_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 1
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+
+		gold_cost = 200
+		build_time = 730
+
+		monthly_character_piety = 0.15
+		local_revolt_risk = -0.01
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 1.0
+	}
+	ca_satrap_fire_temple_2 = {
+		desc = satrap_fire_temple_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 3
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+		upgrades_from = ca_satrap_fire_temple_1
+
+		gold_cost = 350
+		build_time = 1095
+
+		monthly_character_piety = 0.2
+		local_revolt_risk = -0.01
+		tax_income = 3
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 4.0
+	}
+	ca_satrap_fire_temple_3 = {
+		desc = satrap_fire_temple_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 5
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+		upgrades_from = ca_satrap_fire_temple_2
+
+		gold_cost = 550
+		build_time = 1095
+
+		monthly_character_piety = 0.3
+		monthly_character_prestige = 0.2
+		tax_income = 4
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 6.0
+	}
+	ca_satrap_palace_1 = {
+		desc = satrap_palace_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 2
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		tax_income = 4
+		local_build_cost_modifier = -0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 2.0
+	}
+	ca_satrap_palace_2 = {
+		desc = satrap_palace_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 4
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+		upgrades_from = ca_satrap_palace_1
+
+		gold_cost = 450
+		build_time = 1095
+
+		tax_income = 6
+		local_build_cost_modifier = -0.05
+		tech_growth_modifier = 0.05
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 5.0
+	}
+	ca_satrap_barracks_1 = {
+		desc = satrap_barracks_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 2
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+
+		gold_cost = 200
+		build_time = 730
+
+		persian_immortals = 50
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 2.0
+	}
+	ca_satrap_barracks_2 = {
+		desc = satrap_barracks_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 4
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+		upgrades_from = ca_satrap_barracks_1
+
+		gold_cost = 400
+		build_time = 1095
+
+		persian_immortals = 80
+		persian_immortals_offensive = 0.1
+		persian_immortals_defensive = 0.1
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 5.0
+	}
+	ca_satrap_stables_1 = {
+		desc = satrap_stables_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 2
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+
+		gold_cost = 250
+		build_time = 730
+
+		persian_cataphracts = 25
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 3.0
+	}
+	ca_satrap_stables_2 = {
+		desc = satrap_stables_desc
+
+		potential = {
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		trigger = {
+			TECH_CASTLE_CONSTRUCTION = 4
+			holder_scope = {
+				trait = satrap_king
+				government = satrapy_government
+			}
+		}
+		is_active_trigger = {
+			holder_scope = { trait = satrap_king }
+		}
+		upgrades_from = ca_satrap_stables_1
+
+		gold_cost = 500
+		build_time = 1095
+
+		persian_cataphracts = 40
+		persian_cataphracts_offensive = 0.1
+
+		ai_creation_factor = 125
+		extra_tech_building_start = 6.0
+	}
+}

@@ -1,0 +1,2231 @@
+namespace = SATRAP
+# Mythological Enhancement: as satrapias da Persia
+# 2-9 relogios | 11 livro | 200-220 reino | 230-241 o mundo responde | 260-265 a historia em outras epocas
+
+# Relogio anual do rei das satrapias
+character_event = {
+	id = SATRAP.3
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		trait = satrap_king
+		is_adult = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { check_variable = { which = satrap_order value >= 1 } } }
+			set_variable = { which = satrap_order value = 1 }
+		}
+		# Muitos satrapas cansam a ordem. Estrada real e bons administradores a sustentam
+		if = {
+			limit = { has_character_modifier = satrap_seats_2 }
+			change_variable = { which = satrap_order value = -1 }
+		}
+		if = {
+			limit = { has_character_modifier = satrap_seats_3 }
+			change_variable = { which = satrap_order value = -2 }
+		}
+		if = {
+			limit = { has_character_modifier = satrap_seats_4 }
+			change_variable = { which = satrap_order value = -4 }
+		}
+		if = {
+			limit = { stewardship >= 15 }
+			change_variable = { which = satrap_order value = 1 }
+		}
+		if = {
+			limit = { has_character_modifier = satrap_road }
+			change_variable = { which = satrap_order value = 2 }
+		}
+		# A IA nomeia um satrapa por ano e manda os Olhos e Ouvidos quando a ordem cai
+		if = {
+			limit = { ai = yes }
+			random_vassal = {
+				limit = {
+					higher_tier_than = COUNT
+					is_adult = yes
+					prisoner = no
+					NOT = { has_character_modifier = satrap_seal }
+					opinion = { who = ROOT value >= 0 }
+				}
+				add_character_modifier = { name = satrap_seal duration = -1 }
+				opinion = { name = satrap_chosen who = ROOT years = 20 }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { which = satrap_order value >= 45 } }
+					wealth >= 100
+				}
+				wealth = -50
+				change_variable = { which = satrap_order value = 10 }
+			}
+		}
+		satrap_order_effect = yes
+		satrap_seats_effect = yes
+		if = {
+			limit = {
+				prisoner = no
+				OR = {
+					NOT = { has_character_flag = satrap_news }
+					had_character_flag = { flag = satrap_news years >= 2 }
+				}
+			}
+			clr_character_flag = satrap_news
+			set_character_flag = satrap_news
+			if = {
+				limit = {
+					war = no
+					NOT = { check_variable = { which = satrap_order value >= 35 } }
+					any_vassal = {
+						has_character_modifier = satrap_seal
+						war = no
+						prisoner = no
+						NOT = { opinion = { who = ROOT value >= 30 } }
+					}
+				}
+				character_event = { id = SATRAP.7 days = 30 random = 60 }
+			}
+			else = {
+				random_list = {
+					10 = { long_character_event = { id = SATRAP.201 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.202 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.203 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.204 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.205 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.206 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.207 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.208 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.209 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.210 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.211 days = 30 random = 200 } }
+					10 = { long_character_event = { id = SATRAP.212 days = 30 random = 200 } }
+				}
+			}
+		}
+	}
+}
+
+# O selo cai quando o suserano nao e mais rei das satrapias
+character_event = {
+	id = SATRAP.6
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		has_character_modifier = satrap_seal
+		NOT = { liege = { trait = satrap_king } }
+	}
+
+	immediate = {
+		remove_character_modifier = satrap_seal
+	}
+}
+
+# Escolhe o satrapa que vai se rebelar
+character_event = {
+	id = SATRAP.7
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	immediate = {
+		random_vassal = {
+			limit = {
+				has_character_modifier = satrap_seal
+				war = no
+				prisoner = no
+				NOT = { opinion = { who = ROOT value >= 30 } }
+			}
+			save_event_target_as = satrap_rebel
+		}
+		if = {
+			limit = { event_target:satrap_rebel = { is_alive = yes } }
+			long_character_event = { id = SATRAP.220 }
+		}
+	}
+}
+
+# A fundacao
+long_character_event = {
+	id = SATRAP.200
+	title = EVTNAME_SATRAP_200
+	desc = EVTDESC_SATRAP_200
+	picture = GFX_evt_throne_room
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_200
+		custom_tooltip = { text = satrap_order_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_200
+		wealth = 200
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_200
+		prestige = 300
+		custom_tooltip = { text = satrap_dinner_tt }
+		hidden_effect = {
+			any_vassal = { opinion = { name = satrap_chosen who = ROOT years = 5 } }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.201
+	title = EVTNAME_SATRAP_201
+	desc = EVTDESC_SATRAP_201
+	picture = GFX_evt_market
+	border = GFX_event_long_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_201
+		wealth = -75
+		custom_tooltip = { text = satrap_order_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 15 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_201
+		wealth = 150
+		custom_tooltip = { text = satrap_order_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_201
+		change_diplomacy = 1
+		custom_tooltip = { text = satrap_order_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 3 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.202
+	title = EVTNAME_SATRAP_202
+	desc = EVTDESC_SATRAP_202
+	picture = GFX_evt_carriage
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_202
+		wealth = -100
+		custom_tooltip = { text = satrap_order_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 12 }
+			satrap_order_effect = yes
+		}
+		add_character_modifier = { name = satrap_couriers years = 10 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_202
+		wealth = 125
+		custom_tooltip = { text = satrap_order_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 4 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_202
+		prestige = 75
+		custom_tooltip = { text = satrap_order_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 2 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.203
+	title = EVTNAME_SATRAP_203
+	desc = EVTDESC_SATRAP_203
+	picture = GFX_evt_construction_site
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_203
+		wealth = -100
+		custom_tooltip = { text = satrap_qanat_tt }
+		hidden_effect = {
+			random_demesne_province = { add_province_modifier = { name = satrap_qanat years = 20 } }
+		}
+		custom_tooltip = { text = satrap_order_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 3 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_203
+		wealth = -200
+		custom_tooltip = { text = satrap_qanat2_tt }
+		capital_scope = { add_province_modifier = { name = satrap_qanat years = 30 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_203
+		wealth = 50
+		custom_tooltip = { text = satrap_order_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -6 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.204
+	title = EVTNAME_SATRAP_204
+	desc = EVTDESC_SATRAP_204
+	picture = GFX_evt_throne_room
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_204
+		change_learning = 1
+		prestige = 150
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_204
+		change_martial = 1
+		add_character_modifier = { name = satrap_brother_arms years = 15 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_204
+		wealth = -150
+		add_character_modifier = { name = satrap_apples years = 15 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.205
+	title = EVTNAME_SATRAP_205
+	desc = EVTDESC_SATRAP_205
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_205
+		change_diplomacy = 1
+		custom_tooltip = { text = satrap_order_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_205
+		wealth = 200
+		prestige = 50
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_205
+		piety = 100
+		custom_tooltip = { text = satrap_dinner_tt }
+		hidden_effect = {
+			any_vassal = { opinion = { name = satrap_chosen who = ROOT years = 5 } }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.206
+	title = EVTNAME_SATRAP_206
+	desc = EVTDESC_SATRAP_206
+	picture = GFX_evt_sun_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_206
+		piety = 200
+		custom_tooltip = { text = satrap_order_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 12 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_206
+		prestige = 100
+		custom_tooltip = { text = satrap_order_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_206
+		change_intrigue = 1
+		custom_tooltip = { text = satrap_order_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 4 }
+			satrap_order_effect = yes
+		}
+		add_character_modifier = { name = satrap_milk years = 5 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.207
+	title = EVTNAME_SATRAP_207
+	desc = EVTDESC_SATRAP_207
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_207
+		change_learning = 1
+		custom_tooltip = { text = satrap_order_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 12 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_207
+		prestige = 300
+		custom_tooltip = { text = satrap_order_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 4 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_207
+		change_stewardship = 1
+		piety = 100
+		custom_tooltip = { text = satrap_order_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 6 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.208
+	title = EVTNAME_SATRAP_208
+	desc = EVTDESC_SATRAP_208
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_208
+		custom_tooltip = { text = satrap_order_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 8 }
+			satrap_order_effect = yes
+		}
+		wealth = -30
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_208
+		wealth = 175
+		custom_tooltip = { text = satrap_order_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 4 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_coin_tt }
+		hidden_effect = {
+			random_vassal = {
+				limit = { has_character_modifier = satrap_seal }
+				opinion = { name = opinion_angry who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_208
+		wealth = 50
+		custom_tooltip = { text = satrap_order_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -10 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.209
+	title = EVTNAME_SATRAP_209
+	desc = EVTDESC_SATRAP_209
+	picture = GFX_evt_zoroastrian_fire
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_209
+		piety = 250
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_209
+		trigger = {
+			wealth >= 200
+		}
+		wealth = -200
+		add_character_modifier = { name = satrap_fifth years = 20 }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_209
+		custom_tooltip = { text = satrap_bed_tt }
+		random_list = {
+			60 = { change_learning = 2 }
+			40 = { add_trait = stressed }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.210
+	title = EVTNAME_SATRAP_210
+	desc = EVTDESC_SATRAP_210
+	picture = GFX_evt_garden
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_210
+		prestige = 100
+		add_character_modifier = { name = satrap_garden years = 10 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_210
+		change_diplomacy = 1
+		health = 0.1
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_210
+		custom_tooltip = { text = satrap_order_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 8 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.211
+	title = EVTNAME_SATRAP_211
+	desc = EVTDESC_SATRAP_211
+	picture = GFX_evt_zoroastrian_fire
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_211
+		custom_tooltip = { text = satrap_order_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 8 }
+			satrap_order_effect = yes
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_211
+		piety = 200
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_211
+		change_learning = 2
+		piety = -50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.212
+	title = EVTNAME_SATRAP_212
+	desc = EVTDESC_SATRAP_212
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_212
+		custom_tooltip = { text = satrap_daughter_tt }
+		hidden_effect = {
+			create_character = {
+				random_traits = no
+				dynasty = NONE
+				female = yes
+				age = 24
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 10 martial = 6 stewardship = 17 intrigue = 12 learning = 10 }
+				trait = midas_touched
+				trait = diligent
+				trait = honest
+				trait = brave
+			}
+			new_character = { opinion = { name = satrap_chosen who = ROOT years = 20 } }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_212
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		change_intrigue = 1
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_212
+		wealth = 200
+		custom_tooltip = { text = satrap_order_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -8 }
+			satrap_order_effect = yes
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# A revolta do satrapa
+long_character_event = {
+	id = SATRAP.220
+	title = EVTNAME_SATRAP_220
+	desc = EVTDESC_SATRAP_220
+	picture = GFX_evt_bad_news
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+		event_target:satrap_rebel = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_220
+		custom_tooltip = { text = satrap_revolt_war_tt }
+		custom_tooltip = { text = satrap_order_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 15 }
+			satrap_order_effect = yes
+		}
+		hidden_effect = {
+			event_target:satrap_rebel = {
+				remove_character_modifier = satrap_seal
+				war = {
+					target = ROOT
+					casus_belli = bid_for_independence
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_220
+		wealth = -200
+		custom_tooltip = { text = satrap_order_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 5 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_revolt_pay_tt }
+		hidden_effect = {
+			event_target:satrap_rebel = { opinion = { name = satrap_chosen who = ROOT years = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_220
+		prestige = -200
+		custom_tooltip = { text = satrap_order_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = -5 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_revolt_seal_tt }
+		hidden_effect = {
+			event_target:satrap_rebel = { remove_character_modifier = satrap_seal }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Os Olhos do Rei acham um servo de Zahhak
+long_character_event = {
+	id = SATRAP.213
+	title = EVTNAME_SATRAP_213
+	desc = EVTDESC_SATRAP_213
+	picture = GFX_evt_spymaster
+	border = GFX_event_long_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+		event_target:satrap_one = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_213
+		custom_tooltip = { text = satrap_order_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 6 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_truth_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 8 }
+			garsh_truth_effect = yes
+		}
+		custom_tooltip = { text = satrap_collar_a_tt }
+		hidden_effect = {
+			event_target:satrap_one = { opinion = { name = satrap_chosen who = ROOT years = 15 } }
+		}
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_213
+		event_target:satrap_one = {
+			remove_character_modifier = satrap_seal
+			imprison = yes
+		}
+		custom_tooltip = { text = satrap_order_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = satrap_order value = 12 }
+			satrap_order_effect = yes
+		}
+		custom_tooltip = { text = satrap_seat_lost_tt }
+		hidden_effect = {
+			satrap_seats_effect = yes
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_213
+		change_intrigue = 2
+		wealth = 150
+		custom_tooltip = { text = satrap_truth_down_15_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -15 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+}
+
+# Bagda, 1
+long_character_event = {
+	id = SATRAP.230
+	title = EVTNAME_SATRAP_230
+	desc = EVTDESC_SATRAP_230
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_caliph = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_230
+		trigger = {
+			wealth >= 120
+		}
+		wealth = -120
+		custom_tooltip = { text = satrap_anger_down_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = -1 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_230
+		prestige = 250
+		custom_tooltip = { text = satrap_anger_up_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_230
+		custom_tooltip = { text = satrap_dice_tt }
+		random_list = {
+			55 = {
+				wealth = 150
+				change_diplomacy = 1
+			}
+			45 = {
+				wealth = -100
+			}
+		}
+		custom_tooltip = { text = satrap_anger_up_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = 1 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Bagda, 2
+long_character_event = {
+	id = SATRAP.231
+	title = EVTNAME_SATRAP_231
+	desc = EVTDESC_SATRAP_231
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_caliph = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_231
+		prestige = 200
+		piety = 150
+		custom_tooltip = { text = satrap_anger_up_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_mace
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_231
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		add_character_modifier = { name = satrap_open_border years = 10 }
+		custom_tooltip = { text = satrap_anger_up_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_231
+		piety = -150
+		custom_tooltip = { text = satrap_anger_down_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = -1 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Bagda, 3: a guerra
+long_character_event = {
+	id = SATRAP.232
+	title = EVTNAME_SATRAP_232
+	desc = EVTDESC_SATRAP_232
+	picture = GFX_evt_war_planning
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_caliph = { is_alive = yes }
+		independent = yes
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_232
+		custom_tooltip = { text = satrap_caliph_war_tt }
+		prestige = 200
+		hidden_effect = {
+			set_variable = { which = global_satrap_baghdad value = 0 }
+			event_target:satrap_caliph = {
+				set_character_flag = garsh_caliph
+				war = {
+					target = ROOT
+					casus_belli = garsh_return_to_the_fold
+				}
+			}
+			capital_scope = { save_event_target_as = satrap_muster }
+			spawn_unit = {
+				province = event_target:satrap_muster
+				home = event_target:satrap_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 1200 1200 }
+					heavy_infantry = { 1000 1000 }
+					archers = { 800 800 }
+				}
+				attrition = 0.25
+				disband_on_peace = yes
+				cannot_inherit = yes
+				earmark = satrap_muster
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_232
+		trigger = {
+			wealth >= 400
+		}
+		wealth = -400
+		prestige = -100
+		custom_tooltip = { text = satrap_breakfast_tt }
+		hidden_effect = {
+			set_variable = { which = global_satrap_baghdad value = 0 }
+			set_truce = { who = event_target:satrap_caliph years = 10 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 600 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_232
+		trigger = {
+			check_variable = { which = garsh_truth value >= 60 }
+		}
+		custom_tooltip = { text = satrap_ride_tt }
+		piety = 200
+		hidden_effect = {
+			set_variable = { which = global_satrap_baghdad value = 0 }
+			set_truce = { who = event_target:satrap_caliph years = 10 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+# Os outros senhores da fe
+long_character_event = {
+	id = SATRAP.234
+	title = EVTNAME_SATRAP_234
+	desc = EVTDESC_SATRAP_234
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_cousin = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_234
+		wealth = -75
+		event_target:satrap_cousin = { opinion = { name = satrap_chosen who = ROOT years = 15 } }
+		opinion = { name = satrap_chosen who = event_target:satrap_cousin years = 15 }
+		piety = 100
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_234
+		custom_tooltip = {
+			text = satrap_oath_tt
+			hidden_effect = {
+				event_target:satrap_cousin = { long_character_event = { id = SATRAP.235 days = 10 } }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = garsh_way_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_234
+		prestige = 150
+		change_intrigue = 1
+		event_target:satrap_cousin = { opinion = { name = opinion_angry who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A resposta do primo
+long_character_event = {
+	id = SATRAP.235
+	title = EVTNAME_SATRAP_235
+	desc = EVTDESC_SATRAP_235
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_landed = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_235
+		trigger = {
+			independent = yes
+			war = no
+			FROM = { higher_tier_than = ROOT }
+		}
+		prestige = -100
+		opinion = { name = satrap_chosen who = FROM years = 15 }
+		custom_tooltip = { text = satrap_hand_tt }
+		hidden_effect = {
+			set_defacto_liege = FROM
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				opinion = { who = FROM value >= 25 }
+			}
+			modifier = {
+				factor = 2
+				FROM = { has_character_modifier = satrap_seats_1 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_235
+		prestige = 150
+		opinion = { name = opinion_angry who = FROM years = 5 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+# Bizancio
+long_character_event = {
+	id = SATRAP.236
+	title = EVTNAME_SATRAP_236
+	desc = EVTDESC_SATRAP_236
+	picture = GFX_evt_victory_arch_byzantine
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_basileus = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_236
+		wealth = 250
+		custom_tooltip = { text = satrap_anger_up_tt }
+		hidden_effect = {
+			change_variable = { which = global_satrap_baghdad value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_236
+		prestige = 250
+		event_target:satrap_basileus = { opinion = { name = satrap_chosen who = ROOT years = 20 } }
+		opinion = { name = satrap_chosen who = event_target:satrap_basileus years = 20 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_236
+		custom_tooltip = { text = satrap_refuge_tt }
+		add_character_modifier = { name = satrap_refuge years = 20 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# A India: o leite e o acucar
+long_character_event = {
+	id = SATRAP.237
+	title = EVTNAME_SATRAP_237
+	desc = EVTDESC_SATRAP_237
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_237
+		trigger = {
+			wealth >= 100
+		}
+		wealth = -100
+		piety = 300
+		add_character_modifier = { name = satrap_sugar years = 20 }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_237
+		custom_tooltip = { text = satrap_truth_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 5 }
+			garsh_truth_effect = yes
+		}
+		custom_tooltip = { text = satrap_stay_tt }
+		hidden_effect = {
+			capital_scope = { add_province_modifier = { name = satrap_families years = 15 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_237
+		wealth = 120
+		custom_tooltip = { text = satrap_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Tiamat
+long_character_event = {
+	id = SATRAP.238
+	title = EVTNAME_SATRAP_238
+	desc = EVTDESC_SATRAP_238
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:reign_avatar = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_238
+		prestige = 300
+		piety = 100
+		custom_tooltip = { text = satrap_soft_tt }
+		hidden_effect = {
+			event_target:reign_avatar = { add_character_modifier = { name = satrap_soft_places years = 10 } }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_238
+		prestige = 150
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_238
+		wealth = 100
+		custom_tooltip = { text = satrap_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Os mortos que andam
+long_character_event = {
+	id = SATRAP.239
+	title = EVTNAME_SATRAP_239
+	desc = EVTDESC_SATRAP_239
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_dead = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_239
+		piety = 200
+		custom_tooltip = { text = satrap_birds_tt }
+		hidden_effect = {
+			event_target:satrap_dead = { long_character_event = { id = SATRAP.240 days = 20 } }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_239
+		wealth = -50
+		add_character_modifier = { name = satrap_cold_coins years = 15 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_239
+		change_learning = 2
+		custom_tooltip = { text = satrap_truth_down_8_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -8 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A resposta do morto
+long_character_event = {
+	id = SATRAP.240
+	title = EVTNAME_SATRAP_240
+	desc = EVTDESC_SATRAP_240
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_landed = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_240
+		prestige = 100
+		opinion = { name = satrap_chosen who = FROM years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_240
+		prestige = 200
+		opinion = { name = opinion_angry who = FROM years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_240
+		piety = 100
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Vlad
+long_character_event = {
+	id = SATRAP.241
+	title = EVTNAME_SATRAP_241
+	desc = EVTDESC_SATRAP_241
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:satrap_night = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_241
+		change_intrigue = 2
+		prestige = 200
+		custom_tooltip = { text = satrap_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		event_target:satrap_night = { opinion = { name = satrap_chosen who = ROOT years = 20 } }
+		opinion = { name = satrap_chosen who = event_target:satrap_night years = 20 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_241
+		custom_tooltip = { text = satrap_truth_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 15 }
+			garsh_truth_effect = yes
+		}
+		piety = 200
+		event_target:satrap_night = { opinion = { name = opinion_angry who = ROOT years = 10 } }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_241
+		custom_tooltip = { text = satrap_young_tt }
+		random_list = {
+			60 = {
+				health = 1
+			}
+			40 = {
+				add_trait = ill
+			}
+		}
+		custom_tooltip = { text = satrap_truth_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -10 }
+			garsh_truth_effect = yes
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# O mundo responde a quem carrega a historia ou o reino das satrapias
+character_event = {
+	id = SATRAP.8
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+	religion_group = zoroastrian_group
+	min_age = 16
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_character_flag = garsh_bearer
+			trait = satrap_king
+		}
+		OR = {
+			NOT = { has_character_flag = satrap_world }
+			had_character_flag = { flag = satrap_world years >= 2 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = satrap_world
+		set_character_flag = satrap_world
+		if = {
+			# O exercito de Bagda: so com paz dos dois lados e Zahhak preso
+			limit = {
+				independent = yes
+				war = no
+				has_global_flag = satrap_w_bagdad2
+				NOT = { has_global_flag = garsh_zahhak_out }
+				check_variable = { which = global_satrap_baghdad value >= 2 }
+				d_sunni = {
+					holder_scope = {
+						independent = yes
+						war = no
+						religion_group = muslim
+						NOT = { character = ROOT }
+						NOT = { has_truce = ROOT }
+						NOT = { is_allied_with = ROOT }
+					}
+				}
+			}
+			d_sunni = { holder_scope = { save_event_target_as = satrap_caliph } }
+			long_character_event = { id = SATRAP.232 days = 30 random = 60 }
+		}
+		else = {
+			random_list = {
+				10 = { }
+				15 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								OR = {
+									NOT = { has_global_flag = satrap_w_bagdad1 }
+									had_global_flag = { flag = satrap_w_bagdad1 years >= 40 }
+								}
+								d_sunni = {
+									holder_scope = {
+										independent = yes
+										religion_group = muslim
+										NOT = { character = ROOT }
+									}
+								}
+							}
+						}
+					}
+					clr_global_flag = satrap_w_bagdad1
+					set_global_flag = satrap_w_bagdad1
+					d_sunni = { holder_scope = { save_event_target_as = satrap_caliph } }
+					long_character_event = { id = SATRAP.230 days = 20 random = 200 }
+				}
+				20 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								has_global_flag = satrap_w_bagdad1
+								check_variable = { which = global_satrap_baghdad value >= 1 }
+								OR = {
+									NOT = { has_global_flag = satrap_w_bagdad2 }
+									had_global_flag = { flag = satrap_w_bagdad2 years >= 40 }
+								}
+								d_sunni = {
+									holder_scope = {
+										independent = yes
+										religion_group = muslim
+										NOT = { character = ROOT }
+									}
+								}
+							}
+						}
+					}
+					clr_global_flag = satrap_w_bagdad2
+					set_global_flag = satrap_w_bagdad2
+					d_sunni = { holder_scope = { save_event_target_as = satrap_caliph } }
+					long_character_event = { id = SATRAP.231 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								OR = {
+									NOT = { has_global_flag = satrap_w_cousin }
+									had_global_flag = { flag = satrap_w_cousin years >= 15 }
+								}
+							}
+						}
+					}
+					random_playable_ruler = {
+						limit = {
+							religion_group = zoroastrian_group
+							independent = yes
+							is_adult = yes
+							prisoner = no
+							NOT = { character = ROOT }
+						}
+						clr_global_flag = satrap_w_cousin
+						set_global_flag = satrap_w_cousin
+						save_event_target_as = satrap_cousin
+						ROOT = { long_character_event = { id = SATRAP.234 days = 20 random = 200 } }
+					}
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								OR = {
+									NOT = { has_global_flag = satrap_w_greeks }
+									had_global_flag = { flag = satrap_w_greeks years >= 40 }
+								}
+								independent = yes
+								e_byzantium = {
+									has_holder = yes
+									holder_scope = {
+										religion_group = christian
+										NOT = { character = ROOT }
+									}
+								}
+							}
+						}
+					}
+					clr_global_flag = satrap_w_greeks
+					set_global_flag = satrap_w_greeks
+					e_byzantium = { holder_scope = { save_event_target_as = satrap_basileus } }
+					long_character_event = { id = SATRAP.236 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								OR = {
+									NOT = { has_global_flag = satrap_w_india }
+									had_global_flag = { flag = satrap_w_india years >= 60 }
+								}
+							}
+						}
+					}
+					clr_global_flag = satrap_w_india
+					set_global_flag = satrap_w_india
+					long_character_event = { id = SATRAP.237 days = 20 random = 200 }
+				}
+				20 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								has_global_flag = tiamat_released
+								OR = {
+									NOT = { has_global_flag = satrap_w_tiamat }
+									had_global_flag = { flag = satrap_w_tiamat years >= 40 }
+								}
+								event_target:reign_avatar = { is_alive = yes }
+							}
+						}
+					}
+					clr_global_flag = satrap_w_tiamat
+					set_global_flag = satrap_w_tiamat
+					long_character_event = { id = SATRAP.238 days = 20 random = 200 }
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								OR = {
+									NOT = { has_global_flag = satrap_w_dead }
+									had_global_flag = { flag = satrap_w_dead years >= 40 }
+								}
+								OR = {
+									AND = {
+										has_global_flag = pharaoh_leader_found
+										event_target:pharaoh_leader = {
+											is_alive = yes
+											is_landed = yes
+										}
+									}
+									AND = {
+										has_global_flag = necrom_leader_found
+										event_target:necrom_leader = {
+											is_alive = yes
+											is_landed = yes
+											trait = lich
+										}
+									}
+								}
+							}
+						}
+					}
+					clr_global_flag = satrap_w_dead
+					set_global_flag = satrap_w_dead
+					if = {
+						limit = {
+							has_global_flag = pharaoh_leader_found
+							event_target:pharaoh_leader = {
+								is_alive = yes
+								is_landed = yes
+							}
+						}
+						event_target:pharaoh_leader = { save_event_target_as = satrap_dead }
+					}
+					else = {
+						event_target:necrom_leader = { save_event_target_as = satrap_dead }
+					}
+					long_character_event = { id = SATRAP.239 days = 20 random = 200 }
+				}
+				20 = {
+					modifier = {
+						factor = 0
+						NOT = {
+							AND = {
+								OR = {
+									NOT = { has_global_flag = satrap_w_vlad }
+									had_global_flag = { flag = satrap_w_vlad years >= 40 }
+								}
+								OR = {
+									has_character_flag = garsh_snake_king
+									NOT = { check_variable = { which = garsh_truth value >= 30 } }
+								}
+							}
+						}
+					}
+					random_playable_ruler = {
+						limit = {
+							character = 268286
+							NOT = { character = ROOT }
+						}
+						clr_global_flag = satrap_w_vlad
+						set_global_flag = satrap_w_vlad
+						save_event_target_as = satrap_night
+						ROOT = { long_character_event = { id = SATRAP.241 days = 20 random = 200 } }
+					}
+				}
+			}
+		}
+	}
+}
+
+# O herdeiro do rei das satrapias recebe o falcao
+character_event = {
+	id = SATRAP.5
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+		independent = yes
+		NOT = { trait = satrap_king }
+		FROMFROM = { trait = satrap_king }
+	}
+
+	immediate = {
+		satrap_crown_effect = yes
+	}
+}
+
+# Sem a fe ou sem independencia, o reino das satrapias acaba
+character_event = {
+	id = SATRAP.4
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		trait = satrap_king
+		OR = {
+			independent = no
+			NOT = { religion_group = zoroastrian_group }
+		}
+	}
+
+	immediate = {
+		remove_trait = satrap_king
+		set_government_type = feudal_government
+		remove_character_modifier = satrap_order_1
+		remove_character_modifier = satrap_order_2
+		remove_character_modifier = satrap_order_3
+		remove_character_modifier = satrap_order_4
+		remove_character_modifier = satrap_seats_1
+		remove_character_modifier = satrap_seats_2
+		remove_character_modifier = satrap_seats_3
+		remove_character_modifier = satrap_seats_4
+	}
+}
+
+# 867, 936 e depois: sem Garshasp vivo, outro senhor da fe carrega a historia
+character_event = {
+	id = SATRAP.2
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+	religion_group = zoroastrian_group
+	min_age = 16
+	prisoner = no
+
+	trigger = {
+		year >= 800
+		is_landed = yes
+		is_incapable = no
+		NOT = { has_global_flag = garsh_started }
+		NOT = { has_global_flag = satrap_story_offered }
+	}
+
+	immediate = {
+		random_list = {
+			97 = {
+				modifier = {
+					factor = 0
+					OR = {
+						ai = no
+						character = 45105
+						character = 220996
+						has_character_flag = satrap_called
+					}
+				}
+			}
+			3 = {
+				set_global_flag = satrap_story_offered
+				long_character_event = { id = SATRAP.260 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+# O comeco em 867, 936 ou depois
+long_character_event = {
+	id = SATRAP.260
+	title = EVTNAME_SATRAP_260
+	desc = EVTDESC_SATRAP_260
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = zoroastrian_group
+	}
+
+	immediate = {
+		set_character_flag = garsh_bearer
+		set_character_flag = garsh_truth_set
+		set_variable = { which = garsh_truth value = 50 }
+		garsh_truth_effect = yes
+		save_global_event_target_as = garsh_bearer
+		set_global_flag = garsh_started
+		set_variable = { which = global_garsh_feathers value = 0 }
+		set_variable = { which = global_garsh_fires value = 0 }
+		set_variable = { which = global_garsh_chapter value = 1 }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_260
+		custom_tooltip = { text = satrap_way_fire_tt }
+		add_character_modifier = { name = garsh_mantle_fire duration = -1 }
+		custom_tooltip = { text = satrap_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_fire
+			long_character_event = { id = SATRAP.261 days = 120 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_260
+		custom_tooltip = { text = satrap_way_crown_tt }
+		add_character_modifier = { name = garsh_mantle_crown duration = -1 }
+		hidden_effect = {
+			set_character_flag = garsh_way_crown
+			long_character_event = { id = SATRAP.261 days = 120 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_260
+		custom_tooltip = { text = satrap_way_mace_tt }
+		add_character_modifier = { name = garsh_mantle_mace duration = -1 }
+		custom_tooltip = { text = satrap_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			set_character_flag = garsh_way_mace
+			long_character_event = { id = SATRAP.261 days = 120 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Acordar o gigante
+long_character_event = {
+	id = SATRAP.261
+	title = EVTNAME_SATRAP_261
+	desc = EVTDESC_SATRAP_261
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = garsh_bearer
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_261
+		custom_tooltip = { text = satrap_wake_tt }
+		prestige = 200
+		custom_tooltip = { text = satrap_truth_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = -5 }
+			garsh_truth_effect = yes
+		}
+		hidden_effect = {
+			create_character = {
+				name = "Garshasp"
+				age = 45
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = persian
+				health = 7
+				attributes = { diplomacy = 8 martial = 24 stewardship = 6 intrigue = 5 learning = 9 }
+				trait = mythos_giant
+				trait = strong_1
+				trait = brilliant_strategist
+				trait = inspiring_leader
+				trait = mountain_expert
+				trait = brave
+				trait = wroth
+				trait = duelist
+			}
+			new_character = {
+				set_character_flag = is_garshasp
+				opinion = { name = satrap_chosen who = ROOT years = 30 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_261
+		custom_tooltip = { text = satrap_truth_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = garsh_truth value = 10 }
+			garsh_truth_effect = yes
+		}
+		add_character_modifier = { name = satrap_blanket duration = -1 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_261
+		wealth = 100
+		add_character_modifier = { name = satrap_beard years = 20 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# 1066: sem senhor da fe, um nobre persa pode voltar a ela
+character_event = {
+	id = SATRAP.9
+	hide_window = yes
+
+	is_triggered_only = yes
+	only_rulers = yes
+	religion_group = muslim
+	min_age = 16
+	prisoner = no
+
+	trigger = {
+		year >= 1000
+		culture = persian
+		is_landed = yes
+		higher_tier_than = BARON
+		NOT = { has_global_flag = garsh_started }
+		NOT = { has_global_flag = satrap_ember }
+		NOT = { has_character_flag = satrap_wall }
+		capital_scope = { region = world_middle_east_persia }
+	}
+
+	immediate = {
+		random_list = {
+			95 = {
+				modifier = {
+					factor = 0
+					ai = no
+				}
+			}
+			5 = {
+				set_character_flag = satrap_wall
+				long_character_event = { id = SATRAP.265 days = 10 random = 30 }
+			}
+		}
+	}
+}
+
+long_character_event = {
+	id = SATRAP.265
+	title = EVTNAME_SATRAP_265
+	desc = EVTDESC_SATRAP_265
+	picture = GFX_evt_zoroastrian_fire
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = muslim
+		NOT = { has_global_flag = satrap_ember }
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_265
+		custom_tooltip = { text = satrap_ember_tt }
+		religion = zoroastrian
+		piety = 200
+		hidden_effect = {
+			set_global_flag = satrap_ember
+			set_character_flag = satrap_called
+			capital_scope = { religion = zoroastrian }
+		}
+		add_character_modifier = { name = satrap_ember_mod years = 20 }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SATRAP_265
+		change_learning = 1
+		add_character_modifier = { name = satrap_door years = 20 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_SATRAP_265
+		change_intrigue = 1
+		wealth = 50
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# O livro do reino
+long_character_event = {
+	id = SATRAP.11
+	title = EVTNAME_SATRAP_11
+	desc = EVTDESC_SATRAP_11
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = satrap_king
+	}
+
+	option = {
+		name = EVTOPTA_SATRAP_11
+		ai_chance = {
+			factor = 100
+		}
+	}
+}

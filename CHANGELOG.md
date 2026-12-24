@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Zoroastrismo, parte 4: as satrapias e o mundo
+
+- **Governo novo, Satrapia:** para todo rei zoroastrista independente com 8 condados na Pérsia, ou para quem escolheu o final Rei dos Reis. O rei nomeia sátrapas, cobra tributo, constrói a Estrada Real e cuida da **Ordem Real**, de 0 a 100. Ordem alta dá renda e obediência. Ordem baixa traz revolta. Os herdeiros mantêm o governo.
+- **Olhos do Rei:** inspetores que contam a prata dos sátrapas e podem achar um servo do Zahhak.
+- **Tropas:** Imortais, Catafractários e Daylamitas, em número pequeno.
+- **Construções:** Templo do Fogo, Palácio do Sátrapa, Quartel dos Imortais e Estábulos Reais.
+- **Bagdá reage em etapas:** a cobrança, o governador novo e, depois de duas ofensas, o exército. Dá para pagar, enfrentar ou convencer.
+- **O resto do mundo também:** os outros senhores da fé, Constantinopla, o barco para a Índia, a Ibéria da Tiamat, os reis mortos-vivos e, para quem anda com a Mentira, o Vlad.
+- **867 e 936:** Rostam e Shahriyar carregam a história e podem tentar acordar o Garshasp.
+- **1066:** um nobre persa pode achar um fogo aceso atrás da parede e voltar à fé.
+- **O livro do reino:** decisão que explica todas as regras.
+
 ### Zoroastrismo, parte 3: a religião
 
 - Vale para todo governante zoroastrista, mazdaki ou sogdiano, em qualquer data. A IA também usa.
