@@ -1,6 +1,6 @@
 namespace = SEPTIM
 # Mythological Enhancement: a jornada de Tiber Septim
-# 1 relogio anual | 9-22 guerra por uma coroa | 30-31 o confronto com Tiamat | 40-42 volta do exilio | 50 o Dominio | 101-109 os nove capitulos
+# 1 relogio anual | 9-22 guerra por uma coroa | 30-31 o confronto com Tiamat | 40-42 volta do exilio | 50 o Dominio | 60-61 a voz de Tiamat | 101-109 os nove capitulos
 
 # Relogio anual do heroi: um capitulo por ano, e depois o confronto
 character_event = {
@@ -96,6 +96,19 @@ character_event = {
 				set_variable = { which = septim_chapter value = 9 }
 				long_character_event = { id = SEPTIM.109 days = 15 random = 60 }
 			}
+		}
+		# Quem consumiu Tiamat ouve a voz dela a cada 3 anos
+		if = {
+			limit = {
+				has_character_modifier = dborn_vessel
+				OR = {
+					NOT = { has_character_flag = septim_voice }
+					had_character_flag = { flag = septim_voice years >= 3 }
+				}
+			}
+			clr_character_flag = septim_voice
+			set_character_flag = septim_voice
+			character_event = { id = SEPTIM.60 days = 30 random = 60 }
 		}
 		if = {
 			limit = {
@@ -1282,6 +1295,81 @@ long_character_event = {
 		hidden_effect = { set_character_flag = septim_ready }
 		ai_chance = {
 			factor = 50
+		}
+	}
+}
+
+# A voz de Tiamat dentro de quem a consumiu
+character_event = {
+	id = SEPTIM.60
+	title = EVTNAME_SEPTIM_60
+	desc = EVTDESC_SEPTIM_60
+	picture = GFX_evt_tiamat_eye
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = dborn_vessel
+		NOT = { trait = possessed }
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_60
+		piety = 100
+		add_character_modifier = { name = septim_silence years = 3 }
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_SEPTIM_60
+		add_character_modifier = { name = septim_fed years = 3 }
+		custom_tooltip = { text = septim_voice_tt }
+		hidden_effect = {
+			change_variable = { which = septim_fed value = 1 }
+			if = {
+				limit = { check_variable = { which = septim_fed value >= 3 } }
+				character_event = { id = SEPTIM.61 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Cedeu tres vezes
+character_event = {
+	id = SEPTIM.61
+	title = EVTNAME_SEPTIM_61
+	desc = EVTDESC_SEPTIM_61
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = dborn_vessel
+	}
+
+	option = {
+		name = EVTOPTA_SEPTIM_61
+		add_trait = possessed
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { name = opinion_angry who = ROOT years = 20 }
+		}
+		any_independent_ruler = {
+			limit = {
+				is_iberian_power_trigger = yes
+				NOT = { character = ROOT }
+			}
+			opinion = { name = opinion_angry who = ROOT years = 20 }
+		}
+		ai_chance = {
+			factor = 100
 		}
 	}
 }

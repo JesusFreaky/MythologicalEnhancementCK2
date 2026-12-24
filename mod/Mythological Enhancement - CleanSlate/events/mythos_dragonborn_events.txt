@@ -2603,7 +2603,20 @@ long_character_event = {
 			change_variable = { which = dborn_slain value = 5 }
 			character_event = { id = DBORN.49 days = 5 }
 		}
+		# Consumir Tiamat faz dele um semideus, com a voz dela dentro
+		if = {
+			limit = {
+				NOT = { trait = demi_god }
+				NOT = { trait = god }
+			}
+			if = {
+				limit = { trait = blood_of_the_gods }
+				remove_trait = blood_of_the_gods
+			}
+			add_trait = demi_god
+		}
 		add_character_modifier = { name = dborn_vessel duration = -1 }
+		custom_tooltip = { text = septim_demigod_tt }
 		ai_chance = {
 			factor = 25
 		}
