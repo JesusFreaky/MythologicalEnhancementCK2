@@ -2,6 +2,20 @@
 
 ## Em develop
 
+### The Last Prayer: os panteões eslavo, irlandês e egípcio
+
+- **14 deuses novos:** Perun, Svetovit, Veles, Mokosh, Svarog e Morana. Nuada, Lugh, Morrígan e Dagda. Rá, Sekhmet, Set e Thoth. Cada um tem domínio, artefato próprio e linhagem própria, que adormecem quando o panteão é esquecido.
+- **Três níveis:** Olimpo e Asgard no topo, eslavos no meio, irlandeses e egípcios embaixo, em número de deuses, eventos, força e frequência dos atos divinos. Combate dos reis: Zeus e Óðinn 600, Perun 580, Nuada e Rá 560. Deuses da guerra: Svetovit 440, Lugh e Sekhmet 430. Veles e Set chegam a 350.
+- **A caçada vale para os cinco panteões**, com segredo, porta, vitória e mundo sem cada um dos 14.
+- **Eslavos:** escolha entre Perun, Veles ou os dois, 17 histórias, bosque sagrado, noite de Kupala e o fim da briga, com três resultados que mudam toda a fé eslava por dez anos. Vampiros ou lobisomens do mundo inteiro também sentem.
+- **Kiev e Rügen:** quem tem Kiev decide o destino dos ídolos. Quem tem Rügen consulta o cavalo branco e vive a história do último templo, com três finais.
+- **Irlanda:** tudo o que as colinas dão vira dívida, e o cobrador vem. Nove histórias, Samhain e a decisão sobre a porta.
+- **Egito:** remar a barca do sol por três portões, oito histórias, a festa do rio e o amanhecer. Ramesses entra depois das Duas Coroas, e os deuses que ele acordou contam para os outros governantes.
+- **Para os mortais:** oito artefatos e seis linhagens que se conquistam jogando. Nenhuma dá sangue divino.
+- **Herdeiros:** podem seguir o caminho, com metade do que foi construído e das dívidas, ou começar do zero.
+- **Leve:** as histórias saem da conta anual da Fé, para jogadores e para duques e reis da IA dessas religiões.
+- Ainda sem teste em jogo. Precisa de campanha nova.
+
 ### The Last Prayer: a caçada a um deus e a Grécia helênica
 
 - **Força dos deuses refeita:** reis dos panteões em 600 de combate (Zeus e Óðinn), deuses da guerra de 400 a 500 (Þórr 490, Ares 461, Týr 408), os outros de 200 a 350. O número soma o traço God, o domínio, um artefato único e, para reis e deuses da guerra, uma linhagem própria.

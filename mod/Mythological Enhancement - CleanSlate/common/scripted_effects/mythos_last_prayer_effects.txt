@@ -1039,6 +1039,141 @@ lp_god_asgard_effect = {
 	}
 }
 
+lp_god_perun_effect = {
+	set_character_flag = plot_immune
+	set_character_flag = lp_true_god
+	if = {
+		limit = { check_variable = { which = global_lp_state_perun value >= 3 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_3 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			add_character_modifier = { name = lp_divine_3 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_perun value >= 2 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_2 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_2 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_perun value >= 1 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_1 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_1 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { always = yes }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_0 } }
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_0 duration = -1 }
+		}
+	}
+}
+
+lp_god_tuatha_effect = {
+	set_character_flag = plot_immune
+	set_character_flag = lp_true_god
+	if = {
+		limit = { check_variable = { which = global_lp_state_tuatha value >= 3 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_3 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			add_character_modifier = { name = lp_divine_3 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_2 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_2 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_1 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_1 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { always = yes }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_0 } }
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_0 duration = -1 }
+		}
+	}
+}
+
+lp_god_kemet_effect = {
+	set_character_flag = plot_immune
+	set_character_flag = lp_true_god
+	if = {
+		limit = { check_variable = { which = global_lp_state_kemet value >= 3 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_3 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			add_character_modifier = { name = lp_divine_3 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_2 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_2 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_1 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_1 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { always = yes }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_0 } }
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_0 duration = -1 }
+		}
+	}
+}
+
 # Os deuses ficam no proprio plano: ninguem os leva para uma corte mortal
 lp_tend_gods_effect = {
 	# 268472
@@ -1509,93 +1644,443 @@ lp_tend_gods_effect = {
 			}
 		}
 	}
+	# 269013
+	c_269013 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_perun_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_oak } }
+					e_lp_oak = { has_holder = yes }
+				}
+				e_lp_oak = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269014
+	c_269014 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_perun_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_oak } }
+					e_lp_oak = { has_holder = yes }
+				}
+				e_lp_oak = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269015
+	c_269015 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_perun_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_oak } }
+					e_lp_oak = { has_holder = yes }
+				}
+				e_lp_oak = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269016
+	c_269016 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_perun_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_oak } }
+					e_lp_oak = { has_holder = yes }
+				}
+				e_lp_oak = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269017
+	c_269017 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_perun_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_oak } }
+					e_lp_oak = { has_holder = yes }
+				}
+				e_lp_oak = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269018
+	c_269018 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_perun_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_oak } }
+					e_lp_oak = { has_holder = yes }
+				}
+				e_lp_oak = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269019
+	c_269019 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_tuatha_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_sidhe } }
+					e_lp_sidhe = { has_holder = yes }
+				}
+				e_lp_sidhe = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269020
+	c_269020 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_tuatha_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_sidhe } }
+					e_lp_sidhe = { has_holder = yes }
+				}
+				e_lp_sidhe = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269021
+	c_269021 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_tuatha_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_sidhe } }
+					e_lp_sidhe = { has_holder = yes }
+				}
+				e_lp_sidhe = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269022
+	c_269022 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_tuatha_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_sidhe } }
+					e_lp_sidhe = { has_holder = yes }
+				}
+				e_lp_sidhe = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269023
+	c_269023 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_kemet_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_ennead } }
+					e_lp_ennead = { has_holder = yes }
+				}
+				e_lp_ennead = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269024
+	c_269024 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_kemet_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_ennead } }
+					e_lp_ennead = { has_holder = yes }
+				}
+				e_lp_ennead = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269025
+	c_269025 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_kemet_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_ennead } }
+					e_lp_ennead = { has_holder = yes }
+				}
+				e_lp_ennead = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+	# 269026
+	c_269026 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_kemet_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_lp_ennead } }
+					e_lp_ennead = { has_holder = yes }
+				}
+				e_lp_ennead = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
 }
 
 # ---- A cacada a um deus
 lp_save_prey_effect = {
-	if = { # Ares
+	if = { # 1
 		limit = {
 			check_variable = { which = lp_prey_n value = 1 }
 			NOT = { check_variable = { which = lp_prey_n value >= 2 } }
 		}
 		c_268479 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Poseidon
+	else_if = { # 2
 		limit = {
 			check_variable = { which = lp_prey_n value = 2 }
 			NOT = { check_variable = { which = lp_prey_n value >= 3 } }
 		}
 		c_268474 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Hades
+	else_if = { # 3
 		limit = {
 			check_variable = { which = lp_prey_n value = 3 }
 			NOT = { check_variable = { which = lp_prey_n value >= 4 } }
 		}
 		c_268473 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Artemis
+	else_if = { # 4
 		limit = {
 			check_variable = { which = lp_prey_n value = 4 }
 			NOT = { check_variable = { which = lp_prey_n value >= 5 } }
 		}
 		c_268484 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Athena
+	else_if = { # 5
 		limit = {
 			check_variable = { which = lp_prey_n value = 5 }
 			NOT = { check_variable = { which = lp_prey_n value >= 6 } }
 		}
 		c_268478 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Zeus
+	else_if = { # 6
 		limit = {
 			check_variable = { which = lp_prey_n value = 6 }
 			NOT = { check_variable = { which = lp_prey_n value >= 7 } }
 		}
 		c_268477 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Thor
+	else_if = { # 7
 		limit = {
 			check_variable = { which = lp_prey_n value = 7 }
 			NOT = { check_variable = { which = lp_prey_n value >= 8 } }
 		}
 		c_268486 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Tyr
+	else_if = { # 8
 		limit = {
 			check_variable = { which = lp_prey_n value = 8 }
 			NOT = { check_variable = { which = lp_prey_n value >= 9 } }
 		}
 		c_268496 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Loki
+	else_if = { # 9
 		limit = {
 			check_variable = { which = lp_prey_n value = 9 }
 			NOT = { check_variable = { which = lp_prey_n value >= 10 } }
 		}
 		c_268487 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Hel
+	else_if = { # 10
 		limit = {
 			check_variable = { which = lp_prey_n value = 10 }
 			NOT = { check_variable = { which = lp_prey_n value >= 11 } }
 		}
 		c_268498 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Heimdallr
+	else_if = { # 11
 		limit = {
 			check_variable = { which = lp_prey_n value = 11 }
 			NOT = { check_variable = { which = lp_prey_n value >= 12 } }
 		}
 		c_268491 = { save_event_target_as = lp_prey }
 	}
-	else_if = { # Odin
+	else_if = { # 12
 		limit = {
 			check_variable = { which = lp_prey_n value = 12 }
 			NOT = { check_variable = { which = lp_prey_n value >= 13 } }
 		}
 		c_268485 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 13
+		limit = {
+			check_variable = { which = lp_prey_n value = 13 }
+			NOT = { check_variable = { which = lp_prey_n value >= 14 } }
+		}
+		c_269013 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 14
+		limit = {
+			check_variable = { which = lp_prey_n value = 14 }
+			NOT = { check_variable = { which = lp_prey_n value >= 15 } }
+		}
+		c_269014 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 15
+		limit = {
+			check_variable = { which = lp_prey_n value = 15 }
+			NOT = { check_variable = { which = lp_prey_n value >= 16 } }
+		}
+		c_269015 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 16
+		limit = {
+			check_variable = { which = lp_prey_n value = 16 }
+			NOT = { check_variable = { which = lp_prey_n value >= 17 } }
+		}
+		c_269016 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 17
+		limit = {
+			check_variable = { which = lp_prey_n value = 17 }
+			NOT = { check_variable = { which = lp_prey_n value >= 18 } }
+		}
+		c_269017 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 18
+		limit = {
+			check_variable = { which = lp_prey_n value = 18 }
+			NOT = { check_variable = { which = lp_prey_n value >= 19 } }
+		}
+		c_269018 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 19
+		limit = {
+			check_variable = { which = lp_prey_n value = 19 }
+			NOT = { check_variable = { which = lp_prey_n value >= 20 } }
+		}
+		c_269019 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 20
+		limit = {
+			check_variable = { which = lp_prey_n value = 20 }
+			NOT = { check_variable = { which = lp_prey_n value >= 21 } }
+		}
+		c_269020 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 21
+		limit = {
+			check_variable = { which = lp_prey_n value = 21 }
+			NOT = { check_variable = { which = lp_prey_n value >= 22 } }
+		}
+		c_269021 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 22
+		limit = {
+			check_variable = { which = lp_prey_n value = 22 }
+			NOT = { check_variable = { which = lp_prey_n value >= 23 } }
+		}
+		c_269022 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 23
+		limit = {
+			check_variable = { which = lp_prey_n value = 23 }
+			NOT = { check_variable = { which = lp_prey_n value >= 24 } }
+		}
+		c_269023 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 24
+		limit = {
+			check_variable = { which = lp_prey_n value = 24 }
+			NOT = { check_variable = { which = lp_prey_n value >= 25 } }
+		}
+		c_269024 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 25
+		limit = {
+			check_variable = { which = lp_prey_n value = 25 }
+			NOT = { check_variable = { which = lp_prey_n value >= 26 } }
+		}
+		c_269025 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # 26
+		limit = {
+			check_variable = { which = lp_prey_n value = 26 }
+			NOT = { check_variable = { which = lp_prey_n value >= 27 } }
+		}
+		c_269026 = { save_event_target_as = lp_prey }
 	}
 }
 
@@ -1640,6 +2125,98 @@ lp_end_hunt_effect = {
 	set_variable = { which = lp_prey_n value = 0 }
 	clr_character_flag = lp_hunt_rest
 	set_character_flag = lp_hunt_rest
+}
+
+# O trono nao fica vazio
+lp_succeed_perun_effect = {
+	if = {
+		limit = { c_269014 = { is_alive = yes } }
+		c_269014 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_oak = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269017 = { is_alive = yes } }
+		c_269017 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_oak = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269015 = { is_alive = yes } }
+		c_269015 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_oak = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269016 = { is_alive = yes } }
+		c_269016 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_oak = { grant_title = event_target:lp_new_king }
+	}
+}
+
+# O trono nao fica vazio
+lp_succeed_tuatha_effect = {
+	if = {
+		limit = { c_269020 = { is_alive = yes } }
+		c_269020 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_sidhe = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269022 = { is_alive = yes } }
+		c_269022 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_sidhe = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269021 = { is_alive = yes } }
+		c_269021 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_sidhe = { grant_title = event_target:lp_new_king }
+	}
+}
+
+# O trono nao fica vazio
+lp_succeed_kemet_effect = {
+	if = {
+		limit = { c_269025 = { is_alive = yes } }
+		c_269025 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_ennead = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269026 = { is_alive = yes } }
+		c_269026 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_ennead = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_269024 = { is_alive = yes } }
+		c_269024 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_lp_ennead = { grant_title = event_target:lp_new_king }
+	}
 }
 
 # O trono nao fica vazio
@@ -1925,5 +2502,209 @@ lp_arm_gods_effect = {
 			}
 			add_artifact = lp_caduceus
 		}
+	}
+	c_269013 = { # The First Axe
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_perun_axe }
+			}
+			add_artifact = lp_perun_axe
+		}
+	}
+	c_269014 = { # The Horn of Svetovit
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_svetovit_horn }
+			}
+			add_artifact = lp_svetovit_horn
+		}
+	}
+	c_269015 = { # The Drover's Stick
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_veles_staff }
+			}
+			add_artifact = lp_veles_staff
+		}
+	}
+	c_269016 = { # The Spindle of Mokosh
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_mokosh_spindle }
+			}
+			add_artifact = lp_mokosh_spindle
+		}
+	}
+	c_269017 = { # The Hammer That Made the Sun
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_svarog_hammer }
+			}
+			add_artifact = lp_svarog_hammer
+		}
+	}
+	c_269018 = { # The White Sickle
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_morana_sickle }
+			}
+			add_artifact = lp_morana_sickle
+		}
+	}
+	c_269019 = { # Claíomh Solais, the Sword of Light
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_claiomh }
+			}
+			add_artifact = lp_claiomh
+		}
+	}
+	c_269020 = { # The Spear of Lugh
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_lugh_spear }
+			}
+			add_artifact = lp_lugh_spear
+		}
+	}
+	c_269021 = { # The Cloak of Crows
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_crow_cloak }
+			}
+			add_artifact = lp_crow_cloak
+		}
+	}
+	c_269022 = { # The Club on Wheels
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_dagda_club }
+			}
+			add_artifact = lp_dagda_club
+		}
+	}
+	c_269023 = { # The Disc of the Sun
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_ra_disc }
+			}
+			add_artifact = lp_ra_disc
+		}
+	}
+	c_269024 = { # The Seven Arrows of Sekhmet
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_sekhmet_knives }
+			}
+			add_artifact = lp_sekhmet_knives
+		}
+	}
+	c_269025 = { # The Spear at the Bow
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_set_was }
+			}
+			add_artifact = lp_set_was
+		}
+	}
+	c_269026 = { # The Reed of Thoth
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_thoth_pen }
+			}
+			add_artifact = lp_thoth_pen
+		}
+	}
+}
+
+# ---- Quem reza vive historias. Roda uma vez por ano, para o mundo todo
+lp_lands_pulse_effect = {
+	any_playable_ruler = {
+		limit = {
+			is_adult = yes
+			prisoner = no
+			OR = {
+				religion = slavic_pagan
+				religion = slavic_pagan_reformed
+				religion = druidic
+				religion = druidic_reformed
+				religion = kemetic_pagan
+				religion = kemetic_pagan_reformed
+			}
+			OR = {
+				ai = no
+				higher_real_tier_than = COUNT
+				has_landed_title = c_rugen
+			}
+			# Ramesses tem a sua propria historia ate usar as Duas Coroas
+			OR = {
+				NOT = { character = 268452 }
+				has_character_flag = pharaoh_king
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = lp_way } }
+			character_event = { id = PRAYER.300 days = 10 random = 120 }
+		}
+		else_if = {
+			limit = { ai = no }
+			random = {
+				chance = 50
+				character_event = { id = PRAYER.300 days = 10 random = 250 }
+			}
+		}
+		else = {
+			random = {
+				chance = 10
+				character_event = { id = PRAYER.300 days = 10 random = 250 }
+			}
+		}
+	}
+	# Quem trocou de fe perde o caminho
+	any_playable_ruler = {
+		limit = {
+			has_character_flag = lp_way
+			NOR = {
+				religion = slavic_pagan
+				religion = slavic_pagan_reformed
+				religion = druidic
+				religion = druidic_reformed
+				religion = kemetic_pagan
+				religion = kemetic_pagan_reformed
+			}
+		}
+		clr_character_flag = lp_way
+		clr_character_flag = lp_way_sky
+		remove_character_modifier = lp_sky_man
+		clr_character_flag = lp_way_root
+		remove_character_modifier = lp_root_man
+		clr_character_flag = lp_way_tree
+		remove_character_modifier = lp_tree_man
+		clr_character_flag = lp_way_guest
+		remove_character_modifier = lp_hill_guest
+		clr_character_flag = lp_way_iron
+		remove_character_modifier = lp_hill_iron
+		clr_character_flag = lp_way_sword
+		remove_character_modifier = lp_hill_sword
+		clr_character_flag = lp_way_rower
+		remove_character_modifier = lp_sun_rower
+		clr_character_flag = lp_way_scribe
+		remove_character_modifier = lp_sun_scribe
+		clr_character_flag = lp_way_red
+		remove_character_modifier = lp_sun_red
 	}
 }
