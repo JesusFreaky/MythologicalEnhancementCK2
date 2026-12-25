@@ -1607,27 +1607,27 @@ lp_weigh_effect = {
 	subtract_variable = { which = lp_score which = lp_foe }
 	if = {
 		limit = { has_character_flag = lp_step_secret }
-		change_variable = { which = lp_score value = 40 }
+		change_variable = { which = lp_score value = 60 }
 	}
 	if = {
 		limit = { has_character_flag = lp_step_weapon }
-		change_variable = { which = lp_score value = 40 }
+		change_variable = { which = lp_score value = 60 }
 	}
 	if = {
 		limit = { has_character_flag = lp_step_alone }
-		change_variable = { which = lp_score value = 30 }
+		change_variable = { which = lp_score value = 40 }
 	}
 	if = {
 		limit = { check_variable = { which = lp_gods_beaten value >= 1 } }
-		change_variable = { which = lp_score value = 15 }
+		change_variable = { which = lp_score value = 25 }
 	}
 	if = {
 		limit = { check_variable = { which = lp_gods_beaten value >= 2 } }
-		change_variable = { which = lp_score value = 15 }
+		change_variable = { which = lp_score value = 25 }
 	}
 	if = {
 		limit = { check_variable = { which = lp_gods_beaten value >= 3 } }
-		change_variable = { which = lp_score value = 15 }
+		change_variable = { which = lp_score value = 25 }
 	}
 }
 
@@ -1802,6 +1802,128 @@ lp_patron_effect = {
 					long_character_event = { id = PRAYER.274 days = 10 random = 60 }
 				}
 			}
+		}
+	}
+}
+
+# Cada deus recebe a sua arma, uma vez
+lp_arm_gods_effect = {
+	set_global_flag = lp_armed_gods
+	c_268477 = { # Keraunos, the Thunderbolt
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_keraunos }
+			}
+			add_artifact = lp_keraunos
+		}
+	}
+	c_268485 = { # Gungnir, the Swaying One
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_gungnir }
+			}
+			add_artifact = lp_gungnir
+		}
+	}
+	c_268486 = { # Mjölnir, the True Hammer
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_mjolnir }
+			}
+			add_artifact = lp_mjolnir
+		}
+	}
+	c_268479 = { # The Spear of Pelion
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_ares_spear }
+			}
+			add_artifact = lp_ares_spear
+		}
+	}
+	c_268496 = { # The Sword of the Left Hand
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_tyr_sword }
+			}
+			add_artifact = lp_tyr_sword
+		}
+	}
+	c_268474 = { # The Trident of Poseidon
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_trident }
+			}
+			add_artifact = lp_trident
+		}
+	}
+	c_268473 = { # The Helm of Darkness
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_helm_hades }
+			}
+			add_artifact = lp_helm_hades
+		}
+	}
+	c_268484 = { # The Silver Bow
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_artemis_bow }
+			}
+			add_artifact = lp_artemis_bow
+		}
+	}
+	c_268478 = { # The Spear of Pallas
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_athena_spear }
+			}
+			add_artifact = lp_athena_spear
+		}
+	}
+	c_268487 = { # Lævateinn
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_laevateinn }
+			}
+			add_artifact = lp_laevateinn
+		}
+	}
+	c_268498 = { # The Knife Called Famine
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_hunger }
+			}
+			add_artifact = lp_hunger
+		}
+	}
+	c_268491 = { # Gjallarhorn
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_gjallarhorn }
+			}
+			add_artifact = lp_gjallarhorn
+		}
+	}
+	c_268480 = { # The Herald's Staff
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_artifact = lp_caduceus }
+			}
+			add_artifact = lp_caduceus
 		}
 	}
 }

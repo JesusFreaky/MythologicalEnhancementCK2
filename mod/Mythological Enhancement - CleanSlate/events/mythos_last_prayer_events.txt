@@ -22,6 +22,10 @@ character_event = {
 		lp_count_faith_effect = yes
 		lp_set_states_effect = yes
 		lp_mark_faithful_effect = yes
+		if = {
+			limit = { NOT = { has_global_flag = lp_armed_gods } }
+			lp_arm_gods_effect = yes
+		}
 		lp_tend_gods_effect = yes
 		lp_patron_effect = yes
 		if = {
@@ -6631,5 +6635,21 @@ long_character_event = {
 				trait = proud
 			}
 		}
+	}
+}
+
+# No comeco da campanha os deuses pegam as armas
+character_event = {
+	id = PRAYER.269
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = lp_armed_gods }
+	}
+
+	immediate = {
+		lp_arm_gods_effect = yes
 	}
 }

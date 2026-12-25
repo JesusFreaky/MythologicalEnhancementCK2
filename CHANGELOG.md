@@ -4,7 +4,9 @@
 
 ### The Last Prayer: a caçada a um deus e a Grécia helênica
 
-- **Força dos deuses refeita:** Zeus e Óðinn ficam em 443 de combate, Þórr em 336, Ares em 321 e os outros entre 170 e 300. Vlad começa com 214 e Davakonus com 232. A Fé soma ou tira até 80.
+- **Força dos deuses refeita:** reis dos panteões em 600 de combate (Zeus e Óðinn), deuses da guerra de 400 a 500 (Þórr 490, Ares 461, Týr 408), os outros de 200 a 350. O número soma o traço God, o domínio, um artefato único e, para reis e deuses da guerra, uma linhagem própria.
+- **Artefatos dos deuses:** 13 armas com nome, como Keraunos, Gungnir, Mjölnir e o Elmo das Trevas. Só respondem ao próprio deus. As linhagens novas não passam para os filhos.
+- **A queda da fé tira a força:** com o panteão minguante, cada deus perde 80 de combate. Esquecido, perde 150, e o artefato e a linhagem adormecem. Zeus cai de 600 para 293, Ares de 461 para 171.
 - **Davakonus:** como avatar da Tiamat fica um pouco abaixo dos reis dos deuses. Se a devora e vira deus, fica quase igual ao Óðinn.
 - **A caçada a um deus:** decisão nova, Swear to Fight a God, contra 12 deuses do Olimpo e de Asgard. São quatro etapas: ficar formidável (treino e experiência em duelos), descobrir o segredo do deus, conseguir uma arma que o corte e deixá-lo sozinho. O duelo mostra as chances antes de cada golpe. Zeus e Óðinn exigem duas vitórias sobre deuses do mesmo panteão, 350 de combate e o deus isolado.
 - **Depois do duelo:** dá para poupar o deus, que fica devendo um favor, ou matá-lo de vez. Sem ele, o mundo inteiro sente por dez anos, e o herdeiro do matador recebe a cobrança. Quem perde fica mutilado ou morre. A IA poupa sempre e não caça os reis.
