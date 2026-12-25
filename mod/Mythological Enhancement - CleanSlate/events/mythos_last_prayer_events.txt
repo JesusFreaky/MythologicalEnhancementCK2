@@ -1,6 +1,6 @@
 namespace = PRAYER
 # Mythological Enhancement: The Last Prayer
-# 1 relogio do mundo | 2 abertura | 5 livro dos deuses | 11-15 paginas | 21-25 noticias | 101-120 atos divinos
+# 1 relogio do mundo | 2 abertura | 5 livro dos deuses | 11-15 paginas | 21-25 noticias | 101-120 atos divinos | 200-250 cacada a um deus | 259-260 herdeiro do matador
 
 # Uma vez por ano, o primeiro governante a passar roda a conta para o mundo todo
 character_event = {
@@ -23,6 +23,7 @@ character_event = {
 		lp_set_states_effect = yes
 		lp_mark_faithful_effect = yes
 		lp_tend_gods_effect = yes
+		lp_patron_effect = yes
 		if = {
 			limit = { NOT = { has_global_flag = lp_started } }
 			set_global_flag = lp_started
@@ -300,6 +301,10 @@ character_event = {
 								has_global_flag = lp_acted_zeus
 							}
 							modifier = {
+								factor = 0
+								c_268477 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_olympus value >= 2 }
 							}
@@ -352,6 +357,10 @@ character_event = {
 								has_global_flag = lp_acted_ares
 							}
 							modifier = {
+								factor = 0
+								c_268479 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_olympus value >= 2 }
 							}
@@ -402,6 +411,10 @@ character_event = {
 							modifier = {
 								factor = 0
 								has_global_flag = lp_acted_poseidon
+							}
+							modifier = {
+								factor = 0
+								c_268474 = { is_alive = no }
 							}
 							modifier = {
 								factor = 2
@@ -469,6 +482,10 @@ character_event = {
 								has_global_flag = lp_acted_aphrodite
 							}
 							modifier = {
+								factor = 0
+								c_268475 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_olympus value >= 2 }
 							}
@@ -519,6 +536,10 @@ character_event = {
 							modifier = {
 								factor = 0
 								has_global_flag = lp_acted_hades
+							}
+							modifier = {
+								factor = 0
+								c_268473 = { is_alive = no }
 							}
 							modifier = {
 								factor = 2
@@ -573,6 +594,10 @@ character_event = {
 								has_global_flag = lp_acted_athena
 							}
 							modifier = {
+								factor = 0
+								c_268478 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_olympus value >= 2 }
 							}
@@ -623,6 +648,10 @@ character_event = {
 							modifier = {
 								factor = 0
 								has_global_flag = lp_acted_apollo
+							}
+							modifier = {
+								factor = 0
+								c_268483 = { is_alive = no }
 							}
 							modifier = {
 								factor = 2
@@ -677,6 +706,10 @@ character_event = {
 								has_global_flag = lp_acted_artemis
 							}
 							modifier = {
+								factor = 0
+								c_268484 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_olympus value >= 2 }
 							}
@@ -727,6 +760,10 @@ character_event = {
 							modifier = {
 								factor = 0
 								has_global_flag = lp_acted_odin
+							}
+							modifier = {
+								factor = 0
+								c_268485 = { is_alive = no }
 							}
 							modifier = {
 								factor = 2
@@ -781,6 +818,10 @@ character_event = {
 								has_global_flag = lp_acted_thor
 							}
 							modifier = {
+								factor = 0
+								c_268486 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_asgard value >= 2 }
 							}
@@ -831,6 +872,10 @@ character_event = {
 							modifier = {
 								factor = 0
 								has_global_flag = lp_acted_loki
+							}
+							modifier = {
+								factor = 0
+								c_268487 = { is_alive = no }
 							}
 							modifier = {
 								factor = 2
@@ -885,6 +930,10 @@ character_event = {
 								has_global_flag = lp_acted_freyja
 							}
 							modifier = {
+								factor = 0
+								c_268490 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_asgard value >= 2 }
 							}
@@ -937,6 +986,10 @@ character_event = {
 								has_global_flag = lp_acted_tyr
 							}
 							modifier = {
+								factor = 0
+								c_268496 = { is_alive = no }
+							}
+							modifier = {
 								factor = 2
 								check_variable = { which = global_lp_state_asgard value >= 2 }
 							}
@@ -987,6 +1040,10 @@ character_event = {
 							modifier = {
 								factor = 0
 								has_global_flag = lp_acted_hel
+							}
+							modifier = {
+								factor = 0
+								c_268498 = { is_alive = no }
 							}
 							modifier = {
 								factor = 2
@@ -4245,6 +4302,2333 @@ long_character_event = {
 					religion = kemetic_pagan
 					religion = kemetic_pagan_reformed
 				}
+			}
+		}
+	}
+}
+
+# A cacada: qual panteao
+long_character_event = {
+	id = PRAYER.200
+	title = EVTNAME_PRAYER_200
+	desc = EVTDESC_PRAYER_200
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_200
+		trigger = {
+			OR = {
+				AND = {
+					c_268479 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_1 }
+				}
+				AND = {
+					c_268474 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_2 }
+				}
+				AND = {
+					c_268473 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_3 }
+				}
+				AND = {
+					c_268484 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_4 }
+				}
+				AND = {
+					c_268478 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_5 }
+				}
+			}
+		}
+		hidden_effect = {
+			long_character_event = { id = PRAYER.201 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_200
+		trigger = {
+			OR = {
+				AND = {
+					c_268486 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_7 }
+				}
+				AND = {
+					c_268496 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_8 }
+				}
+				AND = {
+					c_268487 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_9 }
+				}
+				AND = {
+					c_268498 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_10 }
+				}
+				AND = {
+					c_268491 = { is_alive = yes }
+					NOT = { has_character_flag = lp_beat_11 }
+				}
+			}
+		}
+		hidden_effect = {
+			long_character_event = { id = PRAYER.202 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_200
+		custom_tooltip = { text = lp_no_tt }
+		ai_chance = {
+			factor = 0.2
+		}
+	}
+}
+
+# Escolha em olympus
+long_character_event = {
+	id = PRAYER.201
+	title = EVTNAME_PRAYER_201
+	desc = EVTDESC_PRAYER_201
+	picture = GFX_evt_library
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_201
+		trigger = {
+			c_268479 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_1 }
+		}
+		custom_tooltip = { text = lp_pick_1_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 1 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_201
+		trigger = {
+			c_268474 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_2 }
+		}
+		custom_tooltip = { text = lp_pick_2_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 2 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_201
+		trigger = {
+			c_268473 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_3 }
+		}
+		custom_tooltip = { text = lp_pick_3_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 3 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_201
+		trigger = {
+			c_268484 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_4 }
+		}
+		custom_tooltip = { text = lp_pick_4_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 4 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTE_PRAYER_201
+		trigger = {
+			c_268478 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_5 }
+		}
+		custom_tooltip = { text = lp_pick_5_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 5 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTF_PRAYER_201
+		trigger = {
+			c_268477 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_6 }
+			check_variable = { which = lp_beaten_olympus value >= 2 }
+		}
+		custom_tooltip = { text = lp_pick_6_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 6 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTG_PRAYER_201
+		custom_tooltip = { text = lp_no_tt }
+		ai_chance = {
+			factor = 0.1
+		}
+	}
+}
+
+# Escolha em asgard
+long_character_event = {
+	id = PRAYER.202
+	title = EVTNAME_PRAYER_202
+	desc = EVTDESC_PRAYER_202
+	picture = GFX_evt_library
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_202
+		trigger = {
+			c_268486 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_7 }
+		}
+		custom_tooltip = { text = lp_pick_7_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 7 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_202
+		trigger = {
+			c_268496 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_8 }
+		}
+		custom_tooltip = { text = lp_pick_8_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 8 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_202
+		trigger = {
+			c_268487 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_9 }
+		}
+		custom_tooltip = { text = lp_pick_9_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 9 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_202
+		trigger = {
+			c_268498 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_10 }
+		}
+		custom_tooltip = { text = lp_pick_10_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 10 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTE_PRAYER_202
+		trigger = {
+			c_268491 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_11 }
+		}
+		custom_tooltip = { text = lp_pick_11_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 11 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTF_PRAYER_202
+		trigger = {
+			c_268485 = { is_alive = yes }
+			NOT = { has_character_flag = lp_beat_12 }
+			check_variable = { which = lp_beaten_asgard value >= 2 }
+		}
+		custom_tooltip = { text = lp_pick_12_tt }
+		hidden_effect = {
+			set_variable = { which = lp_prey_n value = 12 }
+			set_character_flag = lp_hunting
+			clr_character_flag = lp_hunt_rest
+			long_character_event = { id = PRAYER.203 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTG_PRAYER_202
+		custom_tooltip = { text = lp_no_tt }
+		ai_chance = {
+			factor = 0.1
+		}
+	}
+}
+
+# As quatro etapas
+long_character_event = {
+	id = PRAYER.203
+	title = EVTNAME_PRAYER_203
+	desc = EVTDESC_PRAYER_203
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_203
+		custom_tooltip = { text = lp_road_tt }
+	}
+}
+
+# Treino
+long_character_event = {
+	id = PRAYER.205
+	title = EVTNAME_PRAYER_205
+	desc = EVTDESC_PRAYER_205
+	picture = GFX_evt_duel_scene
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_205
+		custom_tooltip = { text = lp_dexp_4_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 4 }
+		}
+		random_list = {
+			70 = {
+				if = {
+					limit = { has_character_modifier = lp_training_3 }
+					remove_character_modifier = lp_training_3
+					add_character_modifier = { name = lp_training_4 duration = -1 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_training_2 }
+					remove_character_modifier = lp_training_2
+					add_character_modifier = { name = lp_training_3 duration = -1 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_training_1 }
+					remove_character_modifier = lp_training_1
+					add_character_modifier = { name = lp_training_2 duration = -1 }
+				}
+				else_if = {
+					limit = { NOT = { has_character_modifier = lp_training_4 } }
+					add_character_modifier = { name = lp_training_1 duration = -1 }
+				}
+			}
+			30 = {
+				if = {
+					limit = { has_character_modifier = lp_training_3 }
+					remove_character_modifier = lp_training_3
+					add_character_modifier = { name = lp_training_4 duration = -1 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_training_2 }
+					remove_character_modifier = lp_training_2
+					add_character_modifier = { name = lp_training_3 duration = -1 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_training_1 }
+					remove_character_modifier = lp_training_1
+					add_character_modifier = { name = lp_training_2 duration = -1 }
+				}
+				else_if = {
+					limit = { NOT = { has_character_modifier = lp_training_4 } }
+					add_character_modifier = { name = lp_training_1 duration = -1 }
+				}
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_205
+		random_list = {
+			50 = {
+				if = {
+					limit = { has_character_modifier = lp_training_3 }
+					remove_character_modifier = lp_training_3
+					add_character_modifier = { name = lp_training_4 duration = -1 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_training_2 }
+					remove_character_modifier = lp_training_2
+					add_character_modifier = { name = lp_training_3 duration = -1 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_training_1 }
+					remove_character_modifier = lp_training_1
+					add_character_modifier = { name = lp_training_2 duration = -1 }
+				}
+				else_if = {
+					limit = { NOT = { has_character_modifier = lp_training_4 } }
+					add_character_modifier = { name = lp_training_1 duration = -1 }
+				}
+				add_character_modifier = { name = lp_hill_winter years = 2 }
+			}
+			50 = {
+				add_trait = wounded
+				custom_tooltip = { text = lp_dexp_1_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_205
+		if = {
+			limit = { has_character_modifier = lp_training_3 }
+			remove_character_modifier = lp_training_3
+			add_character_modifier = { name = lp_training_4 duration = -1 }
+		}
+		else_if = {
+			limit = { has_character_modifier = lp_training_2 }
+			remove_character_modifier = lp_training_2
+			add_character_modifier = { name = lp_training_3 duration = -1 }
+		}
+		else_if = {
+			limit = { has_character_modifier = lp_training_1 }
+			remove_character_modifier = lp_training_1
+			add_character_modifier = { name = lp_training_2 duration = -1 }
+		}
+		else_if = {
+			limit = { NOT = { has_character_modifier = lp_training_4 } }
+			add_character_modifier = { name = lp_training_1 duration = -1 }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+# O segredo
+long_character_event = {
+	id = PRAYER.210
+	title = EVTNAME_PRAYER_210
+	desc = EVTDESC_PRAYER_210
+	picture = GFX_evt_library
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_210
+		wealth = -200
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 3
+					has_character_flag = lp_clue
+				}
+				modifier = {
+					factor = 2
+					learning >= 20
+				}
+				custom_tooltip = { text = lp_clue_tt }
+				hidden_effect = {
+					set_character_flag = lp_step_secret
+					long_character_event = { id = PRAYER.211 days = 10 }
+				}
+			}
+			50 = {
+				custom_tooltip = { text = lp_half_tt }
+				hidden_effect = {
+					set_character_flag = lp_clue
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_210
+		random_list = {
+			45 = {
+				modifier = {
+					factor = 3
+					has_character_flag = lp_clue
+				}
+				modifier = {
+					factor = 2
+					intrigue >= 20
+				}
+				custom_tooltip = { text = lp_clue_tt }
+				hidden_effect = {
+					set_character_flag = lp_step_secret
+					long_character_event = { id = PRAYER.211 days = 10 }
+				}
+			}
+			55 = {
+				custom_tooltip = { text = lp_half_tt }
+				hidden_effect = {
+					set_character_flag = lp_clue
+				}
+				prestige = -100
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_210
+		piety = -300
+		custom_tooltip = { text = lp_clue_tt }
+		hidden_effect = {
+			set_character_flag = lp_step_secret
+			long_character_event = { id = PRAYER.211 days = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { piety = 300 }
+			}
+		}
+	}
+}
+
+# O segredo de cada deus
+long_character_event = {
+	id = PRAYER.211
+	title = EVTNAME_PRAYER_211
+	desc = {
+		text = lp_secret_1
+		trigger = {
+			check_variable = { which = lp_prey_n value = 1 }
+			NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_secret_2
+		trigger = {
+			check_variable = { which = lp_prey_n value = 2 }
+			NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_secret_3
+		trigger = {
+			check_variable = { which = lp_prey_n value = 3 }
+			NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+		}
+	}
+	desc = {
+		text = lp_secret_4
+		trigger = {
+			check_variable = { which = lp_prey_n value = 4 }
+			NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+		}
+	}
+	desc = {
+		text = lp_secret_5
+		trigger = {
+			check_variable = { which = lp_prey_n value = 5 }
+			NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+		}
+	}
+	desc = {
+		text = lp_secret_6
+		trigger = {
+			check_variable = { which = lp_prey_n value = 6 }
+			NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+		}
+	}
+	desc = {
+		text = lp_secret_7
+		trigger = {
+			check_variable = { which = lp_prey_n value = 7 }
+			NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+		}
+	}
+	desc = {
+		text = lp_secret_8
+		trigger = {
+			check_variable = { which = lp_prey_n value = 8 }
+			NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+		}
+	}
+	desc = {
+		text = lp_secret_9
+		trigger = {
+			check_variable = { which = lp_prey_n value = 9 }
+			NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+		}
+	}
+	desc = {
+		text = lp_secret_10
+		trigger = {
+			check_variable = { which = lp_prey_n value = 10 }
+			NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+		}
+	}
+	desc = {
+		text = lp_secret_11
+		trigger = {
+			check_variable = { which = lp_prey_n value = 11 }
+			NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+		}
+	}
+	desc = {
+		text = lp_secret_12
+		trigger = {
+			check_variable = { which = lp_prey_n value = 12 }
+			NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+		}
+	}
+	picture = GFX_evt_ancient_greek_scroll
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_211
+		custom_tooltip = { text = lp_secret_done_tt }
+	}
+}
+
+# A arma
+long_character_event = {
+	id = PRAYER.220
+	title = EVTNAME_PRAYER_220
+	desc = EVTDESC_PRAYER_220
+	picture = GFX_evt_pagan_artifacts
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_220
+		trigger = {
+			any_artifact = {
+				has_artifact_flag = combat_weapon
+				is_artifact_equipped = yes
+				OR = {
+					has_artifact_flag = mythic
+					has_artifact_flag = unique
+				}
+			}
+		}
+		wealth = -100
+		custom_tooltip = { text = lp_weapon_tt }
+		hidden_effect = {
+			set_character_flag = lp_step_weapon
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_220
+		wealth = -300
+		random_list = {
+			55 = {
+				add_artifact = lp_unforged
+				custom_tooltip = { text = lp_weapon_tt }
+				hidden_effect = {
+					set_character_flag = lp_step_weapon
+				}
+			}
+			45 = {
+				add_trait = wounded
+				custom_tooltip = { text = lp_weapon_fail_tt }
+			}
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_220
+		wealth = -700
+		add_artifact = lp_unforged
+		custom_tooltip = { text = lp_weapon_tt }
+		hidden_effect = {
+			set_character_flag = lp_step_weapon
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 1000 }
+			}
+		}
+	}
+}
+
+# Isolar o deus
+long_character_event = {
+	id = PRAYER.230
+	title = EVTNAME_PRAYER_230
+	desc = EVTDESC_PRAYER_230
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_230
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					intrigue >= 20
+				}
+				custom_tooltip = { text = lp_alone_tt }
+				hidden_effect = {
+					set_character_flag = lp_step_alone
+				}
+			}
+			50 = {
+				custom_tooltip = { text = lp_alone_fail_tt }
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_230
+		wealth = -400
+		random_list = {
+			65 = {
+				modifier = {
+					factor = 2
+					diplomacy >= 20
+				}
+				custom_tooltip = { text = lp_alone_tt }
+				hidden_effect = {
+					set_character_flag = lp_step_alone
+				}
+			}
+			35 = {
+				custom_tooltip = { text = lp_alone_fail_tt }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 400 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_230
+		piety = -400
+		custom_tooltip = { text = lp_alone_tt }
+		hidden_effect = {
+			set_character_flag = lp_step_alone
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { piety = 400 }
+			}
+		}
+	}
+}
+
+# O duelo, primeira parte
+long_character_event = {
+	id = PRAYER.240
+	title = EVTNAME_PRAYER_240
+	desc = {
+		text = lp_door_1
+		trigger = {
+			check_variable = { which = lp_prey_n value = 1 }
+			NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_door_2
+		trigger = {
+			check_variable = { which = lp_prey_n value = 2 }
+			NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_door_3
+		trigger = {
+			check_variable = { which = lp_prey_n value = 3 }
+			NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+		}
+	}
+	desc = {
+		text = lp_door_4
+		trigger = {
+			check_variable = { which = lp_prey_n value = 4 }
+			NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+		}
+	}
+	desc = {
+		text = lp_door_5
+		trigger = {
+			check_variable = { which = lp_prey_n value = 5 }
+			NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+		}
+	}
+	desc = {
+		text = lp_door_6
+		trigger = {
+			check_variable = { which = lp_prey_n value = 6 }
+			NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+		}
+	}
+	desc = {
+		text = lp_door_7
+		trigger = {
+			check_variable = { which = lp_prey_n value = 7 }
+			NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+		}
+	}
+	desc = {
+		text = lp_door_8
+		trigger = {
+			check_variable = { which = lp_prey_n value = 8 }
+			NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+		}
+	}
+	desc = {
+		text = lp_door_9
+		trigger = {
+			check_variable = { which = lp_prey_n value = 9 }
+			NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+		}
+	}
+	desc = {
+		text = lp_door_10
+		trigger = {
+			check_variable = { which = lp_prey_n value = 10 }
+			NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+		}
+	}
+	desc = {
+		text = lp_door_11
+		trigger = {
+			check_variable = { which = lp_prey_n value = 11 }
+			NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+		}
+	}
+	desc = {
+		text = lp_door_12
+		trigger = {
+			check_variable = { which = lp_prey_n value = 12 }
+			NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+		}
+	}
+	picture = GFX_evt_journey_to_spirit_world
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		lp_weigh_effect = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_240
+		if = {
+			limit = {
+				check_variable = { which = lp_score value >= 100 }
+			}
+			custom_tooltip = { text = lp_odds_0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 50 }
+				NOT = { check_variable = { which = lp_score value >= 100 } }
+			}
+			custom_tooltip = { text = lp_odds_1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 0 }
+				NOT = { check_variable = { which = lp_score value >= 50 } }
+			}
+			custom_tooltip = { text = lp_odds_2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -50 }
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+			custom_tooltip = { text = lp_odds_3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -100 }
+				NOT = { check_variable = { which = lp_score value >= -50 } }
+			}
+			custom_tooltip = { text = lp_odds_4 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lp_score value >= -100 } }
+			}
+			custom_tooltip = { text = lp_odds_5 }
+		}
+		custom_tooltip = { text = lp_st_m_tt }
+		hidden_effect = {
+			if = {
+				limit = { martial >= 25 }
+				change_variable = { which = lp_score value = 20 }
+			}
+			else = {
+				change_variable = { which = lp_score value = -10 }
+			}
+			long_character_event = { id = PRAYER.241 days = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				martial >= 25
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_240
+		if = {
+			limit = {
+				check_variable = { which = lp_score value >= 100 }
+			}
+			custom_tooltip = { text = lp_odds_0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 50 }
+				NOT = { check_variable = { which = lp_score value >= 100 } }
+			}
+			custom_tooltip = { text = lp_odds_1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 0 }
+				NOT = { check_variable = { which = lp_score value >= 50 } }
+			}
+			custom_tooltip = { text = lp_odds_2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -50 }
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+			custom_tooltip = { text = lp_odds_3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -100 }
+				NOT = { check_variable = { which = lp_score value >= -50 } }
+			}
+			custom_tooltip = { text = lp_odds_4 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lp_score value >= -100 } }
+			}
+			custom_tooltip = { text = lp_odds_5 }
+		}
+		custom_tooltip = { text = lp_st_i_tt }
+		hidden_effect = {
+			if = {
+				limit = { intrigue >= 20 }
+				change_variable = { which = lp_score value = 20 }
+			}
+			else = {
+				change_variable = { which = lp_score value = -10 }
+			}
+			long_character_event = { id = PRAYER.241 days = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				intrigue >= 20
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_240
+		if = {
+			limit = {
+				check_variable = { which = lp_score value >= 100 }
+			}
+			custom_tooltip = { text = lp_odds_0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 50 }
+				NOT = { check_variable = { which = lp_score value >= 100 } }
+			}
+			custom_tooltip = { text = lp_odds_1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 0 }
+				NOT = { check_variable = { which = lp_score value >= 50 } }
+			}
+			custom_tooltip = { text = lp_odds_2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -50 }
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+			custom_tooltip = { text = lp_odds_3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -100 }
+				NOT = { check_variable = { which = lp_score value >= -50 } }
+			}
+			custom_tooltip = { text = lp_odds_4 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lp_score value >= -100 } }
+			}
+			custom_tooltip = { text = lp_odds_5 }
+		}
+		custom_tooltip = { text = lp_st_l_tt }
+		hidden_effect = {
+			if = {
+				limit = { learning >= 20 }
+				change_variable = { which = lp_score value = 20 }
+			}
+			else = {
+				change_variable = { which = lp_score value = -10 }
+			}
+			long_character_event = { id = PRAYER.241 days = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				learning >= 20
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_240
+		custom_tooltip = { text = lp_leave_tt }
+		prestige = -300
+		ai_chance = {
+			factor = 0.1
+			modifier = {
+				factor = 200
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+		}
+	}
+}
+
+# O duelo, segunda parte
+long_character_event = {
+	id = PRAYER.241
+	title = EVTNAME_PRAYER_241
+	desc = {
+		text = lp_mid_0
+		trigger = {
+			check_variable = { which = lp_score value >= 0 }
+		}
+	}
+	desc = {
+		text = lp_mid_1
+		trigger = {
+			NOT = { check_variable = { which = lp_score value >= 0 } }
+		}
+	}
+	picture = GFX_evt_death_duel
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		lp_save_prey_effect = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_241
+		if = {
+			limit = {
+				check_variable = { which = lp_score value >= 100 }
+			}
+			custom_tooltip = { text = lp_odds_0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 50 }
+				NOT = { check_variable = { which = lp_score value >= 100 } }
+			}
+			custom_tooltip = { text = lp_odds_1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 0 }
+				NOT = { check_variable = { which = lp_score value >= 50 } }
+			}
+			custom_tooltip = { text = lp_odds_2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -50 }
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+			custom_tooltip = { text = lp_odds_3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -100 }
+				NOT = { check_variable = { which = lp_score value >= -50 } }
+			}
+			custom_tooltip = { text = lp_odds_4 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lp_score value >= -100 } }
+			}
+			custom_tooltip = { text = lp_odds_5 }
+		}
+		custom_tooltip = { text = lp_go_tt }
+		hidden_effect = {
+			character_event = { id = PRAYER.242 days = 1 }
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_241
+		if = {
+			limit = {
+				check_variable = { which = lp_score value >= 100 }
+			}
+			custom_tooltip = { text = lp_odds_0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 50 }
+				NOT = { check_variable = { which = lp_score value >= 100 } }
+			}
+			custom_tooltip = { text = lp_odds_1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 0 }
+				NOT = { check_variable = { which = lp_score value >= 50 } }
+			}
+			custom_tooltip = { text = lp_odds_2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -50 }
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+			custom_tooltip = { text = lp_odds_3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -100 }
+				NOT = { check_variable = { which = lp_score value >= -50 } }
+			}
+			custom_tooltip = { text = lp_odds_4 }
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lp_score value >= -100 } }
+			}
+			custom_tooltip = { text = lp_odds_5 }
+		}
+		add_trait = wounded
+		custom_tooltip = { text = lp_blood_tt }
+		hidden_effect = {
+			change_variable = { which = lp_score value = 25 }
+		}
+		hidden_effect = {
+			character_event = { id = PRAYER.242 days = 1 }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_241
+		custom_tooltip = { text = lp_run_tt }
+		prestige = -1000
+		add_character_modifier = { name = lp_broken_by_god years = 5 }
+		hidden_effect = {
+			lp_end_hunt_effect = yes
+		}
+		ai_chance = {
+			factor = 0.2
+		}
+	}
+}
+
+# O duelo, fim
+character_event = {
+	id = PRAYER.242
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				check_variable = { which = lp_score value >= 100 }
+			}
+			random_list = {
+				85 = { long_character_event = { id = PRAYER.243 } }
+				15 = { long_character_event = { id = PRAYER.244 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 50 }
+				NOT = { check_variable = { which = lp_score value >= 100 } }
+			}
+			random_list = {
+				70 = { long_character_event = { id = PRAYER.243 } }
+				30 = { long_character_event = { id = PRAYER.244 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= 0 }
+				NOT = { check_variable = { which = lp_score value >= 50 } }
+			}
+			random_list = {
+				50 = { long_character_event = { id = PRAYER.243 } }
+				50 = { long_character_event = { id = PRAYER.244 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -50 }
+				NOT = { check_variable = { which = lp_score value >= 0 } }
+			}
+			random_list = {
+				30 = { long_character_event = { id = PRAYER.243 } }
+				70 = { long_character_event = { id = PRAYER.244 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = lp_score value >= -100 }
+				NOT = { check_variable = { which = lp_score value >= -50 } }
+			}
+			random_list = {
+				12 = { long_character_event = { id = PRAYER.243 } }
+				88 = { long_character_event = { id = PRAYER.244 } }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lp_score value >= -100 } }
+			}
+			random_list = {
+				2 = { long_character_event = { id = PRAYER.243 } }
+				98 = { long_character_event = { id = PRAYER.244 } }
+			}
+		}
+	}
+}
+
+# Vitoria. A IA sempre poupa
+long_character_event = {
+	id = PRAYER.243
+	title = EVTNAME_PRAYER_243
+	desc = {
+		text = lp_win_1
+		trigger = {
+			check_variable = { which = lp_prey_n value = 1 }
+			NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_win_2
+		trigger = {
+			check_variable = { which = lp_prey_n value = 2 }
+			NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_win_3
+		trigger = {
+			check_variable = { which = lp_prey_n value = 3 }
+			NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+		}
+	}
+	desc = {
+		text = lp_win_4
+		trigger = {
+			check_variable = { which = lp_prey_n value = 4 }
+			NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+		}
+	}
+	desc = {
+		text = lp_win_5
+		trigger = {
+			check_variable = { which = lp_prey_n value = 5 }
+			NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+		}
+	}
+	desc = {
+		text = lp_win_6
+		trigger = {
+			check_variable = { which = lp_prey_n value = 6 }
+			NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+		}
+	}
+	desc = {
+		text = lp_win_7
+		trigger = {
+			check_variable = { which = lp_prey_n value = 7 }
+			NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+		}
+	}
+	desc = {
+		text = lp_win_8
+		trigger = {
+			check_variable = { which = lp_prey_n value = 8 }
+			NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+		}
+	}
+	desc = {
+		text = lp_win_9
+		trigger = {
+			check_variable = { which = lp_prey_n value = 9 }
+			NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+		}
+	}
+	desc = {
+		text = lp_win_10
+		trigger = {
+			check_variable = { which = lp_prey_n value = 10 }
+			NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+		}
+	}
+	desc = {
+		text = lp_win_11
+		trigger = {
+			check_variable = { which = lp_prey_n value = 11 }
+			NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+		}
+	}
+	desc = {
+		text = lp_win_12
+		trigger = {
+			check_variable = { which = lp_prey_n value = 12 }
+			NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+		}
+	}
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		lp_save_prey_effect = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_243
+		custom_tooltip = { text = lp_spare_tt }
+		prestige = 3000
+		custom_tooltip = { text = lp_dexp_10_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 10 }
+		}
+		add_character_modifier = { name = lp_oath_of_god years = 15 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 1 }
+					NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+				}
+				set_character_flag = lp_beat_1
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 2 }
+					NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+				}
+				set_character_flag = lp_beat_2
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 3 }
+					NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+				}
+				set_character_flag = lp_beat_3
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 4 }
+					NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+				}
+				set_character_flag = lp_beat_4
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 5 }
+					NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+				}
+				set_character_flag = lp_beat_5
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 6 }
+					NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+				}
+				set_character_flag = lp_beat_6
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 7 }
+					NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+				}
+				set_character_flag = lp_beat_7
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 8 }
+					NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+				}
+				set_character_flag = lp_beat_8
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 9 }
+					NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+				}
+				set_character_flag = lp_beat_9
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 10 }
+					NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+				}
+				set_character_flag = lp_beat_10
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 11 }
+					NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+				}
+				set_character_flag = lp_beat_11
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 12 }
+					NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+				}
+				set_character_flag = lp_beat_12
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			change_variable = { which = lp_gods_beaten value = 1 }
+			lp_end_hunt_effect = yes
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_243
+		custom_tooltip = { text = lp_kill_tt }
+		prestige = 5000
+		piety = -1000
+		custom_tooltip = { text = lp_dexp_10_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 10 }
+		}
+		add_character_modifier = { name = lp_godslayer duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 1 }
+					NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+				}
+				set_character_flag = lp_beat_1
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 2 }
+					NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+				}
+				set_character_flag = lp_beat_2
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 3 }
+					NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+				}
+				set_character_flag = lp_beat_3
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 4 }
+					NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+				}
+				set_character_flag = lp_beat_4
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 5 }
+					NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+				}
+				set_character_flag = lp_beat_5
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 6 }
+					NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+				}
+				set_character_flag = lp_beat_6
+				change_variable = { which = lp_beaten_olympus value = 1 }
+				change_variable = { which = global_lp_deeds_olympus value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 7 }
+					NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+				}
+				set_character_flag = lp_beat_7
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 8 }
+					NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+				}
+				set_character_flag = lp_beat_8
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 9 }
+					NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+				}
+				set_character_flag = lp_beat_9
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 10 }
+					NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+				}
+				set_character_flag = lp_beat_10
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 11 }
+					NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+				}
+				set_character_flag = lp_beat_11
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 12 }
+					NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+				}
+				set_character_flag = lp_beat_12
+				change_variable = { which = lp_beaten_asgard value = 1 }
+				change_variable = { which = global_lp_deeds_asgard value = -8 }
+			}
+			change_variable = { which = lp_gods_beaten value = 1 }
+			if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 1 }
+					NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+				}
+				change_variable = { which = global_lp_deeds_olympus value = -20 }
+				set_global_flag = lp_dead_1
+				set_variable = { which = global_lp_last_dead value = 1 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_1 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 2 }
+					NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+				}
+				change_variable = { which = global_lp_deeds_olympus value = -20 }
+				set_global_flag = lp_dead_2
+				set_variable = { which = global_lp_last_dead value = 2 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_2 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 3 }
+					NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+				}
+				change_variable = { which = global_lp_deeds_olympus value = -20 }
+				set_global_flag = lp_dead_3
+				set_variable = { which = global_lp_last_dead value = 3 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_3 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 4 }
+					NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+				}
+				change_variable = { which = global_lp_deeds_olympus value = -20 }
+				set_global_flag = lp_dead_4
+				set_variable = { which = global_lp_last_dead value = 4 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_4 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 5 }
+					NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+				}
+				change_variable = { which = global_lp_deeds_olympus value = -20 }
+				set_global_flag = lp_dead_5
+				set_variable = { which = global_lp_last_dead value = 5 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_5 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 6 }
+					NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+				}
+				change_variable = { which = global_lp_deeds_olympus value = -20 }
+				set_global_flag = lp_dead_6
+				set_variable = { which = global_lp_last_dead value = 6 }
+				lp_succeed_olympus_effect = yes
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_6 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 7 }
+					NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+				}
+				change_variable = { which = global_lp_deeds_asgard value = -20 }
+				set_global_flag = lp_dead_7
+				set_variable = { which = global_lp_last_dead value = 7 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_7 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 8 }
+					NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+				}
+				change_variable = { which = global_lp_deeds_asgard value = -20 }
+				set_global_flag = lp_dead_8
+				set_variable = { which = global_lp_last_dead value = 8 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_8 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 9 }
+					NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+				}
+				change_variable = { which = global_lp_deeds_asgard value = -20 }
+				set_global_flag = lp_dead_9
+				set_variable = { which = global_lp_last_dead value = 9 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_9 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 10 }
+					NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+				}
+				change_variable = { which = global_lp_deeds_asgard value = -20 }
+				set_global_flag = lp_dead_10
+				set_variable = { which = global_lp_last_dead value = 10 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_10 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 11 }
+					NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+				}
+				change_variable = { which = global_lp_deeds_asgard value = -20 }
+				set_global_flag = lp_dead_11
+				set_variable = { which = global_lp_last_dead value = 11 }
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_11 years = 10 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = lp_prey_n value = 12 }
+					NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+				}
+				change_variable = { which = global_lp_deeds_asgard value = -20 }
+				set_global_flag = lp_dead_12
+				set_variable = { which = global_lp_last_dead value = 12 }
+				lp_succeed_asgard_effect = yes
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							higher_real_tier_than = COUNT
+							ai = no
+						}
+					}
+					add_character_modifier = { name = lp_without_12 years = 10 }
+				}
+			}
+			set_character_flag = lp_slew_god
+			any_player = {
+				long_character_event = { id = PRAYER.250 days = 3 }
+			}
+			event_target:lp_prey = {
+				death = { death_reason = death_duel killer = ROOT }
+			}
+			lp_end_hunt_effect = yes
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Derrota
+long_character_event = {
+	id = PRAYER.244
+	title = EVTNAME_PRAYER_244
+	desc = EVTDESC_PRAYER_244
+	picture = GFX_evt_death_duel
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_244
+		random_list = {
+			45 = {
+				add_character_modifier = { name = lp_broken_by_god years = 15 }
+				add_trait = maimed
+				prestige = 500
+				custom_tooltip = { text = lp_lived_tt }
+				hidden_effect = {
+					lp_end_hunt_effect = yes
+				}
+			}
+			55 = {
+				custom_tooltip = { text = lp_die_tt }
+				death = { death_reason = death_duel }
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O mundo fica sabendo
+long_character_event = {
+	id = PRAYER.250
+	title = EVTNAME_PRAYER_250
+	desc = {
+		text = lp_dead_news_1
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 1 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_2
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 2 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_3
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 3 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 4 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_4
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 4 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 5 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_5
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 5 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 6 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_6
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 6 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 7 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_7
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 7 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 8 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_8
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 8 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 9 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_9
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 9 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 10 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_10
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 10 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 11 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_11
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 11 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 12 } }
+		}
+	}
+	desc = {
+		text = lp_dead_news_12
+		trigger = {
+			check_variable = { which = global_lp_last_dead value = 12 }
+			NOT = { check_variable = { which = global_lp_last_dead value >= 13 } }
+		}
+	}
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_250
+		custom_tooltip = { text = lp_dead_tt }
+	}
+}
+
+# O herdeiro do matador
+long_character_event = {
+	id = PRAYER.260
+	title = EVTNAME_PRAYER_260
+	desc = EVTDESC_PRAYER_260
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_260
+		piety = 100
+		prestige = -500
+		add_character_modifier = { name = lp_grudge_settled years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_260
+		prestige = 500
+		add_character_modifier = { name = lp_inherited_grudge years = 15 }
+		custom_tooltip = { text = lp_dexp_2_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 2 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Heranca
+character_event = {
+	id = PRAYER.259
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_character_flag = lp_grudge_heard }
+		FROMFROM = { has_character_flag = lp_slew_god }
+		OR = {
+			dynasty = FROMFROM
+			is_child_of = FROMFROM
+		}
+	}
+
+	immediate = {
+		set_character_flag = lp_grudge_heard
+		long_character_event = { id = PRAYER.260 days = 6 }
+	}
+}
+
+# Todo imperador bizantino, no comeco da campanha
+character_event = {
+	id = PRAYER.270
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_byzantium
+		NOT = { trait = lp_patron }
+	}
+
+	immediate = {
+		lp_make_patron_effect = yes
+	}
+}
+
+# E todo imperador novo, de qualquer dinastia
+character_event = {
+	id = PRAYER.271
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { title = e_byzantium }
+		NOT = { trait = lp_patron }
+	}
+
+	immediate = {
+		lp_make_patron_effect = yes
+	}
+}
+
+# O imperador decide quanto paga
+long_character_event = {
+	id = PRAYER.272
+	title = EVTNAME_PRAYER_272
+	desc = EVTDESC_PRAYER_272
+	picture = GFX_evt_library
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_byzantium
+	}
+
+	immediate = {
+		long_character_event = { id = PRAYER.273 days = 1500 random = 1500 }
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_272
+		custom_tooltip = { text = lp_pay_open_tt }
+		add_character_modifier = { name = lp_patron_open duration = -1 }
+		hidden_effect = {
+			remove_character_modifier = lp_patron_quiet
+			remove_character_modifier = lp_patron_coin
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+			modifier = {
+				factor = 0.1
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_272
+		custom_tooltip = { text = lp_pay_quiet_tt }
+		add_character_modifier = { name = lp_patron_quiet duration = -1 }
+		hidden_effect = {
+			remove_character_modifier = lp_patron_open
+			remove_character_modifier = lp_patron_coin
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_272
+		custom_tooltip = { text = lp_pay_coin_tt }
+		add_character_modifier = { name = lp_patron_coin duration = -1 }
+		hidden_effect = {
+			remove_character_modifier = lp_patron_open
+			remove_character_modifier = lp_patron_quiet
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = {
+				factor = 6
+				trait = zealous
+			}
+		}
+	}
+}
+
+# O patriarca descobre
+long_character_event = {
+	id = PRAYER.273
+	title = EVTNAME_PRAYER_273
+	desc = EVTDESC_PRAYER_273
+	picture = GFX_evt_throne_room_byzantine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_byzantium
+		trait = lp_patron
+		NOT = { has_character_modifier = lp_patron_coin }
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_273
+		custom_tooltip = { text = lp_patr_tt }
+		if = {
+			limit = { intrigue >= 12 }
+			prestige = 100
+		}
+		else = {
+			piety = -150
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				intrigue >= 12
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_273
+		wealth = -150
+		piety = 150
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_273
+		custom_tooltip = { text = lp_pay_coin_tt }
+		add_character_modifier = { name = lp_patron_coin duration = -1 }
+		hidden_effect = {
+			remove_character_modifier = lp_patron_open
+			remove_character_modifier = lp_patron_quiet
+		}
+		piety = 200
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 4
+				trait = zealous
+			}
+		}
+	}
+}
+
+# A remessa para os senhores helenicos
+long_character_event = {
+	id = PRAYER.274
+	title = EVTNAME_PRAYER_274
+	desc = EVTDESC_PRAYER_274
+	picture = GFX_evt_hellenic_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_274
+		custom_tooltip = { text = lp_grant_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = 2 }
+		}
+		capital_scope = {
+			add_province_modifier = { name = lp_imperial_temple years = 10 }
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_274
+		scaled_wealth = 0.5
+		piety = -50
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_274
+		prestige = 200
+		add_character_modifier = { name = lp_defied years = 2 }
+		ai_chance = {
+			factor = 0.3
+			modifier = {
+				factor = 4
+				trait = proud
 			}
 		}
 	}

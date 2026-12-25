@@ -133,6 +133,26 @@ lp_count_faith_effect = {
 			}
 		}
 	}
+	# O tesouro de Constantinopla paga o oleo dos templos
+	e_byzantium = {
+		if = {
+			limit = { has_holder = yes }
+			holder_scope = {
+				if = {
+					limit = { has_character_modifier = lp_patron_open }
+					change_variable = { which = global_lp_olympus value = 15 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_patron_quiet }
+					change_variable = { which = global_lp_olympus value = 10 }
+				}
+				else_if = {
+					limit = { has_character_modifier = lp_patron_coin }
+					change_variable = { which = global_lp_olympus value = 5 }
+				}
+			}
+		}
+	}
 	change_variable = { which = global_lp_olympus which = global_lp_deeds_olympus }
 	if = {
 		limit = { check_variable = { which = global_lp_olympus value >= 100 } }
@@ -1021,6 +1041,7 @@ lp_god_asgard_effect = {
 
 # Os deuses ficam no proprio plano: ninguem os leva para uma corte mortal
 lp_tend_gods_effect = {
+	# 268472
 	c_268472 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1028,15 +1049,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268473
 	c_268473 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1044,15 +1067,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268474
 	c_268474 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1060,15 +1085,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268475
 	c_268475 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1076,15 +1103,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268476
 	c_268476 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1092,21 +1121,35 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268477
 	c_268477 = {
 		if = {
 			limit = { is_alive = yes }
 			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
+				}
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
 		}
 	}
+	# 268478
 	c_268478 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1114,15 +1157,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268479
 	c_268479 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1130,15 +1175,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268480
 	c_268480 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1146,15 +1193,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268481
 	c_268481 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1162,15 +1211,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268482
 	c_268482 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1178,15 +1229,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268483
 	c_268483 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1194,15 +1247,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268484
 	c_268484 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1210,15 +1265,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268499
 	c_268499 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1226,21 +1283,35 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268477 } }
-					c_268477 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_olympus } }
+					e_olympus = { has_holder = yes }
 				}
-				c_268477 = {
-					PREV = { move_character = PREV }
+				e_olympus = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268485
 	c_268485 = {
 		if = {
 			limit = { is_alive = yes }
 			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
+				}
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
 		}
 	}
+	# 268486
 	c_268486 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1248,15 +1319,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268487
 	c_268487 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1264,15 +1337,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268489
 	c_268489 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1280,15 +1355,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268490
 	c_268490 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1296,15 +1373,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268491
 	c_268491 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1312,15 +1391,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268492
 	c_268492 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1328,15 +1409,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268493
 	c_268493 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1344,15 +1427,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268494
 	c_268494 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1360,15 +1445,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268495
 	c_268495 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1376,15 +1463,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268496
 	c_268496 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1392,15 +1481,17 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
 				}
+				move_character = event_target:lp_king
 			}
 		}
 	}
+	# 268498
 	c_268498 = {
 		if = {
 			limit = { is_alive = yes }
@@ -1408,11 +1499,307 @@ lp_tend_gods_effect = {
 			if = {
 				limit = {
 					is_ruler = no
-					NOT = { host = { character = 268485 } }
-					c_268485 = { is_alive = yes }
+					NOT = { host = { has_landed_title = e_asgard } }
+					e_asgard = { has_holder = yes }
 				}
-				c_268485 = {
-					PREV = { move_character = PREV }
+				e_asgard = {
+					holder_scope = { save_event_target_as = lp_king }
+				}
+				move_character = event_target:lp_king
+			}
+		}
+	}
+}
+
+# ---- A cacada a um deus
+lp_save_prey_effect = {
+	if = { # Ares
+		limit = {
+			check_variable = { which = lp_prey_n value = 1 }
+			NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+		}
+		c_268479 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Poseidon
+		limit = {
+			check_variable = { which = lp_prey_n value = 2 }
+			NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+		}
+		c_268474 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Hades
+		limit = {
+			check_variable = { which = lp_prey_n value = 3 }
+			NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+		}
+		c_268473 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Artemis
+		limit = {
+			check_variable = { which = lp_prey_n value = 4 }
+			NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+		}
+		c_268484 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Athena
+		limit = {
+			check_variable = { which = lp_prey_n value = 5 }
+			NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+		}
+		c_268478 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Zeus
+		limit = {
+			check_variable = { which = lp_prey_n value = 6 }
+			NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+		}
+		c_268477 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Thor
+		limit = {
+			check_variable = { which = lp_prey_n value = 7 }
+			NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+		}
+		c_268486 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Tyr
+		limit = {
+			check_variable = { which = lp_prey_n value = 8 }
+			NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+		}
+		c_268496 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Loki
+		limit = {
+			check_variable = { which = lp_prey_n value = 9 }
+			NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+		}
+		c_268487 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Hel
+		limit = {
+			check_variable = { which = lp_prey_n value = 10 }
+			NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+		}
+		c_268498 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Heimdallr
+		limit = {
+			check_variable = { which = lp_prey_n value = 11 }
+			NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+		}
+		c_268491 = { save_event_target_as = lp_prey }
+	}
+	else_if = { # Odin
+		limit = {
+			check_variable = { which = lp_prey_n value = 12 }
+			NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+		}
+		c_268485 = { save_event_target_as = lp_prey }
+	}
+}
+
+# Quem esta mais perto da vitoria: combate do cacador, menos o do deus, mais o que a jornada juntou
+lp_weigh_effect = {
+	lp_save_prey_effect = yes
+	export_to_variable = { which = lp_score value = combat_rating who = ROOT }
+	export_to_variable = { which = lp_foe value = combat_rating who = event_target:lp_prey }
+	subtract_variable = { which = lp_score which = lp_foe }
+	if = {
+		limit = { has_character_flag = lp_step_secret }
+		change_variable = { which = lp_score value = 40 }
+	}
+	if = {
+		limit = { has_character_flag = lp_step_weapon }
+		change_variable = { which = lp_score value = 40 }
+	}
+	if = {
+		limit = { has_character_flag = lp_step_alone }
+		change_variable = { which = lp_score value = 30 }
+	}
+	if = {
+		limit = { check_variable = { which = lp_gods_beaten value >= 1 } }
+		change_variable = { which = lp_score value = 15 }
+	}
+	if = {
+		limit = { check_variable = { which = lp_gods_beaten value >= 2 } }
+		change_variable = { which = lp_score value = 15 }
+	}
+	if = {
+		limit = { check_variable = { which = lp_gods_beaten value >= 3 } }
+		change_variable = { which = lp_score value = 15 }
+	}
+}
+
+lp_end_hunt_effect = {
+	clr_character_flag = lp_hunting
+	clr_character_flag = lp_step_secret
+	clr_character_flag = lp_step_weapon
+	clr_character_flag = lp_step_alone
+	clr_character_flag = lp_clue
+	set_variable = { which = lp_prey_n value = 0 }
+	clr_character_flag = lp_hunt_rest
+	set_character_flag = lp_hunt_rest
+}
+
+# O trono nao fica vazio
+lp_succeed_olympus_effect = {
+	if = {
+		limit = { c_268478 = { is_alive = yes } }
+		c_268478 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_olympus = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268474 = { is_alive = yes } }
+		c_268474 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_olympus = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268473 = { is_alive = yes } }
+		c_268473 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_olympus = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268476 = { is_alive = yes } }
+		c_268476 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_olympus = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268483 = { is_alive = yes } }
+		c_268483 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_olympus = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268479 = { is_alive = yes } }
+		c_268479 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_olympus = { grant_title = event_target:lp_new_king }
+	}
+}
+
+# O trono nao fica vazio
+lp_succeed_asgard_effect = {
+	if = {
+		limit = { c_268486 = { is_alive = yes } }
+		c_268486 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_asgard = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268496 = { is_alive = yes } }
+		c_268496 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_asgard = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268491 = { is_alive = yes } }
+		c_268491 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_asgard = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268489 = { is_alive = yes } }
+		c_268489 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_asgard = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268490 = { is_alive = yes } }
+		c_268490 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_asgard = { grant_title = event_target:lp_new_king }
+	}
+	else_if = {
+		limit = { c_268487 = { is_alive = yes } }
+		c_268487 = {
+			save_event_target_as = lp_new_king
+			add_trait = lp_king_of_gods
+		}
+		e_asgard = { grant_title = event_target:lp_new_king }
+	}
+}
+
+# ---- O patrono bizantino
+# Escopo: o imperador
+lp_make_patron_effect = {
+	if = {
+		limit = {
+			NOT = { trait = lp_patron }
+			NOT = { religion_group = pagan_group }
+		}
+		add_trait = lp_patron
+		if = {
+			limit = { NOT = { has_character_flag = lp_patron_asked } }
+			set_character_flag = lp_patron_asked
+			add_character_modifier = { name = lp_patron_quiet duration = -1 }
+			long_character_event = { id = PRAYER.272 days = 15 }
+		}
+	}
+}
+
+# Uma vez por ano: quem perdeu a coroa deixa de pagar, e os templos recebem
+lp_patron_effect = {
+	any_playable_ruler = {
+		limit = {
+			trait = lp_patron
+			NOT = { has_landed_title = e_byzantium }
+		}
+		remove_trait = lp_patron
+		clr_character_flag = lp_patron_asked
+		remove_character_modifier = lp_patron_open
+		remove_character_modifier = lp_patron_quiet
+		remove_character_modifier = lp_patron_coin
+	}
+	e_byzantium = {
+		if = {
+			limit = { has_holder = yes }
+			holder_scope = {
+				lp_make_patron_effect = yes
+				# Dez anos entre uma remessa e outra para cada senhor helenico do imperio
+				any_realm_lord = {
+					limit = {
+						is_playable = yes
+						prisoner = no
+						is_adult = yes
+						OR = {
+							religion = hellenic_pagan
+							religion = hellenic_pagan_reformed
+						}
+						OR = {
+							NOT = { has_character_flag = lp_grant_got }
+							had_character_flag = { flag = lp_grant_got years >= 10 }
+						}
+					}
+					clr_character_flag = lp_grant_got
+					set_character_flag = lp_grant_got
+					long_character_event = { id = PRAYER.274 days = 10 random = 60 }
 				}
 			}
 		}

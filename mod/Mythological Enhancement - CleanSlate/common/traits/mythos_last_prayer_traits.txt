@@ -3,7 +3,7 @@ lp_dom_sky = {
 	diplomacy = 8
 	martial = 4
 	vassal_opinion = 20
-	combat_rating = 60
+	combat_rating = 120
 	command_modifier = {
 		morale_defence = 0.2
 	}
@@ -16,7 +16,7 @@ lp_dom_sky = {
 lp_dom_sea = {
 	martial = 6
 	intrigue = 4
-	combat_rating = 90
+	combat_rating = 150
 	command_modifier = {
 		defence = 0.2
 	}
@@ -29,7 +29,7 @@ lp_dom_sea = {
 lp_dom_death = {
 	learning = 6
 	stewardship = 6
-	combat_rating = 70
+	combat_rating = 150
 	health = 5
 	cannot_marry = yes
 	random = no
@@ -39,7 +39,7 @@ lp_dom_death = {
 
 lp_dom_war = {
 	martial = 12
-	combat_rating = 120
+	combat_rating = 150
 	command_modifier = {
 		morale_offence = 0.25
 		morale_defence = 0.25
@@ -53,7 +53,7 @@ lp_dom_war = {
 
 lp_dom_thunder = {
 	martial = 10
-	combat_rating = 130
+	combat_rating = 190
 	command_modifier = {
 		damage = 0.35
 		defence = 0.2
@@ -67,7 +67,7 @@ lp_dom_thunder = {
 lp_dom_wisdom = {
 	learning = 12
 	martial = 4
-	combat_rating = 40
+	combat_rating = 160
 	plot_discovery_chance = 0.5
 	cannot_marry = yes
 	random = no
@@ -79,7 +79,7 @@ lp_dom_love = {
 	diplomacy = 10
 	intrigue = 6
 	sex_appeal_opinion = 60
-	combat_rating = 10
+	combat_rating = 120
 	cannot_marry = yes
 	random = no
 	customizer = no
@@ -89,7 +89,7 @@ lp_dom_love = {
 lp_dom_hunt = {
 	martial = 7
 	intrigue = 4
-	combat_rating = 80
+	combat_rating = 120
 	command_modifier = {
 		speed = 0.2
 		damage = 0.15
@@ -104,7 +104,7 @@ lp_dom_sun = {
 	learning = 6
 	diplomacy = 6
 	health = 5
-	combat_rating = 50
+	combat_rating = 130
 	cannot_marry = yes
 	random = no
 	customizer = no
@@ -114,7 +114,20 @@ lp_dom_sun = {
 lp_dom_trick = {
 	intrigue = 14
 	plot_power_modifier = 0.5
-	combat_rating = 10
+	combat_rating = 30
+	cannot_marry = yes
+	random = no
+	customizer = no
+	cached = yes
+}
+
+lp_dom_road = {
+	diplomacy = 7
+	intrigue = 7
+	combat_rating = 140
+	command_modifier = {
+		speed = 0.4
+	}
 	cannot_marry = yes
 	random = no
 	customizer = no
@@ -125,7 +138,7 @@ lp_dom_hearth = {
 	stewardship = 8
 	diplomacy = 5
 	health = 3
-	combat_rating = 10
+	combat_rating = 120
 	cannot_marry = yes
 	random = no
 	customizer = no
@@ -136,7 +149,7 @@ lp_dom_harvest = {
 	stewardship = 9
 	fertility = 0.3
 	health = 3
-	combat_rating = 20
+	combat_rating = 120
 	cannot_marry = yes
 	random = no
 	customizer = no
@@ -147,7 +160,7 @@ lp_dom_fate = {
 	learning = 10
 	intrigue = 5
 	plot_discovery_chance = 0.5
-	combat_rating = 20
+	combat_rating = 130
 	cannot_marry = yes
 	random = no
 	customizer = no
@@ -155,7 +168,7 @@ lp_dom_fate = {
 }
 
 lp_king_of_gods = {
-	combat_rating = 350
+	combat_rating = 170
 	diplomacy = 5
 	martial = 5
 	vassal_opinion = 30
@@ -163,6 +176,17 @@ lp_king_of_gods = {
 		damage = 0.2
 		morale_defence = 0.3
 	}
+	random = no
+	customizer = no
+	cached = yes
+}
+
+# Todo imperador bizantino, de qualquer dinastia, sustenta o helenismo
+lp_patron = {
+	potential = {
+		NOT = { religion_group = pagan_group }
+	}
+	tolerates_pagan_group = yes
 	random = no
 	customizer = no
 	cached = yes

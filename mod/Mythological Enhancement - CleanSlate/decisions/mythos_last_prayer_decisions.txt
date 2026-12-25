@@ -23,4 +23,446 @@ decisions = {
 			factor = 0
 		}
 	}
+
+	lp_swear = {
+		only_playable = yes
+		ai_check_interval = 60
+
+		potential = {
+			has_global_flag = lp_started
+			is_adult = yes
+			NOT = { has_character_flag = lp_hunting }
+			combat_rating >= 150
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			prestige = 1000
+			custom_tooltip = {
+				text = lp_rest_tt
+				OR = {
+					NOT = { has_character_flag = lp_hunt_rest }
+					had_character_flag = { flag = lp_hunt_rest years >= 5 }
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = PRAYER.200 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.05
+			modifier = {
+				factor = 0
+				NOT = { combat_rating >= 250 }
+			}
+			modifier = {
+				factor = 0
+				NOR = {
+					trait = brave
+					trait = ambitious
+				}
+			}
+		}
+	}
+
+	lp_train = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = lp_hunting
+			OR = {
+				NOT = { has_character_modifier = lp_training_4 }
+				NOT = { check_variable = { which = duel_experience_level value >= 10 } }
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			war = no
+			NOT = { trait = wounded }
+			wealth >= 50
+			custom_tooltip = {
+				text = lp_every1_tt
+				OR = {
+					NOT = { has_character_flag = lp_trained }
+					had_character_flag = { flag = lp_trained years >= 1 }
+				}
+			}
+		}
+
+		effect = {
+			wealth = -50
+			hidden_effect = {
+				clr_character_flag = lp_trained
+				set_character_flag = lp_trained
+			}
+			hidden_effect = {
+				long_character_event = { id = PRAYER.205 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lp_secret = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = lp_hunting
+			NOT = { has_character_flag = lp_step_secret }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			custom_tooltip = {
+				text = lp_every1_tt
+				OR = {
+					NOT = { has_character_flag = lp_sought }
+					had_character_flag = { flag = lp_sought years >= 1 }
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = lp_sought
+				set_character_flag = lp_sought
+			}
+			hidden_effect = {
+				long_character_event = { id = PRAYER.210 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lp_weapon = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = lp_hunting
+			NOT = { has_character_flag = lp_step_weapon }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			war = no
+			wealth >= 300
+			custom_tooltip = {
+				text = lp_every1_tt
+				OR = {
+					NOT = { has_character_flag = lp_armed }
+					had_character_flag = { flag = lp_armed years >= 1 }
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = lp_armed
+				set_character_flag = lp_armed
+			}
+			hidden_effect = {
+				long_character_event = { id = PRAYER.220 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lp_alone = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = lp_hunting
+			has_character_flag = lp_step_secret
+			NOT = { has_character_flag = lp_step_alone }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			custom_tooltip = {
+				text = lp_every1_tt
+				OR = {
+					NOT = { has_character_flag = lp_schemed }
+					had_character_flag = { flag = lp_schemed years >= 1 }
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = lp_schemed
+				set_character_flag = lp_schemed
+			}
+			hidden_effect = {
+				long_character_event = { id = PRAYER.230 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lp_door = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = lp_hunting
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			war = no
+			NOT = { trait = wounded }
+			combat_rating >= 275
+			custom_tooltip = {
+				text = lp_need_king_tt
+				OR = {
+					combat_rating >= 350
+					NOR = {
+						AND = {
+							check_variable = { which = lp_prey_n value = 6 }
+							NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+						}
+						AND = {
+							check_variable = { which = lp_prey_n value = 12 }
+							NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = lp_need_exp_tt
+				check_variable = { which = duel_experience_level value >= 10 }
+			}
+			custom_tooltip = {
+				text = lp_need_secret_tt
+				has_character_flag = lp_step_secret
+			}
+			custom_tooltip = {
+				text = lp_need_weapon_tt
+				has_character_flag = lp_step_weapon
+			}
+			custom_tooltip = {
+				text = lp_need_alone_tt
+				OR = {
+					has_character_flag = lp_step_alone
+					NOR = {
+						AND = {
+							check_variable = { which = lp_prey_n value = 6 }
+							NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+						}
+						AND = {
+							check_variable = { which = lp_prey_n value = 12 }
+							NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = lp_need_alive_tt
+				OR = {
+					AND = {
+						check_variable = { which = lp_prey_n value = 1 }
+						NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+						c_268479 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 2 }
+						NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+						c_268474 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 3 }
+						NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+						c_268473 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 4 }
+						NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+						c_268484 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 5 }
+						NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+						c_268478 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 6 }
+						NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+						c_268477 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 7 }
+						NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+						c_268486 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 8 }
+						NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+						c_268496 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 9 }
+						NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+						c_268487 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 10 }
+						NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+						c_268498 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 11 }
+						NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+						c_268491 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 12 }
+						NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+						c_268485 = { is_alive = yes }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = lp_every1_tt
+				OR = {
+					NOT = { has_character_flag = lp_knocked }
+					had_character_flag = { flag = lp_knocked years >= 1 }
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = lp_knocked
+				set_character_flag = lp_knocked
+			}
+			hidden_effect = {
+				long_character_event = { id = PRAYER.240 days = 3 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lp_give_up = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = lp_hunting
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			prestige = -500
+			hidden_effect = {
+				lp_end_hunt_effect = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					AND = {
+						check_variable = { which = lp_prey_n value = 1 }
+						NOT = { check_variable = { which = lp_prey_n value >= 2 } }
+						c_268479 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 2 }
+						NOT = { check_variable = { which = lp_prey_n value >= 3 } }
+						c_268474 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 3 }
+						NOT = { check_variable = { which = lp_prey_n value >= 4 } }
+						c_268473 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 4 }
+						NOT = { check_variable = { which = lp_prey_n value >= 5 } }
+						c_268484 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 5 }
+						NOT = { check_variable = { which = lp_prey_n value >= 6 } }
+						c_268478 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 6 }
+						NOT = { check_variable = { which = lp_prey_n value >= 7 } }
+						c_268477 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 7 }
+						NOT = { check_variable = { which = lp_prey_n value >= 8 } }
+						c_268486 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 8 }
+						NOT = { check_variable = { which = lp_prey_n value >= 9 } }
+						c_268496 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 9 }
+						NOT = { check_variable = { which = lp_prey_n value >= 10 } }
+						c_268487 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 10 }
+						NOT = { check_variable = { which = lp_prey_n value >= 11 } }
+						c_268498 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 11 }
+						NOT = { check_variable = { which = lp_prey_n value >= 12 } }
+						c_268491 = { is_alive = yes }
+					}
+					AND = {
+						check_variable = { which = lp_prey_n value = 12 }
+						NOT = { check_variable = { which = lp_prey_n value >= 13 } }
+						c_268485 = { is_alive = yes }
+					}
+				}
+			}
+		}
+	}
 }

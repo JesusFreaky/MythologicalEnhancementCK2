@@ -2,13 +2,25 @@
 
 ## Em develop
 
+### The Last Prayer: a caçada a um deus e a Grécia helênica
+
+- **Força dos deuses refeita:** Zeus e Óðinn ficam em 443 de combate, Þórr em 336, Ares em 321 e os outros entre 170 e 300. Vlad começa com 214 e Davakonus com 232. A Fé soma ou tira até 80.
+- **Davakonus:** como avatar da Tiamat fica um pouco abaixo dos reis dos deuses. Se a devora e vira deus, fica quase igual ao Óðinn.
+- **A caçada a um deus:** decisão nova, Swear to Fight a God, contra 12 deuses do Olimpo e de Asgard. São quatro etapas: ficar formidável (treino e experiência em duelos), descobrir o segredo do deus, conseguir uma arma que o corte e deixá-lo sozinho. O duelo mostra as chances antes de cada golpe. Zeus e Óðinn exigem duas vitórias sobre deuses do mesmo panteão, 350 de combate e o deus isolado.
+- **Depois do duelo:** dá para poupar o deus, que fica devendo um favor, ou matá-lo de vez. Sem ele, o mundo inteiro sente por dez anos, e o herdeiro do matador recebe a cobrança. Quem perde fica mutilado ou morre. A IA poupa sempre e não caça os reis.
+- **Kratos em Esparta:** em 769 ele governa o Peloponeso inteiro, com a capital na Lacônia. Hellas passa para Theagenes de Atenas, helênico, com a esposa Hypatia e o filho Lykos.
+- **Creta e Chipre helênicos:** Idomeneus em Creta e Kinyras em Chipre, com herdeiros. O povo das duas ilhas e da Lacônia segue helênico nas quatro datas, e o de Corinto até o ano 1000.
+- **Patrono dos deuses antigos:** todo imperador bizantino, de qualquer dinastia, ganha o traço Patron of the Old Gods. Ele e os pagãos se toleram, o bispo dele quase nunca converte províncias helênicas e o Olimpo ganha Fé. O imperador escolhe quanto paga, o patriarca pode descobrir, e os senhores helênicos do império recebem uma remessa a cada dez anos.
+- **Hermes:** domínio próprio, The Open Road.
+- Ainda sem teste em jogo. Precisa de campanha nova.
+
 ### The Last Prayer, etapa 1: a base dos panteões
 
 - **Fé:** Olimpo, Asgard, os deuses eslavos, os Tuatha e a Enéade têm Fé de 0 a 100, refeita uma vez por ano. Condados, lugares sagrados e escolhas dos jogadores contam. Os estados são Esquecido, Minguante, Desperto e Glorioso.
 - **Os deuses vivem no próprio plano:** não dá para casar, seduzir, tramar contra ou chamar para a corte. O que chega ao mundo é sonho, voz ou avatar, conforme a Fé.
 - **20 atos divinos que mexem com o mundo:** a cada poucos anos um deus age no seu campo. Zeus julga reis, Ares traz guerra, Poseidon afoga portos, Hel visita os hospitais. Todo duque ou acima e todo jogador escolhe entre honrar, aguentar ou desafiar, e o jogo mostra o resultado de cada opção. Com Fé minguante, o ato só alcança o próprio povo.
-- **Domínios:** 13 traços novos, um por deus, cada um absoluto no seu campo, com ícone próprio. Ares e Þórr ficam acima de qualquer outro deus em combate.
-- **Reis dos panteões:** Zeus e Óðinn têm o traço King of the Gods. Nenhum mortal vence os dois em duelo direto.
+- **Domínios:** 14 traços novos, um por deus, cada um absoluto no seu campo, com ícone próprio. Ares e Þórr ficam acima de qualquer outro deus em combate.
+- **Reis dos panteões:** Zeus e Óðinn têm o traço King of the Gods. Só dá para enfrentar os dois depois de uma jornada inteira.
 - **O Livro dos Deuses:** decisão que mostra a Fé de cada panteão e o que cada estado muda.
 - **Sem eugenia divina:** ninguém nasce deus. Filho de um pai deus é semideus, um vivo por dinastia. Filho de semideus tem só Blood of the Gods, e o filho desse nasce humano. Dois pais com sangue divino não somam.
 - **Balanceamento:** God, Blood of the Gods, Preternatural e Messianic dão menos atributos e combate. O Davakonus que devora a Tiamat mantém a força que tinha.

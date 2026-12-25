@@ -7,11 +7,15 @@ character_event = {
 
 	trigger = {
 		character = 268910
-		NOT = { has_artifact = blades_of_chaos }
 		NOT = { year = 770 }
 	}
 
 	immediate = {
-		add_artifact = blades_of_chaos
+		if = {
+			limit = { NOT = { has_artifact = blades_of_chaos } }
+			add_artifact = blades_of_chaos
+		}
+		# Esparta fica na Laconia, e nao em Corinto
+		capital = c_monemvasia
 	}
 }
