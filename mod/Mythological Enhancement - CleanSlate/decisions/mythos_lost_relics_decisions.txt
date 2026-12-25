@@ -652,6 +652,284 @@ decisions = {
 			factor = 1
 		}
 	}
+
+	lr_search_hell = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_hell_trigger = yes
+			lr_hell_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_fleece_found
+						}
+						long_character_event = { id = LOST.156 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_winged_sandals_found
+						}
+						long_character_event = { id = LOST.158 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_lion_skin_found
+						}
+						long_character_event = { id = LOST.160 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_orpheus_lyre_found
+						}
+						long_character_event = { id = LOST.162 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_ariadne_thread_found
+						}
+						long_character_event = { id = LOST.164 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_pythia_bowl_found
+						}
+						long_character_event = { id = LOST.166 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_hell = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_hell_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.85 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_set_hell_dec = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_hell_trigger = yes
+			lr_hell_three_trigger = yes
+			NOT = { has_character_modifier = lr_set_hell }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			capital_scope = { NOT = { has_province_modifier = lr_mouseion } }
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_set_hell_tt }
+			hidden_effect = {
+				character_event = { id = LOST.95 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lr_search_norse = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_norse_trigger = yes
+			lr_norse_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_gleipnir_found
+						}
+						long_character_event = { id = LOST.168 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_draupnir_found
+						}
+						long_character_event = { id = LOST.170 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_tarnhelm_found
+						}
+						long_character_event = { id = LOST.172 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_skidbladnir_found
+						}
+						long_character_event = { id = LOST.174 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_hrungnir_chip_found
+						}
+						long_character_event = { id = LOST.176 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_loki_shoe_found
+						}
+						long_character_event = { id = LOST.178 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_norse = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_norse_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.86 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_set_norse_dec = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_norse_trigger = yes
+			lr_norse_three_trigger = yes
+			NOT = { has_character_modifier = lr_set_norse }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			capital_scope = { NOT = { has_province_modifier = lr_long_hall } }
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_set_norse_tt }
+			hidden_effect = {
+				character_event = { id = LOST.96 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }
 
 targeted_decisions = {
@@ -732,6 +1010,8 @@ targeted_decisions = {
 				lr_kemet_trigger = yes
 				lr_slav_trigger = yes
 				lr_ire_trigger = yes
+				lr_hell_trigger = yes
+				lr_norse_trigger = yes
 			}
 			prisoner = no
 		}
@@ -750,6 +1030,14 @@ targeted_decisions = {
 				AND = {
 					any_artifact = { has_artifact_flag = lost_ire }
 					FROM = { lr_ire_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_hell }
+					FROM = { lr_hell_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_norse }
+					FROM = { lr_norse_trigger = yes }
 				}
 			}
 		}
@@ -811,6 +1099,8 @@ targeted_decisions = {
 				lr_kemet_trigger = yes
 				lr_slav_trigger = yes
 				lr_ire_trigger = yes
+				lr_hell_trigger = yes
+				lr_norse_trigger = yes
 			}
 			prisoner = no
 		}
@@ -829,6 +1119,14 @@ targeted_decisions = {
 				AND = {
 					any_artifact = { has_artifact_flag = lost_ire }
 					FROM = { lr_ire_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_hell }
+					FROM = { lr_hell_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_norse }
+					FROM = { lr_norse_trigger = yes }
 				}
 			}
 		}

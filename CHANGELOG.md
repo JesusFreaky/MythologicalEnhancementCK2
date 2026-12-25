@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### The Last Prayer: Olimpo e Asgard
+
+- **Quem joga de helênico** escolhe entre o louro, os mistérios e a soberba, e vive até 19 histórias com os doze: Zeus à porta, a maçã, Ártemis, o cavalo de Poseidon, a caixa de Pandora, Sísifo, Prometeu e outras. O favor abre o fim da história. A soberba acumulada traz Nêmesis.
+- **Jogos Olímpicos** a cada quatro anos, **Oráculo de Delfos** com quatro perguntas por vida e lâmpadas permanentes nos cinco grandes templos (Atenas, Tessalônica, Siracusa, Roma e Alexandria). Três finais, com linhagem própria.
+- **Kratos** tem trama própria: Ares, Atena, o encontro com Zeus e a cadeira vazia no alto do Olimpo. Os filhos dele recebem uma visita.
+- **Quem joga de nórdico** escolhe entre Óðinn, Freyja e Þórr, e vive até 19 histórias: o hóspede de um olho, os bodes de Thor, Loki no telhado, a valquíria, a völva, Iduna, Naglfar e outras. A saga abre o fim da história. Os presságios acumulados fazem o galo cantar.
+- **Blót de Uppsala** a cada nove anos, corte de runas e três finais, com linhagem própria. Dois deles abençoam todos os nórdicos por 15 anos.
+- **12 relíquias perdidas**, seis gregas e seis nórdicas, para qualquer governante dessas fés em qualquer lugar do mapa, inclusive do Ruler Designer. Com três delas, a capital ganha a Casa das Musas ou o Salão dos Nove Mundos.
+- Ainda não testado em jogo.
+
 ### Relíquias perdidas
 
 - **32 relíquias para buscar ou ganhar e 3 artefatos iniciais.** Cada uma existe uma vez só no mundo. A decisão de busca segue um rumor, e o jogador escolhe ir em pessoa (Martial), pagar alguém ou estudar (Learning), vendo a chance antes. Uma busca a cada três anos (dez para a IA).

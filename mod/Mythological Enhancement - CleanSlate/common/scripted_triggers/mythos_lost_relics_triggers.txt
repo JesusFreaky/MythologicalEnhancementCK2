@@ -145,3 +145,63 @@ lr_games_three_trigger = {
 	}
 }
 
+lr_hell_trigger = {
+	OR = {
+		religion = hellenic_pagan
+		religion = hellenic_pagan_reformed
+	}
+}
+
+lr_hell_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_fleece_found }
+		NOT = { has_global_flag = lr_winged_sandals_found }
+		NOT = { has_global_flag = lr_lion_skin_found }
+		NOT = { has_global_flag = lr_orpheus_lyre_found }
+		NOT = { has_global_flag = lr_ariadne_thread_found }
+		NOT = { has_global_flag = lr_pythia_bowl_found }
+	}
+}
+
+lr_hell_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_fleece
+		has_artifact = lr_winged_sandals
+		has_artifact = lr_lion_skin
+		has_artifact = lr_orpheus_lyre
+		has_artifact = lr_ariadne_thread
+		has_artifact = lr_pythia_bowl
+	}
+}
+
+lr_norse_trigger = {
+	OR = {
+		religion = norse_pagan
+		religion = norse_pagan_reformed
+	}
+}
+
+lr_norse_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_gleipnir_found }
+		NOT = { has_global_flag = lr_draupnir_found }
+		NOT = { has_global_flag = lr_tarnhelm_found }
+		NOT = { has_global_flag = lr_skidbladnir_found }
+		NOT = { has_global_flag = lr_hrungnir_chip_found }
+		NOT = { has_global_flag = lr_loki_shoe_found }
+	}
+}
+
+lr_norse_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_gleipnir
+		has_artifact = lr_draupnir
+		has_artifact = lr_tarnhelm
+		has_artifact = lr_skidbladnir
+		has_artifact = lr_hrungnir_chip
+		has_artifact = lr_loki_shoe
+	}
+}
+

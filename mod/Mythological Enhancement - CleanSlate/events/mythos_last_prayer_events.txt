@@ -9990,6 +9990,9 @@ long_character_event = {
 						has_character_modifier = lp_age_tree
 						has_character_modifier = lp_age_hills
 						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
 					}
 				}
 				add_character_modifier = { name = lp_age_sky years = 10 }
@@ -10052,6 +10055,9 @@ long_character_event = {
 						has_character_modifier = lp_age_tree
 						has_character_modifier = lp_age_hills
 						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
 					}
 				}
 				add_character_modifier = { name = lp_age_root years = 10 }
@@ -10111,6 +10117,9 @@ long_character_event = {
 						has_character_modifier = lp_age_tree
 						has_character_modifier = lp_age_hills
 						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
 					}
 				}
 				add_character_modifier = { name = lp_age_tree years = 10 }
@@ -11995,6 +12004,9 @@ long_character_event = {
 						has_character_modifier = lp_age_tree
 						has_character_modifier = lp_age_hills
 						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
 					}
 				}
 				add_character_modifier = { name = lp_age_hills years = 10 }
@@ -13255,6 +13267,9 @@ long_character_event = {
 						has_character_modifier = lp_age_tree
 						has_character_modifier = lp_age_hills
 						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
 					}
 				}
 				add_character_modifier = { name = lp_age_sun years = 10 }
@@ -13338,6 +13353,5674 @@ long_character_event = {
 	}
 }
 
+# Olimpo: a escolha
+long_character_event = {
+	id = PRAYER.410
+	title = EVTNAME_PRAYER_410
+	desc = EVTDESC_PRAYER_410
+	picture = GFX_evt_hellenic_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_410
+		add_character_modifier = { name = lp_laurel_man duration = -1 }
+		hidden_effect = {
+			set_character_flag = lp_way
+			set_character_flag = lp_way_laurel
+		}
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_410
+		add_character_modifier = { name = lp_cup_man duration = -1 }
+		hidden_effect = {
+			set_character_flag = lp_way
+			set_character_flag = lp_way_cup
+		}
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		piety = 100
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = mystic
+			}
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_410
+		add_character_modifier = { name = lp_titan_man duration = -1 }
+		hidden_effect = {
+			set_character_flag = lp_way
+			set_character_flag = lp_way_titan
+		}
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		prestige = 200
+		custom_tooltip = { text = lp_dexp_2_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 2 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+}
+
+# Olimpo: Zeus a porta
+long_character_event = {
+	id = PRAYER.411
+	title = EVTNAME_PRAYER_411
+	desc = EVTDESC_PRAYER_411
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_411
+		wealth = -50
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_guest_blessing }
+				remove_character_modifier = lp_guest_blessing
+			}
+		}
+		add_character_modifier = { name = lp_guest_blessing years = 8 }
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 2
+				trait = charitable
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 0.3
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_411
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		random_list = {
+			50 = {
+				prestige = 300
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_guest_blessing }
+						remove_character_modifier = lp_guest_blessing
+					}
+				}
+				add_character_modifier = { name = lp_guest_blessing years = 3 }
+			}
+			50 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_411
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_guest_curse }
+				remove_character_modifier = lp_guest_curse
+			}
+		}
+		add_character_modifier = { name = lp_guest_curse years = 4 }
+		custom_tooltip = { text = lpv_lp_oly_m2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = -2 }
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+}
+
+# Olimpo: a maca
+long_character_event = {
+	id = PRAYER.412
+	title = EVTNAME_PRAYER_412
+	desc = EVTDESC_PRAYER_412
+	picture = GFX_evt_lovers
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_412
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hera_eye }
+				remove_character_modifier = lp_hera_eye
+			}
+		}
+		add_character_modifier = { name = lp_hera_eye years = 10 }
+		prestige = 300
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_412
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_owl_help }
+				remove_character_modifier = lp_owl_help
+			}
+		}
+		add_character_modifier = { name = lp_owl_help years = 10 }
+		custom_tooltip = { text = lp_dexp_1_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+			modifier = {
+				factor = 2
+				trait = genius
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_412
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_judge }
+				remove_character_modifier = lp_judge
+			}
+		}
+		add_character_modifier = { name = lp_judge years = 10 }
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 4
+				trait = lustful
+			}
+			modifier = {
+				factor = 0.2
+				trait = chaste
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_412
+		random_list = {
+			40 = {
+				custom_tooltip = { text = lpv_lp_oly_p4 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 4 }
+				}
+				prestige = 500
+				if = {
+					limit = { NOT = { has_artifact = lp_shut_apple } }
+					add_artifact = lp_shut_apple
+				}
+			}
+			60 = {
+				custom_tooltip = { text = lpv_lp_oly_m2 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = -2 }
+				}
+				custom_tooltip = { text = lpv_lp_hub_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = just
+			}
+		}
+	}
+}
+
+# Olimpo: Artemis
+long_character_event = {
+	id = PRAYER.413
+	title = EVTNAME_PRAYER_413
+	desc = EVTDESC_PRAYER_413
+	picture = GFX_evt_artemis_moon
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_413
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_silver_herds }
+				remove_character_modifier = lp_silver_herds
+			}
+		}
+		add_character_modifier = { name = lp_silver_herds years = 8 }
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+			modifier = {
+				factor = 2
+				trait = chaste
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_413
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		prestige = -50
+		random_list = {
+			70 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_silver_herds }
+						remove_character_modifier = lp_silver_herds
+					}
+				}
+				add_character_modifier = { name = lp_silver_herds years = 5 }
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_413
+		custom_tooltip = { text = lpv_lp_hub_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_own_dogs }
+				remove_character_modifier = lp_own_dogs
+			}
+		}
+		add_character_modifier = { name = lp_own_dogs years = 4 }
+		prestige = 100
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 5
+				trait = lustful
+			}
+		}
+	}
+}
+
+# Olimpo: Poseidon
+long_character_event = {
+	id = PRAYER.414
+	title = EVTNAME_PRAYER_414
+	desc = EVTDESC_PRAYER_414
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_414
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_fair_wind }
+				remove_character_modifier = lp_fair_wind
+			}
+		}
+		add_character_modifier = { name = lp_fair_wind years = 10 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_414
+		random_list = {
+			35 = {
+				prestige = 200
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_fair_wind }
+						remove_character_modifier = lp_fair_wind
+					}
+				}
+				add_character_modifier = { name = lp_fair_wind years = 5 }
+			}
+			65 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_salt_fields }
+						remove_character_modifier = lp_salt_fields
+					}
+				}
+				add_character_modifier = { name = lp_salt_fields years = 3 }
+				custom_tooltip = { text = lpv_lp_oly_m1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = -1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = deceitful
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_414
+		prestige = 400
+		custom_tooltip = { text = lpv_lp_hub_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_salt_fields }
+				remove_character_modifier = lp_salt_fields
+			}
+		}
+		add_character_modifier = { name = lp_salt_fields years = 2 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+		}
+	}
+}
+
+# Olimpo: Pan
+long_character_event = {
+	id = PRAYER.415
+	title = EVTNAME_PRAYER_415
+	desc = EVTDESC_PRAYER_415
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_415
+		random_list = {
+			60 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_pan_noon }
+						remove_character_modifier = lp_pan_noon
+					}
+				}
+				add_character_modifier = { name = lp_pan_noon years = 8 }
+				custom_tooltip = { text = lpv_lp_oly_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 1 }
+				}
+			}
+			40 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_panic }
+						remove_character_modifier = lp_panic
+					}
+				}
+				add_character_modifier = { name = lp_panic years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+			modifier = {
+				factor = 3
+				trait = poet
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_415
+		prestige = 50
+		piety = 50
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_415
+		wealth = -25
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_pan_noon }
+				remove_character_modifier = lp_pan_noon
+			}
+		}
+		add_character_modifier = { name = lp_pan_noon years = 4 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 25 }
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+}
+
+# Olimpo: Dionisio
+long_character_event = {
+	id = PRAYER.416
+	title = EVTNAME_PRAYER_416
+	desc = EVTDESC_PRAYER_416
+	picture = GFX_evt_bacchants_initiation
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_416
+		wealth = -100
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_wine_dark }
+				remove_character_modifier = lp_wine_dark
+			}
+		}
+		add_character_modifier = { name = lp_wine_dark years = 6 }
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 3
+				trait = hedonist
+			}
+			modifier = {
+				factor = 2
+				trait = gluttonous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_416
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_wine_dark }
+				remove_character_modifier = lp_wine_dark
+			}
+		}
+		add_character_modifier = { name = lp_wine_dark years = 2 }
+		piety = 75
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_416
+		custom_tooltip = { text = lpv_lp_hub_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 2 }
+		}
+		random_list = {
+			30 = {
+				prestige = 200
+			}
+			70 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_torn_robes }
+						remove_character_modifier = lp_torn_robes
+					}
+				}
+				add_character_modifier = { name = lp_torn_robes years = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 0.7
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+}
+
+# Olimpo: Midas
+long_character_event = {
+	id = PRAYER.417
+	title = EVTNAME_PRAYER_417
+	desc = EVTDESC_PRAYER_417
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_417
+		wealth = 500
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_golden_touch }
+				remove_character_modifier = lp_golden_touch
+			}
+		}
+		add_character_modifier = { name = lp_golden_touch years = 3 }
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_417
+		custom_tooltip = { text = lpv_lp_oly_p3 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 3 }
+		}
+		piety = 150
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = charitable
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_417
+		prestige = 100
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_forge_blessing }
+				remove_character_modifier = lp_forge_blessing
+			}
+		}
+		add_character_modifier = { name = lp_forge_blessing years = 8 }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+}
+
+# Olimpo: Pandora
+long_character_event = {
+	id = PRAYER.418
+	title = EVTNAME_PRAYER_418
+	desc = EVTDESC_PRAYER_418
+	picture = GFX_evt_relic_box
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_418
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_tangled }
+				remove_character_modifier = lp_tangled
+			}
+		}
+		add_character_modifier = { name = lp_tangled years = 1 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_418
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_jar_open }
+				remove_character_modifier = lp_jar_open
+			}
+		}
+		add_character_modifier = { name = lp_jar_open years = 2 }
+		custom_tooltip = { text = lp_jar_tt }
+		if = {
+			limit = { NOT = { has_artifact = lp_pandora } }
+			add_artifact = lp_pandora
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				trait = arbitrary
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_418
+		random_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOT = { is_allied_with = ROOT }
+				religion_group = christian
+				ai = yes
+			}
+			add_character_modifier = { name = lp_jar_open years = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+		}
+	}
+}
+
+# Olimpo: Hefesto
+long_character_event = {
+	id = PRAYER.419
+	title = EVTNAME_PRAYER_419
+	desc = EVTDESC_PRAYER_419
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_419
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_forge_blessing }
+				remove_character_modifier = lp_forge_blessing
+			}
+		}
+		add_character_modifier = { name = lp_forge_blessing years = 10 }
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				trait = diligent
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_419
+		random_list = {
+			50 = {
+				if = {
+					limit = { NOT = { has_artifact = lp_svarog_blade } }
+					add_artifact = lp_svarog_blade
+				}
+				custom_tooltip = { text = lpv_lp_oly_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 1 }
+				}
+			}
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_forge_blessing }
+						remove_character_modifier = lp_forge_blessing
+					}
+				}
+				add_character_modifier = { name = lp_forge_blessing years = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_419
+		prestige = -50
+		custom_tooltip = { text = lpv_lp_oly_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = -1 }
+		}
+		random_list = {
+			60 = {
+				wealth = 200
+			}
+			40 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 0.6
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+}
+
+# Olimpo: Hestia
+long_character_event = {
+	id = PRAYER.420
+	title = EVTNAME_PRAYER_420
+	desc = EVTDESC_PRAYER_420
+	picture = GFX_evt_family
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_420
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hearth }
+				remove_character_modifier = lp_hearth
+			}
+		}
+		add_character_modifier = { name = lp_hearth years = 15 }
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_420
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_owl_help }
+				remove_character_modifier = lp_owl_help
+			}
+		}
+		add_character_modifier = { name = lp_owl_help years = 3 }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_420
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hearth }
+				remove_character_modifier = lp_hearth
+			}
+		}
+		add_character_modifier = { name = lp_hearth years = 4 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Olimpo: Hermes
+long_character_event = {
+	id = PRAYER.421
+	title = EVTNAME_PRAYER_421
+	desc = EVTDESC_PRAYER_421
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_421
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_messenger }
+				remove_character_modifier = lp_messenger
+			}
+		}
+		add_character_modifier = { name = lp_messenger years = 8 }
+		wealth = -40
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 40 }
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_421
+		prestige = 150
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		random_list = {
+			50 = {
+				wealth = 100
+			}
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_robbed }
+						remove_character_modifier = lp_robbed
+					}
+				}
+				add_character_modifier = { name = lp_robbed years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_421
+		random_list = {
+			35 = {
+				wealth = 300
+				prestige = 200
+			}
+			65 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_robbed }
+						remove_character_modifier = lp_robbed
+					}
+				}
+				add_character_modifier = { name = lp_robbed years = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+}
+
+# Olimpo: Apolo
+long_character_event = {
+	id = PRAYER.422
+	title = EVTNAME_PRAYER_422
+	desc = EVTDESC_PRAYER_422
+	picture = GFX_evt_apollo_sun
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_422
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_muse }
+				remove_character_modifier = lp_muse
+			}
+		}
+		add_character_modifier = { name = lp_muse years = 8 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = patient
+			}
+			modifier = {
+				factor = 2
+				trait = poet
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_422
+		random_list = {
+			40 = {
+				custom_tooltip = { text = lpv_lp_oly_p3 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 3 }
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_muse }
+						remove_character_modifier = lp_muse
+					}
+				}
+				add_character_modifier = { name = lp_muse years = 12 }
+			}
+			60 = {
+				add_trait = wounded
+				custom_tooltip = { text = lpv_lp_oly_m1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = -1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_422
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		random_list = {
+			45 = {
+				prestige = 500
+				custom_tooltip = { text = lpv_lp_oly_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 1 }
+				}
+			}
+			55 = {
+				prestige = -200
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+			modifier = {
+				factor = 3
+				trait = poet
+			}
+		}
+	}
+}
+
+# Olimpo: Persefone
+long_character_event = {
+	id = PRAYER.423
+	title = EVTNAME_PRAYER_423
+	desc = EVTDESC_PRAYER_423
+	picture = GFX_evt_dark_love
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_423
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		prestige = 200
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_guest_blessing }
+				remove_character_modifier = lp_guest_blessing
+			}
+		}
+		add_character_modifier = { name = lp_guest_blessing years = 4 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_423
+		piety = 200
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_423
+		wealth = 300
+		custom_tooltip = { text = lpv_lp_oly_m2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = -2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_long_winter }
+				remove_character_modifier = lp_long_winter
+			}
+		}
+		add_character_modifier = { name = lp_long_winter years = 1 }
+		ai_chance = {
+			factor = 0.5
+			modifier = {
+				factor = 4
+				trait = greedy
+			}
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+}
+
+# Olimpo: o touro
+long_character_event = {
+	id = PRAYER.424
+	title = EVTNAME_PRAYER_424
+	desc = EVTDESC_PRAYER_424
+	picture = GFX_evt_castle_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_424
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hera_eye }
+				remove_character_modifier = lp_hera_eye
+			}
+		}
+		add_character_modifier = { name = lp_hera_eye years = 10 }
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = chaste
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_424
+		piety = 50
+		wealth = 100
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_424
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		random_list = {
+			45 = {
+				prestige = 600
+				custom_tooltip = { text = lp_dexp_2_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 2 }
+				}
+			}
+			55 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# Olimpo: o labirinto
+long_character_event = {
+	id = PRAYER.425
+	title = EVTNAME_PRAYER_425
+	desc = EVTDESC_PRAYER_425
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_425
+		random_list = {
+			50 = {
+				prestige = 700
+				custom_tooltip = { text = lp_dexp_3_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 3 }
+				}
+				custom_tooltip = { text = lpv_lp_oly_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 2 }
+				}
+			}
+			50 = {
+				add_trait = wounded
+				custom_tooltip = { text = lp_dexp_1_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 0
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_425
+		wealth = -50
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_well_snake }
+				remove_character_modifier = lp_well_snake
+			}
+		}
+		add_character_modifier = { name = lp_well_snake years = 5 }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 2
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_425
+		random_list = {
+			45 = {
+				piety = 200
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_island_walls }
+						remove_character_modifier = lp_island_walls
+					}
+				}
+				add_character_modifier = { name = lp_island_walls years = 5 }
+				custom_tooltip = { text = lpv_lp_hub_m1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = -1 }
+				}
+			}
+			55 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = kind
+			}
+		}
+	}
+}
+
+# Olimpo: Sisifo
+long_character_event = {
+	id = PRAYER.426
+	title = EVTNAME_PRAYER_426
+	desc = EVTDESC_PRAYER_426
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_426
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_struck_hall }
+				remove_character_modifier = lp_struck_hall
+			}
+		}
+		add_character_modifier = { name = lp_struck_hall years = 5 }
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		piety = 100
+		prestige = 100
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 3
+				trait = diligent
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_426
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_muse }
+				remove_character_modifier = lp_muse
+			}
+		}
+		add_character_modifier = { name = lp_muse years = 5 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_426
+		custom_tooltip = { text = lpv_lp_hub_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 2 }
+		}
+		prestige = 500
+		custom_tooltip = { text = lpv_lp_oly_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = -1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = arbitrary
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_titan
+			}
+		}
+	}
+}
+
+# Olimpo: o jantar da familia
+long_character_event = {
+	id = PRAYER.427
+	title = EVTNAME_PRAYER_427
+	desc = EVTDESC_PRAYER_427
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_427
+		custom_tooltip = { text = lpv_lp_oly_p4 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 4 }
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_laurel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_427
+		random_list = {
+			50 = {
+				custom_tooltip = { text = lpv_lp_oly_p5 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 5 }
+				}
+				custom_tooltip = { text = lpv_lp_hub_m1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = -1 }
+				}
+			}
+			50 = {
+				add_trait = wounded
+				custom_tooltip = { text = lpv_lp_hub_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_cup
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_427
+		random_list = {
+			60 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_twelve_guest }
+						remove_character_modifier = lp_twelve_guest
+					}
+				}
+				add_character_modifier = { name = lp_twelve_guest years = 2 }
+			}
+			40 = {
+				custom_tooltip = { text = lpv_lp_hub_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = gluttonous
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_titan
+			}
+		}
+	}
+}
+
+# Olimpo: Prometeu
+long_character_event = {
+	id = PRAYER.428
+	title = EVTNAME_PRAYER_428
+	desc = EVTDESC_PRAYER_428
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_428
+		random_list = {
+			50 = {
+				prestige = 800
+				custom_tooltip = { text = lpv_lp_hub_p3 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 3 }
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ash_free }
+						remove_character_modifier = lp_ash_free
+					}
+				}
+				add_character_modifier = { name = lp_ash_free years = 10 }
+			}
+			50 = {
+				add_trait = wounded
+				custom_tooltip = { text = lpv_lp_hub_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_titan
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_428
+		random_list = {
+			65 = {
+				prestige = 300
+				custom_tooltip = { text = lp_dexp_2_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 2 }
+				}
+				custom_tooltip = { text = lpv_lp_hub_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 1 }
+				}
+			}
+			35 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_428
+		piety = 250
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hope }
+				remove_character_modifier = lp_hope
+			}
+		}
+		add_character_modifier = { name = lp_hope years = 5 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+}
+
+# Olimpo: a crianca no templo
+long_character_event = {
+	id = PRAYER.429
+	title = EVTNAME_PRAYER_429
+	desc = EVTDESC_PRAYER_429
+	picture = GFX_evt_child_reading
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_child = { NOT = { age = 12 } }
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_429
+		wealth = -75
+		custom_tooltip = { text = lpv_lp_oly_p3 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 3 }
+		}
+		custom_tooltip = { text = lpf_olympus_p3 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 3 }
+			}
+		}
+		random_child = {
+			limit = { NOT = { age = 12 } }
+			add_character_modifier = { name = lp_wise_child duration = -1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_429
+		random_list = {
+			70 = {
+				custom_tooltip = { text = lpv_lp_oly_p4 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 4 }
+				}
+				random_child = {
+					limit = { NOT = { age = 12 } }
+					add_character_modifier = { name = lp_storm_child duration = -1 }
+				}
+			}
+			30 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_away_long }
+						remove_character_modifier = lp_away_long
+					}
+				}
+				add_character_modifier = { name = lp_away_long years = 1 }
+				custom_tooltip = { text = lpv_lp_oly_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_429
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		piety = 50
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Olimpo: Nemesis
+long_character_event = {
+	id = PRAYER.451
+	title = EVTNAME_PRAYER_451
+	desc = EVTDESC_PRAYER_451
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_451
+		prestige = -500
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_nemesis_paid }
+				remove_character_modifier = lp_nemesis_paid
+			}
+		}
+		add_character_modifier = { name = lp_nemesis_paid years = 10 }
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		custom_tooltip = { text = lp_hub_zero_tt }
+		hidden_effect = {
+			set_variable = { which = lp_hub value = 0 }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 3
+				trait = humble
+			}
+			modifier = {
+				factor = 0.3
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_451
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_nemesis }
+				remove_character_modifier = lp_nemesis
+			}
+		}
+		add_character_modifier = { name = lp_nemesis years = 4 }
+		custom_tooltip = { text = lp_hub_zero_tt }
+		hidden_effect = {
+			set_variable = { which = lp_hub value = 0 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_451
+		random_list = {
+			25 = {
+				prestige = 1500
+				custom_tooltip = { text = lp_dexp_4_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 4 }
+				}
+				custom_tooltip = { text = lp_hub_zero_tt }
+				hidden_effect = {
+					set_variable = { which = lp_hub value = 0 }
+				}
+			}
+			75 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_nemesis }
+						remove_character_modifier = lp_nemesis
+					}
+				}
+				add_character_modifier = { name = lp_nemesis years = 6 }
+				add_trait = wounded
+				custom_tooltip = { text = lpv_lp_hub_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_titan
+			}
+		}
+	}
+}
+
+# Olimpo: a mesa dos doze
+long_character_event = {
+	id = PRAYER.450
+	title = EVTNAME_PRAYER_450
+	desc = EVTDESC_PRAYER_450
+	picture = GFX_evt_hellenic_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_450
+		wealth = -120
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		custom_tooltip = { text = lpf_olympus_p1 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_laurel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_450
+		wealth = -60
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		piety = 50
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_cup
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_450
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		prestige = 200
+		custom_tooltip = { text = lp_dexp_1_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_titan
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_450
+		random_list = {
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_wine_dark }
+						remove_character_modifier = lp_wine_dark
+					}
+				}
+				add_character_modifier = { name = lp_wine_dark years = 2 }
+			}
+			50 = {
+				prestige = -100
+			}
+		}
+		ai_chance = {
+			factor = 0.3
+			modifier = {
+				factor = 5
+				trait = drunkard
+			}
+		}
+	}
+}
+
+# Olimpo: os Jogos
+long_character_event = {
+	id = PRAYER.440
+	title = EVTNAME_PRAYER_440
+	desc = EVTDESC_PRAYER_440
+	picture = GFX_evt_hippodrome_byzantine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		long_character_event = { id = PRAYER.441 days = 20 }
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_440
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 2
+					combat_rating >= 100
+				}
+				modifier = {
+					factor = 2
+					combat_rating >= 200
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_olive_win }
+						remove_character_modifier = lp_olive_win
+					}
+				}
+				add_character_modifier = { name = lp_olive_win years = 8 }
+				if = {
+					limit = { NOT = { has_artifact = lp_olive_crown } }
+					add_artifact = lp_olive_crown
+				}
+				prestige = 500
+				custom_tooltip = { text = lp_dexp_2_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 2 }
+				}
+				custom_tooltip = { text = lpv_lp_oly_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 2 }
+				}
+			}
+			60 = {
+				add_trait = wounded
+				prestige = 50
+			}
+		}
+		custom_tooltip = { text = lp_wrestle_tt }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = strong
+			}
+			modifier = {
+				factor = 0
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_440
+		wealth = -80
+		random_list = {
+			55 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_olive_win }
+						remove_character_modifier = lp_olive_win
+					}
+				}
+				add_character_modifier = { name = lp_olive_win years = 4 }
+				prestige = 300
+				custom_tooltip = { text = lpv_lp_oly_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_oly value = 1 }
+				}
+			}
+			45 = {
+				prestige = -50
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 80 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_440
+		wealth = -150
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_games_host }
+				remove_character_modifier = lp_games_host
+			}
+		}
+		add_character_modifier = { name = lp_games_host years = 6 }
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				higher_tier_than = DUKE
+				capital_scope = { region = world_europe_south }
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_lp_wolf_table
+			}
+		}
+		custom_tooltip = { text = lp_games_inv_tt }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+}
+
+# Olimpo: a ultima volta
+long_character_event = {
+	id = PRAYER.441
+	title = EVTNAME_PRAYER_441
+	desc = EVTDESC_PRAYER_441
+	picture = GFX_evt_hippodrome_byzantine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_441
+		random_list = {
+			50 = {
+				wealth = 250
+				prestige = 400
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_games_host }
+						remove_character_modifier = lp_games_host
+					}
+				}
+				add_character_modifier = { name = lp_games_host years = 4 }
+			}
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_games_shame }
+						remove_character_modifier = lp_games_shame
+					}
+				}
+				add_character_modifier = { name = lp_games_shame years = 2 }
+				wealth = -60
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_441
+		prestige = 75
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_441
+		random_list = {
+			60 = {
+				wealth = 200
+				custom_tooltip = { text = lpv_lp_hub_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_hub value = 1 }
+				}
+			}
+			40 = {
+				prestige = -300
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Olimpo: o oraculo
+long_character_event = {
+	id = PRAYER.445
+	title = EVTNAME_PRAYER_445
+	desc = EVTDESC_PRAYER_445
+	picture = GFX_evt_wise_woman
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_445
+		trigger = {
+			NOT = { has_character_flag = lp_ora_1 }
+		}
+		random_list = {
+			65 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ora_war }
+						remove_character_modifier = lp_ora_war
+					}
+				}
+				add_character_modifier = { name = lp_ora_war years = 5 }
+			}
+			35 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ora_war_bad }
+						remove_character_modifier = lp_ora_war_bad
+					}
+				}
+				add_character_modifier = { name = lp_ora_war_bad years = 2 }
+			}
+		}
+		hidden_effect = {
+			set_character_flag = lp_ora_1
+		}
+		custom_tooltip = { text = lpf_olympus_p1 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_445
+		trigger = {
+			NOT = { has_character_flag = lp_ora_2 }
+		}
+		random_list = {
+			65 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ora_gold }
+						remove_character_modifier = lp_ora_gold
+					}
+				}
+				add_character_modifier = { name = lp_ora_gold years = 5 }
+				wealth = 100
+			}
+			35 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ora_gold_bad }
+						remove_character_modifier = lp_ora_gold_bad
+					}
+				}
+				add_character_modifier = { name = lp_ora_gold_bad years = 2 }
+			}
+		}
+		hidden_effect = {
+			set_character_flag = lp_ora_2
+		}
+		custom_tooltip = { text = lpf_olympus_p1 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_445
+		trigger = {
+			NOT = { has_character_flag = lp_ora_3 }
+		}
+		random_list = {
+			65 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ora_child }
+						remove_character_modifier = lp_ora_child
+					}
+				}
+				add_character_modifier = { name = lp_ora_child years = 5 }
+			}
+			35 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_ora_child_bad }
+						remove_character_modifier = lp_ora_child_bad
+					}
+				}
+				add_character_modifier = { name = lp_ora_child_bad years = 2 }
+			}
+		}
+		hidden_effect = {
+			set_character_flag = lp_ora_3
+		}
+		custom_tooltip = { text = lpf_olympus_p1 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_445
+		trigger = {
+			NOT = { has_character_flag = lp_ora_4 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = lp_delphi_leaf } }
+			add_artifact = lp_delphi_leaf
+		}
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		piety = 200
+		hidden_effect = {
+			set_character_flag = lp_ora_4
+		}
+		custom_tooltip = { text = lp_ora_how_tt }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = kind
+			}
+		}
+	}
+}
+
+# Olimpo: o fim
+long_character_event = {
+	id = PRAYER.455
+	title = EVTNAME_PRAYER_455
+	desc = EVTDESC_PRAYER_455
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_455
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_laurel } }
+			create_bloodline = { type = BL_lp_e_laurel }
+		}
+		add_character_modifier = { name = lp_twelve_guest duration = -1 }
+		custom_tooltip = { text = lp_end_lamps_tt }
+		custom_tooltip = { text = lpf_olympus_p20 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = 20 }
+		}
+		prestige = 1500
+		hidden_effect = {
+			set_character_flag = lp_way_done
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					}
+					NOR = {
+						has_character_modifier = lp_age_sky
+						has_character_modifier = lp_age_root
+						has_character_modifier = lp_age_tree
+						has_character_modifier = lp_age_hills
+						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
+					}
+				}
+				add_character_modifier = { name = lp_age_lamps years = 15 }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = lp_end_seen_olympus } }
+				set_global_flag = lp_end_seen_olympus
+				any_player = {
+					limit = { NOT = { character = ROOT } }
+					long_character_event = { id = PRAYER.457 days = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_laurel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_455
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_cup } }
+			create_bloodline = { type = BL_lp_e_cup }
+		}
+		add_character_modifier = { name = lp_mystery_lord duration = -1 }
+		custom_tooltip = { text = lpf_olympus_p12 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = 12 }
+		}
+		custom_tooltip = { text = lp_end_cup_tt }
+		any_independent_ruler = {
+			limit = {
+				religion_group = christian
+				higher_tier_than = DUKE
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_lp_wolf_table
+			}
+		}
+		hidden_effect = {
+			set_character_flag = lp_way_done
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_cup
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_455
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_titan } }
+			create_bloodline = { type = BL_lp_e_titan }
+		}
+		add_character_modifier = { name = lp_let_go duration = -1 }
+		custom_tooltip = { text = lpf_olympus_m20 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+		}
+		prestige = 1000
+		custom_tooltip = { text = lp_end_sleep_tt }
+		hidden_effect = {
+			set_character_flag = lp_way_done
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_titan
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_455
+		custom_tooltip = { text = lp_no_climb_tt }
+		ai_chance = {
+			factor = 0.1
+		}
+	}
+}
+
+# Mundo: as lampadas
+long_character_event = {
+	id = PRAYER.457
+	title = EVTNAME_PRAYER_457
+	desc = EVTDESC_PRAYER_457
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_457
+		custom_tooltip = { text = lp_news_lamps_tt }
+	}
+}
+
+# Kratos: Ares cobra
+long_character_event = {
+	id = PRAYER.460
+	title = EVTNAME_PRAYER_460
+	desc = EVTDESC_PRAYER_460
+	picture = GFX_evt_throne_room
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_460
+		add_character_modifier = { name = lp_ash_servant duration = -1 }
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = lp_ash_1
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_460
+		add_character_modifier = { name = lp_ash_free duration = -1 }
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		custom_tooltip = { text = lp_dexp_3_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 3 }
+		}
+		prestige = 500
+		hidden_effect = {
+			set_character_flag = lp_ash_1
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_460
+		add_character_modifier = { name = lp_ash_home duration = -1 }
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		piety = 100
+		hidden_effect = {
+			set_character_flag = lp_ash_1
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+# Kratos: Atena
+long_character_event = {
+	id = PRAYER.461
+	title = EVTNAME_PRAYER_461
+	desc = EVTDESC_PRAYER_461
+	picture = GFX_evt_war_planning
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_461
+		custom_tooltip = { text = lp_dexp_5_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 5 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_owl_help }
+				remove_character_modifier = lp_owl_help
+			}
+		}
+		add_character_modifier = { name = lp_owl_help years = 10 }
+		custom_tooltip = { text = lpv_lp_oly_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = lp_ash_2
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_461
+		custom_tooltip = { text = lp_athena_clue_tt }
+		hidden_effect = {
+			set_character_flag = lp_clue
+		}
+		custom_tooltip = { text = lp_dexp_2_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = lp_ash_2
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_461
+		piety = 200
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_ash_home }
+				remove_character_modifier = lp_ash_home
+			}
+		}
+		add_character_modifier = { name = lp_ash_home years = 10 }
+		hidden_effect = {
+			set_character_flag = lp_ash_2
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Kratos: Zeus
+long_character_event = {
+	id = PRAYER.462
+	title = EVTNAME_PRAYER_462
+	desc = EVTDESC_PRAYER_462
+	picture = GFX_evt_rainstorm
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_462
+		prestige = 1000
+		custom_tooltip = { text = lpv_lp_hub_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 2 }
+		}
+		custom_tooltip = { text = lp_dexp_3_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 3 }
+		}
+		custom_tooltip = { text = lp_kr_climb_tt }
+		hidden_effect = {
+			set_character_flag = lp_ash_3
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_462
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_ash_free }
+				remove_character_modifier = lp_ash_free
+			}
+		}
+		add_character_modifier = { name = lp_ash_free years = 20 }
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_hub_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = -1 }
+		}
+		hidden_effect = {
+			set_character_flag = lp_ash_3
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_462
+		add_character_modifier = { name = lp_forgave duration = -1 }
+		custom_tooltip = { text = lpf_olympus_p10 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = 10 }
+		}
+		custom_tooltip = { text = lpv_lp_oly_p4 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 4 }
+		}
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_laurel } }
+			create_bloodline = { type = BL_lp_e_laurel }
+		}
+		hidden_effect = {
+			set_character_flag = lp_ash_3
+		}
+		hidden_effect = {
+			set_character_flag = lp_ash_done
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Kratos: a cadeira vazia
+long_character_event = {
+	id = PRAYER.463
+	title = EVTNAME_PRAYER_463
+	desc = EVTDESC_PRAYER_463
+	picture = GFX_evt_throne_room
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_463
+		add_character_modifier = { name = lp_empty_mountain duration = -1 }
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_titan } }
+			create_bloodline = { type = BL_lp_e_titan }
+		}
+		custom_tooltip = { text = lpf_olympus_m15 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -15 }
+		}
+		prestige = 2000
+		hidden_effect = {
+			set_character_flag = lp_ash_done
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_463
+		trigger = {
+			c_268478 = { is_alive = yes }
+		}
+		add_character_modifier = { name = lp_athena_reign duration = -1 }
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_laurel } }
+			create_bloodline = { type = BL_lp_e_laurel }
+		}
+		custom_tooltip = { text = lpf_olympus_p10 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = 10 }
+		}
+		prestige = 1500
+		hidden_effect = {
+			set_character_flag = lp_ash_done
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_463
+		add_character_modifier = { name = lp_forgave duration = -1 }
+		custom_tooltip = { text = lpf_olympus_p5 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 5 }
+			}
+		}
+		piety = 1000
+		hidden_effect = {
+			set_character_flag = lp_ash_done
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Os filhos do Kratos
+long_character_event = {
+	id = PRAYER.464
+	title = EVTNAME_PRAYER_464
+	desc = EVTDESC_PRAYER_464
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		father = { character = 268910 }
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_464
+		add_character_modifier = { name = lp_ash_child duration = -1 }
+		custom_tooltip = { text = lpv_lp_oly_p3 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 3 }
+		}
+		custom_tooltip = { text = lpf_olympus_p4 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_464
+		add_character_modifier = { name = lp_ash_child duration = -1 }
+		custom_tooltip = { text = lpv_lp_hub_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_hub value = 2 }
+		}
+		custom_tooltip = { text = lp_dexp_3_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 3 }
+		}
+		random_list = {
+			60 = {
+				prestige = 700
+			}
+			40 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = wroth
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_464
+		piety = 300
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hope }
+				remove_character_modifier = lp_hope
+			}
+		}
+		add_character_modifier = { name = lp_hope years = 10 }
+		custom_tooltip = { text = lpv_lp_oly_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_oly value = 2 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+}
+
+# Asgard: a escolha
+long_character_event = {
+	id = PRAYER.470
+	title = EVTNAME_PRAYER_470
+	desc = EVTDESC_PRAYER_470
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_470
+		add_character_modifier = { name = lp_spear_man duration = -1 }
+		hidden_effect = {
+			set_character_flag = lp_way
+			set_character_flag = lp_way_spear
+		}
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_470
+		add_character_modifier = { name = lp_falcon_man duration = -1 }
+		hidden_effect = {
+			set_character_flag = lp_way
+			set_character_flag = lp_way_falcon
+		}
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_grey_cats }
+				remove_character_modifier = lp_grey_cats
+			}
+		}
+		add_character_modifier = { name = lp_grey_cats years = 2 }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = lustful
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_470
+		add_character_modifier = { name = lp_anvil_man duration = -1 }
+		hidden_effect = {
+			set_character_flag = lp_way
+			set_character_flag = lp_way_anvil
+		}
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = diligent
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# Asgard: o hospede de um olho
+long_character_event = {
+	id = PRAYER.471
+	title = EVTNAME_PRAYER_471
+	desc = EVTDESC_PRAYER_471
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_471
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_wanderer }
+				remove_character_modifier = lp_wanderer
+			}
+		}
+		add_character_modifier = { name = lp_wanderer years = 8 }
+		custom_tooltip = { text = lp_riddle_tt }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = shrewd
+			}
+			modifier = {
+				factor = 3
+				trait = genius
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_471
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					learning >= 15
+				}
+				custom_tooltip = { text = lpv_lp_saga_p3 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 3 }
+				}
+				if = {
+					limit = { NOT = { has_artifact = lp_raven_feather } }
+					add_artifact = lp_raven_feather
+				}
+				prestige = 300
+			}
+			50 = {
+				add_trait = wounded
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_wanderer }
+						remove_character_modifier = lp_wanderer
+					}
+				}
+				add_character_modifier = { name = lp_wanderer years = 3 }
+			}
+		}
+		custom_tooltip = { text = lp_riddle_l_tt }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_471
+		piety = 100
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+		}
+	}
+}
+
+# Asgard: os bodes de Thor
+long_character_event = {
+	id = PRAYER.472
+	title = EVTNAME_PRAYER_472
+	desc = EVTDESC_PRAYER_472
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_472
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_goat_supper }
+				remove_character_modifier = lp_goat_supper
+			}
+		}
+		add_character_modifier = { name = lp_goat_supper years = 10 }
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_472
+		wealth = -30
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_goat_supper }
+				remove_character_modifier = lp_goat_supper
+			}
+		}
+		add_character_modifier = { name = lp_goat_supper years = 5 }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 30 }
+			}
+			modifier = {
+				factor = 3
+				trait = gregarious
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_anvil
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_472
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_lame_goat }
+				remove_character_modifier = lp_lame_goat
+			}
+		}
+		add_character_modifier = { name = lp_lame_goat years = 3 }
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		custom_tooltip = { text = lp_dexp_1_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 1 }
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+}
+
+# Asgard: as gatas de Freyja
+long_character_event = {
+	id = PRAYER.473
+	title = EVTNAME_PRAYER_473
+	desc = EVTDESC_PRAYER_473
+	picture = GFX_evt_cat
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_473
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_grey_cats }
+				remove_character_modifier = lp_grey_cats
+			}
+		}
+		add_character_modifier = { name = lp_grey_cats years = 8 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_falcon
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_473
+		wealth = 300
+		custom_tooltip = { text = lpv_lp_saga_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = -1 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_473
+		wealth = -40
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_grey_cats }
+				remove_character_modifier = lp_grey_cats
+			}
+		}
+		add_character_modifier = { name = lp_grey_cats years = 12 }
+		prestige = 50
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 40 }
+			}
+		}
+	}
+}
+
+# Asgard: Loki no telhado
+long_character_event = {
+	id = PRAYER.474
+	title = EVTNAME_PRAYER_474
+	desc = EVTDESC_PRAYER_474
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_474
+		random_list = {
+			55 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_loki_debt }
+						remove_character_modifier = lp_loki_debt
+					}
+				}
+				add_character_modifier = { name = lp_loki_debt years = 8 }
+				prestige = 200
+			}
+			45 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_loki_joke }
+						remove_character_modifier = lp_loki_joke
+					}
+				}
+				add_character_modifier = { name = lp_loki_joke years = 3 }
+			}
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_474
+		prestige = 300
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_474
+		piety = 75
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		random_list = {
+			70 = {
+				prestige = 25
+			}
+			30 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_loki_joke }
+						remove_character_modifier = lp_loki_joke
+					}
+				}
+				add_character_modifier = { name = lp_loki_joke years = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = just
+			}
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+		}
+	}
+}
+
+# Asgard: Memoria sumiu
+long_character_event = {
+	id = PRAYER.475
+	title = EVTNAME_PRAYER_475
+	desc = EVTDESC_PRAYER_475
+	picture = GFX_evt_falconing
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_475
+		wealth = -50
+		random_list = {
+			70 = {
+				custom_tooltip = { text = lpv_lp_saga_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 2 }
+				}
+				if = {
+					limit = { NOT = { has_artifact = lp_raven_feather } }
+					add_artifact = lp_raven_feather
+				}
+			}
+			30 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_raven_news }
+						remove_character_modifier = lp_raven_news
+					}
+				}
+				add_character_modifier = { name = lp_raven_news years = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_475
+		piety = 200
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_raven_news }
+				remove_character_modifier = lp_raven_news
+			}
+		}
+		add_character_modifier = { name = lp_raven_news years = 10 }
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_475
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_raven_news }
+				remove_character_modifier = lp_raven_news
+			}
+		}
+		add_character_modifier = { name = lp_raven_news years = 5 }
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_saga_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = -1 }
+		}
+		ai_chance = {
+			factor = 0.6
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+		}
+	}
+}
+
+# Asgard: a valquiria
+long_character_event = {
+	id = PRAYER.476
+	title = EVTNAME_PRAYER_476
+	desc = EVTDESC_PRAYER_476
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_476
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_named_list }
+				remove_character_modifier = lp_named_list
+			}
+		}
+		add_character_modifier = { name = lp_named_list years = 6 }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_476
+		custom_tooltip = { text = lpv_lp_saga_p4 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 4 }
+		}
+		piety = 200
+		add_trait = wounded
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_476
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_struck_off }
+				remove_character_modifier = lp_struck_off
+			}
+		}
+		add_character_modifier = { name = lp_struck_off years = 6 }
+		custom_tooltip = { text = lpv_lp_saga_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = -1 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = craven
+			}
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+		}
+	}
+}
+
+# Asgard: a volva
+long_character_event = {
+	id = PRAYER.477
+	title = EVTNAME_PRAYER_477
+	desc = EVTDESC_PRAYER_477
+	picture = GFX_evt_wise_woman
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_477
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_volva_word }
+				remove_character_modifier = lp_volva_word
+			}
+		}
+		add_character_modifier = { name = lp_volva_word years = 8 }
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_477
+		capital_scope = {
+			add_province_modifier = { name = lp_home_oak years = 10 }
+		}
+		piety = 50
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = lp_way_anvil
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_477
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		prestige = 100
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = content
+			}
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+		}
+	}
+}
+
+# Asgard: o berserker
+long_character_event = {
+	id = PRAYER.478
+	title = EVTNAME_PRAYER_478
+	desc = EVTDESC_PRAYER_478
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_478
+		random_list = {
+			65 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_bear_coat }
+						remove_character_modifier = lp_bear_coat
+					}
+				}
+				add_character_modifier = { name = lp_bear_coat years = 10 }
+				custom_tooltip = { text = lpv_lp_saga_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 1 }
+				}
+			}
+			35 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 3
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_478
+		random_list = {
+			50 = {
+				prestige = 400
+				custom_tooltip = { text = lp_dexp_2_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 2 }
+				}
+				custom_tooltip = { text = lpv_lp_saga_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 2 }
+				}
+			}
+			50 = {
+				add_trait = wounded
+				custom_tooltip = { text = lp_dexp_1_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = strong
+			}
+			modifier = {
+				factor = 0
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_478
+		wealth = -60
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_bear_coat }
+				remove_character_modifier = lp_bear_coat
+			}
+		}
+		add_character_modifier = { name = lp_bear_coat years = 6 }
+		piety = 75
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+			modifier = {
+				factor = 2
+				trait = charitable
+			}
+		}
+	}
+}
+
+# Asgard: Iduna
+long_character_event = {
+	id = PRAYER.479
+	title = EVTNAME_PRAYER_479
+	desc = EVTDESC_PRAYER_479
+	picture = GFX_evt_autumn_harvest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_479
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_apple_slice }
+				remove_character_modifier = lp_apple_slice
+			}
+		}
+		add_character_modifier = { name = lp_apple_slice years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = lp_apple_core } }
+			add_artifact = lp_apple_core
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_479
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_apple_thief }
+				remove_character_modifier = lp_apple_thief
+			}
+		}
+		add_character_modifier = { name = lp_apple_thief years = 3 }
+		add_character_modifier = { name = lp_apple_slice years = 3 }
+		custom_tooltip = { text = lpv_lp_doom_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_saga_m2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = -2 }
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = {
+				factor = 4
+				trait = greedy
+			}
+			modifier = {
+				factor = 2
+				trait = envious
+			}
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_479
+		piety = 300
+		prestige = 200
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = charitable
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+}
+
+# Asgard: o morto do monte
+long_character_event = {
+	id = PRAYER.480
+	title = EVTNAME_PRAYER_480
+	desc = EVTDESC_PRAYER_480
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_480
+		wealth = -75
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_mound_peace }
+				remove_character_modifier = lp_mound_peace
+			}
+		}
+		add_character_modifier = { name = lp_mound_peace years = 10 }
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+			modifier = {
+				factor = 2
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_480
+		random_list = {
+			45 = {
+				prestige = 500
+				custom_tooltip = { text = lp_dexp_3_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 3 }
+				}
+				custom_tooltip = { text = lpv_lp_saga_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 2 }
+				}
+			}
+			55 = {
+				add_trait = wounded
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_mound_cold }
+						remove_character_modifier = lp_mound_cold
+					}
+				}
+				add_character_modifier = { name = lp_mound_cold years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 0
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_480
+		wealth = -30
+		random_list = {
+			50 = {
+				prestige = 50
+			}
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_mound_cold }
+						remove_character_modifier = lp_mound_cold
+					}
+				}
+				add_character_modifier = { name = lp_mound_cold years = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { wealth = 30 }
+			}
+		}
+	}
+}
+
+# Asgard: Tyr
+long_character_event = {
+	id = PRAYER.481
+	title = EVTNAME_PRAYER_481
+	desc = EVTDESC_PRAYER_481
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_481
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_tyr_word }
+				remove_character_modifier = lp_tyr_word
+			}
+		}
+		add_character_modifier = { name = lp_tyr_word years = 12 }
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = just
+			}
+			modifier = {
+				factor = 3
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_481
+		piety = 100
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		wealth = 75
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_481
+		prestige = 200
+		piety = 200
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_wanderer }
+				remove_character_modifier = lp_wanderer
+			}
+		}
+		add_character_modifier = { name = lp_wanderer years = 4 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+		}
+	}
+}
+
+# Asgard: Ratatoskr
+long_character_event = {
+	id = PRAYER.482
+	title = EVTNAME_PRAYER_482
+	desc = EVTDESC_PRAYER_482
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_482
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_squirrel }
+				remove_character_modifier = lp_squirrel
+			}
+		}
+		add_character_modifier = { name = lp_squirrel years = 8 }
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = envious
+			}
+			modifier = {
+				factor = 2
+				trait = paranoid
+			}
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_482
+		prestige = 100
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		random_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				ai = yes
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_lp_wolf_table
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_482
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+		}
+	}
+}
+
+# Asgard: a carta de Hel
+long_character_event = {
+	id = PRAYER.483
+	title = EVTNAME_PRAYER_483
+	desc = EVTDESC_PRAYER_483
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_483
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_hel_letter }
+				remove_character_modifier = lp_hel_letter
+			}
+		}
+		add_character_modifier = { name = lp_hel_letter years = 12 }
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_483
+		prestige = 150
+		custom_tooltip = { text = lp_dexp_1_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_483
+		random_list = {
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_struck_off }
+						remove_character_modifier = lp_struck_off
+					}
+				}
+				add_character_modifier = { name = lp_struck_off years = 10 }
+			}
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_mound_cold }
+						remove_character_modifier = lp_mound_cold
+					}
+				}
+				add_character_modifier = { name = lp_mound_cold years = 2 }
+			}
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+		}
+	}
+}
+
+# Asgard: o visco
+long_character_event = {
+	id = PRAYER.484
+	title = EVTNAME_PRAYER_484
+	desc = EVTDESC_PRAYER_484
+	picture = GFX_evt_family
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_484
+		custom_tooltip = { text = lpv_lp_doom_m2 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -2 }
+		}
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_no_mistletoe }
+				remove_character_modifier = lp_no_mistletoe
+			}
+		}
+		add_character_modifier = { name = lp_no_mistletoe years = 10 }
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_484
+		custom_tooltip = { text = lpv_lp_doom_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 2 }
+		}
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_volva_word }
+				remove_character_modifier = lp_volva_word
+			}
+		}
+		add_character_modifier = { name = lp_volva_word years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_484
+		piety = 200
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_no_mistletoe }
+				remove_character_modifier = lp_no_mistletoe
+			}
+		}
+		add_character_modifier = { name = lp_no_mistletoe years = 4 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = trusting
+			}
+		}
+	}
+}
+
+# Asgard: Heimdallr
+long_character_event = {
+	id = PRAYER.485
+	title = EVTNAME_PRAYER_485
+	desc = EVTDESC_PRAYER_485
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_485
+		random_list = {
+			75 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_heimdall_ear }
+						remove_character_modifier = lp_heimdall_ear
+					}
+				}
+				add_character_modifier = { name = lp_heimdall_ear years = 10 }
+				prestige = 150
+			}
+			25 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_heimdall_ear }
+						remove_character_modifier = lp_heimdall_ear
+					}
+				}
+				add_character_modifier = { name = lp_heimdall_ear years = 3 }
+			}
+		}
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				trait = paranoid
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_485
+		wealth = -30
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 30 }
+			}
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_485
+		prestige = 200
+		random_list = {
+			60 = {
+				custom_tooltip = { text = lpv_lp_saga_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 1 }
+				}
+			}
+			40 = {
+				custom_tooltip = { text = lpv_lp_doom_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_doom value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0.7
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+			modifier = {
+				factor = 2
+				trait = arbitrary
+			}
+		}
+	}
+}
+
+# Asgard: Naglfar
+long_character_event = {
+	id = PRAYER.486
+	title = EVTNAME_PRAYER_486
+	desc = EVTDESC_PRAYER_486
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_486
+		random_list = {
+			55 = {
+				prestige = 400
+				custom_tooltip = { text = lpv_lp_doom_m2 }
+				hidden_effect = {
+					change_variable = { which = lp_doom value = -2 }
+				}
+				custom_tooltip = { text = lp_dexp_2_tt }
+				hidden_effect = {
+					change_variable = { which = duel_experience_level value = 2 }
+				}
+			}
+			45 = {
+				add_trait = wounded
+				custom_tooltip = { text = lpv_lp_doom_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_doom value = 1 }
+				}
+			}
+		}
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_486
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_short_nails }
+				remove_character_modifier = lp_short_nails
+			}
+		}
+		add_character_modifier = { name = lp_short_nails years = 12 }
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		wealth = -40
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 40 }
+			}
+			modifier = {
+				factor = 2
+				trait = just
+			}
+			modifier = {
+				factor = 2
+				trait = diligent
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_486
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_volva_word }
+				remove_character_modifier = lp_volva_word
+			}
+		}
+		add_character_modifier = { name = lp_volva_word years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+		}
+	}
+}
+
+# Asgard: o duelo de versos
+long_character_event = {
+	id = PRAYER.487
+	title = EVTNAME_PRAYER_487
+	desc = EVTDESC_PRAYER_487
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_487
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					diplomacy >= 15
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_flyting_won }
+						remove_character_modifier = lp_flyting_won
+					}
+				}
+				add_character_modifier = { name = lp_flyting_won years = 8 }
+				custom_tooltip = { text = lpv_lp_saga_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 2 }
+				}
+			}
+			50 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_bad_verse }
+						remove_character_modifier = lp_bad_verse
+					}
+				}
+				add_character_modifier = { name = lp_bad_verse years = 3 }
+			}
+		}
+		custom_tooltip = { text = lp_flyting_tt }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 3
+				trait = poet
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_487
+		wealth = -60
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_skald_verse }
+				remove_character_modifier = lp_skald_verse
+			}
+		}
+		add_character_modifier = { name = lp_skald_verse years = 6 }
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_487
+		custom_tooltip = { text = lp_dexp_1_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 1 }
+		}
+		random_list = {
+			60 = {
+				prestige = 150
+			}
+			40 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_bad_verse }
+						remove_character_modifier = lp_bad_verse
+					}
+				}
+				add_character_modifier = { name = lp_bad_verse years = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = wroth
+			}
+		}
+	}
+}
+
+# Asgard: a pedra de runas
+long_character_event = {
+	id = PRAYER.488
+	title = EVTNAME_PRAYER_488
+	desc = EVTDESC_PRAYER_488
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_488
+		custom_tooltip = { text = lpv_lp_saga_p3 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 3 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		prestige = 300
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_488
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_488
+		wealth = -80
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_skald_verse }
+				remove_character_modifier = lp_skald_verse
+			}
+		}
+		add_character_modifier = { name = lp_skald_verse years = 5 }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 80 }
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+}
+
+# Asgard: o padre das camisas
+long_character_event = {
+	id = PRAYER.489
+	title = EVTNAME_PRAYER_489
+	desc = EVTDESC_PRAYER_489
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_489
+		prestige = 100
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		any_playable_ruler = {
+			limit = { religion_group = christian higher_tier_than = DUKE }
+			opinion = {
+				who = ROOT
+				modifier = opinion_lp_wolf_table
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_489
+		piety = 100
+		custom_tooltip = { text = lpf_asgard_p2 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		custom_tooltip = { text = lpv_lp_doom_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = 1 }
+		}
+		any_playable_ruler = {
+			limit = { religion_group = christian higher_tier_than = DUKE }
+			opinion = {
+				who = ROOT
+				modifier = opinion_lp_wolf_gate
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_489
+		prestige = 150
+		custom_tooltip = { text = lpf_asgard_p1 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Asgard: os tres galos
+long_character_event = {
+	id = PRAYER.491
+	title = EVTNAME_PRAYER_491
+	desc = EVTDESC_PRAYER_491
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_491
+		wealth = -60
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_doom_calm }
+				remove_character_modifier = lp_doom_calm
+			}
+		}
+		add_character_modifier = { name = lp_doom_calm years = 10 }
+		capital_scope = {
+			add_province_modifier = { name = lp_home_oak years = 20 }
+		}
+		custom_tooltip = { text = lp_doom_zero_tt }
+		hidden_effect = {
+			set_variable = { which = lp_doom value = 0 }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_anvil
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_491
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_named_list }
+				remove_character_modifier = lp_named_list
+			}
+		}
+		add_character_modifier = { name = lp_named_list years = 5 }
+		custom_tooltip = { text = lp_dexp_2_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_doom_sign }
+				remove_character_modifier = lp_doom_sign
+			}
+		}
+		add_character_modifier = { name = lp_doom_sign years = 2 }
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		custom_tooltip = { text = lp_doom_zero_tt }
+		hidden_effect = {
+			set_variable = { which = lp_doom value = 0 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_491
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_doom_sign }
+				remove_character_modifier = lp_doom_sign
+			}
+		}
+		add_character_modifier = { name = lp_doom_sign years = 5 }
+		prestige = 100
+		custom_tooltip = { text = lp_doom_zero_tt }
+		hidden_effect = {
+			set_variable = { which = lp_doom value = 0 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Asgard: o assento alto
+long_character_event = {
+	id = PRAYER.490
+	title = EVTNAME_PRAYER_490
+	desc = EVTDESC_PRAYER_490
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_490
+		wealth = -120
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		custom_tooltip = { text = lpf_asgard_p1 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_490
+		wealth = -90
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		piety = 75
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 90 }
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_falcon
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_490
+		wealth = -90
+		custom_tooltip = { text = lpv_lp_saga_p1 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 1 }
+		}
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		prestige = 75
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { wealth = 90 }
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_anvil
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_490
+		piety = 50
+		ai_chance = {
+			factor = 0.3
+		}
+	}
+}
+
+# Asgard: o blot de Uppsala
+long_character_event = {
+	id = PRAYER.492
+	title = EVTNAME_PRAYER_492
+	desc = EVTDESC_PRAYER_492
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_492
+		wealth = -200
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_uppsala }
+				remove_character_modifier = lp_uppsala
+			}
+		}
+		add_character_modifier = { name = lp_uppsala years = 9 }
+		custom_tooltip = { text = lpv_lp_saga_p2 }
+		hidden_effect = {
+			change_variable = { which = lp_saga value = 2 }
+		}
+		custom_tooltip = { text = lpf_asgard_p4 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_492
+		wealth = -100
+		custom_tooltip = { text = lpv_lp_doom_m2 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_character_modifier = lp_uppsala }
+				remove_character_modifier = lp_uppsala
+			}
+		}
+		add_character_modifier = { name = lp_uppsala years = 4 }
+		custom_tooltip = { text = lpf_asgard_p2 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = temperate
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_492
+		random_list = {
+			60 = {
+				custom_tooltip = { text = lpv_lp_saga_p4 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 4 }
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_wanderer }
+						remove_character_modifier = lp_wanderer
+					}
+				}
+				add_character_modifier = { name = lp_wanderer years = 10 }
+			}
+			40 = {
+				add_trait = wounded
+				custom_tooltip = { text = lpv_lp_saga_p2 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 2 }
+				}
+			}
+		}
+		custom_tooltip = { text = lpf_asgard_p2 }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				trait = mystic
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+}
+
+# Asgard: as runas
+long_character_event = {
+	id = PRAYER.493
+	title = EVTNAME_PRAYER_493
+	desc = EVTDESC_PRAYER_493
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_493
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					learning >= 12
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_rune_victory }
+						remove_character_modifier = lp_rune_victory
+					}
+				}
+				add_character_modifier = { name = lp_rune_victory years = 6 }
+				custom_tooltip = { text = lpv_lp_saga_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 1 }
+				}
+			}
+			40 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_rune_wrong }
+						remove_character_modifier = lp_rune_wrong
+					}
+				}
+				add_character_modifier = { name = lp_rune_wrong years = 2 }
+				custom_tooltip = { text = lpv_lp_doom_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_doom value = 1 }
+				}
+			}
+		}
+		custom_tooltip = { text = lp_rune_tt }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_493
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					learning >= 12
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_rune_ale }
+						remove_character_modifier = lp_rune_ale
+					}
+				}
+				add_character_modifier = { name = lp_rune_ale years = 6 }
+				custom_tooltip = { text = lpv_lp_saga_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 1 }
+				}
+			}
+			40 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_rune_wrong }
+						remove_character_modifier = lp_rune_wrong
+					}
+				}
+				add_character_modifier = { name = lp_rune_wrong years = 2 }
+				custom_tooltip = { text = lpv_lp_doom_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_doom value = 1 }
+				}
+			}
+		}
+		custom_tooltip = { text = lp_rune_tt }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				trait = paranoid
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_493
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					learning >= 12
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_rune_help }
+						remove_character_modifier = lp_rune_help
+					}
+				}
+				add_character_modifier = { name = lp_rune_help years = 6 }
+				custom_tooltip = { text = lpv_lp_saga_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_saga value = 1 }
+				}
+			}
+			40 = {
+				hidden_effect = {
+					if = {
+						limit = { has_character_modifier = lp_rune_wrong }
+						remove_character_modifier = lp_rune_wrong
+					}
+				}
+				add_character_modifier = { name = lp_rune_wrong years = 2 }
+				custom_tooltip = { text = lpv_lp_doom_p1 }
+				hidden_effect = {
+					change_variable = { which = lp_doom value = 1 }
+				}
+			}
+		}
+		custom_tooltip = { text = lp_rune_tt }
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_493
+		piety = 50
+		custom_tooltip = { text = lpv_lp_doom_m1 }
+		hidden_effect = {
+			change_variable = { which = lp_doom value = -1 }
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = {
+				factor = 2
+				trait = craven
+			}
+		}
+	}
+}
+
+# Asgard: o fim
+long_character_event = {
+	id = PRAYER.495
+	title = EVTNAME_PRAYER_495
+	desc = EVTDESC_PRAYER_495
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_495
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_spear } }
+			create_bloodline = { type = BL_lp_e_spear }
+		}
+		if = {
+			limit = { NOT = { has_artifact = lp_bench_horn } }
+			add_artifact = lp_bench_horn
+		}
+		add_character_modifier = { name = lp_bench_reserved duration = -1 }
+		custom_tooltip = { text = lp_end_bench_tt }
+		custom_tooltip = { text = lpf_asgard_p15 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 15 }
+		}
+		prestige = 1500
+		hidden_effect = {
+			set_character_flag = lp_way_done
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+					NOR = {
+						has_character_modifier = lp_age_sky
+						has_character_modifier = lp_age_root
+						has_character_modifier = lp_age_tree
+						has_character_modifier = lp_age_hills
+						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
+					}
+				}
+				add_character_modifier = { name = lp_age_benches years = 15 }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = lp_end_seen_asgard } }
+				set_global_flag = lp_end_seen_asgard
+				any_player = {
+					limit = { NOT = { character = ROOT } }
+					long_character_event = { id = PRAYER.497 days = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 4
+				has_character_flag = lp_way_spear
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_495
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_falcon } }
+			create_bloodline = { type = BL_lp_e_falcon }
+		}
+		add_character_modifier = { name = lp_meadow_reserved duration = -1 }
+		custom_tooltip = { text = lp_end_meadow_tt }
+		custom_tooltip = { text = lpf_asgard_p12 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 12 }
+		}
+		prestige = 1000
+		hidden_effect = {
+			set_character_flag = lp_way_done
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+					NOR = {
+						has_character_modifier = lp_age_sky
+						has_character_modifier = lp_age_root
+						has_character_modifier = lp_age_tree
+						has_character_modifier = lp_age_hills
+						has_character_modifier = lp_age_sun
+						has_character_modifier = lp_age_lamps
+						has_character_modifier = lp_age_benches
+						has_character_modifier = lp_age_meadow
+					}
+				}
+				add_character_modifier = { name = lp_age_meadow years = 15 }
+			}
+			if = {
+				limit = { NOT = { has_global_flag = lp_end_seen_asgard } }
+				set_global_flag = lp_end_seen_asgard
+				any_player = {
+					limit = { NOT = { character = ROOT } }
+					long_character_event = { id = PRAYER.497 days = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_falcon
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_495
+		if = {
+			limit = { NOT = { has_bloodline_flag = lp_earned_anvil } }
+			create_bloodline = { type = BL_lp_e_anvil }
+		}
+		add_character_modifier = { name = lp_stays_home duration = -1 }
+		if = {
+			limit = { NOT = { has_artifact = lp_whetstone } }
+			add_artifact = lp_whetstone
+		}
+		capital_scope = {
+			add_province_modifier = { name = lp_home_oak duration = -1 }
+		}
+		custom_tooltip = { text = lpf_asgard_p8 }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 8 }
+		}
+		piety = 1000
+		hidden_effect = {
+			set_character_flag = lp_way_done
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				has_character_flag = lp_way_anvil
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_495
+		custom_tooltip = { text = lp_no_bench_tt }
+		ai_chance = {
+			factor = 0.1
+		}
+	}
+}
+
+# Mundo: o riso no norte
+long_character_event = {
+	id = PRAYER.497
+	title = EVTNAME_PRAYER_497
+	desc = EVTDESC_PRAYER_497
+	picture = GFX_evt_longships_at_sea_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_497
+		custom_tooltip = { text = lp_news_bench_tt }
+	}
+}
+
 # O herdeiro de um caminho
 long_character_event = {
 	id = PRAYER.407
@@ -13369,6 +19052,24 @@ long_character_event = {
 			}
 		}
 	}
+	desc = {
+		text = lp_heir_olympus
+		trigger = {
+			OR = {
+				religion = hellenic_pagan
+				religion = hellenic_pagan_reformed
+			}
+		}
+	}
+	desc = {
+		text = lp_heir_asgard
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+	}
 	picture = GFX_evt_viking_funeral_oldgods
 	border = GFX_event_long_frame_religion
 
@@ -13390,6 +19091,10 @@ long_character_event = {
 			multiply_variable = { which = lp_hill value = 0.5 }
 			multiply_variable = { which = lp_debt value = 0.5 }
 			multiply_variable = { which = lp_sun value = 0.5 }
+			multiply_variable = { which = lp_oly value = 0.5 }
+			multiply_variable = { which = lp_hub value = 0.5 }
+			multiply_variable = { which = lp_saga value = 0.5 }
+			multiply_variable = { which = lp_doom value = 0.5 }
 			set_variable = { which = lp_oar value = 0 }
 			character_event = { id = PRAYER.300 days = 30 }
 		}
@@ -13409,6 +19114,10 @@ long_character_event = {
 			set_variable = { which = lp_debt value = 0 }
 			set_variable = { which = lp_sun value = 0 }
 			set_variable = { which = lp_oar value = 0 }
+			set_variable = { which = lp_oly value = 0 }
+			set_variable = { which = lp_hub value = 0 }
+			set_variable = { which = lp_saga value = 0 }
+			set_variable = { which = lp_doom value = 0 }
 			character_event = { id = PRAYER.300 days = 30 }
 		}
 		ai_chance = {
@@ -13694,6 +19403,557 @@ character_event = {
 		else_if = {
 			limit = {
 				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			if = {
+				limit = { NOT = { has_character_flag = lp_way } }
+				long_character_event = { id = PRAYER.410 days = 2 }
+			}
+			else_if = {
+				limit = { check_variable = { which = lp_hub value >= 4 } }
+				long_character_event = { id = PRAYER.451 days = 5 random = 60 }
+			}
+			else_if = {
+				limit = {
+					character = 268910
+					NOT = { has_character_flag = lp_ash_1 }
+					c_268479 = { is_alive = yes }
+					NOT = { has_character_flag = lp_s_460 }
+				}
+				set_character_flag = lp_s_460
+				long_character_event = { id = PRAYER.460 days = 5 random = 60 }
+			}
+			else_if = {
+				limit = {
+					character = 268910
+					NOT = { has_character_flag = lp_ash_2 }
+					c_268478 = { is_alive = yes }
+					OR = {
+						has_character_flag = lp_ash_1
+						c_268479 = { is_alive = no }
+					}
+					NOT = { has_character_flag = lp_s_461 }
+				}
+				set_character_flag = lp_s_461
+				long_character_event = { id = PRAYER.461 days = 5 random = 60 }
+			}
+			else_if = {
+				limit = {
+					character = 268910
+					NOT = { has_character_flag = lp_ash_done }
+					c_268477 = { is_alive = no }
+					NOT = { has_character_flag = lp_s_463 }
+				}
+				set_character_flag = lp_s_463
+				long_character_event = { id = PRAYER.463 days = 5 random = 60 }
+			}
+			else_if = {
+				limit = {
+					character = 268910
+					NOT = { has_character_flag = lp_ash_3 }
+					c_268477 = { is_alive = yes }
+					OR = {
+						has_character_flag = lp_ash_2
+						c_268478 = { is_alive = no }
+					}
+					NOT = { has_character_flag = lp_s_462 }
+				}
+				set_character_flag = lp_s_462
+				long_character_event = { id = PRAYER.462 days = 5 random = 60 }
+			}
+			else_if = {
+				limit = {
+					father = { character = 268910 }
+					NOT = { has_character_flag = lp_s_464 }
+				}
+				set_character_flag = lp_s_464
+				long_character_event = { id = PRAYER.464 days = 5 random = 60 }
+			}
+			else = {
+				random_list = {
+					3 = {
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_411
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268477 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_411
+						long_character_event = { id = PRAYER.411 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_412
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268476 = { is_alive = yes }
+								c_268478 = { is_alive = yes }
+								c_268475 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_412
+						long_character_event = { id = PRAYER.412 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_413
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268484 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_413
+						long_character_event = { id = PRAYER.413 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_414
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268474 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_414
+						long_character_event = { id = PRAYER.414 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_415
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268481 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_415
+						long_character_event = { id = PRAYER.415 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_416
+						}
+						set_character_flag = lp_s_416
+						long_character_event = { id = PRAYER.416 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_417
+						}
+						set_character_flag = lp_s_417
+						long_character_event = { id = PRAYER.417 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_418
+						}
+						set_character_flag = lp_s_418
+						long_character_event = { id = PRAYER.418 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_419
+						}
+						set_character_flag = lp_s_419
+						long_character_event = { id = PRAYER.419 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_420
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268499 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_420
+						long_character_event = { id = PRAYER.420 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_421
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268480 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_421
+						long_character_event = { id = PRAYER.421 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_422
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268483 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_422
+						long_character_event = { id = PRAYER.422 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_423
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268473 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_423
+						long_character_event = { id = PRAYER.423 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_424
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268477 = { is_alive = yes }
+								c_268476 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_424
+						long_character_event = { id = PRAYER.424 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_425
+						}
+						set_character_flag = lp_s_425
+						long_character_event = { id = PRAYER.425 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_426
+						}
+						set_character_flag = lp_s_426
+						long_character_event = { id = PRAYER.426 days = 5 random = 60 }
+					}
+					14 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_427
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+								check_variable = { which = lp_oly value >= 4 }
+								c_268477 = { is_alive = yes }
+								c_268476 = { is_alive = yes }
+								c_268479 = { is_alive = yes }
+								c_268474 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_427
+						long_character_event = { id = PRAYER.427 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_428
+						}
+						set_character_flag = lp_s_428
+						long_character_event = { id = PRAYER.428 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_429
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								any_child = { NOT = { age = 12 } }
+							}
+						}
+						set_character_flag = lp_s_429
+						long_character_event = { id = PRAYER.429 days = 5 random = 60 }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			if = {
+				limit = { NOT = { has_character_flag = lp_way } }
+				long_character_event = { id = PRAYER.470 days = 2 }
+			}
+			else_if = {
+				limit = { check_variable = { which = lp_doom value >= 4 } }
+				long_character_event = { id = PRAYER.491 days = 5 random = 60 }
+			}
+			else = {
+				random_list = {
+					3 = {
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_471
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268485 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_471
+						long_character_event = { id = PRAYER.471 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_472
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268486 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_472
+						long_character_event = { id = PRAYER.472 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_473
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268490 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_473
+						long_character_event = { id = PRAYER.473 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_474
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268487 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_474
+						long_character_event = { id = PRAYER.474 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_475
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268485 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_475
+						long_character_event = { id = PRAYER.475 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_476
+						}
+						set_character_flag = lp_s_476
+						long_character_event = { id = PRAYER.476 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_477
+						}
+						set_character_flag = lp_s_477
+						long_character_event = { id = PRAYER.477 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_478
+						}
+						set_character_flag = lp_s_478
+						long_character_event = { id = PRAYER.478 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_479
+						}
+						set_character_flag = lp_s_479
+						long_character_event = { id = PRAYER.479 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_480
+						}
+						set_character_flag = lp_s_480
+						long_character_event = { id = PRAYER.480 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_481
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268496 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_481
+						long_character_event = { id = PRAYER.481 days = 5 random = 60 }
+					}
+					8 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_482
+						}
+						set_character_flag = lp_s_482
+						long_character_event = { id = PRAYER.482 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_483
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268498 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_483
+						long_character_event = { id = PRAYER.483 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_484
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268489 = { is_alive = yes }
+								c_268492 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_484
+						long_character_event = { id = PRAYER.484 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_485
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268491 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_485
+						long_character_event = { id = PRAYER.485 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_486
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								check_variable = { which = lp_doom value >= 1 }
+							}
+						}
+						set_character_flag = lp_s_486
+						long_character_event = { id = PRAYER.486 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_487
+						}
+						modifier = {
+							factor = 0
+							NAND = {
+								c_268494 = { is_alive = yes }
+							}
+						}
+						set_character_flag = lp_s_487
+						long_character_event = { id = PRAYER.487 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_488
+						}
+						set_character_flag = lp_s_488
+						long_character_event = { id = PRAYER.488 days = 5 random = 60 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_character_flag = lp_s_489
+						}
+						set_character_flag = lp_s_489
+						long_character_event = { id = PRAYER.489 days = 5 random = 60 }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
 					religion = druidic
 					religion = druidic_reformed
 				}
@@ -13940,6 +20200,10 @@ character_event = {
 		OR = {
 			religion = slavic_pagan
 			religion = slavic_pagan_reformed
+			religion = hellenic_pagan
+			religion = hellenic_pagan_reformed
+			religion = norse_pagan
+			religion = norse_pagan_reformed
 			religion = druidic
 			religion = druidic_reformed
 			religion = kemetic_pagan
@@ -13956,6 +20220,10 @@ character_event = {
 		set_variable = { which = lp_debt which = FROMFROM }
 		set_variable = { which = lp_sun which = FROMFROM }
 		set_variable = { which = lp_oar which = FROMFROM }
+		set_variable = { which = lp_oly which = FROMFROM }
+		set_variable = { which = lp_hub which = FROMFROM }
+		set_variable = { which = lp_saga which = FROMFROM }
+		set_variable = { which = lp_doom which = FROMFROM }
 		long_character_event = { id = PRAYER.407 days = 20 }
 	}
 }
