@@ -1,0 +1,26 @@
+# Mythological Enhancement: The Last Prayer
+decisions = {
+	lp_book = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			has_global_flag = lp_started
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = PRAYER.5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

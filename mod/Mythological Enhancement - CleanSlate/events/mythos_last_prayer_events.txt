@@ -1,0 +1,4251 @@
+namespace = PRAYER
+# Mythological Enhancement: The Last Prayer
+# 1 relogio do mundo | 2 abertura | 5 livro dos deuses | 11-15 paginas | 21-25 noticias | 101-120 atos divinos
+
+# Uma vez por ano, o primeiro governante a passar roda a conta para o mundo todo
+character_event = {
+	id = PRAYER.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			NOT = { has_global_flag = lp_tick }
+			had_global_flag = { flag = lp_tick days >= 360 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = lp_tick
+		set_global_flag = lp_tick
+		lp_count_faith_effect = yes
+		lp_set_states_effect = yes
+		lp_mark_faithful_effect = yes
+		lp_tend_gods_effect = yes
+		if = {
+			limit = { NOT = { has_global_flag = lp_started } }
+			set_global_flag = lp_started
+			set_global_flag = lp_last_act
+			any_player = {
+				long_character_event = { id = PRAYER.2 days = 30 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							check_variable = { which = global_lp_state_olympus value >= 1 }
+							NOT = { check_variable = { which = global_lp_state_olympus_old value >= 1 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							check_variable = { which = global_lp_state_olympus_old value >= 1 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_olympus value >= 2 }
+							NOT = { check_variable = { which = global_lp_state_olympus_old value >= 2 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+							check_variable = { which = global_lp_state_olympus_old value >= 2 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_olympus value >= 3 }
+							NOT = { check_variable = { which = global_lp_state_olympus_old value >= 3 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_olympus value >= 3 } }
+							check_variable = { which = global_lp_state_olympus_old value >= 3 }
+						}
+					}
+				}
+				any_player = {
+					long_character_event = { id = PRAYER.21 days = 5 }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							check_variable = { which = global_lp_state_asgard value >= 1 }
+							NOT = { check_variable = { which = global_lp_state_asgard_old value >= 1 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							check_variable = { which = global_lp_state_asgard_old value >= 1 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_asgard value >= 2 }
+							NOT = { check_variable = { which = global_lp_state_asgard_old value >= 2 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+							check_variable = { which = global_lp_state_asgard_old value >= 2 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_asgard value >= 3 }
+							NOT = { check_variable = { which = global_lp_state_asgard_old value >= 3 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_asgard value >= 3 } }
+							check_variable = { which = global_lp_state_asgard_old value >= 3 }
+						}
+					}
+				}
+				any_player = {
+					long_character_event = { id = PRAYER.22 days = 5 }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							check_variable = { which = global_lp_state_perun value >= 1 }
+							NOT = { check_variable = { which = global_lp_state_perun_old value >= 1 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_perun value >= 1 } }
+							check_variable = { which = global_lp_state_perun_old value >= 1 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_perun value >= 2 }
+							NOT = { check_variable = { which = global_lp_state_perun_old value >= 2 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_perun value >= 2 } }
+							check_variable = { which = global_lp_state_perun_old value >= 2 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_perun value >= 3 }
+							NOT = { check_variable = { which = global_lp_state_perun_old value >= 3 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_perun value >= 3 } }
+							check_variable = { which = global_lp_state_perun_old value >= 3 }
+						}
+					}
+				}
+				any_player = {
+					long_character_event = { id = PRAYER.23 days = 5 }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							check_variable = { which = global_lp_state_tuatha value >= 1 }
+							NOT = { check_variable = { which = global_lp_state_tuatha_old value >= 1 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+							check_variable = { which = global_lp_state_tuatha_old value >= 1 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_tuatha value >= 2 }
+							NOT = { check_variable = { which = global_lp_state_tuatha_old value >= 2 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+							check_variable = { which = global_lp_state_tuatha_old value >= 2 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_tuatha value >= 3 }
+							NOT = { check_variable = { which = global_lp_state_tuatha_old value >= 3 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_tuatha value >= 3 } }
+							check_variable = { which = global_lp_state_tuatha_old value >= 3 }
+						}
+					}
+				}
+				any_player = {
+					long_character_event = { id = PRAYER.24 days = 5 }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							check_variable = { which = global_lp_state_kemet value >= 1 }
+							NOT = { check_variable = { which = global_lp_state_kemet_old value >= 1 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+							check_variable = { which = global_lp_state_kemet_old value >= 1 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_kemet value >= 2 }
+							NOT = { check_variable = { which = global_lp_state_kemet_old value >= 2 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+							check_variable = { which = global_lp_state_kemet_old value >= 2 }
+						}
+						AND = {
+							check_variable = { which = global_lp_state_kemet value >= 3 }
+							NOT = { check_variable = { which = global_lp_state_kemet_old value >= 3 } }
+						}
+						AND = {
+							NOT = { check_variable = { which = global_lp_state_kemet value >= 3 } }
+							check_variable = { which = global_lp_state_kemet_old value >= 3 }
+						}
+					}
+				}
+				any_player = {
+					long_character_event = { id = PRAYER.25 days = 5 }
+				}
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_zeus days >= 7300 } }
+				clr_global_flag = lp_acted_zeus
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_ares days >= 7300 } }
+				clr_global_flag = lp_acted_ares
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_poseidon days >= 7300 } }
+				clr_global_flag = lp_acted_poseidon
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_aphrodite days >= 7300 } }
+				clr_global_flag = lp_acted_aphrodite
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_hades days >= 7300 } }
+				clr_global_flag = lp_acted_hades
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_athena days >= 7300 } }
+				clr_global_flag = lp_acted_athena
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_apollo days >= 7300 } }
+				clr_global_flag = lp_acted_apollo
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_artemis days >= 7300 } }
+				clr_global_flag = lp_acted_artemis
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_odin days >= 7300 } }
+				clr_global_flag = lp_acted_odin
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_thor days >= 7300 } }
+				clr_global_flag = lp_acted_thor
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_loki days >= 7300 } }
+				clr_global_flag = lp_acted_loki
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_freyja days >= 7300 } }
+				clr_global_flag = lp_acted_freyja
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_tyr days >= 7300 } }
+				clr_global_flag = lp_acted_tyr
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_hel days >= 7300 } }
+				clr_global_flag = lp_acted_hel
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_perun days >= 7300 } }
+				clr_global_flag = lp_acted_perun
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_veles days >= 7300 } }
+				clr_global_flag = lp_acted_veles
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_morrigan days >= 7300 } }
+				clr_global_flag = lp_acted_morrigan
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_dagda days >= 7300 } }
+				clr_global_flag = lp_acted_dagda
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_sekhmet days >= 7300 } }
+				clr_global_flag = lp_acted_sekhmet
+			}
+			if = {
+				limit = { had_global_flag = { flag = lp_acted_thoth days >= 7300 } }
+				clr_global_flag = lp_acted_thoth
+			}
+			# Um deus age no mundo a cada tres a seis anos
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_global_flag = lp_last_act }
+						had_global_flag = { flag = lp_last_act days >= 1080 }
+					}
+				}
+				random = {
+					chance = 45
+					random_list = {
+						20 = {
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_zeus
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_zeus
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.101 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.101 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_ares
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_ares
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.102 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.102 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_poseidon
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_poseidon
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.103 days = 5 random = 40 }
+								}
+								any_province = {
+									limit = {
+										port = yes
+										NOR = {
+											religion = hellenic_pagan
+											religion = hellenic_pagan_reformed
+										}
+									}
+									random = {
+										chance = 20
+										add_province_modifier = { name = lp_poseidon_land years = 2 }
+									}
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.103 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_aphrodite
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_aphrodite
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.104 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.104 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_hades
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_hades
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.105 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.105 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_athena
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_athena
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.106 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.106 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_apollo
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_apollo
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.107 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.107 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_artemis
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_olympus value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_olympus value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_artemis
+							if = {
+								limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.108 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = hellenic_pagan
+													religion = hellenic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.108 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_odin
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_asgard value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_asgard value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_odin
+							if = {
+								limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.109 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = norse_pagan
+													religion = norse_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.109 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_thor
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_asgard value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_asgard value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_thor
+							if = {
+								limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.110 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = norse_pagan
+													religion = norse_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.110 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_loki
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_asgard value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_asgard value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_loki
+							if = {
+								limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.111 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = norse_pagan
+													religion = norse_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.111 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_freyja
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_asgard value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_asgard value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_freyja
+							if = {
+								limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.112 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = norse_pagan
+													religion = norse_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.112 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_tyr
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_asgard value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_asgard value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_tyr
+							if = {
+								limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.113 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = norse_pagan
+													religion = norse_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.113 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_hel
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_asgard value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_asgard value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_hel
+							if = {
+								limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.114 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = norse_pagan
+													religion = norse_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.114 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_perun value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_perun
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_perun value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_perun value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_perun
+							if = {
+								limit = { check_variable = { which = global_lp_state_perun value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.115 days = 5 random = 40 }
+								}
+								any_province = {
+									limit = {
+										terrain = forest
+										NOR = {
+											religion = slavic_pagan
+											religion = slavic_pagan_reformed
+										}
+									}
+									random = {
+										chance = 20
+										add_province_modifier = { name = lp_perun_land years = 2 }
+									}
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = slavic_pagan
+													religion = slavic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.115 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_perun value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_veles
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_perun value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_perun value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_veles
+							if = {
+								limit = { check_variable = { which = global_lp_state_perun value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.116 days = 5 random = 40 }
+								}
+								any_province = {
+									limit = {
+										terrain = plains
+										NOR = {
+											religion = slavic_pagan
+											religion = slavic_pagan_reformed
+										}
+									}
+									random = {
+										chance = 20
+										add_province_modifier = { name = lp_veles_land years = 2 }
+									}
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = slavic_pagan
+													religion = slavic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.116 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_morrigan
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_tuatha value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_tuatha value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_morrigan
+							if = {
+								limit = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.117 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = druidic
+													religion = druidic_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.117 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_dagda
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_tuatha value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_tuatha value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_dagda
+							if = {
+								limit = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.118 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = druidic
+													religion = druidic_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.118 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_sekhmet
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_kemet value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_kemet value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_sekhmet
+							if = {
+								limit = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.119 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = kemetic_pagan
+													religion = kemetic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.119 days = 5 random = 40 }
+								}
+							}
+						}
+						10 = {
+							modifier = {
+								factor = 0
+								NOT = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+							}
+							modifier = {
+								factor = 0
+								has_global_flag = lp_acted_thoth
+							}
+							modifier = {
+								factor = 2
+								check_variable = { which = global_lp_state_kemet value >= 2 }
+							}
+							modifier = {
+								factor = 1.5
+								check_variable = { which = global_lp_state_kemet value >= 3 }
+							}
+							clr_global_flag = lp_last_act
+							set_global_flag = lp_last_act
+							set_global_flag = lp_acted_thoth
+							if = {
+								limit = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											higher_real_tier_than = COUNT
+											ai = no
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.120 days = 5 random = 40 }
+								}
+							}
+							else = {
+								any_playable_ruler = {
+									limit = {
+										OR = {
+											ai = no
+											AND = {
+												higher_real_tier_than = COUNT
+												OR = {
+													religion = kemetic_pagan
+													religion = kemetic_pagan_reformed
+												}
+											}
+										}
+										prisoner = no
+									}
+									long_character_event = { id = PRAYER.120 days = 5 random = 40 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Abertura, so para jogadores
+long_character_event = {
+	id = PRAYER.2
+	title = EVTNAME_PRAYER_2
+	desc = EVTDESC_PRAYER_2
+	picture = GFX_evt_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_2
+		custom_tooltip = { text = lp_intro_tt }
+	}
+}
+
+# O livro dos deuses
+long_character_event = {
+	id = PRAYER.5
+	title = EVTNAME_PRAYER_5
+	desc = EVTDESC_PRAYER_5
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = lp_show_olympus which = global_lp_olympus }
+		set_variable = { which = lp_show_asgard which = global_lp_asgard }
+		set_variable = { which = lp_show_perun which = global_lp_perun }
+		set_variable = { which = lp_show_tuatha which = global_lp_tuatha }
+		set_variable = { which = lp_show_kemet which = global_lp_kemet }
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_5
+		hidden_effect = {
+			long_character_event = { id = PRAYER.11 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_5
+		hidden_effect = {
+			long_character_event = { id = PRAYER.12 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_5
+		hidden_effect = {
+			long_character_event = { id = PRAYER.13 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTD_PRAYER_5
+		hidden_effect = {
+			long_character_event = { id = PRAYER.14 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTE_PRAYER_5
+		hidden_effect = {
+			long_character_event = { id = PRAYER.15 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = EVTOPTF_PRAYER_5
+		hidden_effect = {
+			set_variable = { which = lp_show_olympus value = 0 }
+			set_variable = { which = lp_show_asgard value = 0 }
+			set_variable = { which = lp_show_perun value = 0 }
+			set_variable = { which = lp_show_tuatha value = 0 }
+			set_variable = { which = lp_show_kemet value = 0 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Livro: olympus
+long_character_event = {
+	id = PRAYER.11
+	title = EVTNAME_PRAYER_11
+	desc = {
+		text = lp_olympus_3
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_olympus_2
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_olympus_1
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_olympus_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+		}
+	}
+	picture = GFX_evt_hellenic_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_11
+		hidden_effect = {
+			long_character_event = { id = PRAYER.5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_11
+		hidden_effect = {
+			set_variable = { which = lp_show_olympus value = 0 }
+			set_variable = { which = lp_show_asgard value = 0 }
+			set_variable = { which = lp_show_perun value = 0 }
+			set_variable = { which = lp_show_tuatha value = 0 }
+			set_variable = { which = lp_show_kemet value = 0 }
+		}
+	}
+}
+
+# Noticia: olympus mudou de estado
+long_character_event = {
+	id = PRAYER.21
+	title = EVTNAME_PRAYER_21
+	desc = {
+		text = lp_olympus_3
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_olympus_2
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_olympus_1
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_olympus_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+		}
+	}
+	picture = GFX_evt_hellenic_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_21
+		custom_tooltip = { text = lp_news_olympus_tt }
+	}
+}
+
+# Livro: asgard
+long_character_event = {
+	id = PRAYER.12
+	title = EVTNAME_PRAYER_12
+	desc = {
+		text = lp_asgard_3
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_asgard_2
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_asgard_1
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_asgard_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+		}
+	}
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_12
+		hidden_effect = {
+			long_character_event = { id = PRAYER.5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_12
+		hidden_effect = {
+			set_variable = { which = lp_show_olympus value = 0 }
+			set_variable = { which = lp_show_asgard value = 0 }
+			set_variable = { which = lp_show_perun value = 0 }
+			set_variable = { which = lp_show_tuatha value = 0 }
+			set_variable = { which = lp_show_kemet value = 0 }
+		}
+	}
+}
+
+# Noticia: asgard mudou de estado
+long_character_event = {
+	id = PRAYER.22
+	title = EVTNAME_PRAYER_22
+	desc = {
+		text = lp_asgard_3
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_asgard_2
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_asgard_1
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_asgard_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+		}
+	}
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_22
+		custom_tooltip = { text = lp_news_asgard_tt }
+	}
+}
+
+# Livro: perun
+long_character_event = {
+	id = PRAYER.13
+	title = EVTNAME_PRAYER_13
+	desc = {
+		text = lp_perun_3
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_perun_2
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_perun value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_perun_1
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_perun value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_perun_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_perun value >= 1 } }
+		}
+	}
+	picture = GFX_evt_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_13
+		hidden_effect = {
+			long_character_event = { id = PRAYER.5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_13
+		hidden_effect = {
+			set_variable = { which = lp_show_olympus value = 0 }
+			set_variable = { which = lp_show_asgard value = 0 }
+			set_variable = { which = lp_show_perun value = 0 }
+			set_variable = { which = lp_show_tuatha value = 0 }
+			set_variable = { which = lp_show_kemet value = 0 }
+		}
+	}
+}
+
+# Noticia: perun mudou de estado
+long_character_event = {
+	id = PRAYER.23
+	title = EVTNAME_PRAYER_23
+	desc = {
+		text = lp_perun_3
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_perun_2
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_perun value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_perun_1
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_perun value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_perun_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_perun value >= 1 } }
+		}
+	}
+	picture = GFX_evt_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_23
+		custom_tooltip = { text = lp_news_perun_tt }
+	}
+}
+
+# Livro: tuatha
+long_character_event = {
+	id = PRAYER.14
+	title = EVTNAME_PRAYER_14
+	desc = {
+		text = lp_tuatha_3
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_tuatha_2
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_tuatha_1
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_tuatha_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+		}
+	}
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_14
+		hidden_effect = {
+			long_character_event = { id = PRAYER.5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_14
+		hidden_effect = {
+			set_variable = { which = lp_show_olympus value = 0 }
+			set_variable = { which = lp_show_asgard value = 0 }
+			set_variable = { which = lp_show_perun value = 0 }
+			set_variable = { which = lp_show_tuatha value = 0 }
+			set_variable = { which = lp_show_kemet value = 0 }
+		}
+	}
+}
+
+# Noticia: tuatha mudou de estado
+long_character_event = {
+	id = PRAYER.24
+	title = EVTNAME_PRAYER_24
+	desc = {
+		text = lp_tuatha_3
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_tuatha_2
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_tuatha_1
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_tuatha_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+		}
+	}
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_24
+		custom_tooltip = { text = lp_news_tuatha_tt }
+	}
+}
+
+# Livro: kemet
+long_character_event = {
+	id = PRAYER.15
+	title = EVTNAME_PRAYER_15
+	desc = {
+		text = lp_kemet_3
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_kemet_2
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_kemet_1
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_kemet_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+		}
+	}
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_15
+		hidden_effect = {
+			long_character_event = { id = PRAYER.5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_15
+		hidden_effect = {
+			set_variable = { which = lp_show_olympus value = 0 }
+			set_variable = { which = lp_show_asgard value = 0 }
+			set_variable = { which = lp_show_perun value = 0 }
+			set_variable = { which = lp_show_tuatha value = 0 }
+			set_variable = { which = lp_show_kemet value = 0 }
+		}
+	}
+}
+
+# Noticia: kemet mudou de estado
+long_character_event = {
+	id = PRAYER.25
+	title = EVTNAME_PRAYER_25
+	desc = {
+		text = lp_kemet_3
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 3 }
+		}
+	}
+	desc = {
+		text = lp_kemet_2
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 2 }
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 3 } }
+		}
+	}
+	desc = {
+		text = lp_kemet_1
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 1 }
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+		}
+	}
+	desc = {
+		text = lp_kemet_0
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+		}
+	}
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_PRAYER_25
+		custom_tooltip = { text = lp_news_kemet_tt }
+	}
+}
+
+# zeus (olympus)
+long_character_event = {
+	id = PRAYER.101
+	title = EVTNAME_PRAYER_101
+	desc = {
+		text = lp_zeus_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_zeus_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_rainstorm
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_101
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_zeus_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_101
+		add_character_modifier = { name = lp_zeus_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_101
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_zeus_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# ares (olympus)
+long_character_event = {
+	id = PRAYER.102
+	title = EVTNAME_PRAYER_102
+	desc = {
+		text = lp_ares_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_ares_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_battle
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_102
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_ares_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_102
+		add_character_modifier = { name = lp_ares_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_102
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_ares_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# poseidon (olympus)
+long_character_event = {
+	id = PRAYER.103
+	title = EVTNAME_PRAYER_103
+	desc = {
+		text = lp_poseidon_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_poseidon_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_ship_voyage_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_103
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_poseidon_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_103
+		add_character_modifier = { name = lp_poseidon_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_103
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_poseidon_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# aphrodite (olympus)
+long_character_event = {
+	id = PRAYER.104
+	title = EVTNAME_PRAYER_104
+	desc = {
+		text = lp_aphrodite_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_aphrodite_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_lovers
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_104
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_aphrodite_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_104
+		add_character_modifier = { name = lp_aphrodite_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_104
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_aphrodite_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# hades (olympus)
+long_character_event = {
+	id = PRAYER.105
+	title = EVTNAME_PRAYER_105
+	desc = {
+		text = lp_hades_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_hades_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_105
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_hades_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_105
+		add_character_modifier = { name = lp_hades_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_105
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_hades_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# athena (olympus)
+long_character_event = {
+	id = PRAYER.106
+	title = EVTNAME_PRAYER_106
+	desc = {
+		text = lp_athena_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_athena_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_hellenic_temple
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_106
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_athena_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_106
+		add_character_modifier = { name = lp_athena_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_106
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_athena_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# apollo (olympus)
+long_character_event = {
+	id = PRAYER.107
+	title = EVTNAME_PRAYER_107
+	desc = {
+		text = lp_apollo_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_apollo_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_plague_spreading
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_107
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_apollo_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_107
+		add_character_modifier = { name = lp_apollo_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_107
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_apollo_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# artemis (olympus)
+long_character_event = {
+	id = PRAYER.108
+	title = EVTNAME_PRAYER_108
+	desc = {
+		text = lp_artemis_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_olympus value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_artemis_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		}
+	}
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_108
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_artemis_gift years = 2 }
+		custom_tooltip = { text = lp_up_olympus_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_olympus value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_108
+		add_character_modifier = { name = lp_artemis_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_108
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_olympus_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_olympus value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_artemis_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# odin (asgard)
+long_character_event = {
+	id = PRAYER.109
+	title = EVTNAME_PRAYER_109
+	desc = {
+		text = lp_odin_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_odin_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_109
+		if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_odin_gift years = 2 }
+		custom_tooltip = { text = lp_up_asgard_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_109
+		add_character_modifier = { name = lp_odin_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_109
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_asgard_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_asgard value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_odin_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# thor (asgard)
+long_character_event = {
+	id = PRAYER.110
+	title = EVTNAME_PRAYER_110
+	desc = {
+		text = lp_thor_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_thor_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_110
+		if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_thor_gift years = 2 }
+		custom_tooltip = { text = lp_up_asgard_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_110
+		add_character_modifier = { name = lp_thor_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_110
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_asgard_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_asgard value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_thor_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# loki (asgard)
+long_character_event = {
+	id = PRAYER.111
+	title = EVTNAME_PRAYER_111
+	desc = {
+		text = lp_loki_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_loki_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_111
+		if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_loki_gift years = 2 }
+		custom_tooltip = { text = lp_up_asgard_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_111
+		add_character_modifier = { name = lp_loki_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_111
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_asgard_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_asgard value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_loki_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# freyja (asgard)
+long_character_event = {
+	id = PRAYER.112
+	title = EVTNAME_PRAYER_112
+	desc = {
+		text = lp_freyja_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_freyja_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	picture = GFX_evt_longships_at_sea_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_112
+		if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_freyja_gift years = 2 }
+		custom_tooltip = { text = lp_up_asgard_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_112
+		add_character_modifier = { name = lp_freyja_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_112
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_asgard_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_asgard value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_freyja_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# tyr (asgard)
+long_character_event = {
+	id = PRAYER.113
+	title = EVTNAME_PRAYER_113
+	desc = {
+		text = lp_tyr_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_tyr_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	picture = GFX_evt_declare_war
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_113
+		if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_tyr_gift years = 2 }
+		custom_tooltip = { text = lp_up_asgard_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_113
+		add_character_modifier = { name = lp_tyr_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_113
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_asgard_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_asgard value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_tyr_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# hel (asgard)
+long_character_event = {
+	id = PRAYER.114
+	title = EVTNAME_PRAYER_114
+	desc = {
+		text = lp_hel_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_asgard value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_hel_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		}
+	}
+	picture = GFX_evt_death_default
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_114
+		if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_hel_gift years = 2 }
+		custom_tooltip = { text = lp_up_asgard_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_asgard value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_114
+		add_character_modifier = { name = lp_hel_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_114
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_asgard_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_asgard value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_hel_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# perun (perun)
+long_character_event = {
+	id = PRAYER.115
+	title = EVTNAME_PRAYER_115
+	desc = {
+		text = lp_perun_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_perun_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_perun value >= 2 } }
+		}
+	}
+	picture = GFX_evt_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_115
+		if = {
+			limit = {
+				OR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_perun_gift years = 2 }
+		custom_tooltip = { text = lp_up_perun_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_perun value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_115
+		add_character_modifier = { name = lp_perun_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_115
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_perun_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_perun value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_perun_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# veles (perun)
+long_character_event = {
+	id = PRAYER.116
+	title = EVTNAME_PRAYER_116
+	desc = {
+		text = lp_veles_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_perun value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_veles_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_perun value >= 2 } }
+		}
+	}
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_116
+		if = {
+			limit = {
+				OR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_veles_gift years = 2 }
+		custom_tooltip = { text = lp_up_perun_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_perun value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_116
+		add_character_modifier = { name = lp_veles_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_116
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_perun_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_perun value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_veles_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# morrigan (tuatha)
+long_character_event = {
+	id = PRAYER.117
+	title = EVTNAME_PRAYER_117
+	desc = {
+		text = lp_morrigan_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_morrigan_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+		}
+	}
+	picture = GFX_evt_pagan_blood_sacrifice
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_117
+		if = {
+			limit = {
+				OR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_morrigan_gift years = 2 }
+		custom_tooltip = { text = lp_up_tuatha_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_tuatha value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_117
+		add_character_modifier = { name = lp_morrigan_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_117
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_tuatha_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_tuatha value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_morrigan_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+		}
+	}
+}
+
+# dagda (tuatha)
+long_character_event = {
+	id = PRAYER.118
+	title = EVTNAME_PRAYER_118
+	desc = {
+		text = lp_dagda_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_tuatha value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_dagda_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+		}
+	}
+	picture = GFX_evt_autumn_harvest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_118
+		if = {
+			limit = {
+				OR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_dagda_gift years = 2 }
+		custom_tooltip = { text = lp_up_tuatha_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_tuatha value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_118
+		add_character_modifier = { name = lp_dagda_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_118
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_tuatha_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_tuatha value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_dagda_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+		}
+	}
+}
+
+# sekhmet (kemet)
+long_character_event = {
+	id = PRAYER.119
+	title = EVTNAME_PRAYER_119
+	desc = {
+		text = lp_sekhmet_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_sekhmet_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+		}
+	}
+	picture = GFX_evt_hades_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_119
+		if = {
+			limit = {
+				OR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_sekhmet_gift years = 2 }
+		custom_tooltip = { text = lp_up_kemet_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_kemet value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_119
+		add_character_modifier = { name = lp_sekhmet_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_119
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_kemet_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_kemet value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_sekhmet_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+		}
+	}
+}
+
+# thoth (kemet)
+long_character_event = {
+	id = PRAYER.120
+	title = EVTNAME_PRAYER_120
+	desc = {
+		text = lp_thoth_avatar
+		trigger = {
+			check_variable = { which = global_lp_state_kemet value >= 2 }
+		}
+	}
+	desc = {
+		text = lp_thoth_voice
+		trigger = {
+			NOT = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+		}
+	}
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_PRAYER_120
+		if = {
+			limit = {
+				OR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+			piety = -50
+		}
+		else = {
+			piety = -100
+			add_character_modifier = { name = lp_whispers years = 5 }
+		}
+		add_character_modifier = { name = lp_thoth_gift years = 2 }
+		custom_tooltip = { text = lp_up_kemet_tt }
+		hidden_effect = {
+			if = {
+				limit = { ai = no }
+				change_variable = { which = global_lp_deeds_kemet value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 0.05
+				NOR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { piety = 50 }
+			}
+			modifier = {
+				factor = 0.3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_PRAYER_120
+		add_character_modifier = { name = lp_thoth_world years = 2 }
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = {
+		name = EVTOPTC_PRAYER_120
+		random_list = {
+			35 = {
+				prestige = 200
+				add_character_modifier = { name = lp_defied years = 2 }
+				custom_tooltip = { text = lp_down_kemet_tt }
+				hidden_effect = {
+					if = {
+						limit = { ai = no }
+						change_variable = { which = global_lp_deeds_kemet value = -2 }
+					}
+				}
+			}
+			65 = {
+				add_character_modifier = { name = lp_thoth_curse years = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+		}
+	}
+}

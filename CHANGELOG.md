@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### The Last Prayer, etapa 1: a base dos panteões
+
+- **Fé:** Olimpo, Asgard, os deuses eslavos, os Tuatha e a Enéade têm Fé de 0 a 100, refeita uma vez por ano. Condados, lugares sagrados e escolhas dos jogadores contam. Os estados são Esquecido, Minguante, Desperto e Glorioso.
+- **Os deuses vivem no próprio plano:** não dá para casar, seduzir, tramar contra ou chamar para a corte. O que chega ao mundo é sonho, voz ou avatar, conforme a Fé.
+- **20 atos divinos que mexem com o mundo:** a cada poucos anos um deus age no seu campo. Zeus julga reis, Ares traz guerra, Poseidon afoga portos, Hel visita os hospitais. Todo duque ou acima e todo jogador escolhe entre honrar, aguentar ou desafiar, e o jogo mostra o resultado de cada opção. Com Fé minguante, o ato só alcança o próprio povo.
+- **Domínios:** 13 traços novos, um por deus, cada um absoluto no seu campo, com ícone próprio. Ares e Þórr ficam acima de qualquer outro deus em combate.
+- **Reis dos panteões:** Zeus e Óðinn têm o traço King of the Gods. Nenhum mortal vence os dois em duelo direto.
+- **O Livro dos Deuses:** decisão que mostra a Fé de cada panteão e o que cada estado muda.
+- **Sem eugenia divina:** ninguém nasce deus. Filho de um pai deus é semideus, um vivo por dinastia. Filho de semideus tem só Blood of the Gods, e o filho desse nasce humano. Dois pais com sangue divino não somam.
+- **Balanceamento:** God, Blood of the Gods, Preternatural e Messianic dão menos atributos e combate. O Davakonus que devora a Tiamat mantém a força que tinha.
+- Ainda sem teste em jogo. Precisa de campanha nova.
+
 ## Zoroastrismo, Ramesses, Necrontyr, Tiber Septim e IA (24/12/2026, noite)
 
 - **Ritmo da tecnologia:** um arquivo antigo de ajustes anulava o ritmo que tínhamos combinado. O nível 0 "ideal" volta para 500 e o nível 8 para 1250 (estava em 850 e 1600), e cada nível adiantado encarece 60% em vez de 200%. A difusão entre vizinhos fica em 0,05 (estava em 0,10), como planejado.

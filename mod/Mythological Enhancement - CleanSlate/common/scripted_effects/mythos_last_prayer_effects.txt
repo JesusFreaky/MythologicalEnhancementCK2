@@ -1,0 +1,1420 @@
+# Mythological Enhancement: The Last Prayer. Fe de cada panteao, de 0 a 100, refeita uma vez por ano
+# Estados: 0 esquecido, 1 minguante (15), 2 desperto (40), 3 glorioso (75)
+lp_count_faith_effect = {
+	set_variable = { which = global_lp_olympus value = 0 }
+	set_variable = { which = global_lp_asgard value = 0 }
+	set_variable = { which = global_lp_perun value = 0 }
+	set_variable = { which = global_lp_tuatha value = 0 }
+	set_variable = { which = global_lp_kemet value = 0 }
+	any_province = {
+		limit = {
+			OR = {
+				religion = hellenic_pagan
+				religion = hellenic_pagan_reformed
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+				religion = slavic_pagan
+				religion = slavic_pagan_reformed
+				religion = druidic
+				religion = druidic_reformed
+				religion = kemetic_pagan
+				religion = kemetic_pagan_reformed
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			change_variable = { which = global_lp_olympus value = 3 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			change_variable = { which = global_lp_asgard value = 0.7 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+			change_variable = { which = global_lp_perun value = 0.3 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+			change_variable = { which = global_lp_tuatha value = 2 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+			change_variable = { which = global_lp_kemet value = 3 }
+		}
+	}
+	# Lugares sagrados: Olympus
+	c_alexandria = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_olympus value = 3 }
+			}
+		}
+	}
+	c_atheniai = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_olympus value = 3 }
+			}
+		}
+	}
+	c_roma = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_olympus value = 3 }
+			}
+		}
+	}
+	c_siracusa = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_olympus value = 3 }
+			}
+		}
+	}
+	c_thessalonike = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_olympus value = 3 }
+			}
+		}
+	}
+	change_variable = { which = global_lp_olympus which = global_lp_deeds_olympus }
+	if = {
+		limit = { check_variable = { which = global_lp_olympus value >= 100 } }
+		set_variable = { which = global_lp_olympus value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = global_lp_olympus value >= 0 } } }
+		set_variable = { which = global_lp_olympus value = 0 }
+	}
+	# Lugares sagrados: Asgard
+	c_nidaros = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_asgard value = 3 }
+			}
+		}
+	}
+	c_paderborn = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_asgard value = 3 }
+			}
+		}
+	}
+	c_sjaelland = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_asgard value = 3 }
+			}
+		}
+	}
+	c_uppland = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_asgard value = 3 }
+			}
+		}
+	}
+	c_zeeland = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_asgard value = 3 }
+			}
+		}
+	}
+	change_variable = { which = global_lp_asgard which = global_lp_deeds_asgard }
+	if = {
+		limit = { check_variable = { which = global_lp_asgard value >= 100 } }
+		set_variable = { which = global_lp_asgard value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = global_lp_asgard value >= 0 } } }
+		set_variable = { which = global_lp_asgard value = 0 }
+	}
+	# Lugares sagrados: the Oak and the River
+	c_barlad = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = slavic_pagan
+						religion = slavic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_perun value = 3 }
+			}
+		}
+	}
+	c_kiev = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = slavic_pagan
+						religion = slavic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_perun value = 3 }
+			}
+		}
+	}
+	c_novgorod = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = slavic_pagan
+						religion = slavic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_perun value = 3 }
+			}
+		}
+	}
+	c_plock = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = slavic_pagan
+						religion = slavic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_perun value = 3 }
+			}
+		}
+	}
+	c_rugen = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = slavic_pagan
+						religion = slavic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_perun value = 3 }
+			}
+		}
+	}
+	change_variable = { which = global_lp_perun which = global_lp_deeds_perun }
+	if = {
+		limit = { check_variable = { which = global_lp_perun value >= 100 } }
+		set_variable = { which = global_lp_perun value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = global_lp_perun value >= 0 } } }
+		set_variable = { which = global_lp_perun value = 0 }
+	}
+	# Lugares sagrados: the Hollow Hills
+	c_galloway = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = druidic
+						religion = druidic_reformed
+					}
+				}
+				change_variable = { which = global_lp_tuatha value = 3 }
+			}
+		}
+	}
+	c_gwynedd = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = druidic
+						religion = druidic_reformed
+					}
+				}
+				change_variable = { which = global_lp_tuatha value = 3 }
+			}
+		}
+	}
+	c_kildare = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = druidic
+						religion = druidic_reformed
+					}
+				}
+				change_variable = { which = global_lp_tuatha value = 3 }
+			}
+		}
+	}
+	c_meath = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = druidic
+						religion = druidic_reformed
+					}
+				}
+				change_variable = { which = global_lp_tuatha value = 3 }
+			}
+		}
+	}
+	c_oriel = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = druidic
+						religion = druidic_reformed
+					}
+				}
+				change_variable = { which = global_lp_tuatha value = 3 }
+			}
+		}
+	}
+	change_variable = { which = global_lp_tuatha which = global_lp_deeds_tuatha }
+	if = {
+		limit = { check_variable = { which = global_lp_tuatha value >= 100 } }
+		set_variable = { which = global_lp_tuatha value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = global_lp_tuatha value >= 0 } } }
+		set_variable = { which = global_lp_tuatha value = 0 }
+	}
+	# Lugares sagrados: the Ennead
+	c_alexandria = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_kemet value = 3 }
+			}
+		}
+	}
+	c_aswan = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_kemet value = 3 }
+			}
+		}
+	}
+	c_giza = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_kemet value = 3 }
+			}
+		}
+	}
+	c_marrakech = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_kemet value = 3 }
+			}
+		}
+	}
+	c_medjerda = {
+		location = {
+			if = {
+				limit = {
+					OR = {
+						religion = kemetic_pagan
+						religion = kemetic_pagan_reformed
+					}
+				}
+				change_variable = { which = global_lp_kemet value = 3 }
+			}
+		}
+	}
+	change_variable = { which = global_lp_kemet which = global_lp_deeds_kemet }
+	if = {
+		limit = { check_variable = { which = global_lp_kemet value >= 100 } }
+		set_variable = { which = global_lp_kemet value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = global_lp_kemet value >= 0 } } }
+		set_variable = { which = global_lp_kemet value = 0 }
+	}
+}
+
+lp_set_states_effect = {
+	set_variable = { which = global_lp_state_olympus_old which = global_lp_state_olympus }
+	set_variable = { which = global_lp_state_olympus value = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_olympus value >= 75 }
+				AND = {
+					check_variable = { which = global_lp_olympus value >= 70 }
+					check_variable = { which = global_lp_state_olympus_old value >= 3 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_olympus value = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_olympus value >= 40 }
+				AND = {
+					check_variable = { which = global_lp_olympus value >= 35 }
+					check_variable = { which = global_lp_state_olympus_old value >= 2 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_olympus value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_olympus value >= 15 }
+				AND = {
+					check_variable = { which = global_lp_olympus value >= 10 }
+					check_variable = { which = global_lp_state_olympus_old value >= 1 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_olympus value = 1 }
+	}
+	multiply_variable = { which = global_lp_deeds_olympus value = 0.9 }
+	set_variable = { which = global_lp_state_asgard_old which = global_lp_state_asgard }
+	set_variable = { which = global_lp_state_asgard value = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_asgard value >= 75 }
+				AND = {
+					check_variable = { which = global_lp_asgard value >= 70 }
+					check_variable = { which = global_lp_state_asgard_old value >= 3 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_asgard value = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_asgard value >= 40 }
+				AND = {
+					check_variable = { which = global_lp_asgard value >= 35 }
+					check_variable = { which = global_lp_state_asgard_old value >= 2 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_asgard value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_asgard value >= 15 }
+				AND = {
+					check_variable = { which = global_lp_asgard value >= 10 }
+					check_variable = { which = global_lp_state_asgard_old value >= 1 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_asgard value = 1 }
+	}
+	multiply_variable = { which = global_lp_deeds_asgard value = 0.9 }
+	set_variable = { which = global_lp_state_perun_old which = global_lp_state_perun }
+	set_variable = { which = global_lp_state_perun value = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_perun value >= 75 }
+				AND = {
+					check_variable = { which = global_lp_perun value >= 70 }
+					check_variable = { which = global_lp_state_perun_old value >= 3 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_perun value = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_perun value >= 40 }
+				AND = {
+					check_variable = { which = global_lp_perun value >= 35 }
+					check_variable = { which = global_lp_state_perun_old value >= 2 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_perun value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_perun value >= 15 }
+				AND = {
+					check_variable = { which = global_lp_perun value >= 10 }
+					check_variable = { which = global_lp_state_perun_old value >= 1 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_perun value = 1 }
+	}
+	multiply_variable = { which = global_lp_deeds_perun value = 0.9 }
+	set_variable = { which = global_lp_state_tuatha_old which = global_lp_state_tuatha }
+	set_variable = { which = global_lp_state_tuatha value = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_tuatha value >= 75 }
+				AND = {
+					check_variable = { which = global_lp_tuatha value >= 70 }
+					check_variable = { which = global_lp_state_tuatha_old value >= 3 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_tuatha value = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_tuatha value >= 40 }
+				AND = {
+					check_variable = { which = global_lp_tuatha value >= 35 }
+					check_variable = { which = global_lp_state_tuatha_old value >= 2 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_tuatha value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_tuatha value >= 15 }
+				AND = {
+					check_variable = { which = global_lp_tuatha value >= 10 }
+					check_variable = { which = global_lp_state_tuatha_old value >= 1 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_tuatha value = 1 }
+	}
+	multiply_variable = { which = global_lp_deeds_tuatha value = 0.9 }
+	set_variable = { which = global_lp_state_kemet_old which = global_lp_state_kemet }
+	set_variable = { which = global_lp_state_kemet value = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_kemet value >= 75 }
+				AND = {
+					check_variable = { which = global_lp_kemet value >= 70 }
+					check_variable = { which = global_lp_state_kemet_old value >= 3 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_kemet value = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_kemet value >= 40 }
+				AND = {
+					check_variable = { which = global_lp_kemet value >= 35 }
+					check_variable = { which = global_lp_state_kemet_old value >= 2 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_kemet value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { which = global_lp_kemet value >= 15 }
+				AND = {
+					check_variable = { which = global_lp_kemet value >= 10 }
+					check_variable = { which = global_lp_state_kemet_old value >= 1 }
+				}
+			}
+		}
+		set_variable = { which = global_lp_state_kemet value = 1 }
+	}
+	multiply_variable = { which = global_lp_deeds_kemet value = 0.9 }
+}
+
+lp_mark_faithful_effect = {
+	# Governantes
+	any_playable_ruler = {
+		limit = {
+			OR = {
+				religion = hellenic_pagan
+				religion = hellenic_pagan_reformed
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+				religion = slavic_pagan
+				religion = slavic_pagan_reformed
+				religion = druidic
+				religion = druidic_reformed
+				religion = kemetic_pagan
+				religion = kemetic_pagan_reformed
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+			if = {
+				limit = { check_variable = { which = global_lp_state_olympus value >= 3 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_3 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					add_character_modifier = { name = lp_faithful_3 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_2 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_2 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_1 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_1 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { always = yes }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_0 } }
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_0 duration = -1 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			if = {
+				limit = { check_variable = { which = global_lp_state_asgard value >= 3 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_3 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					add_character_modifier = { name = lp_faithful_3 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_2 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_2 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_1 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_1 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { always = yes }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_0 } }
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_0 duration = -1 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = slavic_pagan
+					religion = slavic_pagan_reformed
+				}
+			}
+			if = {
+				limit = { check_variable = { which = global_lp_state_perun value >= 3 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_3 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					add_character_modifier = { name = lp_faithful_3 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_perun value >= 2 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_2 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_2 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_perun value >= 1 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_1 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_1 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { always = yes }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_0 } }
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_0 duration = -1 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = druidic
+					religion = druidic_reformed
+				}
+			}
+			if = {
+				limit = { check_variable = { which = global_lp_state_tuatha value >= 3 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_3 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					add_character_modifier = { name = lp_faithful_3 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_tuatha value >= 2 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_2 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_2 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_tuatha value >= 1 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_1 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_1 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { always = yes }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_0 } }
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_0 duration = -1 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					religion = kemetic_pagan
+					religion = kemetic_pagan_reformed
+				}
+			}
+			if = {
+				limit = { check_variable = { which = global_lp_state_kemet value >= 3 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_3 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					add_character_modifier = { name = lp_faithful_3 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_kemet value >= 2 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_2 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_2 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = global_lp_state_kemet value >= 1 } }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_1 } }
+					remove_character_modifier = lp_faithful_0
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_1 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { always = yes }
+				if = {
+					limit = { NOT = { has_character_modifier = lp_faithful_0 } }
+					remove_character_modifier = lp_faithful_1
+					remove_character_modifier = lp_faithful_2
+					remove_character_modifier = lp_faithful_3
+					add_character_modifier = { name = lp_faithful_0 duration = -1 }
+				}
+			}
+		}
+	}
+	# Quem trocou de fe perde a marca
+	any_playable_ruler = {
+		limit = {
+			OR = {
+				has_character_modifier = lp_faithful_0
+				has_character_modifier = lp_faithful_1
+				has_character_modifier = lp_faithful_2
+				has_character_modifier = lp_faithful_3
+			}
+			NOR = {
+				religion = hellenic_pagan
+				religion = hellenic_pagan_reformed
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+				religion = slavic_pagan
+				religion = slavic_pagan_reformed
+				religion = druidic
+				religion = druidic_reformed
+				religion = kemetic_pagan
+				religion = kemetic_pagan_reformed
+			}
+		}
+		remove_character_modifier = lp_faithful_0
+		remove_character_modifier = lp_faithful_1
+		remove_character_modifier = lp_faithful_2
+		remove_character_modifier = lp_faithful_3
+	}
+}
+
+lp_god_olympus_effect = {
+	set_character_flag = plot_immune
+	set_character_flag = lp_true_god
+	if = {
+		limit = { check_variable = { which = global_lp_state_olympus value >= 3 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_3 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			add_character_modifier = { name = lp_divine_3 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_olympus value >= 2 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_2 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_2 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_olympus value >= 1 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_1 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_1 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { always = yes }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_0 } }
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_0 duration = -1 }
+		}
+	}
+}
+
+lp_god_asgard_effect = {
+	set_character_flag = plot_immune
+	set_character_flag = lp_true_god
+	if = {
+		limit = { check_variable = { which = global_lp_state_asgard value >= 3 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_3 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			add_character_modifier = { name = lp_divine_3 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_asgard value >= 2 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_2 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_2 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_1 } }
+			remove_character_modifier = lp_divine_0
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_1 duration = -1 }
+		}
+	}
+	else_if = {
+		limit = { always = yes }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_divine_0 } }
+			remove_character_modifier = lp_divine_1
+			remove_character_modifier = lp_divine_2
+			remove_character_modifier = lp_divine_3
+			add_character_modifier = { name = lp_divine_0 duration = -1 }
+		}
+	}
+}
+
+# Os deuses ficam no proprio plano: ninguem os leva para uma corte mortal
+lp_tend_gods_effect = {
+	c_268472 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268473 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268474 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268475 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268476 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268477 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+		}
+	}
+	c_268478 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268479 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268480 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268481 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268482 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268483 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268484 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268499 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_olympus_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268477 } }
+					c_268477 = { is_alive = yes }
+				}
+				c_268477 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268485 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+		}
+	}
+	c_268486 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268487 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268489 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268490 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268491 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268492 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268493 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268494 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268495 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268496 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+	c_268498 = {
+		if = {
+			limit = { is_alive = yes }
+			lp_god_asgard_effect = yes
+			if = {
+				limit = {
+					is_ruler = no
+					NOT = { host = { character = 268485 } }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					PREV = { move_character = PREV }
+				}
+			}
+		}
+	}
+}
