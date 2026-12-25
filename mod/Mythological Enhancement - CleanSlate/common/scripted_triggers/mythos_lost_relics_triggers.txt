@@ -1,0 +1,147 @@
+# Mythological Enhancement: reliquias perdidas. Gerado por lost-relics-geradores/gen.py
+lr_dragon_trigger = {
+	OR = {
+		culture_group = dragon_culture_group
+		trait = dragon
+		trait = dragonborn
+		capital_scope = { region = world_europe_west_iberia }
+	}
+}
+
+lr_dragon_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_ember_found }
+		NOT = { has_global_flag = lr_scale_found }
+		NOT = { has_global_flag = lr_claw_found }
+		NOT = { has_global_flag = lr_horn_found }
+		NOT = { has_global_flag = lr_eye_found }
+		NOT = { has_global_flag = lr_lance_found }
+		NOT = { has_global_flag = lr_names_found }
+		NOT = { has_global_flag = lr_crownstone_found }
+	}
+}
+
+lr_dragon_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_ember
+		has_artifact = lr_scale
+		has_artifact = lr_claw
+		has_artifact = lr_horn
+		has_artifact = lr_eye
+		has_artifact = lr_lance
+		has_artifact = lr_names
+		has_artifact = lr_crownstone
+	}
+}
+
+lr_kemet_trigger = {
+	OR = {
+		trait = mummy
+		is_kemetic_faith_trigger = yes
+	}
+}
+
+lr_kemet_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_thoth_found }
+		NOT = { has_global_flag = lr_ankh_found }
+		NOT = { has_global_flag = lr_jackal_found }
+		NOT = { has_global_flag = lr_scarab_found }
+		NOT = { has_global_flag = lr_was_found }
+		NOT = { has_global_flag = lr_neith_found }
+		NOT = { has_global_flag = lr_leopard_found }
+		NOT = { has_global_flag = lr_atef_found }
+	}
+}
+
+lr_kemet_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_thoth
+		has_artifact = lr_ankh
+		has_artifact = lr_jackal
+		has_artifact = lr_scarab
+		has_artifact = lr_was
+		has_artifact = lr_neith
+		has_artifact = lr_leopard
+		has_artifact = lr_atef
+	}
+}
+
+lr_slav_trigger = {
+	OR = {
+		religion = slavic_pagan
+		religion = slavic_pagan_reformed
+	}
+}
+
+lr_slav_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_kladenets_found }
+		NOT = { has_global_flag = lr_needle_found }
+		NOT = { has_global_flag = lr_gusli_found }
+		NOT = { has_global_flag = lr_alatyr_found }
+	}
+}
+
+lr_slav_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_kladenets
+		has_artifact = lr_needle
+		has_artifact = lr_gusli
+		has_artifact = lr_alatyr
+	}
+}
+
+lr_ire_trigger = {
+	OR = {
+		religion = druidic
+		religion = druidic_reformed
+	}
+}
+
+lr_ire_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_gae_found }
+		NOT = { has_global_flag = lr_crane_found }
+		NOT = { has_global_flag = lr_mist_found }
+	}
+}
+
+lr_ire_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_gae
+		has_artifact = lr_crane
+		has_artifact = lr_mist
+	}
+}
+
+lr_games_trigger = {
+	is_septim_line_trigger = yes
+	has_global_flag = lr_games_open
+}
+
+lr_games_left_trigger = {
+	OR = {
+		NOT = { has_global_flag = lr_dawn_found }
+		NOT = { has_global_flag = lr_star_found }
+		NOT = { has_global_flag = lr_spellbreaker_found }
+		NOT = { has_global_flag = lr_auriel_found }
+		NOT = { has_global_flag = lr_ebony_found }
+	}
+}
+
+lr_games_three_trigger = {
+	calc_true_if = {
+		amount >= 3
+		has_artifact = lr_dawn
+		has_artifact = lr_star
+		has_artifact = lr_spellbreaker
+		has_artifact = lr_auriel
+		has_artifact = lr_ebony
+	}
+}
+

@@ -1,0 +1,5480 @@
+namespace = LOST
+# Mythological Enhancement: reliquias perdidas. Gerado por lost-relics-geradores/gen.py
+# 1 comeco | 2-5 buscas que falham | 6 morte do Merlin | 30-41 roubo e duelo | 80-84 onde estao | 90-94 juntar tres | 100+ buscas (par) e achados (impar) | 300-302 a Casa da Vida
+
+character_event = {
+	id = LOST.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_save_game = no
+		OR = {
+			character = 6392
+			character = 268949
+			character = 268452
+		}
+	}
+	immediate = {
+		if = {
+			limit = {
+				character = 6392
+				NOT = { has_artifact = lr_archangel }
+			}
+			add_artifact = lr_archangel
+		}
+		if = {
+			limit = {
+				character = 268949
+				NOT = { has_artifact = lr_first_oak }
+			}
+			add_artifact = lr_first_oak
+		}
+		if = {
+			limit = {
+				character = 268452
+				NOT = { has_artifact = lr_khopesh }
+			}
+			add_artifact = lr_khopesh
+		}
+	}
+}
+
+character_event = {
+	id = LOST.2
+	title = EVTNAME_LOST_2
+	desc = EVTDESC_LOST_2
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_2
+		add_trait = wounded
+		prestige = -50
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.3
+	title = EVTNAME_LOST_3
+	desc = EVTDESC_LOST_3
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_3
+		prestige = -25
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.4
+	title = EVTNAME_LOST_4
+	desc = EVTDESC_LOST_4
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_4
+		piety = -25
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.5
+	title = EVTNAME_LOST_5
+	desc = EVTDESC_LOST_5
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_5
+		prestige = -25
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.6
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268949
+		has_artifact = lr_first_oak
+	}
+	immediate = {
+		random_artifact = {
+			limit = { artifact_type = lr_first_oak }
+			save_event_target_as = lr_staff
+		}
+		random_playable_ruler = {
+			limit = { character = 268948 }
+			event_target:lr_staff = {
+				transfer_artifact = {
+					from = ROOT
+					to = PREV
+				}
+			}
+		}
+	}
+}
+
+long_character_event = {
+	id = LOST.100
+	title = EVTNAME_LOST_100
+	desc = EVTDESC_LOST_100
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_100
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_ember_found } }
+						set_global_flag = lr_ember_found
+						character_event = { id = LOST.101 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_100
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_ember_found } }
+						set_global_flag = lr_ember_found
+						character_event = { id = LOST.101 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_100
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_ember_found } }
+						set_global_flag = lr_ember_found
+						character_event = { id = LOST.101 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.101
+	title = EVTNAME_LOST_101
+	desc = EVTDESC_LOST_101
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_ember }
+
+	option = {
+		name = EVTOPTA_LOST_101
+		custom_tooltip = { text = lr_ember_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.102
+	title = EVTNAME_LOST_102
+	desc = EVTDESC_LOST_102
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_102
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_scale_found } }
+						set_global_flag = lr_scale_found
+						character_event = { id = LOST.103 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_102
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_scale_found } }
+						set_global_flag = lr_scale_found
+						character_event = { id = LOST.103 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_102
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_scale_found } }
+						set_global_flag = lr_scale_found
+						character_event = { id = LOST.103 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.103
+	title = EVTNAME_LOST_103
+	desc = EVTDESC_LOST_103
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_scale }
+
+	option = {
+		name = EVTOPTA_LOST_103
+		custom_tooltip = { text = lr_scale_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.104
+	title = EVTNAME_LOST_104
+	desc = EVTDESC_LOST_104
+	picture = GFX_evt_ancient_greek_scroll
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_104
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_claw_found } }
+						set_global_flag = lr_claw_found
+						character_event = { id = LOST.105 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_104
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_claw_found } }
+						set_global_flag = lr_claw_found
+						character_event = { id = LOST.105 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_104
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_claw_found } }
+						set_global_flag = lr_claw_found
+						character_event = { id = LOST.105 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.105
+	title = EVTNAME_LOST_105
+	desc = EVTDESC_LOST_105
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_claw }
+
+	option = {
+		name = EVTOPTA_LOST_105
+		custom_tooltip = { text = lr_claw_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.106
+	title = EVTNAME_LOST_106
+	desc = EVTDESC_LOST_106
+	picture = GFX_evt_village_at_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_106
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_horn_found } }
+						set_global_flag = lr_horn_found
+						character_event = { id = LOST.107 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_106
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_horn_found } }
+						set_global_flag = lr_horn_found
+						character_event = { id = LOST.107 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_106
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_horn_found } }
+						set_global_flag = lr_horn_found
+						character_event = { id = LOST.107 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.107
+	title = EVTNAME_LOST_107
+	desc = EVTDESC_LOST_107
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_horn }
+
+	option = {
+		name = EVTOPTA_LOST_107
+		custom_tooltip = { text = lr_horn_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.108
+	title = EVTNAME_LOST_108
+	desc = EVTDESC_LOST_108
+	picture = GFX_evt_wise_woman
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_108
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_eye_found } }
+						set_global_flag = lr_eye_found
+						character_event = { id = LOST.109 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_108
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_eye_found } }
+						set_global_flag = lr_eye_found
+						character_event = { id = LOST.109 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_108
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_eye_found } }
+						set_global_flag = lr_eye_found
+						character_event = { id = LOST.109 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.109
+	title = EVTNAME_LOST_109
+	desc = EVTDESC_LOST_109
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_eye }
+
+	option = {
+		name = EVTOPTA_LOST_109
+		custom_tooltip = { text = lr_eye_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.110
+	title = EVTNAME_LOST_110
+	desc = EVTDESC_LOST_110
+	picture = GFX_evt_ancient_cairn
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_110
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_lance_found } }
+						set_global_flag = lr_lance_found
+						character_event = { id = LOST.111 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_110
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_lance_found } }
+						set_global_flag = lr_lance_found
+						character_event = { id = LOST.111 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_110
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_lance_found } }
+						set_global_flag = lr_lance_found
+						character_event = { id = LOST.111 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.111
+	title = EVTNAME_LOST_111
+	desc = EVTDESC_LOST_111
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_lance }
+
+	option = {
+		name = EVTOPTA_LOST_111
+		custom_tooltip = { text = lr_lance_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.112
+	title = EVTNAME_LOST_112
+	desc = EVTDESC_LOST_112
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_112
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_names_found } }
+						set_global_flag = lr_names_found
+						character_event = { id = LOST.113 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_112
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_names_found } }
+						set_global_flag = lr_names_found
+						character_event = { id = LOST.113 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_112
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_names_found } }
+						set_global_flag = lr_names_found
+						character_event = { id = LOST.113 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.113
+	title = EVTNAME_LOST_113
+	desc = EVTDESC_LOST_113
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_names }
+
+	option = {
+		name = EVTOPTA_LOST_113
+		custom_tooltip = { text = lr_names_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.114
+	title = EVTNAME_LOST_114
+	desc = EVTDESC_LOST_114
+	picture = GFX_evt_rainstorm
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_114
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_crownstone_found } }
+						set_global_flag = lr_crownstone_found
+						character_event = { id = LOST.115 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_114
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_crownstone_found } }
+						set_global_flag = lr_crownstone_found
+						character_event = { id = LOST.115 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_114
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_crownstone_found } }
+						set_global_flag = lr_crownstone_found
+						character_event = { id = LOST.115 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.115
+	title = EVTNAME_LOST_115
+	desc = EVTDESC_LOST_115
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_crownstone }
+
+	option = {
+		name = EVTOPTA_LOST_115
+		custom_tooltip = { text = lr_crownstone_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.116
+	title = EVTNAME_LOST_116
+	desc = EVTDESC_LOST_116
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_116
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_thoth_found } }
+						set_global_flag = lr_thoth_found
+						character_event = { id = LOST.117 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_116
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_thoth_found } }
+						set_global_flag = lr_thoth_found
+						character_event = { id = LOST.117 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_116
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_thoth_found } }
+						set_global_flag = lr_thoth_found
+						character_event = { id = LOST.117 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.117
+	title = EVTNAME_LOST_117
+	desc = EVTDESC_LOST_117
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_thoth }
+
+	option = {
+		name = EVTOPTA_LOST_117
+		custom_tooltip = { text = lr_thoth_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.118
+	title = EVTNAME_LOST_118
+	desc = EVTDESC_LOST_118
+	picture = GFX_evt_pilgrims_epic_journey
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_118
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_ankh_found } }
+						set_global_flag = lr_ankh_found
+						character_event = { id = LOST.119 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_118
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_ankh_found } }
+						set_global_flag = lr_ankh_found
+						character_event = { id = LOST.119 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_118
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_ankh_found } }
+						set_global_flag = lr_ankh_found
+						character_event = { id = LOST.119 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.119
+	title = EVTNAME_LOST_119
+	desc = EVTDESC_LOST_119
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_ankh }
+
+	option = {
+		name = EVTOPTA_LOST_119
+		custom_tooltip = { text = lr_ankh_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.120
+	title = EVTNAME_LOST_120
+	desc = EVTDESC_LOST_120
+	picture = GFX_evt_into_the_dungeon
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_120
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_jackal_found } }
+						set_global_flag = lr_jackal_found
+						character_event = { id = LOST.121 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_120
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_jackal_found } }
+						set_global_flag = lr_jackal_found
+						character_event = { id = LOST.121 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_120
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_jackal_found } }
+						set_global_flag = lr_jackal_found
+						character_event = { id = LOST.121 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.121
+	title = EVTNAME_LOST_121
+	desc = EVTDESC_LOST_121
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_jackal }
+
+	option = {
+		name = EVTOPTA_LOST_121
+		custom_tooltip = { text = lr_jackal_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.122
+	title = EVTNAME_LOST_122
+	desc = EVTDESC_LOST_122
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_122
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_scarab_found } }
+						set_global_flag = lr_scarab_found
+						character_event = { id = LOST.123 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_122
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_scarab_found } }
+						set_global_flag = lr_scarab_found
+						character_event = { id = LOST.123 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_122
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_scarab_found } }
+						set_global_flag = lr_scarab_found
+						character_event = { id = LOST.123 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.123
+	title = EVTNAME_LOST_123
+	desc = EVTDESC_LOST_123
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_scarab }
+
+	option = {
+		name = EVTOPTA_LOST_123
+		custom_tooltip = { text = lr_scarab_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.124
+	title = EVTNAME_LOST_124
+	desc = EVTDESC_LOST_124
+	picture = GFX_evt_experiment
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_124
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_was_found } }
+						set_global_flag = lr_was_found
+						character_event = { id = LOST.125 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_124
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_was_found } }
+						set_global_flag = lr_was_found
+						character_event = { id = LOST.125 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_124
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_was_found } }
+						set_global_flag = lr_was_found
+						character_event = { id = LOST.125 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.125
+	title = EVTNAME_LOST_125
+	desc = EVTDESC_LOST_125
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_was }
+
+	option = {
+		name = EVTOPTA_LOST_125
+		custom_tooltip = { text = lr_was_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.126
+	title = EVTNAME_LOST_126
+	desc = EVTDESC_LOST_126
+	picture = GFX_evt_hunting_scene
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_126
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_neith_found } }
+						set_global_flag = lr_neith_found
+						character_event = { id = LOST.127 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_126
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_neith_found } }
+						set_global_flag = lr_neith_found
+						character_event = { id = LOST.127 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_126
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_neith_found } }
+						set_global_flag = lr_neith_found
+						character_event = { id = LOST.127 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.127
+	title = EVTNAME_LOST_127
+	desc = EVTDESC_LOST_127
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_neith }
+
+	option = {
+		name = EVTOPTA_LOST_127
+		custom_tooltip = { text = lr_neith_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.128
+	title = EVTNAME_LOST_128
+	desc = EVTDESC_LOST_128
+	picture = GFX_evt_market
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_128
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_leopard_found } }
+						set_global_flag = lr_leopard_found
+						character_event = { id = LOST.129 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_128
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_leopard_found } }
+						set_global_flag = lr_leopard_found
+						character_event = { id = LOST.129 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_128
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_leopard_found } }
+						set_global_flag = lr_leopard_found
+						character_event = { id = LOST.129 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.129
+	title = EVTNAME_LOST_129
+	desc = EVTDESC_LOST_129
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_leopard }
+
+	option = {
+		name = EVTOPTA_LOST_129
+		custom_tooltip = { text = lr_leopard_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.130
+	title = EVTNAME_LOST_130
+	desc = EVTDESC_LOST_130
+	picture = GFX_evt_desert
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_130
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_atef_found } }
+						set_global_flag = lr_atef_found
+						character_event = { id = LOST.131 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_130
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_atef_found } }
+						set_global_flag = lr_atef_found
+						character_event = { id = LOST.131 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_130
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_atef_found } }
+						set_global_flag = lr_atef_found
+						character_event = { id = LOST.131 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.131
+	title = EVTNAME_LOST_131
+	desc = EVTDESC_LOST_131
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_atef }
+
+	option = {
+		name = EVTOPTA_LOST_131
+		custom_tooltip = { text = lr_atef_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.132
+	title = EVTNAME_LOST_132
+	desc = EVTDESC_LOST_132
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_132
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_kladenets_found } }
+						set_global_flag = lr_kladenets_found
+						character_event = { id = LOST.133 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_132
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_kladenets_found } }
+						set_global_flag = lr_kladenets_found
+						character_event = { id = LOST.133 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_132
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_kladenets_found } }
+						set_global_flag = lr_kladenets_found
+						character_event = { id = LOST.133 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.133
+	title = EVTNAME_LOST_133
+	desc = EVTDESC_LOST_133
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_kladenets }
+
+	option = {
+		name = EVTOPTA_LOST_133
+		custom_tooltip = { text = lr_kladenets_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.134
+	title = EVTNAME_LOST_134
+	desc = EVTDESC_LOST_134
+	picture = GFX_evt_whispers
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_134
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_needle_found } }
+						set_global_flag = lr_needle_found
+						character_event = { id = LOST.135 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_134
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_needle_found } }
+						set_global_flag = lr_needle_found
+						character_event = { id = LOST.135 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_134
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_needle_found } }
+						set_global_flag = lr_needle_found
+						character_event = { id = LOST.135 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.135
+	title = EVTNAME_LOST_135
+	desc = EVTDESC_LOST_135
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_needle }
+
+	option = {
+		name = EVTOPTA_LOST_135
+		custom_tooltip = { text = lr_needle_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.136
+	title = EVTNAME_LOST_136
+	desc = EVTDESC_LOST_136
+	picture = GFX_evt_merchant_ship_at_sea_republic
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_136
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_gusli_found } }
+						set_global_flag = lr_gusli_found
+						character_event = { id = LOST.137 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_136
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_gusli_found } }
+						set_global_flag = lr_gusli_found
+						character_event = { id = LOST.137 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_136
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_gusli_found } }
+						set_global_flag = lr_gusli_found
+						character_event = { id = LOST.137 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.137
+	title = EVTNAME_LOST_137
+	desc = EVTDESC_LOST_137
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_gusli }
+
+	option = {
+		name = EVTOPTA_LOST_137
+		custom_tooltip = { text = lr_gusli_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.138
+	title = EVTNAME_LOST_138
+	desc = EVTDESC_LOST_138
+	picture = GFX_evt_rider_adventure
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_138
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_alatyr_found } }
+						set_global_flag = lr_alatyr_found
+						character_event = { id = LOST.139 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_138
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_alatyr_found } }
+						set_global_flag = lr_alatyr_found
+						character_event = { id = LOST.139 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_138
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_alatyr_found } }
+						set_global_flag = lr_alatyr_found
+						character_event = { id = LOST.139 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.139
+	title = EVTNAME_LOST_139
+	desc = EVTDESC_LOST_139
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_alatyr }
+
+	option = {
+		name = EVTOPTA_LOST_139
+		custom_tooltip = { text = lr_alatyr_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.140
+	title = EVTNAME_LOST_140
+	desc = EVTDESC_LOST_140
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_140
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_gae_found } }
+						set_global_flag = lr_gae_found
+						character_event = { id = LOST.141 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_140
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_gae_found } }
+						set_global_flag = lr_gae_found
+						character_event = { id = LOST.141 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_140
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_gae_found } }
+						set_global_flag = lr_gae_found
+						character_event = { id = LOST.141 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.141
+	title = EVTNAME_LOST_141
+	desc = EVTDESC_LOST_141
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_gae }
+
+	option = {
+		name = EVTOPTA_LOST_141
+		custom_tooltip = { text = lr_gae_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.142
+	title = EVTNAME_LOST_142
+	desc = EVTDESC_LOST_142
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_142
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_crane_found } }
+						set_global_flag = lr_crane_found
+						character_event = { id = LOST.143 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_142
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_crane_found } }
+						set_global_flag = lr_crane_found
+						character_event = { id = LOST.143 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_142
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_crane_found } }
+						set_global_flag = lr_crane_found
+						character_event = { id = LOST.143 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.143
+	title = EVTNAME_LOST_143
+	desc = EVTDESC_LOST_143
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_crane }
+
+	option = {
+		name = EVTOPTA_LOST_143
+		custom_tooltip = { text = lr_crane_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.144
+	title = EVTNAME_LOST_144
+	desc = EVTDESC_LOST_144
+	picture = GFX_evt_rainstorm
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_144
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_mist_found } }
+						set_global_flag = lr_mist_found
+						character_event = { id = LOST.145 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_144
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_mist_found } }
+						set_global_flag = lr_mist_found
+						character_event = { id = LOST.145 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_144
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_mist_found } }
+						set_global_flag = lr_mist_found
+						character_event = { id = LOST.145 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.145
+	title = EVTNAME_LOST_145
+	desc = EVTDESC_LOST_145
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_mist }
+
+	option = {
+		name = EVTOPTA_LOST_145
+		custom_tooltip = { text = lr_mist_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.146
+	title = EVTNAME_LOST_146
+	desc = EVTDESC_LOST_146
+	picture = GFX_evt_apollo_sun
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_146
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_dawn_found } }
+						set_global_flag = lr_dawn_found
+						character_event = { id = LOST.147 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_146
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_dawn_found } }
+						set_global_flag = lr_dawn_found
+						character_event = { id = LOST.147 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_146
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_dawn_found } }
+						set_global_flag = lr_dawn_found
+						character_event = { id = LOST.147 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.147
+	title = EVTNAME_LOST_147
+	desc = EVTDESC_LOST_147
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_dawn }
+
+	option = {
+		name = EVTOPTA_LOST_147
+		custom_tooltip = { text = lr_dawn_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.148
+	title = EVTNAME_LOST_148
+	desc = EVTDESC_LOST_148
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_148
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_star_found } }
+						set_global_flag = lr_star_found
+						character_event = { id = LOST.149 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_148
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_star_found } }
+						set_global_flag = lr_star_found
+						character_event = { id = LOST.149 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_148
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_star_found } }
+						set_global_flag = lr_star_found
+						character_event = { id = LOST.149 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.149
+	title = EVTNAME_LOST_149
+	desc = EVTDESC_LOST_149
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_star }
+
+	option = {
+		name = EVTOPTA_LOST_149
+		custom_tooltip = { text = lr_star_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.150
+	title = EVTNAME_LOST_150
+	desc = EVTDESC_LOST_150
+	picture = GFX_evt_plague_spreading
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_150
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_spellbreaker_found } }
+						set_global_flag = lr_spellbreaker_found
+						character_event = { id = LOST.151 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_150
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_spellbreaker_found } }
+						set_global_flag = lr_spellbreaker_found
+						character_event = { id = LOST.151 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_150
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_spellbreaker_found } }
+						set_global_flag = lr_spellbreaker_found
+						character_event = { id = LOST.151 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.151
+	title = EVTNAME_LOST_151
+	desc = EVTDESC_LOST_151
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_spellbreaker }
+
+	option = {
+		name = EVTOPTA_LOST_151
+		custom_tooltip = { text = lr_spellbreaker_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.152
+	title = EVTNAME_LOST_152
+	desc = EVTDESC_LOST_152
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_152
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_auriel_found } }
+						set_global_flag = lr_auriel_found
+						character_event = { id = LOST.153 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_152
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_auriel_found } }
+						set_global_flag = lr_auriel_found
+						character_event = { id = LOST.153 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_152
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_auriel_found } }
+						set_global_flag = lr_auriel_found
+						character_event = { id = LOST.153 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.153
+	title = EVTNAME_LOST_153
+	desc = EVTDESC_LOST_153
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_auriel }
+
+	option = {
+		name = EVTOPTA_LOST_153
+		custom_tooltip = { text = lr_auriel_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+long_character_event = {
+	id = LOST.154
+	title = EVTNAME_LOST_154
+	desc = EVTDESC_LOST_154
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_154
+		trigger = {
+			NOT = { trait = wounded }
+		}
+		if = {
+			limit = {
+				martial >= 18
+			}
+			custom_tooltip = { text = lr_go_75_tt }
+		}
+		if = {
+			limit = {
+				martial >= 12
+				NOT = { martial >= 18 }
+			}
+			custom_tooltip = { text = lr_go_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { martial >= 12 }
+			}
+			custom_tooltip = { text = lr_go_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						martial >= 12
+					}
+					modifier = {
+						factor = 2
+						martial >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_ebony_found } }
+						set_global_flag = lr_ebony_found
+						character_event = { id = LOST.155 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.2 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_154
+		trigger = {
+			scaled_wealth >= 0.75
+		}
+		scaled_wealth = -0.75
+		custom_tooltip = { text = lr_pay_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					if = {
+						limit = { NOT = { has_global_flag = lr_ebony_found } }
+						set_global_flag = lr_ebony_found
+						character_event = { id = LOST.155 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				50 = {
+					character_event = { id = LOST.3 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_LOST_154
+		if = {
+			limit = {
+				learning >= 18
+			}
+			custom_tooltip = { text = lr_read_75_tt }
+		}
+		if = {
+			limit = {
+				learning >= 12
+				NOT = { learning >= 18 }
+			}
+			custom_tooltip = { text = lr_read_60_tt }
+		}
+		if = {
+			limit = {
+				NOT = { learning >= 12 }
+			}
+			custom_tooltip = { text = lr_read_40_tt }
+		}
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 2.25
+						learning >= 12
+					}
+					modifier = {
+						factor = 2
+						learning >= 18
+					}
+					if = {
+						limit = { NOT = { has_global_flag = lr_ebony_found } }
+						set_global_flag = lr_ebony_found
+						character_event = { id = LOST.155 days = 3 }
+					}
+					else = { character_event = { id = LOST.5 days = 3 } }
+				}
+				60 = {
+					character_event = { id = LOST.4 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = LOST.155
+	title = EVTNAME_LOST_155
+	desc = EVTDESC_LOST_155
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = { add_artifact = lr_ebony }
+
+	option = {
+		name = EVTOPTA_LOST_155
+		custom_tooltip = { text = lr_ebony_got_tt }
+		prestige = 200
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.30
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = {
+				has_artifact_flag = lost_relic
+			}
+		}
+	}
+	immediate = {
+		random_list = {
+			35 = {
+				modifier = {
+					factor = 1.5
+					intrigue >= 15
+				}
+				modifier = {
+					factor = 1.5
+					intrigue >= 22
+				}
+				modifier = {
+					factor = 1.5
+					culture = jadescale
+				}
+				modifier = {
+					factor = 0.6
+					event_target:relic_owner = { intrigue >= 18 }
+				}
+				character_event = { id = LOST.31 }
+			}
+			65 = {
+				character_event = { id = LOST.32 }
+				event_target:relic_owner = {
+					character_event = { id = LOST.33 days = 2 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = LOST.31
+	title = EVTNAME_LOST_31
+	desc = EVTDESC_LOST_31
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = {
+				has_artifact_flag = lost_relic
+			}
+		}
+	}
+	immediate = {
+		event_target:relic_owner = {
+			random_artifact = {
+				limit = {
+					has_artifact_flag = lost_relic
+				}
+				save_event_target_as = relic_prize
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_LOST_31
+		custom_tooltip = { text = EVTOPTA_LOST_31_TT }
+		event_target:relic_prize = {
+			transfer_artifact = {
+				from = event_target:relic_owner
+				to = ROOT
+			}
+		}
+		hidden_effect = {
+			event_target:relic_owner = {
+				character_event = { id = LOST.34 days = 200 random = 400 }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.32
+	title = EVTNAME_LOST_32
+	desc = EVTDESC_LOST_32
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_LOST_32
+		custom_tooltip = { text = lr_caught_tt }
+		prestige = -200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.33
+	title = EVTNAME_LOST_33
+	desc = EVTDESC_LOST_33
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_thief = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_LOST_33
+		custom_tooltip = { text = lr_debt3_tt }
+		hidden_effect = {
+			opinion = { name = lr_grudge who = event_target:relic_thief years = 8 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.34
+	title = EVTNAME_LOST_34
+	desc = EVTDESC_LOST_34
+	picture = GFX_evt_relic_box
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_thief = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_LOST_34
+		custom_tooltip = { text = lr_debt3_tt }
+		prestige = -100
+		hidden_effect = {
+			opinion = { name = lr_grudge who = event_target:relic_thief years = 8 }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.35
+	title = EVTNAME_LOST_35
+	desc = EVTDESC_LOST_35
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_artifact = { has_artifact_flag = lost_relic }
+		event_target:relic_thief = { is_alive = yes }
+	}
+	option = {
+		name = EVTOPTA_LOST_35
+		custom_tooltip = { text = lr_accept_tt }
+		hidden_effect = {
+			event_target:relic_thief = {
+				character_event = { id = LOST.36 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				combat_rating_diff = {
+					who = event_target:relic_thief
+					value >= 20
+				}
+			}
+			modifier = {
+				factor = 0.3
+				event_target:relic_thief = {
+					combat_rating_diff = {
+						who = ROOT
+						value >= 30
+					}
+				}
+			}
+			modifier = {
+				factor = 0.4
+				trait = craven
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_LOST_35
+		custom_tooltip = { text = lr_coward_tt }
+		prestige = -300
+		hidden_effect = {
+			event_target:relic_thief = {
+				opinion = { name = lr_grudge who = ROOT years = 8 }
+				character_event = { id = LOST.39 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+character_event = {
+	id = LOST.36
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = { has_artifact_flag = lost_relic }
+		}
+	}
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 2
+					combat_rating_diff = {
+						who = event_target:relic_owner
+						value >= 20
+					}
+				}
+				modifier = {
+					factor = 3
+					combat_rating_diff = {
+						who = event_target:relic_owner
+						value >= 60
+					}
+				}
+				character_event = { id = LOST.37 }
+			}
+			50 = {
+				modifier = {
+					factor = 2
+					event_target:relic_owner = {
+						combat_rating_diff = {
+							who = ROOT
+							value >= 20
+						}
+					}
+				}
+				modifier = {
+					factor = 3
+					event_target:relic_owner = {
+						combat_rating_diff = {
+							who = ROOT
+							value >= 60
+						}
+					}
+				}
+				character_event = { id = LOST.38 }
+				event_target:relic_owner = {
+					character_event = { id = LOST.41 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = LOST.37
+	title = EVTNAME_LOST_37
+	desc = EVTDESC_LOST_37
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		event_target:relic_owner = {
+			is_alive = yes
+			any_artifact = { has_artifact_flag = lost_relic }
+		}
+	}
+	immediate = {
+		event_target:relic_owner = {
+			random_artifact = {
+				limit = {
+					has_artifact_flag = lost_relic
+				}
+				save_event_target_as = relic_prize
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_LOST_37
+		custom_tooltip = { text = EVTOPTA_LOST_37_TT }
+		event_target:relic_prize = {
+			transfer_artifact = {
+				from = event_target:relic_owner
+				to = ROOT
+			}
+		}
+		prestige = 500
+		hidden_effect = {
+			event_target:relic_owner = {
+				add_trait = wounded
+				prestige = -200
+				character_event = { id = LOST.40 days = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.38
+	title = EVTNAME_LOST_38
+	desc = EVTDESC_LOST_38
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_LOST_38
+		add_trait = wounded
+		prestige = -200
+		transfer_scaled_wealth = {
+			to = event_target:relic_owner
+			value = 1
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.39
+	title = EVTNAME_LOST_39
+	desc = EVTDESC_LOST_39
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_LOST_39
+		custom_tooltip = { text = lr_debt4_tt }
+		prestige = 200
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.40
+	title = EVTNAME_LOST_40
+	desc = EVTDESC_LOST_40
+	picture = GFX_evt_bloody_man
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_LOST_40
+		prestige = 25
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.41
+	title = EVTNAME_LOST_41
+	desc = EVTDESC_LOST_41
+	picture = GFX_evt_dueling_knights_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_LOST_41
+		prestige = 400
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+character_event = {
+	id = LOST.80
+	title = EVTNAME_LOST_80
+	desc = EVTDESC_LOST_80
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_ruler = {
+			limit = { has_artifact = lr_ember }
+			save_event_target_as = h_lr_ember
+			ROOT = { set_character_flag = s_lr_ember }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_scale }
+			save_event_target_as = h_lr_scale
+			ROOT = { set_character_flag = s_lr_scale }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_claw }
+			save_event_target_as = h_lr_claw
+			ROOT = { set_character_flag = s_lr_claw }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_horn }
+			save_event_target_as = h_lr_horn
+			ROOT = { set_character_flag = s_lr_horn }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_eye }
+			save_event_target_as = h_lr_eye
+			ROOT = { set_character_flag = s_lr_eye }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_lance }
+			save_event_target_as = h_lr_lance
+			ROOT = { set_character_flag = s_lr_lance }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_names }
+			save_event_target_as = h_lr_names
+			ROOT = { set_character_flag = s_lr_names }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_crownstone }
+			save_event_target_as = h_lr_crownstone
+			ROOT = { set_character_flag = s_lr_crownstone }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_LOST_80
+		if = {
+			limit = { has_character_flag = s_lr_ember }
+			custom_tooltip = { text = lr_ember_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_ember_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_scale }
+			custom_tooltip = { text = lr_scale_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_scale_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_claw }
+			custom_tooltip = { text = lr_claw_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_claw_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_horn }
+			custom_tooltip = { text = lr_horn_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_horn_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_eye }
+			custom_tooltip = { text = lr_eye_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_eye_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_lance }
+			custom_tooltip = { text = lr_lance_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_lance_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_names }
+			custom_tooltip = { text = lr_names_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_names_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_crownstone }
+			custom_tooltip = { text = lr_crownstone_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_crownstone_free_tt }
+		}
+		hidden_effect = {
+			clr_character_flag = s_lr_ember
+			clr_character_flag = s_lr_scale
+			clr_character_flag = s_lr_claw
+			clr_character_flag = s_lr_horn
+			clr_character_flag = s_lr_eye
+			clr_character_flag = s_lr_lance
+			clr_character_flag = s_lr_names
+			clr_character_flag = s_lr_crownstone
+
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.81
+	title = EVTNAME_LOST_81
+	desc = EVTDESC_LOST_81
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_ruler = {
+			limit = { has_artifact = lr_thoth }
+			save_event_target_as = h_lr_thoth
+			ROOT = { set_character_flag = s_lr_thoth }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_ankh }
+			save_event_target_as = h_lr_ankh
+			ROOT = { set_character_flag = s_lr_ankh }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_jackal }
+			save_event_target_as = h_lr_jackal
+			ROOT = { set_character_flag = s_lr_jackal }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_scarab }
+			save_event_target_as = h_lr_scarab
+			ROOT = { set_character_flag = s_lr_scarab }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_was }
+			save_event_target_as = h_lr_was
+			ROOT = { set_character_flag = s_lr_was }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_neith }
+			save_event_target_as = h_lr_neith
+			ROOT = { set_character_flag = s_lr_neith }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_leopard }
+			save_event_target_as = h_lr_leopard
+			ROOT = { set_character_flag = s_lr_leopard }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_atef }
+			save_event_target_as = h_lr_atef
+			ROOT = { set_character_flag = s_lr_atef }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_LOST_81
+		if = {
+			limit = { has_character_flag = s_lr_thoth }
+			custom_tooltip = { text = lr_thoth_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_thoth_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_ankh }
+			custom_tooltip = { text = lr_ankh_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_ankh_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_jackal }
+			custom_tooltip = { text = lr_jackal_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_jackal_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_scarab }
+			custom_tooltip = { text = lr_scarab_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_scarab_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_was }
+			custom_tooltip = { text = lr_was_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_was_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_neith }
+			custom_tooltip = { text = lr_neith_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_neith_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_leopard }
+			custom_tooltip = { text = lr_leopard_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_leopard_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_atef }
+			custom_tooltip = { text = lr_atef_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_atef_free_tt }
+		}
+		hidden_effect = {
+			clr_character_flag = s_lr_thoth
+			clr_character_flag = s_lr_ankh
+			clr_character_flag = s_lr_jackal
+			clr_character_flag = s_lr_scarab
+			clr_character_flag = s_lr_was
+			clr_character_flag = s_lr_neith
+			clr_character_flag = s_lr_leopard
+			clr_character_flag = s_lr_atef
+
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.82
+	title = EVTNAME_LOST_82
+	desc = EVTDESC_LOST_82
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_ruler = {
+			limit = { has_artifact = lr_kladenets }
+			save_event_target_as = h_lr_kladenets
+			ROOT = { set_character_flag = s_lr_kladenets }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_needle }
+			save_event_target_as = h_lr_needle
+			ROOT = { set_character_flag = s_lr_needle }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_gusli }
+			save_event_target_as = h_lr_gusli
+			ROOT = { set_character_flag = s_lr_gusli }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_alatyr }
+			save_event_target_as = h_lr_alatyr
+			ROOT = { set_character_flag = s_lr_alatyr }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_LOST_82
+		if = {
+			limit = { has_character_flag = s_lr_kladenets }
+			custom_tooltip = { text = lr_kladenets_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_kladenets_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_needle }
+			custom_tooltip = { text = lr_needle_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_needle_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_gusli }
+			custom_tooltip = { text = lr_gusli_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_gusli_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_alatyr }
+			custom_tooltip = { text = lr_alatyr_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_alatyr_free_tt }
+		}
+		hidden_effect = {
+			clr_character_flag = s_lr_kladenets
+			clr_character_flag = s_lr_needle
+			clr_character_flag = s_lr_gusli
+			clr_character_flag = s_lr_alatyr
+
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.83
+	title = EVTNAME_LOST_83
+	desc = EVTDESC_LOST_83
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_ruler = {
+			limit = { has_artifact = lr_gae }
+			save_event_target_as = h_lr_gae
+			ROOT = { set_character_flag = s_lr_gae }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_crane }
+			save_event_target_as = h_lr_crane
+			ROOT = { set_character_flag = s_lr_crane }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_mist }
+			save_event_target_as = h_lr_mist
+			ROOT = { set_character_flag = s_lr_mist }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_LOST_83
+		if = {
+			limit = { has_character_flag = s_lr_gae }
+			custom_tooltip = { text = lr_gae_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_gae_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_crane }
+			custom_tooltip = { text = lr_crane_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_crane_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_mist }
+			custom_tooltip = { text = lr_mist_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_mist_free_tt }
+		}
+		hidden_effect = {
+			clr_character_flag = s_lr_gae
+			clr_character_flag = s_lr_crane
+			clr_character_flag = s_lr_mist
+
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.84
+	title = EVTNAME_LOST_84
+	desc = EVTDESC_LOST_84
+	picture = GFX_evt_open_book_hf
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_ruler = {
+			limit = { has_artifact = lr_dawn }
+			save_event_target_as = h_lr_dawn
+			ROOT = { set_character_flag = s_lr_dawn }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_star }
+			save_event_target_as = h_lr_star
+			ROOT = { set_character_flag = s_lr_star }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_spellbreaker }
+			save_event_target_as = h_lr_spellbreaker
+			ROOT = { set_character_flag = s_lr_spellbreaker }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_auriel }
+			save_event_target_as = h_lr_auriel
+			ROOT = { set_character_flag = s_lr_auriel }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_ebony }
+			save_event_target_as = h_lr_ebony
+			ROOT = { set_character_flag = s_lr_ebony }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_windcaller }
+			save_event_target_as = h_lr_windcaller
+			ROOT = { set_character_flag = s_lr_windcaller }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_priest_mask }
+			save_event_target_as = h_lr_priest_mask
+			ROOT = { set_character_flag = s_lr_priest_mask }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_scroll }
+			save_event_target_as = h_lr_scroll
+			ROOT = { set_character_flag = s_lr_scroll }
+		}
+		random_playable_ruler = {
+			limit = { has_artifact = lr_ysgramor }
+			save_event_target_as = h_lr_ysgramor
+			ROOT = { set_character_flag = s_lr_ysgramor }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_LOST_84
+		if = {
+			limit = { has_character_flag = s_lr_dawn }
+			custom_tooltip = { text = lr_dawn_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_dawn_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_star }
+			custom_tooltip = { text = lr_star_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_star_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_spellbreaker }
+			custom_tooltip = { text = lr_spellbreaker_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_spellbreaker_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_auriel }
+			custom_tooltip = { text = lr_auriel_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_auriel_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_ebony }
+			custom_tooltip = { text = lr_ebony_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_ebony_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_windcaller }
+			custom_tooltip = { text = lr_windcaller_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_windcaller_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_priest_mask }
+			custom_tooltip = { text = lr_priest_mask_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_priest_mask_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_scroll }
+			custom_tooltip = { text = lr_scroll_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_scroll_free_tt }
+		}
+		if = {
+			limit = { has_character_flag = s_lr_ysgramor }
+			custom_tooltip = { text = lr_ysgramor_held_tt }
+		}
+		else = {
+			custom_tooltip = { text = lr_ysgramor_free_tt }
+		}
+		hidden_effect = {
+			clr_character_flag = s_lr_dawn
+			clr_character_flag = s_lr_star
+			clr_character_flag = s_lr_spellbreaker
+			clr_character_flag = s_lr_auriel
+			clr_character_flag = s_lr_ebony
+			clr_character_flag = s_lr_windcaller
+			clr_character_flag = s_lr_priest_mask
+			clr_character_flag = s_lr_scroll
+			clr_character_flag = s_lr_ysgramor
+
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.91
+	title = EVTNAME_LOST_91
+	desc = EVTDESC_LOST_91
+	picture = GFX_evt_sun_temple
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_91
+		capital_scope = {
+			add_province_modifier = { name = lr_house_of_life duration = -1 }
+			religion = ROOT
+		}
+		add_character_modifier = { name = lr_set_kemet duration = -1 }
+		prestige = 300
+		custom_tooltip = { text = lr_faith_kemet_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_kemet value = 8 }
+		}
+		hidden_effect = {
+			character_event = { id = LOST.300 days = 400 random = 300 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.92
+	title = EVTNAME_LOST_92
+	desc = EVTDESC_LOST_92
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_92
+		capital_scope = {
+			add_province_modifier = { name = lr_grove duration = -1 }
+		}
+		add_character_modifier = { name = lr_set_slav duration = -1 }
+		prestige = 300
+		custom_tooltip = { text = lr_faith_slav_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_perun value = 8 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.93
+	title = EVTNAME_LOST_93
+	desc = EVTDESC_LOST_93
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_93
+		capital_scope = {
+			add_province_modifier = { name = lr_hill duration = -1 }
+		}
+		add_character_modifier = { name = lr_set_ire duration = -1 }
+		prestige = 300
+		custom_tooltip = { text = lr_faith_ire_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_tuatha value = 8 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.94
+	title = EVTNAME_LOST_94
+	desc = EVTDESC_LOST_94
+	picture = GFX_evt_armory
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_94
+		capital_scope = {
+			add_province_modifier = { name = lr_hall duration = -1 }
+		}
+		add_character_modifier = { name = lr_set_games duration = -1 }
+		prestige = 300
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = LOST.300
+	title = EVTNAME_LOST_300
+	desc = EVTDESC_LOST_300
+	picture = GFX_evt_pilgrims_epic_journey
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = { is_kemetic_faith_trigger = yes }
+
+	option = {
+		name = EVTOPTA_LOST_300
+		scaled_wealth = -0.5
+		piety = 200
+		capital_scope = { add_province_modifier = { name = lr_pilgrims years = 10 } }
+		hidden_effect = { character_event = { id = LOST.301 days = 900 random = 500 } }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_300
+		scaled_wealth = 0.5
+		piety = -50
+		hidden_effect = { character_event = { id = LOST.301 days = 900 random = 500 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = LOST.301
+	title = EVTNAME_LOST_301
+	desc = EVTDESC_LOST_301
+	picture = GFX_evt_church_council
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = { is_kemetic_faith_trigger = yes }
+
+	option = {
+		name = EVTOPTA_LOST_301
+		custom_tooltip = { text = lr_debate_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						factor = 3
+						learning >= 12
+					}
+					piety = 300
+				}
+				50 = {
+					prestige = -150
+				}
+			}
+		}
+		hidden_effect = { character_event = { id = LOST.302 days = 900 random = 500 } }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_301
+		scaled_wealth = -0.25
+		prestige = 100
+		hidden_effect = { character_event = { id = LOST.302 days = 900 random = 500 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = LOST.302
+	title = EVTNAME_LOST_302
+	desc = EVTDESC_LOST_302
+	picture = GFX_evt_child_reading
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = { is_kemetic_faith_trigger = yes }
+
+	option = {
+		name = EVTOPTA_LOST_302
+		change_learning = 1
+		piety = 100
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_LOST_302
+		prestige = 400
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = LOST.60
+	title = EVTNAME_LOST_60
+	desc = EVTDESC_LOST_60
+	picture = GFX_evt_dragon_face
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_LOST_60
+		custom_tooltip = { text = lr_turned_note_tt }
+		hidden_effect = {
+			opinion = { name = wyrm_blood_debt who = FROM years = 10 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+

@@ -1,0 +1,884 @@
+# Mythological Enhancement: reliquias perdidas. Gerado por lost-relics-geradores/gen.py
+decisions = {
+	lr_search_dragon = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_dragon_trigger = yes
+			lr_dragon_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_ember_found
+						}
+						long_character_event = { id = LOST.100 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_scale_found
+						}
+						long_character_event = { id = LOST.102 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_claw_found
+						}
+						long_character_event = { id = LOST.104 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_horn_found
+						}
+						long_character_event = { id = LOST.106 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_eye_found
+						}
+						long_character_event = { id = LOST.108 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_lance_found
+						}
+						long_character_event = { id = LOST.110 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_names_found
+						}
+						long_character_event = { id = LOST.112 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_crownstone_found
+						}
+						long_character_event = { id = LOST.114 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_dragon = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_dragon_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.80 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_search_kemet = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_kemet_trigger = yes
+			lr_kemet_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_thoth_found
+						}
+						long_character_event = { id = LOST.116 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_ankh_found
+						}
+						long_character_event = { id = LOST.118 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_jackal_found
+						}
+						long_character_event = { id = LOST.120 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_scarab_found
+						}
+						long_character_event = { id = LOST.122 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_was_found
+						}
+						long_character_event = { id = LOST.124 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_neith_found
+						}
+						long_character_event = { id = LOST.126 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_leopard_found
+						}
+						long_character_event = { id = LOST.128 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_atef_found
+						}
+						long_character_event = { id = LOST.130 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_kemet = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_kemet_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.81 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_set_kemet_dec = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_kemet_trigger = yes
+			lr_kemet_three_trigger = yes
+			NOT = { has_character_modifier = lr_set_kemet }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			capital_scope = { NOT = { has_province_modifier = lr_house_of_life } }
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_set_kemet_tt }
+			hidden_effect = {
+				character_event = { id = LOST.91 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lr_search_slav = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_slav_trigger = yes
+			lr_slav_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_kladenets_found
+						}
+						long_character_event = { id = LOST.132 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_needle_found
+						}
+						long_character_event = { id = LOST.134 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_gusli_found
+						}
+						long_character_event = { id = LOST.136 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_alatyr_found
+						}
+						long_character_event = { id = LOST.138 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_slav = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_slav_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.82 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_set_slav_dec = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_slav_trigger = yes
+			lr_slav_three_trigger = yes
+			NOT = { has_character_modifier = lr_set_slav }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			capital_scope = { NOT = { has_province_modifier = lr_grove } }
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_set_slav_tt }
+			hidden_effect = {
+				character_event = { id = LOST.92 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lr_search_ire = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_ire_trigger = yes
+			lr_ire_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_gae_found
+						}
+						long_character_event = { id = LOST.140 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_crane_found
+						}
+						long_character_event = { id = LOST.142 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_mist_found
+						}
+						long_character_event = { id = LOST.144 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_ire = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_ire_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.83 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_set_ire_dec = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_ire_trigger = yes
+			lr_ire_three_trigger = yes
+			NOT = { has_character_modifier = lr_set_ire }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			capital_scope = { NOT = { has_province_modifier = lr_hill } }
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_set_ire_tt }
+			hidden_effect = {
+				character_event = { id = LOST.93 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	lr_search_games = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_games_trigger = yes
+			lr_games_left_trigger = yes
+			OR = {
+				ai = no
+				AND = {
+					independent = yes
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			scaled_wealth >= 0.25
+			custom_tooltip = {
+				text = lr_search_cd_tt
+				OR = {
+					NOT = { has_character_flag = lr_search }
+					AND = {
+						ai = no
+						had_character_flag = { flag = lr_search years >= 3 }
+					}
+					had_character_flag = { flag = lr_search years >= 10 }
+				}
+			}
+		}
+
+		effect = {
+			scaled_wealth = -0.25
+			custom_tooltip = { text = lr_search_tt }
+			hidden_effect = {
+				clr_character_flag = lr_search
+				set_character_flag = lr_search
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_dawn_found
+						}
+						long_character_event = { id = LOST.146 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_star_found
+						}
+						long_character_event = { id = LOST.148 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_spellbreaker_found
+						}
+						long_character_event = { id = LOST.150 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_auriel_found
+						}
+						long_character_event = { id = LOST.152 days = 10 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							has_global_flag = lr_ebony_found
+						}
+						long_character_event = { id = LOST.154 days = 10 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	lr_where_games = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			ai = no
+			lr_games_trigger = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_where_tt }
+			hidden_effect = {
+				character_event = { id = LOST.84 }
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	lr_set_games_dec = {
+		only_playable = yes
+		ai_check_interval = 24
+
+		potential = {
+			lr_games_trigger = yes
+			lr_games_three_trigger = yes
+			NOT = { has_character_modifier = lr_set_games }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			capital_scope = { NOT = { has_province_modifier = lr_hall } }
+		}
+
+		effect = {
+			custom_tooltip = { text = lr_set_games_tt }
+			hidden_effect = {
+				character_event = { id = LOST.94 days = 5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+targeted_decisions = {
+	lr_turn = {
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 24
+		only_playable = yes
+		from_potential = {
+			independent = yes
+			lr_dragon_three_trigger = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			independent = yes
+			OR = {
+				is_iberian_power_trigger = yes
+				has_character_flag = tiamat_avatar
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				text = lr_turned_already_tt
+				NOT = { has_character_modifier = lr_turned }
+				NOT = { has_character_modifier = lr_turned_tiamat }
+			}
+			FROM = {
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				NOT = { is_allied_with = ROOT }
+				custom_tooltip = {
+					text = lr_turn_cd_tt
+					OR = {
+						NOT = { has_character_flag = lr_turn }
+						had_character_flag = { flag = lr_turn years >= 10 }
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_character_flag = tiamat_avatar }
+				add_character_modifier = { name = lr_turned_tiamat years = 10 }
+			}
+			else = {
+				add_character_modifier = { name = lr_turned years = 10 }
+			}
+			FROM = {
+				clr_character_flag = lr_turn
+				set_character_flag = lr_turn
+				opinion = { name = wyrm_blood_debt who = ROOT years = 10 }
+			}
+			hidden_effect = {
+				character_event = { id = LOST.60 days = 1 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 5
+				has_character_flag = tiamat_avatar
+			}
+			modifier = {
+				factor = 2
+				FROM = { war_with = ROOT }
+			}
+		}
+	}
+
+	lr_steal = {
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 24
+		only_playable = yes
+		from_potential = {
+			OR = {
+				lr_kemet_trigger = yes
+				lr_slav_trigger = yes
+				lr_ire_trigger = yes
+			}
+			prisoner = no
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			OR = {
+				AND = {
+					any_artifact = { has_artifact_flag = lost_kemet }
+					FROM = { lr_kemet_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_slav }
+					FROM = { lr_slav_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_ire }
+					FROM = { lr_ire_trigger = yes }
+				}
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			FROM = {
+				is_adult = yes
+				is_incapable = no
+				NOT = { war_with = ROOT }
+				NOT = { is_allied_with = ROOT }
+				scaled_wealth >= 1
+				custom_tooltip = {
+					text = lr_steal_cd_tt
+					OR = {
+						NOT = { has_character_flag = lr_steal }
+						had_character_flag = { flag = lr_steal years >= 5 }
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				clr_character_flag = lr_steal
+				set_character_flag = lr_steal
+				scaled_wealth = -1
+			}
+			custom_tooltip = { text = lr_steal_tt }
+			hidden_effect = {
+				save_event_target_as = relic_owner
+				FROM = { save_event_target_as = relic_thief }
+				FROM = {
+					character_event = { id = LOST.30 days = 60 random = 60 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = {
+				factor = 2
+				FROM = { intrigue >= 15 }
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					NOT = { intrigue >= 10 }
+				}
+			}
+		}
+	}
+
+	lr_challenge = {
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 24
+		only_playable = yes
+		from_potential = {
+			OR = {
+				lr_kemet_trigger = yes
+				lr_slav_trigger = yes
+				lr_ire_trigger = yes
+			}
+			prisoner = no
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			OR = {
+				AND = {
+					any_artifact = { has_artifact_flag = lost_kemet }
+					FROM = { lr_kemet_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_slav }
+					FROM = { lr_slav_trigger = yes }
+				}
+				AND = {
+					any_artifact = { has_artifact_flag = lost_ire }
+					FROM = { lr_ire_trigger = yes }
+				}
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			FROM = {
+				is_adult = yes
+				is_incapable = no
+				NOT = { war_with = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { trait = wounded }
+				custom_tooltip = {
+					text = lr_challenge_cd_tt
+					OR = {
+						NOT = { has_character_flag = lr_challenge }
+						had_character_flag = { flag = lr_challenge years >= 5 }
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				clr_character_flag = lr_challenge
+				set_character_flag = lr_challenge
+				prestige = -50
+			}
+			custom_tooltip = { text = lr_challenge_tt }
+			hidden_effect = {
+				save_event_target_as = relic_owner
+				FROM = { save_event_target_as = relic_thief }
+				character_event = { id = LOST.35 days = 5 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = {
+				factor = 2
+				FROM = { trait = brave }
+			}
+			modifier = {
+				factor = 0
+				ROOT = {
+					combat_rating_diff = {
+						who = FROM
+						value >= 10
+					}
+				}
+			}
+		}
+	}
+}

@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Relíquias perdidas
+
+- **32 relíquias para buscar ou ganhar e 3 artefatos iniciais.** Cada uma existe uma vez só no mundo. A decisão de busca segue um rumor, e o jogador escolhe ir em pessoa (Martial), pagar alguém ou estudar (Learning), vendo a chance antes. Uma busca a cada três anos (dez para a IA).
+- **Dragões da Ibéria:** oito relíquias escondidas na península. Entram no roubo e no duelo que já existiam. Quem junta três pode voltá-las contra outro senhor da Ibéria por dez anos: -40 de combate, ou -100 se for a Tiamat, com queda de moral e de opinião dos vassalos.
+- **Egito:** oito relíquias, para qualquer governante kemetic em qualquer lugar do mapa, inclusive criado no Ruler Designer. Com três delas, a capital ganha a Casa da Vida e adota a religião, com três histórias depois.
+- **Eslavos e irlandeses:** quatro e três relíquias, com o bosque e a colina de luz para quem junta três.
+- **Roubo e duelo por relíquia da própria fé**, também para egípcios, eslavos e irlandeses. Uma decisão mostra quem tem cada uma.
+- **Tiber Septim:** Horn of the Windcaller, máscara do nono sacerdote, um Elder Scroll e o escudo dos Quinhentos nos capítulos 4, 5, 6 e 9. Depois do capítulo 1, ele e os herdeiros podem buscar Dawnbreaker, Azura's Star, Spellbreaker, Auriel's Bow e Ebony Mail.
+- **Merlin** começa com o Staff of the First Oak, que passa para o Arthur se ele morrer. **Ramesses** começa com a Khopesh of Kadesh. **Carlos Magno** começa só com a armadura do arcanjo.
+
 ### The Last Prayer: os panteões eslavo, irlandês e egípcio
 
 - **14 deuses novos:** Perun, Svetovit, Veles, Mokosh, Svarog e Morana. Nuada, Lugh, Morrígan e Dagda. Rá, Sekhmet, Set e Thoth. Cada um tem domínio, artefato próprio e linhagem própria, que adormecem quando o panteão é esquecido.
