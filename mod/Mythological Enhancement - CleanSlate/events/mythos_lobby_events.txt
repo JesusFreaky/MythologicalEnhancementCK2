@@ -1277,3 +1277,30 @@ character_event = {
 		name = OK
 	}
 }
+
+# Prepared Invasion do Davakonus: dispensa os voluntarios acumulados antes do limite (uma vez so)
+character_event = {
+	id = LOBBY.5
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268302
+		ai = yes
+		NOT = { has_character_flag = lobby_invasion_ok }
+		any_war = {
+			using_cb = viking_invasion
+			attacker = { character = 268302 }
+		}
+	}
+
+	immediate = {
+		set_character_flag = lobby_invasion_ok
+		disband_event_forces = prepared_invasion
+	}
+
+	option = {
+		name = OK
+	}
+}

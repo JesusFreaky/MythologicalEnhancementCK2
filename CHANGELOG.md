@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Prepared Invasion com limite (26/12/2026)
+
+- Quem prepara uma invasão só recebe voluntários enquanto tiver menos de 1,25 vez a força do alvo. Antes o limite era de 4 vezes, e cada leva era calculada sobre o exército que já tinha crescido com as anteriores.
+- Vale para todos os governantes que podem preparar invasões, inclusive jogadores.
+- Em campanhas já começadas, se o Davakonus da IA estiver nessa guerra, os voluntários dele vão embora uma vez, ao carregar o save.
+- Ainda não testado em jogo.
+
 ### Ninguém mais herda o rosto único (26/12/2026)
 
 - Filhos, debutantes, cônjuges e cortesãos copiavam o rosto único do pai ou do governante (Carlos Magno, Vlad e outros). Agora recebem o rosto comum da cultura ao nascer, ao serem contratados e ao chegar à maioridade.
