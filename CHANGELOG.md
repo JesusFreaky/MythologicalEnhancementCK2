@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Davakonus volta a ser dragão (26/12/2026)
+
+- Davakonus perdia os traços Dragon e Hel Dragon ao carregar o jogo, porque eles só aceitavam as raças antigas de dragão e não reconheciam o rosto próprio dele. Agora reconhecem os três rostos.
+- Em campanhas já começadas sem os traços, eles voltam uma vez, ao carregar o save.
+- Comandantes, sacerdotes, espiões e outros personagens criados para um governante com rosto próprio não copiam mais o rosto dele.
+- Ainda não testado em jogo.
+
 ### Vassalos com o rosto do senhor e números de nível (26/12/2026)
 
 - **Vassalos com o rosto do senhor**: prefeitos, bispos e barões gerados no começo da campanha copiavam o rosto de quem tem retrato próprio, como Kratos, Davakonus e Carlos Magno. Agora o primeiro dia devolve a cultura e o rosto certos ao reino inteiro, não só à corte. A correção também roda ao carregar uma campanha já começada.

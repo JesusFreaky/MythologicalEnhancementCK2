@@ -1198,3 +1198,32 @@ character_event = {
 		name = OK
 	}
 }
+
+# Davakonus perdeu os tracos de dragao ao carregar as versoes de 26/12/2026
+character_event = {
+	id = LOBBY.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268302
+		NOT = { has_character_flag = lobby_dragon_ok }
+	}
+
+	immediate = {
+		set_character_flag = lobby_dragon_ok
+		if = {
+			limit = { NOT = { trait = dragon } }
+			add_trait = dragon
+		}
+		if = {
+			limit = { NOT = { trait = heldragon } }
+			add_trait = heldragon
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
