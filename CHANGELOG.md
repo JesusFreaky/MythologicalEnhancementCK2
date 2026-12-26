@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### A Última Vela, etapa 2: o Fogo que liga todas as tramas
+
+- **O Fogo.** O mundo tem doze regiões que podem queimar. Uma região pega fogo quando a trama dali acaba mal e passa para as vizinhas. Condados atingidos perdem impostos e ficam mais rebeldes.
+- **Cinco graus, com aviso para todos:** brasa, faísca, chama, incêndio e o mundo em chamas. Alimentado, o Fogo chega ao último grau em uns 80 anos. Apagado sempre que dá, demora até 230, perto do ano 1000 numa campanha de 769.
+- **Todas as tramas contam.** Trinta e seis acontecimentos que o mod já tinha, da Távola Redonda ao Ragnarök, somam ou tiram Fogo. A decisão "The Ledger" abre o livro com tudo o que já pesou na campanha, as regiões que queimam e quem está de que lado.
+- **O Estranho** visita os governantes do mundo, com um texto próprio para cada tipo de personagem, de Tiamat ao Papa. Cada um escolhe: ajudar quem quer um mundo sem dono, ficar de fora, defender a convivência ou jurar de um lado e contar tudo ao outro. Quando o incêndio chega, ele volta, e dá para manter a palavra ou trair.
+- **Os panteões escolhem o próprio lado:** guerra contra o Céu, neutralidade ou convivência. O que aconteceu na campanha pesa, e o jogador que reza para eles também. Podem mudar de ideia uma vez no fim.
+- **Decisões novas:** "Put Out the Fire", para qualquer governante independente cuja região queima, inclusive monstros, e "Feed the Fire", para monstros e aliados do Estranho.
+- **Uma guerra enorme por vez.** Conselho das Asas, mundo contra Tiamat, Longa Noite, Guerra dos Vivos, Guerra do Crescente, os Mil Anos de Zahhak e o Fimbulwinter esperam a vez uma da outra.
+- **Perdição:** a cadeira vazia agora é uma mentira contada ao rei. O Céu nunca ficou sem dono.
+- Oito eventos soltos conforme o Fogo cresce. A Hope também cai quando quatro ou oito regiões queimam.
+
 ### A Última Vela, etapa 1: a humanidade perto do fim
 
 - **As velas do mundo.** A humanidade tem uma conta única, a Hope, que começa em 80 e vai de 0 a 100. Ela cai quando os monstros dominam mais condados ou tomam Roma, Constantinopla, Jerusalém, Meca ou Bagdá, e também com Tiamat, Zahhak, a Noite Eterna, o Fenrir e o Fimbulwinter. A decisão "Count the Candles" mostra o número e tudo o que está pesando naquele ano.

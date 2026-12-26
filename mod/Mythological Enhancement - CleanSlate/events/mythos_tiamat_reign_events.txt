@@ -644,6 +644,7 @@ character_event = {
 	hide_window = yes
 	is_triggered_only = yes
 	trigger = {
+		NOT = { cdl_world_at_war_trigger = yes }
 		has_character_flag = tiamat_avatar
 		has_character_flag = tiamat_reign
 		independent = yes
@@ -1049,6 +1050,7 @@ character_event = {
 						earmark = world_alliance
 					}
 				}
+				cdl_great_war_effect = yes
 				unsafe_war = {
 					target = ROOT
 					casus_belli = world_against_tiamat

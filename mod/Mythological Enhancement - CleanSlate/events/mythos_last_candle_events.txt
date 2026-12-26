@@ -119,6 +119,18 @@ character_event = {
 		}
 		if = {
 			limit = {
+				check_variable = { which = global_cdl_hearths value >= 4 }
+			}
+			change_variable = { which = global_cdl_hope value = -1 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = global_cdl_hearths value >= 8 }
+			}
+			change_variable = { which = global_cdl_hope value = -1 }
+		}
+		if = {
+			limit = {
 				c_roma = {
 					holder_scope = {
 						OR = {
@@ -236,6 +248,7 @@ character_event = {
 				long_character_event = { id = CANDLE.13 days = 5 }
 			}
 		}
+		character_event = { id = CANDLE.200 }
 		any_player = {
 			character_event = { id = CANDLE.2 days = 40 random = 250 }
 		}
@@ -666,6 +679,18 @@ long_character_event = {
 				c_targoviste = { location = { check_variable = { which = fenrir_chain value >= 75 } } }
 			}
 			custom_tooltip = { text = cdl_t_fen }
+		}
+		if = {
+			limit = {
+				check_variable = { which = global_cdl_hearths value >= 4 }
+			}
+			custom_tooltip = { text = cdl_t_he4 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = global_cdl_hearths value >= 8 }
+			}
+			custom_tooltip = { text = cdl_t_he8 }
 		}
 		if = {
 			limit = {
@@ -5298,6 +5323,5703 @@ long_character_event = {
 		change_martial = 1
 		ai_chance = {
 			factor = 50
+		}
+	}
+}
+
+# Relogio do Fogo: chamado uma vez por ano pelo relogio das velas
+character_event = {
+	id = CANDLE.200
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = cdl_on
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_fire_on }
+			}
+			set_global_flag = cdl_fire_on
+			set_variable = { which = global_cdl_fire value = 0 }
+			set_variable = { which = global_cdl_hearths value = 0 }
+			set_variable = { which = global_cdl_unbound value = 0 }
+			set_variable = { which = global_cdl_table value = 0 }
+			any_player = {
+				long_character_event = { id = CANDLE.201 days = 300 }
+			}
+		}
+		clr_global_flag = cdl_new_brit
+		clr_global_flag = cdl_new_iber
+		clr_global_flag = cdl_new_gaul
+		clr_global_flag = cdl_new_germ
+		clr_global_flag = cdl_new_ital
+		clr_global_flag = cdl_new_hell
+		clr_global_flag = cdl_new_north
+		clr_global_flag = cdl_new_east
+		clr_global_flag = cdl_new_levt
+		clr_global_flag = cdl_new_pers
+		clr_global_flag = cdl_new_nile
+		clr_global_flag = cdl_new_sand
+		change_variable = { which = global_cdl_fire value = 0.1 }
+		set_variable = { which = global_cdl_step which = global_cdl_hearths }
+		divide_variable = { which = global_cdl_step value = 40 }
+		change_variable = { which = global_cdl_fire which = global_cdl_step }
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_round }
+				has_global_flag = round_table_founded
+			}
+			set_global_flag = cdl_b_round
+			change_variable = { which = global_cdl_fire value = -3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_grail }
+				has_global_flag = found_the_holy_grail
+			}
+			set_global_flag = cdl_b_grail
+			change_variable = { which = global_cdl_fire value = -5 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_brdrag }
+				has_global_flag = dragons_over_britain
+			}
+			set_global_flag = cdl_b_brdrag
+			change_variable = { which = global_cdl_fire value = 4 }
+			cdl_light_brit_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_saxon }
+				has_global_flag = saxon_coalition_done
+			}
+			set_global_flag = cdl_b_saxon
+			change_variable = { which = global_cdl_fire value = 3 }
+			cdl_light_brit_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_camlann }
+				has_global_flag = camlann_dead_rose
+			}
+			set_global_flag = cdl_b_camlann
+			change_variable = { which = global_cdl_fire value = 5 }
+			cdl_light_brit_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_tiamat }
+				has_global_flag = tiamat_released
+			}
+			set_global_flag = cdl_b_tiamat
+			change_variable = { which = global_cdl_fire value = 6 }
+			cdl_light_iber_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_devour }
+				has_global_flag = tiamat_devoured
+			}
+			set_global_flag = cdl_b_devour
+			change_variable = { which = global_cdl_fire value = 3 }
+			cdl_light_iber_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_sleeps }
+				has_global_flag = tiamat_sleeps
+			}
+			set_global_flag = cdl_b_sleeps
+			change_variable = { which = global_cdl_fire value = -5 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_wings }
+				has_global_flag = council_of_wings
+			}
+			set_global_flag = cdl_b_wings
+			change_variable = { which = global_cdl_fire value = 3 }
+			cdl_light_iber_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_septim }
+				has_global_flag = septim_dominion_founded
+			}
+			set_global_flag = cdl_b_septim
+			change_variable = { which = global_cdl_fire value = -2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_irmburn }
+				has_global_flag = irm_burnt
+			}
+			set_global_flag = cdl_b_irmburn
+			change_variable = { which = global_cdl_fire value = 3 }
+			cdl_light_germ_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_irmaach }
+				has_global_flag = irm_aachen
+			}
+			set_global_flag = cdl_b_irmaach
+			change_variable = { which = global_cdl_fire value = 3 }
+			cdl_light_germ_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_irmspar }
+				has_global_flag = irm_spared
+			}
+			set_global_flag = cdl_b_irmspar
+			change_variable = { which = global_cdl_fire value = -2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_irmplan }
+				has_global_flag = irm_planted
+			}
+			set_global_flag = cdl_b_irmplan
+			change_variable = { which = global_cdl_fire value = -3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_winter }
+				has_global_flag = fim_on
+			}
+			set_global_flag = cdl_b_winter
+			change_variable = { which = global_cdl_fire value = 4 }
+			cdl_light_north_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_dawn }
+				has_global_flag = fim_end_dawn
+			}
+			set_global_flag = cdl_b_dawn
+			change_variable = { which = global_cdl_fire value = -8 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_hold }
+				has_global_flag = fim_end_hold
+			}
+			set_global_flag = cdl_b_hold
+			change_variable = { which = global_cdl_fire value = -4 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_frost }
+				has_global_flag = fim_end_frost
+			}
+			set_global_flag = cdl_b_frost
+			change_variable = { which = global_cdl_fire value = 5 }
+			cdl_light_north_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_ash }
+				has_global_flag = fim_end_ash
+			}
+			set_global_flag = cdl_b_ash
+			change_variable = { which = global_cdl_fire value = 8 }
+			cdl_light_north_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_giabill }
+				has_global_flag = gia_end_collect
+			}
+			set_global_flag = cdl_b_giabill
+			change_variable = { which = global_cdl_fire value = 5 }
+			cdl_light_north_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_gialedg }
+				has_global_flag = gia_end_ledger
+			}
+			set_global_flag = cdl_b_gialedg
+			change_variable = { which = global_cdl_fire value = -2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_giapeac }
+				has_global_flag = gia_end_peace
+			}
+			set_global_flag = cdl_b_giapeac
+			change_variable = { which = global_cdl_fire value = -4 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_longnig }
+				has_global_flag = bm_ln_war
+			}
+			set_global_flag = cdl_b_longnig
+			change_variable = { which = global_cdl_fire value = 5 }
+			cdl_light_east_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_endless }
+				has_global_flag = bm_endless_night
+			}
+			set_global_flag = cdl_b_endless
+			change_variable = { which = global_cdl_fire value = 4 }
+			cdl_light_east_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_child }
+				has_global_flag = bm_child_free
+			}
+			set_global_flag = cdl_b_child
+			change_variable = { which = global_cdl_fire value = -3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_zahhak }
+				has_global_flag = garsh_zahhak_out
+			}
+			set_global_flag = cdl_b_zahhak
+			change_variable = { which = global_cdl_fire value = 6 }
+			cdl_light_pers_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_snakes }
+				has_global_flag = garsh_end_snakes
+			}
+			set_global_flag = cdl_b_snakes
+			change_variable = { which = global_cdl_fire value = 8 }
+			cdl_light_pers_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_zahdead }
+				OR = {
+					has_global_flag = garsh_end_crown
+					has_global_flag = garsh_end_fire
+					has_global_flag = garsh_end_sleep
+				}
+			}
+			set_global_flag = cdl_b_zahdead
+			change_variable = { which = global_cdl_fire value = -6 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_ramess }
+				has_global_flag = ramesses_reborn
+			}
+			set_global_flag = cdl_b_ramess
+			change_variable = { which = global_cdl_fire value = 2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_apep }
+				has_global_flag = pharaoh_apep_awake
+			}
+			set_global_flag = cdl_b_apep
+			change_variable = { which = global_cdl_fire value = 4 }
+			cdl_light_nile_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_apepend }
+				has_global_flag = pharaoh_apep_over
+			}
+			set_global_flag = cdl_b_apepend
+			change_variable = { which = global_cdl_fire value = -3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_kemet }
+				has_global_flag = pharaoh_kemet
+			}
+			set_global_flag = cdl_b_kemet
+			change_variable = { which = global_cdl_fire value = 2 }
+			cdl_light_nile_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_march }
+				has_global_flag = necrom_walking
+			}
+			set_global_flag = cdl_b_march
+			change_variable = { which = global_cdl_fire value = 5 }
+			cdl_light_sand_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_lampend }
+				has_global_flag = necrom_lamp_end
+			}
+			set_global_flag = cdl_b_lampend
+			change_variable = { which = global_cdl_fire value = 3 }
+			cdl_light_nile_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_godkill }
+				OR = {
+					has_global_flag = lp_dead_1
+					has_global_flag = lp_dead_2
+					has_global_flag = lp_dead_3
+					has_global_flag = lp_dead_4
+					has_global_flag = lp_dead_5
+					has_global_flag = lp_dead_6
+					has_global_flag = lp_dead_7
+					has_global_flag = lp_dead_8
+					has_global_flag = lp_dead_9
+					has_global_flag = lp_dead_10
+					has_global_flag = lp_dead_11
+					has_global_flag = lp_dead_12
+					has_global_flag = lp_dead_13
+					has_global_flag = lp_dead_14
+					has_global_flag = lp_dead_15
+					has_global_flag = lp_dead_16
+					has_global_flag = lp_dead_17
+					has_global_flag = lp_dead_18
+					has_global_flag = lp_dead_19
+					has_global_flag = lp_dead_20
+					has_global_flag = lp_dead_21
+					has_global_flag = lp_dead_22
+					has_global_flag = lp_dead_23
+					has_global_flag = lp_dead_24
+					has_global_flag = lp_dead_25
+					has_global_flag = lp_dead_26
+				}
+			}
+			set_global_flag = cdl_b_godkill
+			change_variable = { which = global_cdl_fire value = 4 }
+			cdl_light_hell_effect = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_dawnbr }
+				has_global_flag = sm_found_dawnbreaker
+			}
+			set_global_flag = cdl_b_dawnbr
+			change_variable = { which = global_cdl_fire value = -2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_chair }
+				has_global_flag = cdl_chair_taken
+			}
+			set_global_flag = cdl_b_chair
+			change_variable = { which = global_cdl_fire value = 6 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_b_kept }
+				has_global_flag = cdl_chair_guarded
+			}
+			set_global_flag = cdl_b_kept
+			change_variable = { which = global_cdl_fire value = -6 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = global_cdl_fire value >= 100 }
+			}
+			set_variable = { which = global_cdl_fire value = 100 }
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { which = global_cdl_fire value >= 0 } }
+			}
+			set_variable = { which = global_cdl_fire value = 0 }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_on
+				NOT = { has_global_flag = cdl_fire_2 }
+				OR = {
+					AND = {
+						check_variable = { which = global_cdl_fire value >= 15 }
+						had_global_flag = { flag = cdl_on years >= 20 }
+					}
+					had_global_flag = { flag = cdl_on years >= 70 }
+				}
+			}
+			set_global_flag = cdl_fire_2
+			if = {
+				limit = {
+					NOT = { check_variable = { which = global_cdl_fire value >= 15 } }
+				}
+				set_variable = { which = global_cdl_fire value = 15 }
+			}
+			any_player = {
+				long_character_event = { id = CANDLE.202 days = 5 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_2
+				NOT = { has_global_flag = cdl_fire_3 }
+				OR = {
+					AND = {
+						check_variable = { which = global_cdl_fire value >= 35 }
+						had_global_flag = { flag = cdl_on years >= 40 }
+					}
+					had_global_flag = { flag = cdl_on years >= 130 }
+				}
+			}
+			set_global_flag = cdl_fire_3
+			if = {
+				limit = {
+					NOT = { check_variable = { which = global_cdl_fire value >= 35 } }
+				}
+				set_variable = { which = global_cdl_fire value = 35 }
+			}
+			any_player = {
+				long_character_event = { id = CANDLE.203 days = 5 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_3
+				NOT = { has_global_flag = cdl_fire_4 }
+				OR = {
+					AND = {
+						check_variable = { which = global_cdl_fire value >= 55 }
+						had_global_flag = { flag = cdl_on years >= 60 }
+					}
+					had_global_flag = { flag = cdl_on years >= 185 }
+				}
+			}
+			set_global_flag = cdl_fire_4
+			if = {
+				limit = {
+					NOT = { check_variable = { which = global_cdl_fire value >= 55 } }
+				}
+				set_variable = { which = global_cdl_fire value = 55 }
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_brit
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						region = world_europe_west_british_isles
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_iber
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						region = world_europe_west_iberia
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_gaul
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						region = world_europe_west_gaul
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_germ
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						region = world_europe_west_germania
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_ital
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						OR = {
+							region = world_europe_south_italy
+							region = world_europe_south_sicily
+							region = world_europe_south_sardinia_corsica
+						}
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_hell
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						OR = {
+							region = world_europe_south_east
+							region = world_middle_east_asia_minor
+						}
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_north
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						region = world_europe_north
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_east
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						OR = {
+							region = world_europe_east
+							region = world_steppe_west
+						}
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_levt
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						OR = {
+							region = world_middle_east_levant
+							region = world_middle_east_arabia
+						}
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_pers
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						region = world_middle_east_persia
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_nile
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						OR = {
+							region = world_africa_north_nile
+							region = world_africa_east
+						}
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_burn_sand
+				}
+				any_province = {
+					limit = {
+						has_owner = yes
+						OR = {
+							region = world_africa_north_west
+							region = world_africa_west
+						}
+					}
+					remove_province_modifier = cdl_smoke
+					remove_province_modifier = cdl_blaze
+					random = {
+						chance = 25
+						if = {
+							limit = {
+								has_global_flag = cdl_fire_4
+							}
+							add_province_modifier = { name = cdl_blaze years = 15 }
+						}
+						else = {
+							add_province_modifier = { name = cdl_smoke years = 15 }
+						}
+					}
+				}
+			}
+			any_player = {
+				long_character_event = { id = CANDLE.204 days = 5 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_4
+				NOT = { has_global_flag = cdl_fire_5 }
+				OR = {
+					AND = {
+						check_variable = { which = global_cdl_fire value >= 80 }
+						had_global_flag = { flag = cdl_on years >= 80 }
+					}
+					had_global_flag = { flag = cdl_on years >= 230 }
+				}
+			}
+			set_global_flag = cdl_fire_5
+			if = {
+				limit = {
+					NOT = { check_variable = { which = global_cdl_fire value >= 80 } }
+				}
+				set_variable = { which = global_cdl_fire value = 80 }
+			}
+			any_player = {
+				long_character_event = { id = CANDLE.205 days = 5 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						had_global_flag = { flag = cdl_on years >= 25 }
+						NOT = { check_variable = { which = global_cdl_hearths value >= 1 } }
+					}
+					AND = {
+						had_global_flag = { flag = cdl_on years >= 60 }
+						NOT = { check_variable = { which = global_cdl_hearths value >= 3 } }
+					}
+					AND = {
+						had_global_flag = { flag = cdl_on years >= 100 }
+						NOT = { check_variable = { which = global_cdl_hearths value >= 5 } }
+					}
+					AND = {
+						had_global_flag = { flag = cdl_on years >= 140 }
+						NOT = { check_variable = { which = global_cdl_hearths value >= 7 } }
+					}
+					AND = {
+						had_global_flag = { flag = cdl_on years >= 180 }
+						NOT = { check_variable = { which = global_cdl_hearths value >= 9 } }
+					}
+					AND = {
+						had_global_flag = { flag = cdl_on years >= 215 }
+						NOT = { check_variable = { which = global_cdl_hearths value >= 11 } }
+					}
+				}
+			}
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_brit
+							AND = {
+								has_global_flag = cdl_doused_brit
+								NOT = { had_global_flag = { flag = cdl_doused_brit years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_gaul
+							has_global_flag = cdl_burn_north
+						}
+					}
+					cdl_light_brit_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_iber
+							AND = {
+								has_global_flag = cdl_doused_iber
+								NOT = { had_global_flag = { flag = cdl_doused_iber years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_gaul
+							has_global_flag = cdl_burn_sand
+						}
+					}
+					cdl_light_iber_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_gaul
+							AND = {
+								has_global_flag = cdl_doused_gaul
+								NOT = { had_global_flag = { flag = cdl_doused_gaul years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_brit
+							has_global_flag = cdl_burn_iber
+							has_global_flag = cdl_burn_germ
+							has_global_flag = cdl_burn_ital
+						}
+					}
+					cdl_light_gaul_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_germ
+							AND = {
+								has_global_flag = cdl_doused_germ
+								NOT = { had_global_flag = { flag = cdl_doused_germ years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_gaul
+							has_global_flag = cdl_burn_ital
+							has_global_flag = cdl_burn_north
+							has_global_flag = cdl_burn_east
+						}
+					}
+					cdl_light_germ_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_ital
+							AND = {
+								has_global_flag = cdl_doused_ital
+								NOT = { had_global_flag = { flag = cdl_doused_ital years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_gaul
+							has_global_flag = cdl_burn_germ
+							has_global_flag = cdl_burn_hell
+						}
+					}
+					cdl_light_ital_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_hell
+							AND = {
+								has_global_flag = cdl_doused_hell
+								NOT = { had_global_flag = { flag = cdl_doused_hell years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_ital
+							has_global_flag = cdl_burn_east
+							has_global_flag = cdl_burn_levt
+						}
+					}
+					cdl_light_hell_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_north
+							AND = {
+								has_global_flag = cdl_doused_north
+								NOT = { had_global_flag = { flag = cdl_doused_north years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_brit
+							has_global_flag = cdl_burn_germ
+							has_global_flag = cdl_burn_east
+						}
+					}
+					cdl_light_north_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_east
+							AND = {
+								has_global_flag = cdl_doused_east
+								NOT = { had_global_flag = { flag = cdl_doused_east years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_germ
+							has_global_flag = cdl_burn_north
+							has_global_flag = cdl_burn_hell
+							has_global_flag = cdl_burn_pers
+						}
+					}
+					cdl_light_east_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_levt
+							AND = {
+								has_global_flag = cdl_doused_levt
+								NOT = { had_global_flag = { flag = cdl_doused_levt years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_hell
+							has_global_flag = cdl_burn_pers
+							has_global_flag = cdl_burn_nile
+						}
+					}
+					cdl_light_levt_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_pers
+							AND = {
+								has_global_flag = cdl_doused_pers
+								NOT = { had_global_flag = { flag = cdl_doused_pers years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_levt
+							has_global_flag = cdl_burn_east
+						}
+					}
+					cdl_light_pers_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_nile
+							AND = {
+								has_global_flag = cdl_doused_nile
+								NOT = { had_global_flag = { flag = cdl_doused_nile years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_levt
+							has_global_flag = cdl_burn_sand
+						}
+					}
+					cdl_light_nile_effect = yes
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_global_flag = cdl_burn_sand
+							AND = {
+								has_global_flag = cdl_doused_sand
+								NOT = { had_global_flag = { flag = cdl_doused_sand years >= 15 } }
+							}
+						}
+					}
+					modifier = {
+						factor = 8
+						OR = {
+							has_global_flag = cdl_burn_iber
+							has_global_flag = cdl_burn_nile
+						}
+					}
+					cdl_light_sand_effect = yes
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = cdl_fire_2
+			}
+			random = {
+				chance = 8
+				random_list = {
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_brit
+								AND = {
+									has_global_flag = cdl_doused_brit
+									NOT = { had_global_flag = { flag = cdl_doused_brit years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_gaul
+								has_global_flag = cdl_burn_north
+							}
+						}
+						cdl_light_brit_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_iber
+								AND = {
+									has_global_flag = cdl_doused_iber
+									NOT = { had_global_flag = { flag = cdl_doused_iber years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_gaul
+								has_global_flag = cdl_burn_sand
+							}
+						}
+						cdl_light_iber_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_gaul
+								AND = {
+									has_global_flag = cdl_doused_gaul
+									NOT = { had_global_flag = { flag = cdl_doused_gaul years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_brit
+								has_global_flag = cdl_burn_iber
+								has_global_flag = cdl_burn_germ
+								has_global_flag = cdl_burn_ital
+							}
+						}
+						cdl_light_gaul_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_germ
+								AND = {
+									has_global_flag = cdl_doused_germ
+									NOT = { had_global_flag = { flag = cdl_doused_germ years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_gaul
+								has_global_flag = cdl_burn_ital
+								has_global_flag = cdl_burn_north
+								has_global_flag = cdl_burn_east
+							}
+						}
+						cdl_light_germ_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_ital
+								AND = {
+									has_global_flag = cdl_doused_ital
+									NOT = { had_global_flag = { flag = cdl_doused_ital years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_gaul
+								has_global_flag = cdl_burn_germ
+								has_global_flag = cdl_burn_hell
+							}
+						}
+						cdl_light_ital_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_hell
+								AND = {
+									has_global_flag = cdl_doused_hell
+									NOT = { had_global_flag = { flag = cdl_doused_hell years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_ital
+								has_global_flag = cdl_burn_east
+								has_global_flag = cdl_burn_levt
+							}
+						}
+						cdl_light_hell_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_north
+								AND = {
+									has_global_flag = cdl_doused_north
+									NOT = { had_global_flag = { flag = cdl_doused_north years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_brit
+								has_global_flag = cdl_burn_germ
+								has_global_flag = cdl_burn_east
+							}
+						}
+						cdl_light_north_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_east
+								AND = {
+									has_global_flag = cdl_doused_east
+									NOT = { had_global_flag = { flag = cdl_doused_east years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_germ
+								has_global_flag = cdl_burn_north
+								has_global_flag = cdl_burn_hell
+								has_global_flag = cdl_burn_pers
+							}
+						}
+						cdl_light_east_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_levt
+								AND = {
+									has_global_flag = cdl_doused_levt
+									NOT = { had_global_flag = { flag = cdl_doused_levt years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_hell
+								has_global_flag = cdl_burn_pers
+								has_global_flag = cdl_burn_nile
+							}
+						}
+						cdl_light_levt_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_pers
+								AND = {
+									has_global_flag = cdl_doused_pers
+									NOT = { had_global_flag = { flag = cdl_doused_pers years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_levt
+								has_global_flag = cdl_burn_east
+							}
+						}
+						cdl_light_pers_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_nile
+								AND = {
+									has_global_flag = cdl_doused_nile
+									NOT = { had_global_flag = { flag = cdl_doused_nile years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_levt
+								has_global_flag = cdl_burn_sand
+							}
+						}
+						cdl_light_nile_effect = yes
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								has_global_flag = cdl_burn_sand
+								AND = {
+									has_global_flag = cdl_doused_sand
+									NOT = { had_global_flag = { flag = cdl_doused_sand years >= 15 } }
+								}
+							}
+						}
+						modifier = {
+							factor = 8
+							OR = {
+								has_global_flag = cdl_burn_iber
+								has_global_flag = cdl_burn_nile
+							}
+						}
+						cdl_light_sand_effect = yes
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_2
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					OR = {
+						higher_tier_than = DUKE
+						AND = {
+							higher_tier_than = COUNT
+							sm_creature_trigger = yes
+						}
+					}
+					NOT = { has_character_flag = cdl_met }
+					NOT = { trait = god }
+					is_adult = yes
+					prisoner = no
+				}
+				long_character_event = { id = CANDLE.220 days = 30 random = 200 }
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					OR = {
+						higher_tier_than = DUKE
+						AND = {
+							higher_tier_than = COUNT
+							sm_creature_trigger = yes
+						}
+					}
+					NOT = { has_character_flag = cdl_met }
+					NOT = { trait = god }
+					is_adult = yes
+					prisoner = no
+				}
+				long_character_event = { id = CANDLE.220 days = 30 random = 200 }
+			}
+			any_player = {
+				limit = {
+					NOT = { has_character_flag = cdl_met }
+					NOT = { trait = god }
+					is_adult = yes
+					prisoner = no
+				}
+				long_character_event = { id = CANDLE.220 days = 60 random = 200 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_4
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					had_character_flag = { flag = cdl_met years >= 8 }
+					NOT = { has_character_flag = cdl_met2 }
+					prisoner = no
+				}
+				long_character_event = { id = CANDLE.221 days = 30 random = 200 }
+			}
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					had_character_flag = { flag = cdl_met years >= 8 }
+					NOT = { has_character_flag = cdl_met2 }
+					prisoner = no
+				}
+				long_character_event = { id = CANDLE.221 days = 30 random = 200 }
+			}
+			any_player = {
+				limit = {
+					had_character_flag = { flag = cdl_met years >= 8 }
+					NOT = { has_character_flag = cdl_met2 }
+					prisoner = no
+				}
+				long_character_event = { id = CANDLE.221 days = 60 random = 200 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_fire_3
+				NOT = { has_global_flag = cdl_pan_asked }
+			}
+			set_global_flag = cdl_pan_asked
+			any_player = {
+				limit = {
+					OR = {
+						cdl_of_olympus_trigger = yes
+						cdl_of_asgard_trigger = yes
+						cdl_of_perun_trigger = yes
+						cdl_of_tuatha_trigger = yes
+						cdl_of_kemet_trigger = yes
+					}
+				}
+				long_character_event = { id = CANDLE.230 days = 60 }
+			}
+		}
+		else_if = {
+			limit = {
+				had_global_flag = { flag = cdl_pan_asked years >= 1 }
+				NOT = { has_global_flag = cdl_pan_done }
+			}
+			set_global_flag = cdl_pan_done
+			random_list = {
+				45 = {
+					modifier = {
+						factor = 2
+						has_global_flag = cdl_b_godkill
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_olympus_w
+					}
+					clr_global_flag = cdl_pan_olympus_n
+					clr_global_flag = cdl_pan_olympus_t
+					set_global_flag = cdl_pan_olympus_w
+				}
+				30 = {
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_olympus_n
+					}
+					clr_global_flag = cdl_pan_olympus_w
+					clr_global_flag = cdl_pan_olympus_t
+					set_global_flag = cdl_pan_olympus_n
+				}
+				25 = {
+					modifier = {
+						factor = 2
+						has_global_flag = septim_dominion_founded
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_olympus_t
+					}
+					clr_global_flag = cdl_pan_olympus_w
+					clr_global_flag = cdl_pan_olympus_n
+					set_global_flag = cdl_pan_olympus_t
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = fim_gods_dead
+				}
+				set_global_flag = cdl_pan_asgard_gone
+			}
+			else = {
+				random_list = {
+					45 = {
+						modifier = {
+							factor = 0.1
+							has_global_flag = fim_end_dawn
+						}
+						modifier = {
+							factor = 2
+							OR = {
+								has_global_flag = irm_burnt
+								has_global_flag = irm_aachen
+							}
+						}
+						modifier = {
+							factor = 3
+							has_global_flag = cdl_say_asgard_w
+						}
+						clr_global_flag = cdl_pan_asgard_n
+						clr_global_flag = cdl_pan_asgard_t
+						set_global_flag = cdl_pan_asgard_w
+					}
+					30 = {
+						modifier = {
+							factor = 3
+							has_global_flag = cdl_say_asgard_n
+						}
+						clr_global_flag = cdl_pan_asgard_w
+						clr_global_flag = cdl_pan_asgard_t
+						set_global_flag = cdl_pan_asgard_n
+					}
+					25 = {
+						modifier = {
+							factor = 4
+							has_global_flag = fim_end_dawn
+						}
+						modifier = {
+							factor = 2
+							has_global_flag = irm_planted
+						}
+						modifier = {
+							factor = 2
+							has_global_flag = gia_end_peace
+						}
+						modifier = {
+							factor = 3
+							has_global_flag = cdl_say_asgard_t
+						}
+						clr_global_flag = cdl_pan_asgard_w
+						clr_global_flag = cdl_pan_asgard_n
+						set_global_flag = cdl_pan_asgard_t
+					}
+				}
+			}
+			random_list = {
+				35 = {
+					modifier = {
+						factor = 1.5
+						has_global_flag = bm_endless_night
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_perun_w
+					}
+					clr_global_flag = cdl_pan_perun_n
+					clr_global_flag = cdl_pan_perun_t
+					set_global_flag = cdl_pan_perun_w
+				}
+				40 = {
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_perun_n
+					}
+					clr_global_flag = cdl_pan_perun_w
+					clr_global_flag = cdl_pan_perun_t
+					set_global_flag = cdl_pan_perun_n
+				}
+				25 = {
+					modifier = {
+						factor = 1.5
+						has_global_flag = bm_child_free
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_perun_t
+					}
+					clr_global_flag = cdl_pan_perun_w
+					clr_global_flag = cdl_pan_perun_n
+					set_global_flag = cdl_pan_perun_t
+				}
+			}
+			random_list = {
+				15 = {
+					modifier = {
+						factor = 2
+						has_global_flag = saxon_coalition_done
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_tuatha_w
+					}
+					clr_global_flag = cdl_pan_tuatha_n
+					clr_global_flag = cdl_pan_tuatha_t
+					set_global_flag = cdl_pan_tuatha_w
+				}
+				50 = {
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_tuatha_n
+					}
+					clr_global_flag = cdl_pan_tuatha_w
+					clr_global_flag = cdl_pan_tuatha_t
+					set_global_flag = cdl_pan_tuatha_n
+				}
+				35 = {
+					modifier = {
+						factor = 2
+						has_global_flag = found_the_holy_grail
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_tuatha_t
+					}
+					clr_global_flag = cdl_pan_tuatha_w
+					clr_global_flag = cdl_pan_tuatha_n
+					set_global_flag = cdl_pan_tuatha_t
+				}
+			}
+			random_list = {
+				40 = {
+					modifier = {
+						factor = 1.5
+						has_global_flag = pharaoh_kemet
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_kemet_w
+					}
+					clr_global_flag = cdl_pan_kemet_n
+					clr_global_flag = cdl_pan_kemet_t
+					set_global_flag = cdl_pan_kemet_w
+				}
+				30 = {
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_kemet_n
+					}
+					clr_global_flag = cdl_pan_kemet_w
+					clr_global_flag = cdl_pan_kemet_t
+					set_global_flag = cdl_pan_kemet_n
+				}
+				30 = {
+					modifier = {
+						factor = 1.5
+						has_global_flag = pharaoh_apep_over
+					}
+					modifier = {
+						factor = 3
+						has_global_flag = cdl_say_kemet_t
+					}
+					clr_global_flag = cdl_pan_kemet_w
+					clr_global_flag = cdl_pan_kemet_n
+					set_global_flag = cdl_pan_kemet_t
+				}
+			}
+			any_player = {
+				long_character_event = { id = CANDLE.232 days = 20 }
+			}
+		}
+		else_if = {
+			limit = {
+				had_global_flag = { flag = cdl_fire_5 years >= 1 }
+				has_global_flag = cdl_pan_done
+				NOT = { has_global_flag = cdl_pan_done2 }
+			}
+			set_global_flag = cdl_pan_done2
+			random = {
+				chance = 25
+				set_global_flag = cdl_pan_moved
+				if = {
+					limit = {
+						has_global_flag = cdl_pan_olympus_w
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_olympus_w
+							clr_global_flag = cdl_pan_olympus_t
+							set_global_flag = cdl_pan_olympus_n
+						}
+						50 = {
+							clr_global_flag = cdl_pan_olympus_w
+							clr_global_flag = cdl_pan_olympus_n
+							set_global_flag = cdl_pan_olympus_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_olympus_n
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_olympus_n
+							clr_global_flag = cdl_pan_olympus_t
+							set_global_flag = cdl_pan_olympus_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_olympus_w
+							clr_global_flag = cdl_pan_olympus_n
+							set_global_flag = cdl_pan_olympus_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_olympus_t
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_olympus_n
+							clr_global_flag = cdl_pan_olympus_t
+							set_global_flag = cdl_pan_olympus_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_olympus_w
+							clr_global_flag = cdl_pan_olympus_t
+							set_global_flag = cdl_pan_olympus_n
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = cdl_pan_asgard_gone }
+				}
+				random = {
+					chance = 25
+					set_global_flag = cdl_pan_moved
+					if = {
+						limit = {
+							has_global_flag = cdl_pan_asgard_w
+						}
+						random_list = {
+							50 = {
+								clr_global_flag = cdl_pan_asgard_w
+								clr_global_flag = cdl_pan_asgard_t
+								set_global_flag = cdl_pan_asgard_n
+							}
+							50 = {
+								clr_global_flag = cdl_pan_asgard_w
+								clr_global_flag = cdl_pan_asgard_n
+								set_global_flag = cdl_pan_asgard_t
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							has_global_flag = cdl_pan_asgard_n
+						}
+						random_list = {
+							50 = {
+								clr_global_flag = cdl_pan_asgard_n
+								clr_global_flag = cdl_pan_asgard_t
+								set_global_flag = cdl_pan_asgard_w
+							}
+							50 = {
+								clr_global_flag = cdl_pan_asgard_w
+								clr_global_flag = cdl_pan_asgard_n
+								set_global_flag = cdl_pan_asgard_t
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							has_global_flag = cdl_pan_asgard_t
+						}
+						random_list = {
+							50 = {
+								clr_global_flag = cdl_pan_asgard_n
+								clr_global_flag = cdl_pan_asgard_t
+								set_global_flag = cdl_pan_asgard_w
+							}
+							50 = {
+								clr_global_flag = cdl_pan_asgard_w
+								clr_global_flag = cdl_pan_asgard_t
+								set_global_flag = cdl_pan_asgard_n
+							}
+						}
+					}
+				}
+			}
+			random = {
+				chance = 25
+				set_global_flag = cdl_pan_moved
+				if = {
+					limit = {
+						has_global_flag = cdl_pan_perun_w
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_perun_w
+							clr_global_flag = cdl_pan_perun_t
+							set_global_flag = cdl_pan_perun_n
+						}
+						50 = {
+							clr_global_flag = cdl_pan_perun_w
+							clr_global_flag = cdl_pan_perun_n
+							set_global_flag = cdl_pan_perun_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_perun_n
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_perun_n
+							clr_global_flag = cdl_pan_perun_t
+							set_global_flag = cdl_pan_perun_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_perun_w
+							clr_global_flag = cdl_pan_perun_n
+							set_global_flag = cdl_pan_perun_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_perun_t
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_perun_n
+							clr_global_flag = cdl_pan_perun_t
+							set_global_flag = cdl_pan_perun_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_perun_w
+							clr_global_flag = cdl_pan_perun_t
+							set_global_flag = cdl_pan_perun_n
+						}
+					}
+				}
+			}
+			random = {
+				chance = 25
+				set_global_flag = cdl_pan_moved
+				if = {
+					limit = {
+						has_global_flag = cdl_pan_tuatha_w
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_tuatha_w
+							clr_global_flag = cdl_pan_tuatha_t
+							set_global_flag = cdl_pan_tuatha_n
+						}
+						50 = {
+							clr_global_flag = cdl_pan_tuatha_w
+							clr_global_flag = cdl_pan_tuatha_n
+							set_global_flag = cdl_pan_tuatha_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_tuatha_n
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_tuatha_n
+							clr_global_flag = cdl_pan_tuatha_t
+							set_global_flag = cdl_pan_tuatha_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_tuatha_w
+							clr_global_flag = cdl_pan_tuatha_n
+							set_global_flag = cdl_pan_tuatha_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_tuatha_t
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_tuatha_n
+							clr_global_flag = cdl_pan_tuatha_t
+							set_global_flag = cdl_pan_tuatha_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_tuatha_w
+							clr_global_flag = cdl_pan_tuatha_t
+							set_global_flag = cdl_pan_tuatha_n
+						}
+					}
+				}
+			}
+			random = {
+				chance = 25
+				set_global_flag = cdl_pan_moved
+				if = {
+					limit = {
+						has_global_flag = cdl_pan_kemet_w
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_kemet_w
+							clr_global_flag = cdl_pan_kemet_t
+							set_global_flag = cdl_pan_kemet_n
+						}
+						50 = {
+							clr_global_flag = cdl_pan_kemet_w
+							clr_global_flag = cdl_pan_kemet_n
+							set_global_flag = cdl_pan_kemet_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_kemet_n
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_kemet_n
+							clr_global_flag = cdl_pan_kemet_t
+							set_global_flag = cdl_pan_kemet_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_kemet_w
+							clr_global_flag = cdl_pan_kemet_n
+							set_global_flag = cdl_pan_kemet_t
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = cdl_pan_kemet_t
+					}
+					random_list = {
+						50 = {
+							clr_global_flag = cdl_pan_kemet_n
+							clr_global_flag = cdl_pan_kemet_t
+							set_global_flag = cdl_pan_kemet_w
+						}
+						50 = {
+							clr_global_flag = cdl_pan_kemet_w
+							clr_global_flag = cdl_pan_kemet_t
+							set_global_flag = cdl_pan_kemet_n
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pan_moved
+				}
+				any_player = {
+					long_character_event = { id = CANDLE.233 days = 20 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = cdl_new_brit
+					has_global_flag = cdl_new_iber
+					has_global_flag = cdl_new_gaul
+					has_global_flag = cdl_new_germ
+					has_global_flag = cdl_new_ital
+					has_global_flag = cdl_new_hell
+					has_global_flag = cdl_new_north
+					has_global_flag = cdl_new_east
+					has_global_flag = cdl_new_levt
+					has_global_flag = cdl_new_pers
+					has_global_flag = cdl_new_nile
+					has_global_flag = cdl_new_sand
+				}
+			}
+			any_player = {
+				long_character_event = { id = CANDLE.206 days = 8 }
+			}
+		}
+		any_player = {
+			limit = { has_global_flag = cdl_fire_2 }
+			random = {
+				chance = 20
+				character_event = { id = CANDLE.239 days = 90 random = 120 }
+			}
+		}
+	}
+}
+
+# Quem jurou e morreu sai da conta; o herdeiro e procurado de novo
+character_event = {
+	id = CANDLE.6
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_flag = cdl_u
+			has_character_flag = cdl_t
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = cdl_u
+			}
+			change_variable = { which = global_cdl_unbound value = -1 }
+		}
+		if = {
+			limit = {
+				has_character_flag = cdl_t
+			}
+			change_variable = { which = global_cdl_table value = -1 }
+		}
+	}
+}
+
+# Sorteio dos eventos soltos do Fogo
+character_event = {
+	id = CANDLE.239
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ruler = yes
+		prisoner = no
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_240
+						NOT = { has_global_flag = cdl_fire_2 }
+					}
+				}
+				set_character_flag = cdl_l_240
+				long_character_event = { id = CANDLE.240 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_241
+						NOT = { has_global_flag = cdl_fire_2 }
+					}
+				}
+				set_character_flag = cdl_l_241
+				long_character_event = { id = CANDLE.241 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_242
+						NOT = { has_global_flag = cdl_fire_2 }
+					}
+				}
+				set_character_flag = cdl_l_242
+				long_character_event = { id = CANDLE.242 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_243
+						NOT = { has_global_flag = cdl_fire_3 }
+					}
+				}
+				set_character_flag = cdl_l_243
+				long_character_event = { id = CANDLE.243 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_244
+						NOT = { has_global_flag = cdl_fire_3 }
+					}
+				}
+				set_character_flag = cdl_l_244
+				long_character_event = { id = CANDLE.244 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_245
+						NOT = { has_global_flag = cdl_fire_4 }
+					}
+				}
+				set_character_flag = cdl_l_245
+				long_character_event = { id = CANDLE.245 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_246
+						NOT = { has_global_flag = cdl_fire_4 }
+					}
+				}
+				set_character_flag = cdl_l_246
+				long_character_event = { id = CANDLE.246 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = cdl_l_247
+						NOT = { has_global_flag = cdl_fire_5 }
+					}
+				}
+				set_character_flag = cdl_l_247
+				long_character_event = { id = CANDLE.247 }
+			}
+		}
+	}
+}
+
+# Fogo 1: a brasa
+long_character_event = {
+	id = CANDLE.201
+	title = EVTNAME_CANDLE_201
+	desc = EVTDESC_CANDLE_201
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_201
+		prestige = 25
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Fogo 2: a faisca
+long_character_event = {
+	id = CANDLE.202
+	title = EVTNAME_CANDLE_202
+	desc = EVTDESC_CANDLE_202
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_202
+		custom_tooltip = { text = cdl_smoke_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_202
+		wealth = -50
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_buckets
+				}
+				remove_character_modifier = cdl_buckets
+			}
+		}
+		add_character_modifier = { name = cdl_buckets years = 15 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Fogo 3: a chama
+long_character_event = {
+	id = CANDLE.203
+	title = EVTNAME_CANDLE_203
+	desc = EVTDESC_CANDLE_203
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_203
+		prestige = 50
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_203
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Fogo 4: o incendio
+long_character_event = {
+	id = CANDLE.204
+	title = EVTNAME_CANDLE_204
+	desc = EVTDESC_CANDLE_204
+	picture = GFX_evt_burning_castle_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_204
+		piety = 100
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_204
+		wealth = -100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_buckets
+				}
+				remove_character_modifier = cdl_buckets
+			}
+		}
+		add_character_modifier = { name = cdl_buckets years = 20 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Fogo 5: o mundo em chamas
+long_character_event = {
+	id = CANDLE.205
+	title = EVTNAME_CANDLE_205
+	desc = EVTDESC_CANDLE_205
+	picture = GFX_evt_burning_castle_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_205
+		piety = 100
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_205
+		trigger = {
+			OR = {
+				sm_creature_trigger = yes
+				has_character_flag = cdl_u
+			}
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Um foco pega fogo
+long_character_event = {
+	id = CANDLE.206
+	title = EVTNAME_CANDLE_206
+	desc = {
+		text = EVTDESC_CANDLE_206_home
+		trigger = {
+			cdl_home_burns_trigger = yes
+			OR = {
+				AND = {
+					has_global_flag = cdl_new_brit
+					cdl_in_brit_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_iber
+					cdl_in_iber_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_gaul
+					cdl_in_gaul_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_germ
+					cdl_in_germ_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_ital
+					cdl_in_ital_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_hell
+					cdl_in_hell_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_north
+					cdl_in_north_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_east
+					cdl_in_east_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_levt
+					cdl_in_levt_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_pers
+					cdl_in_pers_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_nile
+					cdl_in_nile_trigger = yes
+				}
+				AND = {
+					has_global_flag = cdl_new_sand
+					cdl_in_sand_trigger = yes
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_brit
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_brit
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_iber
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_iber
+			NOT = { has_global_flag = cdl_new_brit }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_gaul
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_gaul
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_germ
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_germ
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_ital
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_ital
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_hell
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_hell
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_north
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_north
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+			NOT = { has_global_flag = cdl_new_hell }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_east
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_east
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+			NOT = { has_global_flag = cdl_new_hell }
+			NOT = { has_global_flag = cdl_new_north }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_levt
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_levt
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+			NOT = { has_global_flag = cdl_new_hell }
+			NOT = { has_global_flag = cdl_new_north }
+			NOT = { has_global_flag = cdl_new_east }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_pers
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_pers
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+			NOT = { has_global_flag = cdl_new_hell }
+			NOT = { has_global_flag = cdl_new_north }
+			NOT = { has_global_flag = cdl_new_east }
+			NOT = { has_global_flag = cdl_new_levt }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_nile
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_nile
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+			NOT = { has_global_flag = cdl_new_hell }
+			NOT = { has_global_flag = cdl_new_north }
+			NOT = { has_global_flag = cdl_new_east }
+			NOT = { has_global_flag = cdl_new_levt }
+			NOT = { has_global_flag = cdl_new_pers }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_206_sand
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						has_global_flag = cdl_new_brit
+						cdl_in_brit_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_iber
+						cdl_in_iber_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_gaul
+						cdl_in_gaul_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_germ
+						cdl_in_germ_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_ital
+						cdl_in_ital_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_hell
+						cdl_in_hell_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_north
+						cdl_in_north_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_east
+						cdl_in_east_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_levt
+						cdl_in_levt_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_pers
+						cdl_in_pers_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_nile
+						cdl_in_nile_trigger = yes
+					}
+					AND = {
+						has_global_flag = cdl_new_sand
+						cdl_in_sand_trigger = yes
+					}
+				}
+			}
+			has_global_flag = cdl_new_sand
+			NOT = { has_global_flag = cdl_new_brit }
+			NOT = { has_global_flag = cdl_new_iber }
+			NOT = { has_global_flag = cdl_new_gaul }
+			NOT = { has_global_flag = cdl_new_germ }
+			NOT = { has_global_flag = cdl_new_ital }
+			NOT = { has_global_flag = cdl_new_hell }
+			NOT = { has_global_flag = cdl_new_north }
+			NOT = { has_global_flag = cdl_new_east }
+			NOT = { has_global_flag = cdl_new_levt }
+			NOT = { has_global_flag = cdl_new_pers }
+			NOT = { has_global_flag = cdl_new_nile }
+		}
+	}
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_206
+		custom_tooltip = { text = cdl_pg_new }
+		if = {
+			limit = {
+				has_global_flag = cdl_new_brit
+			}
+			custom_tooltip = { text = cdl_br_brit }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_iber
+			}
+			custom_tooltip = { text = cdl_br_iber }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_gaul
+			}
+			custom_tooltip = { text = cdl_br_gaul }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_germ
+			}
+			custom_tooltip = { text = cdl_br_germ }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_ital
+			}
+			custom_tooltip = { text = cdl_br_ital }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_hell
+			}
+			custom_tooltip = { text = cdl_br_hell }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_north
+			}
+			custom_tooltip = { text = cdl_br_north }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_east
+			}
+			custom_tooltip = { text = cdl_br_east }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_levt
+			}
+			custom_tooltip = { text = cdl_br_levt }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_pers
+			}
+			custom_tooltip = { text = cdl_br_pers }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_nile
+			}
+			custom_tooltip = { text = cdl_br_nile }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_new_sand
+			}
+			custom_tooltip = { text = cdl_br_sand }
+		}
+		prestige = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_206
+		wealth = -75
+		piety = 75
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_206
+		trigger = {
+			OR = {
+				sm_creature_trigger = yes
+				has_character_flag = cdl_u
+			}
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O Livro
+long_character_event = {
+	id = CANDLE.210
+	title = EVTNAME_CANDLE_210
+	desc = {
+		text = EVTDESC_CANDLE_210_1
+		trigger = {
+			NOT = { has_global_flag = cdl_fire_2 }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_210_2
+		trigger = {
+			has_global_flag = cdl_fire_2
+			NOT = { has_global_flag = cdl_fire_3 }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_210_3
+		trigger = {
+			has_global_flag = cdl_fire_3
+			NOT = { has_global_flag = cdl_fire_4 }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_210_4
+		trigger = {
+			has_global_flag = cdl_fire_4
+			NOT = { has_global_flag = cdl_fire_5 }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_210_5
+		trigger = {
+			has_global_flag = cdl_fire_5
+		}
+	}
+	picture = GFX_evt_library
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = cdl_show which = global_cdl_fire }
+		set_variable = { which = cdl_show_l which = global_cdl_hearths }
+		set_variable = { which = cdl_show_u which = global_cdl_unbound }
+		set_variable = { which = cdl_show_t which = global_cdl_table }
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_210
+		custom_tooltip = { text = cdl_pg_w }
+		if = {
+			limit = {
+				has_global_flag = cdl_b_round
+			}
+			custom_tooltip = { text = cdl_b_round }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_grail
+			}
+			custom_tooltip = { text = cdl_b_grail }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_brdrag
+			}
+			custom_tooltip = { text = cdl_b_brdrag }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_saxon
+			}
+			custom_tooltip = { text = cdl_b_saxon }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_camlann
+			}
+			custom_tooltip = { text = cdl_b_camlann }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_tiamat
+			}
+			custom_tooltip = { text = cdl_b_tiamat }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_devour
+			}
+			custom_tooltip = { text = cdl_b_devour }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_sleeps
+			}
+			custom_tooltip = { text = cdl_b_sleeps }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_wings
+			}
+			custom_tooltip = { text = cdl_b_wings }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_septim
+			}
+			custom_tooltip = { text = cdl_b_septim }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_irmburn
+			}
+			custom_tooltip = { text = cdl_b_irmburn }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_irmaach
+			}
+			custom_tooltip = { text = cdl_b_irmaach }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_irmspar
+			}
+			custom_tooltip = { text = cdl_b_irmspar }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_irmplan
+			}
+			custom_tooltip = { text = cdl_b_irmplan }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_winter
+			}
+			custom_tooltip = { text = cdl_b_winter }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_dawn
+			}
+			custom_tooltip = { text = cdl_b_dawn }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_hold
+			}
+			custom_tooltip = { text = cdl_b_hold }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_frost
+			}
+			custom_tooltip = { text = cdl_b_frost }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_ash
+			}
+			custom_tooltip = { text = cdl_b_ash }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_giabill
+			}
+			custom_tooltip = { text = cdl_b_giabill }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_gialedg
+			}
+			custom_tooltip = { text = cdl_b_gialedg }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_giapeac
+			}
+			custom_tooltip = { text = cdl_b_giapeac }
+		}
+		hidden_effect = {
+			long_character_event = { id = CANDLE.210 days = 1 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_210
+		custom_tooltip = { text = cdl_pg_e }
+		if = {
+			limit = {
+				has_global_flag = cdl_b_longnig
+			}
+			custom_tooltip = { text = cdl_b_longnig }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_endless
+			}
+			custom_tooltip = { text = cdl_b_endless }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_child
+			}
+			custom_tooltip = { text = cdl_b_child }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_zahhak
+			}
+			custom_tooltip = { text = cdl_b_zahhak }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_snakes
+			}
+			custom_tooltip = { text = cdl_b_snakes }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_zahdead
+			}
+			custom_tooltip = { text = cdl_b_zahdead }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_ramess
+			}
+			custom_tooltip = { text = cdl_b_ramess }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_apep
+			}
+			custom_tooltip = { text = cdl_b_apep }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_apepend
+			}
+			custom_tooltip = { text = cdl_b_apepend }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_kemet
+			}
+			custom_tooltip = { text = cdl_b_kemet }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_march
+			}
+			custom_tooltip = { text = cdl_b_march }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_lampend
+			}
+			custom_tooltip = { text = cdl_b_lampend }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_godkill
+			}
+			custom_tooltip = { text = cdl_b_godkill }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_dawnbr
+			}
+			custom_tooltip = { text = cdl_b_dawnbr }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_chair
+			}
+			custom_tooltip = { text = cdl_b_chair }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_b_kept
+			}
+			custom_tooltip = { text = cdl_b_kept }
+		}
+		hidden_effect = {
+			long_character_event = { id = CANDLE.210 days = 1 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_210
+		custom_tooltip = { text = cdl_pg_s }
+		hidden_effect = {
+			long_character_event = { id = CANDLE.211 days = 1 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_210
+		custom_tooltip = { text = cdl_pg_b }
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_brit
+			}
+			custom_tooltip = { text = cdl_br_brit }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_iber
+			}
+			custom_tooltip = { text = cdl_br_iber }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_gaul
+			}
+			custom_tooltip = { text = cdl_br_gaul }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_germ
+			}
+			custom_tooltip = { text = cdl_br_germ }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_ital
+			}
+			custom_tooltip = { text = cdl_br_ital }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_hell
+			}
+			custom_tooltip = { text = cdl_br_hell }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_north
+			}
+			custom_tooltip = { text = cdl_br_north }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_east
+			}
+			custom_tooltip = { text = cdl_br_east }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_levt
+			}
+			custom_tooltip = { text = cdl_br_levt }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_pers
+			}
+			custom_tooltip = { text = cdl_br_pers }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_nile
+			}
+			custom_tooltip = { text = cdl_br_nile }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_burn_sand
+			}
+			custom_tooltip = { text = cdl_br_sand }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O Livro: os lados
+long_character_event = {
+	id = CANDLE.211
+	title = EVTNAME_CANDLE_211
+	desc = EVTDESC_CANDLE_211
+	picture = GFX_evt_library
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = cdl_show which = global_cdl_fire }
+		set_variable = { which = cdl_show_l which = global_cdl_hearths }
+		set_variable = { which = cdl_show_u which = global_cdl_unbound }
+		set_variable = { which = cdl_show_t which = global_cdl_table }
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_211
+		custom_tooltip = { text = cdl_ps_none }
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_w
+			}
+			custom_tooltip = { text = cdl_ps_olympus_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_n
+			}
+			custom_tooltip = { text = cdl_ps_olympus_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_t
+			}
+			custom_tooltip = { text = cdl_ps_olympus_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_w
+			}
+			custom_tooltip = { text = cdl_ps_asgard_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_n
+			}
+			custom_tooltip = { text = cdl_ps_asgard_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_t
+			}
+			custom_tooltip = { text = cdl_ps_asgard_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_gone
+			}
+			custom_tooltip = { text = cdl_ps_asgard_gone }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_w
+			}
+			custom_tooltip = { text = cdl_ps_perun_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_n
+			}
+			custom_tooltip = { text = cdl_ps_perun_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_t
+			}
+			custom_tooltip = { text = cdl_ps_perun_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_w
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_n
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_t
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_w
+			}
+			custom_tooltip = { text = cdl_ps_kemet_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_n
+			}
+			custom_tooltip = { text = cdl_ps_kemet_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_t
+			}
+			custom_tooltip = { text = cdl_ps_kemet_t }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_211
+		custom_tooltip = { text = cdl_me }
+		if = {
+			limit = {
+				has_character_flag = cdl_u
+			}
+			custom_tooltip = { text = cdl_me_u }
+		}
+		if = {
+			limit = {
+				has_character_flag = cdl_n
+			}
+			custom_tooltip = { text = cdl_me_n }
+		}
+		if = {
+			limit = {
+				has_character_flag = cdl_t
+			}
+			custom_tooltip = { text = cdl_me_t }
+		}
+		if = {
+			limit = {
+				has_character_flag = cdl_spy
+			}
+			custom_tooltip = { text = cdl_me_spy }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O estranho pede fogo
+long_character_event = {
+	id = CANDLE.220
+	title = EVTNAME_CANDLE_220
+	desc = {
+		text = EVTDESC_CANDLE_220_tiamat
+		trigger = {
+			has_character_flag = cdl_v_tiamat
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_garsh
+		trigger = {
+			has_character_flag = cdl_v_garsh
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_pharaoh
+		trigger = {
+			has_character_flag = cdl_v_pharaoh
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_septim
+		trigger = {
+			has_character_flag = cdl_v_septim
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_arthur
+		trigger = {
+			has_character_flag = cdl_v_arthur
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_karl
+		trigger = {
+			has_character_flag = cdl_v_karl
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_caliph
+		trigger = {
+			has_character_flag = cdl_v_caliph
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_pope
+		trigger = {
+			has_character_flag = cdl_v_pope
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_kratos
+		trigger = {
+			has_character_flag = cdl_v_kratos
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_vamp
+		trigger = {
+			has_character_flag = cdl_v_vamp
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_wolf
+		trigger = {
+			has_character_flag = cdl_v_wolf
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_lich
+		trigger = {
+			has_character_flag = cdl_v_lich
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_dragon
+		trigger = {
+			has_character_flag = cdl_v_dragon
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_giant
+		trigger = {
+			has_character_flag = cdl_v_giant
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_creature
+		trigger = {
+			has_character_flag = cdl_v_creature
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_norse
+		trigger = {
+			has_character_flag = cdl_v_norse
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_ark
+		trigger = {
+			has_character_flag = cdl_v_ark
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_crown
+		trigger = {
+			has_character_flag = cdl_v_crown
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_abyss
+		trigger = {
+			has_character_flag = cdl_v_abyss
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_men
+		trigger = {
+			has_character_flag = cdl_v_men
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_220_other
+		trigger = {
+			has_character_flag = cdl_v_other
+		}
+	}
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = cdl_met
+		if = {
+			limit = {
+				has_character_flag = tiamat_avatar
+			}
+			set_character_flag = cdl_v_tiamat
+		}
+		else_if = {
+			limit = {
+				has_character_flag = garsh_bearer
+			}
+			set_character_flag = cdl_v_garsh
+		}
+		else_if = {
+			limit = {
+				has_character_flag = pharaoh_king
+			}
+			set_character_flag = cdl_v_pharaoh
+		}
+		else_if = {
+			limit = {
+				has_character_flag = last_dragonborn
+			}
+			set_character_flag = cdl_v_septim
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_character_flag = is_arthur_pendragon
+					has_landed_title = e_britannia
+				}
+			}
+			set_character_flag = cdl_v_arthur
+		}
+		else_if = {
+			limit = {
+				OR = {
+					character = 6392
+					has_landed_title = e_hre
+				}
+			}
+			set_character_flag = cdl_v_karl
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_landed_title = d_sunni
+					has_landed_title = d_shiite
+				}
+			}
+			set_character_flag = cdl_v_caliph
+		}
+		else_if = {
+			limit = {
+				has_landed_title = k_papal_state
+			}
+			set_character_flag = cdl_v_pope
+		}
+		else_if = {
+			limit = {
+				character = 268910
+			}
+			set_character_flag = cdl_v_kratos
+		}
+		else_if = {
+			limit = {
+				trait = vampire
+			}
+			set_character_flag = cdl_v_vamp
+		}
+		else_if = {
+			limit = {
+				trait = werewolf
+			}
+			set_character_flag = cdl_v_wolf
+		}
+		else_if = {
+			limit = {
+				OR = {
+					trait = lich
+					trait = necromancer
+					trait = zombie
+					trait = mummy
+				}
+			}
+			set_character_flag = cdl_v_lich
+		}
+		else_if = {
+			limit = {
+				OR = {
+					trait = dragon
+					culture_group = dragon_culture_group
+				}
+			}
+			set_character_flag = cdl_v_dragon
+		}
+		else_if = {
+			limit = {
+				OR = {
+					trait = mythos_giant
+					trait = half_giant
+				}
+			}
+			set_character_flag = cdl_v_giant
+		}
+		else_if = {
+			limit = {
+				sm_creature_trigger = yes
+			}
+			set_character_flag = cdl_v_creature
+		}
+		else_if = {
+			limit = {
+				OR = {
+					cdl_of_asgard_trigger = yes
+					religion_group = pagan_group
+				}
+			}
+			set_character_flag = cdl_v_norse
+		}
+		else_if = {
+			limit = {
+				has_character_flag = cdl_w_ark
+			}
+			set_character_flag = cdl_v_ark
+		}
+		else_if = {
+			limit = {
+				has_character_flag = cdl_w_crown
+			}
+			set_character_flag = cdl_v_crown
+		}
+		else_if = {
+			limit = {
+				has_character_flag = cdl_w_abyss
+			}
+			set_character_flag = cdl_v_abyss
+		}
+		else_if = {
+			limit = {
+				cdl_faithful_trigger = yes
+			}
+			set_character_flag = cdl_v_men
+		}
+		else_if = {
+			limit = {
+				always = yes
+			}
+			set_character_flag = cdl_v_other
+		}
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_220
+		custom_tooltip = { text = cdl_u_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_u
+				}
+				remove_character_modifier = cdl_side_u
+			}
+		}
+		add_character_modifier = { name = cdl_side_u duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_u
+			change_variable = { which = global_cdl_unbound value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_up_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				sm_creature_trigger = yes
+			}
+			modifier = {
+				factor = 4
+				has_character_flag = cdl_w_abyss
+			}
+			modifier = {
+				factor = 0.15
+				cdl_faithful_trigger = yes
+			}
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 1.5
+				trait = cruel
+			}
+			modifier = {
+				factor = 0.3
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_220
+		custom_tooltip = { text = cdl_n_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_n
+				}
+				remove_character_modifier = cdl_side_n
+			}
+		}
+		add_character_modifier = { name = cdl_side_n duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_n
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				trait = craven
+			}
+			modifier = {
+				factor = 1.5
+				trait = content
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_220
+		custom_tooltip = { text = cdl_t_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_t
+				}
+				remove_character_modifier = cdl_side_t
+			}
+		}
+		add_character_modifier = { name = cdl_side_t duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_t
+			change_variable = { which = global_cdl_table value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_down_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -2 }
+			}
+		}
+		ai_chance = {
+			factor = 22
+			modifier = {
+				factor = 0.6
+				sm_creature_trigger = yes
+			}
+			modifier = {
+				factor = 2.5
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+			modifier = {
+				factor = 1.5
+				trait = patient
+			}
+			modifier = {
+				factor = 0.3
+				trait = cruel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_220
+		custom_tooltip = { text = cdl_s_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_u
+				}
+				remove_character_modifier = cdl_side_u
+			}
+		}
+		add_character_modifier = { name = cdl_side_u duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_u
+			change_variable = { which = global_cdl_unbound value = 1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_double
+				}
+				remove_character_modifier = cdl_double
+			}
+		}
+		add_character_modifier = { name = cdl_double duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_spy
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 5
+				trait = deceitful
+			}
+			modifier = {
+				factor = 0
+				trait = honest
+			}
+		}
+	}
+}
+
+# O estranho volta
+long_character_event = {
+	id = CANDLE.221
+	title = EVTNAME_CANDLE_221
+	desc = {
+		text = EVTDESC_CANDLE_221_spy
+		trigger = {
+			has_character_flag = cdl_spy
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_221_u
+		trigger = {
+			has_character_flag = cdl_u
+			NOT = { has_character_flag = cdl_spy }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_221_t
+		trigger = {
+			has_character_flag = cdl_t
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_221_n
+		trigger = {
+			NOT = { has_character_flag = cdl_u }
+			NOT = { has_character_flag = cdl_t }
+		}
+	}
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = cdl_met2
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_221
+		trigger = {
+			has_character_flag = cdl_u
+			NOT = { has_character_flag = cdl_spy }
+		}
+		custom_tooltip = { text = cdl_stay_u }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_stayed
+				}
+				remove_character_modifier = cdl_stayed
+			}
+		}
+		add_character_modifier = { name = cdl_stayed duration = -1 }
+		custom_tooltip = { text = cdl_fire_up_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_221
+		trigger = {
+			has_character_flag = cdl_u
+			NOT = { has_character_flag = cdl_spy }
+		}
+		custom_tooltip = { text = cdl_u2t }
+		prestige = -300
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_turncoat
+				}
+				remove_character_modifier = cdl_turncoat
+			}
+		}
+		add_character_modifier = { name = cdl_turncoat years = 10 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_t
+				}
+				remove_character_modifier = cdl_side_t
+			}
+		}
+		add_character_modifier = { name = cdl_side_t duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_t
+			change_variable = { which = global_cdl_table value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_down_4_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -4 }
+			}
+		}
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 0.7
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_221
+		trigger = {
+			has_character_flag = cdl_spy
+		}
+		custom_tooltip = { text = cdl_spy_win }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_t
+				}
+				remove_character_modifier = cdl_side_t
+			}
+		}
+		add_character_modifier = { name = cdl_side_t duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_t
+			change_variable = { which = global_cdl_table value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_down_8_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -8 }
+			}
+		}
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		prestige = 300
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_stayed
+				}
+				remove_character_modifier = cdl_stayed
+			}
+		}
+		add_character_modifier = { name = cdl_stayed duration = -1 }
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_221
+		trigger = {
+			has_character_flag = cdl_spy
+		}
+		custom_tooltip = { text = cdl_spy_u }
+		hidden_effect = {
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_double
+		}
+		custom_tooltip = { text = cdl_fire_up_5_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 5 }
+			}
+		}
+		wealth = 400
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_turncoat
+				}
+				remove_character_modifier = cdl_turncoat
+			}
+		}
+		add_character_modifier = { name = cdl_turncoat years = 10 }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTE_CANDLE_221
+		trigger = {
+			has_character_flag = cdl_t
+		}
+		custom_tooltip = { text = cdl_stay_t }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_stayed
+				}
+				remove_character_modifier = cdl_stayed
+			}
+		}
+		add_character_modifier = { name = cdl_stayed duration = -1 }
+		custom_tooltip = { text = cdl_fire_down_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -3 }
+			}
+		}
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 75
+		}
+	}
+
+	option = {
+		name = EVTOPTF_CANDLE_221
+		trigger = {
+			has_character_flag = cdl_t
+		}
+		custom_tooltip = { text = cdl_t2u }
+		prestige = -300
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_turncoat
+				}
+				remove_character_modifier = cdl_turncoat
+			}
+		}
+		add_character_modifier = { name = cdl_turncoat years = 10 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_u
+				}
+				remove_character_modifier = cdl_side_u
+			}
+		}
+		add_character_modifier = { name = cdl_side_u duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_u
+			change_variable = { which = global_cdl_unbound value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_up_5_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 5 }
+			}
+		}
+		wealth = 500
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+			modifier = {
+				factor = 0.2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTG_CANDLE_221
+		trigger = {
+			NOT = { has_character_flag = cdl_u }
+			NOT = { has_character_flag = cdl_t }
+		}
+		custom_tooltip = { text = cdl_n2t }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_t
+				}
+				remove_character_modifier = cdl_side_t
+			}
+		}
+		add_character_modifier = { name = cdl_side_t duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_t
+			change_variable = { which = global_cdl_table value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_down_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -2 }
+			}
+		}
+		piety = 100
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTH_CANDLE_221
+		trigger = {
+			NOT = { has_character_flag = cdl_u }
+			NOT = { has_character_flag = cdl_t }
+		}
+		custom_tooltip = { text = cdl_n2u }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = cdl_u
+				}
+				change_variable = { which = global_cdl_unbound value = -1 }
+				clr_character_flag = cdl_u
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_t
+				}
+				change_variable = { which = global_cdl_table value = -1 }
+				clr_character_flag = cdl_t
+			}
+			clr_character_flag = cdl_n
+			clr_character_flag = cdl_spy
+			remove_character_modifier = cdl_side_u
+			remove_character_modifier = cdl_side_n
+			remove_character_modifier = cdl_side_t
+			remove_character_modifier = cdl_double
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_side_u
+				}
+				remove_character_modifier = cdl_side_u
+			}
+		}
+		add_character_modifier = { name = cdl_side_u duration = -1 }
+		hidden_effect = {
+			set_character_flag = cdl_u
+			change_variable = { which = global_cdl_unbound value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTI_CANDLE_221
+		trigger = {
+			NOT = { has_character_flag = cdl_u }
+			NOT = { has_character_flag = cdl_t }
+		}
+		custom_tooltip = { text = cdl_stay_n }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_stayed
+				}
+				remove_character_modifier = cdl_stayed
+			}
+		}
+		add_character_modifier = { name = cdl_stayed duration = -1 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# A voz de quem reza
+long_character_event = {
+	id = CANDLE.230
+	title = EVTNAME_CANDLE_230
+	desc = EVTDESC_CANDLE_230
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_230
+		custom_tooltip = { text = cdl_say_w }
+		hidden_effect = {
+			if = {
+				limit = {
+					cdl_of_olympus_trigger = yes
+				}
+				set_global_flag = cdl_say_olympus_w
+			}
+			else_if = {
+				limit = {
+					cdl_of_asgard_trigger = yes
+				}
+				set_global_flag = cdl_say_asgard_w
+			}
+			else_if = {
+				limit = {
+					cdl_of_perun_trigger = yes
+				}
+				set_global_flag = cdl_say_perun_w
+			}
+			else_if = {
+				limit = {
+					cdl_of_tuatha_trigger = yes
+				}
+				set_global_flag = cdl_say_tuatha_w
+			}
+			else_if = {
+				limit = {
+					cdl_of_kemet_trigger = yes
+				}
+				set_global_flag = cdl_say_kemet_w
+			}
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_230
+		custom_tooltip = { text = cdl_say_n }
+		hidden_effect = {
+			if = {
+				limit = {
+					cdl_of_olympus_trigger = yes
+				}
+				set_global_flag = cdl_say_olympus_n
+			}
+			else_if = {
+				limit = {
+					cdl_of_asgard_trigger = yes
+				}
+				set_global_flag = cdl_say_asgard_n
+			}
+			else_if = {
+				limit = {
+					cdl_of_perun_trigger = yes
+				}
+				set_global_flag = cdl_say_perun_n
+			}
+			else_if = {
+				limit = {
+					cdl_of_tuatha_trigger = yes
+				}
+				set_global_flag = cdl_say_tuatha_n
+			}
+			else_if = {
+				limit = {
+					cdl_of_kemet_trigger = yes
+				}
+				set_global_flag = cdl_say_kemet_n
+			}
+		}
+		piety = 100
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_230
+		custom_tooltip = { text = cdl_say_t }
+		hidden_effect = {
+			if = {
+				limit = {
+					cdl_of_olympus_trigger = yes
+				}
+				set_global_flag = cdl_say_olympus_t
+			}
+			else_if = {
+				limit = {
+					cdl_of_asgard_trigger = yes
+				}
+				set_global_flag = cdl_say_asgard_t
+			}
+			else_if = {
+				limit = {
+					cdl_of_perun_trigger = yes
+				}
+				set_global_flag = cdl_say_perun_t
+			}
+			else_if = {
+				limit = {
+					cdl_of_tuatha_trigger = yes
+				}
+				set_global_flag = cdl_say_tuatha_t
+			}
+			else_if = {
+				limit = {
+					cdl_of_kemet_trigger = yes
+				}
+				set_global_flag = cdl_say_kemet_t
+			}
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Os deuses escolheram
+long_character_event = {
+	id = CANDLE.232
+	title = EVTNAME_CANDLE_232
+	desc = EVTDESC_CANDLE_232
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_232
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_w
+			}
+			custom_tooltip = { text = cdl_ps_olympus_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_n
+			}
+			custom_tooltip = { text = cdl_ps_olympus_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_t
+			}
+			custom_tooltip = { text = cdl_ps_olympus_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_w
+			}
+			custom_tooltip = { text = cdl_ps_asgard_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_n
+			}
+			custom_tooltip = { text = cdl_ps_asgard_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_t
+			}
+			custom_tooltip = { text = cdl_ps_asgard_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_gone
+			}
+			custom_tooltip = { text = cdl_ps_asgard_gone }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_w
+			}
+			custom_tooltip = { text = cdl_ps_perun_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_n
+			}
+			custom_tooltip = { text = cdl_ps_perun_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_t
+			}
+			custom_tooltip = { text = cdl_ps_perun_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_w
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_n
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_t
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_w
+			}
+			custom_tooltip = { text = cdl_ps_kemet_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_n
+			}
+			custom_tooltip = { text = cdl_ps_kemet_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_t
+			}
+			custom_tooltip = { text = cdl_ps_kemet_t }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Um panteao mudou de lado
+long_character_event = {
+	id = CANDLE.233
+	title = EVTNAME_CANDLE_233
+	desc = EVTDESC_CANDLE_233
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_233
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_w
+			}
+			custom_tooltip = { text = cdl_ps_olympus_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_n
+			}
+			custom_tooltip = { text = cdl_ps_olympus_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_olympus_t
+			}
+			custom_tooltip = { text = cdl_ps_olympus_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_w
+			}
+			custom_tooltip = { text = cdl_ps_asgard_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_n
+			}
+			custom_tooltip = { text = cdl_ps_asgard_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_t
+			}
+			custom_tooltip = { text = cdl_ps_asgard_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_asgard_gone
+			}
+			custom_tooltip = { text = cdl_ps_asgard_gone }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_w
+			}
+			custom_tooltip = { text = cdl_ps_perun_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_n
+			}
+			custom_tooltip = { text = cdl_ps_perun_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_perun_t
+			}
+			custom_tooltip = { text = cdl_ps_perun_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_w
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_n
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_tuatha_t
+			}
+			custom_tooltip = { text = cdl_ps_tuatha_t }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_w
+			}
+			custom_tooltip = { text = cdl_ps_kemet_w }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_n
+			}
+			custom_tooltip = { text = cdl_ps_kemet_n }
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pan_kemet_t
+			}
+			custom_tooltip = { text = cdl_ps_kemet_t }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Solto: a forja
+long_character_event = {
+	id = CANDLE.240
+	title = EVTNAME_CANDLE_240
+	desc = EVTDESC_CANDLE_240
+	picture = GFX_evt_bloody_tools
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_240
+		prestige = 50
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_ready
+				}
+				remove_character_modifier = cdl_ready
+			}
+		}
+		add_character_modifier = { name = cdl_ready years = 10 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_240
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		piety = 50
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Solto: o vizinho pede agua
+long_character_event = {
+	id = CANDLE.241
+	title = EVTNAME_CANDLE_241
+	desc = EVTDESC_CANDLE_241
+	picture = GFX_evt_village_at_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_241
+		custom_tooltip = { text = cdl_fire_down_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -2 }
+			}
+		}
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		piety = 100
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_241
+		wealth = 60
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_241
+		prestige = 50
+		custom_tooltip = { text = cdl_fire_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Solto: dois inimigos na estalagem
+long_character_event = {
+	id = CANDLE.242
+	title = EVTNAME_CANDLE_242
+	desc = EVTDESC_CANDLE_242
+	picture = GFX_evt_village_at_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_242
+		change_intrigue = 1
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_242
+		custom_tooltip = { text = cdl_fire_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 2 }
+			}
+		}
+		wealth = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Solto: gente queimada
+long_character_event = {
+	id = CANDLE.243
+	title = EVTNAME_CANDLE_243
+	desc = EVTDESC_CANDLE_243
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_243
+		wealth = -100
+		capital_scope = { add_province_modifier = { name = cdl_newcomers years = 10 } }
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_243
+		piety = 100
+		custom_tooltip = { text = cdl_knock_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_243
+		prestige = -50
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Solto: um deus pequeno pede abrigo
+long_character_event = {
+	id = CANDLE.244
+	title = EVTNAME_CANDLE_244
+	desc = EVTDESC_CANDLE_244
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_244
+		piety = 100
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_barrel_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_244
+		change_learning = 1
+		prestige = -25
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_244
+		trigger = {
+			cdl_faithful_trigger = yes
+		}
+		piety = 50
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Solto: o balde
+long_character_event = {
+	id = CANDLE.245
+	title = EVTNAME_CANDLE_245
+	desc = EVTDESC_CANDLE_245
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_245
+		piety = 150
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_245
+		health = 0.25
+		custom_tooltip = { text = cdl_fire_down_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -2 }
+			}
+		}
+		custom_tooltip = { text = cdl_bucket_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Solto: o copeiro
+long_character_event = {
+	id = CANDLE.246
+	title = EVTNAME_CANDLE_246
+	desc = EVTDESC_CANDLE_246
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_246
+		change_diplomacy = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_stayed
+				}
+				remove_character_modifier = cdl_stayed
+			}
+		}
+		add_character_modifier = { name = cdl_stayed duration = -1 }
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_246
+		change_intrigue = 1
+		prestige = 100
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_246
+		prestige = 50
+		add_trait = paranoid
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Solto: a ultima noite fresca
+long_character_event = {
+	id = CANDLE.247
+	title = EVTNAME_CANDLE_247
+	desc = EVTDESC_CANDLE_247
+	picture = GFX_evt_village_at_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_247
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_songs
+				}
+				remove_character_modifier = cdl_songs
+			}
+		}
+		add_character_modifier = { name = cdl_songs years = 15 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_247
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_down_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -3 }
+			}
+		}
+		random_list = {
+			70 = { change_diplomacy = 1 }
+			30 = { add_trait = wounded }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# O calendario: a guerra espera
+long_character_event = {
+	id = CANDLE.250
+	title = EVTNAME_CANDLE_250
+	desc = EVTDESC_CANDLE_250
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_250
+		prestige = 25
+		ai_chance = {
+			factor = 1
 		}
 	}
 }

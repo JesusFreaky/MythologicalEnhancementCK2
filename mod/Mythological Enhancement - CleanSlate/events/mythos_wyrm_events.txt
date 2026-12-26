@@ -588,103 +588,119 @@ character_event = {
 	is_triggered_only = yes
 
 	immediate = {
+		# Outra guerra grande esta correndo: espera a vez
 		if = {
-			limit = {
-				independent = yes
-				event_target:council_wings_leader = {
-					is_alive = yes
-					independent = yes
-					is_landed = yes
-					ai = yes
-					prisoner = no
-					NOT = { war_with = ROOT }
-				}
-			}
-			# Paz entre os aliados antes da guerra: quem ja luta ao lado do lider noutra guerra nao consegue entrar
-			any_independent_ruler = {
-				limit = {
-					is_iberian_power_trigger = yes
-					NOT = { character = ROOT }
-				}
-				clr_character_flag = council_wings_asked
-				clr_character_flag = council_wings_joined
-				any_war = {
-					limit = {
-						attacker = {
-							ai = yes
-							is_iberian_power_trigger = yes
-							NOT = { character = ROOT }
-						}
-						defender = {
-							capital_scope = { region = world_europe_west_iberia }
-							NOT = { character = ROOT }
-						}
-					}
-					end_war = whitepeace
-				}
-			}
-			event_target:council_wings_leader = {
-				any_war = {
-					limit = {
-						attacker = { character = event_target:council_wings_leader }
-						NOT = { defender = { character = ROOT } }
-					}
-					end_war = whitepeace
-				}
-			}
-			event_target:council_wings_leader = {
-				set_character_flag = council_wings_leader
-				clr_character_flag = council_wings_busy
-				capital_scope = { save_event_target_as = council_wings_muster }
-				wealth = 200
-				if = {
-					limit = { ROOT = { has_character_flag = council_wings_weak } }
-					spawn_unit = {
-						province = event_target:council_wings_muster
-						home = event_target:council_wings_muster
-						owner = THIS
-						match_character = ROOT
-						match_mult = 0.2
-						match_min = 600
-						match_max = 3000
-						attrition = 0.25
-						disband_on_peace = yes
-						cannot_inherit = yes
-						earmark = council_of_wings
-					}
-				}
-				else = {
-					spawn_unit = {
-						province = event_target:council_wings_muster
-						home = event_target:council_wings_muster
-						owner = THIS
-						match_character = ROOT
-						match_mult = 0.4
-						match_min = 1200
-						match_max = 6000
-						attrition = 0.25
-						disband_on_peace = yes
-						cannot_inherit = yes
-						earmark = council_of_wings
-					}
-				}
-				unsafe_war = {
-					target = ROOT
-					casus_belli = council_of_wings
-				}
-			}
+			limit = { cdl_world_at_war_trigger = yes }
+			character_event = { id = WYRM.23 days = 180 }
 			if = {
-				limit = { has_character_flag = council_wings_ready }
-				event_target:council_wings_leader = { character_event = { id = WYRM.37 } }
+				limit = {
+					ai = no
+					NOT = { has_character_flag = cdl_waits }
+				}
+				set_character_flag = cdl_waits
+				long_character_event = { id = CANDLE.250 }
 			}
-			character_event = { id = WYRM.24 }
-			character_event = { id = WYRM.29 days = 2 }
-			character_event = { id = WYRM.29 days = 45 }
-			character_event = { id = WYRM.29 days = 120 }
 		}
 		else = {
-			clr_character_flag = council_wings_pending
-			clr_global_flag = council_of_wings
+			if = {
+				limit = {
+					independent = yes
+					event_target:council_wings_leader = {
+						is_alive = yes
+						independent = yes
+						is_landed = yes
+						ai = yes
+						prisoner = no
+						NOT = { war_with = ROOT }
+					}
+				}
+				# Paz entre os aliados antes da guerra: quem ja luta ao lado do lider noutra guerra nao consegue entrar
+				any_independent_ruler = {
+					limit = {
+						is_iberian_power_trigger = yes
+						NOT = { character = ROOT }
+					}
+					clr_character_flag = council_wings_asked
+					clr_character_flag = council_wings_joined
+					any_war = {
+						limit = {
+							attacker = {
+								ai = yes
+								is_iberian_power_trigger = yes
+								NOT = { character = ROOT }
+							}
+							defender = {
+								capital_scope = { region = world_europe_west_iberia }
+								NOT = { character = ROOT }
+							}
+						}
+						end_war = whitepeace
+					}
+				}
+				event_target:council_wings_leader = {
+					any_war = {
+						limit = {
+							attacker = { character = event_target:council_wings_leader }
+							NOT = { defender = { character = ROOT } }
+						}
+						end_war = whitepeace
+					}
+				}
+				event_target:council_wings_leader = {
+					set_character_flag = council_wings_leader
+					clr_character_flag = council_wings_busy
+					capital_scope = { save_event_target_as = council_wings_muster }
+					wealth = 200
+					if = {
+						limit = { ROOT = { has_character_flag = council_wings_weak } }
+						spawn_unit = {
+							province = event_target:council_wings_muster
+							home = event_target:council_wings_muster
+							owner = THIS
+							match_character = ROOT
+							match_mult = 0.2
+							match_min = 600
+							match_max = 3000
+							attrition = 0.25
+							disband_on_peace = yes
+							cannot_inherit = yes
+							earmark = council_of_wings
+						}
+					}
+					else = {
+						spawn_unit = {
+							province = event_target:council_wings_muster
+							home = event_target:council_wings_muster
+							owner = THIS
+							match_character = ROOT
+							match_mult = 0.4
+							match_min = 1200
+							match_max = 6000
+							attrition = 0.25
+							disband_on_peace = yes
+							cannot_inherit = yes
+							earmark = council_of_wings
+						}
+					}
+					cdl_great_war_effect = yes
+					unsafe_war = {
+						target = ROOT
+						casus_belli = council_of_wings
+					}
+				}
+				if = {
+					limit = { has_character_flag = council_wings_ready }
+					event_target:council_wings_leader = { character_event = { id = WYRM.37 } }
+				}
+				character_event = { id = WYRM.24 }
+				character_event = { id = WYRM.29 days = 2 }
+				character_event = { id = WYRM.29 days = 45 }
+				character_event = { id = WYRM.29 days = 120 }
+			}
+			else = {
+				clr_character_flag = council_wings_pending
+				clr_global_flag = council_of_wings
+			}
 		}
 	}
 }

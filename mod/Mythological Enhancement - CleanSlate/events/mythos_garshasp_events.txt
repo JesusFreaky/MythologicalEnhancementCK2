@@ -3060,6 +3060,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		NOT = { cdl_world_at_war_trigger = yes }
 		has_character_flag = garsh_bearer
 		is_landed = yes
 		NOT = { has_global_flag = garsh_zahhak_out }
@@ -3132,6 +3133,7 @@ character_event = {
 					earmark = garsh_lie
 				}
 			}
+			cdl_great_war_effect = yes
 			war = {
 				target = event_target:garsh_foe
 				casus_belli = garsh_thousand_years

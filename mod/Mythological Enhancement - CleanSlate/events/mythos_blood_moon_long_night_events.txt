@@ -1524,34 +1524,87 @@ character_event = {
 	hide_window = yes
 	is_triggered_only = yes
 	immediate = {
+		# Outra guerra grande esta correndo: espera a vez
 		if = {
-			limit = {
-				event_target:bm_night_lord = {
-					is_alive = yes
-					independent = yes
-					is_landed = yes
-					prisoner = no
-					higher_tier_than = COUNT
-				}
-				ROOT = {
-					is_alive = yes
-					independent = yes
-					is_landed = yes
-					prisoner = no
-					higher_tier_than = COUNT
-				}
-				NOT = { war_with = event_target:bm_night_lord }
-				NOT = { same_realm = event_target:bm_night_lord }
+			limit = { cdl_world_at_war_trigger = yes }
+			if = {
+				limit = { has_global_flag = bm_ln_3 }
+				clr_global_flag = bm_ln_3
+				set_global_flag = bm_ln_3
+				character_event = { id = BLOODMOON.555 days = 180 }
 			}
-			set_global_flag = bm_ln_war
-			event_target:bm_night_lord = {
+			if = {
+				limit = {
+					ai = no
+					NOT = { has_character_flag = cdl_waits }
+				}
+				set_character_flag = cdl_waits
+				long_character_event = { id = CANDLE.250 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					event_target:bm_night_lord = {
+						is_alive = yes
+						independent = yes
+						is_landed = yes
+						prisoner = no
+						higher_tier_than = COUNT
+					}
+					ROOT = {
+						is_alive = yes
+						independent = yes
+						is_landed = yes
+						prisoner = no
+						higher_tier_than = COUNT
+					}
+					NOT = { war_with = event_target:bm_night_lord }
+					NOT = { same_realm = event_target:bm_night_lord }
+				}
+				set_global_flag = bm_ln_war
+				event_target:bm_night_lord = {
+					capital_scope = { save_event_target_as = bm_muster }
+					scaled_wealth = 1
+					spawn_unit = {
+						province = event_target:bm_muster
+						home = event_target:bm_muster
+						owner = THIS
+						match_character = ROOT
+						match_mult = 0.5
+						match_min = 4000
+						match_max = 12000
+						attrition = 0.25
+						disband_on_peace = yes
+						cannot_inherit = yes
+						earmark = bm_long_night_host
+					}
+					if = {
+						limit = {
+							any_artifact = { has_artifact_flag = bm_relic }
+						}
+						spawn_unit = {
+							province = event_target:bm_muster
+							home = event_target:bm_muster
+							owner = THIS
+							troops = {
+								heavy_infantry = { 1000 1000 }
+								archers = { 500 500 }
+							}
+							attrition = 0.25
+							disband_on_peace = yes
+							cannot_inherit = yes
+							earmark = bm_long_night_host
+						}
+					}
+				}
 				capital_scope = { save_event_target_as = bm_muster }
 				scaled_wealth = 1
 				spawn_unit = {
 					province = event_target:bm_muster
 					home = event_target:bm_muster
 					owner = THIS
-					match_character = ROOT
+					match_character = event_target:bm_night_lord
 					match_mult = 0.5
 					match_min = 4000
 					match_max = 12000
@@ -1578,120 +1631,88 @@ character_event = {
 						earmark = bm_long_night_host
 					}
 				}
-			}
-			capital_scope = { save_event_target_as = bm_muster }
-			scaled_wealth = 1
-			spawn_unit = {
-				province = event_target:bm_muster
-				home = event_target:bm_muster
-				owner = THIS
-				match_character = event_target:bm_night_lord
-				match_mult = 0.5
-				match_min = 4000
-				match_max = 12000
-				attrition = 0.25
-				disband_on_peace = yes
-				cannot_inherit = yes
-				earmark = bm_long_night_host
-			}
-			if = {
-				limit = {
-					any_artifact = { has_artifact_flag = bm_relic }
-				}
-				spawn_unit = {
-					province = event_target:bm_muster
-					home = event_target:bm_muster
-					owner = THIS
-					troops = {
-						heavy_infantry = { 1000 1000 }
-						archers = { 500 500 }
+				if = {
+					limit = {
+						OR = {
+							bm_night_high_trigger = yes
+							bm_night_mid_trigger = yes
+							has_global_flag = bm_endless_night
+						}
 					}
-					attrition = 0.25
-					disband_on_peace = yes
-					cannot_inherit = yes
-					earmark = bm_long_night_host
-				}
-			}
-			if = {
-				limit = {
-					OR = {
-						bm_night_high_trigger = yes
-						bm_night_mid_trigger = yes
-						has_global_flag = bm_endless_night
-					}
-				}
-				unsafe_war = {
-					target = event_target:bm_night_lord
-					casus_belli = long_night_war
-				}
-			}
-			else = {
-				event_target:bm_night_lord = {
+					cdl_great_war_effect = yes
 					unsafe_war = {
-						target = ROOT
+						target = event_target:bm_night_lord
 						casus_belli = long_night_war
 					}
 				}
+				else = {
+					event_target:bm_night_lord = {
+						unsafe_war = {
+							target = ROOT
+							casus_belli = long_night_war
+						}
+					}
+				}
+				any_independent_ruler = {
+					limit = {
+						bm_ruler_trigger = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:bm_night_lord }
+					}
+					if = {
+						limit = {
+							ai = yes
+						}
+						character_event = { id = BLOODMOON.557 days = 5 random = 10 }
+					}
+					else = {
+						character_event = { id = BLOODMOON.556 days = 5 }
+					}
+				}
+				any_independent_ruler = {
+					limit = {
+						OR = {
+							AND = {
+								independent = yes
+								is_landed = yes
+								higher_tier_than = COUNT
+								is_adult = yes
+								prisoner = no
+								NOT = { sm_creature_trigger = yes }
+								capital_scope = {
+									kingdom = { title = k_poland }
+								}
+							}
+							AND = {
+								ai = no
+								NOT = { trait = vampire }
+								NOT = { trait = werewolf }
+								capital_scope = { region = world_europe }
+							}
+						}
+					}
+					character_event = { id = BLOODMOON.558 days = 10 }
+				}
 			}
-			any_independent_ruler = {
-				limit = {
-					bm_ruler_trigger = yes
-					NOT = { character = ROOT }
-					NOT = { character = event_target:bm_night_lord }
+			else = {
+				clr_global_flag = bm_ln_3
+				c_targoviste = {
+					location = {
+						set_variable = { which = long_night value = 33 }
+					}
 				}
 				if = {
 					limit = {
-						ai = yes
+						event_target:bm_night_lord = { always = yes }
 					}
-					character_event = { id = BLOODMOON.557 days = 5 random = 10 }
+					clear_global_event_target = bm_night_lord
 				}
-				else = {
-					character_event = { id = BLOODMOON.556 days = 5 }
-				}
-			}
-			any_independent_ruler = {
-				limit = {
-					OR = {
-						AND = {
-							independent = yes
-							is_landed = yes
-							higher_tier_than = COUNT
-							is_adult = yes
-							prisoner = no
-							NOT = { sm_creature_trigger = yes }
-							capital_scope = {
-								kingdom = { title = k_poland }
-							}
-						}
-						AND = {
-							ai = no
-							NOT = { trait = vampire }
-							NOT = { trait = werewolf }
-							capital_scope = { region = world_europe }
-						}
+				if = {
+					limit = {
+						event_target:bm_moon_lord = { always = yes }
 					}
+					clear_global_event_target = bm_moon_lord
 				}
-				character_event = { id = BLOODMOON.558 days = 10 }
-			}
-		}
-		else = {
-			clr_global_flag = bm_ln_3
-			c_targoviste = {
-				location = {
-					set_variable = { which = long_night value = 33 }
-				}
-			}
-			if = {
-				limit = {
-					event_target:bm_night_lord = { always = yes }
-				}
-				clear_global_event_target = bm_night_lord
-			}
-			if = {
-				limit = {
-					event_target:bm_moon_lord = { always = yes }
-				}
-				clear_global_event_target = bm_moon_lord
 			}
 		}
 	}

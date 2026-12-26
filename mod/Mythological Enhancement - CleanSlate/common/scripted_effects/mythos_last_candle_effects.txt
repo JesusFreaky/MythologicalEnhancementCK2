@@ -1,0 +1,786 @@
+# Mythological Enhancement: a Ultima Vela, o Fogo. Gerado por last-candle-geradores
+# Cada foco e uma flag global; o contador guarda quantos queimam
+cdl_light_brit_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_brit }
+		}
+		set_global_flag = cdl_burn_brit
+		set_global_flag = cdl_new_brit
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_british_isles
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_brit_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_brit
+		}
+		clr_global_flag = cdl_burn_brit
+		clr_global_flag = cdl_doused_brit
+		set_global_flag = cdl_doused_brit
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_british_isles
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_iber_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_iber }
+		}
+		set_global_flag = cdl_burn_iber
+		set_global_flag = cdl_new_iber
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_iberia
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_iber_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_iber
+		}
+		clr_global_flag = cdl_burn_iber
+		clr_global_flag = cdl_doused_iber
+		set_global_flag = cdl_doused_iber
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_iberia
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_gaul_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_gaul }
+		}
+		set_global_flag = cdl_burn_gaul
+		set_global_flag = cdl_new_gaul
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_gaul
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_gaul_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_gaul
+		}
+		clr_global_flag = cdl_burn_gaul
+		clr_global_flag = cdl_doused_gaul
+		set_global_flag = cdl_doused_gaul
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_gaul
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_germ_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_germ }
+		}
+		set_global_flag = cdl_burn_germ
+		set_global_flag = cdl_new_germ
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_germania
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_germ_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_germ
+		}
+		clr_global_flag = cdl_burn_germ
+		clr_global_flag = cdl_doused_germ
+		set_global_flag = cdl_doused_germ
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_west_germania
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_ital_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_ital }
+		}
+		set_global_flag = cdl_burn_ital
+		set_global_flag = cdl_new_ital
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_europe_south_italy
+					region = world_europe_south_sicily
+					region = world_europe_south_sardinia_corsica
+				}
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_ital_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_ital
+		}
+		clr_global_flag = cdl_burn_ital
+		clr_global_flag = cdl_doused_ital
+		set_global_flag = cdl_doused_ital
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_europe_south_italy
+					region = world_europe_south_sicily
+					region = world_europe_south_sardinia_corsica
+				}
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_hell_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_hell }
+		}
+		set_global_flag = cdl_burn_hell
+		set_global_flag = cdl_new_hell
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_europe_south_east
+					region = world_middle_east_asia_minor
+				}
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_hell_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_hell
+		}
+		clr_global_flag = cdl_burn_hell
+		clr_global_flag = cdl_doused_hell
+		set_global_flag = cdl_doused_hell
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_europe_south_east
+					region = world_middle_east_asia_minor
+				}
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_north_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_north }
+		}
+		set_global_flag = cdl_burn_north
+		set_global_flag = cdl_new_north
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_north
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_north_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_north
+		}
+		clr_global_flag = cdl_burn_north
+		clr_global_flag = cdl_doused_north
+		set_global_flag = cdl_doused_north
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_europe_north
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_east_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_east }
+		}
+		set_global_flag = cdl_burn_east
+		set_global_flag = cdl_new_east
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_europe_east
+					region = world_steppe_west
+				}
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_east_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_east
+		}
+		clr_global_flag = cdl_burn_east
+		clr_global_flag = cdl_doused_east
+		set_global_flag = cdl_doused_east
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_europe_east
+					region = world_steppe_west
+				}
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_levt_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_levt }
+		}
+		set_global_flag = cdl_burn_levt
+		set_global_flag = cdl_new_levt
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_middle_east_levant
+					region = world_middle_east_arabia
+				}
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_levt_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_levt
+		}
+		clr_global_flag = cdl_burn_levt
+		clr_global_flag = cdl_doused_levt
+		set_global_flag = cdl_doused_levt
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_middle_east_levant
+					region = world_middle_east_arabia
+				}
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_pers_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_pers }
+		}
+		set_global_flag = cdl_burn_pers
+		set_global_flag = cdl_new_pers
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_middle_east_persia
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_pers_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_pers
+		}
+		clr_global_flag = cdl_burn_pers
+		clr_global_flag = cdl_doused_pers
+		set_global_flag = cdl_doused_pers
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				region = world_middle_east_persia
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_nile_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_nile }
+		}
+		set_global_flag = cdl_burn_nile
+		set_global_flag = cdl_new_nile
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_africa_north_nile
+					region = world_africa_east
+				}
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_nile_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_nile
+		}
+		clr_global_flag = cdl_burn_nile
+		clr_global_flag = cdl_doused_nile
+		set_global_flag = cdl_doused_nile
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_africa_north_nile
+					region = world_africa_east
+				}
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+cdl_light_sand_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_burn_sand }
+		}
+		set_global_flag = cdl_burn_sand
+		set_global_flag = cdl_new_sand
+		change_variable = { which = global_cdl_hearths value = 1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_africa_north_west
+					region = world_africa_west
+				}
+			}
+			random = {
+				chance = 25
+				if = {
+					limit = {
+						has_global_flag = cdl_fire_4
+					}
+					add_province_modifier = { name = cdl_blaze years = 15 }
+				}
+				else = {
+					add_province_modifier = { name = cdl_smoke years = 15 }
+				}
+			}
+		}
+	}
+}
+cdl_douse_sand_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_burn_sand
+		}
+		clr_global_flag = cdl_burn_sand
+		clr_global_flag = cdl_doused_sand
+		set_global_flag = cdl_doused_sand
+		change_variable = { which = global_cdl_hearths value = -1 }
+		any_province = {
+			limit = {
+				has_owner = yes
+				OR = {
+					region = world_africa_north_west
+					region = world_africa_west
+				}
+			}
+			remove_province_modifier = cdl_smoke
+			remove_province_modifier = cdl_blaze
+		}
+	}
+}
+# O foco da regiao de ROOT
+cdl_light_home_effect = {
+	if = {
+		limit = {
+			cdl_in_brit_trigger = yes
+		}
+		cdl_light_brit_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_iber_trigger = yes
+		}
+		cdl_light_iber_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_gaul_trigger = yes
+		}
+		cdl_light_gaul_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_germ_trigger = yes
+		}
+		cdl_light_germ_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_ital_trigger = yes
+		}
+		cdl_light_ital_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_hell_trigger = yes
+		}
+		cdl_light_hell_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_north_trigger = yes
+		}
+		cdl_light_north_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_east_trigger = yes
+		}
+		cdl_light_east_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_levt_trigger = yes
+		}
+		cdl_light_levt_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_pers_trigger = yes
+		}
+		cdl_light_pers_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_nile_trigger = yes
+		}
+		cdl_light_nile_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_sand_trigger = yes
+		}
+		cdl_light_sand_effect = yes
+	}
+}
+cdl_douse_home_effect = {
+	if = {
+		limit = {
+			cdl_in_brit_trigger = yes
+		}
+		cdl_douse_brit_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_iber_trigger = yes
+		}
+		cdl_douse_iber_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_gaul_trigger = yes
+		}
+		cdl_douse_gaul_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_germ_trigger = yes
+		}
+		cdl_douse_germ_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_ital_trigger = yes
+		}
+		cdl_douse_ital_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_hell_trigger = yes
+		}
+		cdl_douse_hell_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_north_trigger = yes
+		}
+		cdl_douse_north_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_east_trigger = yes
+		}
+		cdl_douse_east_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_levt_trigger = yes
+		}
+		cdl_douse_levt_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_pers_trigger = yes
+		}
+		cdl_douse_pers_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_nile_trigger = yes
+		}
+		cdl_douse_nile_effect = yes
+	}
+	else_if = {
+		limit = {
+			cdl_in_sand_trigger = yes
+		}
+		cdl_douse_sand_effect = yes
+	}
+}
+# Foco aceso por decisao: avisa o mundo na hora
+cdl_feed_home_effect = {
+	if = {
+		limit = {
+			NOT = { cdl_home_burns_trigger = yes }
+		}
+		clr_global_flag = cdl_new_brit
+		clr_global_flag = cdl_new_iber
+		clr_global_flag = cdl_new_gaul
+		clr_global_flag = cdl_new_germ
+		clr_global_flag = cdl_new_ital
+		clr_global_flag = cdl_new_hell
+		clr_global_flag = cdl_new_north
+		clr_global_flag = cdl_new_east
+		clr_global_flag = cdl_new_levt
+		clr_global_flag = cdl_new_pers
+		clr_global_flag = cdl_new_nile
+		clr_global_flag = cdl_new_sand
+		cdl_light_home_effect = yes
+		any_player = {
+			long_character_event = { id = CANDLE.206 days = 8 }
+		}
+	}
+}
+# Uma guerra grande comecou
+cdl_great_war_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_fire_on
+		}
+		change_variable = { which = global_cdl_fire value = 2 }
+	}
+}
