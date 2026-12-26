@@ -199,6 +199,13 @@ see_setup_effect = {
 see_undo_effect = {
 	clr_character_flag = mep_see
 	clr_character_flag = see_on
+	clr_character_flag = see_ai_year
+	any_courtier = {
+		limit = { has_character_flag = mep_see }
+		clr_character_flag = mep_see
+		clr_character_flag = see_des
+		clr_character_flag = see_res
+	}
 	set_government_type = theocracy_government
 	any_demesne_title = {
 		limit = {

@@ -2,6 +2,12 @@
 
 ## Em develop
 
+### Colégio dos Cardeais e teocracias jogáveis
+
+- Com um Papa da IA, o Colégio elege o próximo Papa como sempre. Com um Papa jogador, os cardeais continuam no cargo, mas quem assume é o mais velho da Casa, para a campanha seguir.
+- Se o jogador deixa uma teocracia e a IA fica com ela por mais de um ano, ela volta a ser uma teocracia comum. No Papado, isso devolve a eleição aos cardeais. Antes, o trono ficava hereditário para sempre.
+- O cardeal eleito Papa pela decisão de se candidatar agora deixa a vaga dele no Colégio.
+
 ### Tecnologia inicial: 50 valores que tinham ficado para trás
 
 - A subida de 0,7 na tecnologia inicial só tinha mudado o valor geral de cada grupo (militar, economia e cultura). Cinquenta tecnologias com valor próprio continuavam no número antigo, abaixo do grupo. Em 769, por exemplo, a Europa Ocidental tinha 1,7 no geral, mas Infantaria e Castelos ainda em 1,0.

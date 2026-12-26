@@ -32,7 +32,7 @@ character_event = {
 	}
 }
 
-# Relogio da Se, uma vez por ano, so para quem tem esse governo
+# Relogio da Se, uma vez por ano. Se a IA assumiu ha mais de um ano, volta a teocracia comum e, no Papado, os cardeais elegem de novo
 character_event = {
 	id = SEE.2
 	hide_window = yes
@@ -45,33 +45,52 @@ character_event = {
 	}
 
 	immediate = {
-		see_setup_effect = yes
-		character_event = { id = SEE.2 days = 330 random = 60 }
 		if = {
 			limit = {
-				ai = no
-				prisoner = no
-				is_adult = yes
+				ai = yes
+				NOT = { trait = rd_see }
+				has_character_flag = see_ai_year
 			}
-			random_list = {
-				55 = { }
-				9 = {
-					long_character_event = { id = SEE.30 days = 3 }
+			see_undo_effect = yes
+		}
+		else = {
+			if = {
+				limit = {
+					ai = yes
 				}
-				9 = {
-					long_character_event = { id = SEE.31 days = 3 }
+				set_character_flag = see_ai_year
+			}
+			else = {
+				clr_character_flag = see_ai_year
+			}
+			see_setup_effect = yes
+			character_event = { id = SEE.2 days = 330 random = 60 }
+			if = {
+				limit = {
+					ai = no
+					prisoner = no
+					is_adult = yes
 				}
-				9 = {
-					long_character_event = { id = SEE.32 days = 3 }
-				}
-				9 = {
-					long_character_event = { id = SEE.33 days = 3 }
-				}
-				9 = {
-					long_character_event = { id = SEE.34 days = 3 }
-				}
-				9 = {
-					long_character_event = { id = SEE.35 days = 3 }
+				random_list = {
+					55 = { }
+					9 = {
+						long_character_event = { id = SEE.30 days = 3 }
+					}
+					9 = {
+						long_character_event = { id = SEE.31 days = 3 }
+					}
+					9 = {
+						long_character_event = { id = SEE.32 days = 3 }
+					}
+					9 = {
+						long_character_event = { id = SEE.33 days = 3 }
+					}
+					9 = {
+						long_character_event = { id = SEE.34 days = 3 }
+					}
+					9 = {
+						long_character_event = { id = SEE.35 days = 3 }
+					}
 				}
 			}
 		}
@@ -637,6 +656,12 @@ long_character_event = {
 						}
 					}
 					k_papacy = { grant_title_no_opinion = ROOT }
+					if = {
+						limit = {
+							has_minor_title = title_cardinal
+						}
+						remove_title = title_cardinal
+					}
 					set_defacto_liege = THIS
 					set_character_flag = cdl_pope_fit
 					clr_character_flag = see_papabile
@@ -688,6 +713,12 @@ long_character_event = {
 						}
 					}
 					k_papacy = { grant_title_no_opinion = ROOT }
+					if = {
+						limit = {
+							has_minor_title = title_cardinal
+						}
+						remove_title = title_cardinal
+					}
 					set_defacto_liege = THIS
 					set_character_flag = cdl_pope_fit
 					clr_character_flag = see_papabile
