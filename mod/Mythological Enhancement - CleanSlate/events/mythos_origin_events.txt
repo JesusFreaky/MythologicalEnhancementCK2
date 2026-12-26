@@ -24,6 +24,8 @@ character_event = {
 			trait = rd_harald
 			trait = rd_sparta
 			trait = rd_clerk
+			trait = rd_twelve
+			trait = rd_caliph
 		}
 		NOT = { has_character_flag = rd_origin_done }
 		is_ruler = yes
@@ -432,6 +434,26 @@ character_event = {
 				trait = rd_clerk
 			}
 			character_event = { id = CANDLE.522 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_twelve
+				NOT = { has_global_flag = rd_karl_taken }
+				religion_group = christian
+			}
+			set_global_flag = rd_karl_taken
+			set_character_flag = cdl_pal_holder
+			long_character_event = { id = CANDLE.571 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_caliph
+				NOT = { has_global_flag = rd_caliph_taken }
+				religion_group = muslim
+			}
+			set_global_flag = rd_caliph_taken
+			set_character_flag = cdl_bag_holder
+			long_character_event = { id = CANDLE.611 days = 5 }
 		}
 		else = {
 			long_character_event = { id = ORIGIN.90 days = 1 }

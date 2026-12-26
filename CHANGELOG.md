@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### The Last Candle, etapa 5: Carlos Magno e Bagdá em 769
+
+- **Carlos Magno e os Doze Pares:** a história começa com uma mesa redonda de doze cadeiras, e o rei escolhe entre três caminhos: The Table, The Slate ou The Map. Roland, Oliver, Turpin, Ogier, Bradamante e os outros chegam cerca de um por ano, cada um com um preço, até Ganelon pedir o lugar dele.
+- **Roncesvales:** a sorte de Roland aparece antes da escolha e depende do que foi feito até ali. Depois vêm a capela de Aachen, o Papa em fuga, o Natal de 800 e três finais: o rei sob a montanha, a coroa única ou a escola.
+- **Bagdá:** Al-Mansur (769) constrói a Cidade Redonda e reúne livros na Casa da Sabedoria. Os djinn dão desejos e cobram a dívida. Seguem os Barmakids, a Cidade de Bronze, Shahrazad e o reinado de Harun, que pode sair à noite disfarçado, com seis noites diferentes. São três finais.
+- **Ligação entre os dois:** Bagdá pode mandar um elefante para o Carlos Magno, com amizade entre os dois reinos e efeito no Fogo do mundo. As escolhas também pesam na Hope e na guerra final.
+- **Herdeiros:** as duas histórias passam para o herdeiro e continuam de onde pararam. Se o herdeiro da mesa for o Profeta do Inferno, ela vai para outro filho que governe.
+- **Artefatos e linhagens:** nove artefatos, como Durendal, Joyeuse, o Olifante, a garrafa do djinn e o tapete, e duas linhagens novas.
+- **Ruler Designer:** duas origens novas sem custo, The King of the Table (cristãos) e The Round City (muçulmanos), em qualquer lugar do mapa.
+- Al-Mansur, Al-Mahdi, Al-Hadi e Harun têm atributos e traços fixos.
+- Falta testar em jogo; precisa de campanha nova.
+
 ### Retratos únicos, segunda leva: os 42 deuses e Davakonus dragão
 
 - Cada um dos 42 deuses tem rosto próprio: 16 gregos, 12 nórdicos, 6 eslavos, 4 irlandeses e 4 egípcios. Rá, Sekhmet, Set e Thoth têm cabeça de animal, como nas pinturas do Egito.

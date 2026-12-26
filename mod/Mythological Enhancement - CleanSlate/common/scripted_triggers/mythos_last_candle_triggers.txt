@@ -222,3 +222,25 @@ cdl_karl_line_trigger = {
 		}
 	}
 }
+
+# O dono da historia dos Doze Pares: Carlos Magno, quem nasceu com a origem no Ruler Designer, ou o herdeiro deles
+is_karl_story_trigger = {
+	OR = {
+		AND = {
+			has_character_flag = is_charlemagne
+			NOT = { has_global_flag = rd_karl_taken }
+		}
+		has_character_flag = cdl_pal_holder
+	}
+}
+
+# O dono da historia da Cidade Redonda: Al-Mansur, quem nasceu com a origem no Ruler Designer, ou o herdeiro deles
+is_baghdad_story_trigger = {
+	OR = {
+		AND = {
+			character = 34002
+			NOT = { has_global_flag = rd_caliph_taken }
+		}
+		has_character_flag = cdl_bag_holder
+	}
+}

@@ -1419,4 +1419,202 @@ decisions = {
 			factor = 0.05
 		}
 	}
+
+	cdl_pal_raven_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = cdl_pal_holder
+			has_global_flag = cdl_pal_sleeps
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			OR = {
+				NOT = { has_character_flag = cdl_pal_rcd }
+				had_character_flag = {
+					flag = cdl_pal_rcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_pal_rcd
+				set_character_flag = cdl_pal_rcd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.600 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	cdl_pal_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_karl_story_trigger = yes
+			has_global_flag = cdl_pal_on
+			NOT = { has_global_flag = cdl_pal_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.605 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_bag_coat_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_baghdad_story_trigger = yes
+			has_global_flag = cdl_bag_on
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			war = no
+			OR = {
+				OR = {
+					NOT = { has_character_flag = cdl_bag_ccd }
+					had_character_flag = {
+						flag = cdl_bag_ccd
+						years = 2
+					}
+				}
+				AND = {
+					has_character_flag = cdl_har_coat
+					OR = {
+						NOT = { has_character_flag = cdl_bag_ccd }
+						had_character_flag = {
+							flag = cdl_bag_ccd
+							years = 1
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_bag_ccd
+				set_character_flag = cdl_bag_ccd
+			}
+			hidden_effect = {
+				random_list = {
+					10 = { long_character_event = { id = CANDLE.650 } }
+					10 = { long_character_event = { id = CANDLE.651 } }
+					10 = { long_character_event = { id = CANDLE.652 } }
+					10 = { long_character_event = { id = CANDLE.653 } }
+					10 = { long_character_event = { id = CANDLE.654 } }
+					10 = { long_character_event = { id = CANDLE.655 } }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	cdl_bag_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_baghdad_story_trigger = yes
+			has_global_flag = cdl_bag_on
+			NOT = { has_global_flag = cdl_bag_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.642 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_bag_djinn_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_baghdad_story_trigger = yes
+			has_global_flag = cdl_bag_end_seal
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_bag_dcd }
+				had_character_flag = {
+					flag = cdl_bag_dcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_bag_dcd
+				set_character_flag = cdl_bag_dcd
+			}
+			custom_tooltip = { text = cdl_bag_dj_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_bag_gate }
+				spawn_unit = {
+					province = event_target:cdl_bag_gate
+					home = event_target:cdl_bag_gate
+					owner = THIS
+					troops = {
+						heavy_infantry = { 500 500 }
+						light_cavalry = { 300 300 }
+						archers = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_bag_djinn
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

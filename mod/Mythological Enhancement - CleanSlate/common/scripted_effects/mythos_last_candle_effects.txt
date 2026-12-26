@@ -2241,3 +2241,113 @@ cdl_pit_links_effect = {
 		}
 	}
 }
+
+# ---- Os Doze Pares: o degrau da mesa pelo numero de cadeiras ocupadas
+cdl_pal_count_effect = {
+	if = {
+		limit = {
+			has_character_modifier = cdl_pal_t1
+		}
+		remove_character_modifier = cdl_pal_t1
+	}
+	if = {
+		limit = {
+			has_character_modifier = cdl_pal_t2
+		}
+		remove_character_modifier = cdl_pal_t2
+	}
+	if = {
+		limit = {
+			has_character_modifier = cdl_pal_t3
+		}
+		remove_character_modifier = cdl_pal_t3
+	}
+	if = {
+		limit = {
+			check_variable = { which = global_cdl_pal value >= 12 }
+		}
+		add_character_modifier = { name = cdl_pal_t3 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = global_cdl_pal value >= 8 }
+		}
+		add_character_modifier = { name = cdl_pal_t2 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = global_cdl_pal value >= 4 }
+		}
+		add_character_modifier = { name = cdl_pal_t1 duration = -1 }
+	}
+}
+
+# ---- Natal de 800: a coroa do Ocidente. Quem ja e imperador fica com o titulo que tem
+cdl_pal_crown_effect = {
+	if = {
+		limit = {
+			NOT = { tier = EMPEROR }
+			e_hre = { has_holder = no }
+			NOT = { has_global_flag = hre_removed }
+		}
+		set_global_flag = charlemagne_hre
+		activate_title = {
+			title = e_hre
+			status = yes
+		}
+		primary_title = {
+			e_hre = {
+				grant_title = ROOT
+				copy_title_laws = PREV
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_character_flag = is_charlemagne
+			tier = EMPEROR
+			NOT = { has_character_flag = charlemagne_coronation }
+		}
+		narrative_event = { id = CM.1500 days = 1 }
+	}
+}
+
+# ---- Bagda: o tamanho da Casa pelo numero de livros
+cdl_bag_count_effect = {
+	if = {
+		limit = {
+			has_character_modifier = cdl_house1
+		}
+		remove_character_modifier = cdl_house1
+	}
+	if = {
+		limit = {
+			has_character_modifier = cdl_house2
+		}
+		remove_character_modifier = cdl_house2
+	}
+	if = {
+		limit = {
+			has_character_modifier = cdl_house3
+		}
+		remove_character_modifier = cdl_house3
+	}
+	if = {
+		limit = {
+			check_variable = { which = global_cdl_books value >= 12 }
+		}
+		add_character_modifier = { name = cdl_house3 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = global_cdl_books value >= 7 }
+		}
+		add_character_modifier = { name = cdl_house2 duration = -1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = global_cdl_books value >= 3 }
+		}
+		add_character_modifier = { name = cdl_house1 duration = -1 }
+	}
+}
