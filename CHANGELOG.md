@@ -2,6 +2,11 @@
 
 ## Em develop
 
+### Tecnologia inicial: 50 valores que tinham ficado para trás
+
+- A subida de 0,7 na tecnologia inicial só tinha mudado o valor geral de cada grupo (militar, economia e cultura). Cinquenta tecnologias com valor próprio continuavam no número antigo, abaixo do grupo. Em 769, por exemplo, a Europa Ocidental tinha 1,7 no geral, mas Infantaria e Castelos ainda em 1,0.
+- Agora nenhuma tecnologia começa abaixo do seu grupo, em nenhuma data. As que já estavam acima não mudaram. Só vale em campanha nova.
+
 ### Teocracias jogáveis e a play do Papa
 
 - **Teocracias jogáveis.** Governo novo, Principado Episcopal (Prince-Bishopric), para 121 bispos e sacerdotes governantes nas datas de 769, 867, 936 e 1066, incluindo o Papa. Ele aparece no lobby como qualquer outro governante. Quem fica com a IA volta a ser uma teocracia comum no primeiro dia, com a eleição papal e a investidura de sempre.
