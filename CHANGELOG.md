@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### Desafios de alcateia rápidos (26/12/2026)
+
+- O desafio pelo título entre lobisomens é decidido numa luta só, em cerca de dez dias. O combate por turnos, com uma janela a cada golpe, saiu.
+- Quem é desafiado recebe o aviso e o resultado. Quem só assiste não recebe mais janelas durante o desafio.
+- A chance depende da diferença de combate pessoal, com 3 pontos por vassalo que apoiar cada lado e menos 20 para quem não consegue lutar em forma de lobo.
+- A IA só pode desafiar o mesmo governante uma vez a cada 10 anos. Quem acaba de tomar o título ganha a mesma trégua. Jogadores seguem a lei de desafios do reino.
+- Corrigido: quando vários vassalos disputavam o título de um senhor incapaz, o jogo abria várias lutas ao mesmo tempo.
+- Ainda não testado em jogo.
+
 ### Menu de guias e eventos do Carlos Magno mais curtos (26/12/2026)
 
 - Nova decisão Guide Menu: Open. Os 28 guias e telas de história ficam escondidos até ela ser usada, e Guide Menu: Close esconde tudo de novo. O estado é de cada jogador.

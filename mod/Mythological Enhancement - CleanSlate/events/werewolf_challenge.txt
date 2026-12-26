@@ -305,6 +305,7 @@ character_event = {
 			is_incapable = no
 		}
 		name = EVTOPTA_CHALLENGE.1
+		custom_tooltip = { text = TT_pack_fight }
 	}
 	option = {
 		trigger = { 
@@ -312,12 +313,14 @@ character_event = {
 			is_incapable = no
 		}
 		name = EVTOPTB_CHALLENGE.1
+		custom_tooltip = { text = TT_pack_fight }
 	}
 	option = {
 		trigger = {
 			is_incapable = yes
 		}
 		name = EVTOPTC_CHALLENGE.1
+		custom_tooltip = { text = TT_pack_fight }
 	}
 }
 
@@ -1166,20 +1169,6 @@ character_event = {
 				save_event_target_as = champion
 				set_character_flag = defending_party
 			}
-			
-			# Alert the losers that the elders selected someone else
-			any_vassal = {
-				limit = {
-					has_character_flag = counterchallenge
-					NOT = { has_character_flag = defending_party }
-				}
-				character_event = { id = CHALLENGE.28 days = 1 }
-			}
-		}
-		
-		# Alert the selected party
-		event_target:champion = {
-			character_event = { id = CHALLENGE.27 days = 1 }
 		}
 		
 		# Clean up our variables
@@ -1317,6 +1306,7 @@ character_event = {
 		event_target:challenged_title = {
 			usurp_title = ROOT
 		}
+		hidden_tooltip = { add_character_modifier = { name = pack_calm years = 10 } }
 		prestige = 200
 		hidden_tooltip = {
 			event_target:challenged_party = {
@@ -1381,26 +1371,6 @@ character_event = {
 	is_triggered_only = yes
 	
 	immediate = {
-		# If crashing keeps happening, try commenting out vassal support
-		# If facing your original opponent (or their champion), receive this alert
-		if = {
-			limit = {
-				event_target:challenged_party = {
-					has_character_flag = defending_party
-				}
-			}
-			event_target:challenger = { character_event = { id = CHALLENGE.23 days = 1 } }
-		}
-		# If facing someone else over an undefended title, get this event
-		if = {
-			limit = {
-				event_target:challenged_party = {
-					NOT = { has_character_flag = defending_party }
-				}
-			}
-			event_target:challenger = { character_event = { id = CHALLENGE.26 days = 1 } }
-		}
-		
 		# Clear any old support info, just in case
 		event_target:challenged_party = { set_variable = { which = supporters value = 0 } }
 		event_target:challenger = { set_variable = { which = supporters value = 0 } }
@@ -1410,6 +1380,7 @@ character_event = {
 		event_target:challenged_party = {
 			any_vassal = {
 				limit = {
+					ai = yes # Jogador que so assiste nao recebe janela
 					is_incapable = no
 					prisoner = no
 					NOR = {
@@ -1420,19 +1391,6 @@ character_event = {
 				}
 				character_event = { id = CHALLENGE.20 days = 1 }
 			}
-		}
-		
-		# Alert combatants of their support
-		event_target:challenger = { character_event = { id = CHALLENGE.21 days = 5 } }
-		if = {
-			limit = {
-				event_target:champion = { has_character_flag = defending_party }
-			}
-			event_target:champion = { character_event = { id = CHALLENGE.21 days = 5 } }
-		}
-		else = {
-			event_target:challenged_party = { character_event = { id = CHALLENGE.21 days = 5 } }
-			event_target:champion = { character_event = { id = CHALLENGE.18 days = 5 } }
 		}
 		
 		# Start the fight
@@ -1903,9 +1861,16 @@ character_event = {
 	
 	immediate = {
 		log = "Setting up [Root.GetTitledName]'s challenge."
-		# Inform the participants that the fight is about to start
-		event_target:challenger = { character_event = { id = CHALLENGE.56 } }
-		event_target:champion = { character_event = { id = CHALLENGE.56 } }
+		# Campeao que luta pelo senhor herda os apoiadores dele
+		if = {
+			limit = {
+				event_target:champion = {
+					NOT = { has_character_flag = defending_party }
+					NOT = { character = event_target:challenged_party }
+				}
+			}
+			event_target:champion = { set_variable = { which = supporters which = event_target:challenged_party } }
+		}
 		
 		# Non-werewolves and low-control characters get a penalty
 		event_target:challenger = {
@@ -1948,40 +1913,14 @@ character_event = {
 	}
 }
 
-# CHALLENGE.28 - Combat loop start point
+# CHALLENGE.28 - Resolve a luta. O antigo combate por turnos (29 a 59) nao e mais chamado
 character_event = {
 	id = CHALLENGE.28
 	hide_window = yes
 	is_triggered_only = yes
 	
 	immediate = {
-		log = "Start of combat loop for [Root.GetTitledName]'s challenge."
-		# Clear some unneeded event targets
-		clear_event_target = first_turn
-		clear_event_target = second_turn
-		clear_event_target = enemy_turn
-		# Set challenger's stats and clear previous combat round
-		event_target:challenger = {
-			clear_combat_flags = yes
-			combat_set_damage = yes
-			combat_set_defense = yes
-			combat_set_accuracy = yes
-			combat_set_speed = yes
-			combat_set_morale = yes # Last so last turn's morale changes affect stats
-			clr_character_flag = status_addled_senses # Must be cleared after stats are set
-		}
-		
-		# Set champion's stats and clear previous combat round
-		event_target:champion = {
-			clear_combat_flags = yes
-			combat_set_damage = yes
-			combat_set_defense = yes
-			combat_set_accuracy = yes
-			combat_set_speed = yes
-			combat_set_morale = yes # Last so last turn's morale changes affect stats
-			clr_character_flag = status_addled_senses # Must be cleared after stats are set
-		}
-		
+		log = "Resolving [Root.GetTitledName]'s challenge."
 		# Handle dead characters
 		# Both dead
 		if = {
@@ -2020,231 +1959,104 @@ character_event = {
 			break = yes
 		}
 		
-		# Determine combat order for this round
-		# Rework in 2.8 when variables can be on right-hand side of equations
-		random_list = {
-			1 = { # Challenger goes first
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 1 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 2 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 3 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 4 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 5 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 6 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 7 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 8 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 9 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 10 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 11 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 12 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 13 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 14 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 15 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 16 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 17 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 18 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 19 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 20 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 21 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 22 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 23 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 24 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:challenger = { check_variable = { which = combat_speed value = 25 } }
-				}
-				event_target:challenger = {
-					save_event_target_as = first_turn
-				}
-				event_target:champion = {
-					save_event_target_as = second_turn
+		# O titulo ja mudou de maos por outro motivo
+		if = {
+			limit = {
+				event_target:challenged_title = {
+					NOT = { holder_scope = { character = event_target:challenged_party } }
 				}
 			}
-			1 = { # Champion goes first
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 1 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 2 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 3 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 4 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 5 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 6 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 7 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 8 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 9 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 10 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 11 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 12 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 13 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 14 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 15 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 16 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 17 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 18 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 19 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 20 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 21 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 22 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 23 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 24 } }
-				}
-				modifier = {
-					factor = 2
-					event_target:champion = { check_variable = { which = combat_speed value = 25 } }
-				}
-				event_target:champion = {
-					save_event_target_as = first_turn
-				}
-				event_target:challenger = {
-					save_event_target_as = second_turn
-				}
-			}
+			event_target:challenged_party = { character_event = { id = CHALLENGE.82 } }
+			break = yes
 		}
 		
-		# First character gets an event selected
-		event_target:first_turn = {
-			character_event = { id = CHALLENGE.29 days = 1 }
+		# Luta decidida de uma vez: diferenca de combate, 3 pontos por apoiador, -20 sem forma de lobo
+		event_target:champion = {
+			export_to_variable = { which = pack_foe value = combat_rating who = event_target:champion }
+			set_variable = { which = pack_help which = supporters }
+			multiply_variable = { which = pack_help value = 3 }
+			change_variable = { which = pack_foe which = pack_help }
+			if = {
+				limit = { has_character_flag = not_shapeshifted }
+				change_variable = { which = pack_foe value = -20 }
+			}
+			set_variable = { which = pack_help value = 0 }
 		}
+		event_target:challenger = {
+			export_to_variable = { which = pack_score value = combat_rating who = event_target:challenger }
+			set_variable = { which = pack_help which = supporters }
+			multiply_variable = { which = pack_help value = 3 }
+			change_variable = { which = pack_score which = pack_help }
+			if = {
+				limit = { has_character_flag = not_shapeshifted }
+				change_variable = { which = pack_score value = -20 }
+			}
+			set_variable = { which = pack_help value = 0 }
+		}
+		event_target:challenger = {
+			set_variable = { which = pack_foe which = event_target:champion }
+			subtract_variable = { which = pack_score which = pack_foe }
+		}
+		if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= 50 } } }
+			random_list = {
+				95 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				5 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else_if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= 30 } } }
+			random_list = {
+				85 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				15 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else_if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= 15 } } }
+			random_list = {
+				70 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				30 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else_if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= -14 } } }
+			random_list = {
+				50 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				50 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else_if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= -29 } } }
+			random_list = {
+				30 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				70 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else_if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= -49 } } }
+			random_list = {
+				15 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				85 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else_if = {
+			limit = { event_target:challenger = { check_variable = { which = pack_score value >= -100 } } }
+			random_list = {
+				6 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				94 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		else = {
+			random_list = {
+				2 = { event_target:challenged_party = { character_event = { id = CHALLENGE.60 } } }
+				98 = { event_target:challenged_party = { character_event = { id = CHALLENGE.65 } } }
+			}
+		}
+		event_target:challenger = {
+			set_variable = { which = pack_score value = 0 }
+			set_variable = { which = pack_foe value = 0 }
+		}
+		event_target:champion = { set_variable = { which = pack_foe value = 0 } }
 	}
 }
 
@@ -7352,6 +7164,7 @@ character_event = {
 		event_target:challenged_title = {
 			usurp_title = ROOT
 		}
+		hidden_tooltip = { add_character_modifier = { name = pack_calm years = 10 } }
 		hidden_tooltip = {
 			reverse_opinion = { who = event_target:challenged_party modifier = opinion_usurped_title }
 		}
@@ -7598,6 +7411,7 @@ character_event = {
 		event_target:challenged_title = {
 			usurp_title = ROOT
 		}
+		hidden_tooltip = { add_character_modifier = { name = pack_calm years = 10 } }
 		hidden_tooltip = {
 			reverse_opinion = { who = event_target:challenged_party modifier = opinion_usurped_title }
 		}
