@@ -6,7 +6,7 @@
 
 - **O Fogo.** O mundo tem doze regiões que podem queimar. Uma região pega fogo quando a trama dali acaba mal e passa para as vizinhas. Condados atingidos perdem impostos e ficam mais rebeldes.
 - **Cinco graus, com aviso para todos:** brasa, faísca, chama, incêndio e o mundo em chamas. Alimentado, o Fogo chega ao último grau em uns 80 anos. Apagado sempre que dá, demora até 230, perto do ano 1000 numa campanha de 769.
-- **Todas as tramas contam.** Trinta e seis acontecimentos que o mod já tinha, da Távola Redonda ao Ragnarök, somam ou tiram Fogo. A decisão "The Ledger" abre o livro com tudo o que já pesou na campanha, as regiões que queimam e quem está de que lado.
+- **Todas as tramas contam.** Trinta e oito acontecimentos que o mod já tinha, da Távola Redonda ao Ragnarök, somam ou tiram Fogo. A decisão "The Ledger" abre o livro com tudo o que já pesou na campanha, as regiões que queimam e quem está de que lado.
 - **O Estranho** visita os governantes do mundo, com um texto próprio para cada tipo de personagem, de Tiamat ao Papa. Cada um escolhe: ajudar quem quer um mundo sem dono, ficar de fora, defender a convivência ou jurar de um lado e contar tudo ao outro. Quando o incêndio chega, ele volta, e dá para manter a palavra ou trair.
 - **Os panteões escolhem o próprio lado:** guerra contra o Céu, neutralidade ou convivência. O que aconteceu na campanha pesa, e o jogador que reza para eles também. Podem mudar de ideia uma vez no fim.
 - **Decisões novas:** "Put Out the Fire", para qualquer governante independente cuja região queima, inclusive monstros, e "Feed the Fire", para monstros e aliados do Estranho.
