@@ -7,6 +7,7 @@
 - **Quatro eras com nome próprio**: The Last Candle (769), The Wolf Winter (867), The Iron Crowns (936) e The Blood Moon (1066). O título, a frase do topo e o texto de cada era contam o mundo do mod, e 769 é a campanha recomendada para começar.
 - **Personagens principais de cada era**: 769 com Davakonus, Carlos Magno, Vlad, Ragnarr, Ramesses e Garshasp; 867 com Haraldr, Halfdan, Velnias, Vlad, Davakonus e Basileios; 936 com Hakon, Otto, Tarasque, Ramesses, Vlad e al-Qa'im; 1066 com Guilherme, Vseslav, Ramesses, Siq, Balor e Davakonus. Cada um explica quem é e o que a campanha dele oferece. Os outros continuam na seleção normal.
 - **Rostos próprios** também para Ramesses, Garshasp e Kratos.
+- **Rosto próprio já na seleção do mapa**, em teste, só com o Vlad.
 
 ### Segunda rodada do teste em 769: Arthur, mortos-vivos e ícones (26/12/2026)
 
