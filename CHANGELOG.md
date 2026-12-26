@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Ninguém mais herda o rosto único (26/12/2026)
+
+- Filhos, debutantes, cônjuges e cortesãos copiavam o rosto único do pai ou do governante (Carlos Magno, Vlad e outros). Agora recebem o rosto comum da cultura ao nascer, ao serem contratados e ao chegar à maioridade.
+- Em campanhas já começadas, os rostos copiados são corrigidos ao carregar o save.
+- Os filhos diretos do Carlos Magno que ganham retrato próprio na história continuam com ele.
+- Ainda não testado em jogo.
+
 ### Preço fixo do Sacro Império (26/12/2026)
 
 - Formar o Holy Roman Empire agora custa sempre 1.000 de ouro, nas duas decisões. Antes custava dois anos de renda e subia junto com o reino.

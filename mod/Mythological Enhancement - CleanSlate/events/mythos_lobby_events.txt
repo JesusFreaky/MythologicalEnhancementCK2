@@ -1227,3 +1227,53 @@ character_event = {
 		name = OK
 	}
 }
+
+# Nascimento, maioridade e carregamento: ninguem herda o rosto unico do pai ou do patrao
+character_event = {
+	id = LOBBY.3
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		face_copied_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { age = 1 } }
+			face_copy_fix_effect = yes # recem-nascido: SPECIES.2 ainda decide se e dragao
+		}
+		else = {
+			face_copy_clean_effect = yes
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+# Ao carregar: a corte de cada governante
+character_event = {
+	id = LOBBY.4
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ruler = yes
+		any_courtier = { face_copied_trigger = yes }
+	}
+
+	immediate = {
+		any_courtier = {
+			limit = { face_copied_trigger = yes }
+			face_copy_clean_effect = yes
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}

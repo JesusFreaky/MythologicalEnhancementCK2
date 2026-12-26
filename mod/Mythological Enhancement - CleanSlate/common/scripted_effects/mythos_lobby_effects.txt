@@ -150,3 +150,24 @@ face_copy_fix_effect = {
 		set_graphical_culture = werewolf_culture
 	}
 }
+
+# Limpeza de quem ja existe: filhos, conjuges e cortesaos
+face_copy_clean_effect = {
+	if = {
+		limit = { face_copied_trigger = yes }
+		if = {
+			limit = {
+				OR = {
+					race = face_davakonus
+					race = face_davatiamat
+					race = face_davagod
+				}
+				NOT = { trait = dragon }
+			}
+			set_graphical_culture = dragonborn_culture
+		}
+		else = {
+			face_copy_fix_effect = yes
+		}
+	}
+}
