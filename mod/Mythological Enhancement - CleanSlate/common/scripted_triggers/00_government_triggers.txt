@@ -86,7 +86,7 @@ order_government_allow_trigger = {}
 # Imperial Roman
 roman_imperial_government_potential_trigger = {
 	could_be_temporal_religious_head_trigger = yes # If holder is a religion head, makes sure they shouldn't be a theocracy instead
-	NOT = { culture = vampire_culture } # Mythological Enhancement: corte de sangue
+	NOT = { OR = { culture = vampire_culture culture = lob_vlad } } # Mythological Enhancement: corte de sangue
 	primary_title = {
 		OR = {
 			title = e_byzantium

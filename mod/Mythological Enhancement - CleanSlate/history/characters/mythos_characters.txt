@@ -31,7 +31,7 @@
 	dna = bcedirmaaay
 	dynasty=1049000
 	religion="satanist"
-	culture=face_vlad
+	culture=lob_vlad
 	trait="vampire"
 	trait = master_warrior
 	trait="known_vampire"
@@ -61,7 +61,7 @@
 		birth="1.1.1"
 		give_nickname = nick_the_impaler
 		effect = {
-			set_character_flag = checked_race culture = vampire_culture set_graphical_culture = face_vlad
+			set_character_flag = checked_race culture = vampire_culture set_graphical_culture = face_vlad set_character_flag = lobby_face
 			set_government_type = blood_court_government arcane_school_power_effect = yes }
 	}
 	768.1.1 = {
@@ -218,7 +218,7 @@
 	dynasty=1049229
 	# #Too cheesy.
 	religion="draconic_pagan"
-	culture=helscale
+	culture=lob_davakonus
 	trait="bastard"
 	trait="demi_god"
 	trait="dragon"
@@ -245,7 +245,7 @@
 	321.3.5 = {
 		birth="321.3.5"
 		wealth = 400
-		effect = { set_character_flag = checked_race set_graphical_culture = face_davakonus arcane_school_power_effect = yes }
+		effect = { set_character_flag = checked_race culture = helscale set_graphical_culture = face_davakonus set_character_flag = lobby_face arcane_school_power_effect = yes }
 		create_bloodline = {
 			type = BL_blood_of_the_gods_generic
 		}
@@ -605,7 +605,7 @@
 	name="Uranus"
 	dynasty=1049005
 	religion="hellenic_pagan"
-	culture="greek"
+	culture=lob_uranus
 	trait="kinslayer"
 	trait="eunuch"
 	trait="envious"
@@ -624,7 +624,7 @@
 		birth="1.1.1"
 		effect = {
 			set_character_flag = greek_god_uranus
-			set_character_flag = checked_race set_graphical_culture = face_uranus
+			set_character_flag = checked_race culture = greek set_graphical_culture = face_uranus set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_the_gods_generic
@@ -640,7 +640,7 @@
 	name="Kronos"
 	dynasty=1049005
 	religion="hellenic_pagan"
-	culture="greek"
+	culture=lob_kronos
 	father=268400
 	trait="kinslayer"
 	trait="envious"
@@ -659,7 +659,7 @@
 		birth="1.10.1"
 		effect = {
 			set_character_flag = greek_god_chronos
-			set_character_flag = checked_race set_graphical_culture = face_kronos
+			set_character_flag = checked_race culture = greek set_graphical_culture = face_kronos set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_the_gods_generic
@@ -1499,7 +1499,7 @@
 	name = Ramesses
 	female=no
 	dynasty = 1049002
-	culture = old_egyptian
+	culture = lob_ramesses
 	religion = kemetic_pagan
 	health = 6
 	fertility = 0.7
@@ -1532,7 +1532,7 @@
 		}
 		effect = {
 			set_global_flag = ramesses_reborn
-			set_character_flag = checked_race set_graphical_culture = face_ramesses
+			set_character_flag = checked_race culture = old_egyptian set_graphical_culture = face_ramesses set_character_flag = lobby_face
 			set_character_flag = mummy_ready
 			set_government_type = eternal_dynasty_government
 		}
@@ -1964,7 +1964,7 @@
 	female=yes
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_rhea
 	employer=268400
 	father=268400
 	trait = god
@@ -1988,7 +1988,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_rhea
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_rhea
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_rhea set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_olympus
@@ -2007,7 +2007,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_hades
 	employer=268400
 	father=268401
 	mother=268472
@@ -2033,7 +2033,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_hades
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_hades
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_hades set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_hades
@@ -2046,7 +2046,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_poseidon
 	employer=268400
 	father=268401
 	mother=268472
@@ -2073,7 +2073,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_poseidon
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_poseidon
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_poseidon set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_poseidon
@@ -2086,7 +2086,7 @@
 	female=yes
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_aphrodite
 	employer=268400
 	father=268400
 	trait = attractive
@@ -2112,7 +2112,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_aphrodite
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_aphrodite
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_aphrodite set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_aphrodite
@@ -2125,7 +2125,7 @@
 	female=yes
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_hera
 	employer=268400
 	father=268401
 	mother=268472
@@ -2150,7 +2150,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_hera
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_hera
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_hera set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_lp_own_hera
@@ -2166,7 +2166,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_zeus
 	employer=268400
 	father=268401
 	mother=268472
@@ -2196,7 +2196,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_zeus
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_zeus
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_zeus set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_zeus
@@ -2215,7 +2215,7 @@
 	female=yes
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_athena
 	father=268477
 	trait = god
 	trait = lp_dom_wisdom
@@ -2241,7 +2241,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_athena
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_athena
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_athena set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_athena
@@ -2255,7 +2255,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_ares
 	father=268477
 	mother=268476
 	trait = god
@@ -2283,7 +2283,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_ares
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_ares
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_ares set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_ares
@@ -2299,7 +2299,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_hermes
 	father=268477
 	trait = god
 	trait = lp_dom_road
@@ -2328,7 +2328,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_hermes
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_hermes
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_hermes set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_hermes
@@ -2341,7 +2341,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_pan
 	father=268480 # Sometimes listed as a son of Zeus, Cronos, or Aegipan instead
 	trait = god
 	trait = lp_dom_harvest
@@ -2366,7 +2366,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_pan
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_pan
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_pan set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_lp_own_pan
@@ -2378,7 +2378,7 @@
 	name=Leto
 	female=yes
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_leto
 	employer=268400
 	trait=charismatic_negotiator
 	trait = god
@@ -2400,7 +2400,7 @@
 			set_character_flag=lp_true_god
 			set_character_flag=plot_immune
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_leto
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_leto set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_olympus
@@ -2417,7 +2417,7 @@
 	female=no
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_apollo
 	father=268477
 	mother=268482
 	trait = charismatic_negotiator
@@ -2446,7 +2446,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_apollo
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_apollo
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_apollo set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_apollo
@@ -2459,7 +2459,7 @@
 	female=yes
 	dynasty=1049005
 	religion = hellenic_pagan
-	culture = greek
+	culture = lob_artemis
 	father=268477
 	mother=268482
 	trait = god
@@ -2489,7 +2489,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_artemis
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_artemis
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_artemis set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_lp_own_artemis
@@ -2503,7 +2503,7 @@
 	female=no
 	dynasty=1049006
 	religion=norse_pagan
-	culture=norse
+	culture=lob_odin
 	employer=268305
 	trait = god
 	trait = lp_dom_wisdom
@@ -2531,7 +2531,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_odin
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_odin
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_odin set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_odin
@@ -2551,7 +2551,7 @@
 	dynasty = 1049006
 	dna="0i0i00hbe00"
 	religion=norse_pagan
-	culture=norse
+	culture=lob_thor
 	trait = god
 	trait = lp_giantsbane
 	trait = lp_dom_thunder
@@ -2577,7 +2577,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_thor
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_thor
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_thor set_character_flag = lobby_face
 		}
 		employer=268485
 		create_bloodline = {
@@ -2598,7 +2598,7 @@
 	female=no
 	dynasty=1049009
 	religion = norse_pagan # Might convert to Jotun later by event or through his wife
-	culture = norse
+	culture = lob_loki
 	trait = god
 	trait = lp_dom_trick
 	trait = mythos_giant
@@ -2624,7 +2624,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_loki
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_loki
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_loki set_character_flag = lobby_face
 		}
 		employer=268485
 		create_bloodline = {
@@ -2676,7 +2676,7 @@
 	dynasty = 1049006
 	employer=268485
 	religion=norse_pagan
-	culture=norse
+	culture=lob_frigg
 	trait = god
 	trait = lp_dom_fate
 	trait = mystic
@@ -2699,7 +2699,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_frigg
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_frigg
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_frigg set_character_flag = lobby_face
 		}
 		employer=268305
 		create_bloodline = {
@@ -2719,7 +2719,7 @@
 	female=yes
 	dynasty = 1049008
 	religion=norse_pagan
-	culture=norse
+	culture=lob_freyja
 	trait = god
 	trait = lp_dom_love
 	trait = master_seductress
@@ -2742,7 +2742,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_freyja
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_freyja
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_freyja set_character_flag = lobby_face
 		}
 		employer=268485
 		create_bloodline = {
@@ -2759,7 +2759,7 @@
 	female=no
 	dynasty = 1049006
 	religion=norse_pagan
-	culture=norse
+	culture=lob_heimdallr
 	trait = god
 	trait = lp_dom_sky
 	trait = midas_touched
@@ -2784,7 +2784,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_heimdallr
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_heimdallr
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_heimdallr set_character_flag = lobby_face
 		}
 		employer=268305
 		create_bloodline = {
@@ -2800,7 +2800,7 @@
 	father=268485
 	mother=268489
 	religion=norse_pagan
-	culture=norse
+	culture=lob_baldr
 	trait = god
 	trait = lp_dom_sun
 	trait = attractive
@@ -2825,7 +2825,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_baldr
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_baldr
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_baldr set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_lp_own_baldr
@@ -2843,7 +2843,7 @@
 	female=yes
 	dynasty = 1049010
 	religion=norse_pagan
-	culture=norse
+	culture=lob_nanna
 	trait = god
 	trait = lp_dom_hearth
 	trait = temperate
@@ -2864,7 +2864,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_nanna
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_nanna
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_nanna set_character_flag = lobby_face
 		}
 		employer=268485
 		create_bloodline = {
@@ -2886,7 +2886,7 @@
 	dynasty = 1049006
 	father=268485
 	religion=norse_pagan
-	culture=norse
+	culture=lob_bragi
 	trait = god
 	trait = lp_dom_sun
 	trait = poet
@@ -2911,7 +2911,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_bragi
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_bragi
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_bragi set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_lp_own_bragi
@@ -2925,7 +2925,7 @@
 	dynasty = 1049006
 	dna="b0bd000ba00"
 	religion=norse_pagan
-	culture=norse
+	culture=lob_sif
 	trait = god
 	trait = lp_dom_harvest
 	diplomacy = 13
@@ -2946,7 +2946,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_sif
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_sif
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_sif set_character_flag = lobby_face
 		}
 		employer=268485
 		create_bloodline = {
@@ -2964,7 +2964,7 @@
 	female=no
 	dynasty = 1049006
 	religion=norse_pagan
-	culture=norse
+	culture=lob_tyr
 	trait = god
 	trait = lp_dom_war
 	trait = just
@@ -2990,7 +2990,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_tyr
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_tyr
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_tyr set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_blood_of_tyr
@@ -3045,7 +3045,7 @@
 	father=268487
 	mother=268497
 	religion = norse_pagan
-	culture = norse
+	culture = lob_hel
 	trait = god
 	trait = lp_dom_death
 	trait = half_giant
@@ -3067,7 +3067,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=norse_god_hel
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_hel
+			set_character_flag=checked_race culture = norse set_graphical_culture = face_hel set_character_flag = lobby_face
 		}
 		create_bloodline = {
 			type = BL_lp_own_hel
@@ -3083,7 +3083,7 @@
 	mother=268472
 	dynasty=1049005
 	religion=hellenic_pagan
-	culture=greek
+	culture=lob_hestia
 	trait=god
 	trait = lp_dom_hearth
 	trait=charismatic_negotiator
@@ -3108,7 +3108,7 @@
 			set_character_flag=plot_immune
 			set_character_flag=greek_god_hestia
 			set_character_flag=ai_flag_refuse_conversion
-			set_character_flag=checked_race set_graphical_culture = face_hestia
+			set_character_flag=checked_race culture = greek set_graphical_culture = face_hestia set_character_flag = lobby_face
 		}
 		create_bloodline = { type = BL_blood_of_hestia }
 		immortal_age=40
@@ -4644,7 +4644,7 @@
 	dynasty=7331 # Bavandid
 	father=160290
 	religion=zoroastrian
-	culture=persian
+	culture=lob_garshasp
 	trait=mythos_giant
 	trait=giant_hrimthursar
 	trait=genius_1
@@ -4666,7 +4666,7 @@
 	disallow_random_traits = yes
 	752.12.1={
 		birth=yes
-		effect = { set_character_flag = checked_race set_graphical_culture = face_garshasp set_character_flag = plot_immune set_character_flag = is_garshasp set_character_flag = garsh_bearer }
+		effect = { set_character_flag = checked_race culture = persian set_graphical_culture = face_garshasp set_character_flag = lobby_face set_character_flag = plot_immune set_character_flag = is_garshasp set_character_flag = garsh_bearer }
 		create_bloodline = {
 			type = BL_nephilim_descendant
 		}
@@ -12040,7 +12040,7 @@
 	name="Kratos"
 	dynasty=1049523
 	religion=hellenic_pagan
-	culture=greek
+	culture=lob_kratos
 	trait=strong_1
 	trait=blood_of_the_gods
 	trait=brilliant_strategist
@@ -12060,7 +12060,7 @@
 	disallow_random_traits = yes
 	738.5.10={
 		birth=yes
-		effect={ set_character_flag = checked_race set_graphical_culture = face_kratos add_character_modifier = { name = kratos_imperial_favor duration = -1 } }
+		effect={ set_character_flag = checked_race culture = greek set_graphical_culture = face_kratos set_character_flag = lobby_face add_character_modifier = { name = kratos_imperial_favor duration = -1 } }
 	}
 	755.7.1={
 		add_spouse=268911
@@ -12878,7 +12878,7 @@
 	dynasty = 1049538
 	father = 269000
 	religion = baltic_pagan
-	culture = werewolf_culture
+	culture = lob_vilkas
 	martial = 14
 	diplomacy = 8
 	stewardship = 9
@@ -12902,7 +12902,7 @@
 	trait = stubborn
 	720.1.1 = {
 		birth = yes
-		effect = { set_character_flag = checked_race set_graphical_culture = face_vilkas set_character_flag = is_moonbound_alpha set_character_flag = plot_immune }
+		effect = { set_character_flag = checked_race culture = werewolf_culture set_graphical_culture = face_vilkas set_character_flag = lobby_face set_character_flag = is_moonbound_alpha set_character_flag = plot_immune }
 	}
 	768.1.1 = {
 		add_claim = d_curonia
@@ -13043,7 +13043,7 @@
 	name = "Tiber"
 	dynasty = 1049541
 	religion = draconic_pagan
-	culture = dragonborn_culture
+	culture = lob_tiber
 	trait = dragonborn
 	trait = skilled_tactician
 	trait = brave
@@ -13061,7 +13061,7 @@
 	disallow_random_traits = yes
 	747.1.1 = {
 		birth = yes
-		effect = { set_character_flag = checked_race set_graphical_culture = face_tiber }
+		effect = { set_character_flag = checked_race culture = dragonborn_culture set_graphical_culture = face_tiber set_character_flag = lobby_face }
 		create_bloodline = { type = BL_septim has_dlc = "Holy Fury" }
 	}
 	766.1.1 = {
@@ -14387,7 +14387,7 @@
 	name = "Perun"
 	dynasty = 1049641
 	religion = slavic_pagan
-	culture = volhynian
+	culture = lob_perun
 	trait = god
 	trait = lp_dom_thunder
 	trait = lp_king_of_gods
@@ -14409,7 +14409,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_perun
+			set_character_flag = checked_race culture = volhynian set_graphical_culture = face_perun set_character_flag = lobby_face
 			set_character_flag = lp_is_perun
 		}
 		create_bloodline = {
@@ -14425,7 +14425,7 @@
 	name = "Svetovit"
 	dynasty = 1049641
 	religion = slavic_pagan
-	culture = volhynian
+	culture = lob_svetovit
 	employer = 269013
 	trait = god
 	trait = lp_dom_war
@@ -14445,7 +14445,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_svetovit
+			set_character_flag = checked_race culture = volhynian set_graphical_culture = face_svetovit set_character_flag = lobby_face
 			set_character_flag = lp_is_svetovit
 		}
 		create_bloodline = {
@@ -14461,7 +14461,7 @@
 	name = "Veles"
 	dynasty = 1049641
 	religion = slavic_pagan
-	culture = volhynian
+	culture = lob_veles
 	employer = 269013
 	trait = god
 	trait = lp_dom_death
@@ -14482,7 +14482,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_veles
+			set_character_flag = checked_race culture = volhynian set_graphical_culture = face_veles set_character_flag = lobby_face
 			set_character_flag = lp_is_veles
 		}
 		create_bloodline = {
@@ -14496,7 +14496,7 @@
 	female = yes
 	dynasty = 1049641
 	religion = slavic_pagan
-	culture = volhynian
+	culture = lob_mokosh
 	employer = 269013
 	trait = god
 	trait = lp_dom_harvest
@@ -14517,7 +14517,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_mokosh
+			set_character_flag = checked_race culture = volhynian set_graphical_culture = face_mokosh set_character_flag = lobby_face
 			set_character_flag = lp_is_mokosh
 		}
 		create_bloodline = {
@@ -14530,7 +14530,7 @@
 	name = "Svarog"
 	dynasty = 1049641
 	religion = slavic_pagan
-	culture = volhynian
+	culture = lob_svarog
 	employer = 269013
 	trait = god
 	trait = lp_dom_hearth
@@ -14551,7 +14551,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_svarog
+			set_character_flag = checked_race culture = volhynian set_graphical_culture = face_svarog set_character_flag = lobby_face
 			set_character_flag = lp_is_svarog
 		}
 		create_bloodline = {
@@ -14565,7 +14565,7 @@
 	female = yes
 	dynasty = 1049641
 	religion = slavic_pagan
-	culture = volhynian
+	culture = lob_morana
 	employer = 269013
 	trait = god
 	trait = lp_dom_fate
@@ -14585,7 +14585,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_morana
+			set_character_flag = checked_race culture = volhynian set_graphical_culture = face_morana set_character_flag = lobby_face
 			set_character_flag = lp_is_morana
 		}
 		create_bloodline = {
@@ -14598,7 +14598,7 @@
 	name = "Nuada"
 	dynasty = 1049642
 	religion = druidic
-	culture = irish
+	culture = lob_nuada
 	trait = god
 	trait = lp_dom_sky
 	trait = lp_king_of_gods
@@ -14619,7 +14619,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_nuada
+			set_character_flag = checked_race culture = irish set_graphical_culture = face_nuada set_character_flag = lobby_face
 			set_character_flag = lp_is_nuada
 		}
 		create_bloodline = {
@@ -14635,7 +14635,7 @@
 	name = "Lugh"
 	dynasty = 1049642
 	religion = druidic
-	culture = irish
+	culture = lob_lugh
 	employer = 269019
 	trait = god
 	trait = lp_dom_war
@@ -14656,7 +14656,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_lugh
+			set_character_flag = checked_race culture = irish set_graphical_culture = face_lugh set_character_flag = lobby_face
 			set_character_flag = lp_is_lugh
 		}
 		create_bloodline = {
@@ -14673,7 +14673,7 @@
 	female = yes
 	dynasty = 1049642
 	religion = druidic
-	culture = irish
+	culture = lob_morrigan
 	employer = 269019
 	trait = god
 	trait = lp_dom_fate
@@ -14693,7 +14693,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_morrigan
+			set_character_flag = checked_race culture = irish set_graphical_culture = face_morrigan set_character_flag = lobby_face
 			set_character_flag = lp_is_morrigan
 		}
 		create_bloodline = {
@@ -14706,7 +14706,7 @@
 	name = "Dagda"
 	dynasty = 1049642
 	religion = druidic
-	culture = irish
+	culture = lob_dagda
 	employer = 269019
 	trait = god
 	trait = lp_dom_harvest
@@ -14727,7 +14727,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_dagda
+			set_character_flag = checked_race culture = irish set_graphical_culture = face_dagda set_character_flag = lobby_face
 			set_character_flag = lp_is_dagda
 		}
 		create_bloodline = {
@@ -14740,7 +14740,7 @@
 	name = "Rá"
 	dynasty = 1049643
 	religion = kemetic_pagan
-	culture = old_egyptian
+	culture = lob_ra
 	trait = god
 	trait = lp_dom_sun
 	trait = lp_king_of_gods
@@ -14760,7 +14760,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_ra
+			set_character_flag = checked_race culture = old_egyptian set_graphical_culture = face_ra set_character_flag = lobby_face
 			set_character_flag = lp_is_ra
 		}
 		create_bloodline = {
@@ -14777,7 +14777,7 @@
 	female = yes
 	dynasty = 1049643
 	religion = kemetic_pagan
-	culture = old_egyptian
+	culture = lob_sekhmet
 	employer = 269023
 	trait = god
 	trait = lp_dom_war
@@ -14798,7 +14798,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_sekhmet
+			set_character_flag = checked_race culture = old_egyptian set_graphical_culture = face_sekhmet set_character_flag = lobby_face
 			set_character_flag = lp_is_sekhmet
 		}
 		create_bloodline = {
@@ -14814,7 +14814,7 @@
 	name = "Set"
 	dynasty = 1049643
 	religion = kemetic_pagan
-	culture = old_egyptian
+	culture = lob_set
 	employer = 269023
 	trait = god
 	trait = lp_dom_thunder
@@ -14834,7 +14834,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_set
+			set_character_flag = checked_race culture = old_egyptian set_graphical_culture = face_set set_character_flag = lobby_face
 			set_character_flag = lp_is_set
 		}
 		create_bloodline = {
@@ -14847,7 +14847,7 @@
 	name = "Thoth"
 	dynasty = 1049643
 	religion = kemetic_pagan
-	culture = old_egyptian
+	culture = lob_thoth
 	employer = 269023
 	trait = god
 	trait = lp_dom_wisdom
@@ -14868,7 +14868,7 @@
 			set_character_flag = lp_true_god
 			set_character_flag = plot_immune
 			set_character_flag = ai_flag_refuse_conversion
-			set_character_flag = checked_race set_graphical_culture = face_thoth
+			set_character_flag = checked_race culture = old_egyptian set_graphical_culture = face_thoth set_character_flag = lobby_face
 			set_character_flag = lp_is_thoth
 		}
 		create_bloodline = {
