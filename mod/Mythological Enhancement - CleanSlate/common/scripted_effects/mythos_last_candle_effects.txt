@@ -1516,3 +1516,257 @@ cdl_heaven_light_effect = {
 		}
 	}
 }
+
+# ---- Protecao do heroi: conspiracao, doenca e saude. Quem tira e a CANDLE.411, quando ele ja queimou
+cdl_h_start_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = cdl_h_safe }
+		}
+		set_character_flag = cdl_h_safe
+		set_character_flag = plot_immune
+		add_character_modifier = { name = cdl_h_guard duration = -1 }
+		character_event = { id = CANDLE.411 days = 365 }
+	}
+}
+
+# ---- Chama mais um heroi da IA: primeiro a fe que nao tem nenhum, primeiro quem nao tem senhor
+cdl_h_pick_effect = {
+	clr_global_flag = cdl_h_found
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_h_mus }
+		}
+		random_independent_ruler = {
+			limit = {
+				cdl_faithful_trigger = yes
+				ai = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				higher_tier_than = COUNT
+				NOT = { age = 40 }
+				NOT = { trait = craven }
+				NOT = { has_character_flag = cdl_h_way }
+				NOT = { has_character_flag = cdl_h_asked }
+				NOT = { has_character_flag = is_arthur_pendragon }
+				NOT = { has_character_modifier = cdl_h_shadow }
+				NOT = { OR = {
+					trait = cdl_karl_heir
+					trait = cdl_karl_fallen
+					trait = cdl_karl_devil
+					trait = cdl_karl_back
+				} }
+				NOT = { has_character_flag = is_charlemagne }
+				NOT = { sm_creature_trigger = yes }
+				religion_group = muslim
+			}
+			set_character_flag = cdl_h_asked
+			set_global_flag = cdl_h_found
+			long_character_event = { id = CANDLE.300 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_h_found }
+			}
+			random_playable_ruler = {
+				limit = {
+					cdl_faithful_trigger = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					higher_tier_than = COUNT
+					NOT = { age = 40 }
+					NOT = { trait = craven }
+					NOT = { has_character_flag = cdl_h_way }
+					NOT = { has_character_flag = cdl_h_asked }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_modifier = cdl_h_shadow }
+					NOT = { OR = {
+						trait = cdl_karl_heir
+						trait = cdl_karl_fallen
+						trait = cdl_karl_devil
+						trait = cdl_karl_back
+					} }
+					NOT = { has_character_flag = is_charlemagne }
+					NOT = { sm_creature_trigger = yes }
+					religion_group = muslim
+				}
+				set_character_flag = cdl_h_asked
+				set_global_flag = cdl_h_found
+				long_character_event = { id = CANDLE.300 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_h_found
+			}
+			set_global_flag = cdl_h_mus
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_h_found }
+			NOT = { has_global_flag = cdl_h_chr }
+		}
+		random_independent_ruler = {
+			limit = {
+				cdl_faithful_trigger = yes
+				ai = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				higher_tier_than = COUNT
+				NOT = { age = 40 }
+				NOT = { trait = craven }
+				NOT = { has_character_flag = cdl_h_way }
+				NOT = { has_character_flag = cdl_h_asked }
+				NOT = { has_character_flag = is_arthur_pendragon }
+				NOT = { has_character_modifier = cdl_h_shadow }
+				NOT = { OR = {
+					trait = cdl_karl_heir
+					trait = cdl_karl_fallen
+					trait = cdl_karl_devil
+					trait = cdl_karl_back
+				} }
+				NOT = { has_character_flag = is_charlemagne }
+				NOT = { sm_creature_trigger = yes }
+				religion_group = christian
+			}
+			set_character_flag = cdl_h_asked
+			set_global_flag = cdl_h_found
+			long_character_event = { id = CANDLE.300 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_h_found }
+			}
+			random_playable_ruler = {
+				limit = {
+					cdl_faithful_trigger = yes
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					higher_tier_than = COUNT
+					NOT = { age = 40 }
+					NOT = { trait = craven }
+					NOT = { has_character_flag = cdl_h_way }
+					NOT = { has_character_flag = cdl_h_asked }
+					NOT = { has_character_flag = is_arthur_pendragon }
+					NOT = { has_character_modifier = cdl_h_shadow }
+					NOT = { OR = {
+						trait = cdl_karl_heir
+						trait = cdl_karl_fallen
+						trait = cdl_karl_devil
+						trait = cdl_karl_back
+					} }
+					NOT = { has_character_flag = is_charlemagne }
+					NOT = { sm_creature_trigger = yes }
+					religion_group = christian
+				}
+				set_character_flag = cdl_h_asked
+				set_global_flag = cdl_h_found
+				long_character_event = { id = CANDLE.300 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_h_found
+			}
+			set_global_flag = cdl_h_chr
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_h_found }
+		}
+		random_independent_ruler = {
+			limit = {
+				cdl_faithful_trigger = yes
+				ai = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				higher_tier_than = COUNT
+				NOT = { age = 40 }
+				NOT = { trait = craven }
+				NOT = { has_character_flag = cdl_h_way }
+				NOT = { has_character_flag = cdl_h_asked }
+				NOT = { has_character_flag = is_arthur_pendragon }
+				NOT = { has_character_modifier = cdl_h_shadow }
+				NOT = { OR = {
+					trait = cdl_karl_heir
+					trait = cdl_karl_fallen
+					trait = cdl_karl_devil
+					trait = cdl_karl_back
+				} }
+				NOT = { has_character_flag = is_charlemagne }
+				NOT = { sm_creature_trigger = yes }
+			}
+			set_character_flag = cdl_h_asked
+			set_global_flag = cdl_h_found
+			long_character_event = { id = CANDLE.300 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = cdl_h_found }
+		}
+		random_playable_ruler = {
+			limit = {
+				cdl_faithful_trigger = yes
+				ai = yes
+				is_adult = yes
+				prisoner = no
+				is_incapable = no
+				higher_tier_than = COUNT
+				NOT = { age = 40 }
+				NOT = { trait = craven }
+				NOT = { has_character_flag = cdl_h_way }
+				NOT = { has_character_flag = cdl_h_asked }
+				NOT = { has_character_flag = is_arthur_pendragon }
+				NOT = { has_character_modifier = cdl_h_shadow }
+				NOT = { OR = {
+					trait = cdl_karl_heir
+					trait = cdl_karl_fallen
+					trait = cdl_karl_devil
+					trait = cdl_karl_back
+				} }
+				NOT = { has_character_flag = is_charlemagne }
+				NOT = { sm_creature_trigger = yes }
+			}
+			set_character_flag = cdl_h_asked
+			set_global_flag = cdl_h_found
+			long_character_event = { id = CANDLE.300 }
+		}
+	}
+	if = {
+		limit = {
+			has_global_flag = cdl_h_found
+		}
+		change_variable = { which = global_cdl_heroes value = 1 }
+	}
+	clr_global_flag = cdl_h_found
+}
+
+# ---- Os dois destinos da linhagem
+cdl_karl_rise_effect = {
+	add_trait = cdl_karl_heir
+	hidden_effect = {
+		character_event = { id = CANDLE.425 days = 3000 random = 3000 }
+	}
+}
+cdl_karl_fall_effect = {
+	hidden_effect = {
+		remove_trait = cdl_karl_heir
+		remove_trait = cdl_karl_back
+	}
+	add_trait = cdl_karl_fallen
+	hidden_effect = {
+		change_variable = { which = global_cdl_deeds value = -1 }
+		set_character_flag = cdl_h_stained
+		character_event = { id = CANDLE.430 days = 1500 random = 2000 }
+	}
+}

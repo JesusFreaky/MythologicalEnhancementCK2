@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Mais heróis, a linhagem do Carlos Magno e o Dragonborn
+
+- **Heróis da IA:** quatro ao mesmo tempo no começo: Carlos Magno, Arthur (aos 16 anos) e mais dois, com pelo menos um muçulmano. São cinco com o Fogo no grau 4 e seis no grau 5. Quando um morre, outro é chamado em até um ano. Os heróis de players não entram na conta.
+- **Protegidos até queimar:** nenhuma conspiração mata um herói e nenhuma doença o toca, e ele aguenta muito mais ferimentos. A proteção de saúde acaba por volta dos 56 anos para quem subiu cinco ou seis degraus, 62 com três ou quatro e 70 com menos. Batalha e duelo ainda podem matar.
+- **Sangue de Carlos Magno:** todo filho da linhagem é perguntado aos 16 anos. Quem diz sim vira Blood of Karl. Quem não aguenta, ou escolhe o mal, vira Fallen Carolingian e, em alguns anos, Demon of the House of Karl, que conta como monstro. O peso volta a ser cobrado mais tarde.
+- **Os gêmeos Pepin e Drogo, 769:** quatro eventos na infância, com pontos visíveis para cada um, decidem quem cai aos 16. Dá para salvar os dois ou perder os dois. O que caiu volta anos depois, e o pai escolhe entre duelo, perdão, metade do reino ou ficar no meio.
+- **Fetch Him Home:** decisão da linhagem para trazer um parente de volta, pela conversa ou pela espada.
+- **Dragonborn:** é o herói dos dragões, e continua com a fé dele. Depois da Tiamat, ele diz por quem lutou, e os reis abraâmicos votam se ele também é um herói para os homens.
+- **Ruler Designer:** Blood of Karl e Fallen Carolingian são traços sem custo.
+- **Correção:** a trama do Ragnarr do Ruler Designer dava recompensas repetidas aos filhos em um evento.
+
 ### Ruler Designer: nascer dentro das histórias
 
 - **12 traços de origem, sem custo.** Quem cria o próprio personagem escolhe uma origem e recebe a história completa, em qualquer lugar do mapa: o outro Faraó, o nono lorde de Necrontyr, o outro Pendragon, o último Dragonborn, a voz da Tiamat, o Senhor da Noite, o primeiro lobo livre, o nono gigante, o portador da maça contra Zahhak, o Ragnarr, o Haraldr e as cinzas de Esparta.
@@ -11,7 +22,6 @@
 - **Camelot** pode ser erguida na capital de quem tem a origem Pendragon, onde for.
 - **12 traços especiais novos:** Dragonslayer, Old Soul, Born under the Comet, Beast Friend, Honeyed Tongue, Relic Hunter, Exiled Prince, Blade Dancer, War Poet, Plague Walker, Walker in Shadows e Golden Hand.
 - **7 traços que já existiam foram liberados:** Storm-Born, Grave-Touched, Silver Voice, Green Blood, Spirit-Touched, Renowned Physician e Varangian.
-- **Herói de uma era na IA:** continua um só por vez no mundo. Agora só duque ou maior, com 500 de prestígio, e com 30 anos de intervalo depois que o anterior morre.
 
 ### A Última Vela, etapa 3: o herói de uma era e o Céu
 

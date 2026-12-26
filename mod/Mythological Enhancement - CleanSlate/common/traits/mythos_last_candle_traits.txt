@@ -77,3 +77,69 @@ cdl_angel = {
 	customizer = no
 	cached = yes
 }
+cdl_karl_heir = {
+	opposites = {
+		cdl_karl_fallen
+		cdl_karl_devil
+		cdl_karl_back
+	}
+	martial = 1
+	diplomacy = 1
+	stewardship = 1
+	combat_rating = 15
+	monthly_character_prestige = 0.3
+	random = no
+	ruler_designer_cost = 0
+	cached = yes
+}
+cdl_karl_fallen = {
+	opposites = {
+		cdl_karl_heir
+		cdl_karl_devil
+		cdl_karl_back
+	}
+	martial = 2
+	intrigue = 4
+	combat_rating = 40
+	health = 1
+	vassal_opinion = -10
+	church_opinion = -20
+	monthly_character_piety = -0.5
+	random = no
+	ruler_designer_cost = 0
+	cached = yes
+}
+cdl_karl_devil = {
+	opposites = {
+		cdl_karl_heir
+		cdl_karl_fallen
+		cdl_karl_back
+	}
+	martial = 5
+	intrigue = 6
+	diplomacy = -3
+	combat_rating = 120
+	health = 4
+	vassal_opinion = -15
+	church_opinion = -40
+	land_morale = 0.1
+	monthly_character_prestige = 1
+	random = no
+	customizer = no
+	cached = yes
+}
+cdl_karl_back = {
+	opposites = {
+		cdl_karl_heir
+		cdl_karl_fallen
+		cdl_karl_devil
+	}
+	learning = 2
+	diplomacy = 2
+	combat_rating = 25
+	vassal_opinion = 5
+	monthly_character_piety = 0.5
+	random = no
+	customizer = no
+	cached = yes
+}

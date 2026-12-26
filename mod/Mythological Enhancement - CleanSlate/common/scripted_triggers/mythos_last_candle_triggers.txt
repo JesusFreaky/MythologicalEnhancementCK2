@@ -195,3 +195,29 @@ cdl_of_kemet_trigger = {
 	}
 	NOT = { trait = god }
 }
+
+# Filho de Carlos Magno ou de quem ja foi perguntado, na mesma dinastia (escopo: ROOT)
+cdl_karl_line_trigger = {
+	OR = {
+		father_even_if_dead = {
+			dynasty = ROOT
+			OR = {
+				has_character_flag = is_charlemagne
+				trait = cdl_karl_heir
+				trait = cdl_karl_fallen
+				trait = cdl_karl_devil
+				trait = cdl_karl_back
+			}
+		}
+		mother_even_if_dead = {
+			dynasty = ROOT
+			OR = {
+				has_character_flag = is_charlemagne
+				trait = cdl_karl_heir
+				trait = cdl_karl_fallen
+				trait = cdl_karl_devil
+				trait = cdl_karl_back
+			}
+		}
+	}
+}
