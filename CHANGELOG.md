@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### Menu de guias e eventos do Carlos Magno mais curtos (26/12/2026)
+
+- Nova decisão Guide Menu: Open. Os 28 guias e telas de história ficam escondidos até ela ser usada, e Guide Menu: Close esconde tudo de novo. O estado é de cada jogador.
+- Os guias têm nomes diretos, como Guide: Iberia and the Dragons, Guide: Special Traits e Story: Charlemagne and the Twelve Peers.
+- Carlos Magno não vê mais o guia da Ibéria, a não ser que tenha a capital lá.
+- Todos os eventos da história do Carlos Magno, dos gêmeos e da linhagem dele foram reescritos: textos curtos, opções que dizem o que fazem e dicas só com o resultado.
+- Menos janelas: Naimes, Ogier, Turpin e Astolfo chegam num evento só, quatro eventos soltos saíram e três notícias não abrem mais para os outros jogadores.
+- Ainda não testado em jogo.
+
 ### Experiência de duelo visível (26/12/2026)
 
 - A experiência de duelo ganha em treinos e eventos agora também aparece na ficha, no modificador Duel Experience (+1 de combate por ponto), como já acontecia nos duelos. Antes ela contava, mas ficava escondida.

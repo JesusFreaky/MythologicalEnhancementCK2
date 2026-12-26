@@ -21998,12 +21998,6 @@ character_event = {
 			}
 			c_6392 = { long_character_event = { id = CANDLE.445 days = 2 } }
 		}
-		any_player = {
-			limit = {
-				NOT = { character = c_6392 }
-			}
-			long_character_event = { id = CANDLE.448 days = 15 }
-		}
 	}
 }
 
@@ -23282,12 +23276,6 @@ character_event = {
 		change_variable = { which = global_cdl_deeds value = -3 }
 		change_variable = { which = global_cdl_fire value = 3 }
 		long_character_event = { id = CANDLE.566 days = 5 }
-		any_player = {
-			limit = {
-				NOT = { character = ROOT }
-			}
-			long_character_event = { id = CANDLE.567 days = 12 }
-		}
 	}
 }
 
@@ -23309,12 +23297,6 @@ character_event = {
 		change_variable = { which = global_cdl_deeds value = 3 }
 		change_variable = { which = global_cdl_fire value = -4 }
 		long_character_event = { id = CANDLE.566 days = 5 }
-		any_player = {
-			limit = {
-				NOT = { character = ROOT }
-			}
-			long_character_event = { id = CANDLE.567 days = 12 }
-		}
 	}
 }
 
@@ -23503,18 +23485,6 @@ character_event = {
 					}
 					long_character_event = { id = CANDLE.565 days = 20 }
 				}
-			}
-		}
-		if = {
-			limit = {
-				c_194169 = { is_alive = yes }
-				has_global_flag = cdl_prophet
-			}
-			any_player = {
-				limit = {
-					NOT = { character = c_194169 }
-				}
-				long_character_event = { id = CANDLE.569 days = 30 }
 			}
 		}
 	}
@@ -30342,7 +30312,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -30356,6 +30326,127 @@ long_character_event = {
 			}
 		}
 		add_character_modifier = { name = cdl_pal_naimes duration = -1 }
+		custom_tooltip = { text = cdl_pal_j_ogier }
+		hidden_effect = {
+			if = {
+				limit = {
+					any_courtier_or_vassal = { has_character_flag = is_ogier }
+				}
+				random_courtier_or_vassal = {
+					limit = { has_character_flag = is_ogier }
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					save_global_event_target_as = cdl_p_ogier
+				}
+			}
+			else = {
+				set_global_flag = ogier_spawned
+				create_character = {
+					name = "Ogier"
+					age = 33
+					female = no
+					dynasty = NONE
+					random_traits = no
+					religion = ROOT
+					culture = norse
+					attributes = { diplomacy = 9 martial = 18 stewardship = 8 intrigue = 5 learning = 8 }
+					trait = honest
+					trait = zealous
+					trait = strong
+					trait = brave
+					trait = skilled_tactician
+					trait = tall
+				}
+				new_character = {
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					set_character_flag = is_ogier
+					save_global_event_target_as = cdl_p_ogier
+					opinion = {
+						modifier = opinion_loyal_servant
+						who = ROOT
+						years = 100
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 50
+		custom_tooltip = { text = cdl_pal_j_turpin }
+		hidden_effect = {
+			create_character = {
+				name = "Turpin"
+				age = 44
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 11 martial = 15 stewardship = 10 intrigue = 7 learning = 17 }
+				trait = zealous
+				trait = brave
+				trait = wroth
+				trait = strong
+				trait = scholar
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_turpin
+				save_global_event_target_as = cdl_p_turpin
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 100
+		custom_tooltip = { text = cdl_pal_j_astolfo }
+		hidden_effect = {
+			create_character = {
+				name = "Astolfo"
+				age = 28
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = saxon
+				attributes = { diplomacy = 17 martial = 10 stewardship = 8 intrigue = 8 learning = 13 }
+				trait = attractive
+				trait = charitable
+				trait = proud
+				trait = brave
+				trait = gregarious
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_astolfo
+				save_global_event_target_as = cdl_p_astolfo
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_ast_tt }
+		change_learning = 2
+		hidden_effect = {
+			set_global_flag = cdl_pk_575
+			set_global_flag = cdl_pk_577
+			set_global_flag = cdl_pk_578
+		}
 		ai_chance = {
 			factor = 75
 		}
@@ -30391,7 +30482,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -30399,6 +30490,127 @@ long_character_event = {
 		change_stewardship = 2
 		custom_tooltip = { text = cdl_pal_naim_tt }
 		prestige = -50
+		custom_tooltip = { text = cdl_pal_j_ogier }
+		hidden_effect = {
+			if = {
+				limit = {
+					any_courtier_or_vassal = { has_character_flag = is_ogier }
+				}
+				random_courtier_or_vassal = {
+					limit = { has_character_flag = is_ogier }
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					save_global_event_target_as = cdl_p_ogier
+				}
+			}
+			else = {
+				set_global_flag = ogier_spawned
+				create_character = {
+					name = "Ogier"
+					age = 33
+					female = no
+					dynasty = NONE
+					random_traits = no
+					religion = ROOT
+					culture = norse
+					attributes = { diplomacy = 9 martial = 18 stewardship = 8 intrigue = 5 learning = 8 }
+					trait = honest
+					trait = zealous
+					trait = strong
+					trait = brave
+					trait = skilled_tactician
+					trait = tall
+				}
+				new_character = {
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					set_character_flag = is_ogier
+					save_global_event_target_as = cdl_p_ogier
+					opinion = {
+						modifier = opinion_loyal_servant
+						who = ROOT
+						years = 100
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 50
+		custom_tooltip = { text = cdl_pal_j_turpin }
+		hidden_effect = {
+			create_character = {
+				name = "Turpin"
+				age = 44
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 11 martial = 15 stewardship = 10 intrigue = 7 learning = 17 }
+				trait = zealous
+				trait = brave
+				trait = wroth
+				trait = strong
+				trait = scholar
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_turpin
+				save_global_event_target_as = cdl_p_turpin
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 100
+		custom_tooltip = { text = cdl_pal_j_astolfo }
+		hidden_effect = {
+			create_character = {
+				name = "Astolfo"
+				age = 28
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = saxon
+				attributes = { diplomacy = 17 martial = 10 stewardship = 8 intrigue = 8 learning = 13 }
+				trait = attractive
+				trait = charitable
+				trait = proud
+				trait = brave
+				trait = gregarious
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_astolfo
+				save_global_event_target_as = cdl_p_astolfo
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_ast_tt }
+		change_learning = 2
+		hidden_effect = {
+			set_global_flag = cdl_pk_575
+			set_global_flag = cdl_pk_577
+			set_global_flag = cdl_pk_578
+		}
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -30410,8 +30622,13 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_CANDLE_574
-		custom_tooltip = { text = cdl_pal_empty_tt }
+		custom_tooltip = { text = cdl_pal_empty4_tt }
 		prestige = 150
+		hidden_effect = {
+			set_global_flag = cdl_pk_575
+			set_global_flag = cdl_pk_577
+			set_global_flag = cdl_pk_578
+		}
 		ai_chance = {
 			factor = 5
 			modifier = {
@@ -33847,42 +34064,6 @@ character_event = {
 			}
 			set_global_flag = cdl_pk_595
 			long_character_event = { id = CANDLE.595 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_601 }
-			}
-			set_global_flag = cdl_pk_601
-			long_character_event = { id = CANDLE.601 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_602 }
-			}
-			set_global_flag = cdl_pk_602
-			long_character_event = { id = CANDLE.602 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_603 }
-			}
-			set_global_flag = cdl_pk_603
-			long_character_event = { id = CANDLE.603 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_604 }
-			}
-			set_global_flag = cdl_pk_604
-			long_character_event = { id = CANDLE.604 days = 3 }
 		}
 	}
 }
