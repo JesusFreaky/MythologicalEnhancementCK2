@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Retratos únicos, primeira leva: os mortais
+
+- Vlad, Vilkas, Davakonus, Tiber, Carlos Magno, Drogo e Pepin têm rosto próprio, no estilo do CK2 mas diferente de qualquer outro personagem.
+- **Rostos que mudam com a história:** Davakonus ganha outro quando a Tiamat o toma; Tiber, quando funda o Domínio; Carlos Magno, quando é imperador e passa dos 50 anos; Drogo e Pepin, aos 16 anos.
+- Os outros filhos e filhas do Carlos Magno ganham um rosto de família aos 16 anos.
+- Os deuses vêm na segunda leva. Falta testar em jogo; precisa de campanha nova.
+
 ### Correções do primeiro teste com a Última Vela
 
 - O jogo abriu e carregou 1066 com tudo o que entrou desde 25/12. Corrigidos os avisos nossos que apareceram no log.

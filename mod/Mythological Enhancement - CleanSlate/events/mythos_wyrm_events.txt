@@ -2889,6 +2889,10 @@ character_event = {
 	immediate = {
 		clr_character_flag = tiamat_host
 		set_character_flag = tiamat_avatar
+		if = {
+			limit = { character = 268302 }
+			set_graphical_culture = face_davatiamat
+		}
 		set_global_flag = tiamat_released
 		clr_global_flag = council_of_wings
 		clr_character_flag = council_wings_pending
@@ -3103,6 +3107,10 @@ character_event = {
 	immediate = {
 		clr_character_flag = tiamat_host
 		set_character_flag = tiamat_avatar
+		if = {
+			limit = { character = 268302 }
+			set_graphical_culture = face_davatiamat
+		}
 		set_global_flag = tiamat_released
 		clr_global_flag = council_of_wings
 		clr_character_flag = council_wings_pending
@@ -4114,6 +4122,10 @@ long_character_event = {
 		set_global_flag = tiamat_sleeps
 		clr_global_flag = tiamat_released
 		clr_character_flag = tiamat_avatar
+		if = {
+			limit = { character = 268302 }
+			set_graphical_culture = face_davakonus
+		}
 		any_player = {
 			limit = { NOT = { character = ROOT } }
 			character_event = { id = WYRM.95 days = 10 }

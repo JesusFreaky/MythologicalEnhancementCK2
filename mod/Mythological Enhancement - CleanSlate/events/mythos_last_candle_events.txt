@@ -253,6 +253,18 @@ character_event = {
 		character_event = { id = CANDLE.410 }
 		cdl_heaven_light_effect = yes
 		character_event = { id = CANDLE.460 }
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_karl_old }
+				c_6392 = {
+					is_alive = yes
+					age = 50
+					higher_tier_than = KING
+				}
+			}
+			set_global_flag = cdl_karl_old
+			c_6392 = { set_graphical_culture = face_karlemp }
+		}
 		any_player = {
 			character_event = { id = CANDLE.2 days = 40 random = 250 }
 		}
@@ -20176,6 +20188,13 @@ character_event = {
 		set_character_flag = cdl_karl_asked
 		if = {
 			limit = {
+				father_even_if_dead = { has_character_flag = is_charlemagne }
+				NOT = { has_character_flag = cdl_twin }
+			}
+			set_graphical_culture = face_karling
+		}
+		if = {
+			limit = {
 				has_character_flag = cdl_twin
 			}
 			if = {
@@ -20863,7 +20882,15 @@ long_character_event = {
 								limit = {
 									trait = cdl_karl_devil
 								}
-								set_graphical_culture = frankish
+								if = {
+									limit = {
+										father_even_if_dead = { has_character_flag = is_charlemagne }
+									}
+									set_graphical_culture = face_karling
+								}
+								else = {
+									set_graphical_culture = frankish
+								}
 							}
 							hidden_effect = {
 								remove_trait = cdl_karl_heir
@@ -20918,7 +20945,15 @@ long_character_event = {
 								limit = {
 									trait = cdl_karl_devil
 								}
-								set_graphical_culture = frankish
+								if = {
+									limit = {
+										father_even_if_dead = { has_character_flag = is_charlemagne }
+									}
+									set_graphical_culture = face_karling
+								}
+								else = {
+									set_graphical_culture = frankish
+								}
 							}
 							hidden_effect = {
 								remove_trait = cdl_karl_heir
@@ -21918,6 +21953,7 @@ character_event = {
 			c_90094 = {
 				set_character_flag = cdl_karl_asked
 				set_character_flag = cdl_twin_dark
+				set_graphical_culture = face_pepin
 				cdl_karl_fall_effect = yes
 				character_event = { id = CANDLE.551 days = 800 random = 300 }
 				if = {
@@ -21934,6 +21970,7 @@ character_event = {
 			}
 			c_194169 = {
 				set_character_flag = cdl_karl_asked
+				set_graphical_culture = face_drogo
 				cdl_karl_rise_effect = yes
 				if = {
 					limit = {
