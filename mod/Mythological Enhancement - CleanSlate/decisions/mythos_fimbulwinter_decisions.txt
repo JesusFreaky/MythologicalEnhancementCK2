@@ -136,4 +136,147 @@ decisions = {
 			factor = 0
 		}
 	}
+
+	ragn_brothers_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = ragn_son
+			has_global_flag = ragn_dead
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = { check_variable = { which = global_ragn_brothers value >= 8 } }
+				}
+				custom_tooltip = { text = ragn_b0 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_brothers value >= 8 }
+					NOT = { check_variable = { which = global_ragn_brothers value >= 18 } }
+				}
+				custom_tooltip = { text = ragn_b1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_brothers value >= 18 }
+				}
+				custom_tooltip = { text = ragn_b2 }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = ragn_shared }
+				}
+				custom_tooltip = { text = ragn_b3 }
+			}
+			if = {
+				limit = {
+					has_character_flag = ragn_son_bjorn
+					has_character_flag = ragn_south
+					NOT = { has_character_flag = ragn_a_sea }
+				}
+				custom_tooltip = { text = ragn_b4 }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = ragn_pit_seen }
+				}
+				custom_tooltip = { text = ragn_b5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ragn_call_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = ragn_son
+			is_ruler = yes
+			has_global_flag = ragn_dead
+		}
+
+		allow = {
+			war = yes
+			prisoner = no
+			prestige >= 100
+			any_sibling = {
+				has_character_flag = ragn_son
+				is_ruler = yes
+			}
+			custom_tooltip = {
+				text = ragn_every5_tt
+				OR = {
+					NOT = { has_character_flag = ragn_wrote }
+					had_character_flag = {
+						flag = ragn_wrote
+						years = 5
+					}
+				}
+			}
+		}
+
+		effect = {
+			prestige = -100
+			custom_tooltip = { text = ragn_call_tt }
+			hidden_effect = {
+				clr_character_flag = ragn_wrote
+				set_character_flag = ragn_wrote
+				character_event = { id = FIMBUL.240 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ragn_share_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = ragn_son
+			is_ruler = yes
+			has_character_flag = ragn_a_final
+			NOT = { has_global_flag = ragn_shared }
+		}
+
+		allow = {
+			prisoner = no
+			war = no
+			custom_tooltip = {
+				text = ragn_every5_tt
+				OR = {
+					NOT = { has_character_flag = ragn_sat }
+					had_character_flag = {
+						flag = ragn_sat
+						years = 5
+					}
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = FIMBUL.280 days = 2 }
+			}
+			custom_tooltip = { text = ragn_share_tt }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

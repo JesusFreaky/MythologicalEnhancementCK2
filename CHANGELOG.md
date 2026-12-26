@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Fimbulwinter, etapa 2: os filhos do Ragnarr e o Grande Exército
+
+- **Cada irmão escolhe o seu rumo** no começo de 867: Ívarr (York, as Ilhas ou mandar nos irmãos), Halfdan (terra para arar, Mércia ou seguir Ívarr), Björn (o Mediterrâneo, a Suécia ou primeiro o pai), Sigurdr (Dinamarca, ficar com o exército ou East Anglia) e Ubbe (de quem ele fica ao lado). Também vale para os filhos nascidos em uma campanha de 769.
+- **Irmandade.** Uma conta só para os cinco, que sobe quando se ajudam e cai quando se traem. Em guerra, a decisão "Write to My Brothers" pede ajuda a cada irmão que governa, e ele escolhe: manda 1.200 homens, dá desculpa ou vende você ao inimigo. "How My Brothers Are Getting On" mostra a conta e o que falta.
+- **O Grande Exército.** Guerra nova por um ducado das Ilhas Britânicas, com 2.000 guerreiros até a paz, ou 3.000 com a Irmandade em 18 ou mais. Capítulos: o poço em York, o couro de boi, os cavalos de East Anglia, o inverno em Repton, a terra repartida e o portão de Ubbe.
+- **Os ingleses respondem.** East Anglia dá cavalos, paga ou recusa; Wessex junta forças no pântano, ergue muralhas ou compra a paz; e a Távola Redonda se levanta, traça uma linha ou convida para o jantar. Quem responde por Camelot é Arthur, um descendente dele ou Rhodric, em 867.
+- **A viagem de Björn.** O estreito dos dragões, o mar quente, a cidade que não era Roma, um inverno com Ramesses ou com Garshasp e a volta para casa.
+- **Repartir o mundo.** Dez anos depois do rumo, os irmãos se sentam à mesa: uma mesa só (Irmandade 18 ou mais), a faca ou cada um na sua praia. A primeira funda uma linhagem.
+- **Os netos.** O herdeiro de cada irmão decide se quer provar que é o neto de verdade, na casa da cobra, procurar os primos ou fazer o próprio nome.
+- **Artefato:** The Bell of Luna.
+- Precisa de campanha nova. Ainda não testado em jogo.
+
 ### Fimbulwinter, etapa 1: Ragnarr em 769
 
 - **A saga do Ragnarr.** Quem joga com ele em 769 (ou a IA) escolhe o rumo logo no começo: fama, terra para os filhos ou o outro lado do mar. A história segue um capítulo por vez, com 12 encontros de estrada no caminho.
