@@ -784,3 +784,735 @@ cdl_great_war_effect = {
 		change_variable = { which = global_cdl_fire value = 2 }
 	}
 }
+
+# ---- As eras. Cada uma troca a anterior e fica nos condados, mesmo quando o dono morre
+cdl_age_clear_effect = {
+	any_province = {
+		limit = {
+			OR = {
+				has_province_modifier = cdl_age_sword
+				has_province_modifier = cdl_age_grace
+				has_province_modifier = cdl_age_wise
+				has_province_modifier = cdl_age_folk
+			}
+		}
+		remove_province_modifier = cdl_age_sword
+		remove_province_modifier = cdl_age_grace
+		remove_province_modifier = cdl_age_wise
+		remove_province_modifier = cdl_age_folk
+	}
+	clr_global_flag = cdl_age_sword
+	clr_global_flag = cdl_age_grace
+	clr_global_flag = cdl_age_wise
+	clr_global_flag = cdl_age_folk
+	clr_global_flag = cdl_age_on
+}
+cdl_age_sword_8_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 8 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 8 }
+	}
+}
+cdl_age_sword_10_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 10 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 10 }
+	}
+}
+cdl_age_sword_15_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 15 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 15 }
+	}
+}
+cdl_age_sword_20_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 20 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 20 }
+	}
+}
+cdl_age_sword_30_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 30 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 30 }
+	}
+}
+cdl_age_sword_40_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 40 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 40 }
+	}
+}
+cdl_age_sword_60_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_sword
+	set_variable = { which = global_cdl_age value = 60 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_sword years = 60 }
+	}
+}
+cdl_age_grace_8_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 8 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 8 }
+	}
+}
+cdl_age_grace_10_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 10 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 10 }
+	}
+}
+cdl_age_grace_15_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 15 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 15 }
+	}
+}
+cdl_age_grace_20_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 20 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 20 }
+	}
+}
+cdl_age_grace_30_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 30 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 30 }
+	}
+}
+cdl_age_grace_40_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 40 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 40 }
+	}
+}
+cdl_age_grace_60_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_grace
+	set_variable = { which = global_cdl_age value = 60 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_grace years = 60 }
+	}
+}
+cdl_age_wise_8_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 8 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 8 }
+	}
+}
+cdl_age_wise_10_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 10 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 10 }
+	}
+}
+cdl_age_wise_15_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 15 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 15 }
+	}
+}
+cdl_age_wise_20_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 20 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 20 }
+	}
+}
+cdl_age_wise_30_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 30 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 30 }
+	}
+}
+cdl_age_wise_40_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 40 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 40 }
+	}
+}
+cdl_age_wise_60_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_wise
+	set_variable = { which = global_cdl_age value = 60 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_wise years = 60 }
+	}
+}
+cdl_age_folk_8_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 8 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 8 }
+	}
+}
+cdl_age_folk_10_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 10 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 10 }
+	}
+}
+cdl_age_folk_15_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 15 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 15 }
+	}
+}
+cdl_age_folk_20_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 20 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 20 }
+	}
+}
+cdl_age_folk_30_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 30 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 30 }
+	}
+}
+cdl_age_folk_40_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 40 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 40 }
+	}
+}
+cdl_age_folk_60_effect = {
+	cdl_age_clear_effect = yes
+	set_global_flag = cdl_age_on
+	set_global_flag = cdl_age_folk
+	set_variable = { which = global_cdl_age value = 60 }
+	any_province = {
+		limit = {
+			has_owner = yes
+			owner = { cdl_faithful_trigger = yes }
+		}
+		add_province_modifier = { name = cdl_age_folk years = 60 }
+	}
+}
+
+# ---- O adversario escolhido pelo heroi
+cdl_h_foe_effect = {
+	if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 1 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 2 } }
+		}
+		c_268477 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 2 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 3 } }
+		}
+		c_268485 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 3 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 4 } }
+		}
+		c_269013 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 4 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 5 } }
+		}
+		c_269019 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 5 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 6 } }
+		}
+		c_269023 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 6 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 7 } }
+		}
+		c_268286 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 7 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 8 } }
+		}
+		c_268952 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 8 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 9 } }
+		}
+		c_268302 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 9 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 10 } }
+		}
+		c_268452 = { save_event_target_as = cdl_h_foe }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value = 10 }
+			NOT = { check_variable = { which = cdl_h_foe value >= 11 } }
+		}
+		event_target:garsh_zahhak = { save_event_target_as = cdl_h_foe }
+	}
+}
+# Quanto o heroi pesa contra ele: combate na espada, atributo nos outros tres chamados
+cdl_h_weigh_effect = {
+	cdl_h_foe_effect = yes
+	if = {
+		limit = {
+			has_character_flag = cdl_h_sword
+		}
+		export_to_variable = { which = cdl_h_score value = combat_rating who = ROOT }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_character_flag = cdl_h_grace
+				has_character_flag = cdl_h_wise
+			}
+		}
+		export_to_variable = { which = cdl_h_score value = learning who = ROOT }
+		multiply_variable = { which = cdl_h_score value = 15 }
+	}
+	else = {
+		export_to_variable = { which = cdl_h_score value = diplomacy who = ROOT }
+		multiply_variable = { which = cdl_h_score value = 15 }
+	}
+	if = {
+		limit = {
+			has_character_flag = cdl_h_relic
+		}
+		change_variable = { which = cdl_h_score value = 40 }
+	}
+	if = {
+		limit = {
+			has_character_flag = cdl_h_angel
+		}
+		change_variable = { which = cdl_h_score value = 50 }
+	}
+	if = {
+		limit = {
+			has_character_flag = cdl_h_stained
+		}
+		change_variable = { which = cdl_h_score value = 25 }
+	}
+	if = {
+		limit = {
+			any_artifact = {
+				has_artifact_flag = cdl_h_relic
+				is_artifact_equipped = yes
+			}
+		}
+		change_variable = { which = cdl_h_score value = 20 }
+	}
+	if = {
+		limit = {
+			check_variable = { which = cdl_h_foe value >= 11 }
+		}
+		change_variable = { which = cdl_h_score value = -300 }
+	}
+	else = {
+		export_to_variable = { which = cdl_h_his value = combat_rating who = event_target:cdl_h_foe }
+		subtract_variable = { which = cdl_h_score which = cdl_h_his }
+	}
+}
+
+# ---- A luz do Ceu: muda so quando a Hope passa de um degrau para outro
+cdl_heaven_light_effect = {
+	if = {
+		limit = {
+			check_variable = { which = global_cdl_hope value >= 65 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_sky_3 }
+			}
+			clr_global_flag = cdl_sky_0
+			clr_global_flag = cdl_sky_1
+			clr_global_flag = cdl_sky_2
+			set_global_flag = cdl_sky_3
+			c_269027 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				add_character_modifier = { name = cdl_light_3 duration = -1 }
+			}
+			c_269028 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				add_character_modifier = { name = cdl_light_3 duration = -1 }
+			}
+			c_269029 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				add_character_modifier = { name = cdl_light_3 duration = -1 }
+			}
+			c_269030 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				add_character_modifier = { name = cdl_light_3 duration = -1 }
+			}
+			c_269031 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				add_character_modifier = { name = cdl_light_3 duration = -1 }
+			}
+			c_269032 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				add_character_modifier = { name = cdl_light_3 duration = -1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = global_cdl_hope value >= 40 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_sky_2 }
+			}
+			clr_global_flag = cdl_sky_0
+			clr_global_flag = cdl_sky_1
+			clr_global_flag = cdl_sky_3
+			set_global_flag = cdl_sky_2
+			c_269027 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_2 duration = -1 }
+			}
+			c_269028 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_2 duration = -1 }
+			}
+			c_269029 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_2 duration = -1 }
+			}
+			c_269030 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_2 duration = -1 }
+			}
+			c_269031 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_2 duration = -1 }
+			}
+			c_269032 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_2 duration = -1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = global_cdl_hope value >= 15 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_sky_1 }
+			}
+			clr_global_flag = cdl_sky_0
+			clr_global_flag = cdl_sky_2
+			clr_global_flag = cdl_sky_3
+			set_global_flag = cdl_sky_1
+			c_269027 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_1 duration = -1 }
+			}
+			c_269028 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_1 duration = -1 }
+			}
+			c_269029 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_1 duration = -1 }
+			}
+			c_269030 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_1 duration = -1 }
+			}
+			c_269031 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_1 duration = -1 }
+			}
+			c_269032 = {
+				remove_character_modifier = cdl_light_0
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_1 duration = -1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			always = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_sky_0 }
+			}
+			clr_global_flag = cdl_sky_1
+			clr_global_flag = cdl_sky_2
+			clr_global_flag = cdl_sky_3
+			set_global_flag = cdl_sky_0
+			c_269027 = {
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_0 duration = -1 }
+			}
+			c_269028 = {
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_0 duration = -1 }
+			}
+			c_269029 = {
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_0 duration = -1 }
+			}
+			c_269030 = {
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_0 duration = -1 }
+			}
+			c_269031 = {
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_0 duration = -1 }
+			}
+			c_269032 = {
+				remove_character_modifier = cdl_light_1
+				remove_character_modifier = cdl_light_2
+				remove_character_modifier = cdl_light_3
+				add_character_modifier = { name = cdl_light_0 duration = -1 }
+			}
+			any_player = {
+				limit = {
+					cdl_faithful_trigger = yes
+				}
+				long_character_event = { id = CANDLE.406 days = 20 }
+			}
+		}
+	}
+}

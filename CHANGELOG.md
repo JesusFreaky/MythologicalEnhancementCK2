@@ -2,6 +2,20 @@
 
 ## Em develop
 
+### A Última Vela, etapa 3: o herói de uma era e o Céu
+
+- **O chamado:** qualquer governante cristão, muçulmano ou judeu, de conde para cima, pode responder pela decisão "Answer the Call". São quatro caminhos: a Espada, o Milagre, a Sabedoria e o Povo.
+- **Seis degraus até o nível de um deus:** cada degrau é uma história, com relíquia, monstro, um senhor de cachimbo que oferece atalho e um anjo. Cada um custa anos de vida (1, 1, 2, 2, 3 e 4).
+- **O sexto degrau:** o herói escolhe quem enfrentar, de Zeus e Óðinn a Vlad, Vilkas, Davakonus, Ramesses e Zahhak. A chance aparece antes, e dá para voltar para casa. O adversário não morre, mas fica mais fraco por 15 anos.
+- **A vela inteira:** quem chega ao topo pode queimar tudo de uma vez. Ganha um ano de poder imenso, faz um grande feito e morre no fim dele.
+- **A era leva o nome dele:** na morte, todos os condados dos fiéis ganham um bônus de 15 a 60 anos, conforme o degrau. Quem aceitou o atalho tem uma era pela metade, e o herdeiro recebe a conta.
+- **Herdeiros:** recebem a relíquia, a linhagem e uma promessa antiga para cumprir, mas ficam 15 anos à sombra dele antes de poder ser chamados.
+- **Oito relíquias**, duas por caminho, e um poder próprio que pode ser usado a cada quatro anos.
+- **Para os monstros:** jogadores de criaturas são avisados quando um herói cresce e escolhem o que fazer.
+- **O Céu:** Miguel, Metatron, Uriel, Gabriel, Azrael e Rafael agora existem, com artefato próprio e força no nível dos panteões. A luz deles acompanha a Hope do mundo. A decisão "Ask Who Is Awake" chama um deles a cada dez anos.
+- **Ruler Designer:** os quatro chamados aparecem como traços, sem custo. Quem nasce com um deles já começa chamado, em qualquer lugar do mapa; os degraus pedem uma fé cristã, muçulmana ou judaica.
+- Não testado em jogo. Precisa de campanha nova.
+
 ### A Última Vela, etapa 2: o Fogo que liga todas as tramas
 
 - **O Fogo.** O mundo tem doze regiões que podem queimar. Uma região pega fogo quando a trama dali acaba mal e passa para as vizinhas. Condados atingidos perdem impostos e ficam mais rebeldes.
