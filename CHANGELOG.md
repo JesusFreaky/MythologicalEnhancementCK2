@@ -2,6 +2,11 @@
 
 ## Em develop
 
+### Preço fixo do Sacro Império (26/12/2026)
+
+- Formar o Holy Roman Empire agora custa sempre 1.000 de ouro, nas duas decisões. Antes custava dois anos de renda e subia junto com o reino.
+- Ainda não testado em jogo.
+
 ### Davakonus volta a ser dragão (26/12/2026)
 
 - Davakonus perdia os traços Dragon e Hel Dragon ao carregar o jogo, porque eles só aceitavam as raças antigas de dragão e não reconheciam o rosto próprio dele. Agora reconhecem os três rostos.
