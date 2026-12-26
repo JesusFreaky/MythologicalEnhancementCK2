@@ -7,7 +7,7 @@
 - O jogo abriu e carregou 1066 com tudo o que entrou desde 25/12. Corrigidos os avisos nossos que apareceram no log.
 - Bandeira própria para o título do Inferno, imagem que faltava na origem Ashes of Sparta e um traço vazio no history.
 - Três bônus que o jogo não reconhecia foram trocados por outros que funcionam: um em uma relíquia dos dragões, um na linhagem irlandesa e um na conta do contrato com Asmodeu.
-- 39 baronatos dracônicos da Ibéria tinham dono antes de ele nascer; agora a posse começa em 751.
+- 39 títulos dracônicos da Ibéria (baronatos, condados e ducados) tinham dono antes de ele nascer; agora a posse começa em 751.
 
 ### The Last Candle, etapa 4: os demônios
 
