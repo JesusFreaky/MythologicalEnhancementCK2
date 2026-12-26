@@ -1,7 +1,7 @@
 # Mythological Enhancement: The Last Prayer
 # Nao passam para os filhos, e adormecem quando o panteao e esquecido
 BL_lp_throne = {
-	combat_rating = 37
+	combat_rating = 5
 	martial = 2
 	diplomacy = 2
 	inheritance = no_inheritance
@@ -15,7 +15,7 @@ BL_lp_throne = {
 }
 
 BL_lp_war = {
-	combat_rating = 40
+	combat_rating = 20
 	martial = 3
 	inheritance = no_inheritance
 	picture = GFX_bloodlines_symbol_war
@@ -323,5 +323,151 @@ BL_lp_e_anvil = {
 	inheritance = patrilineal
 	picture = GFX_bloodlines_symbol_norse
 	flags = { historical_bloodline lp_earned_anvil }
+}
+
+# Os que faltavam (force.py)
+BL_lp_own_rhea = {
+	fertility = 0.2
+	stewardship = 2
+	intrigue = 1
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_family
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_hera = {
+	diplomacy = 3
+	stewardship = 2
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_fleur_de_lis_gold
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_pan = {
+	fertility = 0.2
+	martial = 1
+	diplomacy = 2
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_generic_pagan
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_leto = {
+	health = 2
+	diplomacy = 2
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_peace
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_artemis = {
+	martial = 3
+	intrigue = 1
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_lion
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_frigg = {
+	learning = 2
+	intrigue = 2
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_virgin
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_freyja = {
+	martial = 2
+	diplomacy = 2
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_norse
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_baldr = {
+	diplomacy = 3
+	general_opinion = 10
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_bon_candle
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_nanna = {
+	diplomacy = 2
+	health = 1
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_murder_rose
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_bragi = {
+	learning = 3
+	diplomacy = 1
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_monumental
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+}
+
+BL_lp_own_hel = {
+	learning = 2
+	intrigue = 3
+	inheritance = no_inheritance
+	picture = GFX_bloodlines_symbol_ruthless
+	flags = { lp_divine_line }
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
 }
 

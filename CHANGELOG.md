@@ -2,6 +2,20 @@
 
 ## Em develop
 
+### Correções do primeiro teste em 769: Papa, retratos, deuses, anjos e demônios (26/12/2026)
+
+- **Papa e bispos jogáveis**: a condição da teocracia jogável passa a valer desde a juventude do personagem, e o governo, na véspera do começo da campanha. Vale para os 121 bispos das quatro datas.
+- **Retratos únicos com recorte redondo**: não saem mais para fora da moldura.
+- **Retratos próprios** para Ragnarr (jovem e, a partir dos 45 anos, grisalho), Lúcifer, Beelzebub, Asmodeus, Lilith e Mammon.
+- **Força dos deuses, anjos e príncipes do Inferno**: a maior parte do combate passa para os traços, que a ficha sempre soma. Zeus e Óðinn 600, Perun 580, Nuada e Rá 560, Þórr 500, Ares 473. Lúcifer e Miguel 600, Metatron 550, Beelzebub e Uriel 500, Gabriel 480, Azrael 460, Asmodeus e Rafael 420, Lilith 400, Mammon 360.
+- **Onze traços novos de ofício**, um para cada anjo e príncipe, com atributos altos na área de cada um. Todos têm educação de nível máximo.
+- **Penalidades menores** para anjos, príncipes e deuses quando a Hope, o Fogo ou a fé estão baixos.
+- **13 artefatos e 11 linhagens novos** para os deuses gregos e nórdicos que ainda não tinham os seus.
+- **Garshasp** começa com 10 pontos a menos de marcial.
+- **Religiões novas**: The Host (anjos) e The Refusal (príncipes). Ninguém pode ser convertido para elas ou a partir delas.
+- **Governos novos**: Celestial Choir e Court of the Pit, com ícones próprios.
+- **Culturas Angelic e Infernal** com bônus próprios.
+
 ### Colégio dos Cardeais e teocracias jogáveis
 
 - Com um Papa da IA, o Colégio elege o próximo Papa como sempre. Com um Papa jogador, os cardeais continuam no cargo, mas quem assume é o mais velho da Casa, para a campanha seguir.

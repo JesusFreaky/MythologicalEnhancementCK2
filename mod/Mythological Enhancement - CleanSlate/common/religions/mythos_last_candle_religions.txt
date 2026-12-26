@@ -1,0 +1,90 @@
+# Mythological Enhancement: a Ultima Vela. Gerado por last-candle-geradores/realm.py
+cdl_heaven_group = {
+	color = { 0.95 0.88 0.6 }
+	graphical_culture = westerngfx
+	playable = no
+
+	cdl_host = {
+		graphical_culture = westerngfx
+		alternate_start = { always = no }
+
+		icon = 74
+		heresy_icon = 74
+
+		color = { 0.95 0.88 0.6 }
+		crusade_name = GREAT_HOLY_WAR
+		scripture_name = THE_BIBLE
+		high_god_name = GOD_GOD
+		god_names = {
+			GOD_GOD GOD_THE_LORD
+		}
+		evil_god_names = {
+			SATAN LUCIFER
+		}
+		priest_title = PRIEST
+
+		female_temple_holders = yes
+		feminist = yes
+		short_reign_opinion_year_mult = 0
+		ai_convert_same_group = 0
+		ai_convert_other_group = 0
+		can_demand_religious_conversion = no
+		allow_in_ruler_designer = no
+
+		religious_clothing_head = 0
+		religious_clothing_priest = 1
+
+		character_modifier = {
+			the_damned_opinion = -100
+			monthly_character_piety = 3
+			land_morale = 0.2
+		}
+
+		dynamic_cult = no
+	}
+}
+
+cdl_pit_group = {
+	color = { 0.35 0.02 0.06 }
+	graphical_culture = westerngfx
+	playable = no
+
+	cdl_below = {
+		graphical_culture = westerngfx
+		alternate_start = { always = no }
+
+		icon = 75
+		heresy_icon = 75
+
+		color = { 0.35 0.02 0.06 }
+		crusade_name = GREAT_HOLY_WAR
+		scripture_name = THE_BIBLE
+		high_god_name = LUCIFER
+		god_names = {
+			LUCIFER SATAN THE_UNHOLY_FATHER
+		}
+		evil_god_names = {
+			GOD_JESUS ARCHANGEL_MICHAEL
+		}
+		priest_title = PRIEST
+
+		female_temple_holders = yes
+		feminist = yes
+		short_reign_opinion_year_mult = 0
+		ai_convert_same_group = 0
+		ai_convert_other_group = 0
+		can_demand_religious_conversion = no
+		allow_in_ruler_designer = no
+
+		religious_clothing_head = 0
+		religious_clothing_priest = 1
+
+		character_modifier = {
+			plot_power_modifier = 0.25
+			global_tax_modifier = 0.1
+			land_morale = 0.1
+		}
+
+		dynamic_cult = no
+	}
+}

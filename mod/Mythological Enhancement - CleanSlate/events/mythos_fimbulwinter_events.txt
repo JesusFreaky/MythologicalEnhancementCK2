@@ -39,6 +39,15 @@ character_event = {
 	immediate = {
 		save_global_event_target_as = ragn_ragnarr
 		if = {
+			limit = {
+				has_character_flag = is_ragnar_lodbrok
+				age = 45
+				NOT = { has_character_flag = ragn_grey }
+			}
+			set_character_flag = ragn_grey
+			set_graphical_culture = face_ragnarrold
+		}
+		if = {
 			limit = { ai = yes }
 			if = {
 				limit = { prisoner = yes }

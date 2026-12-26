@@ -13,7 +13,7 @@ lp_unforged = {
 
 # Os artefatos dos deuses. So respondem ao dono, e adormecem quando ninguem mais reza
 lp_keraunos = {
-	combat_rating = 120
+	combat_rating = 27
 	martial = 3
 	vassal_opinion = 10
 	quality = 5
@@ -30,7 +30,7 @@ lp_keraunos = {
 	allowed_gift = { always = no }
 }
 lp_gungnir = {
-	combat_rating = 120
+	combat_rating = 22
 	martial = 3
 	learning = 3
 	quality = 5
@@ -47,7 +47,7 @@ lp_gungnir = {
 	allowed_gift = { always = no }
 }
 lp_mjolnir = {
-	combat_rating = 114
+	combat_rating = 16
 	martial = 3
 	quality = 5
 	stacking = no
@@ -63,7 +63,7 @@ lp_mjolnir = {
 	allowed_gift = { always = no }
 }
 lp_ares_spear = {
-	combat_rating = 100
+	combat_rating = 40
 	martial = 3
 	quality = 5
 	stacking = no
@@ -79,7 +79,7 @@ lp_ares_spear = {
 	allowed_gift = { always = no }
 }
 lp_tyr_sword = {
-	combat_rating = 90
+	combat_rating = 30
 	martial = 2
 	diplomacy = 2
 	quality = 5
@@ -144,7 +144,7 @@ lp_artemis_bow = {
 	allowed_gift = { always = no }
 }
 lp_athena_spear = {
-	combat_rating = 60
+	combat_rating = 20
 	martial = 2
 	learning = 2
 	quality = 5
@@ -225,7 +225,7 @@ lp_caduceus = {
 	allowed_gift = { always = no }
 }
 lp_perun_axe = {
-	combat_rating = 30
+	combat_rating = 12
 	martial = 3
 	vassal_opinion = 5
 	quality = 5
@@ -242,7 +242,7 @@ lp_perun_axe = {
 	allowed_gift = { always = no }
 }
 lp_svetovit_horn = {
-	combat_rating = 110
+	combat_rating = 50
 	stewardship = 3
 	martial = 2
 	quality = 5
@@ -325,7 +325,7 @@ lp_morana_sickle = {
 	allowed_gift = { always = no }
 }
 lp_claiomh = {
-	combat_rating = 78
+	combat_rating = 20
 	martial = 2
 	diplomacy = 3
 	quality = 5
@@ -342,7 +342,7 @@ lp_claiomh = {
 	allowed_gift = { always = no }
 }
 lp_lugh_spear = {
-	combat_rating = 100
+	combat_rating = 40
 	martial = 3
 	quality = 5
 	stacking = no
@@ -392,7 +392,7 @@ lp_dagda_club = {
 	allowed_gift = { always = no }
 }
 lp_ra_disc = {
-	combat_rating = 103
+	combat_rating = 45
 	learning = 3
 	vassal_opinion = 5
 	quality = 5
@@ -409,7 +409,7 @@ lp_ra_disc = {
 	allowed_gift = { always = no }
 }
 lp_sekhmet_knives = {
-	combat_rating = 114
+	combat_rating = 54
 	martial = 3
 	quality = 5
 	stacking = no
@@ -425,7 +425,7 @@ lp_sekhmet_knives = {
 	allowed_gift = { always = no }
 }
 lp_set_was = {
-	combat_rating = 34
+	combat_rating = 60
 	martial = 3
 	intrigue = 2
 	quality = 5
@@ -617,4 +617,234 @@ lp_whetstone = {
 	flags = { unique fantasy }
 	picture = "GFX_VIET_prehistoric_bone_flute"
 	active = { is_adult = yes }
+}
+
+# Os que faltavam (force.py)
+lp_rhea_stone = {
+	combat_rating = 10
+	intrigue = 3
+	stewardship = 3
+	fertility = 0.2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_celtic_stone_head"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_kestos = {
+	combat_rating = 10
+	diplomacy = 5
+	sex_appeal_opinion = 40
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_bracelet_jeweled_gold"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_hera_crown = {
+	combat_rating = 10
+	diplomacy = 4
+	stewardship = 3
+	vassal_opinion = 5
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = crown
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_crown_gold_fancy"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_syrinx = {
+	combat_rating = 10
+	diplomacy = 3
+	health = 1
+	fertility = 0.2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_prehistoric_bone_flute"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_delos_palm = {
+	combat_rating = 10
+	stewardship = 3
+	health = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = scepter
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_branch_of_the_cypress_of_keshmar"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_apollo_lyre = {
+	combat_rating = 10
+	learning = 4
+	diplomacy = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_king_davids_harp"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_first_fire = {
+	combat_rating = 10
+	stewardship = 5
+	vassal_opinion = 5
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_bracelet_silver"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_frigg_keys = {
+	combat_rating = 10
+	stewardship = 4
+	learning = 3
+	intrigue = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_seal_of_solomon"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_brisingamen = {
+	combat_rating = 10
+	diplomacy = 4
+	martial = 3
+	sex_appeal_opinion = 30
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = neck
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_celestial_necklace"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_draupnir = {
+	combat_rating = 10
+	diplomacy = 4
+	global_tax_modifier = 0.15
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_bracelet_gold"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_nanna_robe = {
+	combat_rating = 10
+	diplomacy = 3
+	learning = 2
+	health = 1
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_torso
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_silk_shroud"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_bragi_harp = {
+	combat_rating = 10
+	learning = 4
+	diplomacy = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_decorative_lute"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_sif_hair = {
+	combat_rating = 10
+	stewardship = 4
+	fertility = 0.2
+	diplomacy = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = crown
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_crown_silver"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
 }
