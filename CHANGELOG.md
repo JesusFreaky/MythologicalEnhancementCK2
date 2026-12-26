@@ -2,6 +2,12 @@
 
 ## Em develop
 
+### Dracônicos menos invasores
+- A religião dracônica não pode mais usar Prepared Invasion, nem a IA nem os jogadores. Guerras desse tipo já começadas seguem até o fim.
+- Em saves antigos, os voluntários de invasões dracônicas em preparo vão embora ao carregar.
+- A IA dracônica declara menos guerras: a agressividade caiu de 3 (acima dos nórdicos, que têm 2) para 1,5. A fé reformada caiu de 2 para 1,5.
+- Ainda não testado em jogo.
+
 ### Deuses sem defeitos de nascença
 - Deuses, semideuses e filhos de deuses não ficam mais com Inbred nem com outros defeitos de nascença, como Slow, Imbecile, Weak, Ugly, Clubfooted, Hunchback e Stutter.
 - Quem já nasceu com um deles é corrigido ao carregar o save.

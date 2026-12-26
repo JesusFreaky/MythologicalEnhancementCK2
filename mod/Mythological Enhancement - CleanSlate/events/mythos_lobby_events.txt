@@ -1304,3 +1304,31 @@ character_event = {
 		name = OK
 	}
 }
+
+# Draconicos nao preparam mais invasoes: ao carregar, os voluntarios de um preparo antigo vao embora
+character_event = {
+	id = LOBBY.6
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		ai = yes
+		is_ruler = yes
+		religion = draconic_pagan
+		NOT = {
+			any_war = {
+				using_cb = viking_invasion
+				attacker = { character = ROOT }
+			}
+		}
+	}
+
+	immediate = {
+		disband_event_forces = prepared_invasion
+	}
+
+	option = {
+		name = OK
+	}
+}
