@@ -1,6 +1,6 @@
 namespace = FIMBUL
 # Mythological Enhancement: Fimbulwinter, a trama germanica. Gerado por fimbulwinter-geradores
-# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon | 400-489 os oito gigantes
+# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon | 400-489 os oito gigantes | 500-599 os tres invernos e o Ragnarok
 
 # Comeco em 769: a escolha de rumo
 character_event = {
@@ -16556,6 +16556,9 @@ long_character_event = {
 		hidden_effect = {
 			set_character_flag = gia_j_magni
 		}
+		hidden_effect = {
+			set_global_flag = gia_magni_home
+		}
 		custom_tooltip = { text = gia_c3_tt }
 		ai_chance = {
 			factor = 50
@@ -17521,6 +17524,9 @@ long_character_event = {
 		hidden_effect = {
 			set_character_flag = gia_loki_friend
 		}
+		hidden_effect = {
+			set_global_flag = gia_loki_told
+		}
 		ai_chance = {
 			factor = 50
 		}
@@ -18455,6 +18461,4274 @@ long_character_event = {
 		}
 		ai_chance = {
 			factor = 20
+		}
+	}
+}
+
+# Chamar o inverno
+long_character_event = {
+	id = FIMBUL.503
+	title = EVTNAME_FIMBUL_503
+	desc = {
+		text = EVTDESC_FIMBUL_503_gia
+		trigger = {
+			has_character_flag = gia_eight
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_503_wolf
+		trigger = {
+			NOT = { has_character_flag = gia_eight }
+			OR = {
+				character = 268952
+				has_character_flag = bm_wolf_king
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_503_seer
+		trigger = {
+			NOT = { has_character_flag = gia_eight }
+			NOT = {
+				OR = {
+					character = 268952
+					has_character_flag = bm_wolf_king
+				}
+			}
+		}
+	}
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = fim_on }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_503
+		custom_tooltip = { text = fim_begin_tt }
+		hidden_effect = {
+			set_global_flag = fim_on
+			set_global_flag = fim_warn1
+			set_character_flag = fim_caller
+			save_global_event_target_as = fim_caller
+			set_variable = { which = global_fim_cold value = 40 }
+			any_player = {
+				limit = {
+					NOT = { character = ROOT }
+				}
+				long_character_event = { id = FIMBUL.501 days = 2 }
+			}
+			character_event = { id = FIMBUL.504 days = 60 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_wind_in
+				}
+				remove_character_modifier = fim_wind_in
+			}
+		}
+		add_character_modifier = { name = fim_wind_in years = 15 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_503
+		prestige = -100
+		custom_tooltip = { text = fim_nobegin_tt }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Aviso do primeiro inverno
+long_character_event = {
+	id = FIMBUL.501
+	title = EVTNAME_FIMBUL_501
+	desc = EVTDESC_FIMBUL_501
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_501
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_grain
+				}
+				remove_character_modifier = fim_grain
+			}
+		}
+		add_character_modifier = { name = fim_grain years = 10 }
+		wealth = -100
+		custom_tooltip = { text = fim_grain_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_501
+		wealth = -50
+		custom_tooltip = { text = fim_cold_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -4 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_firelight
+				}
+				remove_character_modifier = fim_firelight
+			}
+		}
+		add_character_modifier = { name = fim_firelight years = 10 }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_501
+		custom_tooltip = { text = fim_weather_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O primeiro inverno chega
+character_event = {
+	id = FIMBUL.504
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_on
+		NOT = { has_global_flag = fim_w1 }
+	}
+
+	immediate = {
+		set_global_flag = fim_w1
+		any_province = {
+			limit = {
+				region = world_europe_north
+				NOT = { culture = jotunn }
+			}
+			add_province_modifier = { name = fim_cold_1 years = 4 }
+		}
+		any_playable_ruler = {
+			limit = {
+				OR = {
+					religion = jotnar
+					religion = jotnar_reformed
+					has_character_flag = gia_eight
+				}
+			}
+			add_character_modifier = { name = fim_wind_in years = 8 }
+		}
+		clr_global_flag = fim_tick
+		set_global_flag = fim_tick
+	}
+}
+
+# Relogio do inverno: uma vez por ano, o primeiro governante que passar
+character_event = {
+	id = FIMBUL.500
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_global_flag = fim_on
+			has_global_flag = fim_gods_dead
+		}
+		OR = {
+			NOT = { has_global_flag = fim_tick }
+			had_global_flag = { flag = fim_tick days >= 360 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = fim_tick
+		set_global_flag = fim_tick
+		if = {
+			limit = {
+				has_global_flag = fim_gods_dead
+			}
+			set_variable = { which = global_lp_deeds_asgard value = -200 }
+		}
+		if = {
+			limit = {
+				has_global_flag = fim_on
+				NOT = { has_global_flag = fim_rag }
+			}
+			if = {
+				limit = {
+					event_target:fim_caller = {
+						is_alive = yes
+						prisoner = no
+						ai = no
+					}
+				}
+				change_variable = { which = global_fim_cold value = 6 }
+			}
+			else_if = {
+				limit = {
+					event_target:fim_caller = {
+						is_alive = yes
+						prisoner = no
+					}
+				}
+				random_list = {
+					45 = { change_variable = { which = global_fim_cold value = 5 } }
+					55 = { change_variable = { which = global_fim_cold value = -3 } }
+				}
+			}
+			else = {
+				change_variable = { which = global_fim_cold value = -15 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = global_fim_cold value >= 100 }
+				}
+				set_variable = { which = global_fim_cold value = 100 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = global_fim_heroes value >= 6 }
+					NOT = { has_global_flag = fim_s_heroes }
+				}
+				set_global_flag = fim_s_heroes
+				change_variable = { which = global_fim_signs value = 1 }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { which = global_fim_cold value >= 10 } }
+				}
+				clr_global_flag = fim_on
+				clr_global_flag = fim_w1
+				clr_global_flag = fim_w2
+				clr_global_flag = fim_w3
+				clr_global_flag = fim_warn1
+				clr_global_flag = fim_warn2
+				clr_global_flag = fim_warn3
+				event_target:fim_caller = { clr_character_flag = fim_caller }
+				clr_global_flag = fim_rest
+				set_global_flag = fim_rest
+				any_province = {
+					limit = {
+						OR = {
+							has_province_modifier = fim_cold_1
+							has_province_modifier = fim_cold_2
+							has_province_modifier = fim_cold_3
+						}
+					}
+					remove_province_modifier = fim_cold_1
+					remove_province_modifier = fim_cold_2
+					remove_province_modifier = fim_cold_3
+				}
+				any_player = {
+					long_character_event = { id = FIMBUL.590 days = 5 }
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = fim_warn2
+					NOT = { has_global_flag = fim_w2 }
+					had_global_flag = { flag = fim_warn2 days >= 360 }
+					check_variable = { which = global_fim_cold value >= 50 }
+				}
+				set_global_flag = fim_w2
+				any_province = {
+					limit = {
+						OR = {
+							region = world_europe_north
+							region = world_europe_west_germania
+							region = world_europe_west_british_isles
+							region = world_europe_east_baltic
+						}
+						NOT = { culture = jotunn }
+					}
+					remove_province_modifier = fim_cold_1
+					remove_province_modifier = fim_cold_2
+					add_province_modifier = { name = fim_cold_2 years = 4 }
+				}
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							religion = jotnar
+							religion = jotnar_reformed
+							has_character_flag = gia_eight
+						}
+					}
+					add_character_modifier = { name = fim_wind_in years = 8 }
+				}
+				any_player = {
+					long_character_event = { id = FIMBUL.506 days = 5 }
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = fim_warn3
+					NOT = { has_global_flag = fim_w3 }
+					had_global_flag = { flag = fim_warn3 days >= 360 }
+					check_variable = { which = global_fim_cold value >= 70 }
+				}
+				set_global_flag = fim_w3
+				any_province = {
+					limit = {
+						region = world_europe
+						NOT = { region = world_europe_south }
+						NOT = { region = world_europe_west_iberia }
+						NOT = { culture = jotunn }
+					}
+					remove_province_modifier = fim_cold_1
+					remove_province_modifier = fim_cold_2
+					add_province_modifier = { name = fim_cold_3 years = 4 }
+				}
+				any_playable_ruler = {
+					limit = {
+						OR = {
+							religion = jotnar
+							religion = jotnar_reformed
+							has_character_flag = gia_eight
+						}
+					}
+					add_character_modifier = { name = fim_wind_in years = 8 }
+				}
+				any_player = {
+					long_character_event = { id = FIMBUL.507 days = 5 }
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = fim_w1
+					NOT = { has_global_flag = fim_warn2 }
+					had_global_flag = { flag = fim_w1 years >= 2 }
+					check_variable = { which = global_fim_cold value >= 45 }
+				}
+				set_global_flag = fim_warn2
+				any_player = {
+					long_character_event = { id = FIMBUL.502 days = 5 }
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = fim_w2
+					NOT = { has_global_flag = fim_warn3 }
+					had_global_flag = { flag = fim_w2 years >= 2 }
+					check_variable = { which = global_fim_cold value >= 62 }
+				}
+				set_global_flag = fim_warn3
+				any_player = {
+					long_character_event = { id = FIMBUL.505 days = 5 }
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = fim_w3
+					had_global_flag = { flag = fim_w3 years >= 1 }
+					check_variable = { which = global_fim_cold value >= 50 }
+				}
+				set_global_flag = fim_rag
+				character_event = { id = FIMBUL.540 days = 1 }
+			}
+			else = {
+				any_player = {
+					character_event = { id = FIMBUL.509 days = 30 random = 120 }
+				}
+			}
+		}
+	}
+}
+
+# Aviso do segundo inverno
+long_character_event = {
+	id = FIMBUL.502
+	title = EVTNAME_FIMBUL_502
+	desc = EVTDESC_FIMBUL_502
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_502
+		wealth = -75
+		custom_tooltip = { text = fim_cold_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -5 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_firelight
+				}
+				remove_character_modifier = fim_firelight
+			}
+		}
+		add_character_modifier = { name = fim_firelight years = 10 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 90 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_502
+		wealth = -100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_grain
+				}
+				remove_character_modifier = fim_grain
+			}
+		}
+		add_character_modifier = { name = fim_grain years = 10 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_502
+		custom_tooltip = { text = fim_weather_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Aviso do terceiro inverno
+long_character_event = {
+	id = FIMBUL.505
+	title = EVTNAME_FIMBUL_505
+	desc = EVTDESC_FIMBUL_505
+	picture = GFX_evt_sun_and_moon
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_505
+		wealth = -100
+		custom_tooltip = { text = fim_cold_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -6 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_firelight
+				}
+				remove_character_modifier = fim_firelight
+			}
+		}
+		add_character_modifier = { name = fim_firelight years = 10 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_505
+		wealth = -100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_grain
+				}
+				remove_character_modifier = fim_grain
+			}
+		}
+		add_character_modifier = { name = fim_grain years = 10 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_505
+		prestige = 100
+		custom_tooltip = { text = fim_seeit_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O inverno da espada
+long_character_event = {
+	id = FIMBUL.506
+	title = EVTNAME_FIMBUL_506
+	desc = EVTDESC_FIMBUL_506
+	picture = GFX_evt_cornered_duel_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_506
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_brother_kept
+				}
+				remove_character_modifier = fim_brother_kept
+			}
+		}
+		add_character_modifier = { name = fim_brother_kept years = 15 }
+		wealth = -50
+		custom_tooltip = { text = fim_cold_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -2 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_506
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_brother_hit
+				}
+				remove_character_modifier = fim_brother_hit
+			}
+		}
+		add_character_modifier = { name = fim_brother_hit years = 10 }
+		wealth = 150
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_506
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_boat_wall
+				}
+				remove_character_modifier = fim_boat_wall
+			}
+		}
+		add_character_modifier = { name = fim_boat_wall years = 10 }
+		piety = 150
+		custom_tooltip = { text = fim_cold_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -3 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = charitable
+			}
+		}
+	}
+}
+
+# O inverno do lobo
+long_character_event = {
+	id = FIMBUL.507
+	title = EVTNAME_FIMBUL_507
+	desc = EVTDESC_FIMBUL_507
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_507
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_dark
+				}
+				remove_character_modifier = fim_dark
+			}
+		}
+		add_character_modifier = { name = fim_dark years = 10 }
+		change_stewardship = 1
+		custom_tooltip = { text = fim_cold_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -2 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_507
+		change_learning = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_wolfhide
+				}
+				remove_character_modifier = fim_wolfhide
+			}
+		}
+		add_character_modifier = { name = fim_wolfhide duration = -1 }
+		prestige = 150
+		custom_tooltip = { text = fim_look_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_507
+		piety = 200
+		custom_tooltip = { text = fim_inside_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A primavera volta
+long_character_event = {
+	id = FIMBUL.590
+	title = EVTNAME_FIMBUL_590
+	desc = EVTDESC_FIMBUL_590
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_590
+		prestige = 200
+		piety = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_590
+		change_stewardship = 1
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Sorteia um dia do inverno
+character_event = {
+	id = FIMBUL.509
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_on
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = fim_p_510
+					}
+				}
+				set_character_flag = fim_p_510
+				long_character_event = { id = FIMBUL.510 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = fim_p_511
+					}
+				}
+				set_character_flag = fim_p_511
+				long_character_event = { id = FIMBUL.511 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = fim_p_512
+					}
+				}
+				set_character_flag = fim_p_512
+				long_character_event = { id = FIMBUL.512 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = fim_p_513
+					}
+				}
+				set_character_flag = fim_p_513
+				long_character_event = { id = FIMBUL.513 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = fim_p_514
+					}
+				}
+				set_character_flag = fim_p_514
+				long_character_event = { id = FIMBUL.514 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_character_flag = fim_p_515
+						NOT = {
+							OR = {
+								religion = norse_pagan
+								religion = norse_pagan_reformed
+							}
+						}
+					}
+				}
+				set_character_flag = fim_p_515
+				long_character_event = { id = FIMBUL.515 }
+			}
+		}
+	}
+}
+
+# A sopa
+long_character_event = {
+	id = FIMBUL.510
+	title = EVTNAME_FIMBUL_510
+	desc = EVTDESC_FIMBUL_510
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_510
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_boat_wall
+				}
+				remove_character_modifier = fim_boat_wall
+			}
+		}
+		add_character_modifier = { name = fim_boat_wall years = 5 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_510
+		change_stewardship = 1
+		custom_tooltip = { text = fim_cab_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_510
+		health = 0.25
+		prestige = -150
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 4
+				trait = gluttonous
+			}
+		}
+	}
+}
+
+# O mar congelou
+long_character_event = {
+	id = FIMBUL.511
+	title = EVTNAME_FIMBUL_511
+	desc = EVTDESC_FIMBUL_511
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_511
+		change_martial = 1
+		prestige = 100
+		custom_tooltip = { text = fim_skate_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_511
+		wealth = 75
+		change_stewardship = 1
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_511
+		change_learning = 1
+		piety = 75
+		custom_tooltip = { text = fim_listen_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Os lobos na aldeia
+long_character_event = {
+	id = FIMBUL.512
+	title = EVTNAME_FIMBUL_512
+	desc = EVTDESC_FIMBUL_512
+	picture = GFX_evt_wolf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_512
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_wolfhide
+				}
+				remove_character_modifier = fim_wolfhide
+			}
+		}
+		add_character_modifier = { name = fim_wolfhide years = 20 }
+		piety = 50
+		custom_tooltip = { text = fim_wsq_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_512
+		change_martial = 1
+		prestige = 150
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_512
+		change_learning = 1
+		custom_tooltip = { text = fim_wsun_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# A estrela
+long_character_event = {
+	id = FIMBUL.513
+	title = EVTNAME_FIMBUL_513
+	desc = EVTDESC_FIMBUL_513
+	picture = GFX_evt_comet
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_513
+		change_stewardship = 1
+		custom_tooltip = { text = fim_cold_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -2 }
+		}
+		piety = 50
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_513
+		change_martial = 1
+		prestige = 150
+		wealth = -40
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_513
+		piety = 200
+		change_learning = 1
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# O homem que conta
+long_character_event = {
+	id = FIMBUL.514
+	title = EVTNAME_FIMBUL_514
+	desc = EVTDESC_FIMBUL_514
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_514
+		change_diplomacy = 1
+		piety = 75
+		custom_tooltip = { text = fim_cat_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_514
+		change_learning = 2
+		custom_tooltip = { text = fim_asw_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_514
+		prestige = 75
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = wroth
+			}
+		}
+	}
+}
+
+# Um copo a mais
+long_character_event = {
+	id = FIMBUL.515
+	title = EVTNAME_FIMBUL_515
+	desc = EVTDESC_FIMBUL_515
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_515
+		prestige = 300
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		change_diplomacy = 1
+		custom_tooltip = { text = fim_beer_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_515
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		custom_tooltip = { text = fim_cold_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -2 }
+		}
+		change_learning = 1
+		custom_tooltip = { text = fim_help_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_515
+		change_intrigue = 1
+		prestige = 150
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Quem chamou foi vencido
+long_character_event = {
+	id = FIMBUL.508
+	title = EVTNAME_FIMBUL_508
+	desc = EVTDESC_FIMBUL_508
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_on
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_508
+		custom_tooltip = { text = fim_cold_down_50_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -50 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_brother_kept
+				}
+				remove_character_modifier = fim_brother_kept
+			}
+		}
+		add_character_modifier = { name = fim_brother_kept years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_508
+		custom_tooltip = { text = fim_cold_down_50_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_cold value = -50 }
+		}
+		change_learning = 2
+		change_intrigue = 1
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Proximo sinal que falta
+character_event = {
+	id = FIMBUL.529
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = fim_s_baldr }
+				OR = {
+					NOT = { has_character_flag = fim_t_baldr }
+					had_character_flag = {
+						flag = fim_t_baldr
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = fim_t_baldr
+			set_character_flag = fim_t_baldr
+			long_character_event = { id = FIMBUL.531 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = fim_s_ship }
+				OR = {
+					NOT = { has_character_flag = fim_t_ship }
+					had_character_flag = {
+						flag = fim_t_ship
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = fim_t_ship
+			set_character_flag = fim_t_ship
+			long_character_event = { id = FIMBUL.532 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = fim_s_wood }
+				OR = {
+					NOT = { has_character_flag = fim_t_wood }
+					had_character_flag = {
+						flag = fim_t_wood
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = fim_t_wood
+			set_character_flag = fim_t_wood
+			long_character_event = { id = FIMBUL.533 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = fim_s_sons }
+				OR = {
+					NOT = { has_character_flag = fim_t_sons }
+					had_character_flag = {
+						flag = fim_t_sons
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = fim_t_sons
+			set_character_flag = fim_t_sons
+			long_character_event = { id = FIMBUL.534 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = fim_s_board }
+				OR = {
+					NOT = { has_character_flag = fim_t_board }
+					had_character_flag = {
+						flag = fim_t_board
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = fim_t_board
+			set_character_flag = fim_t_board
+			long_character_event = { id = FIMBUL.535 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = fim_s_heroes }
+				OR = {
+					NOT = { has_character_flag = fim_t_heroes }
+					had_character_flag = {
+						flag = fim_t_heroes
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = fim_t_heroes
+			set_character_flag = fim_t_heroes
+			long_character_event = { id = FIMBUL.536 }
+		}
+	}
+}
+
+# Sinal: Baldr
+long_character_event = {
+	id = FIMBUL.531
+	title = EVTNAME_FIMBUL_531
+	desc = EVTDESC_FIMBUL_531
+	picture = GFX_evt_wise_woman
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { has_global_flag = fim_s_baldr }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_531
+		trigger = {
+			piety >= 400
+		}
+		piety = -400
+		custom_tooltip = { text = fim_b1_tt }
+		custom_tooltip = { text = fim_sg_baldr_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_baldr
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_531
+		trigger = {
+			prestige >= 500
+		}
+		prestige = -500
+		custom_tooltip = { text = fim_sg_baldr_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_baldr
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_531
+		trigger = {
+			wealth >= 300
+		}
+		wealth = -300
+		custom_tooltip = { text = fim_b3_tt }
+		custom_tooltip = { text = fim_sg_baldr_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_baldr
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_531
+		custom_tooltip = { text = fim_later_tt }
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Sinal: Naglfar
+long_character_event = {
+	id = FIMBUL.532
+	title = EVTNAME_FIMBUL_532
+	desc = EVTDESC_FIMBUL_532
+	picture = GFX_evt_longships_at_sea_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { has_global_flag = fim_s_ship }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_532
+		trigger = {
+			stewardship >= 15
+		}
+		prestige = -100
+		custom_tooltip = { text = fim_n1_tt }
+		custom_tooltip = { text = fim_sg_ship_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_ship
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_532
+		trigger = {
+			wealth >= 250
+		}
+		wealth = -250
+		custom_tooltip = { text = fim_sg_ship_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_ship
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_532
+		trigger = {
+			piety >= 250
+		}
+		piety = -250
+		change_learning = 1
+		custom_tooltip = { text = fim_sg_ship_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_ship
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_532
+		custom_tooltip = { text = fim_later_tt }
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Sinal: Lif e Lifthrasir
+long_character_event = {
+	id = FIMBUL.533
+	title = EVTNAME_FIMBUL_533
+	desc = EVTDESC_FIMBUL_533
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { has_global_flag = fim_s_wood }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_533
+		trigger = {
+			diplomacy >= 12
+		}
+		custom_tooltip = { text = fim_w1_tt }
+		change_diplomacy = 1
+		prestige = -150
+		custom_tooltip = { text = fim_sg_wood_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_wood
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_533
+		trigger = {
+			wealth >= 300
+		}
+		wealth = -300
+		custom_tooltip = { text = fim_sg_wood_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_wood
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_533
+		trigger = {
+			piety >= 350
+		}
+		piety = -350
+		custom_tooltip = { text = fim_sg_wood_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_wood
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_533
+		custom_tooltip = { text = fim_later_tt }
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Sinal: Magni e Modi
+long_character_event = {
+	id = FIMBUL.534
+	title = EVTNAME_FIMBUL_534
+	desc = {
+		text = EVTDESC_FIMBUL_534_magni
+		trigger = {
+			has_global_flag = gia_magni_home
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_534_other
+		trigger = {
+			NOT = { has_global_flag = gia_magni_home }
+		}
+	}
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { has_global_flag = fim_s_sons }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_534
+		trigger = {
+			OR = {
+				martial >= 16
+				has_global_flag = gia_magni_home
+			}
+		}
+		change_martial = 1
+		custom_tooltip = { text = fim_sg_sons_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_sons
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_534
+		trigger = {
+			wealth >= 350
+		}
+		wealth = -350
+		custom_tooltip = { text = fim_sg_sons_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_sons
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_534
+		trigger = {
+			piety >= 300
+		}
+		piety = -300
+		change_diplomacy = 1
+		custom_tooltip = { text = fim_m3_tt }
+		custom_tooltip = { text = fim_sg_sons_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_sons
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_534
+		custom_tooltip = { text = fim_later_tt }
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Sinal: as pecas de ouro
+long_character_event = {
+	id = FIMBUL.535
+	title = EVTNAME_FIMBUL_535
+	desc = EVTDESC_FIMBUL_535
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { has_global_flag = fim_s_board }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_535
+		trigger = {
+			intrigue >= 14
+		}
+		change_intrigue = 1
+		if = {
+			limit = {
+				NOT = { has_artifact = fim_board }
+			}
+			add_artifact = fim_board
+		}
+		custom_tooltip = { text = fim_sg_board_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_board
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_535
+		trigger = {
+			wealth >= 400
+		}
+		wealth = -400
+		if = {
+			limit = {
+				NOT = { has_artifact = fim_board }
+			}
+			add_artifact = fim_board
+		}
+		custom_tooltip = { text = fim_sg_board_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_board
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_535
+		trigger = {
+			lr_norse_three_trigger = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = fim_board }
+			}
+			add_artifact = fim_board
+		}
+		custom_tooltip = { text = fim_sg_board_tt }
+		hidden_effect = {
+			set_global_flag = fim_s_board
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_signs value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		prestige = 200
+		prestige = 100
+		custom_tooltip = { text = fim_g3_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_535
+		custom_tooltip = { text = fim_later_tt }
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Sinal: herois no Valhalla
+long_character_event = {
+	id = FIMBUL.536
+	title = EVTNAME_FIMBUL_536
+	desc = EVTDESC_FIMBUL_536
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		NOT = { has_global_flag = fim_s_heroes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_536
+		trigger = {
+			wealth >= 150
+		}
+		wealth = -150
+		prestige = -100
+		custom_tooltip = { text = fim_heroes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_heroes value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_536
+		trigger = {
+			prestige >= 400
+		}
+		prestige = -400
+		custom_tooltip = { text = fim_heroes_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_heroes value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = fim_helper
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_536
+		change_diplomacy = 1
+		piety = 50
+		custom_tooltip = { text = fim_old_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Um nordico morre em guerra e vai para o Valhalla
+character_event = {
+	id = FIMBUL.541
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+		is_adult = yes
+		martial >= 12
+		war = yes
+		NOT = { has_global_flag = fim_done }
+	}
+
+	immediate = {
+		change_variable = { which = global_fim_heroes value = 1 }
+	}
+}
+
+# O Ragnarok comeca: o mundo escolhe
+character_event = {
+	id = FIMBUL.540
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_rag
+	}
+
+	immediate = {
+		set_variable = { which = global_fim_gods value = 0 }
+		set_variable = { which = global_fim_giants value = 0 }
+		set_variable = { which = global_fim_wins value = 0 }
+		any_playable_ruler = {
+			limit = {
+				ai = yes
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+				NOT = { tier = BARON }
+				NOT = { tier = COUNT }
+			}
+			change_variable = { which = global_fim_gods value = 1 }
+			set_character_flag = fim_side_gods
+		}
+		any_playable_ruler = {
+			limit = {
+				ai = yes
+				OR = {
+					religion = jotnar
+					religion = jotnar_reformed
+					has_character_flag = gia_eight
+				}
+				NOT = { has_character_flag = gia_w_thaw }
+			}
+			change_variable = { which = global_fim_giants value = 2 }
+			set_character_flag = fim_side_giants
+		}
+		any_player = {
+			long_character_event = { id = FIMBUL.542 days = 3 }
+		}
+		any_playable_ruler = {
+			limit = {
+				OR = {
+					tier = KING
+					tier = EMPEROR
+				}
+			}
+			character_event = { id = FIMBUL.545 days = 75 }
+		}
+	}
+}
+
+# De que lado voce esta
+long_character_event = {
+	id = FIMBUL.542
+	title = EVTNAME_FIMBUL_542
+	desc = EVTDESC_FIMBUL_542
+	picture = GFX_evt_apocalypto_north_germanic
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_542
+		trigger = {
+			OR = {
+				NOT = { has_character_flag = fim_caller }
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+		custom_tooltip = { text = fim_side1_tt }
+		prestige = 400
+		piety = 200
+		hidden_effect = {
+			set_character_flag = fim_side_gods
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_gods value = 3 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.543 days = 5 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_542
+		custom_tooltip = { text = fim_side2_tt }
+		prestige = 400
+		hidden_effect = {
+			set_character_flag = fim_side_giants
+		}
+		hidden_effect = {
+			change_variable = { which = global_fim_giants value = 3 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.544 days = 5 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_542
+		custom_tooltip = { text = fim_side3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_shut
+				}
+				remove_character_modifier = fim_shut
+			}
+		}
+		add_character_modifier = { name = fim_shut years = 10 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Escolhe o duelo (gods)
+long_character_event = {
+	id = FIMBUL.543
+	title = EVTNAME_FIMBUL_543
+	desc = EVTDESC_FIMBUL_543
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_543
+		custom_tooltip = { text = fim_pk_hero1_tt }
+		hidden_effect = {
+			set_character_flag = fim_c1
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_hero1_big
+			}
+			set_global_flag = fim_hero1
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_543
+		custom_tooltip = { text = fim_pk_hero2_tt }
+		hidden_effect = {
+			set_character_flag = fim_c2
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_hero2_big
+			}
+			set_global_flag = fim_hero2
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_543
+		custom_tooltip = { text = fim_pk_hero3_tt }
+		hidden_effect = {
+			set_character_flag = fim_c3
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_hero3_big
+			}
+			set_global_flag = fim_hero3
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_543
+		custom_tooltip = { text = fim_pk_hero4_tt }
+		hidden_effect = {
+			set_character_flag = fim_c4
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_hero4_big
+			}
+			set_global_flag = fim_hero4
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Escolhe o duelo (giants)
+long_character_event = {
+	id = FIMBUL.544
+	title = EVTNAME_FIMBUL_544
+	desc = EVTDESC_FIMBUL_544
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_544
+		custom_tooltip = { text = fim_pk_foe1_tt }
+		hidden_effect = {
+			set_character_flag = fim_c1
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_foe1_big
+			}
+			set_global_flag = fim_foe1
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_544
+		custom_tooltip = { text = fim_pk_foe2_tt }
+		hidden_effect = {
+			set_character_flag = fim_c2
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_foe2_big
+			}
+			set_global_flag = fim_foe2
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_544
+		custom_tooltip = { text = fim_pk_foe3_tt }
+		hidden_effect = {
+			set_character_flag = fim_c3
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_foe3_big
+			}
+			set_global_flag = fim_foe3
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_544
+		custom_tooltip = { text = fim_pk_foe4_tt }
+		hidden_effect = {
+			set_character_flag = fim_c4
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					combat_rating >= 60
+				}
+				set_global_flag = fim_foe4_big
+			}
+			set_global_flag = fim_foe4
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Os quatro duelos
+character_event = {
+	id = FIMBUL.545
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_rag
+		NOT = { has_global_flag = fim_fought }
+	}
+
+	immediate = {
+		set_global_flag = fim_fought
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero1
+				}
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero1_big
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe1
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe1_big
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 2 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 3 }
+				}
+				modifier = {
+					factor = 0.5
+					NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+				}
+				modifier = {
+					factor = 0.25
+					c_268485 = { is_alive = no }
+				}
+				modifier = {
+					factor = 1.3
+					check_variable = { which = global_fim_gods which = global_fim_giants }
+				}
+				modifier = {
+					factor = 0.7
+					NOT = { check_variable = { which = global_fim_gods which = global_fim_giants } }
+				}
+				modifier = {
+					factor = 0.6
+					c_targoviste = {
+						location = {
+							check_variable = { which = fenrir_chain value >= 80 }
+						}
+					}
+				}
+				set_global_flag = fim_win1
+				change_variable = { which = global_fim_wins value = 1 }
+			}
+			50 = { }
+		}
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero2
+				}
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero2_big
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe2
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe2_big
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 2 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 3 }
+				}
+				modifier = {
+					factor = 0.5
+					NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+				}
+				modifier = {
+					factor = 0.25
+					c_268486 = { is_alive = no }
+				}
+				modifier = {
+					factor = 1.3
+					check_variable = { which = global_fim_gods which = global_fim_giants }
+				}
+				modifier = {
+					factor = 0.7
+					NOT = { check_variable = { which = global_fim_gods which = global_fim_giants } }
+				}
+				modifier = {
+					factor = 1.4
+					has_global_flag = gia_magni_home
+				}
+				modifier = {
+					factor = 0.7
+					any_playable_ruler = { trait = tiamat }
+				}
+				set_global_flag = fim_win2
+				change_variable = { which = global_fim_wins value = 1 }
+			}
+			50 = { }
+		}
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero3
+				}
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero3_big
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe3
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe3_big
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 2 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 3 }
+				}
+				modifier = {
+					factor = 0.5
+					NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+				}
+				modifier = {
+					factor = 0.25
+					c_268490 = { is_alive = no }
+				}
+				modifier = {
+					factor = 1.3
+					check_variable = { which = global_fim_gods which = global_fim_giants }
+				}
+				modifier = {
+					factor = 0.7
+					NOT = { check_variable = { which = global_fim_gods which = global_fim_giants } }
+				}
+				modifier = {
+					factor = 1.4
+					has_global_flag = fim_s_heroes
+				}
+				modifier = {
+					factor = 1.3
+					has_global_flag = ragn_einherjar
+				}
+				modifier = {
+					factor = 0.7
+					NOT = { check_variable = { which = global_fim_heroes value >= 2 } }
+				}
+				set_global_flag = fim_win3
+				change_variable = { which = global_fim_wins value = 1 }
+			}
+			50 = { }
+		}
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero4
+				}
+				modifier = {
+					factor = 1.6
+					has_global_flag = fim_hero4_big
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe4
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = fim_foe4_big
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 2 }
+				}
+				modifier = {
+					factor = 1.4
+					check_variable = { which = global_lp_state_asgard value >= 3 }
+				}
+				modifier = {
+					factor = 0.5
+					NOT = { check_variable = { which = global_lp_state_asgard value >= 1 } }
+				}
+				modifier = {
+					factor = 0.25
+					c_268491 = { is_alive = no }
+				}
+				modifier = {
+					factor = 1.3
+					check_variable = { which = global_fim_gods which = global_fim_giants }
+				}
+				modifier = {
+					factor = 0.7
+					NOT = { check_variable = { which = global_fim_gods which = global_fim_giants } }
+				}
+				modifier = {
+					factor = 0.6
+					has_global_flag = gia_loki_told
+				}
+				modifier = {
+					factor = 1.4
+					has_global_flag = fim_s_ship
+				}
+				set_global_flag = fim_win4
+				change_variable = { which = global_fim_wins value = 1 }
+			}
+			50 = { }
+		}
+		if = {
+			limit = {
+				check_variable = { which = global_fim_signs value >= 5 }
+				check_variable = { which = global_fim_wins value >= 3 }
+			}
+			set_global_flag = fim_end_dawn
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = global_fim_wins value >= 3 }
+			}
+			set_global_flag = fim_end_hold
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = global_fim_wins value >= 2 }
+			}
+			set_global_flag = fim_end_frost
+		}
+		else = {
+			set_global_flag = fim_end_ash
+		}
+		any_player = {
+			long_character_event = { id = FIMBUL.551 days = 3 }
+		}
+		any_player = {
+			long_character_event = { id = FIMBUL.552 days = 6 }
+		}
+		any_player = {
+			long_character_event = { id = FIMBUL.553 days = 9 }
+		}
+		any_player = {
+			long_character_event = { id = FIMBUL.554 days = 12 }
+		}
+		any_playable_ruler = {
+			limit = {
+				OR = {
+					tier = KING
+					tier = EMPEROR
+				}
+			}
+			character_event = { id = FIMBUL.546 days = 16 }
+		}
+	}
+}
+
+# Duelo 1
+long_character_event = {
+	id = FIMBUL.551
+	title = EVTNAME_FIMBUL_551
+	desc = {
+		text = EVTDESC_FIMBUL_551_win
+		trigger = {
+			has_global_flag = fim_win1
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_551_lose
+		trigger = {
+			NOT = { has_global_flag = fim_win1 }
+		}
+	}
+	picture = GFX_evt_wolf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_551
+		trigger = {
+			has_character_flag = fim_c1
+			OR = {
+				AND = {
+					has_character_flag = fim_side_gods
+					has_global_flag = fim_win1
+				}
+				AND = {
+					has_character_flag = fim_side_giants
+					NOT = { has_global_flag = fim_win1 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_stood
+				}
+				remove_character_modifier = fim_stood
+			}
+		}
+		add_character_modifier = { name = fim_stood duration = -1 }
+		prestige = 500
+		if = {
+			limit = {
+				NOT = { has_artifact = fim_shoe }
+			}
+			add_artifact = fim_shoe
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_551
+		trigger = {
+			has_character_flag = fim_c1
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win1
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win1 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_one_leg
+				}
+				remove_character_modifier = fim_one_leg
+			}
+		}
+		add_character_modifier = { name = fim_one_leg duration = -1 }
+		add_trait = wounded
+		prestige = 200
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_551
+		trigger = {
+			has_character_flag = fim_c1
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win1
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win1 }
+				}
+			}
+		}
+		custom_tooltip = { text = fim_die_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_wall }
+			}
+			create_bloodline = { type = BL_fim_line_wall }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_wall }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_wall }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			any_child = { prestige = 1000 }
+		}
+		death = { death_reason = death_battle }
+		ai_chance = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_551
+		trigger = {
+			NOT = { has_character_flag = fim_c1 }
+		}
+		custom_tooltip = { text = fim_goon_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Duelo 2
+long_character_event = {
+	id = FIMBUL.552
+	title = EVTNAME_FIMBUL_552
+	desc = {
+		text = EVTDESC_FIMBUL_552_win
+		trigger = {
+			has_global_flag = fim_win2
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_552_lose
+		trigger = {
+			NOT = { has_global_flag = fim_win2 }
+		}
+	}
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_552
+		trigger = {
+			has_character_flag = fim_c2
+			OR = {
+				AND = {
+					has_character_flag = fim_side_gods
+					has_global_flag = fim_win2
+				}
+				AND = {
+					has_character_flag = fim_side_giants
+					NOT = { has_global_flag = fim_win2 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_stood
+				}
+				remove_character_modifier = fim_stood
+			}
+		}
+		add_character_modifier = { name = fim_stood duration = -1 }
+		prestige = 500
+		health = 1
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_552
+		trigger = {
+			has_character_flag = fim_c2
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win2
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win2 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_one_leg
+				}
+				remove_character_modifier = fim_one_leg
+			}
+		}
+		add_character_modifier = { name = fim_one_leg duration = -1 }
+		add_trait = wounded
+		prestige = 200
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_552
+		trigger = {
+			has_character_flag = fim_c2
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win2
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win2 }
+				}
+			}
+		}
+		custom_tooltip = { text = fim_die_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_wall }
+			}
+			create_bloodline = { type = BL_fim_line_wall }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_wall }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_wall }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			any_child = { prestige = 1000 }
+		}
+		death = { death_reason = death_battle }
+		ai_chance = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_552
+		trigger = {
+			NOT = { has_character_flag = fim_c2 }
+		}
+		custom_tooltip = { text = fim_goon_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Duelo 3
+long_character_event = {
+	id = FIMBUL.553
+	title = EVTNAME_FIMBUL_553
+	desc = {
+		text = EVTDESC_FIMBUL_553_win
+		trigger = {
+			has_global_flag = fim_win3
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_553_lose
+		trigger = {
+			NOT = { has_global_flag = fim_win3 }
+		}
+	}
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_553
+		trigger = {
+			has_character_flag = fim_c3
+			OR = {
+				AND = {
+					has_character_flag = fim_side_gods
+					has_global_flag = fim_win3
+				}
+				AND = {
+					has_character_flag = fim_side_giants
+					NOT = { has_global_flag = fim_win3 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_stood
+				}
+				remove_character_modifier = fim_stood
+			}
+		}
+		add_character_modifier = { name = fim_stood duration = -1 }
+		prestige = 500
+		custom_tooltip = { text = fim_heroes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_fim_heroes value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_553
+		trigger = {
+			has_character_flag = fim_c3
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win3
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win3 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_one_leg
+				}
+				remove_character_modifier = fim_one_leg
+			}
+		}
+		add_character_modifier = { name = fim_one_leg duration = -1 }
+		add_trait = wounded
+		prestige = 200
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_553
+		trigger = {
+			has_character_flag = fim_c3
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win3
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win3 }
+				}
+			}
+		}
+		custom_tooltip = { text = fim_die_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_wall }
+			}
+			create_bloodline = { type = BL_fim_line_wall }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_wall }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_wall }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			any_child = { prestige = 1000 }
+		}
+		death = { death_reason = death_battle }
+		ai_chance = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_553
+		trigger = {
+			NOT = { has_character_flag = fim_c3 }
+		}
+		custom_tooltip = { text = fim_goon_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Duelo 4
+long_character_event = {
+	id = FIMBUL.554
+	title = EVTNAME_FIMBUL_554
+	desc = {
+		text = EVTDESC_FIMBUL_554_win
+		trigger = {
+			has_global_flag = fim_win4
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_554_lose
+		trigger = {
+			NOT = { has_global_flag = fim_win4 }
+		}
+	}
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_554
+		trigger = {
+			has_character_flag = fim_c4
+			OR = {
+				AND = {
+					has_character_flag = fim_side_gods
+					has_global_flag = fim_win4
+				}
+				AND = {
+					has_character_flag = fim_side_giants
+					NOT = { has_global_flag = fim_win4 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_stood
+				}
+				remove_character_modifier = fim_stood
+			}
+		}
+		add_character_modifier = { name = fim_stood duration = -1 }
+		prestige = 500
+		if = {
+			limit = {
+				NOT = { has_artifact = fim_horn }
+			}
+			add_artifact = fim_horn
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_554
+		trigger = {
+			has_character_flag = fim_c4
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win4
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win4 }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_one_leg
+				}
+				remove_character_modifier = fim_one_leg
+			}
+		}
+		add_character_modifier = { name = fim_one_leg duration = -1 }
+		add_trait = wounded
+		prestige = 200
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_554
+		trigger = {
+			has_character_flag = fim_c4
+			OR = {
+				AND = {
+					has_character_flag = fim_side_giants
+					has_global_flag = fim_win4
+				}
+				AND = {
+					has_character_flag = fim_side_gods
+					NOT = { has_global_flag = fim_win4 }
+				}
+			}
+		}
+		custom_tooltip = { text = fim_die_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_wall }
+			}
+			create_bloodline = { type = BL_fim_line_wall }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_wall }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_wall }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			any_child = { prestige = 1000 }
+		}
+		death = { death_reason = death_battle }
+		ai_chance = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_554
+		trigger = {
+			NOT = { has_character_flag = fim_c4 }
+		}
+		custom_tooltip = { text = fim_goon_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O que sobra do mundo
+character_event = {
+	id = FIMBUL.546
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_fought
+		NOT = { has_global_flag = fim_done }
+	}
+
+	immediate = {
+		set_global_flag = fim_done
+		if = {
+			limit = {
+				has_global_flag = fim_end_dawn
+			}
+			if = {
+				limit = {
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268486 = { is_alive = yes }
+				}
+				c_268486 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268487 = { is_alive = yes }
+				}
+				c_268487 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268492 = { is_alive = yes }
+				}
+				c_268492 = {
+					save_event_target_as = lp_new_king
+					add_trait = lp_king_of_gods
+				}
+				e_asgard = { grant_title = event_target:lp_new_king }
+			}
+			else = {
+				lp_succeed_asgard_effect = yes
+			}
+			any_province = {
+				limit = {
+					OR = {
+						has_province_modifier = fim_cold_1
+						has_province_modifier = fim_cold_2
+						has_province_modifier = fim_cold_3
+					}
+				}
+				remove_province_modifier = fim_cold_1
+				remove_province_modifier = fim_cold_2
+				remove_province_modifier = fim_cold_3
+			}
+			any_province = {
+				limit = {
+					region = world_europe_north
+				}
+				add_province_modifier = { name = fim_green years = 15 }
+			}
+			random_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				religion_authority = { modifier = fim_ra_dawn }
+			}
+			set_variable = { which = global_lp_deeds_asgard value = 40 }
+			set_variable = { which = global_gia_bill value = 0 }
+			norse_pagan = {
+				set_high_god_name = GOD_BALDR
+				add_god_name = GOD_BALDR
+			}
+			norse_pagan_reformed = {
+				set_high_god_name = GOD_BALDR
+				add_god_name = GOD_BALDR
+			}
+			any_player = {
+				long_character_event = { id = FIMBUL.560 days = 5 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = fim_end_hold
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win1 }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win2 }
+					c_268486 = { is_alive = yes }
+				}
+				c_268486 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win3 }
+					c_268490 = { is_alive = yes }
+				}
+				c_268490 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win4 }
+					c_268491 = { is_alive = yes }
+				}
+				c_268491 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268485 = { is_alive = no }
+					NOT = { has_global_flag = fim_new_king }
+				}
+				set_global_flag = fim_new_king
+				lp_succeed_asgard_effect = yes
+			}
+			any_province = {
+				limit = {
+					OR = {
+						has_province_modifier = fim_cold_1
+						has_province_modifier = fim_cold_2
+						has_province_modifier = fim_cold_3
+					}
+				}
+				remove_province_modifier = fim_cold_1
+				remove_province_modifier = fim_cold_2
+				remove_province_modifier = fim_cold_3
+			}
+			random_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				religion_authority = { modifier = fim_ra_hold }
+			}
+			change_variable = { which = global_lp_deeds_asgard value = 20 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				add_character_modifier = { name = fim_held years = 15 }
+			}
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = jotnar
+						religion = jotnar_reformed
+						has_character_flag = gia_eight
+					}
+				}
+				add_character_modifier = { name = fim_giants_lost years = 15 }
+			}
+			any_player = {
+				long_character_event = { id = FIMBUL.561 days = 5 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = fim_end_frost
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win1 }
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win2 }
+					c_268486 = { is_alive = yes }
+				}
+				c_268486 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win3 }
+					c_268490 = { is_alive = yes }
+				}
+				c_268490 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = fim_win4 }
+					c_268491 = { is_alive = yes }
+				}
+				c_268491 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268485 = { is_alive = no }
+					NOT = { has_global_flag = fim_new_king }
+				}
+				set_global_flag = fim_new_king
+				lp_succeed_asgard_effect = yes
+			}
+			any_province = {
+				limit = {
+					OR = {
+						has_province_modifier = fim_cold_1
+						has_province_modifier = fim_cold_2
+						has_province_modifier = fim_cold_3
+					}
+				}
+				remove_province_modifier = fim_cold_1
+				remove_province_modifier = fim_cold_2
+				remove_province_modifier = fim_cold_3
+			}
+			any_province = {
+				limit = {
+					region = world_europe_north
+					NOT = { culture = jotunn }
+				}
+				add_province_modifier = { name = fim_long_frost years = 25 }
+			}
+			random_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				religion_authority = { modifier = fim_ra_frost }
+			}
+			change_variable = { which = global_lp_deeds_asgard value = -20 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = jotnar
+						religion = jotnar_reformed
+						has_character_flag = gia_eight
+					}
+				}
+				add_character_modifier = { name = fim_giants_won years = 25 }
+			}
+			set_global_flag = gia_end_collect
+			any_player = {
+				long_character_event = { id = FIMBUL.562 days = 5 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = fim_end_ash
+			}
+			e_asgard = {
+				if = {
+					limit = { has_holder = yes }
+					destroy_landed_title = THIS
+				}
+			}
+			if = {
+				limit = {
+					c_268486 = { is_alive = yes }
+				}
+				c_268486 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268487 = { is_alive = yes }
+				}
+				c_268487 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268489 = { is_alive = yes }
+				}
+				c_268489 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268490 = { is_alive = yes }
+				}
+				c_268490 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268491 = { is_alive = yes }
+				}
+				c_268491 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268492 = { is_alive = yes }
+				}
+				c_268492 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268493 = { is_alive = yes }
+				}
+				c_268493 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268494 = { is_alive = yes }
+				}
+				c_268494 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268495 = { is_alive = yes }
+				}
+				c_268495 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268496 = { is_alive = yes }
+				}
+				c_268496 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268498 = { is_alive = yes }
+				}
+				c_268498 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			if = {
+				limit = {
+					c_268485 = { is_alive = yes }
+				}
+				c_268485 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			set_global_flag = fim_gods_dead
+			set_variable = { which = global_lp_deeds_asgard value = -200 }
+			random_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+				}
+				religion_authority = { modifier = fim_ra_ash }
+			}
+			any_province = {
+				limit = {
+					OR = {
+						has_province_modifier = fim_cold_1
+						has_province_modifier = fim_cold_2
+						has_province_modifier = fim_cold_3
+					}
+				}
+				remove_province_modifier = fim_cold_1
+				remove_province_modifier = fim_cold_2
+				remove_province_modifier = fim_cold_3
+			}
+			any_province = {
+				limit = {
+					region = world_europe_north
+					NOT = { culture = jotunn }
+				}
+				add_province_modifier = { name = fim_long_frost years = 10 }
+			}
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					}
+					ai = yes
+				}
+				random = {
+					chance = 70
+					if = {
+						limit = {
+							capital_scope = { region = world_europe_east }
+						}
+						religion = orthodox
+					}
+					else = {
+						religion = catholic
+					}
+					any_demesne_province = {
+						limit = {
+							OR = {
+								religion = norse_pagan
+								religion = norse_pagan_reformed
+							}
+						}
+						random = {
+							chance = 60
+							religion = PREV
+						}
+					}
+				}
+			}
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						religion = jotnar
+						religion = jotnar_reformed
+						has_character_flag = gia_eight
+					}
+				}
+				add_character_modifier = { name = fim_giants_lost years = 10 }
+			}
+			any_player = {
+				long_character_event = { id = FIMBUL.563 days = 5 }
+			}
+		}
+		clr_global_flag = fim_on
+		clr_global_flag = fim_w1
+		clr_global_flag = fim_w2
+		clr_global_flag = fim_w3
+		clr_global_flag = fim_warn1
+		clr_global_flag = fim_warn2
+		clr_global_flag = fim_warn3
+		event_target:fim_caller = { clr_character_flag = fim_caller }
+		clr_global_flag = fim_rag
+	}
+}
+
+# Final perfeito: o mundo renasce
+long_character_event = {
+	id = FIMBUL.560
+	title = EVTNAME_FIMBUL_560
+	desc = {
+		text = EVTDESC_FIMBUL_560_norse
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_560_giant
+		trigger = {
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+				has_character_flag = gia_eight
+			}
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_560_else
+		trigger = {
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			NOT = {
+				OR = {
+					religion = jotnar
+					religion = jotnar_reformed
+					has_character_flag = gia_eight
+				}
+			}
+		}
+	}
+	picture = GFX_evt_sun_and_moon
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_560
+		trigger = {
+			religion = norse_pagan
+		}
+		custom_tooltip = { text = fim_dawn1_tt }
+		piety = 1000
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_new_priest
+				}
+				remove_character_modifier = fim_new_priest
+			}
+		}
+		add_character_modifier = { name = fim_new_priest duration = -1 }
+		prestige = 1000
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_560
+		trigger = {
+			religion = norse_pagan_reformed
+		}
+		custom_tooltip = { text = fim_dawn2_tt }
+		piety = 1000
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_reformer
+				}
+				remove_character_modifier = fim_reformer
+			}
+		}
+		add_character_modifier = { name = fim_reformer duration = -1 }
+		prestige = 1500
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_dawn }
+			}
+			create_bloodline = { type = BL_fim_line_dawn }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_dawn }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_dawn }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_560
+		trigger = {
+			OR = {
+				has_character_flag = fim_helper
+				AND = {
+					has_character_flag = fim_side_gods
+					OR = {
+						AND = {
+							has_character_flag = fim_c1
+							has_global_flag = fim_win1
+						}
+						AND = {
+							has_character_flag = fim_c2
+							has_global_flag = fim_win2
+						}
+						AND = {
+							has_character_flag = fim_c3
+							has_global_flag = fim_win3
+						}
+						AND = {
+							has_character_flag = fim_c4
+							has_global_flag = fim_win4
+						}
+					}
+				}
+			}
+			NOT = { religion = norse_pagan_reformed }
+		}
+		custom_tooltip = { text = fim_dawn3_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_dawn }
+			}
+			create_bloodline = { type = BL_fim_line_dawn }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_dawn }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_dawn }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 1500
+		health = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_new_priest
+				}
+				remove_character_modifier = fim_new_priest
+			}
+		}
+		add_character_modifier = { name = fim_new_priest duration = -1 }
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_560
+		trigger = {
+			NOR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		piety = 100
+		prestige = 200
+		health = 0.5
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Final: os deuses seguraram
+long_character_event = {
+	id = FIMBUL.561
+	title = EVTNAME_FIMBUL_561
+	desc = {
+		text = EVTDESC_FIMBUL_561_norse
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_561_giant
+		trigger = {
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+				has_character_flag = gia_eight
+			}
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_561_else
+		trigger = {
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			NOT = {
+				OR = {
+					religion = jotnar
+					religion = jotnar_reformed
+					has_character_flag = gia_eight
+				}
+			}
+		}
+	}
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_561
+		trigger = {
+			has_character_flag = fim_side_gods
+			OR = {
+				AND = {
+					has_character_flag = fim_c1
+					has_global_flag = fim_win1
+				}
+				AND = {
+					has_character_flag = fim_c2
+					has_global_flag = fim_win2
+				}
+				AND = {
+					has_character_flag = fim_c3
+					has_global_flag = fim_win3
+				}
+				AND = {
+					has_character_flag = fim_c4
+					has_global_flag = fim_win4
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_wall }
+			}
+			create_bloodline = { type = BL_fim_line_wall }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_wall }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_wall }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 1000
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_held
+				}
+				remove_character_modifier = fim_held
+			}
+		}
+		add_character_modifier = { name = fim_held years = 15 }
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_561
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		piety = 300
+		prestige = 300
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_561
+		change_stewardship = 1
+		prestige = 100
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Final: o norte congela
+long_character_event = {
+	id = FIMBUL.562
+	title = EVTNAME_FIMBUL_562
+	desc = {
+		text = EVTDESC_FIMBUL_562_norse
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_562_giant
+		trigger = {
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+				has_character_flag = gia_eight
+			}
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_562_else
+		trigger = {
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			NOT = {
+				OR = {
+					religion = jotnar
+					religion = jotnar_reformed
+					has_character_flag = gia_eight
+				}
+			}
+		}
+	}
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_562
+		trigger = {
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+				has_character_flag = gia_eight
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_frost }
+			}
+			create_bloodline = { type = BL_fim_line_frost }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_frost }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_frost }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 1500
+		custom_tooltip = { text = fim_frost_tt }
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_562
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_frozen_faith
+				}
+				remove_character_modifier = fim_frozen_faith
+			}
+		}
+		add_character_modifier = { name = fim_frozen_faith duration = -1 }
+		piety = 300
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_562
+		change_stewardship = 1
+		health = 0.5
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Final: tudo cai
+long_character_event = {
+	id = FIMBUL.563
+	title = EVTNAME_FIMBUL_563
+	desc = {
+		text = EVTDESC_FIMBUL_563_norse
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_563_giant
+		trigger = {
+			OR = {
+				religion = jotnar
+				religion = jotnar_reformed
+				has_character_flag = gia_eight
+			}
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_563_else
+		trigger = {
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+			NOT = {
+				OR = {
+					religion = jotnar
+					religion = jotnar_reformed
+					has_character_flag = gia_eight
+				}
+			}
+		}
+	}
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_563
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		custom_tooltip = { text = fim_ash1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_last_believer
+				}
+				remove_character_modifier = fim_last_believer
+			}
+		}
+		add_character_modifier = { name = fim_last_believer duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_ash }
+			}
+			create_bloodline = { type = BL_fim_line_ash }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_ash }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_ash }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 500
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 4
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_563
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+			NOT = { capital_scope = { region = world_europe_east } }
+		}
+		custom_tooltip = { text = fim_ash2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_empty_sky
+				}
+				remove_character_modifier = fim_empty_sky
+			}
+		}
+		add_character_modifier = { name = fim_empty_sky years = 15 }
+		religion = catholic
+		capital_scope = { religion = catholic }
+		piety = 300
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_563
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+			capital_scope = { region = world_europe_east }
+		}
+		custom_tooltip = { text = fim_ash3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_empty_sky
+				}
+				remove_character_modifier = fim_empty_sky
+			}
+		}
+		add_character_modifier = { name = fim_empty_sky years = 15 }
+		religion = orthodox
+		capital_scope = { religion = orthodox }
+		piety = 300
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_563
+		trigger = {
+			NOT = {
+				OR = {
+					religion = norse_pagan
+					religion = norse_pagan_reformed
+				}
+			}
+		}
+		piety = 100
+		prestige = 100
+		change_learning = 1
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Reforma depois do recomeco
+character_event = {
+	id = FIMBUL.565
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = fim_end_dawn
+		religion = norse_pagan_reformed
+	}
+
+	immediate = {
+		character_event = { id = FIMBUL.569 days = 2 }
+		long_character_event = { id = FIMBUL.566 days = 5 }
+	}
+}
+
+# Baldr no topo da fe reformada, depois dos eventos do jogo base
+character_event = {
+	id = FIMBUL.569
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		religion = norse_pagan_reformed
+	}
+
+	immediate = {
+		norse_pagan_reformed = {
+			set_high_god_name = GOD_BALDR
+			add_god_name = GOD_BALDR
+		}
+	}
+}
+
+# A fe recomeca
+long_character_event = {
+	id = FIMBUL.566
+	title = EVTNAME_FIMBUL_566
+	desc = EVTDESC_FIMBUL_566
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_566
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_reformer
+				}
+				remove_character_modifier = fim_reformer
+			}
+		}
+		add_character_modifier = { name = fim_reformer duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_dawn }
+			}
+			create_bloodline = { type = BL_fim_line_dawn }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_dawn }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_dawn }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 2000
+		piety = 500
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.567 days = 10 }
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_20_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 20 }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_566
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = fim_reformer
+				}
+				remove_character_modifier = fim_reformer
+			}
+		}
+		add_character_modifier = { name = fim_reformer duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = fim_line_dawn }
+			}
+			create_bloodline = { type = BL_fim_line_dawn }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = fim_line_dawn }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = fim_line_dawn }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 1500
+		change_learning = 3
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.567 days = 10 }
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_20_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 20 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Noticia: a fe reformada
+long_character_event = {
+	id = FIMBUL.567
+	title = EVTNAME_FIMBUL_567
+	desc = EVTDESC_FIMBUL_567
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_567
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
 		}
 	}
 }

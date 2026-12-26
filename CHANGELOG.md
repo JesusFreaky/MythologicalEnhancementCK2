@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Fimbulwinter, etapa 5: os três invernos e o Ragnarök
+
+- **Quem chama o inverno.** Pela decisão "Call the Winter": um gigante com a Conta em 12 ou mais, o rei dos lobos com a corrente de Fenrir em 80 ou mais, ou um player nórdico com 5 dos 6 sinais prontos. A IA chama raramente.
+- **Três invernos.** Vento (Escandinávia), Espada (mais Inglaterra, Alemanha e Báltico) e Lobo (Europa, menos o sul quente e a Ibéria). Todos os players são avisados antes de cada um, e o aviso diz como parar.
+- **Como parar.** Fogueiras nos morros, três relíquias dos Nove Mundos juntas ou a guerra "Break the Winter" contra quem chamou. Com o Frio abaixo de 10, a primavera volta, e ninguém chama outro por 25 anos.
+- **Os seis sinais.** A decisão "The Seeress's Words" mostra ao governante nórdico o que está pronto e o que falta para o final perfeito. Nórdicos com 12 de Marcial que morrem durante uma guerra enchem o Valhalla.
+- **Ragnarök.** Uma vez por campanha. Cada player luta pelos deuses, pelos gigantes ou fica em casa, e escolhe um dos quatro duelos. Fé de Asgard, sinais, lados e combate pessoal mudam as chances.
+- **Quatro finais.** No perfeito, Baldr volta como rei dos deuses, e a fé nórdica ganha autoridade e piedade para ser reformada. Nos outros, os deuses seguram, o norte congela por 25 anos ou todos os deuses nórdicos morrem e a fé se desfaz.
+- **Também:** seis eventos dos dias escuros, quatro linhagens e três artefatos.
+
 ### Fimbulwinter, etapa 4: os oito gigantes de Jotunheim
 
 - **O que os deuses devem.** Nas quatro datas, Thrym, Hrungnir, Thjazi, Geirrod, Hymir, Suttung, Hyrrokkin e Jarnsaxa escolhem um rumo: cobrar sozinho, juntar os oito ou viver em paz.

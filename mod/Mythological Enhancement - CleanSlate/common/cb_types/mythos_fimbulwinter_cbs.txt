@@ -499,3 +499,82 @@ gia_ice_moves = {
 		}
 	}
 }
+
+fim_break_winter = {
+	name = CB_NAME_FIM_BREAK
+	war_name = WAR_NAME_FIM_BREAK
+	sprite = 12
+	truce_days = 1825
+	hostile_against_others = yes
+	is_permanent = yes
+	can_ask_to_join_war = yes
+	allow_whitepeace = yes
+
+	can_use = {
+		ROOT = {
+			independent = yes
+			NOT = { same_realm = FROM }
+			NOT = { has_character_flag = gia_eight }
+		}
+		has_character_flag = fim_caller
+		has_global_flag = fim_on
+		NOT = { has_global_flag = fim_rag }
+	}
+
+	on_success = {
+		custom_tooltip = { text = fim_cb_win_tt }
+		attacker = {
+			show_scope_change = no
+			prestige = 1000
+			piety = 300
+			hidden_effect = { long_character_event = { id = FIMBUL.508 days = 2 } }
+		}
+		defender = {
+			show_scope_change = no
+			prestige = -500
+			remove_character_modifier = fim_wind_in
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = { text = fim_cb_lose_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 500
+		}
+		attacker = {
+			show_scope_change = no
+			prestige = -200
+		}
+	}
+
+	on_reverse_demand = {
+		custom_tooltip = { text = fim_cb_lose_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 500
+		}
+		attacker = {
+			show_scope_change = no
+			prestige = -200
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				capital_scope = { region = world_europe_north }
+			}
+		}
+		modifier = {
+			factor = 3
+			has_global_flag = fim_w2
+		}
+	}
+}
