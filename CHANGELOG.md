@@ -2,6 +2,12 @@
 
 ## Em develop
 
+### Heróis de uma era: decisões diretas
+- "The Next Step" agora se chama "Hero: Level Up", e mostra o próximo nível, os bônus que ele dá e quantos anos de vida custa.
+- As outras decisões do herói seguiram o mesmo estilo: "Hero: Become a Hero", "Hero: Use Your Power" e "Hero: Final Sacrifice".
+- Os modificadores e traços do herói mostram o caminho e o nível, como "Hero of the Sword: Level 2".
+- Ainda não testado em jogo.
+
 ### The Last Candle mais fácil de acompanhar
 - Contadores com nome claro: Banners virou Crown points, Stores virou Ark points. Cada ganho mostra quantos pontos você tem e quantos precisa.
 - Nova decisão no Guide Menu, "Guide: My Progress": mostra num lugar só os contadores que valem para você.
