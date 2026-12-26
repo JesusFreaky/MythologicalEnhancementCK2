@@ -1,6 +1,6 @@
 namespace = FIMBUL
 # Mythological Enhancement: Fimbulwinter, a trama germanica. Gerado por fimbulwinter-geradores
-# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon | 400-489 os oito gigantes | 500-599 os tres invernos e o Ragnarok
+# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon | 400-489 os oito gigantes | 500-599 os tres invernos e o Ragnarok | 600-699 Irminsul, Ultimo Blot e Gram
 
 # Comeco em 769: a escolha de rumo
 character_event = {
@@ -22727,6 +22727,3380 @@ long_character_event = {
 	option = {
 		name = EVTOPTA_FIMBUL_567
 		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Relogio anual do Irminsul e do Ultimo Blot
+character_event = {
+	id = FIMBUL.600
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_flag = irm_way
+			has_character_flag = irm_heir
+			has_character_flag = blo_way
+		}
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = irm_way
+			}
+			if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_marklo }
+				}
+				set_character_flag = irm_a_marklo
+				long_character_event = { id = FIMBUL.610 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_lebuin }
+					has_character_flag = irm_a_marklo
+				}
+				set_character_flag = irm_a_lebuin
+				long_character_event = { id = FIMBUL.611 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_lost }
+					OR = {
+						has_global_flag = irm_burnt
+						has_global_flag = irm_aachen
+					}
+				}
+				set_character_flag = irm_a_lost
+				long_character_event = { id = FIMBUL.621 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_war }
+					war_with = c_6392
+				}
+				set_character_flag = irm_a_war
+				long_character_event = { id = FIMBUL.618 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_tree }
+					NOT = {
+						OR = {
+							has_global_flag = irm_burnt
+							has_global_flag = irm_aachen
+						}
+					}
+				}
+				set_character_flag = irm_a_tree
+				long_character_event = { id = FIMBUL.612 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_letter }
+					c_6392 = { is_alive = yes }
+					war = no
+				}
+				set_character_flag = irm_a_letter
+				long_character_event = { id = FIMBUL.613 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_widu }
+				}
+				set_character_flag = irm_a_widu
+				long_character_event = { id = FIMBUL.614 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_lazzi }
+				}
+				set_character_flag = irm_a_lazzi
+				long_character_event = { id = FIMBUL.616 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_silver }
+					c_6392 = { is_alive = yes }
+					any_vassal = { higher_tier_than = BARON }
+				}
+				set_character_flag = irm_a_silver
+				long_character_event = { id = FIMBUL.617 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_dream }
+				}
+				set_character_flag = irm_a_dream
+				long_character_event = { id = FIMBUL.615 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_off }
+					NOT = { has_landed_title = k_saxony }
+					NOT = { has_character_flag = irm_a_lost }
+					is_landed = yes
+				}
+				set_character_flag = irm_a_off
+				long_character_event = { id = FIMBUL.622 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = irm_a_final }
+					has_landed_title = k_saxony
+					war = no
+					NOT = {
+						OR = {
+							has_global_flag = irm_burnt
+							has_global_flag = irm_aachen
+						}
+					}
+					OR = {
+						had_global_flag = {
+							flag = irm_on
+							years = 12
+						}
+						c_6392 = { is_alive = no }
+					}
+				}
+				set_character_flag = irm_a_final
+				long_character_event = { id = FIMBUL.620 days = 20 random = 90 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_character_flag = blo_way
+			}
+			if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_wall }
+					character = 101500
+				}
+				set_character_flag = blo_a_wall
+				long_character_event = { id = FIMBUL.641 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_priest }
+					character = 101500
+				}
+				set_character_flag = blo_a_priest
+				long_character_event = { id = FIMBUL.642 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_son }
+					character = 101500
+					c_101502 = { is_alive = yes }
+				}
+				set_character_flag = blo_a_son
+				long_character_event = { id = FIMBUL.643 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_knud }
+					character = 101500
+				}
+				set_character_flag = blo_a_knud
+				long_character_event = { id = FIMBUL.644 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_ship }
+					character = 101500
+				}
+				set_character_flag = blo_a_ship
+				long_character_event = { id = FIMBUL.645 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_gfin }
+					character = 101500
+					war = no
+					has_character_flag = blo_a_ship
+				}
+				set_character_flag = blo_a_gfin
+				long_character_event = { id = FIMBUL.648 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_invite }
+					character = 100546
+				}
+				set_character_flag = blo_a_invite
+				long_character_event = { id = FIMBUL.651 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_sven }
+					character = 100546
+				}
+				set_character_flag = blo_a_sven
+				long_character_event = { id = FIMBUL.652 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_bishop }
+					character = 100546
+				}
+				set_character_flag = blo_a_bishop
+				long_character_event = { id = FIMBUL.653 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_nine }
+					character = 100546
+				}
+				set_character_flag = blo_a_nine
+				long_character_event = { id = FIMBUL.654 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_stave }
+					character = 100546
+				}
+				set_character_flag = blo_a_stave
+				long_character_event = { id = FIMBUL.655 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_chair }
+					character = 100546
+					NOT = { has_landed_title = k_sweden }
+				}
+				set_character_flag = blo_a_chair
+				long_character_event = { id = FIMBUL.656 days = 20 random = 90 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_flag = blo_a_efin }
+					character = 100546
+					war = no
+					has_character_flag = blo_a_stave
+				}
+				set_character_flag = blo_a_efin
+				long_character_event = { id = FIMBUL.658 days = 20 random = 90 }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = irm_a_lost }
+				OR = {
+					has_global_flag = irm_burnt
+					has_global_flag = irm_aachen
+				}
+			}
+			set_character_flag = irm_a_lost
+			long_character_event = { id = FIMBUL.621 days = 30 }
+		}
+	}
+}
+
+# Theoderic em 769
+character_event = {
+	id = FIMBUL.602
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 190455
+		year < 774
+		NOT = { has_global_flag = irm_on }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = irm_on
+		}
+		long_character_event = { id = FIMBUL.603 days = 14 }
+	}
+}
+
+# Gorm em 936
+character_event = {
+	id = FIMBUL.606
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 101500
+		NOT = { has_global_flag = blo_on }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = blo_on
+		}
+		long_character_event = { id = FIMBUL.640 days = 14 }
+	}
+}
+
+# Erik em 1066
+character_event = {
+	id = FIMBUL.607
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 100546
+		year >= 1060
+		NOT = { has_global_flag = blo_on }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = blo_on
+		}
+		long_character_event = { id = FIMBUL.650 days = 14 }
+	}
+}
+
+# Theoderic escolhe o rumo
+long_character_event = {
+	id = FIMBUL.603
+	title = EVTNAME_FIMBUL_603
+	desc = EVTDESC_FIMBUL_603
+	picture = GFX_evt_irminsul_shrine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 190455
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_603
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_tribes_m
+				}
+				remove_character_modifier = irm_tribes_m
+			}
+		}
+		add_character_modifier = { name = irm_tribes_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_way
+			set_character_flag = irm_w_tribes
+		}
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		custom_tooltip = { text = irm_tr_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_603
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_gods_m
+				}
+				remove_character_modifier = irm_gods_m
+			}
+		}
+		add_character_modifier = { name = irm_gods_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_way
+			set_character_flag = irm_w_gods
+		}
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		custom_tooltip = { text = irm_go_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_603
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_wood_m
+				}
+				remove_character_modifier = irm_wood_m
+			}
+		}
+		add_character_modifier = { name = irm_wood_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_way
+			set_character_flag = irm_w_wood
+		}
+		custom_tooltip = { text = irm_wo_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# A assembleia de Marklo
+long_character_event = {
+	id = FIMBUL.610
+	title = EVTNAME_FIMBUL_610
+	desc = EVTDESC_FIMBUL_610
+	picture = GFX_evt_elder_council
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_610
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_marklo
+				}
+				remove_character_modifier = irm_marklo
+			}
+		}
+		add_character_modifier = { name = irm_marklo duration = -1 }
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		prestige = 150
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_tribes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_610
+		wealth = -75
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_marklo
+				}
+				remove_character_modifier = irm_marklo
+			}
+		}
+		add_character_modifier = { name = irm_marklo years = 15 }
+		custom_tooltip = { text = irm_tribes_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 2 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_610
+		piety = 150
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_gods
+			}
+		}
+	}
+}
+
+# Lebuin
+long_character_event = {
+	id = FIMBUL.611
+	title = EVTNAME_FIMBUL_611
+	desc = EVTDESC_FIMBUL_611
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_611
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_lebuin
+				}
+				remove_character_modifier = irm_lebuin
+			}
+		}
+		add_character_modifier = { name = irm_lebuin duration = -1 }
+		change_diplomacy = 1
+		custom_tooltip = { text = irm_leb_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_611
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_noguest
+				}
+				remove_character_modifier = irm_noguest
+			}
+		}
+		add_character_modifier = { name = irm_noguest duration = -1 }
+		prestige = 200
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_611
+		change_intrigue = 1
+		change_martial = 1
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		custom_tooltip = { text = irm_soon_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+}
+
+# Guardar ou trocar o pilar
+long_character_event = {
+	id = FIMBUL.612
+	title = EVTNAME_FIMBUL_612
+	desc = EVTDESC_FIMBUL_612
+	picture = GFX_evt_irminsul_shrine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_612
+		wealth = -100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_guard
+				}
+				remove_character_modifier = irm_guard
+			}
+		}
+		add_character_modifier = { name = irm_guard duration = -1 }
+		custom_tooltip = { text = irm_gu_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_612
+		wealth = -60
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_false
+				}
+				remove_character_modifier = irm_false
+			}
+		}
+		add_character_modifier = { name = irm_false duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_false_made
+		}
+		custom_tooltip = { text = irm_fa_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_612
+		piety = 200
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		change_learning = 1
+		custom_tooltip = { text = irm_br_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_gods
+			}
+		}
+	}
+}
+
+# A carta de Karl
+long_character_event = {
+	id = FIMBUL.613
+	title = EVTNAME_FIMBUL_613
+	desc = EVTDESC_FIMBUL_613
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_613
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_karl_gift
+				}
+				remove_character_modifier = irm_karl_gift
+			}
+		}
+		add_character_modifier = { name = irm_karl_gift duration = -1 }
+		wealth = 150
+		custom_tooltip = { text = irm_tribes_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = -1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_613
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_karl_no
+				}
+				remove_character_modifier = irm_karl_no
+			}
+		}
+		add_character_modifier = { name = irm_karl_no duration = -1 }
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		prestige = 150
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_613
+		change_diplomacy = 1
+		change_learning = 1
+		custom_tooltip = { text = irm_let_tt }
+		hidden_effect = {
+			c_6392 = {
+				opinion = {
+					modifier = irm_opinion_letter
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# Widukind chega
+long_character_event = {
+	id = FIMBUL.614
+	title = EVTNAME_FIMBUL_614
+	desc = EVTDESC_FIMBUL_614
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_614
+		custom_tooltip = { text = irm_wi_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_widu_m
+				}
+				remove_character_modifier = irm_widu_m
+			}
+		}
+		add_character_modifier = { name = irm_widu_m years = 15 }
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		hidden_effect = {
+			set_global_flag = irm_widukind
+			create_character = {
+				name = "Widukind"
+				age = 25
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 10 martial = 14 stewardship = 5 intrigue = 9 learning = 7 }
+				trait = brilliant_strategist
+				trait = aggressive_leader
+				trait = brave
+				trait = proud
+				trait = zealous
+			}
+			new_character = {
+				set_character_flag = hero_knight
+				save_global_event_target_as = irm_widukind
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_614
+		change_intrigue = 1
+		custom_tooltip = { text = irm_wh_tt }
+		prestige = 100
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_614
+		change_martial = 1
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		prestige = 150
+		custom_tooltip = { text = irm_wt_tt }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# O sonho debaixo do pilar
+long_character_event = {
+	id = FIMBUL.615
+	title = EVTNAME_FIMBUL_615
+	desc = EVTDESC_FIMBUL_615
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_615
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_dream_m
+				}
+				remove_character_modifier = irm_dream_m
+			}
+		}
+		add_character_modifier = { name = irm_dream_m duration = -1 }
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		custom_tooltip = { text = irm_ho_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_gods
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_615
+		change_learning = 2
+		custom_tooltip = { text = irm_lo_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_615
+		change_stewardship = 2
+		piety = 100
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = diligent
+			}
+		}
+	}
+}
+
+# Os lazzi pedem machados
+long_character_event = {
+	id = FIMBUL.616
+	title = EVTNAME_FIMBUL_616
+	desc = EVTDESC_FIMBUL_616
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_616
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_smallfolk
+				}
+				remove_character_modifier = irm_smallfolk
+			}
+		}
+		add_character_modifier = { name = irm_smallfolk duration = -1 }
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_tribes
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_616
+		wealth = -100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_smallfolk
+				}
+				remove_character_modifier = irm_smallfolk
+			}
+		}
+		add_character_modifier = { name = irm_smallfolk years = 20 }
+		custom_tooltip = { text = irm_tribes_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 2 }
+		}
+		piety = 100
+		custom_tooltip = { text = irm_hou_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 3
+				trait = charitable
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_616
+		prestige = 50
+		custom_tooltip = { text = irm_nob_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# A prata dos francos
+long_character_event = {
+	id = FIMBUL.617
+	title = EVTNAME_FIMBUL_617
+	desc = EVTDESC_FIMBUL_617
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_617
+		wealth = -125
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_paid_tribe
+				}
+				remove_character_modifier = irm_paid_tribe
+			}
+		}
+		add_character_modifier = { name = irm_paid_tribe years = 20 }
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 125 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_617
+		change_intrigue = 2
+		custom_tooltip = { text = irm_tribes_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_irm_tribes value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_617
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_guard
+				}
+				remove_character_modifier = irm_guard
+			}
+		}
+		add_character_modifier = { name = irm_guard years = 10 }
+		prestige = 150
+		change_martial = 1
+		custom_tooltip = { text = irm_boo_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# Os francos chegam
+long_character_event = {
+	id = FIMBUL.618
+	title = EVTNAME_FIMBUL_618
+	desc = EVTDESC_FIMBUL_618
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_618
+		trigger = {
+			check_variable = { which = global_irm_tribes value >= 4 }
+		}
+		custom_tooltip = { text = irm_h3_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = irm_muster }
+			spawn_unit = {
+				province = event_target:irm_muster
+				home = event_target:irm_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 1500 1500 }
+					heavy_infantry = { 1000 1000 }
+					archers = { 500 500 }
+				}
+				earmark = irm_host
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_618
+		trigger = {
+			NOT = { check_variable = { which = global_irm_tribes value >= 4 } }
+		}
+		custom_tooltip = { text = irm_h1_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = irm_muster }
+			spawn_unit = {
+				province = event_target:irm_muster
+				home = event_target:irm_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 750 750 }
+					heavy_infantry = { 500 500 }
+					archers = { 250 250 }
+				}
+				earmark = irm_host
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_618
+		trigger = {
+			has_character_flag = irm_w_gods
+			piety >= 300
+		}
+		custom_tooltip = { text = irm_h2_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = irm_muster }
+			spawn_unit = {
+				province = event_target:irm_muster
+				home = event_target:irm_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 1250 1250 }
+					heavy_infantry = { 833 833 }
+					archers = { 416 416 }
+				}
+				earmark = irm_host
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		piety = -300
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_618
+		piety = 50
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_wood_m
+				}
+				remove_character_modifier = irm_wood_m
+			}
+		}
+		add_character_modifier = { name = irm_wood_m duration = -1 }
+		prestige = -50
+		hidden_effect = {
+			capital_scope = { save_event_target_as = irm_muster }
+			spawn_unit = {
+				province = event_target:irm_muster
+				home = event_target:irm_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 500 500 }
+					heavy_infantry = { 333 333 }
+					archers = { 166 166 }
+				}
+				earmark = irm_host
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		custom_tooltip = { text = irm_h4_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+}
+
+# Final: o pilar ficou de pe
+long_character_event = {
+	id = FIMBUL.620
+	title = EVTNAME_FIMBUL_620
+	desc = EVTDESC_FIMBUL_620
+	picture = GFX_evt_irminsul_shrine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_620
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_stand_m
+				}
+				remove_character_modifier = irm_stand_m
+			}
+		}
+		add_character_modifier = { name = irm_stand_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_end_stand
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = irm_line_pillar }
+			}
+			create_bloodline = { type = BL_irm_line_pillar }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = irm_line_pillar }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = irm_line_pillar }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_10_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 10 }
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_sapling }
+			}
+			add_artifact = irm_sapling
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_620
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_hidden_m
+				}
+				remove_character_modifier = irm_hidden_m
+			}
+		}
+		add_character_modifier = { name = irm_hidden_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_end_hidden
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = irm_line_pillar }
+			}
+			create_bloodline = { type = BL_irm_line_pillar }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = irm_line_pillar }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = irm_line_pillar }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 5 }
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_sapling }
+			}
+			add_artifact = irm_sapling
+		}
+		change_intrigue = 2
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_620
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_treaty_m
+				}
+				remove_character_modifier = irm_treaty_m
+			}
+		}
+		add_character_modifier = { name = irm_treaty_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = irm_end_treaty
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = irm_line_pillar }
+			}
+			create_bloodline = { type = BL_irm_line_pillar }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = irm_line_pillar }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = irm_line_pillar }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_sapling }
+			}
+			add_artifact = irm_sapling
+		}
+		hidden_effect = {
+			c_6392 = {
+				opinion = {
+					modifier = irm_opinion_letter
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# O pilar caiu
+long_character_event = {
+	id = FIMBUL.621
+	title = EVTNAME_FIMBUL_621
+	desc = {
+		text = EVTDESC_FIMBUL_621_false
+		trigger = {
+			has_character_flag = irm_false_made
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_621_true
+		trigger = {
+			NOT = { has_character_flag = irm_false_made }
+		}
+	}
+	picture = GFX_evt_irminsul_burning
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_621
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_sapling }
+			}
+			add_artifact = irm_sapling
+		}
+		custom_tooltip = { text = irm_sap_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_ash_m
+				}
+				remove_character_modifier = irm_ash_m
+			}
+		}
+		add_character_modifier = { name = irm_ash_m years = 20 }
+		piety = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_621
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_sapling }
+			}
+			add_artifact = irm_sapling
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_ash_m
+				}
+				remove_character_modifier = irm_ash_m
+			}
+		}
+		add_character_modifier = { name = irm_ash_m duration = -1 }
+		prestige = 300
+		change_martial = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					c_6392 = { is_alive = yes }
+				}
+				opinion = {
+					modifier = irm_opinion_tree
+					who = c_6392
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				trait = wroth
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_621
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		custom_tooltip = { text = irm_bap_tt }
+		religion = catholic
+		capital_scope = { religion = catholic }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_font_m
+				}
+				remove_character_modifier = irm_font_m
+			}
+		}
+		add_character_modifier = { name = irm_font_m duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_sapling }
+			}
+			add_artifact = irm_sapling
+		}
+		custom_tooltip = { text = irm_bap2_tt }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Perdeu a coroa saxa
+long_character_event = {
+	id = FIMBUL.622
+	title = EVTNAME_FIMBUL_622
+	desc = EVTDESC_FIMBUL_622
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_622
+		add_claim = k_saxony
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_ash_m
+				}
+				remove_character_modifier = irm_ash_m
+			}
+		}
+		add_character_modifier = { name = irm_ash_m years = 20 }
+		custom_tooltip = { text = irm_cl_tt }
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_622
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_wood_m
+				}
+				remove_character_modifier = irm_wood_m
+			}
+		}
+		add_character_modifier = { name = irm_wood_m duration = -1 }
+		piety = 200
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = irm_w_wood
+			}
+		}
+	}
+}
+
+# Morre quem guarda uma historia da etapa 6
+character_event = {
+	id = FIMBUL.605
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_flag = irm_way
+			has_character_flag = blo_way
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = irm_way
+				current_heir = { is_landed = yes }
+			}
+			current_heir = {
+				set_character_flag = irm_heir
+				if = {
+					limit = {
+						ROOT = { has_character_flag = irm_a_lost }
+					}
+					set_character_flag = irm_a_lost
+				}
+				long_character_event = { id = FIMBUL.624 days = 60 }
+			}
+		}
+		else_if = {
+			limit = {
+				character = 101500
+				c_101502 = { is_alive = yes }
+			}
+			c_101502 = { long_character_event = { id = FIMBUL.649 days = 60 } }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = blo_way
+				current_heir = { is_alive = yes }
+			}
+			current_heir = { long_character_event = { id = FIMBUL.659 days = 60 } }
+		}
+	}
+}
+
+# O herdeiro do pilar
+long_character_event = {
+	id = FIMBUL.624
+	title = EVTNAME_FIMBUL_624
+	desc = {
+		text = EVTDESC_FIMBUL_624_up
+		trigger = {
+			NOT = {
+				OR = {
+					has_global_flag = irm_burnt
+					has_global_flag = irm_aachen
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_624_down
+		trigger = {
+			OR = {
+				has_global_flag = irm_burnt
+				has_global_flag = irm_aachen
+			}
+		}
+	}
+	picture = GFX_evt_irminsul_shrine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_624
+		piety = 200
+		change_learning = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_dream_m
+				}
+				remove_character_modifier = irm_dream_m
+			}
+		}
+		add_character_modifier = { name = irm_dream_m years = 15 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_624
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_guard
+				}
+				remove_character_modifier = irm_guard
+			}
+		}
+		add_character_modifier = { name = irm_guard years = 15 }
+		change_martial = 1
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_624
+		change_stewardship = 1
+		wealth = 50
+		custom_tooltip = { text = irm_itree_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Replantar o Irminsul
+long_character_event = {
+	id = FIMBUL.625
+	title = EVTNAME_FIMBUL_625
+	desc = EVTDESC_FIMBUL_625
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_625
+		hidden_effect = {
+			set_global_flag = irm_planted
+		}
+		custom_tooltip = { text = irm_pl_tt }
+		hidden_effect = {
+			any_artifact = {
+				limit = { artifact_type = irm_sapling }
+				destroy_artifact = yes
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 15 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_grove
+				}
+				remove_character_modifier = irm_grove
+			}
+		}
+		add_character_modifier = { name = irm_grove duration = -1 }
+		capital_scope = { add_province_modifier = { name = irm_grove_p duration = -1 } }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = irm_line_pillar }
+			}
+			create_bloodline = { type = BL_irm_line_pillar }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = irm_line_pillar }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = irm_line_pillar }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 1000
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.626 days = 10 }
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_landed_title = b_paderborn
+				}
+				b_paderborn = {
+					location = { set_province_flag = flag_great_pillar_norse_irminsul }
+					add_building = tp_great_pillar_norse
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Noticia: o Irminsul foi replantado
+long_character_event = {
+	id = FIMBUL.626
+	title = EVTNAME_FIMBUL_626
+	desc = EVTDESC_FIMBUL_626
+	picture = GFX_evt_irminsul_shrine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_626
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O tronco em Aachen
+long_character_event = {
+	id = FIMBUL.630
+	title = EVTNAME_FIMBUL_630
+	desc = EVTDESC_FIMBUL_630
+	picture = GFX_evt_stone_church
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_630
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = irm_aachen_kind
+				}
+				remove_character_modifier = irm_aachen_kind
+			}
+		}
+		add_character_modifier = { name = irm_aachen_kind duration = -1 }
+		piety = 100
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_630
+		wealth = -50
+		piety = 150
+		prestige = 100
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_630
+		change_learning = 2
+		custom_tooltip = { text = irm_hum_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Gorm: o que dira a pedra
+long_character_event = {
+	id = FIMBUL.640
+	title = EVTNAME_FIMBUL_640
+	desc = EVTDESC_FIMBUL_640
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 101500
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_640
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_stone_her
+				}
+				remove_character_modifier = blo_stone_her
+			}
+		}
+		add_character_modifier = { name = blo_stone_her duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_way
+			set_character_flag = blo_w_her
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_640
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_stone_gods
+				}
+				remove_character_modifier = blo_stone_gods
+			}
+		}
+		add_character_modifier = { name = blo_stone_gods duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_way
+			set_character_flag = blo_w_gods
+		}
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_640
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_stone_son
+				}
+				remove_character_modifier = blo_stone_son
+			}
+		}
+		add_character_modifier = { name = blo_stone_son duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_way
+			set_character_flag = blo_w_son
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O muro de Thyra
+long_character_event = {
+	id = FIMBUL.641
+	title = EVTNAME_FIMBUL_641
+	desc = EVTDESC_FIMBUL_641
+	picture = GFX_evt_castle_construction
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_641
+		wealth = -150
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_wall
+				}
+				remove_character_modifier = blo_wall
+			}
+		}
+		add_character_modifier = { name = blo_wall duration = -1 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_641
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_gate
+				}
+				remove_character_modifier = blo_gate
+			}
+		}
+		add_character_modifier = { name = blo_gate duration = -1 }
+		change_stewardship = 1
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_641
+		health = 0.5
+		piety = 100
+		change_stewardship = 1
+		custom_tooltip = { text = blo_sti_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_her
+			}
+		}
+	}
+}
+
+# O padre e o ferro quente
+long_character_event = {
+	id = FIMBUL.642
+	title = EVTNAME_FIMBUL_642
+	desc = EVTDESC_FIMBUL_642
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_642
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_iron
+				}
+				remove_character_modifier = blo_iron
+			}
+		}
+		add_character_modifier = { name = blo_iron duration = -1 }
+		change_learning = 1
+		custom_tooltip = { text = blo_hand_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_642
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_priest_in
+				}
+				remove_character_modifier = blo_priest_in
+			}
+		}
+		add_character_modifier = { name = blo_priest_in duration = -1 }
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_son
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_642
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_priest_out
+				}
+				remove_character_modifier = blo_priest_out
+			}
+		}
+		add_character_modifier = { name = blo_priest_out duration = -1 }
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_gods
+			}
+		}
+	}
+}
+
+# Haraldr e os padres
+long_character_event = {
+	id = FIMBUL.643
+	title = EVTNAME_FIMBUL_643
+	desc = EVTDESC_FIMBUL_643
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		c_101502 = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_643
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_son_near
+				}
+				remove_character_modifier = blo_son_near
+			}
+		}
+		add_character_modifier = { name = blo_son_near years = 20 }
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = blo_li_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_643
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_son_far
+				}
+				remove_character_modifier = blo_son_far
+			}
+		}
+		add_character_modifier = { name = blo_son_far years = 15 }
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		hidden_effect = {
+			set_character_flag = blo_son_angry
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_gods
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_643
+		change_diplomacy = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_son_near
+				}
+				remove_character_modifier = blo_son_near
+			}
+		}
+		add_character_modifier = { name = blo_son_near duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_son_free
+		}
+		custom_tooltip = { text = blo_sil_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_son
+			}
+		}
+	}
+}
+
+# O salao de preto
+long_character_event = {
+	id = FIMBUL.644
+	title = EVTNAME_FIMBUL_644
+	desc = EVTDESC_FIMBUL_644
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_644
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_black
+				}
+				remove_character_modifier = blo_black
+			}
+		}
+		add_character_modifier = { name = blo_black years = 15 }
+		piety = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_644
+		change_diplomacy = 2
+		prestige = 100
+		custom_tooltip = { text = blo_who_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_644
+		change_martial = 2
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_stone_gods
+				}
+				remove_character_modifier = blo_stone_gods
+			}
+		}
+		add_character_modifier = { name = blo_stone_gods duration = -1 }
+		prestige = 200
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# O navio de pedra
+long_character_event = {
+	id = FIMBUL.645
+	title = EVTNAME_FIMBUL_645
+	desc = EVTDESC_FIMBUL_645
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_645
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_ship
+				}
+				remove_character_modifier = blo_ship
+			}
+		}
+		add_character_modifier = { name = blo_ship duration = -1 }
+		health = 0.5
+		custom_tooltip = { text = blo_pl_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_645
+		wealth = -100
+		prestige = 400
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_645
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_son_near
+				}
+				remove_character_modifier = blo_son_near
+			}
+		}
+		add_character_modifier = { name = blo_son_near years = 20 }
+		change_stewardship = 1
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_son
+			}
+		}
+	}
+}
+
+# Final do Gorm: a pedra de Jelling
+long_character_event = {
+	id = FIMBUL.648
+	title = EVTNAME_FIMBUL_648
+	desc = EVTDESC_FIMBUL_648
+	picture = GFX_evt_runestone_raising_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_648
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_temple_m
+				}
+				remove_character_modifier = blo_temple_m
+			}
+		}
+		add_character_modifier = { name = blo_temple_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_end_temple
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = blo_line_uppsala }
+			}
+			create_bloodline = { type = BL_blo_line_uppsala }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = blo_line_uppsala }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = blo_line_uppsala }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_12_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 12 }
+		}
+		custom_tooltip = { text = blo_ha_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_gods
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_648
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_cross_m
+				}
+				remove_character_modifier = blo_cross_m
+			}
+		}
+		add_character_modifier = { name = blo_cross_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_end_cross
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = blo_line_jelling }
+			}
+			create_bloodline = { type = BL_blo_line_jelling }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = blo_line_jelling }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = blo_line_jelling }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = blo_son_free
+		}
+		custom_tooltip = { text = blo_hw_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_son
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_648
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_stone_her
+				}
+				remove_character_modifier = blo_stone_her
+			}
+		}
+		add_character_modifier = { name = blo_stone_her duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_end_her
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = blo_line_jelling }
+			}
+			create_bloodline = { type = BL_blo_line_jelling }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = blo_line_jelling }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = blo_line_jelling }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		health = 1
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		piety = 500
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_her
+			}
+		}
+	}
+}
+
+# Haraldr herda a pedra
+long_character_event = {
+	id = FIMBUL.649
+	title = EVTNAME_FIMBUL_649
+	desc = EVTDESC_FIMBUL_649
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_649
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_stone_gods
+				}
+				remove_character_modifier = blo_stone_gods
+			}
+		}
+		add_character_modifier = { name = blo_stone_gods duration = -1 }
+		custom_tooltip = { text = gia_faith_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 6 }
+		}
+		hidden_effect = {
+			set_character_flag = blo_heir
+		}
+		piety = 300
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_649
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_heir_m
+				}
+				remove_character_modifier = blo_heir_m
+			}
+		}
+		add_character_modifier = { name = blo_heir_m duration = -1 }
+		change_diplomacy = 2
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = blo_heir
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_649
+		trigger = {
+			OR = {
+				religion = norse_pagan
+				religion = norse_pagan_reformed
+			}
+		}
+		custom_tooltip = { text = blo_cat_tt }
+		religion = catholic
+		capital_scope = { religion = catholic }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_cross_m
+				}
+				remove_character_modifier = blo_cross_m
+			}
+		}
+		add_character_modifier = { name = blo_cross_m duration = -1 }
+		custom_tooltip = { text = gia_faith_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -5 }
+		}
+		hidden_effect = {
+			set_character_flag = blo_heir
+		}
+		prestige = 300
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Erik: o ultimo pagao
+long_character_event = {
+	id = FIMBUL.650
+	title = EVTNAME_FIMBUL_650
+	desc = EVTDESC_FIMBUL_650
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 100546
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_650
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_call_m
+				}
+				remove_character_modifier = blo_call_m
+			}
+		}
+		add_character_modifier = { name = blo_call_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_way
+			set_character_flag = blo_w_call
+		}
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_650
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_king_m
+				}
+				remove_character_modifier = blo_king_m
+			}
+		}
+		add_character_modifier = { name = blo_king_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_way
+			set_character_flag = blo_w_king
+		}
+		custom_tooltip = { text = blo_kc_tt }
+		add_claim = k_sweden
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_650
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_wood_m
+				}
+				remove_character_modifier = blo_wood_m
+			}
+		}
+		add_character_modifier = { name = blo_wood_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_way
+			set_character_flag = blo_w_wood
+		}
+		change_intrigue = 1
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Os convites
+long_character_event = {
+	id = FIMBUL.651
+	title = EVTNAME_FIMBUL_651
+	desc = EVTDESC_FIMBUL_651
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_651
+		wealth = -125
+		custom_tooltip = { text = blo_guests_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 2 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 125 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_651
+		change_diplomacy = 1
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_call
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_651
+		piety = 200
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		change_learning = 1
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Sven do Blot
+long_character_event = {
+	id = FIMBUL.652
+	title = EVTNAME_FIMBUL_652
+	desc = EVTDESC_FIMBUL_652
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_652
+		change_martial = 1
+		piety = 150
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_652
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_sven
+				}
+				remove_character_modifier = blo_sven
+			}
+		}
+		add_character_modifier = { name = blo_sven duration = -1 }
+		custom_tooltip = { text = blo_sv_tt }
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_652
+		change_intrigue = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_bread
+				}
+				remove_character_modifier = blo_bread
+			}
+		}
+		add_character_modifier = { name = blo_bread years = 5 }
+		health = 0.25
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# O bispo e a tocha
+long_character_event = {
+	id = FIMBUL.653
+	title = EVTNAME_FIMBUL_653
+	desc = EVTDESC_FIMBUL_653
+	picture = GFX_evt_bishop
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_653
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_bishop
+				}
+				remove_character_modifier = blo_bishop
+			}
+		}
+		add_character_modifier = { name = blo_bishop duration = -1 }
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		custom_tooltip = { text = blo_co_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_653
+		prestige = 200
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_priest_out
+				}
+				remove_character_modifier = blo_priest_out
+			}
+		}
+		add_character_modifier = { name = blo_priest_out years = 10 }
+		change_martial = 1
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_king
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_653
+		change_intrigue = 2
+		custom_tooltip = { text = blo_ca_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_wood
+			}
+		}
+	}
+}
+
+# Nove de cada
+long_character_event = {
+	id = FIMBUL.654
+	title = EVTNAME_FIMBUL_654
+	desc = EVTDESC_FIMBUL_654
+	picture = GFX_evt_pagan_blood_sacrifice
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_654
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_nine
+				}
+				remove_character_modifier = blo_nine
+			}
+		}
+		add_character_modifier = { name = blo_nine duration = -1 }
+		custom_tooltip = { text = gia_faith_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 5 }
+		}
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_king
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_654
+		wealth = -75
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		piety = 150
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_654
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_bread
+				}
+				remove_character_modifier = blo_bread
+			}
+		}
+		add_character_modifier = { name = blo_bread duration = -1 }
+		custom_tooltip = { text = blo_guests_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 2 }
+		}
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_wood
+			}
+		}
+	}
+}
+
+# A igreja de madeira
+long_character_event = {
+	id = FIMBUL.655
+	title = EVTNAME_FIMBUL_655
+	desc = EVTDESC_FIMBUL_655
+	picture = GFX_evt_stone_church_north_germanic
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_655
+		wealth = -75
+		change_learning = 1
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		custom_tooltip = { text = blo_dr_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_655
+		change_intrigue = 1
+		prestige = 150
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = blo_do_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_wood
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_655
+		wealth = -200
+		custom_tooltip = { text = blo_guests_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 2 }
+		}
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_call
+			}
+		}
+	}
+}
+
+# A cadeira do Stenkil
+long_character_event = {
+	id = FIMBUL.656
+	title = EVTNAME_FIMBUL_656
+	desc = EVTDESC_FIMBUL_656
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_656
+		piety = 150
+		change_diplomacy = 2
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_656
+		add_claim = k_sweden
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_king_m
+				}
+				remove_character_modifier = blo_king_m
+			}
+		}
+		add_character_modifier = { name = blo_king_m duration = -1 }
+		change_martial = 1
+		custom_tooltip = { text = blo_ck_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_king
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_656
+		change_intrigue = 1
+		prestige = 200
+		custom_tooltip = { text = blo_so_tt }
+		custom_tooltip = { text = blo_guests_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_blo_guests value = 1 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Final do Erik: o ultimo blot
+long_character_event = {
+	id = FIMBUL.658
+	title = EVTNAME_FIMBUL_658
+	desc = {
+		text = EVTDESC_FIMBUL_658_many
+		trigger = {
+			check_variable = { which = global_blo_guests value >= 5 }
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_658_few
+		trigger = {
+			NOT = { check_variable = { which = global_blo_guests value >= 5 } }
+		}
+	}
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_658
+		trigger = {
+			check_variable = { which = global_blo_guests value >= 5 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_temple_m
+				}
+				remove_character_modifier = blo_temple_m
+			}
+		}
+		add_character_modifier = { name = blo_temple_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_end_temple
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = blo_line_uppsala }
+			}
+			create_bloodline = { type = BL_blo_line_uppsala }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = blo_line_uppsala }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = blo_line_uppsala }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_15_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 15 }
+		}
+		custom_tooltip = { text = blo_ni_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_call
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_658
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_hidden_m
+				}
+				remove_character_modifier = blo_hidden_m
+			}
+		}
+		add_character_modifier = { name = blo_hidden_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_end_wood
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = blo_line_uppsala }
+			}
+			create_bloodline = { type = BL_blo_line_uppsala }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = blo_line_uppsala }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = blo_line_uppsala }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = gia_faith_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 5 }
+		}
+		custom_tooltip = { text = blo_hi_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_wood
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_658
+		trigger = {
+			NOT = { has_global_flag = fim_done }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_end_m
+				}
+				remove_character_modifier = blo_end_m
+			}
+		}
+		add_character_modifier = { name = blo_end_m duration = -1 }
+		hidden_effect = {
+			set_character_flag = blo_end_rag
+			set_character_flag = fim_seer
+		}
+		prestige = 1000
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = blo_line_uppsala }
+			}
+			create_bloodline = { type = BL_blo_line_uppsala }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = blo_line_uppsala }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = blo_line_uppsala }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = blo_ra_tt }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				has_character_flag = blo_w_king
+			}
+		}
+	}
+}
+
+# O herdeiro do ultimo blot
+long_character_event = {
+	id = FIMBUL.659
+	title = EVTNAME_FIMBUL_659
+	desc = EVTDESC_FIMBUL_659
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_659
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_heir_m
+				}
+				remove_character_modifier = blo_heir_m
+			}
+		}
+		add_character_modifier = { name = blo_heir_m duration = -1 }
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		piety = 200
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_659
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = blo_heir_m
+				}
+				remove_character_modifier = blo_heir_m
+			}
+		}
+		add_character_modifier = { name = blo_heir_m years = 20 }
+		change_diplomacy = 2
+		prestige = 200
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_659
+		change_intrigue = 2
+		custom_tooltip = { text = blo_ke_tt }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# O tumulo de Sigurd
+long_character_event = {
+	id = FIMBUL.660
+	title = EVTNAME_FIMBUL_660
+	desc = EVTDESC_FIMBUL_660
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_660
+		custom_tooltip = { text = gram_f_tt }
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 2.5
+					combat_rating >= 40
+				}
+				modifier = {
+					factor = 3
+					combat_rating >= 80
+				}
+				long_character_event = { id = FIMBUL.661 days = 1 }
+			}
+			60 = {
+				long_character_event = { id = FIMBUL.662 days = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_660
+		trigger = {
+			any_playable_ruler = { trait = dragonborn }
+			learning >= 10
+		}
+		custom_tooltip = { text = gram_d_tt }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.661 days = 1 }
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_660
+		piety = 300
+		change_learning = 1
+		custom_tooltip = { text = gram_n_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# Gram encontrada
+long_character_event = {
+	id = FIMBUL.661
+	title = EVTNAME_FIMBUL_661
+	desc = EVTDESC_FIMBUL_661
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = irm_gram_found }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_661
+		hidden_effect = {
+			set_global_flag = irm_gram_found
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = irm_gram }
+			}
+			add_artifact = irm_gram
+		}
+		prestige = 500
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O morto venceu
+long_character_event = {
+	id = FIMBUL.662
+	title = EVTNAME_FIMBUL_662
+	desc = EVTDESC_FIMBUL_662
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_662
+		add_trait = wounded
+		change_martial = 1
+		prestige = -100
+		custom_tooltip = { text = gram_l_tt }
 		ai_chance = {
 			factor = 1
 		}

@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Fimbulwinter, etapa 6: Irminsul, o Último Blót e Gram
+
+- **Theoderic e o Irminsul, 769.** Ele escolhe como guardar o pilar: juntar as tribos, pedir aos deuses ou esconder na floresta. São dez capítulos, com Lebuin em Marklo, a carta de Karl, a prata dos francos e os guerreiros que chegam quando a guerra começa. Quanto mais tribos, mais tropas.
+- **Widukind** pode entrar na corte do Theoderic como comandante. Se ele não for chamado, a revolta do jogo base continua como antes.
+- **Carlos Magno** tem uma quarta opção no Irminsul, levar o tronco para Aachen, e a escolha dele agora mexe na fé de Asgard.
+- **A muda do Irminsul** passa para os herdeiros. A decisão "Plant the Sapling" faz crescer um novo pilar do mundo na capital de um governante nórdico.
+- **Gorm, 936.** O muro de Þyra, o padre do ferro quente, o salão de preto e a pedra de Jelling, com três finais. Haraldr herda a escolha.
+- **Erik, 1066.** Os convites para o último blót em Uppsala, Sven, o bispo com a tocha e a igreja com dragões no telhado. São três finais, e um deles permite chamar o Fimbulwinter.
+- **Gram,** a espada que matou Fáfnir, pode ser buscada por qualquer governante nórdico com 14 de Marcial, inclusive do Ruler Designer. Só existe uma.
+- **O Grande Salão de Uppsala** pode ser reconstruído por quem tem Uppland, com bônus permanente no condado.
+- **Também:** três linhagens, atributos e traços fixos para Theoderic, Gorm e Erik, e quatro opiniões antigas do mod que apareciam sem nome.
+
 ### Fimbulwinter, etapa 5: os três invernos e o Ragnarök
 
 - **Quem chama o inverno.** Pela decisão "Call the Winter": um gigante com a Conta em 12 ou mais, o rei dos lobos com a corrente de Fenrir em 80 ou mais, ou um player nórdico com 5 dos 6 sinais prontos. A IA chama raramente.

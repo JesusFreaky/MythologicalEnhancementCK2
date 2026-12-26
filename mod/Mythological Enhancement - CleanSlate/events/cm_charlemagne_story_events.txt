@@ -1720,6 +1720,9 @@ narrative_event = {
 	option = {
 		name = EVTOPTA_CM_1101 # Burn it!
 
+		set_global_flag = irm_burnt
+		custom_tooltip = { text = irm_cm_a_tt }
+		hidden_effect = { change_variable = { which = global_lp_deeds_asgard value = -10 } }
 		prestige = 50
 		piety = 100
 
@@ -1780,6 +1783,9 @@ narrative_event = {
 	option = {
 		name = EVTOPTB_CM_1101 # Keep it and build a new Christian church on the site
 
+		set_global_flag = irm_church
+		custom_tooltip = { text = irm_cm_b_tt }
+		hidden_effect = { change_variable = { which = global_lp_deeds_asgard value = -3 } }
 		wealth = -50
 		prestige = 20
 		piety = 20
@@ -1790,9 +1796,30 @@ narrative_event = {
 	option = {
 		name = EVTOPTC_CM_1101 # Leave it be
 
+		set_global_flag = irm_spared
+		custom_tooltip = { text = irm_cm_c_tt }
+		hidden_effect = { change_variable = { which = global_lp_deeds_asgard value = 5 } }
 		piety = -30
 
 		ai_chance = { factor = 0 }
+	}
+
+	# Mythological Enhancement: levar o tronco para Aachen
+	option = {
+		name = EVTOPTD_CM_1101
+
+		set_global_flag = irm_aachen
+		custom_tooltip = { text = irm_cm_d_tt }
+		hidden_effect = { change_variable = { which = global_lp_deeds_asgard value = -5 } }
+		wealth = -100
+		piety = 50
+		add_character_modifier = { name = irm_aachen_mod duration = -1 }
+		hidden_effect = {
+			FROM = { location = { clr_province_flag = flag_great_pillar_norse_irminsul } }
+			long_character_event = { id = FIMBUL.630 days = 400 }
+		}
+
+		ai_chance = { factor = 0.2 }
 	}
 }
 
@@ -1919,6 +1946,8 @@ narrative_event = {
 	has_global_flag = saxon_wars
 
 	trigger = {
+		NOT = { has_global_flag = irm_widukind } # ja existe na corte do Theoderic
+
 		trigger_if = {
 			limit = {
 				OR = {
