@@ -2,6 +2,11 @@
 
 ## Em develop
 
+### Vassalos com o rosto do senhor e números de nível (26/12/2026)
+
+- **Vassalos com o rosto do senhor**: prefeitos, bispos e barões gerados no começo da campanha copiavam o rosto de quem tem retrato próprio, como Kratos, Davakonus e Carlos Magno. Agora o primeiro dia devolve a cultura e o rosto certos ao reino inteiro, não só à corte. A correção também roda ao carregar uma campanha já começada.
+- **Número do nível** no ícone e no nome dos quatro traços de guerreiro e dos quatro de escudeiro. Djinn Fire também mostra o nível no nome.
+
 ## The Last Prayer, Fimbulwinter e The Last Candle (26/12/2026)
 
 ### Tela de escolha de era: textos e personagens (26/12/2026)
