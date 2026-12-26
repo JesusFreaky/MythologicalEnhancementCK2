@@ -2,6 +2,15 @@
 
 ## Em develop
 
+### Segunda rodada do teste em 769: Arthur, mortos-vivos e ícones (26/12/2026)
+
+- **Arthur inevitável, só entre a IA**: quando nenhum player vive na Britânia nem tem terra nela, o Arthur da IA (ou o herdeiro com a coroa de Gales) segue até unir as ilhas. Todo ano um senhor pequeno pode ceder sem guerra, e a cada dois anos ele marcha contra um rival, na ordem Gales, Inglaterra, Escócia e Irlanda, mesmo que o dono venha de fora. O exército dele acompanha o tamanho do rival.
+- Quando ninguém mais tem terra nas quatro coroas, nasce o Império da Britânia, e os players recebem a notícia.
+- Enquanto isso corre, a Coalizão Saxã não se forma, e Morgana só chega depois do império. Se um player entrar na Britânia, tudo volta ao normal.
+- **Exércitos da IA morta-viva**: os exércitos erguidos por evento deixam de se empilhar. A cada três a seis anos eles dão lugar a um só, do tamanho do reino, de 2.300 a 16.400 homens. O player não é afetado.
+- **Ícones dos modificadores**: 1.511 modificadores do mod ganham um ícone de acordo com o que fazem. Antes, muitos bônus apareciam com símbolo vermelho de outra coisa, como a engrenagem de tecnologia nos da Tiamat, que agora usam o dragão.
+- **Ícones de traços**: Hel Dragon, os quatro níveis de escudeiro e os quatro de guerreiro passam a mostrar a arte nova, que arquivos antigos escondiam.
+
 ### Correções do primeiro teste em 769: Papa, retratos, deuses, anjos e demônios (26/12/2026)
 
 - **Papa e bispos jogáveis**: a condição da teocracia jogável passa a valer desde a juventude do personagem, e o governo, na véspera do começo da campanha. Vale para os 121 bispos das quatro datas.

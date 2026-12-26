@@ -2766,3 +2766,108 @@ long_character_event = {
 		ai_chance = { factor = 1 }
 	}
 }
+
+# NECROM.190 - IA: os exercitos erguidos por evento nao se empilham para sempre. De tempos em tempos
+# todos voltam para a terra e um so exercito, do tamanho do reino, toma o lugar. O player nao passa por aqui
+character_event = {
+	id = NECROM.190
+	hide_window = yes
+
+	is_triggered_only = yes # on_yearly_pulse
+	only_rulers = yes
+
+	trigger = {
+		ai = yes
+		trait = lich
+		is_landed = yes
+		OR = {
+			NOT = { has_character_flag = necrom_muster_count }
+			had_character_flag = { flag = necrom_muster_count years >= 6 }
+			AND = {
+				war = no
+				had_character_flag = { flag = necrom_muster_count years >= 3 }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { has_character_flag = necrom_muster_count }
+			disband_event_forces = yes
+			capital_scope = { save_event_target_as = necron_muster }
+			if = {
+				limit = { realm_size >= 120 }
+				spawn_unit = {
+					province = event_target:necron_muster
+					home = event_target:necron_muster
+					owner = THIS
+					troops = {
+						zombie_troops = { 7000 7000 }
+						deathless_guard = { 1200 1200 }
+					}
+					reinforces = no
+					maintenance = no
+					merge = no
+				}
+				spawn_unit = {
+					province = event_target:necron_muster
+					home = event_target:necron_muster
+					owner = THIS
+					troops = {
+						zombie_troops = { 7000 7000 }
+						deathless_guard = { 1200 1200 }
+					}
+					reinforces = no
+					maintenance = no
+					merge = no
+				}
+			}
+			else_if = {
+				limit = { realm_size >= 60 }
+				spawn_unit = {
+					province = event_target:necron_muster
+					home = event_target:necron_muster
+					owner = THIS
+					troops = {
+						zombie_troops = { 8000 8000 }
+						deathless_guard = { 1500 1500 }
+					}
+					reinforces = no
+					maintenance = no
+					merge = no
+				}
+			}
+			else_if = {
+				limit = { realm_size >= 25 }
+				spawn_unit = {
+					province = event_target:necron_muster
+					home = event_target:necron_muster
+					owner = THIS
+					troops = {
+						zombie_troops = { 4000 4000 }
+						deathless_guard = { 800 800 }
+					}
+					reinforces = no
+					maintenance = no
+					merge = no
+				}
+			}
+			else = {
+				spawn_unit = {
+					province = event_target:necron_muster
+					home = event_target:necron_muster
+					owner = THIS
+					troops = {
+						zombie_troops = { 2000 2000 }
+						deathless_guard = { 300 300 }
+					}
+					reinforces = no
+					maintenance = no
+					merge = no
+				}
+			}
+		}
+		clr_character_flag = necrom_muster_count
+		set_character_flag = necrom_muster_count
+	}
+}

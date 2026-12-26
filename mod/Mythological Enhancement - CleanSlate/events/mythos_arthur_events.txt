@@ -652,3 +652,290 @@ character_event = {
 		remove_character_modifier = britannia_badon_lost
 	}
 }
+
+# ARTHUR.60 - A mare: quando so ha IA na Britannia, o reino do Arthur vai em frente ate unir as ilhas
+# Um rival por vez, na ordem Gales, Inglaterra, Escocia e Irlanda, venha ele de onde vier
+character_event = {
+	id = ARTHUR.60
+	hide_window = yes
+
+	is_triggered_only = yes # on_yearly_pulse
+	only_rulers = yes
+
+	trigger = {
+		pendragon_tide_bearer_trigger = yes
+		age = 18
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { pendragon_no_player_trigger = yes } }
+			clr_global_flag = pendragon_tide_on
+			if = {
+				limit = { has_character_modifier = arthur_tide }
+				remove_character_modifier = arthur_tide
+			}
+		}
+		else = {
+			set_global_flag = pendragon_tide_on
+			if = {
+				limit = { NOT = { has_character_modifier = arthur_tide } }
+				add_character_modifier = { name = arthur_tide duration = -1 }
+			}
+			if = {
+				limit = { prisoner = yes }
+				imprison = no
+			}
+			if = {
+				limit = { NOT = { wealth >= 100 } }
+				wealth = 200
+			}
+			# Os senhores pequenos cedem sem guerra, um por ano
+			if = {
+				limit = {
+					higher_tier_than = DUKE
+					prisoner = no
+				}
+				random_independent_ruler = {
+					limit = {
+						pendragon_tide_target_trigger = yes
+						capital_scope = { region = world_europe_west_british_isles }
+						lower_tier_than = ROOT
+						war = no
+						NOT = { culture_group = undead_culture_group }
+						NOT = { relative_power = { who = ROOT power >= 0.35 } }
+					}
+					set_defacto_liege = ROOT
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_landed_title = e_britannia }
+					e_britannia = { has_holder = no }
+					higher_tier_than = DUKE
+					NOT = {
+						any_independent_ruler = {
+							NOT = { character = ROOT }
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_wales
+							}
+						}
+					}
+					NOT = {
+						any_independent_ruler = {
+							NOT = { character = ROOT }
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_england
+							}
+						}
+					}
+					NOT = {
+						any_independent_ruler = {
+							NOT = { character = ROOT }
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_scotland
+							}
+						}
+					}
+					NOT = {
+						any_independent_ruler = {
+							NOT = { character = ROOT }
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_ireland
+							}
+						}
+					}
+				}
+				character_event = { id = ARTHUR.62 days = 30 }
+			}
+			else_if = {
+				limit = {
+					is_incapable = no
+					OR = {
+						NOT = { has_character_flag = arthur_tide_war }
+						had_character_flag = { flag = arthur_tide_war years >= 2 }
+					}
+					NOT = { any_war = { using_cb = pendragon_tide } }
+				}
+				if = {
+					limit = {
+						any_independent_ruler = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_wales
+							}
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_wales
+							}
+						}
+						save_event_target_as = arthur_tide_foe
+					}
+					character_event = { id = ARTHUR.61 }
+				}
+				else_if = {
+					limit = {
+						any_independent_ruler = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_england
+							}
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_england
+							}
+						}
+						save_event_target_as = arthur_tide_foe
+					}
+					character_event = { id = ARTHUR.61 }
+				}
+				else_if = {
+					limit = {
+						any_independent_ruler = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_scotland
+							}
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_scotland
+							}
+						}
+						save_event_target_as = arthur_tide_foe
+					}
+					character_event = { id = ARTHUR.61 }
+				}
+				else_if = {
+					limit = {
+						any_independent_ruler = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_ireland
+							}
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							pendragon_tide_target_trigger = yes
+							any_realm_title = {
+								real_tier = COUNT
+								de_jure_liege_or_above = k_ireland
+							}
+						}
+						save_event_target_as = arthur_tide_foe
+					}
+					character_event = { id = ARTHUR.61 }
+				}
+			}
+		}
+	}
+}
+
+# ARTHUR.61 - A guerra da mare. arthur_tide_foe = rival
+character_event = {
+	id = ARTHUR.61
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:arthur_tide_foe = {
+			is_alive = yes
+			NOT = { war_with = ROOT }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = arthur_tide_war
+		set_character_flag = arthur_tide_war
+		capital_scope = { save_event_target_as = arthur_muster }
+		spawn_unit = {
+			province = event_target:arthur_muster
+			home = event_target:arthur_muster
+			owner = THIS
+			match_character = event_target:arthur_tide_foe
+			match_mult = 0.7
+			match_min = 3000
+			match_max = 15000
+			attrition = 0.25
+			disband_on_peace = yes
+			cannot_inherit = yes
+			earmark = arthur_tide
+		}
+		spawn_unit = {
+			province = event_target:arthur_muster
+			home = event_target:arthur_muster
+			owner = THIS
+			match_character = event_target:arthur_tide_foe
+			match_mult = 0.6
+			match_min = 2000
+			match_max = 15000
+			attrition = 0.25
+			disband_on_peace = yes
+			cannot_inherit = yes
+			earmark = arthur_tide
+		}
+		unsafe_war = {
+			target = event_target:arthur_tide_foe
+			casus_belli = pendragon_tide
+		}
+	}
+}
+
+# ARTHUR.62 - Ninguem mais tem terra nas ilhas: a coroa da Britannia
+character_event = {
+	id = ARTHUR.62
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_landed_title = e_britannia }
+		e_britannia = { has_holder = no }
+		independent = yes
+	}
+
+	immediate = {
+		e_britannia = { grant_title = ROOT }
+		prestige = 1000
+		any_player = { character_event = { id = ARTHUR.63 days = 20 } }
+	}
+}
+
+# ARTHUR.63 - A noticia chega aos players
+character_event = {
+	id = ARTHUR.63
+	title = EVTNAME_ARTHUR_63
+	desc = EVTDESC_ARTHUR_63
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ARTHUR_63
+	}
+}
