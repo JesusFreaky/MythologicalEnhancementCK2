@@ -1,0 +1,236 @@
+# Mythological Enhancement: teocracias jogaveis. Gerado por see-geradores
+see_ordain_effect = {
+	if = {
+		limit = {
+			religion_group = christian
+			NOT = { trait = see_ordained }
+		}
+		add_trait = see_ordained
+	}
+}
+
+# Todos os titulos seguem o mais velho da casa da Se
+see_laws_effect = {
+	any_demesne_title = {
+		limit = {
+			is_law_potential = succ_seniority
+			NOT = { has_law = succ_seniority }
+		}
+		add_law = {
+			law = succ_seniority
+			cooldown = no
+			opinion_effect = no
+		}
+	}
+}
+
+# Sempre ha dois homens da casa na corte: o sucessor e o segundo da fila. ROOT e quem governa
+see_heirs_effect = {
+	if = {
+		limit = {
+			NOT = { see_has_successor_trigger = yes }
+		}
+		if = {
+			limit = {
+				any_courtier = { has_character_flag = see_res }
+			}
+			random_courtier = {
+				limit = { has_character_flag = see_res }
+				clr_character_flag = see_res
+				set_character_flag = see_des
+			}
+		}
+		else = {
+			random_list = {
+				25 = {
+					create_character = {
+						age = 42
+						female = no
+						dynasty = ROOT
+						random_traits = no
+						religion = ROOT
+						culture = ROOT
+						attributes = { diplomacy = 9 martial = 5 stewardship = 9 intrigue = 8 learning = 16 }
+						trait = mastermind_theologian
+						trait = diligent
+						trait = zealous
+						trait = just
+					}
+				}
+				25 = {
+					create_character = {
+						age = 42
+						female = no
+						dynasty = ROOT
+						random_traits = no
+						religion = ROOT
+						culture = ROOT
+						attributes = { diplomacy = 15 martial = 5 stewardship = 10 intrigue = 10 learning = 10 }
+						trait = grey_eminence
+						trait = patient
+						trait = kind
+						trait = charitable
+					}
+				}
+				25 = {
+					create_character = {
+						age = 42
+						female = no
+						dynasty = ROOT
+						random_traits = no
+						religion = ROOT
+						culture = ROOT
+						attributes = { diplomacy = 9 martial = 13 stewardship = 8 intrigue = 7 learning = 11 }
+						trait = scholarly_theologian
+						trait = brave
+						trait = temperate
+						trait = zealous
+					}
+				}
+				25 = {
+					create_character = {
+						age = 42
+						female = no
+						dynasty = ROOT
+						random_traits = no
+						religion = ROOT
+						culture = ROOT
+						attributes = { diplomacy = 8 martial = 5 stewardship = 15 intrigue = 9 learning = 12 }
+						trait = scholarly_theologian
+						trait = diligent
+						trait = patient
+						trait = honest
+					}
+				}
+			}
+			new_character = {
+				set_character_flag = see_des
+				set_character_flag = mep_see
+				set_character_flag = see_checked
+				set_character_flag = cdl_pope_fit
+				see_ordain_effect = yes
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { any_courtier = { has_character_flag = see_res } }
+		}
+		random_list = {
+			33 = {
+				create_character = {
+					age = 27
+					female = no
+					dynasty = ROOT
+					random_traits = no
+					religion = ROOT
+					culture = ROOT
+					attributes = { diplomacy = 8 martial = 5 stewardship = 8 intrigue = 7 learning = 13 }
+					trait = scholarly_theologian
+					trait = diligent
+					trait = kind
+				}
+			}
+			33 = {
+				create_character = {
+					age = 27
+					female = no
+					dynasty = ROOT
+					random_traits = no
+					religion = ROOT
+					culture = ROOT
+					attributes = { diplomacy = 12 martial = 5 stewardship = 8 intrigue = 9 learning = 9 }
+					trait = grey_eminence
+					trait = patient
+					trait = honest
+				}
+			}
+			33 = {
+				create_character = {
+					age = 27
+					female = no
+					dynasty = ROOT
+					random_traits = no
+					religion = ROOT
+					culture = ROOT
+					attributes = { diplomacy = 7 martial = 10 stewardship = 8 intrigue = 6 learning = 11 }
+					trait = scholarly_theologian
+					trait = brave
+					trait = zealous
+				}
+			}
+		}
+		new_character = {
+			set_character_flag = see_res
+			set_character_flag = mep_see
+			set_character_flag = see_checked
+			set_character_flag = cdl_pope_fit
+			see_ordain_effect = yes
+			opinion = {
+				modifier = opinion_loyal_servant
+				who = ROOT
+				years = 100
+			}
+		}
+	}
+}
+
+see_setup_effect = {
+	set_character_flag = mep_see
+	set_character_flag = see_on
+	if = {
+		limit = {
+			is_government_potential = see_government
+			NOT = { government = see_government }
+		}
+		set_government_type = see_government
+	}
+	see_ordain_effect = yes
+	see_laws_effect = yes
+	see_heirs_effect = yes
+}
+
+# Quem a IA joga volta a ser uma teocracia comum, com as leis de sempre
+see_undo_effect = {
+	clr_character_flag = mep_see
+	clr_character_flag = see_on
+	set_government_type = theocracy_government
+	any_demesne_title = {
+		limit = {
+			is_law_potential = succ_papal_succession
+			NOT = { has_law = succ_papal_succession }
+		}
+		add_law = {
+			law = succ_papal_succession
+			cooldown = no
+			opinion_effect = no
+		}
+	}
+	any_demesne_title = {
+		limit = {
+			is_law_potential = succ_catholic_bishopric
+			NOT = { has_law = succ_catholic_bishopric }
+		}
+		add_law = {
+			law = succ_catholic_bishopric
+			cooldown = no
+			opinion_effect = no
+		}
+	}
+	any_demesne_title = {
+		limit = {
+			is_law_potential = succ_open_elective
+			NOT = { has_law = succ_open_elective }
+		}
+		add_law = {
+			law = succ_open_elective
+			cooldown = no
+			opinion_effect = no
+		}
+	}
+}

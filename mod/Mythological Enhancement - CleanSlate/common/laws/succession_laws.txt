@@ -11,6 +11,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			# Check for possible secular religion head, and not being temporary
@@ -88,6 +89,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			# Check for possible secular religion head, and not being temporary
@@ -163,6 +165,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			# Check for possible secular religion head, and not being temporary
@@ -222,6 +225,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			has_dlc = "Holy Fury"
@@ -330,6 +334,7 @@ succession_laws = {
 					OR = {
 						title = e_vampire
 						holder_scope = { government = blood_court_government }
+						holder_scope = { government = see_government }
 					}
 				}
 				always = yes
@@ -378,6 +383,7 @@ succession_laws = {
 					holder_scope = {
 						is_feudal = yes
 						NOT = { government = blood_court_government }
+						NOT = { government = see_government }
 					}
 					NOT = { title = e_vampire }
 					has_crown_law_title = yes
@@ -420,6 +426,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			higher_real_tier_than = BARON
@@ -528,6 +535,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			# Title bound
@@ -622,7 +630,7 @@ succession_laws = {
 					government = order_government
 				}
 			}
-		NOR = { holder_scope = { government = blood_court_government } title = e_vampire } }
+		NOR = { holder_scope = { government = blood_court_government } holder_scope = { government = see_government } title = e_vampire } }
 
 		allow = {}
 
@@ -650,6 +658,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			higher_real_tier_than = BARON
@@ -730,6 +739,7 @@ succession_laws = {
 			NOR = { # Mythological Enhancement: a corte de sangue segue o mais velho
 				title = e_vampire
 				holder_scope = { government = blood_court_government }
+				holder_scope = { government = see_government }
 			}
 
 			# Check for possible secular religion head, and not being temporary
@@ -896,6 +906,7 @@ succession_laws = {
 				is_papacy = yes
 				title = d_druidic_reformed
 			}
+			NOT = { holder_scope = { has_character_flag = see_on government = see_government } }
 		}
 
 		allow = {}
@@ -933,6 +944,8 @@ succession_laws = {
 
 	succ_open_elective = {
 		potential = {
+			NOT = { holder_scope = { has_character_flag = see_on government = see_government } } # Teocracias jogaveis
+
 			OR = {
 				holy_order = yes
 				mercenary = yes
@@ -961,7 +974,13 @@ succession_laws = {
 						is_merchant_republic = no
 					}
 					trigger_else = {
-						is_theocracy = yes
+						OR = {
+							is_theocracy = yes
+							AND = {
+								government = see_government
+								NOT = { has_character_flag = see_on }
+							}
+						}
 					}
 				}
 			}
@@ -990,7 +1009,13 @@ succession_laws = {
 			NOT = { is_law_potential = succ_papal_succession }
 
 			holder_scope = {
-				is_theocracy = yes
+				OR = {
+					is_theocracy = yes
+					AND = {
+						government = see_government
+						NOT = { has_character_flag = see_on }
+					}
+				}
 
 				OR = {
 					religion = catholic

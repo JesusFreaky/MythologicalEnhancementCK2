@@ -1,0 +1,27 @@
+# Mythological Enhancement: teocracias jogaveis. Gerado por see-geradores
+see_government_potential_trigger = {
+	OR = {
+		has_character_flag = mep_see
+		trait = rd_see
+	}
+	higher_real_tier_than = BARON
+	NOT = { religion_group = muslim }
+	NOR = {
+		trait = lich
+		trait = mummy
+		trait = zombie
+		trait = vampire
+		trait = werewolf
+		trait = dragon
+	}
+	is_patrician = no
+	mercenary = no
+	holy_order = no
+}
+
+# O sucessor que ja esta pronto, e o segundo da fila
+see_has_successor_trigger = {
+	any_courtier = {
+		has_character_flag = see_des
+	}
+}

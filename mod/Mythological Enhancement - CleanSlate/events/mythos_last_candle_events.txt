@@ -42616,3 +42616,2695 @@ long_character_event = {
 		}
 	}
 }
+
+# Alguem se senta na cadeira de Pedro: comeca a historia, ou continua a do outro
+character_event = {
+	id = CANDLE.727
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+		NOT = { has_character_flag = cdl_pop_in }
+	}
+
+	immediate = {
+		set_character_flag = cdl_pop_in
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_pop_on }
+			}
+			long_character_event = { id = CANDLE.728 days = 45 random = 30 }
+		}
+		else = {
+			long_character_event = { id = CANDLE.745 days = 30 }
+			if = {
+				limit = {
+					NOT = { has_global_flag = cdl_pop_end }
+				}
+				character_event = { id = CANDLE.729 days = 300 random = 100 }
+			}
+		}
+	}
+}
+
+# O Papa: que Papa sera ele
+long_character_event = {
+	id = CANDLE.728
+	title = EVTNAME_CANDLE_728
+	desc = EVTDESC_CANDLE_728
+	picture = GFX_evt_pope
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+		NOT = { has_global_flag = cdl_pop_on }
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_728
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_crown
+				}
+				remove_character_modifier = cdl_po_crown
+			}
+		}
+		add_character_modifier = { name = cdl_po_crown duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_shep
+				}
+				clr_global_flag = cdl_pop_w_shep
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_lamp
+				}
+				clr_global_flag = cdl_pop_w_lamp
+			}
+			set_global_flag = cdl_pop_w_crown
+		}
+		add_artifact = cdl_fisher_ring
+		hidden_effect = {
+			set_global_flag = cdl_pop_on
+			set_variable = { which = global_cdl_sword value = 0 }
+			set_variable = { which = global_cdl_flock value = 0 }
+			character_event = { id = CANDLE.729 days = 300 random = 100 }
+		}
+		custom_tooltip = { text = cdl_po_w1_tt }
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		custom_tooltip = { text = cdl_pop_go_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+			modifier = {
+				factor = 1.5
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_728
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_shep
+				}
+				remove_character_modifier = cdl_po_shep
+			}
+		}
+		add_character_modifier = { name = cdl_po_shep duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_crown
+				}
+				clr_global_flag = cdl_pop_w_crown
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_lamp
+				}
+				clr_global_flag = cdl_pop_w_lamp
+			}
+			set_global_flag = cdl_pop_w_shep
+		}
+		add_artifact = cdl_fisher_ring
+		hidden_effect = {
+			set_global_flag = cdl_pop_on
+			set_variable = { which = global_cdl_sword value = 0 }
+			set_variable = { which = global_cdl_flock value = 0 }
+			character_event = { id = CANDLE.729 days = 300 random = 100 }
+		}
+		custom_tooltip = { text = cdl_po_w2_tt }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = cdl_pop_go_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = charitable
+			}
+			modifier = {
+				factor = 1.5
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_728
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_lamp
+				}
+				remove_character_modifier = cdl_po_lamp
+			}
+		}
+		add_character_modifier = { name = cdl_po_lamp duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_crown
+				}
+				clr_global_flag = cdl_pop_w_crown
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_shep
+				}
+				clr_global_flag = cdl_pop_w_shep
+			}
+			set_global_flag = cdl_pop_w_lamp
+		}
+		add_artifact = cdl_fisher_ring
+		hidden_effect = {
+			set_global_flag = cdl_pop_on
+			set_variable = { which = global_cdl_sword value = 0 }
+			set_variable = { which = global_cdl_flock value = 0 }
+			character_event = { id = CANDLE.729 days = 300 random = 100 }
+		}
+		custom_tooltip = { text = cdl_po_w3_tt }
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_key_on
+				}
+				change_variable = { which = global_cdl_truth value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_pop_go_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+			modifier = {
+				factor = 1.5
+				trait = patient
+			}
+			modifier = {
+				factor = 2
+				trait = paranoid
+			}
+		}
+	}
+}
+
+# O Papa: dois reis a porta
+long_character_event = {
+	id = CANDLE.730
+	title = EVTNAME_CANDLE_730
+	desc = EVTDESC_CANDLE_730
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_730
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		prestige = 150
+		if = {
+			limit = {
+				c_6392 = { is_alive = yes }
+			}
+			c_6392 = {
+				opinion = {
+					modifier = opinion_pleased
+					who = ROOT
+					years = 20
+				}
+			}
+		}
+		custom_tooltip = { text = cdl_po_g1_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_730
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		change_intrigue = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_key_on
+				}
+				change_variable = { which = global_cdl_truth value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_g2_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_730
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		prestige = -100
+		custom_tooltip = { text = cdl_po_g3_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+}
+
+# O Papa: contra quem
+long_character_event = {
+	id = CANDLE.731
+	title = EVTNAME_CANDLE_731
+	desc = EVTDESC_CANDLE_731
+	picture = GFX_evt_crusaders
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_731
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_steel
+				}
+				remove_character_modifier = cdl_po_steel
+			}
+		}
+		add_character_modifier = { name = cdl_po_steel duration = -1 }
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		custom_tooltip = { text = cdl_fire_down_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -2 }
+			}
+		}
+		piety = -50
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 1.5
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_731
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		piety = 150
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_731
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		change_learning = 1
+		custom_tooltip = { text = cdl_po_s3_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+		}
+	}
+}
+
+# O Papa: a cozinha
+long_character_event = {
+	id = CANDLE.732
+	title = EVTNAME_CANDLE_732
+	desc = EVTDESC_CANDLE_732
+	picture = GFX_evt_china_famine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_732
+		trigger = {
+			wealth = 200
+		}
+		wealth = -200
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_kitchen
+				}
+				remove_character_modifier = cdl_po_kitchen
+			}
+		}
+		add_character_modifier = { name = cdl_po_kitchen duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				trait = charitable
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_732
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		piety = 50
+		custom_tooltip = { text = cdl_po_k2_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_732
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		wealth = 150
+		prestige = -50
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+}
+
+# O Papa: a carta sobre os quadros
+long_character_event = {
+	id = CANDLE.733
+	title = EVTNAME_CANDLE_733
+	desc = EVTDESC_CANDLE_733
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_733
+		trigger = {
+			wealth = 60
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_paint
+				}
+				remove_character_modifier = cdl_po_paint
+			}
+		}
+		add_character_modifier = { name = cdl_po_paint duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		wealth = -60
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				trait = charitable
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_733
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		prestige = 200
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		change_learning = 1
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_733
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		hidden_effect = {
+			set_global_flag = cdl_pop_east
+		}
+		custom_tooltip = { text = cdl_po_p3_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 1.5
+				trait = patient
+			}
+		}
+	}
+}
+
+# O Papa: o relogio do califa
+long_character_event = {
+	id = CANDLE.734
+	title = EVTNAME_CANDLE_734
+	desc = EVTDESC_CANDLE_734
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_734
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_road
+				}
+				remove_character_modifier = cdl_po_road
+			}
+		}
+		add_character_modifier = { name = cdl_po_road duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = cdl_hope_up_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 3 }
+			}
+		}
+		hidden_effect = {
+			set_global_flag = cdl_pop_truce
+		}
+		custom_tooltip = { text = cdl_po_c1_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				trait = kind
+			}
+			modifier = {
+				factor = 1.5
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_734
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_road
+				}
+				remove_character_modifier = cdl_po_road
+			}
+		}
+		add_character_modifier = { name = cdl_po_road duration = -1 }
+		wealth = 200
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_734
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		change_learning = 2
+		custom_tooltip = { text = cdl_hope_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_c3_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 1.5
+				trait = zealous
+			}
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+}
+
+# O Papa: um deles nao tem sombra
+long_character_event = {
+	id = CANDLE.735
+	title = EVTNAME_CANDLE_735
+	desc = EVTDESC_CANDLE_735
+	picture = GFX_evt_pope_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_735
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		piety = 200
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_d1_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_735
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		change_intrigue = 2
+		custom_tooltip = { text = cdl_hope_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_d2_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 1.5
+				trait = deceitful
+			}
+			modifier = {
+				factor = 1.5
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_735
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_bought
+				}
+				remove_character_modifier = cdl_po_bought
+			}
+		}
+		add_character_modifier = { name = cdl_po_bought duration = -1 }
+		wealth = 300
+		custom_tooltip = { text = cdl_hope_down_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = -3 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 2 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+			modifier = {
+				factor = 2
+				trait = craven
+			}
+		}
+	}
+}
+
+# O Papa: a sexta-feira dela
+long_character_event = {
+	id = CANDLE.736
+	title = EVTNAME_CANDLE_736
+	desc = EVTDESC_CANDLE_736
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_736
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_ear
+				}
+				remove_character_modifier = cdl_po_ear
+			}
+		}
+		add_character_modifier = { name = cdl_po_ear duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		piety = 100
+		custom_tooltip = { text = cdl_po_v1_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_736
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		piety = 200
+		custom_tooltip = { text = cdl_po_v2_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_736
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		change_martial = 1
+		custom_tooltip = { text = cdl_po_v3_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+			modifier = {
+				factor = 1.5
+				trait = wroth
+			}
+		}
+	}
+}
+
+# O Papa: o gigante
+long_character_event = {
+	id = CANDLE.737
+	title = EVTNAME_CANDLE_737
+	desc = EVTDESC_CANDLE_737
+	picture = GFX_evt_cathedral
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_737
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_giant
+				}
+				remove_character_modifier = cdl_po_giant
+			}
+		}
+		add_character_modifier = { name = cdl_po_giant duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_i1_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_737
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_giant
+				}
+				remove_character_modifier = cdl_po_giant
+			}
+		}
+		add_character_modifier = { name = cdl_po_giant duration = -1 }
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_737
+		prestige = 50
+		piety = -100
+		change_learning = 1
+		custom_tooltip = { text = cdl_po_i3_tt }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				trait = craven
+			}
+			modifier = {
+				factor = 3
+				trait = slothful
+			}
+		}
+	}
+}
+
+# O Papa: depois do Natal
+long_character_event = {
+	id = CANDLE.738
+	title = EVTNAME_CANDLE_738
+	desc = EVTDESC_CANDLE_738
+	picture = GFX_evt_papal_coronation
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_738
+		custom_tooltip = { text = global_cdl_sword_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 3 }
+		}
+		prestige = 300
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_738
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		change_diplomacy = 1
+		hidden_effect = {
+			set_global_flag = cdl_pop_both
+		}
+		custom_tooltip = { text = cdl_po_x2_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_738
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		piety = 150
+		custom_tooltip = { text = cdl_po_x3_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+			modifier = {
+				factor = 1.5
+				trait = kind
+			}
+		}
+	}
+}
+
+# O Papa: um outro Papa
+long_character_event = {
+	id = CANDLE.739
+	title = EVTNAME_CANDLE_739
+	desc = EVTDESC_CANDLE_739
+	picture = GFX_evt_bishop
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_739
+		custom_tooltip = { text = global_cdl_sword_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 3 }
+		}
+		custom_tooltip = { text = global_cdl_flock_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = -1 }
+		}
+		prestige = 100
+		custom_tooltip = { text = cdl_po_a1_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_739
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_one
+				}
+				remove_character_modifier = cdl_po_one
+			}
+		}
+		add_character_modifier = { name = cdl_po_one duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_739
+		change_stewardship = 2
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		prestige = -150
+		custom_tooltip = { text = cdl_po_a3_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+}
+
+# O Papa: um anjo no telhado
+long_character_event = {
+	id = CANDLE.740
+	title = EVTNAME_CANDLE_740
+	desc = EVTDESC_CANDLE_740
+	picture = GFX_evt_holy_light_byzantine
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_740
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_michael
+				}
+				remove_character_modifier = cdl_po_michael
+			}
+		}
+		add_character_modifier = { name = cdl_po_michael duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = cdl_hope_up_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 3 }
+			}
+		}
+		piety = 300
+		custom_tooltip = { text = cdl_po_m1_tt }
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_740
+		custom_tooltip = { text = global_cdl_sword_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 3 }
+		}
+		custom_tooltip = { text = cdl_fire_down_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -3 }
+			}
+		}
+		custom_tooltip = { text = cdl_hope_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_m2_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_740
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		change_martial = 2
+		prestige = 200
+		health = -0.5
+		custom_tooltip = { text = cdl_po_m3_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+}
+
+# O Papa: as criancas
+long_character_event = {
+	id = CANDLE.741
+	title = EVTNAME_CANDLE_741
+	desc = EVTDESC_CANDLE_741
+	picture = GFX_evt_childrens_crusade
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_741
+		trigger = {
+			wealth = 150
+		}
+		wealth = -150
+		custom_tooltip = { text = global_cdl_flock_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 3 }
+		}
+		custom_tooltip = { text = cdl_hope_up_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 3 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_h1_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = charitable
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_741
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		piety = 300
+		change_diplomacy = 1
+		custom_tooltip = { text = cdl_po_h2_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_741
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = cdl_hope_down_5_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = -5 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 2 }
+			}
+		}
+		piety = -500
+		custom_tooltip = { text = cdl_po_h3_tt }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+		}
+	}
+}
+
+# O Papa: nao diminuiu
+long_character_event = {
+	id = CANDLE.742
+	title = EVTNAME_CANDLE_742
+	desc = EVTDESC_CANDLE_742
+	picture = GFX_evt_holy_light
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_742
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_bread
+				}
+				remove_character_modifier = cdl_po_bread
+			}
+		}
+		add_character_modifier = { name = cdl_po_bread duration = -1 }
+		custom_tooltip = { text = global_cdl_flock_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 3 }
+		}
+		custom_tooltip = { text = cdl_hope_up_5_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 5 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_b1_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+			modifier = {
+				factor = 1.5
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_742
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_bread
+				}
+				remove_character_modifier = cdl_po_bread
+			}
+		}
+		add_character_modifier = { name = cdl_po_bread years = 20 }
+		custom_tooltip = { text = global_cdl_sword_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 2 }
+		}
+		prestige = 400
+		custom_tooltip = { text = cdl_hope_up_3_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 3 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_b2_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 1.5
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_742
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_down_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -2 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_b3_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+}
+
+# O Papa: a ultima carta
+long_character_event = {
+	id = CANDLE.743
+	title = EVTNAME_CANDLE_743
+	desc = EVTDESC_CANDLE_743
+	picture = GFX_evt_pope
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_743
+		trigger = {
+			check_variable = { which = global_cdl_sword value >= 8 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_ecrown
+				}
+				remove_character_modifier = cdl_po_ecrown
+			}
+		}
+		add_character_modifier = { name = cdl_po_ecrown duration = -1 }
+		add_artifact = cdl_tiara
+		prestige = 1000
+		custom_tooltip = { text = cdl_fire_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 2 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_e1_tt }
+		hidden_effect = {
+			set_global_flag = cdl_pop_end
+			set_global_flag = cdl_pop_end_crown
+			any_player = {
+				limit = {
+					NOT = { character = ROOT }
+				}
+				long_character_event = { id = CANDLE.744 days = 10 }
+			}
+		}
+		custom_tooltip = { text = cdl_pop_endd_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_global_flag = cdl_pop_w_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_743
+		trigger = {
+			check_variable = { which = global_cdl_flock value >= 8 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_eshep
+				}
+				remove_character_modifier = cdl_po_eshep
+			}
+		}
+		add_character_modifier = { name = cdl_po_eshep duration = -1 }
+		add_artifact = cdl_basket
+		custom_tooltip = { text = cdl_hope_up_12_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 12 }
+			}
+		}
+		piety = 500
+		custom_tooltip = { text = cdl_po_e2_tt }
+		hidden_effect = {
+			set_global_flag = cdl_pop_end
+			set_global_flag = cdl_pop_end_shep
+			any_player = {
+				limit = {
+					NOT = { character = ROOT }
+				}
+				long_character_event = { id = CANDLE.744 days = 10 }
+			}
+		}
+		custom_tooltip = { text = cdl_pop_endd_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_global_flag = cdl_pop_w_shep
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_743
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_elamp
+				}
+				remove_character_modifier = cdl_po_elamp
+			}
+		}
+		add_character_modifier = { name = cdl_po_elamp duration = -1 }
+		hidden_effect = {
+			set_global_flag = cdl_pil_rome_watch
+		}
+		custom_tooltip = { text = cdl_hope_up_5_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 5 }
+			}
+		}
+		custom_tooltip = { text = cdl_fire_down_4_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -4 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_e3_tt }
+		hidden_effect = {
+			set_global_flag = cdl_pop_end
+			set_global_flag = cdl_pop_end_lamp
+			any_player = {
+				limit = {
+					NOT = { character = ROOT }
+				}
+				long_character_event = { id = CANDLE.744 days = 10 }
+			}
+		}
+		custom_tooltip = { text = cdl_pop_endd_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_global_flag = cdl_pop_w_lamp
+			}
+		}
+	}
+}
+
+# Noticia: a cadeira do pescador
+long_character_event = {
+	id = CANDLE.744
+	title = EVTNAME_CANDLE_744
+	desc = {
+		text = EVTDESC_CANDLE_744_c
+		trigger = {
+			has_global_flag = cdl_pop_end_crown
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_744_s
+		trigger = {
+			has_global_flag = cdl_pop_end_shep
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_744_l
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end_crown }
+			NOT = { has_global_flag = cdl_pop_end_shep }
+		}
+	}
+	picture = GFX_evt_pope
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_CANDLE_744
+		trigger = {
+			has_global_flag = cdl_pop_end_crown
+			cdl_faithful_trigger = yes
+		}
+		prestige = 100
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_744
+		trigger = {
+			has_global_flag = cdl_pop_end_crown
+			NOT = { cdl_faithful_trigger = yes }
+		}
+		prestige = 150
+		custom_tooltip = { text = cdl_fire_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = 1 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_744
+		trigger = {
+			has_global_flag = cdl_pop_end_shep
+		}
+		piety = 100
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_744
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end_crown }
+			NOT = { has_global_flag = cdl_pop_end_shep }
+		}
+		piety = 50
+		prestige = 50
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O Papa novo continua a historia
+long_character_event = {
+	id = CANDLE.745
+	title = EVTNAME_CANDLE_745
+	desc = {
+		text = EVTDESC_CANDLE_745_e
+		trigger = {
+			has_global_flag = cdl_pop_end
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_745_n
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+	}
+	picture = GFX_evt_papal_coronation
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_745
+		trigger = {
+			has_global_flag = cdl_pop_end
+		}
+		if = {
+			limit = {
+				has_global_flag = cdl_pop_end_crown
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_po_ecrown
+					}
+					remove_character_modifier = cdl_po_ecrown
+				}
+			}
+			add_character_modifier = { name = cdl_po_ecrown duration = -1 }
+		}
+		else_if = {
+			limit = {
+				has_global_flag = cdl_pop_end_shep
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_po_eshep
+					}
+					remove_character_modifier = cdl_po_eshep
+				}
+			}
+			add_character_modifier = { name = cdl_po_eshep duration = -1 }
+		}
+		else_if = {
+			limit = {
+				has_global_flag = cdl_pop_end_lamp
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_po_elamp
+					}
+					remove_character_modifier = cdl_po_elamp
+				}
+			}
+			add_character_modifier = { name = cdl_po_elamp duration = -1 }
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_745
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+		custom_tooltip = { text = cdl_pop_cont_tt }
+		if = {
+			limit = {
+				NOT = { has_artifact = cdl_fisher_ring }
+			}
+			add_artifact = cdl_fisher_ring
+		}
+		piety = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_745
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_crown
+				}
+				remove_character_modifier = cdl_po_crown
+			}
+		}
+		add_character_modifier = { name = cdl_po_crown duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_shep
+				}
+				clr_global_flag = cdl_pop_w_shep
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_lamp
+				}
+				clr_global_flag = cdl_pop_w_lamp
+			}
+			set_global_flag = cdl_pop_w_crown
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = cdl_fisher_ring }
+			}
+			add_artifact = cdl_fisher_ring
+		}
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_745
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_shep
+				}
+				remove_character_modifier = cdl_po_shep
+			}
+		}
+		add_character_modifier = { name = cdl_po_shep duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_crown
+				}
+				clr_global_flag = cdl_pop_w_crown
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_lamp
+				}
+				clr_global_flag = cdl_pop_w_lamp
+			}
+			set_global_flag = cdl_pop_w_shep
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = cdl_fisher_ring }
+			}
+			add_artifact = cdl_fisher_ring
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTE_CANDLE_745
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = cdl_po_lamp
+				}
+				remove_character_modifier = cdl_po_lamp
+			}
+		}
+		add_character_modifier = { name = cdl_po_lamp duration = -1 }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_crown
+				}
+				clr_global_flag = cdl_pop_w_crown
+			}
+			if = {
+				limit = {
+					has_global_flag = cdl_pop_w_shep
+				}
+				clr_global_flag = cdl_pop_w_shep
+			}
+			set_global_flag = cdl_pop_w_lamp
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = cdl_fisher_ring }
+			}
+			add_artifact = cdl_fisher_ring
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+		}
+	}
+}
+
+# O Papa, solto: o pe
+long_character_event = {
+	id = CANDLE.747
+	title = EVTNAME_CANDLE_747
+	desc = EVTDESC_CANDLE_747
+	picture = GFX_evt_pope
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_747
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		health = 0.1
+		custom_tooltip = { text = cdl_po_f1_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_747
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		piety = 100
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_747
+		change_stewardship = 1
+		prestige = 50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O Papa, solto: o sobrinho
+long_character_event = {
+	id = CANDLE.748
+	title = EVTNAME_CANDLE_748
+	desc = EVTDESC_CANDLE_748
+	picture = GFX_evt_son_asking_father
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_748
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		piety = -100
+		prestige = 50
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_748
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		change_stewardship = 1
+		custom_tooltip = { text = cdl_po_n2_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_748
+		change_learning = 1
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_n3_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+}
+
+# O Papa, solto: os sinos vao embora
+long_character_event = {
+	id = CANDLE.749
+	title = EVTNAME_CANDLE_749
+	desc = EVTDESC_CANDLE_749
+	picture = GFX_evt_cathedral
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_749
+		custom_tooltip = { text = cdl_hope_up_2_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 2 }
+			}
+		}
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		custom_tooltip = { text = cdl_po_l1_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_749
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		change_intrigue = 1
+		custom_tooltip = { text = cdl_po_l2_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				trait = scholar
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_749
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		prestige = 100
+		custom_tooltip = { text = cdl_hope_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+		}
+	}
+}
+
+# O Papa, solto: o poco que fala
+long_character_event = {
+	id = CANDLE.750
+	title = EVTNAME_CANDLE_750
+	desc = EVTDESC_CANDLE_750
+	picture = GFX_evt_small_town
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_750
+		custom_tooltip = { text = global_cdl_flock_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 2 }
+		}
+		piety = 100
+		custom_tooltip = { text = cdl_po_q1_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_750
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				trait = craven
+			}
+			modifier = {
+				factor = 1.5
+				trait = zealous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_750
+		change_learning = 1
+		custom_tooltip = { text = cdl_fire_down_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_fire value = -1 }
+			}
+		}
+		custom_tooltip = { text = cdl_hope_up_1_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					ai = no
+				}
+				change_variable = { which = global_cdl_deeds value = 1 }
+			}
+		}
+		custom_tooltip = { text = cdl_po_q3_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+}
+
+# Relogio da cadeira do pescador
+character_event = {
+	id = CANDLE.729
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+		NOT = { has_global_flag = cdl_pop_end }
+	}
+
+	immediate = {
+		character_event = { id = CANDLE.729 days = 290 random = 120 }
+		if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_730 }
+				NOT = { year >= 814 }
+			}
+			set_global_flag = cdl_qk_730
+			long_character_event = { id = CANDLE.730 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_738 }
+				has_global_flag = cdl_pal_xmas
+				any_playable_ruler = {
+					NOT = { character = ROOT }
+					is_karl_story_trigger = yes
+				}
+			}
+			set_global_flag = cdl_qk_738
+			long_character_event = { id = CANDLE.738 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_743 }
+				had_global_flag = { flag = cdl_pop_on years >= 12 }
+				OR = {
+					AND = {
+						OR = {
+							check_variable = { which = global_cdl_sword value >= 8 }
+							check_variable = { which = global_cdl_flock value >= 8 }
+						}
+						age = 45
+					}
+					age = 65
+					had_global_flag = { flag = cdl_pop_on years >= 30 }
+				}
+			}
+			set_global_flag = cdl_qk_743
+			long_character_event = { id = CANDLE.743 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_731 }
+				always = yes
+			}
+			set_global_flag = cdl_qk_731
+			long_character_event = { id = CANDLE.731 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_732 }
+				always = yes
+			}
+			set_global_flag = cdl_qk_732
+			long_character_event = { id = CANDLE.732 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_733 }
+				always = yes
+			}
+			set_global_flag = cdl_qk_733
+			long_character_event = { id = CANDLE.733 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_734 }
+				always = yes
+			}
+			set_global_flag = cdl_qk_734
+			long_character_event = { id = CANDLE.734 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_735 }
+				OR = {
+					has_global_flag = cdl_d_2
+					has_global_flag = cdl_d_3
+					had_global_flag = { flag = cdl_pop_on years >= 5 }
+				}
+			}
+			set_global_flag = cdl_qk_735
+			long_character_event = { id = CANDLE.735 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_736 }
+				always = yes
+			}
+			set_global_flag = cdl_qk_736
+			long_character_event = { id = CANDLE.736 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_737 }
+				always = yes
+			}
+			set_global_flag = cdl_qk_737
+			long_character_event = { id = CANDLE.737 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_739 }
+				check_variable = { which = global_cdl_sword value >= 3 }
+			}
+			set_global_flag = cdl_qk_739
+			long_character_event = { id = CANDLE.739 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_740 }
+				OR = {
+					check_variable = { which = global_cdl_sword value >= 4 }
+					check_variable = { which = global_cdl_flock value >= 4 }
+				}
+			}
+			set_global_flag = cdl_qk_740
+			long_character_event = { id = CANDLE.740 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_741 }
+				had_global_flag = { flag = cdl_pop_on years >= 3 }
+			}
+			set_global_flag = cdl_qk_741
+			long_character_event = { id = CANDLE.741 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_742 }
+				check_variable = { which = global_cdl_flock value >= 5 }
+			}
+			set_global_flag = cdl_qk_742
+			long_character_event = { id = CANDLE.742 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_747 }
+			}
+			set_global_flag = cdl_qk_747
+			long_character_event = { id = CANDLE.747 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_748 }
+			}
+			set_global_flag = cdl_qk_748
+			long_character_event = { id = CANDLE.748 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_749 }
+			}
+			set_global_flag = cdl_qk_749
+			long_character_event = { id = CANDLE.749 days = 3 }
+		}
+		else_if = {
+			limit = {
+				prisoner = no
+				is_adult = yes
+				NOT = { has_global_flag = cdl_qk_750 }
+			}
+			set_global_flag = cdl_qk_750
+			long_character_event = { id = CANDLE.750 days = 3 }
+		}
+	}
+}
+
+# A cadeira, para olhar
+long_character_event = {
+	id = CANDLE.746
+	title = EVTNAME_CANDLE_746
+	desc = {
+		text = EVTDESC_CANDLE_746_e
+		trigger = {
+			has_global_flag = cdl_pop_end
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_746_f
+		trigger = {
+			had_global_flag = { flag = cdl_pop_on years >= 12 }
+			OR = {
+				check_variable = { which = global_cdl_sword value >= 8 }
+				check_variable = { which = global_cdl_flock value >= 8 }
+			}
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+	}
+	desc = {
+		text = EVTDESC_CANDLE_746_c
+		trigger = {
+			NOT = { has_global_flag = cdl_pop_end }
+			NOT = { AND = {
+				had_global_flag = { flag = cdl_pop_on years >= 12 }
+				OR = {
+					check_variable = { which = global_cdl_sword value >= 8 }
+					check_variable = { which = global_cdl_flock value >= 8 }
+				}
+			} }
+		}
+	}
+	picture = GFX_evt_pope
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_pope_story_trigger = yes
+	}
+
+	immediate = {
+		set_variable = { which = cdl_po_shows value = 0 }
+		set_variable = { which = cdl_po_shows which = global_cdl_sword }
+		set_variable = { which = cdl_po_showf value = 0 }
+		set_variable = { which = cdl_po_showf which = global_cdl_flock }
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_746
+		custom_tooltip = { text = cdl_po_ok_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_746
+		trigger = {
+			piety = 300
+			NOT = { has_character_flag = cdl_po_wrote }
+		}
+		piety = -300
+		custom_tooltip = { text = global_cdl_sword_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_sword value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = cdl_po_wrote
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_746
+		trigger = {
+			wealth = 300
+			NOT = { has_character_flag = cdl_po_gave }
+		}
+		wealth = -300
+		custom_tooltip = { text = global_cdl_flock_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_cdl_flock value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = cdl_po_gave
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}

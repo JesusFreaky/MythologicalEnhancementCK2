@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### Teocracias jogáveis e a play do Papa
+
+- **Teocracias jogáveis.** Governo novo, Principado Episcopal (Prince-Bishopric), para 121 bispos e sacerdotes governantes nas datas de 769, 867, 936 e 1066, incluindo o Papa. Ele aparece no lobby como qualquer outro governante. Quem fica com a IA volta a ser uma teocracia comum no primeiro dia, com a eleição papal e a investidura de sempre.
+- **Sucessão.** O reino pertence ao altar e segue o mais velho da Casa. A corte tem sempre dois sucessores, um homem feito e um mais novo, com boa educação e bons traços. Se um deles morre, a Sé acha outro. Quando o governante morre, o jogo continua com o sucessor.
+- **Prepare the Successor.** Decisão para mandar o sucessor aprender: livros, pessoas, fronteira ou contas. Uma vez por sucessor, 150 de piedade.
+- **Prelados cristãos não se casam** (traço Ordained). Bispos jogáveis podem ser cardeais.
+- **Stand in the Conclave.** Um bispo católico jogador pode se candidatar. Na próxima eleição ele fala, paga ou desiste; se vence, recebe o Papado e as terras do rival e continua jogando como Papa.
+- **Seis eventos soltos** da vida de quem governa um altar.
+- **The Chair of the Fisherman, a play do Papa.** Três caminhos (as duas espadas, o pastor, as sete lâmpadas), duas contagens (Sword e Flock), treze capítulos, quatro eventos soltos e três finais. A história é da cadeira: o Papa seguinte continua de onde o outro parou, ou muda de rumo. Liga com Desiderius e a segunda chave, Carlos Magno e a coroação, Constantinopla, Bagdá, os demônios, o Fogo e a Hope. Três artefatos novos. A IA também joga.
+- **Ruler Designer:** origem The Mitre, para abrir uma teocracia em qualquer lugar do mapa, com qualquer fé que não seja muçulmana.
+- **Correção:** o Balm of Fierabras usava um espaço de artefato que não existe e agora pode ser equipado.
+
 ### The Last Candle, etapa 5: Roma, Constantinopla e Papas à altura do cargo (769)
 
 - **Papas preparados:** todo Papa assume com educação alta, sem vícios nem traços que o atrapalhem, e com bons traços. Vale para o Papa do começo da campanha e para cada eleito depois dele.

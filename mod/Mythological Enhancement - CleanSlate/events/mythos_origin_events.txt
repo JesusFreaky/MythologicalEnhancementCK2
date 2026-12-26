@@ -27,6 +27,7 @@ character_event = {
 			trait = rd_twelve
 			trait = rd_caliph
 			trait = rd_key
+			trait = rd_see
 			trait = rd_purple
 		}
 		NOT = { has_character_flag = rd_origin_done }
@@ -466,6 +467,14 @@ character_event = {
 			set_global_flag = rd_key_taken
 			set_character_flag = cdl_key_holder
 			long_character_event = { id = CANDLE.658 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_see
+				NOT = { religion_group = muslim }
+			}
+			set_character_flag = mep_see
+			character_event = { id = SEE.1 days = 1 }
 		}
 		else_if = {
 			limit = {
