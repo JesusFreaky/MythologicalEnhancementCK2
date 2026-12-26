@@ -1770,3 +1770,474 @@ cdl_karl_fall_effect = {
 		character_event = { id = CANDLE.430 days = 1500 random = 2000 }
 	}
 }
+
+# ---- A sombra dos principes: muda so quando o Fogo passa de um grau para outro
+cdl_pit_dark_effect = {
+	if = {
+		limit = {
+			has_global_flag = cdl_fire_4
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_dk_3 }
+			}
+			clr_global_flag = cdl_dk_0
+			clr_global_flag = cdl_dk_1
+			clr_global_flag = cdl_dk_2
+			set_global_flag = cdl_dk_3
+			c_269033 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				add_character_modifier = { name = cdl_dark_3 duration = -1 }
+			}
+			c_269034 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				add_character_modifier = { name = cdl_dark_3 duration = -1 }
+			}
+			c_269035 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				add_character_modifier = { name = cdl_dark_3 duration = -1 }
+			}
+			c_269036 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				add_character_modifier = { name = cdl_dark_3 duration = -1 }
+			}
+			c_269037 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				add_character_modifier = { name = cdl_dark_3 duration = -1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = cdl_fire_3
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_dk_2 }
+			}
+			clr_global_flag = cdl_dk_0
+			clr_global_flag = cdl_dk_1
+			clr_global_flag = cdl_dk_3
+			set_global_flag = cdl_dk_2
+			c_269033 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_2 duration = -1 }
+			}
+			c_269034 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_2 duration = -1 }
+			}
+			c_269035 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_2 duration = -1 }
+			}
+			c_269036 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_2 duration = -1 }
+			}
+			c_269037 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_2 duration = -1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = cdl_fire_2
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_dk_1 }
+			}
+			clr_global_flag = cdl_dk_0
+			clr_global_flag = cdl_dk_2
+			clr_global_flag = cdl_dk_3
+			set_global_flag = cdl_dk_1
+			c_269033 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_1 duration = -1 }
+			}
+			c_269034 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_1 duration = -1 }
+			}
+			c_269035 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_1 duration = -1 }
+			}
+			c_269036 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_1 duration = -1 }
+			}
+			c_269037 = {
+				remove_character_modifier = cdl_dark_0
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_1 duration = -1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			always = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = cdl_dk_0 }
+			}
+			clr_global_flag = cdl_dk_1
+			clr_global_flag = cdl_dk_2
+			clr_global_flag = cdl_dk_3
+			set_global_flag = cdl_dk_0
+			c_269033 = {
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_0 duration = -1 }
+			}
+			c_269034 = {
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_0 duration = -1 }
+			}
+			c_269035 = {
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_0 duration = -1 }
+			}
+			c_269036 = {
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_0 duration = -1 }
+			}
+			c_269037 = {
+				remove_character_modifier = cdl_dark_1
+				remove_character_modifier = cdl_dark_2
+				remove_character_modifier = cdl_dark_3
+				add_character_modifier = { name = cdl_dark_0 duration = -1 }
+			}
+		}
+	}
+}
+
+# ---- Alguem disse o nome: Mammon fica fora por quinze anos e os contratos dele nao valem mais
+cdl_pit_out_mam_effect = {
+	clr_global_flag = cdl_d_out_mam
+	set_global_flag = cdl_d_out_mam
+	c_269037 = { add_character_modifier = { name = cdl_d_banished years = 15 } }
+	any_playable_ruler = {
+		limit = { has_character_flag = cdl_d_sig_mam }
+		clr_character_flag = cdl_d_sig_mam
+		clr_character_flag = cdl_d_fine_mam
+		remove_character_modifier = cdl_d_g_mam
+	}
+}
+
+# ---- Alguem disse o nome: Asmodeus fica fora por quinze anos e os contratos dele nao valem mais
+cdl_pit_out_asm_effect = {
+	clr_global_flag = cdl_d_out_asm
+	set_global_flag = cdl_d_out_asm
+	c_269035 = { add_character_modifier = { name = cdl_d_banished years = 15 } }
+	any_playable_ruler = {
+		limit = { has_character_flag = cdl_d_sig_asm }
+		clr_character_flag = cdl_d_sig_asm
+		clr_character_flag = cdl_d_fine_asm
+		remove_character_modifier = cdl_d_g_asm
+	}
+}
+
+# ---- Alguem disse o nome: Lilith fica fora por quinze anos e os contratos dele nao valem mais
+cdl_pit_out_lil_effect = {
+	clr_global_flag = cdl_d_out_lil
+	set_global_flag = cdl_d_out_lil
+	c_269036 = { add_character_modifier = { name = cdl_d_banished years = 15 } }
+	any_playable_ruler = {
+		limit = { has_character_flag = cdl_d_sig_lil }
+		clr_character_flag = cdl_d_sig_lil
+		clr_character_flag = cdl_d_fine_lil
+		remove_character_modifier = cdl_d_g_lil
+	}
+}
+
+# ---- Alguem disse o nome: Beelzebub fica fora por quinze anos e os contratos dele nao valem mais
+cdl_pit_out_bee_effect = {
+	clr_global_flag = cdl_d_out_bee
+	set_global_flag = cdl_d_out_bee
+	c_269034 = { add_character_modifier = { name = cdl_d_banished years = 15 } }
+	any_playable_ruler = {
+		limit = { has_character_flag = cdl_d_sig_bee }
+		clr_character_flag = cdl_d_sig_bee
+		clr_character_flag = cdl_d_fine_bee
+		remove_character_modifier = cdl_d_g_bee
+	}
+}
+
+# ---- Alguem disse o nome: the Stranger fica fora por quinze anos e os contratos dele nao valem mais
+cdl_pit_out_luc_effect = {
+	clr_global_flag = cdl_d_out_luc
+	set_global_flag = cdl_d_out_luc
+	c_269033 = { add_character_modifier = { name = cdl_d_banished years = 15 } }
+	any_playable_ruler = {
+		limit = { has_character_flag = cdl_d_sig_luc }
+		clr_character_flag = cdl_d_sig_luc
+		clr_character_flag = cdl_d_fine_luc
+		remove_character_modifier = cdl_d_g_luc
+	}
+}
+
+# ---- Um dos principes que esta no mundo vem oferecer um contrato
+cdl_pit_offer_effect = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_global_flag = cdl_d_2
+					NOT = { has_global_flag = cdl_d_out_mam }
+					NOT = { has_character_flag = cdl_d_sig_mam }
+				}
+				AND = {
+					has_global_flag = cdl_d_2
+					NOT = { has_global_flag = cdl_d_out_asm }
+					NOT = { has_character_flag = cdl_d_sig_asm }
+				}
+				AND = {
+					has_global_flag = cdl_d_3
+					NOT = { has_global_flag = cdl_d_out_lil }
+					NOT = { has_character_flag = cdl_d_sig_lil }
+				}
+				AND = {
+					has_global_flag = cdl_d_3
+					NOT = { has_global_flag = cdl_d_out_bee }
+					NOT = { has_character_flag = cdl_d_sig_bee }
+				}
+				AND = {
+					has_global_flag = cdl_d_hat
+					NOT = { has_global_flag = cdl_d_out_luc }
+					NOT = { has_character_flag = cdl_d_sig_luc }
+				}
+			}
+		}
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_global_flag = cdl_d_2
+							NOT = { has_global_flag = cdl_d_out_mam }
+							NOT = { has_character_flag = cdl_d_sig_mam }
+						}
+					}
+				}
+				long_character_event = { id = CANDLE.471 days = 20 random = 100 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_global_flag = cdl_d_2
+							NOT = { has_global_flag = cdl_d_out_asm }
+							NOT = { has_character_flag = cdl_d_sig_asm }
+						}
+					}
+				}
+				long_character_event = { id = CANDLE.472 days = 20 random = 100 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_global_flag = cdl_d_3
+							NOT = { has_global_flag = cdl_d_out_lil }
+							NOT = { has_character_flag = cdl_d_sig_lil }
+						}
+					}
+				}
+				long_character_event = { id = CANDLE.473 days = 20 random = 100 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_global_flag = cdl_d_3
+							NOT = { has_global_flag = cdl_d_out_bee }
+							NOT = { has_character_flag = cdl_d_sig_bee }
+						}
+					}
+				}
+				long_character_event = { id = CANDLE.474 days = 20 random = 100 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_global_flag = cdl_d_hat
+							NOT = { has_global_flag = cdl_d_out_luc }
+							NOT = { has_character_flag = cdl_d_sig_luc }
+						}
+					}
+				}
+				long_character_event = { id = CANDLE.475 days = 20 random = 100 }
+			}
+		}
+	}
+}
+
+# ---- As tramas encontram o Inferno. So corre de oito em oito anos, e cada personagem so recebe a dele uma vez
+cdl_pit_links_effect = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_global_flag = cdl_d_lk }
+				had_global_flag = { flag = cdl_d_lk years >= 8 }
+			}
+		}
+		clr_global_flag = cdl_d_lk
+		set_global_flag = cdl_d_lk
+		any_playable_ruler = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+			}
+			if = {
+				limit = {
+					is_vlad_story_trigger = yes
+					NOT = { has_character_flag = cdl_d_l510 }
+				}
+				set_character_flag = cdl_d_l510
+				long_character_event = { id = CANDLE.510 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					is_vilkas_story_trigger = yes
+					NOT = { has_character_flag = cdl_d_l511 }
+				}
+				set_character_flag = cdl_d_l511
+				long_character_event = { id = CANDLE.511 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					any_courtier = {
+						has_character_flag = is_merlin
+						is_alive = yes
+					}
+					NOT = { has_character_flag = cdl_d_l512 }
+				}
+				set_character_flag = cdl_d_l512
+				long_character_event = { id = CANDLE.512 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					trait = mythos_giant
+					NOT = { has_character_flag = cdl_d_l513 }
+				}
+				set_character_flag = cdl_d_l513
+				long_character_event = { id = CANDLE.513 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					trait = lich
+					NOT = { has_character_flag = cdl_d_l514 }
+				}
+				set_character_flag = cdl_d_l514
+				long_character_event = { id = CANDLE.514 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					trait = dragon
+					NOT = { trait = god }
+					NOT = { has_character_flag = tiamat_avatar }
+					NOT = { has_character_flag = cdl_d_l515 }
+				}
+				set_character_flag = cdl_d_l515
+				long_character_event = { id = CANDLE.515 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					has_character_flag = garsh_bearer
+					NOT = { has_character_flag = cdl_d_l516 }
+				}
+				set_character_flag = cdl_d_l516
+				long_character_event = { id = CANDLE.516 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					has_character_flag = pharaoh_king
+					NOT = { has_character_flag = cdl_d_l517 }
+				}
+				set_character_flag = cdl_d_l517
+				long_character_event = { id = CANDLE.517 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					has_character_flag = last_dragonborn
+					NOT = { has_character_flag = cdl_d_l518 }
+				}
+				set_character_flag = cdl_d_l518
+				long_character_event = { id = CANDLE.518 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					controls_religion = yes
+					cdl_faithful_trigger = yes
+					NOT = { has_character_flag = cdl_d_l519 }
+				}
+				set_character_flag = cdl_d_l519
+				long_character_event = { id = CANDLE.519 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					has_character_flag = tiamat_avatar
+					NOT = { has_character_flag = cdl_d_l520 }
+				}
+				set_character_flag = cdl_d_l520
+				long_character_event = { id = CANDLE.520 days = 60 random = 700 }
+			}
+			else_if = {
+				limit = {
+					trait = cdl_karl_devil
+					NOT = { trait = cdl_prophet_evil }
+					NOT = { trait = cdl_clerk }
+					NOT = { has_character_flag = cdl_d_l521 }
+				}
+				set_character_flag = cdl_d_l521
+				long_character_event = { id = CANDLE.521 days = 60 random = 700 }
+			}
+		}
+	}
+}

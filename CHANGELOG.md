@@ -2,6 +2,18 @@
 
 ## Em develop
 
+### The Last Candle, etapa 4: os demônios
+
+- **Cinco príncipes do Inferno**, que chegam aos poucos e nunca começam com terra em 769: Lúcifer (o Estranho, que um dia tira o chapéu), Belzebu, Asmodeu, Lilith e Mammon. Cada um tem artefato, linhagem e contratos: o presente vem na hora, e a conta chega de 10 a 14 anos depois. Dá para procurar o nome verdadeiro de cada um e o Anel de Salomão.
+- **Drogo e Pepin:** o destino dos gêmeos agora é fixo. Drogo é o herói que carrega a tocha; Pepin cai, prega contra o mundo e vira o Profeta do Inferno. As escolhas do Carlos Magno e dos dois irmãos não mudam quem cai: mudam o tamanho do exército que o Pepin traz de volta e a força do Drogo.
+- **Evento global:** a transformação do Pepin chega a todos os jogadores, com texto próprio para fiéis, monstros e as outras fés, e mexe com o Fogo e a Hope. Anos depois ele volta para buscar a metade da coroa, com guerra, duelo ou o próprio Carlos Magno no meio.
+- **Clerk of the Pit:** play nova, por decisão ou por origem do Ruler Designer: escrever contratos, quatro promoções e três finais para o arquivo do Inferno.
+- **Ligações:** os príncipes têm história própria com Vlad, Vilkas, Merlin, os gigantes, os liches, os dragões, Garshasp, Ramesses, o Dragonborn, a Tiamat, os chefes de fé e os Carolíngios caídos.
+- **Traço de demônio refeito:** era forte demais. Combate de 125 para 50, intriga de 30 para 8, marcial de 20 para 5, aprendizado de 15 para 3 e vida de 10 para 4, sem bônus de diplomacia ou administração, com menos filhos e vassalos desconfiados. O ódio das outras fés caiu de 200 para 60.
+- **Traços novos:** demônio, Profeta do Inferno, portador da tocha, filho de anjo, filho de demônio e Clerk of the Pit, todos com ícone.
+- **Retratos próprios** para os seis anjos, os cinco príncipes, o Pepin transformado e os Carolíngios caídos.
+- Falta testar em jogo. Precisa de campanha nova.
+
 ### Mais heróis, a linhagem do Carlos Magno e o Dragonborn
 
 - **Heróis da IA:** quatro ao mesmo tempo no começo: Carlos Magno, Arthur (aos 16 anos) e mais dois, com pelo menos um muçulmano. São cinco com o Fogo no grau 4 e seis no grau 5. Quando um morre, outro é chamado em até um ano. Os heróis de players não entram na conta.

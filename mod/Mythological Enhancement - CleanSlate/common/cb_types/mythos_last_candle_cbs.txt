@@ -127,3 +127,47 @@ cdl_reclaim = {
 		}
 	}
 }
+
+cdl_prophet_war = {
+	name = CB_NAME_CDL_PROPHET
+	war_name = WAR_NAME_CDL_PROPHET
+	sprite = 17
+	truce_days = 0
+	attacker_can_call_allies = no
+
+	can_use = {
+		ROOT = { has_character_flag = cdl_prophet_twin }
+	}
+
+	on_success = {
+		custom_tooltip = { text = cdl_tw_win_tt }
+		defender = {
+			show_scope_change = no
+			prestige = -500
+			hidden_effect = { character_event = { id = CANDLE.563 } }
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = { text = cdl_tw_lose_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 1500
+			hidden_effect = { character_event = { id = CANDLE.564 } }
+		}
+	}
+
+	on_reverse_demand = {
+		custom_tooltip = { text = cdl_tw_lose_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 1500
+			hidden_effect = { character_event = { id = CANDLE.564 } }
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+}
