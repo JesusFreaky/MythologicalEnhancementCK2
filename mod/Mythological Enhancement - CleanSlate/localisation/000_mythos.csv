@@ -4226,7 +4226,7 @@ sm_hunt_desc;Ride out to hunt a beast that troubles the countryside.\n§YWhat it 
 sm_hunt_power_desc;§YIntrigue decision§!, once a year: hunt a beast in the wild (wolf, ghoul, spirit, troll or wyvern). Win §GValor, Prestige and Piety§!, sometimes a §Ytrophy§!. §RLosing can wound you, or worse§!.;;;;;;;;;;;;;x
 sm_purge;Hunt this Abomination;;;;;;;;;;;;;x
 sm_purge_desc;This one is a §Rmonster§!. Track it down and end it.\n§YWhat it does:§! you face it in 3 months, and either of you may fall. You can do it again after 3 years.;;;;;;;;;;;;;x
-sm_purge_power_desc;§GRight-click§! the portrait of a vampire, werewolf, undead, giant or other creature within reach. After §Y3 months§! of tracking, you face it: §Ghigher Combat wins§!, and §Yhunter weapons§! help. Costs §Y300 Valor§!, once every 3 years. §RIf you lose, you may die§!.;;;;;;;;;;;;;x
+sm_purge_power_desc;§GRight-click§! the portrait of a vampire, werewolf, undead, giant or other creature within reach. After §Y3 months§! of tracking, you face it: §Ghigher Combat wins§!, and §Yhunter weapons§! help. Costs §Y300 Valor§!, once every 3 years. §RIf you lose, you may die§!. §YAgainst a player, it is a duel: first to win 2 rounds§!.;;;;;;;;;;;;;x
 sm_forge;Forge a Hunter's Weapon;;;;;;;;;;;;;x
 sm_forge_desc;Commission a weapon blessed and made for the hunt.\n§YWhat it does:§! in 3 months you choose one that you do not have: the chain-whip, the crossbow, the silver sword or the longcoat.;;;;;;;;;;;;;x
 sm_forge_power_desc;§YIntrigue decision§!: pay §Y150 gold and 200 Valor§!, and in §Y3 months§! choose a weapon: §YSilvered Chain-Whip§! (vampires), §YSunsteel Crossbow§! (undead), §YBlessed Silver Sword§! (werewolves) or §YHunter's Longcoat§!. Once every 3 years.;;;;;;;;;;;;;x
@@ -4243,7 +4243,7 @@ sm_relic_tt;In §Y1 year§! the search will end.;;;;;;;;;;;;;x
 sm_conditioning_tt;Your §YConditioning§! rises by one level.;;;;;;;;;;;;;x
 sm_hunt_safe_tt;Slower and safer: §Gbetter odds§!.;;;;;;;;;;;;;x
 sm_hunt_bold_tt;Faster and riskier: §Gmore Valor and Prestige§!, but §Rlosing always hurts§!.;;;;;;;;;;;;;x
-sm_purge_start_tt;In §Y3 months§! you will face it.;;;;;;;;;;;;;x
+sm_purge_start_tt;In §Y3 months§! you will face it. If it is a player, you both fight a duel: §Yfirst to win 2 rounds§!;;;;;;;;;;;;;x
 sm_conditioning_1;Conditioning I;;;;;;;;;;;;;x
 sm_conditioning_1_desc;Training with the Order of Saint Michael.;;;;;;;;;;;;;x
 sm_conditioning_2;Conditioning II;;;;;;;;;;;;;x
@@ -4298,13 +4298,13 @@ EVTDESC_SMICHAEL.23;The beast was stronger than expected. [Root.GetFirstName] ba
 EVTOPTA_SMICHAEL.23;"Next time.";;;;;;;;;;;;;x
 EVTDESC_SMICHAEL.30;The signs are clear: [sm_prey.GetTitledName] is an §Rabomination§!. [Root.GetFirstName] gathers silver, stakes and holy water, and sets out on the trail.;;;;;;;;;;;;;x
 EVTOPTA_SMICHAEL.30;"It ends with me.";;;;;;;;;;;;;x
-EVTDESC_SMICHAEL.32;After weeks on the trail, hunter and monster meet at last. When it is over, [sm_prey.GetFirstName] lies dead, and [Root.GetFirstName] stands.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.32;You killed [sm_prey.GetFirstName] in a duel.;;;;;;;;;;;;;x
 EVTOPTA_SMICHAEL.32;"One less abomination in God's world.";;;;;;;;;;;;;x
-EVTDESC_SMICHAEL.33;[sm_prey.GetFirstName] was waiting. The fight is brutal and short, and [Root.GetFirstName] is thrown down, broken and bleeding, as the creature walks away.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.33;[sm_prey.GetFirstName] beat you in a duel, and walks away.;;;;;;;;;;;;;x
 EVTOPTA_SMICHAEL.33;"I failed...";;;;;;;;;;;;;x
 EVTDESC_SMICHAEL.34;The trail goes cold: the creature is gone, dead or out of reach. The Order returns part of the cost.;;;;;;;;;;;;;x
 EVTOPTA_SMICHAEL.34;"It will surface again.";;;;;;;;;;;;;x
-EVTDESC_SMICHAEL.35;Your servants have seen a stranger asking questions in the villages, a hunter of the §YOrder of Saint Michael§!. §RSomeone is on your trail§!, and will strike within months.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.35;A hunter of the §YOrder of Saint Michael§! is on your trail. In about 2 months §Ryou will have to fight a duel§!.;;;;;;;;;;;;;x
 EVTOPTA_SMICHAEL.35;"Let them come.";;;;;;;;;;;;;x
 EVTDESC_SMICHAEL.40;The Order's smiths have the silver, the oils and the blessings ready. Which weapon will they make for [Root.GetFirstName]?;;;;;;;;;;;;;x
 EVTOPTA_SMICHAEL.40;The Silvered Chain-Whip.;;;;;;;;;;;;;x
@@ -4486,3 +4486,22 @@ chivalry_odds_hopeless;Chance of victory: §Rvery low (about 5%)§!. Your rival ha
 chivalry_odds_why;§YWhy:§! combat skill counts traits like §YPowerful§!, races (giants, werewolves, vampires, dragons), magic (§YDestruction§!, §YWard of Flame§!), conditioning and artifacts. Each 10 combat of difference §Gdoubles§! the odds, strong characters count twice, and creature counters (werewolf against vampire, hunter against monster, lich against undead) make the chance §Gfour times§! better.;;;;;;;;;;;;;x
 ERA_CHAR_NAME_144000;Haraldr Halfdansson;;;;;;;;;;;;;x
 ERA_CHAR_INFO_144000;Haraldr is very young and holds only the land around Viken. A proud woman refused him because he was not king of all Norway, so he swore not to cut or comb his hair until he was. Break the petty kings one by one, choose between the old ways and the new, and earn the name Fairhair. Then his sons will fight over all of it.;;;;;;;;;;;;;x
+EVTNAME_SMICHAEL.36;Duel with [sm_prey.GetFirstName];;;;;;;;;;;;;x
+EVTNAME_SMICHAEL.37;Duel with [sm_hunter.GetFirstName];;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.36_start;You have found [sm_prey.GetTitledFirstName], and there is no way out for either of you. First to win §Y2 rounds§! wins. Your choice matters most, and higher Combat helps.\n\n§RIf you lose, you may be hurt or killed§!. If you win, they die.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.37_start;[sm_hunter.GetTitledFirstName], a hunter of the Order of Saint Michael, has found you. First to win §Y2 rounds§! wins. Your choice matters most, and higher Combat helps.\n\n§RIf you lose, you die§!. If you win, the hunter may be hurt or killed.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.39;[sm_hunter.GetFirstName] is beaten, and you walk away alive. You gain §G100 Prestige§!.;;;;;;;;;;;;;x
+EVTOPTA_SMICHAEL.39;Do not come back.;;;;;;;;;;;;;x
+sm_st_strike_tt;§GBeats a Feint§!. §RLoses to a Guard§!;;;;;;;;;;;;;x
+sm_st_guard_tt;§GBeats a Strike§!. §RLoses to a Feint§!;;;;;;;;;;;;;x
+sm_st_feint_tt;§GBeats a Guard§!. §RLoses to a Strike§!;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.36_won;You §Gwon§! that round. Score: you §Y[Root.sm_duel_mine.GetValue]§!, them §Y[Root.sm_duel_theirs.GetValue]§!. First to 2 wins.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.36_lost;You §Rlost§! that round. Score: you §Y[Root.sm_duel_mine.GetValue]§!, them §Y[Root.sm_duel_theirs.GetValue]§!. First to 2 wins.;;;;;;;;;;;;;x
+EVTOPTA_SMICHAEL.36;Strike hard;;;;;;;;;;;;;x
+EVTOPTB_SMICHAEL.36;Guard and counter;;;;;;;;;;;;;x
+EVTOPTC_SMICHAEL.36;Feint;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.37_won;You §Gwon§! that round. Score: you §Y[Root.sm_duel_mine.GetValue]§!, them §Y[Root.sm_duel_theirs.GetValue]§!. First to 2 wins.;;;;;;;;;;;;;x
+EVTDESC_SMICHAEL.37_lost;You §Rlost§! that round. Score: you §Y[Root.sm_duel_mine.GetValue]§!, them §Y[Root.sm_duel_theirs.GetValue]§!. First to 2 wins.;;;;;;;;;;;;;x
+EVTOPTA_SMICHAEL.37;Strike hard;;;;;;;;;;;;;x
+EVTOPTB_SMICHAEL.37;Guard and counter;;;;;;;;;;;;;x
+EVTOPTC_SMICHAEL.37;Feint;;;;;;;;;;;;;x

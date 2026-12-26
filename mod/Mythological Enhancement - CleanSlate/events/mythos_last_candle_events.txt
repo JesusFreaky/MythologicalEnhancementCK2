@@ -45626,6 +45626,7 @@ character_event = {
 	immediate = {
 		set_variable = { which = cdl_show which = global_cdl_hope }
 		set_variable = { which = cdl_show_t which = global_cdl_fire }
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } }
 		change_variable = { which = cdl_banners value = 0 }
 		change_variable = { which = cdl_stores value = 0 }
 		change_variable = { which = cdl_debts value = 0 }
@@ -45689,5 +45690,13 @@ character_event = {
 
 	option = {
 		name = EVTOPTH_CANDLE_751
+		trigger = {
+			trait = werewolf OR = { is_vilkas_story_trigger = yes has_character_flag = bm_wolf_king }
+		}
+		custom_tooltip = { text = cdl_prog_fenrir_tt }
+	}
+
+	option = {
+		name = EVTOPTI_CANDLE_751
 	}
 }

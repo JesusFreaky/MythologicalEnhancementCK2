@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Duelo na caçada e Fenrir mais claro
+
+- **Hunt the Abomination** contra um jogador agora é um duelo interativo: vence quem ganhar duas rodadas. Em cada uma os dois escolhem Strike, Guard ou Feint, sem ver a escolha do outro. O golpe certo pesa mais, e o combate pessoal e as armas de caçador também contam. Contra a IA continua como antes.
+- **Fenrir:** os sonhos têm textos curtos, dizem quem ele é e mostram a corrente (de 0 a 90) e o que acontece em cada ponto. As opções dizem o que fazem.
+- A corrente também aparece em **Guide: My Progress** para o Vilkas ou o rei dos lobos, e o guia virou **Guide: Werewolf Packs and Fenrir**.
+- Os outros lobisomens jogadores não recebem mais a janela dos cães uivando.
+- Ainda não testado em jogo.
+
 ### Drogo à frente do Pepin
 - Os traços do Pepin somavam bem mais combate que os do Drogo em todas as fases. Agora o Drogo fica à frente nas duas.
 - Aos 16 anos: Drogo ganha 40 de combate e 2 de marcial; Pepin, 30 e 2.
