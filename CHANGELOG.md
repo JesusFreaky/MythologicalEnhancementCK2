@@ -11,6 +11,7 @@
 - **Onze traços novos de ofício**, um para cada anjo e príncipe, com atributos altos na área de cada um. Todos têm educação de nível máximo.
 - **Penalidades menores** para anjos, príncipes e deuses quando a Hope, o Fogo ou a fé estão baixos.
 - **13 artefatos e 11 linhagens novos** para os deuses gregos e nórdicos que ainda não tinham os seus.
+- **Vilkas** da IA não entra mais nos duelos de alcateia com lobos da IA. Um jogador ainda pode desafiá-lo, e o jogador que for o Vilkas ainda pode ser desafiado.
 - **Garshasp** começa com 10 pontos a menos de marcial.
 - **Religiões novas**: The Host (anjos) e The Refusal (príncipes). Ninguém pode ser convertido para elas ou a partir delas.
 - **Governos novos**: Celestial Choir e Court of the Pit, com ícones próprios.

@@ -22,6 +22,17 @@ decisions = {
 				}
 			}
 			NOT = { has_character_modifier = challenged_liege }
+			# Vilkas: enquanto for da IA, nenhum lobo da IA disputa a alcateia dele, nem ele a de outro
+			OR = {
+				ai = no
+				NOR = {
+					is_vilkas_story_trigger = yes
+					liege = {
+						ai = yes
+						is_vilkas_story_trigger = yes
+					}
+				}
+			}
 			age = 16
 		}
 		allow = {
