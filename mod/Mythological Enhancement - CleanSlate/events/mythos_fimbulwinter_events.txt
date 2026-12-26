@@ -1,6 +1,6 @@
 namespace = FIMBUL
 # Mythological Enhancement: Fimbulwinter, a trama germanica. Gerado por fimbulwinter-geradores
-# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon
+# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon | 400-489 os oito gigantes
 
 # Comeco em 769: a escolha de rumo
 character_event = {
@@ -13898,6 +13898,4563 @@ long_character_event = {
 				factor = 3
 				trait = kind
 			}
+		}
+	}
+}
+
+# Comeco: os oito gigantes, nas quatro datas
+character_event = {
+	id = FIMBUL.400
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 268631
+		NOT = { has_global_flag = gia_on }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = gia_on
+		}
+		set_variable = { which = global_gia_bill value = 0 }
+		c_268631 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_thrym
+			long_character_event = { id = FIMBUL.410 days = 20 }
+		}
+		c_268633 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_hrungnir
+			long_character_event = { id = FIMBUL.410 days = 21 }
+		}
+		c_268635 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_thjazi
+			long_character_event = { id = FIMBUL.410 days = 22 }
+		}
+		c_268637 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_geirrod
+			long_character_event = { id = FIMBUL.410 days = 23 }
+		}
+		c_268639 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_hymir
+			long_character_event = { id = FIMBUL.410 days = 24 }
+		}
+		c_268641 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_suttung
+			long_character_event = { id = FIMBUL.410 days = 25 }
+		}
+		c_268643 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_hyrrokkin
+			long_character_event = { id = FIMBUL.410 days = 26 }
+		}
+		c_268645 = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_jarnsaxa
+			long_character_event = { id = FIMBUL.410 days = 27 }
+		}
+	}
+}
+
+# Relogio anual dos gigantes: um capitulo por ano
+character_event = {
+	id = FIMBUL.401
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+		has_character_flag = gia_way
+		is_landed = yes
+		is_adult = yes
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = gia_thrym
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.411 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_thrym
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.412 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_thrym
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.413 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hrungnir
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.414 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hrungnir
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.415 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hrungnir
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.416 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_thjazi
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.417 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_thjazi
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.418 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_thjazi
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.419 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_geirrod
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.420 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_geirrod
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.421 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_geirrod
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.422 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hymir
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.423 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hymir
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.424 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hymir
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.425 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_suttung
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.426 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_suttung
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.427 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_suttung
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.428 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hyrrokkin
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.429 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hyrrokkin
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.430 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_hyrrokkin
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.431 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_jarnsaxa
+				NOT = { has_character_flag = gia_c1 }
+			}
+			set_character_flag = gia_c1
+			long_character_event = { id = FIMBUL.432 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_jarnsaxa
+				NOT = { has_character_flag = gia_c2 }
+				had_character_flag = {
+					flag = gia_c1
+					years = 2
+				}
+			}
+			set_character_flag = gia_c2
+			long_character_event = { id = FIMBUL.433 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = gia_jarnsaxa
+				NOT = { has_character_flag = gia_c3 }
+				had_character_flag = {
+					flag = gia_c2
+					years = 2
+				}
+			}
+			set_character_flag = gia_c3
+			long_character_event = { id = FIMBUL.434 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { has_character_flag = gia_p_cool }
+					had_character_flag = {
+						flag = gia_p_cool
+						years = 3
+					}
+				}
+			}
+			clr_character_flag = gia_p_cool
+			set_character_flag = gia_p_cool
+			character_event = { id = FIMBUL.402 days = 20 random = 200 }
+		}
+	}
+}
+
+# Sorteia um evento da estrada dos gigantes
+character_event = {
+	id = FIMBUL.402
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_450
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							NOT = { trait = giant_eldjotnar }
+						}
+					}
+				}
+				set_character_flag = gia_p_450
+				long_character_event = { id = FIMBUL.450 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_451
+				}
+				set_character_flag = gia_p_451
+				long_character_event = { id = FIMBUL.451 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_452
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_global_flag = gia_on
+							is_landed = yes
+						}
+					}
+				}
+				set_character_flag = gia_p_452
+				long_character_event = { id = FIMBUL.452 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_453
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							war = no
+						}
+					}
+				}
+				set_character_flag = gia_p_453
+				long_character_event = { id = FIMBUL.453 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_454
+				}
+				set_character_flag = gia_p_454
+				long_character_event = { id = FIMBUL.454 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_455
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							capital_scope = {
+								any_neighbor_province = {
+									religion_group = christian
+								}
+							}
+						}
+					}
+				}
+				set_character_flag = gia_p_455
+				long_character_event = { id = FIMBUL.455 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_456
+				}
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							c_268500 = { is_alive = yes }
+						}
+					}
+				}
+				set_character_flag = gia_p_456
+				long_character_event = { id = FIMBUL.456 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					has_character_flag = gia_p_457
+				}
+				set_character_flag = gia_p_457
+				long_character_event = { id = FIMBUL.457 }
+			}
+		}
+	}
+}
+
+# Rumo de cada gigante
+long_character_event = {
+	id = FIMBUL.410
+	title = EVTNAME_FIMBUL_410
+	desc = {
+		text = EVTDESC_FIMBUL_410_thrym
+		trigger = {
+			has_character_flag = gia_thrym
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_hrungnir
+		trigger = {
+			has_character_flag = gia_hrungnir
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_thjazi
+		trigger = {
+			has_character_flag = gia_thjazi
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_geirrod
+		trigger = {
+			has_character_flag = gia_geirrod
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_hymir
+		trigger = {
+			has_character_flag = gia_hymir
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_suttung
+		trigger = {
+			has_character_flag = gia_suttung
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_hyrrokkin
+		trigger = {
+			has_character_flag = gia_hyrrokkin
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_410_jarnsaxa
+		trigger = {
+			has_character_flag = gia_jarnsaxa
+		}
+	}
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_410
+		hidden_effect = {
+			set_character_flag = gia_way
+			set_character_flag = gia_w_alone
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_way_alone
+				}
+				remove_character_modifier = gia_way_alone
+			}
+		}
+		add_character_modifier = { name = gia_way_alone duration = -1 }
+		prestige = 100
+		custom_tooltip = { text = gia_alone_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = gia_thrym
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = gia_geirrod
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = gia_hrungnir
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_410
+		hidden_effect = {
+			set_character_flag = gia_way
+			set_character_flag = gia_w_table
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_way_table
+				}
+				remove_character_modifier = gia_way_table
+			}
+		}
+		add_character_modifier = { name = gia_way_table duration = -1 }
+		custom_tooltip = { text = gia_table_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = gia_suttung
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = gia_thjazi
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = gia_jarnsaxa
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_410
+		hidden_effect = {
+			set_character_flag = gia_way
+			set_character_flag = gia_w_thaw
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_way_thaw
+				}
+				remove_character_modifier = gia_way_thaw
+			}
+		}
+		add_character_modifier = { name = gia_way_thaw duration = -1 }
+		capital_scope = { add_province_modifier = { name = gia_turnips duration = -1 } }
+		custom_tooltip = { text = gia_thaw_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = gia_hymir
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = gia_hyrrokkin
+			}
+		}
+	}
+}
+
+# Thrym, capitulo 1
+long_character_event = {
+	id = FIMBUL.411
+	title = EVTNAME_FIMBUL_411
+	desc = EVTDESC_FIMBUL_411
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_thrym
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_411
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_hammer_deep
+				}
+				remove_character_modifier = gia_hammer_deep
+			}
+		}
+		add_character_modifier = { name = gia_hammer_deep duration = -1 }
+		custom_tooltip = { text = gia_faith_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -3 }
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_411
+		hidden_effect = {
+			set_character_flag = gia_t_bride
+		}
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		prestige = 150
+		custom_tooltip = { text = gia_t_bride_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_411
+		wealth = 200
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		change_intrigue = 1
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Thrym, capitulo 2
+long_character_event = {
+	id = FIMBUL.412
+	title = EVTNAME_FIMBUL_412
+	desc = {
+		text = EVTDESC_FIMBUL_412_bride
+		trigger = {
+			has_character_flag = gia_t_bride
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_412_other
+		trigger = {
+			NOT = { has_character_flag = gia_t_bride }
+		}
+	}
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_thrym
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_412
+		custom_tooltip = { text = gia_veil_tt }
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_veil }
+			}
+			add_artifact = gia_veil
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_bride_wise
+				}
+				remove_character_modifier = gia_bride_wise
+			}
+		}
+		add_character_modifier = { name = gia_bride_wise duration = -1 }
+		custom_tooltip = { text = gia_faith_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -4 }
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_412
+		random_list = {
+			45 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				custom_tooltip = { text = gia_brawl_w_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_bride_hall
+						}
+						remove_character_modifier = gia_bride_hall
+					}
+				}
+				add_character_modifier = { name = gia_bride_hall duration = -1 }
+				prestige = 500
+				custom_tooltip = { text = gia_faith_down_5_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = -5 }
+				}
+				custom_tooltip = { text = gia_bill_up_1_tt }
+				hidden_effect = {
+					change_variable = { which = global_gia_bill value = 1 }
+				}
+			}
+			55 = {
+				custom_tooltip = { text = gia_brawl_l_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_bride_beaten
+						}
+						remove_character_modifier = gia_bride_beaten
+					}
+				}
+				add_character_modifier = { name = gia_bride_beaten years = 10 }
+				add_trait = wounded
+				custom_tooltip = { text = gia_faith_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = 3 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_412
+		prestige = 200
+		change_diplomacy = 2
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		custom_tooltip = { text = gia_dance_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+}
+
+# Thrym, capitulo 3
+long_character_event = {
+	id = FIMBUL.413
+	title = EVTNAME_FIMBUL_413
+	desc = EVTDESC_FIMBUL_413
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_thrym
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_413
+		prestige = 600
+		custom_tooltip = { text = gia_bill_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 3 }
+		}
+		custom_tooltip = { text = gia_faith_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -4 }
+		}
+		change_martial = 2
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_413
+		change_diplomacy = 3
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_thor_writes
+				}
+				remove_character_modifier = gia_thor_writes
+			}
+		}
+		add_character_modifier = { name = gia_thor_writes duration = -1 }
+		custom_tooltip = { text = gia_faith_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 5 }
+		}
+		custom_tooltip = { text = gia_bill_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -2 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_413
+		wealth = 500
+		change_stewardship = 2
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Hrungnir, capitulo 1
+long_character_event = {
+	id = FIMBUL.414
+	title = EVTNAME_FIMBUL_414
+	desc = EVTDESC_FIMBUL_414
+	picture = GFX_evt_horsemanship
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hrungnir
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_414
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 1.5
+					martial >= 18
+				}
+				custom_tooltip = { text = gia_race_w_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_race_won
+						}
+						remove_character_modifier = gia_race_won
+					}
+				}
+				add_character_modifier = { name = gia_race_won duration = -1 }
+				prestige = 400
+				custom_tooltip = { text = gia_faith_down_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = -3 }
+				}
+				custom_tooltip = { text = gia_bill_up_2_tt }
+				hidden_effect = {
+					change_variable = { which = global_gia_bill value = 2 }
+				}
+			}
+			50 = {
+				custom_tooltip = { text = gia_race_l_tt }
+				prestige = -100
+				custom_tooltip = { text = gia_faith_up_2_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = 2 }
+				}
+				change_learning = 1
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.3
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_414
+		change_intrigue = 2
+		custom_tooltip = { text = gia_bill_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 3 }
+		}
+		custom_tooltip = { text = gia_bet_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_414
+		wealth = -100
+		prestige = 100
+		change_diplomacy = 1
+		custom_tooltip = { text = gia_cows_tt }
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+}
+
+# Hrungnir, capitulo 2
+long_character_event = {
+	id = FIMBUL.415
+	title = EVTNAME_FIMBUL_415
+	desc = EVTDESC_FIMBUL_415
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hrungnir
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_415
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_drunk
+				}
+				remove_character_modifier = gia_drunk
+			}
+		}
+		add_character_modifier = { name = gia_drunk years = 15 }
+		prestige = 400
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		custom_tooltip = { text = gia_toast_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_415
+		change_diplomacy = 2
+		prestige = -50
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = gia_walk_tt }
+		hidden_effect = {
+			set_character_flag = gia_h_sober
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				trait = temperate
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_415
+		wealth = 250
+		change_intrigue = 1
+		custom_tooltip = { text = gia_faith_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -1 }
+		}
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2.5
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Hrungnir, capitulo 3
+long_character_event = {
+	id = FIMBUL.416
+	title = EVTNAME_FIMBUL_416
+	desc = EVTDESC_FIMBUL_416
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hrungnir
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_416
+		random_list = {
+			45 = {
+				modifier = {
+					factor = 1.5
+					OR = {
+						combat_rating >= 120
+						has_character_flag = gia_h_sober
+					}
+				}
+				custom_tooltip = { text = gia_duel_w_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_stone_heart
+						}
+						remove_character_modifier = gia_stone_heart
+					}
+				}
+				add_character_modifier = { name = gia_stone_heart duration = -1 }
+				prestige = 800
+				custom_tooltip = { text = gia_faith_down_6_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = -6 }
+				}
+				custom_tooltip = { text = gia_bill_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_gia_bill value = 3 }
+				}
+			}
+			55 = {
+				custom_tooltip = { text = gia_duel_l_tt }
+				add_trait = wounded
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_stone_heart
+						}
+						remove_character_modifier = gia_stone_heart
+					}
+				}
+				add_character_modifier = { name = gia_stone_heart duration = -1 }
+				custom_tooltip = { text = gia_faith_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = 3 }
+				}
+			}
+		}
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_416
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_clay
+				}
+				remove_character_modifier = gia_clay
+			}
+		}
+		add_character_modifier = { name = gia_clay duration = -1 }
+		prestige = -200
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		change_stewardship = 1
+		custom_tooltip = { text = gia_shield_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 4
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_416
+		change_intrigue = 2
+		wealth = 400
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = gia_paper_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Thjazi, capitulo 1
+long_character_event = {
+	id = FIMBUL.417
+	title = EVTNAME_FIMBUL_417
+	desc = EVTDESC_FIMBUL_417
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_thjazi
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_417
+		custom_tooltip = { text = gia_pole_tt }
+		hidden_effect = {
+			set_character_flag = gia_tj_apples
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_eagle
+				}
+				remove_character_modifier = gia_eagle
+			}
+		}
+		add_character_modifier = { name = gia_eagle duration = -1 }
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_417
+		health = 0.5
+		prestige = 150
+		change_diplomacy = 1
+		hidden_effect = {
+			set_character_flag = gia_tj_fair
+		}
+		custom_tooltip = { text = gia_hams_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				trait = gluttonous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_417
+		change_intrigue = 1
+		prestige = 200
+		custom_tooltip = { text = gia_faith_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -1 }
+		}
+		custom_tooltip = { text = gia_drop_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Thjazi, capitulo 2
+long_character_event = {
+	id = FIMBUL.418
+	title = EVTNAME_FIMBUL_418
+	desc = {
+		text = EVTDESC_FIMBUL_418_apples
+		trigger = {
+			has_character_flag = gia_tj_apples
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_418_other
+		trigger = {
+			NOT = { has_character_flag = gia_tj_apples }
+		}
+	}
+	picture = GFX_evt_castle_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_thjazi
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_418
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_apple_young
+				}
+				remove_character_modifier = gia_apple_young
+			}
+		}
+		add_character_modifier = { name = gia_apple_young duration = -1 }
+		custom_tooltip = { text = gia_faith_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -6 }
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		custom_tooltip = { text = gia_grey_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_418
+		wealth = 450
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_apple_sold
+				}
+				remove_character_modifier = gia_apple_sold
+			}
+		}
+		add_character_modifier = { name = gia_apple_sold duration = -1 }
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2.5
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_418
+		change_diplomacy = 2
+		piety = 200
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		health = 1
+		custom_tooltip = { text = gia_idunn_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 4
+				trait = kind
+			}
+		}
+	}
+}
+
+# Thjazi, capitulo 3
+long_character_event = {
+	id = FIMBUL.419
+	title = EVTNAME_FIMBUL_419
+	desc = EVTDESC_FIMBUL_419
+	picture = GFX_evt_burning_house
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_thjazi
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_419
+		random_list = {
+			55 = {
+				modifier = {
+					factor = 1.4
+					martial >= 18
+				}
+				custom_tooltip = { text = gia_stop_tt }
+				if = {
+					limit = {
+						NOT = { has_artifact = gia_eagle_shape }
+					}
+					add_artifact = gia_eagle_shape
+				}
+				prestige = 600
+				custom_tooltip = { text = gia_faith_down_5_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = -5 }
+				}
+				custom_tooltip = { text = gia_bill_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_gia_bill value = 3 }
+				}
+			}
+			45 = {
+				custom_tooltip = { text = gia_nostop_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_singed_wing
+						}
+						remove_character_modifier = gia_singed_wing
+					}
+				}
+				add_character_modifier = { name = gia_singed_wing years = 12 }
+				add_trait = wounded
+				if = {
+					limit = {
+						NOT = { has_artifact = gia_eagle_shape }
+					}
+					add_artifact = gia_eagle_shape
+				}
+				custom_tooltip = { text = gia_faith_up_2_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = 2 }
+				}
+			}
+		}
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_419
+		wealth = 500
+		change_stewardship = 2
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = gia_pension_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_419
+		change_learning = 3
+		piety = 200
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = patient
+			}
+		}
+	}
+}
+
+# Geirrod, capitulo 1
+long_character_event = {
+	id = FIMBUL.420
+	title = EVTNAME_FIMBUL_420
+	desc = EVTDESC_FIMBUL_420
+	picture = GFX_evt_falconing
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_geirrod
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_420
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_loki_box
+				}
+				remove_character_modifier = gia_loki_box
+			}
+		}
+		add_character_modifier = { name = gia_loki_box duration = -1 }
+		hidden_effect = {
+			set_character_flag = gia_g_box
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_box_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.5
+				trait = cruel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_420
+		change_intrigue = 3
+		custom_tooltip = { text = gia_talk_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_420
+		prestige = 250
+		custom_tooltip = { text = gia_faith_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -1 }
+		}
+		change_martial = 1
+		custom_tooltip = { text = gia_clip_tt }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+}
+
+# Geirrod, capitulo 2
+long_character_event = {
+	id = FIMBUL.421
+	title = EVTNAME_FIMBUL_421
+	desc = EVTDESC_FIMBUL_421
+	picture = GFX_evt_rainstorm
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_geirrod
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_421
+		custom_tooltip = { text = gia_chair_tt }
+		prestige = 200
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		change_intrigue = 1
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_421
+		change_diplomacy = 2
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_g_host
+		}
+		piety = 150
+		custom_tooltip = { text = gia_ownchair_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_421
+		capital_scope = { add_province_modifier = { name = gia_wall_men duration = -1 } }
+		custom_tooltip = { text = gia_faith_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -3 }
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		custom_tooltip = { text = gia_lake_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Geirrod, capitulo 3
+long_character_event = {
+	id = FIMBUL.422
+	title = EVTNAME_FIMBUL_422
+	desc = {
+		text = EVTDESC_FIMBUL_422_host
+		trigger = {
+			has_character_flag = gia_g_host
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_422_other
+		trigger = {
+			NOT = { has_character_flag = gia_g_host }
+		}
+	}
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_geirrod
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_422
+		random_list = {
+			45 = {
+				modifier = {
+					factor = 1.5
+					combat_rating >= 100
+				}
+				custom_tooltip = { text = gia_catch_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_iron_won
+						}
+						remove_character_modifier = gia_iron_won
+					}
+				}
+				add_character_modifier = { name = gia_iron_won duration = -1 }
+				prestige = 700
+				custom_tooltip = { text = gia_faith_down_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = -3 }
+				}
+				custom_tooltip = { text = gia_bill_up_2_tt }
+				hidden_effect = {
+					change_variable = { which = global_gia_bill value = 2 }
+				}
+				if = {
+					limit = {
+						NOT = { has_artifact = gia_glove_iron }
+					}
+					add_artifact = gia_glove_iron
+				}
+			}
+			55 = {
+				custom_tooltip = { text = gia_nocatch_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_iron
+						}
+						remove_character_modifier = gia_iron
+					}
+				}
+				add_character_modifier = { name = gia_iron duration = -1 }
+				add_trait = wounded
+				custom_tooltip = { text = gia_faith_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = 3 }
+				}
+			}
+		}
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_422
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_glove_iron }
+			}
+			add_artifact = gia_glove_iron
+		}
+		change_intrigue = 2
+		prestige = 300
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_noglove_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_422
+		change_learning = 2
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_thor_writes
+				}
+				remove_character_modifier = gia_thor_writes
+			}
+		}
+		add_character_modifier = { name = gia_thor_writes duration = -1 }
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		custom_tooltip = { text = gia_bill_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -2 }
+		}
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Hymir, capitulo 1
+long_character_event = {
+	id = FIMBUL.423
+	title = EVTNAME_FIMBUL_423
+	desc = EVTDESC_FIMBUL_423
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hymir
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_423
+		prestige = 200
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_y_hard
+		}
+		change_martial = 1
+		custom_tooltip = { text = gia_where_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_423
+		custom_tooltip = { text = gia_oxen_tt }
+		wealth = -30
+		hidden_effect = {
+			set_character_flag = gia_y_fish
+		}
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_423
+		change_learning = 1
+		change_diplomacy = 1
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = honest
+			}
+		}
+	}
+}
+
+# Hymir, capitulo 2
+long_character_event = {
+	id = FIMBUL.424
+	title = EVTNAME_FIMBUL_424
+	desc = EVTDESC_FIMBUL_424
+	picture = GFX_evt_fishing
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hymir
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_424
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_fisher
+				}
+				remove_character_modifier = gia_fisher
+			}
+		}
+		add_character_modifier = { name = gia_fisher duration = -1 }
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		custom_tooltip = { text = gia_cut_tt }
+		custom_tooltip = { text = gia_faith_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -1 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_y_cut
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_424
+		random_list = {
+			35 = {
+				modifier = {
+					factor = 1.4
+					martial >= 16
+				}
+				custom_tooltip = { text = gia_pull_w_tt }
+				prestige = 900
+				change_martial = 2
+				custom_tooltip = { text = gia_faith_up_5_tt }
+				hidden_effect = {
+					change_variable = { which = global_lp_deeds_asgard value = 5 }
+				}
+			}
+			65 = {
+				custom_tooltip = { text = gia_pull_l_tt }
+				add_trait = wounded
+				prestige = 200
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_424
+		change_diplomacy = 3
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		custom_tooltip = { text = gia_flounder_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Hymir, capitulo 3
+long_character_event = {
+	id = FIMBUL.425
+	title = EVTNAME_FIMBUL_425
+	desc = EVTDESC_FIMBUL_425
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hymir
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_425
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_cauldron }
+			}
+			add_artifact = gia_cauldron
+		}
+		prestige = 400
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		change_martial = 1
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_425
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_cauldron }
+			}
+			add_artifact = gia_cauldron
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_brewer
+				}
+				remove_character_modifier = gia_brewer
+			}
+		}
+		add_character_modifier = { name = gia_brewer duration = -1 }
+		wealth = -50
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = gia_eight
+					NOT = { character = ROOT }
+				}
+				opinion = {
+					modifier = gia_same_table
+					who = ROOT
+				}
+			}
+		}
+		custom_tooltip = { text = gia_party_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_425
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_cauldron }
+			}
+			add_artifact = gia_cauldron
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_thor_writes
+				}
+				remove_character_modifier = gia_thor_writes
+			}
+		}
+		add_character_modifier = { name = gia_thor_writes duration = -1 }
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		custom_tooltip = { text = gia_bill_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -2 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Suttung, capitulo 1
+long_character_event = {
+	id = FIMBUL.426
+	title = EVTNAME_FIMBUL_426
+	desc = EVTDESC_FIMBUL_426
+	picture = GFX_evt_wise_woman
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_suttung
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_426
+		wealth = 250
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		prestige = -50
+		custom_tooltip = { text = gia_poets_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_426
+		change_intrigue = 1
+		hidden_effect = {
+			set_character_flag = gia_s_brew
+		}
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		custom_tooltip = { text = gia_dwarf_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_426
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_gunnlod
+				}
+				remove_character_modifier = gia_gunnlod
+			}
+		}
+		add_character_modifier = { name = gia_gunnlod duration = -1 }
+		hidden_effect = {
+			set_character_flag = gia_s_ask
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Suttung, capitulo 2
+long_character_event = {
+	id = FIMBUL.427
+	title = EVTNAME_FIMBUL_427
+	desc = EVTDESC_FIMBUL_427
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_suttung
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_427
+		wealth = 200
+		change_stewardship = 2
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		custom_tooltip = { text = gia_farmhand_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_427
+		change_intrigue = 2
+		prestige = 300
+		custom_tooltip = { text = gia_faith_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -3 }
+		}
+		custom_tooltip = { text = gia_pigs_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_427
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_gunnlod
+				}
+				remove_character_modifier = gia_gunnlod
+			}
+		}
+		add_character_modifier = { name = gia_gunnlod duration = -1 }
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		custom_tooltip = { text = gia_garden_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+}
+
+# Suttung, capitulo 3
+long_character_event = {
+	id = FIMBUL.428
+	title = EVTNAME_FIMBUL_428
+	desc = EVTDESC_FIMBUL_428
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_suttung
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_428
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_mead }
+			}
+			add_artifact = gia_mead
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_poet
+				}
+				remove_character_modifier = gia_poet
+			}
+		}
+		add_character_modifier = { name = gia_poet duration = -1 }
+		prestige = 400
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_428
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_mead }
+			}
+			add_artifact = gia_mead
+		}
+		prestige = 900
+		change_diplomacy = 2
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		custom_tooltip = { text = gia_open_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = charitable
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_428
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_mead }
+			}
+			add_artifact = gia_mead
+		}
+		wealth = 700
+		change_stewardship = 1
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2.5
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Hyrrokkin, capitulo 1
+long_character_event = {
+	id = FIMBUL.429
+	title = EVTNAME_FIMBUL_429
+	desc = EVTDESC_FIMBUL_429
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hyrrokkin
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_429
+		custom_tooltip = { text = gia_bill_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 3 }
+		}
+		wealth = 100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_push
+				}
+				remove_character_modifier = gia_push
+			}
+		}
+		add_character_modifier = { name = gia_push duration = -1 }
+		custom_tooltip = { text = gia_push_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_429
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_wolf
+				}
+				remove_character_modifier = gia_wolf
+			}
+		}
+		add_character_modifier = { name = gia_wolf duration = -1 }
+		change_martial = 1
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_429
+		piety = 300
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_k_baldr
+		}
+		change_diplomacy = 1
+		custom_tooltip = { text = gia_baldr_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+}
+
+# Hyrrokkin, capitulo 2
+long_character_event = {
+	id = FIMBUL.430
+	title = EVTNAME_FIMBUL_430
+	desc = EVTDESC_FIMBUL_430
+	picture = GFX_evt_wolf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hyrrokkin
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_430
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_wolf
+				}
+				remove_character_modifier = gia_wolf
+			}
+		}
+		add_character_modifier = { name = gia_wolf duration = -1 }
+		prestige = 200
+		change_martial = 1
+		custom_tooltip = { text = gia_berserk_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_430
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		change_intrigue = 1
+		custom_tooltip = { text = gia_letter_tt }
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_430
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_fire_kept
+				}
+				remove_character_modifier = gia_fire_kept
+			}
+		}
+		add_character_modifier = { name = gia_fire_kept duration = -1 }
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Hyrrokkin, capitulo 3
+long_character_event = {
+	id = FIMBUL.431
+	title = EVTNAME_FIMBUL_431
+	desc = EVTDESC_FIMBUL_431
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_hyrrokkin
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_431
+		custom_tooltip = { text = gia_bill_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 3 }
+		}
+		prestige = 700
+		custom_tooltip = { text = gia_faith_down_5_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -5 }
+		}
+		custom_tooltip = { text = gia_sink_tt }
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				trait = cruel
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_431
+		wealth = 600
+		change_stewardship = 2
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_431
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_fire_kept
+				}
+				remove_character_modifier = gia_fire_kept
+			}
+		}
+		add_character_modifier = { name = gia_fire_kept duration = -1 }
+		health = 1
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = gia_eight
+					NOT = { character = ROOT }
+				}
+				opinion = {
+					modifier = gia_same_table
+					who = ROOT
+				}
+			}
+		}
+		custom_tooltip = { text = gia_warm_tt }
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Jarnsaxa, capitulo 1
+long_character_event = {
+	id = FIMBUL.432
+	title = EVTNAME_FIMBUL_432
+	desc = EVTDESC_FIMBUL_432
+	picture = GFX_evt_family
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_jarnsaxa
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_432
+		hidden_effect = {
+			set_character_flag = gia_j_fetch
+		}
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		change_martial = 1
+		custom_tooltip = { text = gia_fetch_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_432
+		change_diplomacy = 2
+		hidden_effect = {
+			set_character_flag = gia_j_write
+		}
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = gia_horse_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_432
+		wealth = 200
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		custom_tooltip = { text = gia_faith_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -1 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Jarnsaxa, capitulo 2
+long_character_event = {
+	id = FIMBUL.433
+	title = EVTNAME_FIMBUL_433
+	desc = EVTDESC_FIMBUL_433
+	picture = GFX_evt_lovers
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_jarnsaxa
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_433
+		change_stewardship = 1
+		custom_tooltip = { text = gia_faith_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 3 }
+		}
+		custom_tooltip = { text = gia_bill_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -1 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_j_gate
+		}
+		custom_tooltip = { text = gia_gate_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_433
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_iron_knife
+				}
+				remove_character_modifier = gia_iron_knife
+			}
+		}
+		add_character_modifier = { name = gia_iron_knife duration = -1 }
+		prestige = 300
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_433
+		change_intrigue = 1
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		prestige = 100
+		custom_tooltip = { text = gia_sif_tt }
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Jarnsaxa, capitulo 3
+long_character_event = {
+	id = FIMBUL.434
+	title = EVTNAME_FIMBUL_434
+	desc = EVTDESC_FIMBUL_434
+	picture = GFX_evt_family
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_jarnsaxa
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_434
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_magni
+				}
+				remove_character_modifier = gia_magni
+			}
+		}
+		add_character_modifier = { name = gia_magni duration = -1 }
+		health = 1
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_j_magni
+		}
+		custom_tooltip = { text = gia_c3_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_434
+		prestige = 500
+		custom_tooltip = { text = gia_bill_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 3 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_j_side
+		}
+		change_martial = 2
+		custom_tooltip = { text = gia_side_tt }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_434
+		change_diplomacy = 2
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_thor_writes
+				}
+				remove_character_modifier = gia_thor_writes
+			}
+		}
+		add_character_modifier = { name = gia_thor_writes duration = -1 }
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		custom_tooltip = { text = gia_bill_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -2 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+}
+
+# Escolhe o gigante a quem ir
+character_event = {
+	id = FIMBUL.439
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					has_character_flag = gia_eight
+					NOT = { character = ROOT }
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					NOT = { war_with = ROOT }
+					OR = {
+						NOT = { has_character_flag = gia_asked }
+						had_character_flag = {
+							flag = gia_asked
+							years = 5
+						}
+					}
+					ROOT = { higher_tier_than = PREV }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					has_character_flag = gia_eight
+					NOT = { character = ROOT }
+					is_landed = yes
+					is_adult = yes
+					prisoner = no
+					is_incapable = no
+					NOT = { war_with = ROOT }
+					OR = {
+						NOT = { has_character_flag = gia_asked }
+						had_character_flag = {
+							flag = gia_asked
+							years = 5
+						}
+					}
+					ROOT = { higher_tier_than = PREV }
+				}
+				clr_character_flag = gia_asked
+				set_character_flag = gia_asked
+				save_event_target_as = gia_called
+			}
+			long_character_event = { id = FIMBUL.440 }
+		}
+		else = {
+			long_character_event = { id = FIMBUL.438 }
+		}
+	}
+}
+
+# Ninguem em casa
+long_character_event = {
+	id = FIMBUL.438
+	title = EVTNAME_FIMBUL_438
+	desc = EVTDESC_FIMBUL_438
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_438
+		prestige = 100
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# A porta do outro gigante
+long_character_event = {
+	id = FIMBUL.440
+	title = EVTNAME_FIMBUL_440
+	desc = EVTDESC_FIMBUL_440
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+		event_target:gia_called = { is_alive = yes }
+	}
+
+	immediate = {
+		save_event_target_as = gia_host
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_440
+		custom_tooltip = { text = gia_od_tt }
+		hidden_effect = {
+			event_target:gia_called = {
+				clr_character_flag = gia_o_duel
+				clr_character_flag = gia_o_gold
+				clr_character_flag = gia_o_blood
+				set_character_flag = gia_o_duel
+			}
+		}
+		hidden_effect = {
+			event_target:gia_called = { long_character_event = { id = FIMBUL.441 days = 10 } }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_440
+		wealth = -200
+		custom_tooltip = { text = gia_og_tt }
+		hidden_effect = {
+			event_target:gia_called = { wealth = 200 }
+		}
+		hidden_effect = {
+			event_target:gia_called = {
+				clr_character_flag = gia_o_duel
+				clr_character_flag = gia_o_gold
+				clr_character_flag = gia_o_blood
+				set_character_flag = gia_o_gold
+			}
+		}
+		hidden_effect = {
+			event_target:gia_called = { long_character_event = { id = FIMBUL.441 days = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_440
+		prestige = -200
+		piety = -50
+		custom_tooltip = { text = gia_ob_tt }
+		hidden_effect = {
+			event_target:gia_called = {
+				opinion = {
+					modifier = gia_same_table
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			event_target:gia_called = {
+				clr_character_flag = gia_o_duel
+				clr_character_flag = gia_o_gold
+				clr_character_flag = gia_o_blood
+				set_character_flag = gia_o_blood
+			}
+		}
+		hidden_effect = {
+			event_target:gia_called = { long_character_event = { id = FIMBUL.441 days = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_440
+		custom_tooltip = { text = gia_pass_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O outro gigante responde
+long_character_event = {
+	id = FIMBUL.441
+	title = EVTNAME_FIMBUL_441
+	desc = {
+		text = EVTDESC_FIMBUL_441_duel
+		trigger = {
+			has_character_flag = gia_o_duel
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_441_gold
+		trigger = {
+			has_character_flag = gia_o_gold
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_441_blood
+		trigger = {
+			has_character_flag = gia_o_blood
+		}
+	}
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_441
+		trigger = {
+			FROM = {
+				is_alive = yes
+				is_landed = yes
+				higher_tier_than = ROOT
+			}
+			independent = yes
+		}
+		custom_tooltip = { text = gia_kneel_tt }
+		set_defacto_liege = FROM
+		hidden_effect = {
+			set_character_flag = gia_joined
+		}
+		hidden_effect = {
+			FROM = {
+				change_variable = { which = gia_seats value = 1 }
+				set_character_flag = gia_lead
+			}
+			opinion = {
+				modifier = gia_same_table
+				who = FROM
+			}
+		}
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.442 days = 3 } }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				opinion = {
+					who = FROM
+					value >= 20
+				}
+			}
+			modifier = {
+				factor = 1.5
+				opinion = {
+					who = FROM
+					value >= 50
+				}
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = gia_o_gold
+			}
+			modifier = {
+				factor = 1.6
+				has_character_flag = gia_o_blood
+			}
+			modifier = {
+				factor = 0.3
+				has_character_flag = gia_o_duel
+			}
+			modifier = {
+				factor = 0.5
+				has_character_flag = gia_w_table
+			}
+			modifier = {
+				factor = 1.5
+				FROM = { tier = KING }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_441
+		trigger = {
+			has_character_flag = gia_o_duel
+			FROM = {
+				is_alive = yes
+				is_landed = yes
+				higher_tier_than = ROOT
+			}
+			independent = yes
+		}
+		custom_tooltip = { text = gia_yard_tt }
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						factor = 1.6
+						combat_rating_diff = { who = FROM value >= 10 }
+					}
+					modifier = {
+						factor = 2
+						combat_rating_diff = { who = FROM value >= 40 }
+					}
+					prestige = 300
+					FROM = { long_character_event = { id = FIMBUL.443 days = 1 } }
+				}
+				50 = {
+					modifier = {
+						factor = 1.6
+						combat_rating_diff = { who = FROM value < -10 }
+					}
+					modifier = {
+						factor = 2
+						combat_rating_diff = { who = FROM value < -40 }
+					}
+					long_character_event = { id = FIMBUL.444 days = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+			modifier = {
+				factor = 0.3
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_441
+		custom_tooltip = { text = gia_no_tt }
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.448 days = 3 } }
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = gia_w_table
+			}
+			modifier = {
+				factor = 0.6
+				has_character_flag = gia_o_gold
+			}
+			modifier = {
+				factor = 0.5
+				opinion = {
+					who = FROM
+					value >= 50
+				}
+			}
+		}
+	}
+}
+
+# Perdeu no patio
+long_character_event = {
+	id = FIMBUL.444
+	title = EVTNAME_FIMBUL_444
+	desc = EVTDESC_FIMBUL_444
+	picture = GFX_evt_duel_scene
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_444
+		trigger = {
+			event_target:gia_host = {
+				is_alive = yes
+				is_landed = yes
+				higher_tier_than = ROOT
+			}
+			independent = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_beaten
+				}
+				remove_character_modifier = gia_beaten
+			}
+		}
+		add_character_modifier = { name = gia_beaten duration = -1 }
+		custom_tooltip = { text = gia_kneel2_tt }
+		set_defacto_liege = event_target:gia_host
+		hidden_effect = {
+			set_character_flag = gia_joined
+		}
+		hidden_effect = {
+			event_target:gia_host = {
+				change_variable = { which = gia_seats value = 1 }
+				set_character_flag = gia_lead
+			}
+			opinion = {
+				modifier = gia_same_table
+				who = event_target:gia_host
+			}
+		}
+		hidden_effect = {
+			event_target:gia_host = { long_character_event = { id = FIMBUL.442 days = 3 } }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_444
+		trigger = {
+			NOT = {
+				AND = {
+					event_target:gia_host = {
+						is_alive = yes
+						is_landed = yes
+						higher_tier_than = ROOT
+					}
+					independent = yes
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_beaten
+				}
+				remove_character_modifier = gia_beaten
+			}
+		}
+		add_character_modifier = { name = gia_beaten duration = -1 }
+		custom_tooltip = { text = gia_late_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Mais um a mesa
+long_character_event = {
+	id = FIMBUL.442
+	title = EVTNAME_FIMBUL_442
+	desc = EVTDESC_FIMBUL_442
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_442
+		custom_tooltip = { text = gia_seat_tt }
+		prestige = 150
+		if = {
+			limit = {
+				check_variable = { which = gia_seats value >= 3 }
+				NOT = { has_landed_title = k_sapmi }
+				k_sapmi = { has_holder = no }
+			}
+			hidden_effect = {
+				long_character_event = { id = FIMBUL.445 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_442
+		custom_tooltip = { text = gia_seat_tt }
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = gia_seats value >= 3 }
+				NOT = { has_landed_title = k_sapmi }
+				k_sapmi = { has_holder = no }
+			}
+			hidden_effect = {
+				long_character_event = { id = FIMBUL.445 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = gia_w_alone
+			}
+		}
+	}
+}
+
+# Perdeu na porta do outro
+long_character_event = {
+	id = FIMBUL.443
+	title = EVTNAME_FIMBUL_443
+	desc = EVTDESC_FIMBUL_443
+	picture = GFX_evt_cornered_duel_hf
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_443
+		add_trait = wounded
+		prestige = -100
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_443
+		add_trait = wounded
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Recusou a mesa
+long_character_event = {
+	id = FIMBUL.448
+	title = EVTNAME_FIMBUL_448
+	desc = EVTDESC_FIMBUL_448
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_448
+		custom_tooltip = { text = gia_chairleft_tt }
+		hidden_effect = {
+			FROM = {
+				opinion = {
+					modifier = gia_same_table
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_448
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		hidden_effect = {
+			opinion = {
+				modifier = gia_turned_down
+				who = FROM
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# Rei de Jotunheim
+long_character_event = {
+	id = FIMBUL.445
+	title = EVTNAME_FIMBUL_445
+	desc = EVTDESC_FIMBUL_445
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+		k_sapmi = { has_holder = no }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_445
+		custom_tooltip = { text = gia_king_tt }
+		k_sapmi = { grant_title = ROOT }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_king
+				}
+				remove_character_modifier = gia_king
+			}
+		}
+		add_character_modifier = { name = gia_king duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_crown }
+			}
+			add_artifact = gia_crown
+		}
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		hidden_effect = {
+			set_global_flag = gia_kingdom
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.449 days = 15 }
+			}
+		}
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					NOT = { has_character_flag = gia_eight }
+					NOT = { character = ROOT }
+					is_adult = yes
+					is_landed = yes
+					prisoner = no
+					capital_scope = { region = world_europe_north_fennoscandia }
+				}
+				long_character_event = { id = FIMBUL.447 days = 20 random = 30 }
+			}
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.446 days = 300 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_445
+		custom_tooltip = { text = gia_king_tt }
+		k_sapmi = { grant_title = ROOT }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_king
+				}
+				remove_character_modifier = gia_king
+			}
+		}
+		add_character_modifier = { name = gia_king duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_artifact = gia_crown }
+			}
+			add_artifact = gia_crown
+		}
+		change_diplomacy = 2
+		hidden_effect = {
+			set_global_flag = gia_kingdom
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.449 days = 15 }
+			}
+		}
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					NOT = { has_character_flag = gia_eight }
+					NOT = { character = ROOT }
+					is_adult = yes
+					is_landed = yes
+					prisoner = no
+					capital_scope = { region = world_europe_north_fennoscandia }
+				}
+				long_character_event = { id = FIMBUL.447 days = 20 random = 30 }
+			}
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.446 days = 300 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_445
+		custom_tooltip = { text = gia_birch_tt }
+		change_learning = 2
+		prestige = 300
+		hidden_effect = {
+			any_vassal = {
+				limit = { has_character_flag = gia_eight }
+				opinion = {
+					modifier = gia_same_table
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 5
+				trait = humble
+			}
+		}
+	}
+}
+
+# Noticia: Jotunheim tem um rei
+long_character_event = {
+	id = FIMBUL.449
+	title = EVTNAME_FIMBUL_449
+	desc = EVTDESC_FIMBUL_449
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_449
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Vizinhos de Jotunheim
+long_character_event = {
+	id = FIMBUL.447
+	title = EVTNAME_FIMBUL_447
+	desc = EVTDESC_FIMBUL_447
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_447
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_nb_paid
+				}
+				remove_character_modifier = gia_nb_paid
+			}
+		}
+		add_character_modifier = { name = gia_nb_paid years = 15 }
+		custom_tooltip = { text = gia_nb1_tt }
+		wealth = -100
+		hidden_effect = {
+			FROM = {
+				wealth = 100
+				opinion = {
+					modifier = gia_neighbour_good
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_447
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_nb_armed
+				}
+				remove_character_modifier = gia_nb_armed
+			}
+		}
+		add_character_modifier = { name = gia_nb_armed years = 15 }
+		custom_tooltip = { text = gia_nb2_tt }
+		hidden_effect = {
+			FROM = {
+				opinion = {
+					modifier = gia_neighbour_bad
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_447
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_nb_trade
+				}
+				remove_character_modifier = gia_nb_trade
+			}
+		}
+		add_character_modifier = { name = gia_nb_trade years = 15 }
+		hidden_effect = {
+			opinion = {
+				modifier = gia_neighbour_good
+				who = FROM
+			}
+		}
+		wealth = -50
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Loki visita o rei
+long_character_event = {
+	id = FIMBUL.446
+	title = EVTNAME_FIMBUL_446
+	desc = EVTDESC_FIMBUL_446
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_446
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_loki_debt
+				}
+				remove_character_modifier = gia_loki_debt
+			}
+		}
+		add_character_modifier = { name = gia_loki_debt duration = -1 }
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_loki_friend
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_446
+		change_learning = 2
+		custom_tooltip = { text = gia_whose_tt }
+		prestige = 100
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_446
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		change_martial = 1
+		custom_tooltip = { text = gia_roof_tt }
+		wealth = -40
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+}
+
+# O sol cedo demais
+long_character_event = {
+	id = FIMBUL.450
+	title = EVTNAME_FIMBUL_450
+	desc = EVTDESC_FIMBUL_450
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_450
+		random_list = {
+			65 = {
+				custom_tooltip = { text = gia_run_w_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = gia_sun
+						}
+						remove_character_modifier = gia_sun
+					}
+				}
+				add_character_modifier = { name = gia_sun duration = -1 }
+			}
+			35 = {
+				custom_tooltip = { text = gia_run_l_tt }
+				add_trait = wounded
+				prestige = -50
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_450
+		change_intrigue = 1
+		prestige = 150
+		custom_tooltip = { text = gia_mount_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+}
+
+# O menino e a barriga
+long_character_event = {
+	id = FIMBUL.451
+	title = EVTNAME_FIMBUL_451
+	desc = EVTDESC_FIMBUL_451
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_451
+		change_intrigue = 2
+		prestige = 100
+		custom_tooltip = { text = gia_bag_tt }
+		wealth = -20
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_451
+		add_trait = wounded
+		change_learning = 1
+		custom_tooltip = { text = gia_hole_tt }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				trait = gluttonous
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_451
+		change_diplomacy = 1
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_tribute
+				}
+				remove_character_modifier = gia_tribute
+			}
+		}
+		add_character_modifier = { name = gia_tribute years = 10 }
+		custom_tooltip = { text = gia_trees_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+}
+
+# O construtor e o cavalo
+long_character_event = {
+	id = FIMBUL.452
+	title = EVTNAME_FIMBUL_452
+	desc = EVTDESC_FIMBUL_452
+	picture = GFX_evt_horse_friend
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_452
+		wealth = -150
+		capital_scope = { add_province_modifier = { name = gia_wall duration = -1 } }
+		custom_tooltip = { text = gia_wall_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_452
+		capital_scope = { add_province_modifier = { name = gia_wall_men duration = -1 } }
+		custom_tooltip = { text = gia_soup_tt }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_452
+		change_intrigue = 1
+		prestige = 150
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		custom_tooltip = { text = gia_mare_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Os dois lobos
+long_character_event = {
+	id = FIMBUL.453
+	title = EVTNAME_FIMBUL_453
+	desc = EVTDESC_FIMBUL_453
+	picture = GFX_evt_wolf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_453
+		change_learning = 2
+		custom_tooltip = { text = gia_quarter_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_453
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_wolves_fed
+				}
+				remove_character_modifier = gia_wolves_fed
+			}
+		}
+		add_character_modifier = { name = gia_wolves_fed duration = -1 }
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		custom_tooltip = { text = gia_faith_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -1 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_wolves
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_453
+		health = 0.5
+		prestige = 200
+		custom_tooltip = { text = gia_faith_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 1 }
+		}
+		custom_tooltip = { text = gia_long_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Criancas no salao
+long_character_event = {
+	id = FIMBUL.454
+	title = EVTNAME_FIMBUL_454
+	desc = EVTDESC_FIMBUL_454
+	picture = GFX_evt_family
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_454
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_children
+				}
+				remove_character_modifier = gia_children
+			}
+		}
+		add_character_modifier = { name = gia_children years = 20 }
+		piety = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_454
+		change_diplomacy = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_tribute
+				}
+				remove_character_modifier = gia_tribute
+			}
+		}
+		add_character_modifier = { name = gia_tribute years = 10 }
+		custom_tooltip = { text = gia_carry_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_454
+		prestige = 50
+		change_martial = 1
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+		}
+	}
+}
+
+# O sino da igreja
+long_character_event = {
+	id = FIMBUL.455
+	title = EVTNAME_FIMBUL_455
+	desc = EVTDESC_FIMBUL_455
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_455
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_bell
+				}
+				remove_character_modifier = gia_bell
+			}
+		}
+		add_character_modifier = { name = gia_bell years = 20 }
+		prestige = 150
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_455
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_bell_kept
+				}
+				remove_character_modifier = gia_bell_kept
+			}
+		}
+		add_character_modifier = { name = gia_bell_kept duration = -1 }
+		change_diplomacy = 1
+		custom_tooltip = { text = gia_bell_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_455
+		change_learning = 2
+		piety = -50
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A luva do Skrymir
+long_character_event = {
+	id = FIMBUL.456
+	title = EVTNAME_FIMBUL_456
+	desc = EVTDESC_FIMBUL_456
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+		c_268500 = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_456
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 1.5
+					martial >= 18
+				}
+				custom_tooltip = { text = gia_cat_w_tt }
+				prestige = 400
+				change_martial = 1
+			}
+			60 = {
+				custom_tooltip = { text = gia_cat_l_tt }
+				change_learning = 1
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_glove
+				}
+				remove_character_modifier = gia_glove
+			}
+		}
+		add_character_modifier = { name = gia_glove duration = -1 }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_456
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_glove
+				}
+				remove_character_modifier = gia_glove
+			}
+		}
+		add_character_modifier = { name = gia_glove duration = -1 }
+		change_intrigue = 2
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_456
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_glove
+				}
+				remove_character_modifier = gia_glove
+			}
+		}
+		add_character_modifier = { name = gia_glove duration = -1 }
+		change_diplomacy = 1
+		custom_tooltip = { text = gia_bill_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 1 }
+		}
+		custom_tooltip = { text = gia_skr_tt }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# A gota de Ymir
+long_character_event = {
+	id = FIMBUL.457
+	title = EVTNAME_FIMBUL_457
+	desc = EVTDESC_FIMBUL_457
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_457
+		custom_tooltip = { text = gia_bill_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 4 }
+		}
+		piety = 200
+		custom_tooltip = { text = gia_faith_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -2 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_457
+		piety = 400
+		change_learning = 1
+		custom_tooltip = { text = gia_ymir_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_457
+		prestige = 400
+		change_martial = 1
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 1.5
+				trait = ambitious
+			}
+		}
+	}
+}
+
+# O fim dos gigantes
+long_character_event = {
+	id = FIMBUL.460
+	title = EVTNAME_FIMBUL_460
+	desc = EVTDESC_FIMBUL_460
+	picture = GFX_evt_council
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+		NOT = { has_character_flag = gia_end_set }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_460
+		custom_tooltip = { text = gia_end_w_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = gia_line_winter }
+			}
+			create_bloodline = { type = BL_gia_line_winter }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = gia_line_winter }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = gia_line_winter }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_end_winter
+				}
+				remove_character_modifier = gia_end_winter
+			}
+		}
+		add_character_modifier = { name = gia_end_winter duration = -1 }
+		hidden_effect = {
+			set_global_flag = gia_end_collect
+		}
+		custom_tooltip = { text = gia_bill_up_6_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 6 }
+		}
+		custom_tooltip = { text = gia_faith_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = -10 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_end_set
+		}
+		prestige = 1000
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.461 days = 20 }
+			}
+		}
+		custom_tooltip = { text = gia_ice_tt }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				has_character_flag = gia_w_alone
+			}
+			modifier = {
+				factor = 0.3
+				has_character_flag = gia_w_thaw
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_460
+		custom_tooltip = { text = gia_end_l_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = gia_line_ledger }
+			}
+			create_bloodline = { type = BL_gia_line_ledger }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = gia_line_ledger }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = gia_line_ledger }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_end_ledger
+				}
+				remove_character_modifier = gia_end_ledger
+			}
+		}
+		add_character_modifier = { name = gia_end_ledger duration = -1 }
+		wealth = 1200
+		hidden_effect = {
+			set_global_flag = gia_end_ledger
+		}
+		custom_tooltip = { text = gia_bill_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -4 }
+		}
+		custom_tooltip = { text = gia_faith_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 4 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_end_set
+		}
+		prestige = 1000
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.462 days = 20 }
+			}
+		}
+		hidden_effect = {
+			any_vassal = {
+				limit = { has_character_flag = gia_eight }
+				wealth = 150
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1.5
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_460
+		custom_tooltip = { text = gia_end_h_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = gia_line_hearth }
+			}
+			create_bloodline = { type = BL_gia_line_hearth }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = gia_line_hearth }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = gia_line_hearth }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_end_hearth
+				}
+				remove_character_modifier = gia_end_hearth
+			}
+		}
+		add_character_modifier = { name = gia_end_hearth duration = -1 }
+		hidden_effect = {
+			set_global_flag = gia_end_peace
+		}
+		custom_tooltip = { text = gia_bill_down_10_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -10 }
+		}
+		custom_tooltip = { text = gia_faith_up_8_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 8 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_end_set
+		}
+		prestige = 1000
+		piety = 500
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.463 days = 20 }
+			}
+		}
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					capital_scope = { region = world_europe_north_fennoscandia }
+				}
+				opinion = {
+					modifier = gia_neighbour_good
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = gia_w_thaw
+			}
+		}
+	}
+}
+
+# Noticia: cobraram tudo
+long_character_event = {
+	id = FIMBUL.461
+	title = EVTNAME_FIMBUL_461
+	desc = EVTDESC_FIMBUL_461
+	picture = GFX_evt_snow_in_winter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_461
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Noticia: os deuses pagaram
+long_character_event = {
+	id = FIMBUL.462
+	title = EVTNAME_FIMBUL_462
+	desc = EVTDESC_FIMBUL_462
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_462
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Noticia: a porta aberta
+long_character_event = {
+	id = FIMBUL.463
+	title = EVTNAME_FIMBUL_463
+	desc = EVTDESC_FIMBUL_463
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_463
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Morre um dos oito
+character_event = {
+	id = FIMBUL.405
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_eight
+		is_landed = yes
+	}
+
+	immediate = {
+		current_heir = {
+			set_character_flag = gia_eight
+			set_character_flag = gia_heir
+			long_character_event = { id = FIMBUL.470 days = 30 }
+		}
+	}
+}
+
+# O herdeiro de um gigante
+long_character_event = {
+	id = FIMBUL.470
+	title = EVTNAME_FIMBUL_470
+	desc = EVTDESC_FIMBUL_470
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = gia_heir
+		is_landed = yes
+	}
+
+	immediate = {
+		set_variable = { which = gia_seats value = 0 }
+		any_vassal = {
+			limit = { has_character_flag = gia_eight }
+			ROOT = { change_variable = { which = gia_seats value = 1 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_470
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_heir_debt
+				}
+				remove_character_modifier = gia_heir_debt
+			}
+		}
+		add_character_modifier = { name = gia_heir_debt duration = -1 }
+		custom_tooltip = { text = gia_bill_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_way
+			set_character_flag = gia_w_alone
+		}
+		custom_tooltip = { text = gia_heir_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_470
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_heir_table
+				}
+				remove_character_modifier = gia_heir_table
+			}
+		}
+		add_character_modifier = { name = gia_heir_table duration = -1 }
+		hidden_effect = {
+			set_character_flag = gia_way
+			set_character_flag = gia_w_table
+		}
+		custom_tooltip = { text = gia_heir_tt }
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_470
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = gia_heir_free
+				}
+				remove_character_modifier = gia_heir_free
+			}
+		}
+		add_character_modifier = { name = gia_heir_free duration = -1 }
+		custom_tooltip = { text = gia_bill_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = global_gia_bill value = -3 }
+		}
+		hidden_effect = {
+			set_character_flag = gia_way
+			set_character_flag = gia_w_thaw
+		}
+		custom_tooltip = { text = gia_faith_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_asgard value = 2 }
+		}
+		ai_chance = {
+			factor = 20
 		}
 	}
 }

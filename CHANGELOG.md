@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Fimbulwinter, etapa 4: os oito gigantes de Jotunheim
+
+- **O que os deuses devem.** Nas quatro datas, Thrym, Hrungnir, Thjazi, Geirrod, Hymir, Suttung, Hyrrokkin e Jarnsaxa escolhem um rumo: cobrar sozinho, juntar os oito ou viver em paz.
+- **A cobrança de cada um.** São três capítulos próprios por gigante: o martelo e a noiva de barba, a corrida e o duelo na fronteira, as maçãs, o ferro em brasa, o caldeirão, o hidromel dos poetas, o navio de Baldr e o filho de Þórr. Mais oito eventos de estrada para todos.
+- **A mesa dos oito.** A decisão "Call a Giant to the Table" chama outro gigante com duelo, ouro ou sangue. Ele decide (player ou IA) e vira vassalo. Na primeira vez, quem chama recebe um ducado vazio do norte. Com três gigantes à mesa, assume a coroa de Jotunheim.
+- **Guerra "The Ice Moves".** O rei de Jotunheim pode tomar ducados da Escandinávia, com 1.500 guerreiros, ou 3.000 depois do Longo Inverno.
+- **A Conta.** Cresce com o que os gigantes cobram e diminui com o que perdoam. "Read the Bill" mostra a conta, a mesa e o que falta. As escolhas também mexem com a fé de Asgard.
+- **Três finais,** com linhagem própria: cobrar tudo de uma vez, receber em ouro ou rasgar a conta.
+- **Mundo e herdeiros:** Loki visita o rei, os vizinhos pagam, se armam ou fazem comércio, e quem herda de um gigante herda também a conta.
+- **Também:** seis artefatos, a decisão do muro de gelo, e gigantes de fé Jotnar já podem buscar as relíquias perdidas dos Nove Mundos.
+
 ### Fimbulwinter, etapa 3: Haraldr Fairhair
 
 - **O juramento.** Em 867, Haraldr escolhe entre jurar por Gyda, pela coroa ou pelo pai. Ele promete não cortar nem pentear o cabelo até ter a Noruega toda, e o cabelo é um traço com bônus e problemas (Tanglehair, depois Fairhair).
