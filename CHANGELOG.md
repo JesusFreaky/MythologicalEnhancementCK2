@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Correções do primeiro teste com a Última Vela
+
+- O jogo abriu e carregou 1066 com tudo o que entrou desde 25/12. Corrigidos os avisos nossos que apareceram no log.
+- Bandeira própria para o título do Inferno, imagem que faltava na origem Ashes of Sparta e um traço vazio no history.
+- Três bônus que o jogo não reconhecia foram trocados por outros que funcionam: um em uma relíquia dos dragões, um na linhagem irlandesa e um na conta do contrato com Asmodeu.
+- 39 baronatos dracônicos da Ibéria tinham dono antes de ele nascer; agora a posse começa em 751.
+
 ### The Last Candle, etapa 4: os demônios
 
 - **Cinco príncipes do Inferno**, que chegam aos poucos e nunca começam com terra em 769: Lúcifer (o Estranho, que um dia tira o chapéu), Belzebu, Asmodeu, Lilith e Mammon. Cada um tem artefato, linhagem e contratos: o presente vem na hora, e a conta chega de 10 a 14 anos depois. Dá para procurar o nome verdadeiro de cada um e o Anel de Salomão.
