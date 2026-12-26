@@ -2,6 +2,19 @@
 
 ## Em develop
 
+### The Last Candle, etapa 5: Roma, Constantinopla e Papas à altura do cargo (769)
+
+- **Papas preparados:** todo Papa assume com educação alta, sem vícios nem traços que o atrapalhem, e com bons traços. Vale para o Papa do começo da campanha e para cada eleito depois dele.
+- **Roma, a segunda chave:** o Papa entrega a chave de ferro de São Pedro a Desiderius, rei dos lombardos. Ela abre uma porta debaixo da igreja, onde sete lâmpadas seguram o céu. São três caminhos, 13 capítulos, três histórias soltas e três finais.
+  - **Truth** é o que você descobre e abre os finais. **Whispers** é o que vaza: com 6, todos ficam sabendo.
+  - Decisões: The Second Key (mostra as contas e o próximo passo) e Call the Watch (tropa de um dos finais).
+- **Constantinopla, a Cidade:** Konstantinos V decide o que fazer com a parede vazia. São três caminhos, 14 capítulos, três histórias soltas e três finais.
+  - **Saints** e **Statues** são as duas metades da cidade. Se uma passar 6 à frente da outra, há revolta.
+  - Decisões: The City, Dip the Robe in the Sea e Wake His Guard (as duas últimas, de finais diferentes).
+- **Tudo ligado:** Carlos Magno, Bagdá, Zeus, Kratos, Miguel, os mortos de Necrontyr e os demônios aparecem nas duas histórias, e as escolhas mexem com a Hope e o Fogo do mundo.
+- **Herança:** as duas histórias, com artefatos e linhagens próprias, passam para o herdeiro.
+- **Ruler Designer:** duas origens novas, sem custo, para cristãos em qualquer lugar do mapa: The Second Key e The Purple Room.
+
 ### The Last Candle, etapa 5: Carlos Magno e Bagdá em 769
 
 - **Carlos Magno e os Doze Pares:** a história começa com uma mesa redonda de doze cadeiras, e o rei escolhe entre três caminhos: The Table, The Slate ou The Map. Roland, Oliver, Turpin, Ogier, Bradamante e os outros chegam cerca de um por ano, cada um com um preço, até Ganelon pedir o lugar dele.

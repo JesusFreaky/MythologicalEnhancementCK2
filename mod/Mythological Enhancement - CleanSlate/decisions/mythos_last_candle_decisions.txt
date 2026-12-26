@@ -1617,4 +1617,205 @@ decisions = {
 			factor = 1
 		}
 	}
+
+	cdl_key_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_rome_story_trigger = yes
+			has_global_flag = cdl_key_on
+			NOT = { has_global_flag = cdl_key_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.678 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_key_watch_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_rome_story_trigger = yes
+			has_global_flag = cdl_key_end_watch
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_key_wcd }
+				had_character_flag = {
+					flag = cdl_key_wcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_key_wcd
+				set_character_flag = cdl_key_wcd
+			}
+			custom_tooltip = { text = cdl_key_wa_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_key_gate }
+				spawn_unit = {
+					province = event_target:cdl_key_gate
+					home = event_target:cdl_key_gate
+					owner = THIS
+					troops = {
+						heavy_infantry = { 500 500 }
+						knights = { 100 100 }
+						archers = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_key_watch
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_cty_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_city_story_trigger = yes
+			has_global_flag = cdl_cty_on
+			NOT = { has_global_flag = cdl_cty_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.723 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_cty_robe_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_city_story_trigger = yes
+			has_global_flag = cdl_cty_end_robe
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_cty_rcd }
+				had_character_flag = {
+					flag = cdl_cty_rcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_cty_rcd
+				set_character_flag = cdl_cty_rcd
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_robe_wet
+					}
+					remove_character_modifier = cdl_robe_wet
+				}
+			}
+			add_character_modifier = { name = cdl_robe_wet years = 2 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_cty_marble_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_city_story_trigger = yes
+			has_global_flag = cdl_cty_end_marble
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_cty_mcd }
+				had_character_flag = {
+					flag = cdl_cty_mcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_cty_mcd
+				set_character_flag = cdl_cty_mcd
+			}
+			custom_tooltip = { text = cdl_cty_ma_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_cty_yard }
+				spawn_unit = {
+					province = event_target:cdl_cty_yard
+					home = event_target:cdl_cty_yard
+					owner = THIS
+					troops = {
+						knights = { 600 600 }
+						light_cavalry = { 200 200 }
+						heavy_infantry = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_cty_guard
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

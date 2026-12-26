@@ -2351,3 +2351,289 @@ cdl_bag_count_effect = {
 		add_character_modifier = { name = cdl_house1 duration = -1 }
 	}
 }
+
+# ---- O Papa: tira a educacao fraca e os vicios, e da boa educacao e virtudes
+cdl_worthy_pope_effect = {
+	if = {
+		limit = {
+			NOR = {
+				trait = intricate_webweaver
+				trait = elusive_shadow
+				trait = charismatic_negotiator
+				trait = grey_eminence
+				trait = skilled_tactician
+				trait = brilliant_strategist
+				trait = fortune_builder
+				trait = midas_touched
+				trait = scholarly_theologian
+				trait = mastermind_theologian
+			}
+		}
+		if = {
+			limit = {
+				trait = amateurish_plotter
+			}
+			remove_trait = amateurish_plotter
+		}
+		if = {
+			limit = {
+				trait = flamboyant_schemer
+			}
+			remove_trait = flamboyant_schemer
+		}
+		if = {
+			limit = {
+				trait = naive_appeaser
+			}
+			remove_trait = naive_appeaser
+		}
+		if = {
+			limit = {
+				trait = underhanded_rogue
+			}
+			remove_trait = underhanded_rogue
+		}
+		if = {
+			limit = {
+				trait = misguided_warrior
+			}
+			remove_trait = misguided_warrior
+		}
+		if = {
+			limit = {
+				trait = tough_soldier
+			}
+			remove_trait = tough_soldier
+		}
+		if = {
+			limit = {
+				trait = indulgent_wastrel
+			}
+			remove_trait = indulgent_wastrel
+		}
+		if = {
+			limit = {
+				trait = thrifty_clerk
+			}
+			remove_trait = thrifty_clerk
+		}
+		if = {
+			limit = {
+				trait = detached_priest
+			}
+			remove_trait = detached_priest
+		}
+		if = {
+			limit = {
+				trait = dutiful_cleric
+			}
+			remove_trait = dutiful_cleric
+		}
+		random_list = {
+			55 = { add_trait = mastermind_theologian }
+			30 = { add_trait = scholarly_theologian }
+			15 = { add_trait = grey_eminence }
+		}
+	}
+	if = {
+		limit = {
+			trait = imbecile
+		}
+		remove_trait = imbecile
+	}
+	if = {
+		limit = {
+			trait = slow
+		}
+		remove_trait = slow
+	}
+	if = {
+		limit = {
+			trait = inbred
+		}
+		remove_trait = inbred
+	}
+	if = {
+		limit = {
+			trait = dull
+		}
+		remove_trait = dull
+	}
+	if = {
+		limit = {
+			trait = stutter
+		}
+		remove_trait = stutter
+	}
+	if = {
+		limit = {
+			trait = lisp
+		}
+		remove_trait = lisp
+	}
+	if = {
+		limit = {
+			trait = drunkard
+		}
+		remove_trait = drunkard
+	}
+	if = {
+		limit = {
+			trait = lunatic
+		}
+		remove_trait = lunatic
+	}
+	if = {
+		limit = {
+			trait = possessed
+		}
+		remove_trait = possessed
+	}
+	if = {
+		limit = {
+			trait = paranoid
+		}
+		remove_trait = paranoid
+	}
+	if = {
+		limit = {
+			trait = hedonist
+		}
+		remove_trait = hedonist
+	}
+	if = {
+		limit = {
+			trait = depressed
+		}
+		remove_trait = depressed
+	}
+	if = {
+		limit = {
+			trait = slothful
+		}
+		remove_trait = slothful
+		add_trait = diligent
+	}
+	if = {
+		limit = {
+			trait = gluttonous
+		}
+		remove_trait = gluttonous
+		add_trait = temperate
+	}
+	if = {
+		limit = {
+			trait = lustful
+		}
+		remove_trait = lustful
+		add_trait = chaste
+	}
+	if = {
+		limit = {
+			trait = greedy
+		}
+		remove_trait = greedy
+		add_trait = charitable
+	}
+	if = {
+		limit = {
+			trait = envious
+		}
+		remove_trait = envious
+		add_trait = kind
+	}
+	if = {
+		limit = {
+			trait = wroth
+		}
+		remove_trait = wroth
+		add_trait = patient
+	}
+	if = {
+		limit = {
+			trait = craven
+		}
+		remove_trait = craven
+		add_trait = brave
+	}
+	if = {
+		limit = {
+			trait = cynical
+		}
+		remove_trait = cynical
+		add_trait = zealous
+	}
+	if = {
+		limit = {
+			trait = arbitrary
+		}
+		remove_trait = arbitrary
+		add_trait = just
+	}
+	if = {
+		limit = {
+			trait = cruel
+		}
+		remove_trait = cruel
+		add_trait = kind
+	}
+	if = {
+		limit = {
+			trait = deceitful
+		}
+		remove_trait = deceitful
+		add_trait = honest
+	}
+	if = {
+		limit = {
+			NOT = { trait = zealous }
+			NOT = { trait = cynical }
+		}
+		add_trait = zealous
+	}
+	if = {
+		limit = {
+			NOT = { trait = diligent }
+			NOT = { trait = slothful }
+		}
+		add_trait = diligent
+	}
+	if = {
+		limit = {
+			NOT = { trait = just }
+			NOT = { trait = arbitrary }
+		}
+		random_list = {
+			50 = { add_trait = just }
+			50 = { }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { trait = patient }
+			NOT = { trait = wroth }
+		}
+		random_list = {
+			50 = { add_trait = patient }
+			50 = { }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { learning = 16 }
+		}
+		change_learning = 4
+	}
+	if = {
+		limit = {
+			NOT = { diplomacy = 10 }
+		}
+		change_diplomacy = 4
+	}
+	if = {
+		limit = {
+			NOT = { stewardship = 10 }
+		}
+		change_stewardship = 3
+	}
+}

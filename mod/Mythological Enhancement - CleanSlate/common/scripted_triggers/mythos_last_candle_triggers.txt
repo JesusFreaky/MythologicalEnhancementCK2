@@ -244,3 +244,25 @@ is_baghdad_story_trigger = {
 		has_character_flag = cdl_bag_holder
 	}
 }
+
+# O dono da segunda chave: Desiderius, quem nasceu com a origem no Ruler Designer, ou o herdeiro deles
+is_rome_story_trigger = {
+	OR = {
+		AND = {
+			character = 190347
+			NOT = { has_global_flag = rd_key_taken }
+		}
+		has_character_flag = cdl_key_holder
+	}
+}
+
+# O dono da historia de Constantinopla: Konstantinos V, quem nasceu com a origem no Ruler Designer, ou o herdeiro deles
+is_city_story_trigger = {
+	OR = {
+		AND = {
+			character = 70501
+			NOT = { has_global_flag = rd_purple_taken }
+		}
+		has_character_flag = cdl_cty_holder
+	}
+}
