@@ -45712,6 +45712,9 @@ character_event = {
 	immediate = {
 		set_variable = { which = cdl_show which = global_cdl_hope }
 		set_variable = { which = cdl_show_t which = global_cdl_fire }
+		change_variable = { which = cdl_banners value = 0 }
+		change_variable = { which = cdl_stores value = 0 }
+		change_variable = { which = cdl_debts value = 0 }
 	}
 
 	option = {
@@ -45749,7 +45752,7 @@ character_event = {
 	option = {
 		name = EVTOPTE_CANDLE_751
 		trigger = {
-			has_character_flag = is_charlemagne OR = { check_variable = { which = cdl_tw_drogo value >= 1 } check_variable = { which = cdl_tw_pepin value >= 1 } }
+			has_character_flag = is_charlemagne NOT = { has_global_flag = cdl_tw_over } OR = { check_variable = { which = cdl_tw_drogo value >= 1 } check_variable = { which = cdl_tw_pepin value >= 1 } }
 		}
 		custom_tooltip = { text = cdl_prog_twins_tt }
 	}
