@@ -10,7 +10,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		year < 775
 		NOT = { has_character_flag = ragn_saga }
 	}
@@ -28,7 +28,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		is_adult = yes
 		OR = {
 			religion = norse_pagan
@@ -227,7 +227,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		prisoner = no
 		is_alive = yes
 	}
@@ -375,14 +375,21 @@ character_event = {
 long_character_event = {
 	id = FIMBUL.101
 	title = EVTNAME_FIMBUL_101
-	desc = EVTDESC_FIMBUL_101
+	desc = {
+		text = EVTDESC_FIMBUL_101
+		trigger = { NOT = { has_character_flag = rd_ragn } }
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_101_RD
+		trigger = { has_character_flag = rd_ragn }
+	}
 	picture = GFX_evt_viking_throneroom_oldgods
 	border = GFX_event_long_frame_religion
 
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		NOT = { has_character_flag = ragn_saga }
 	}
 
@@ -480,7 +487,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		c_268909 = { is_alive = yes }
 	}
 
@@ -583,7 +590,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -658,7 +665,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -769,7 +776,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -828,7 +835,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -959,7 +966,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		c_268909 = {
 			is_alive = yes
 			is_married = ROOT
@@ -1087,7 +1094,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -1149,7 +1156,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -1263,7 +1270,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_aslaug_here
 		event_target:ragn_aslaug = { is_alive = yes }
 	}
@@ -1371,7 +1378,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	immediate = {
@@ -1491,7 +1498,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	immediate = {
@@ -1619,7 +1626,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	immediate = {
@@ -1723,7 +1730,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	immediate = {
@@ -1841,7 +1848,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	immediate = {
@@ -1953,7 +1960,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_bjorn
 		event_target:ragn_bjorn = { is_alive = yes }
 	}
@@ -2042,7 +2049,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_ivar
 		event_target:ragn_ivar = { is_alive = yes }
 	}
@@ -2137,7 +2144,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_halfdan
 		event_target:ragn_halfdan = { is_alive = yes }
 	}
@@ -2231,7 +2238,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_ubbe
 		event_target:ragn_ubbe = { is_alive = yes }
 	}
@@ -2325,7 +2332,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_sigurd
 		event_target:ragn_sigurd = { is_alive = yes }
 	}
@@ -2436,10 +2443,10 @@ character_event = {
 		}
 		if = {
 			limit = {
-				c_163109 = { is_alive = yes }
-				c_163109 = { has_character_flag = ragn_saga }
+				event_target:ragn_ragnarr = { is_alive = yes }
+				event_target:ragn_ragnarr = { has_character_flag = ragn_saga }
 			}
-			c_163109 = { long_character_event = { id = FIMBUL.146 days = 20 } }
+			event_target:ragn_ragnarr = { long_character_event = { id = FIMBUL.146 days = 20 } }
 		}
 	}
 }
@@ -2469,10 +2476,10 @@ character_event = {
 		}
 		if = {
 			limit = {
-				c_163109 = { is_alive = yes }
-				c_163109 = { has_character_flag = ragn_saga }
+				event_target:ragn_ragnarr = { is_alive = yes }
+				event_target:ragn_ragnarr = { has_character_flag = ragn_saga }
 			}
-			c_163109 = { long_character_event = { id = FIMBUL.147 days = 20 } }
+			event_target:ragn_ragnarr = { long_character_event = { id = FIMBUL.147 days = 20 } }
 		}
 	}
 }
@@ -2495,10 +2502,10 @@ character_event = {
 		give_nickname = nick_whiteshirt
 		if = {
 			limit = {
-				c_163109 = { is_alive = yes }
-				c_163109 = { has_character_flag = ragn_saga }
+				event_target:ragn_ragnarr = { is_alive = yes }
+				event_target:ragn_ragnarr = { has_character_flag = ragn_saga }
 			}
-			c_163109 = { long_character_event = { id = FIMBUL.148 days = 20 } }
+			event_target:ragn_ragnarr = { long_character_event = { id = FIMBUL.148 days = 20 } }
 		}
 	}
 }
@@ -2522,10 +2529,10 @@ character_event = {
 		give_nickname = nick_ironfist
 		if = {
 			limit = {
-				c_163109 = { is_alive = yes }
-				c_163109 = { has_character_flag = ragn_saga }
+				event_target:ragn_ragnarr = { is_alive = yes }
+				event_target:ragn_ragnarr = { has_character_flag = ragn_saga }
 			}
-			c_163109 = { long_character_event = { id = FIMBUL.149 days = 20 } }
+			event_target:ragn_ragnarr = { long_character_event = { id = FIMBUL.149 days = 20 } }
 		}
 	}
 }
@@ -2549,10 +2556,10 @@ character_event = {
 		give_nickname = nick_snake_in_the_eye
 		if = {
 			limit = {
-				c_163109 = { is_alive = yes }
-				c_163109 = { has_character_flag = ragn_saga }
+				event_target:ragn_ragnarr = { is_alive = yes }
+				event_target:ragn_ragnarr = { has_character_flag = ragn_saga }
 			}
-			c_163109 = { long_character_event = { id = FIMBUL.135 days = 20 } }
+			event_target:ragn_ragnarr = { long_character_event = { id = FIMBUL.135 days = 20 } }
 		}
 	}
 }
@@ -2568,7 +2575,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_bjorn
 		event_target:ragn_bjorn = { is_alive = yes }
 	}
@@ -2676,7 +2683,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_ivar
 		event_target:ragn_ivar = { is_alive = yes }
 	}
@@ -2779,7 +2786,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_halfdan
 		event_target:ragn_halfdan = { is_alive = yes }
 	}
@@ -2881,7 +2888,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_ubbe
 		event_target:ragn_ubbe = { is_alive = yes }
 	}
@@ -2984,7 +2991,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_has_sigurd
 		event_target:ragn_sigurd = { is_alive = yes }
 	}
@@ -3084,7 +3091,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -3143,7 +3150,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		c_paris = {
 			holder_scope = {
 				top_liege = { NOT = { character = ROOT } }
@@ -3216,7 +3223,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		c_paris = {
 			holder_scope = {
 				top_liege = { NOT = { character = ROOT } }
@@ -3471,7 +3478,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -3524,13 +3531,13 @@ long_character_event = {
 	desc = {
 		text = EVTDESC_FIMBUL_154_r
 		trigger = {
-			character = 163109
+			is_ragnarr_story_trigger = yes
 		}
 	}
 	desc = {
 		text = EVTDESC_FIMBUL_154_k
 		trigger = {
-			NOT = { character = 163109 }
+			NOT = { is_ragnarr_story_trigger = yes }
 		}
 	}
 	picture = GFX_evt_norse_tempest
@@ -3545,7 +3552,7 @@ long_character_event = {
 	option = {
 		name = EVTOPTA_FIMBUL_154
 		trigger = {
-			character = 163109
+			is_ragnarr_story_trigger = yes
 		}
 		custom_tooltip = { text = ragn_fame_down_1_tt }
 		hidden_effect = {
@@ -3564,7 +3571,7 @@ long_character_event = {
 	option = {
 		name = EVTOPTB_FIMBUL_154
 		trigger = {
-			NOT = { character = 163109 }
+			NOT = { is_ragnarr_story_trigger = yes }
 		}
 		hidden_effect = {
 			if = {
@@ -3593,7 +3600,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -3700,7 +3707,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -3829,7 +3836,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -3886,7 +3893,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	immediate = {
@@ -4003,7 +4010,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		NOT = { has_character_flag = ragn_end_set }
 	}
 
@@ -4116,7 +4123,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		NOT = { has_character_flag = ragn_end_set }
 	}
 
@@ -4382,7 +4389,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		NOT = { has_character_flag = ragn_end_set }
 	}
 
@@ -4452,7 +4459,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_hel_deal
 		NOT = { has_character_flag = ragn_hel_even }
 	}
@@ -4635,7 +4642,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -4911,7 +4918,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5005,7 +5012,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		event_target:ragn_bjorn = { is_alive = yes }
 	}
 
@@ -5053,7 +5060,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5126,7 +5133,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5196,7 +5203,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5270,7 +5277,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5348,7 +5355,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5430,7 +5437,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		c_268909 = { is_alive = yes }
 	}
 
@@ -5506,7 +5513,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5567,7 +5574,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_artifact = ragn_breeches
 	}
 
@@ -5638,7 +5645,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 	}
 
 	option = {
@@ -5720,7 +5727,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_aslaug_here
 		event_target:ragn_aslaug = { is_alive = yes }
 	}
@@ -5782,7 +5789,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 163109
+		is_ragnarr_story_trigger = yes
 		has_character_flag = ragn_saga
 	}
 
@@ -6479,6 +6486,111 @@ long_character_event = {
 					}
 				}
 			}
+			if = {
+				limit = { has_global_flag = rd_ragn_taken }
+				event_target:ragn_ragnarr = {
+					any_child = {
+						limit = {
+							has_character_flag = ragn_son
+							is_alive = yes
+						}
+						opinion = {
+							modifier = ragn_kept_word
+							who = ROOT
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_global_flag = rd_ragn_taken }
+				event_target:ragn_ragnarr = {
+					any_child = {
+						limit = {
+							has_character_flag = ragn_son
+							is_alive = yes
+						}
+						opinion = {
+							modifier = ragn_kept_word
+							who = ROOT
+						}
+					}
+				}
+				if = {
+					limit = { has_global_flag = rd_ragn_taken }
+					event_target:ragn_ragnarr = {
+						any_child = {
+							limit = {
+								has_character_flag = ragn_son
+								is_alive = yes
+							}
+							opinion = {
+								modifier = ragn_kept_word
+								who = ROOT
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_global_flag = rd_ragn_taken }
+				event_target:ragn_ragnarr = {
+					any_child = {
+						limit = {
+							has_character_flag = ragn_son
+							is_alive = yes
+						}
+						opinion = {
+							modifier = ragn_kept_word
+							who = ROOT
+						}
+					}
+				}
+				if = {
+					limit = { has_global_flag = rd_ragn_taken }
+					event_target:ragn_ragnarr = {
+						any_child = {
+							limit = {
+								has_character_flag = ragn_son
+								is_alive = yes
+							}
+							opinion = {
+								modifier = ragn_kept_word
+								who = ROOT
+							}
+						}
+					}
+				}
+				if = {
+					limit = { has_global_flag = rd_ragn_taken }
+					event_target:ragn_ragnarr = {
+						any_child = {
+							limit = {
+								has_character_flag = ragn_son
+								is_alive = yes
+							}
+							opinion = {
+								modifier = ragn_kept_word
+								who = ROOT
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = rd_ragn_taken }
+						event_target:ragn_ragnarr = {
+							any_child = {
+								limit = {
+									has_character_flag = ragn_son
+									is_alive = yes
+								}
+								opinion = {
+									modifier = ragn_kept_word
+									who = ROOT
+								}
+							}
+						}
+					}
+				}
+			}
 		}
 		ai_chance = {
 			factor = 25
@@ -6520,6 +6632,118 @@ long_character_event = {
 					if = {
 						limit = { NOT = { has_character_flag = ragn_son_ivar } }
 						remove_character_modifier = ragn_oath
+					}
+				}
+			}
+			if = {
+				limit = { has_global_flag = rd_ragn_taken }
+				event_target:ragn_ragnarr = {
+					any_child = {
+						limit = {
+							has_character_flag = ragn_son
+							is_alive = yes
+						}
+						wealth = 80
+						if = {
+							limit = { NOT = { has_character_flag = ragn_son_ivar } }
+							remove_character_modifier = ragn_oath
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_global_flag = rd_ragn_taken }
+				event_target:ragn_ragnarr = {
+					any_child = {
+						limit = {
+							has_character_flag = ragn_son
+							is_alive = yes
+						}
+						wealth = 80
+						if = {
+							limit = { NOT = { has_character_flag = ragn_son_ivar } }
+							remove_character_modifier = ragn_oath
+						}
+					}
+				}
+				if = {
+					limit = { has_global_flag = rd_ragn_taken }
+					event_target:ragn_ragnarr = {
+						any_child = {
+							limit = {
+								has_character_flag = ragn_son
+								is_alive = yes
+							}
+							wealth = 80
+							if = {
+								limit = { NOT = { has_character_flag = ragn_son_ivar } }
+								remove_character_modifier = ragn_oath
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_global_flag = rd_ragn_taken }
+				event_target:ragn_ragnarr = {
+					any_child = {
+						limit = {
+							has_character_flag = ragn_son
+							is_alive = yes
+						}
+						wealth = 80
+						if = {
+							limit = { NOT = { has_character_flag = ragn_son_ivar } }
+							remove_character_modifier = ragn_oath
+						}
+					}
+				}
+				if = {
+					limit = { has_global_flag = rd_ragn_taken }
+					event_target:ragn_ragnarr = {
+						any_child = {
+							limit = {
+								has_character_flag = ragn_son
+								is_alive = yes
+							}
+							wealth = 80
+							if = {
+								limit = { NOT = { has_character_flag = ragn_son_ivar } }
+								remove_character_modifier = ragn_oath
+							}
+						}
+					}
+				}
+				if = {
+					limit = { has_global_flag = rd_ragn_taken }
+					event_target:ragn_ragnarr = {
+						any_child = {
+							limit = {
+								has_character_flag = ragn_son
+								is_alive = yes
+							}
+							wealth = 80
+							if = {
+								limit = { NOT = { has_character_flag = ragn_son_ivar } }
+								remove_character_modifier = ragn_oath
+							}
+						}
+					}
+					if = {
+						limit = { has_global_flag = rd_ragn_taken }
+						event_target:ragn_ragnarr = {
+							any_child = {
+								limit = {
+									has_character_flag = ragn_son
+									is_alive = yes
+								}
+								wealth = 80
+								if = {
+									limit = { NOT = { has_character_flag = ragn_son_ivar } }
+									remove_character_modifier = ragn_oath
+								}
+							}
+						}
 					}
 				}
 			}
@@ -10226,12 +10450,13 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 		year >= 860
 		NOT = { has_global_flag = har_on }
 	}
 
 	immediate = {
+		save_global_event_target_as = har_king
 		hidden_effect = {
 			set_global_flag = har_on
 		}
@@ -10248,7 +10473,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	immediate = {
@@ -10298,7 +10523,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 		has_character_flag = har_way
 		prisoner = no
 		is_incapable = no
@@ -10453,14 +10678,21 @@ character_event = {
 long_character_event = {
 	id = FIMBUL.310
 	title = EVTNAME_FIMBUL_310
-	desc = EVTDESC_FIMBUL_310
+	desc = {
+		text = EVTDESC_FIMBUL_310
+		trigger = { NOT = { has_character_flag = rd_har } }
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_310_RD
+		trigger = { has_character_flag = rd_har }
+	}
 	picture = GFX_evt_throne_room_norse_pagan
 	border = GFX_event_long_frame_religion
 
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -10551,7 +10783,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -10650,7 +10882,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 		event_target:har_king = { is_alive = yes }
 	}
 
@@ -10909,7 +11141,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -10943,7 +11175,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -10992,7 +11224,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -11200,7 +11432,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -11294,7 +11526,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -11389,7 +11621,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -11461,7 +11693,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	immediate = {
@@ -11576,7 +11808,7 @@ long_character_event = {
 		wealth = 75
 		custom_tooltip = { text = har_tell_tt }
 		hidden_effect = {
-			c_144000 = {
+			event_target:har_king = {
 				opinion = {
 					modifier = har_kin
 					who = ROOT
@@ -11609,7 +11841,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -11715,18 +11947,18 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		c_144000 = {
+		event_target:har_king = {
 			is_alive = yes
 			is_landed = yes
 		}
 		is_landed = yes
 		independent = yes
-		NOT = { war_with = c_144000 }
+		NOT = { war_with = event_target:har_king }
 	}
 
 	immediate = {
 		war = {
-			target = c_144000
+			target = event_target:har_king
 			casus_belli = har_hafrsfjord
 		}
 		any_independent_ruler = {
@@ -11734,7 +11966,7 @@ character_event = {
 				has_character_flag = har_fjord_foe
 				NOT = { character = ROOT }
 				NOT = { war_with = ROOT }
-				NOT = { war_with = c_144000 }
+				NOT = { war_with = event_target:har_king }
 			}
 			join_attacker_wars = ROOT
 		}
@@ -11749,7 +11981,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	immediate = {
@@ -11769,7 +12001,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	immediate = {
@@ -11898,7 +12130,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -11939,7 +12171,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12097,7 +12329,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12191,7 +12423,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12298,7 +12530,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	immediate = {
@@ -12381,7 +12613,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12462,7 +12694,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12618,7 +12850,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12736,7 +12968,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12832,7 +13064,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12928,7 +13160,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 	}
 
 	option = {
@@ -12992,7 +13224,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 		NOT = { has_global_flag = har_end }
 	}
 
@@ -13258,7 +13490,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		character = 144000
+		is_harald_story_trigger = yes
 		has_global_flag = har_on
 	}
 
@@ -18480,7 +18712,7 @@ long_character_event = {
 		trigger = {
 			NOT = { has_character_flag = gia_eight }
 			OR = {
-				character = 268952
+				is_vilkas_story_trigger = yes
 				has_character_flag = bm_wolf_king
 			}
 		}
@@ -18491,7 +18723,7 @@ long_character_event = {
 			NOT = { has_character_flag = gia_eight }
 			NOT = {
 				OR = {
-					character = 268952
+					is_vilkas_story_trigger = yes
 					has_character_flag = bm_wolf_king
 				}
 			}

@@ -6,7 +6,14 @@ namespace = PHARAOH
 long_character_event = {
 	id = PHARAOH.200
 	title = EVTNAME_PHARAOH_200
-	desc = EVTDESC_PHARAOH_200
+	desc = {
+		text = EVTDESC_PHARAOH_200
+		trigger = { NOT = { has_character_flag = rd_pharaoh } }
+	}
+	desc = {
+		text = EVTDESC_PHARAOH_200_RD
+		trigger = { has_character_flag = rd_pharaoh }
+	}
 	picture = GFX_evt_war_planning
 	border = GFX_event_long_frame_religion
 

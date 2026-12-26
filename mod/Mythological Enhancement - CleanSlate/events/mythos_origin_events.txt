@@ -1,0 +1,574 @@
+namespace = ORIGIN
+# Mythological Enhancement: origens do Ruler Designer. Gerado por ruler-designer-geradores
+# 1-2 inicio | 10-30 aberturas | 90 sem historia
+
+# Quem veio do Ruler Designer com uma origem
+character_event = {
+	id = ORIGIN.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			trait = rd_pharaoh
+			trait = rd_tomb
+			trait = rd_pendragon
+			trait = rd_dragonborn
+			trait = rd_tiamat
+			trait = rd_dracula
+			trait = rd_wolf
+			trait = rd_giant
+			trait = rd_mace
+			trait = rd_ragnarr
+			trait = rd_harald
+			trait = rd_sparta
+		}
+		NOT = { has_character_flag = rd_origin_done }
+		is_ruler = yes
+	}
+
+	immediate = {
+		set_character_flag = rd_origin_done
+		character_event = { id = ORIGIN.2 days = 2 }
+	}
+}
+
+# Entrega a historia. Dois dias depois do inicio, quando os outros eventos ja rodaram
+character_event = {
+	id = ORIGIN.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				trait = rd_pharaoh
+				NOT = { has_global_flag = rd_pharaoh_taken }
+			}
+			set_global_flag = rd_pharaoh_taken
+			any_playable_ruler = {
+				limit = {
+					has_character_flag = pharaoh_king
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = pharaoh_king
+			}
+			if = {
+				limit = {
+					NOT = { trait = mummy }
+				}
+				rd_clear_race_effect = yes
+			}
+			become_mummy_effect = yes
+			if = {
+				limit = {
+					NOT = { is_kemetic_faith_trigger = yes }
+				}
+				religion = kemetic_pagan
+				capital_scope = { religion = kemetic_pagan }
+			}
+			set_character_flag = rd_pharaoh
+			set_character_flag = pharaoh_king
+			set_variable = { which = pharaoh_maat value = 50 }
+			set_variable = { which = pharaoh_gods value = 0 }
+			set_variable = { which = pharaoh_apep value = 0 }
+			pharaoh_maat_band_effect = yes
+			long_character_event = { id = PHARAOH.3 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_tomb
+				e_mali = { has_holder = no }
+			}
+			if = {
+				limit = {
+					NOT = { trait = lich }
+				}
+				rd_clear_race_effect = yes
+			}
+			become_lich_effect = yes
+			capital_scope = { religion = the_damned }
+			set_character_flag = rd_tomb_lord
+			character_event = { id = NECRON.7 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_pendragon
+			}
+			if = {
+				limit = {
+					NOT = { any_owned_bloodline = { has_bloodline_flag = pendragon } }
+				}
+				create_bloodline = { type = BL_pendragon }
+			}
+			set_character_flag = rd_pendragon
+			long_character_event = { id = ORIGIN.10 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_dragonborn
+				NOT = { has_global_flag = rd_dragonborn_taken }
+				NOT = { has_character_flag = tiamat_host }
+			}
+			set_global_flag = rd_dragonborn_taken
+			any_playable_ruler = {
+				limit = {
+					has_character_flag = last_dragonborn
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = last_dragonborn
+			}
+			if = {
+				limit = {
+					NOT = { trait = dragonborn }
+				}
+				rd_clear_race_effect = yes
+				add_trait = dragonborn
+			}
+			if = {
+				limit = {
+					NOT = { any_owned_bloodline = { has_bloodline_flag = septim } }
+				}
+				create_bloodline = { type = BL_septim }
+			}
+			set_character_flag = rd_dragonborn
+			set_character_flag = last_dragonborn
+			set_global_flag = last_dragonborn_lives
+			set_variable = { which = dborn_souls value = 0 }
+			set_variable = { which = dborn_slain value = 0 }
+			capital_scope = { save_event_target_as = dborn_home }
+			spawn_unit = {
+				province = event_target:dborn_home
+				home = event_target:dborn_home
+				owner = THIS
+				troops = {
+					heavy_infantry = { 450 450 }
+					archers = { 200 200 }
+					knights = { 150 150 }
+				}
+				attrition = 0.25
+				maintenance_multiplier = 0
+				reinforce_rate_multiplier = 0.25
+				earmark = dborn_guard
+			}
+			long_character_event = { id = DBORN.2 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_tiamat
+				NOT = { has_global_flag = rd_tiamat_taken }
+			}
+			set_global_flag = rd_tiamat_taken
+			any_playable_ruler = {
+				limit = {
+					has_character_flag = tiamat_host
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = tiamat_host
+				remove_character_modifier = wyrm_dread
+			}
+			if = {
+				limit = {
+					NOT = { trait = dragon }
+				}
+				rd_clear_race_effect = yes
+				add_trait = dragon
+			}
+			if = {
+				limit = {
+					NOT = { culture_group = dragon_culture_group }
+				}
+				culture = helscale
+				capital_scope = { culture = helscale }
+			}
+			set_character_flag = rd_tiamat
+			set_character_flag = tiamat_host
+			set_variable = { which = tiamat_hunger value = 0 }
+			add_character_modifier = { name = wyrm_dread duration = -1 }
+			capital_scope = { save_event_target_as = tiamat_gate }
+			spawn_unit = {
+				province = event_target:tiamat_gate
+				home = event_target:tiamat_gate
+				owner = THIS
+				troops = {
+					heavy_infantry = { 1200 1200 }
+					archers = { 500 500 }
+					dragon_cavalry = { 20 20 }
+				}
+				attrition = 0.25
+				maintenance_multiplier = 0
+				reinforce_rate_multiplier = 0.25
+				earmark = ash_legion
+			}
+			long_character_event = { id = WYRM.30 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_dracula
+				NOT = { has_global_flag = rd_vlad_taken }
+			}
+			set_global_flag = rd_vlad_taken
+			if = {
+				limit = {
+					NOT = { trait = vampire }
+				}
+				rd_clear_race_effect = yes
+				add_trait = vampire
+			}
+			set_vampire_age_effect = yes
+			if = {
+				limit = {
+					NOT = { any_owned_bloodline = { has_bloodline_flag = house_of_dracula } }
+				}
+				create_bloodline = { type = BL_house_of_dracula }
+			}
+			set_character_flag = rd_vlad
+			set_character_flag = bm_intro
+			if = {
+				limit = {
+					is_in_society = yes
+					NOT = { society_member_of = the_crimson_court }
+				}
+				leave_society = yes
+			}
+			if = {
+				limit = {
+					has_dlc = "Mystics"
+				}
+				if = {
+					limit = {
+						is_in_society = no
+					}
+					join_society = the_crimson_court
+				}
+				if = {
+					limit = {
+						society_member_of = the_crimson_court
+						is_society_grandmaster = no
+					}
+					set_society_grandmaster = yes
+				}
+			}
+			character_event = { id = BLOODMOON.10 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_wolf
+				NOT = { has_global_flag = rd_vilkas_taken }
+			}
+			set_global_flag = rd_vilkas_taken
+			if = {
+				limit = {
+					NOT = { trait = werewolf }
+				}
+				rd_clear_race_effect = yes
+				add_trait = werewolf
+			}
+			if = {
+				limit = {
+					NOR = {
+						trait = control_1
+						trait = control_2
+						trait = control_3
+						trait = control_4
+						trait = control_5
+						trait = control_6
+						trait = control_7
+						trait = control_8
+						trait = control_9
+					}
+				}
+				set_variable = { which = control value = 5 }
+				add_trait = control_5
+			}
+			set_character_flag = rd_vilkas
+			set_character_flag = bm_intro
+			character_event = { id = BLOODMOON.11 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_giant
+			}
+			if = {
+				limit = {
+					NOT = { trait = mythos_giant }
+				}
+				rd_clear_race_effect = yes
+				add_trait = mythos_giant
+				character_event = { id = SPECIES.11 }
+			}
+			set_character_flag = rd_giant
+			set_character_flag = gia_eight
+			long_character_event = { id = ORIGIN.20 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_mace
+				NOT = { has_global_flag = rd_mace_taken }
+			}
+			set_global_flag = rd_mace_taken
+			any_playable_ruler = {
+				limit = {
+					has_character_flag = garsh_bearer
+					NOT = { character = ROOT }
+				}
+				clr_character_flag = garsh_bearer
+				clr_character_flag = is_garshasp
+			}
+			if = {
+				limit = {
+					NOT = { religion_group = zoroastrian_group }
+				}
+				religion = zoroastrian
+				capital_scope = { religion = zoroastrian }
+			}
+			set_character_flag = rd_mace
+			if = {
+				limit = {
+					year >= 860
+				}
+				set_global_flag = satrap_story_offered
+				long_character_event = { id = SATRAP.260 days = 5 }
+			}
+			else = {
+				set_character_flag = garsh_bearer
+				set_character_flag = garsh_truth_set
+				set_character_flag = is_garshasp
+				set_variable = { which = garsh_truth value = 50 }
+				set_variable = { which = global_garsh_chapter value = 1 }
+				save_global_event_target_as = garsh_bearer
+				long_character_event = { id = GARSH.101 days = 5 }
+			}
+		}
+		else_if = {
+			limit = {
+				trait = rd_ragnarr
+				NOT = { has_global_flag = rd_ragn_taken }
+				is_female = no
+				is_adult = yes
+				NOT = { year >= 800 }
+			}
+			set_global_flag = rd_ragn_taken
+			if = {
+				limit = {
+					NOT = { OR = {
+						religion = norse_pagan
+						religion = norse_pagan_reformed
+					} }
+				}
+				religion = norse_pagan
+				capital_scope = { religion = norse_pagan }
+			}
+			set_character_flag = rd_ragn
+			long_character_event = { id = FIMBUL.101 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_harald
+				NOT = { has_global_flag = rd_har_taken }
+				is_female = no
+				year >= 860
+				NOT = { year >= 900 }
+			}
+			set_global_flag = rd_har_taken
+			any_playable_ruler = {
+				limit = {
+					character = 144000
+					NOT = { character = ROOT }
+				}
+				remove_trait = har_wild
+			}
+			set_character_flag = rd_har
+			set_global_flag = har_on
+			save_global_event_target_as = har_king
+			if = {
+				limit = {
+					NOT = { trait = har_wild }
+				}
+				add_trait = har_wild
+			}
+			long_character_event = { id = FIMBUL.310 days = 5 }
+		}
+		else_if = {
+			limit = {
+				trait = rd_sparta
+				NOT = { has_global_flag = rd_kratos_taken }
+			}
+			set_global_flag = rd_kratos_taken
+			if = {
+				limit = {
+					NOT = { OR = {
+						religion = hellenic_pagan
+						religion = hellenic_pagan_reformed
+					} }
+				}
+				religion = hellenic_pagan
+				capital_scope = { religion = hellenic_pagan }
+			}
+			if = {
+				limit = {
+					NOT = { any_owned_bloodline = { has_bloodline_flag = ghost_of_sparta } }
+				}
+				create_bloodline = { type = BL_ghost_of_sparta }
+			}
+			set_character_flag = rd_kratos
+			if = {
+				limit = {
+					NOT = { has_artifact = blades_of_chaos }
+				}
+				add_artifact = blades_of_chaos
+			}
+			long_character_event = { id = ORIGIN.30 days = 5 }
+		}
+		else = {
+			long_character_event = { id = ORIGIN.90 days = 1 }
+		}
+	}
+}
+
+# O outro Pendragon
+long_character_event = {
+	id = ORIGIN.10
+	title = EVTNAME_ORIGIN_10
+	desc = EVTDESC_ORIGIN_10
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ORIGIN_10
+		custom_tooltip = { text = rd_pen_castle_tt }
+		prestige = 200
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_ORIGIN_10
+		custom_tooltip = { text = rd_pen_gold_tt }
+		scaled_wealth = 0.5
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_ORIGIN_10
+		custom_tooltip = { text = rd_pen_gold_tt }
+		change_martial = 2
+		ai_chance = { factor = 35 }
+	}
+}
+
+# O nono gigante
+long_character_event = {
+	id = ORIGIN.20
+	title = EVTNAME_ORIGIN_20
+	desc = EVTDESC_ORIGIN_20
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ORIGIN_20
+		custom_tooltip = { text = rd_gia_1_tt }
+		hidden_effect = {
+			set_character_flag = gia_thrym
+			long_character_event = { id = FIMBUL.410 days = 2 }
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTB_ORIGIN_20
+		custom_tooltip = { text = rd_gia_2_tt }
+		hidden_effect = {
+			set_character_flag = gia_hrungnir
+			long_character_event = { id = FIMBUL.410 days = 2 }
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_ORIGIN_20
+		custom_tooltip = { text = rd_gia_3_tt }
+		hidden_effect = {
+			set_character_flag = gia_suttung
+			long_character_event = { id = FIMBUL.410 days = 2 }
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTD_ORIGIN_20
+		custom_tooltip = { text = rd_gia_4_tt }
+		hidden_effect = {
+			set_character_flag = gia_jarnsaxa
+			long_character_event = { id = FIMBUL.410 days = 2 }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# As cinzas
+long_character_event = {
+	id = ORIGIN.30
+	title = EVTNAME_ORIGIN_30
+	desc = EVTDESC_ORIGIN_30
+	picture = GFX_evt_aftermath
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ORIGIN_30
+		custom_tooltip = { text = rd_spa_tt }
+		prestige = 200
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_ORIGIN_30
+		custom_tooltip = { text = rd_spa_tt }
+		custom_tooltip = { text = rd_spa_exp_tt }
+		hidden_effect = {
+			change_variable = { which = duel_experience_level value = 2 }
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_ORIGIN_30
+		custom_tooltip = { text = rd_spa_tt }
+		piety = 200
+		ai_chance = { factor = 20 }
+	}
+}
+
+# A historia ja tem dono
+long_character_event = {
+	id = ORIGIN.90
+	title = EVTNAME_ORIGIN_90
+	desc = EVTDESC_ORIGIN_90
+	picture = GFX_evt_moonlit_mountains_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ORIGIN_90
+		prestige = 300
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTB_ORIGIN_90
+		scaled_wealth = 1
+		ai_chance = { factor = 50 }
+	}
+}

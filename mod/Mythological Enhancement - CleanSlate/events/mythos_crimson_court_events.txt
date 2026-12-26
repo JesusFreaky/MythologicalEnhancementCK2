@@ -20,7 +20,7 @@ character_event = {
 			limit = {
 				OR = {
 					ai = yes
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 			}
 			if = {
@@ -54,7 +54,7 @@ character_event = {
 		}
 		if = {
 			limit = {
-				character = 268286
+				is_vlad_story_trigger = yes
 				society_member_of = the_crimson_court
 				is_society_grandmaster = no
 			}
@@ -64,7 +64,7 @@ character_event = {
 			limit = {
 				society_member_of = the_crimson_court
 				society_rank == 1
-				liege = { character = 268286 }
+				liege = { is_vlad_story_trigger = yes }
 			}
 			society_rank_up = 1
 		}

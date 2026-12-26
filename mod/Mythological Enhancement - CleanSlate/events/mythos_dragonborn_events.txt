@@ -57,7 +57,14 @@ character_event = {
 long_character_event = {
 	id = DBORN.2
 	title = EVTNAME_DBORN_2
-	desc = EVTDESC_DBORN_2
+	desc = {
+		text = EVTDESC_DBORN_2
+		trigger = { NOT = { has_character_flag = rd_dragonborn } }
+	}
+	desc = {
+		text = EVTDESC_DBORN_2_RD
+		trigger = { has_character_flag = rd_dragonborn }
+	}
 	picture = GFX_evt_monastery_monks
 	border = GFX_event_long_frame_religion
 

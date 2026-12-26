@@ -2,6 +2,17 @@
 
 ## Em develop
 
+### Ruler Designer: nascer dentro das histórias
+
+- **12 traços de origem, sem custo.** Quem cria o próprio personagem escolhe uma origem e recebe a história completa, em qualquer lugar do mapa: o outro Faraó, o nono lorde de Necrontyr, o outro Pendragon, o último Dragonborn, a voz da Tiamat, o Senhor da Noite, o primeiro lobo livre, o nono gigante, o portador da maça contra Zahhak, o Ragnarr, o Haraldr e as cinzas de Esparta.
+- **O personagem do mapa cede a vez.** Vlad, Vilkas, Ramesses, Kratos e os outros continuam vivos, agora como rivais, e a história passa a ser sua. O Pendragon, o gigante e o lorde de Necrontyr dividem o mundo com os originais.
+- **Aberturas próprias:** textos novos para quem começa longe da terra de origem. O traço dá a raça e a fé que a história pede, e a descrição avisa antes.
+- **Limites:** só um governante por vez carrega cada história única. O Ragnarr pede um homem adulto antes de 800, e o Haraldr um homem entre 860 e 900. Se a porta estiver fechada, um evento avisa e dá uma compensação.
+- **Camelot** pode ser erguida na capital de quem tem a origem Pendragon, onde for.
+- **12 traços especiais novos:** Dragonslayer, Old Soul, Born under the Comet, Beast Friend, Honeyed Tongue, Relic Hunter, Exiled Prince, Blade Dancer, War Poet, Plague Walker, Walker in Shadows e Golden Hand.
+- **7 traços que já existiam foram liberados:** Storm-Born, Grave-Touched, Silver Voice, Green Blood, Spirit-Touched, Renowned Physician e Varangian.
+- **Herói de uma era na IA:** continua um só por vez no mundo. Agora só duque ou maior, com 500 de prestígio, e com 30 anos de intervalo depois que o anterior morre.
+
 ### A Última Vela, etapa 3: o herói de uma era e o Céu
 
 - **O chamado:** qualquer governante cristão, muçulmano ou judeu, de conde para cima, pode responder pela decisão "Answer the Call". São quatro caminhos: a Espada, o Milagre, a Sabedoria e o Povo.

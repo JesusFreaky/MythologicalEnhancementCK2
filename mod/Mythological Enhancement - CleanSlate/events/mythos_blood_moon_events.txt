@@ -219,13 +219,13 @@ character_event = {
 				set_character_flag = bm_intro
 				if = {
 					limit = {
-						character = 268286
+						is_vlad_story_trigger = yes
 					}
 					character_event = { id = BLOODMOON.10 days = 20 }
 				}
 				else_if = {
 					limit = {
-						character = 268952
+						is_vilkas_story_trigger = yes
 					}
 					character_event = { id = BLOODMOON.11 days = 20 }
 				}
@@ -337,7 +337,14 @@ character_event = {
 long_character_event = {
 	id = BLOODMOON.10
 	title = EVTNAME_BLOODMOON_10
-	desc = EVTDESC_BLOODMOON_10
+	desc = {
+		text = EVTDESC_BLOODMOON_10
+		trigger = { NOT = { has_character_flag = rd_vlad } }
+	}
+	desc = {
+		text = EVTDESC_BLOODMOON_10_RD
+		trigger = { has_character_flag = rd_vlad }
+	}
 	picture = GFX_evt_witch_burning
 	border = GFX_event_long_frame_war
 	is_triggered_only = yes

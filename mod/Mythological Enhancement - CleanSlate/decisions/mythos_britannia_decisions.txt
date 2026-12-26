@@ -304,7 +304,10 @@ decisions = {
 			any_owned_bloodline = { has_bloodline_flag = pendragon }
 			independent = yes
 			higher_tier_than = DUKE
-			capital_scope = { region = world_europe_west_british_isles }
+			OR = {
+				has_character_flag = rd_pendragon
+				capital_scope = { region = world_europe_west_british_isles }
+			}
 			NOT = { has_global_flag = camelot_built }
 			NOT = { has_character_flag = building_camelot }
 		}

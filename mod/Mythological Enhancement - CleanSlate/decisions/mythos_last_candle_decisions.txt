@@ -736,7 +736,16 @@ decisions = {
 				AND = {
 					NOT = { has_global_flag = cdl_h_ai }
 					has_global_flag = cdl_fire_on
+					higher_tier_than = COUNT
+					prestige >= 500
 					NOT = { age = 38 }
+					OR = {
+						NOT = { has_global_flag = cdl_h_ai_last }
+						had_global_flag = {
+							flag = cdl_h_ai_last
+							years = 30
+						}
+					}
 				}
 			}
 		}
@@ -749,6 +758,10 @@ decisions = {
 
 		effect = {
 			hidden_effect = {
+				if = {
+					limit = { ai = yes }
+					set_global_flag = cdl_h_ai
+				}
 				long_character_event = { id = CANDLE.300 }
 			}
 		}

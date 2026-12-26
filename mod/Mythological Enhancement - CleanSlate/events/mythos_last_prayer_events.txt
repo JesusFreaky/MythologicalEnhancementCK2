@@ -16339,7 +16339,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		father = { character = 268910 }
+		father = { is_kratos_story_trigger = yes }
 	}
 
 	option = {
@@ -19417,7 +19417,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					character = 268910
+					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_1 }
 					c_268479 = { is_alive = yes }
 					NOT = { has_character_flag = lp_s_460 }
@@ -19427,7 +19427,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					character = 268910
+					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_2 }
 					c_268478 = { is_alive = yes }
 					OR = {
@@ -19441,7 +19441,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					character = 268910
+					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_done }
 					c_268477 = { is_alive = no }
 					NOT = { has_character_flag = lp_s_463 }
@@ -19451,7 +19451,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					character = 268910
+					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_3 }
 					c_268477 = { is_alive = yes }
 					OR = {
@@ -19465,7 +19465,7 @@ character_event = {
 			}
 			else_if = {
 				limit = {
-					father = { character = 268910 }
+					father = { is_kratos_story_trigger = yes }
 					NOT = { has_character_flag = lp_s_464 }
 				}
 				set_character_flag = lp_s_464

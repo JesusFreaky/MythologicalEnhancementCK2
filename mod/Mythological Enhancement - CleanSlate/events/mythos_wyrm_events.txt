@@ -1527,7 +1527,14 @@ character_event = {
 long_character_event = {
 	id = WYRM.30
 	title = EVTNAME_WYRM_30
-	desc = EVTDESC_WYRM_30
+	desc = {
+		text = EVTDESC_WYRM_30
+		trigger = { NOT = { has_character_flag = rd_tiamat } }
+	}
+	desc = {
+		text = EVTDESC_WYRM_30_RD
+		trigger = { has_character_flag = rd_tiamat }
+	}
 	picture = GFX_evt_tiamat_eye
 	border = GFX_event_long_frame_religion
 

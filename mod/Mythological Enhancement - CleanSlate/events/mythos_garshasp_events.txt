@@ -441,7 +441,14 @@ character_event = {
 long_character_event = {
 	id = GARSH.101
 	title = EVTNAME_GARSH_101
-	desc = EVTDESC_GARSH_101
+	desc = {
+		text = EVTDESC_GARSH_101
+		trigger = { NOT = { has_character_flag = rd_mace } }
+	}
+	desc = {
+		text = EVTDESC_GARSH_101_RD
+		trigger = { has_character_flag = rd_mace }
+	}
 	picture = GFX_evt_moonlit_mountains_hf
 	border = GFX_event_long_frame_religion
 

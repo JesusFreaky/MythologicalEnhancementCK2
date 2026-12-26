@@ -9426,7 +9426,7 @@ long_character_event = {
 		}
 		else_if = {
 			limit = {
-				character = 268910
+				is_kratos_story_trigger = yes
 			}
 			set_character_flag = cdl_v_kratos
 		}
@@ -16260,6 +16260,8 @@ character_event = {
 				has_character_flag = cdl_h_is_ai
 			}
 			clr_global_flag = cdl_h_ai
+			clr_global_flag = cdl_h_ai_last
+			set_global_flag = cdl_h_ai_last
 		}
 		if = {
 			limit = {

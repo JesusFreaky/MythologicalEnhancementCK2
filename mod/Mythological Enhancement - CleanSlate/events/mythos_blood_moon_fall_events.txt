@@ -30,7 +30,7 @@ character_event = {
 				lower_tier_than = EMPEROR
 				OR = {
 					has_landed_title = k_papal_state
-					character = 268952
+					is_vilkas_story_trigger = yes
 					has_character_flag = bm_wolf_king
 					AND = {
 						trait = werewolf
@@ -56,7 +56,7 @@ character_event = {
 				has_character_flag = bm_hunt
 				NOT = {
 					any_independent_ruler = {
-						character = 268286
+						is_vlad_story_trigger = yes
 						trait = vampire
 					}
 				}
@@ -120,7 +120,7 @@ character_event = {
 		else_if = {
 			limit = {
 				any_independent_ruler = {
-					character = 268286
+					is_vlad_story_trigger = yes
 					trait = vampire
 				}
 			}
@@ -164,7 +164,7 @@ character_event = {
 	is_triggered_only = yes
 	trigger = {
 		any_independent_ruler = {
-			character = 268286
+			is_vlad_story_trigger = yes
 			trait = vampire
 		}
 	}
@@ -255,7 +255,7 @@ character_event = {
 	is_triggered_only = yes
 	trigger = {
 		any_independent_ruler = {
-			character = 268286
+			is_vlad_story_trigger = yes
 			trait = vampire
 		}
 	}
@@ -311,7 +311,7 @@ character_event = {
 	is_triggered_only = yes
 	trigger = {
 		any_independent_ruler = {
-			character = 268286
+			is_vlad_story_trigger = yes
 			trait = vampire
 		}
 	}
@@ -322,7 +322,7 @@ character_event = {
 		name = EVTOPTA_BLOODMOON_383
 		trigger = {
 			any_independent_ruler = {
-				character = 268286
+				is_vlad_story_trigger = yes
 				any_realm_province = {
 					NOT = { has_province_modifier = recent_county_uprising }
 				}
@@ -337,7 +337,7 @@ character_event = {
 		hidden_effect = {
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				random_realm_province = {
 					limit = {
@@ -377,7 +377,7 @@ character_event = {
 		hidden_effect = {
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				save_event_target_as = bm_prey
 			}
@@ -400,7 +400,7 @@ character_event = {
 		hidden_effect = {
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				add_character_modifier = { name = bm_vlad_guard years = 3 }
 			}
@@ -427,7 +427,7 @@ character_event = {
 	is_triggered_only = yes
 	trigger = {
 		any_independent_ruler = {
-			character = 268286
+			is_vlad_story_trigger = yes
 			trait = vampire
 		}
 	}
@@ -436,7 +436,7 @@ character_event = {
 		hidden_effect = {
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				character_event = { id = BLOODMOON.386 days = 10 }
 			}
@@ -515,7 +515,7 @@ character_event = {
 	border = GFX_event_normal_frame_intrigue
 	is_triggered_only = yes
 	trigger = {
-		character = 268286
+		is_vlad_story_trigger = yes
 		trait = vampire
 	}
 	option = {
@@ -598,7 +598,7 @@ long_character_event = {
 	is_triggered_only = yes
 	trigger = {
 		any_independent_ruler = {
-			character = 268286
+			is_vlad_story_trigger = yes
 			trait = vampire
 		}
 	}
@@ -634,7 +634,7 @@ long_character_event = {
 						modifier = {
 							factor = 2
 							any_independent_ruler = {
-								character = 268286
+								is_vlad_story_trigger = yes
 								has_character_modifier = bm_broken
 							}
 						}
@@ -716,7 +716,7 @@ long_character_event = {
 	is_triggered_only = yes
 	trigger = {
 		any_independent_ruler = {
-			character = 268286
+			is_vlad_story_trigger = yes
 			trait = vampire
 		}
 	}
@@ -760,7 +760,7 @@ long_character_event = {
 			}
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				any_vassal = {
 					limit = {
@@ -818,7 +818,7 @@ long_character_event = {
 			}
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				death = {
 					death_reason = death_duel
@@ -876,7 +876,7 @@ character_event = {
 			set_character_flag = bm_hunt_rest
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				prestige = 300
 				c_targoviste = {
