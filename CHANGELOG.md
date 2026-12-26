@@ -2,6 +2,20 @@
 
 ## Em develop
 
+### A Última Vela, etapa 1: a humanidade perto do fim
+
+- **As velas do mundo.** A humanidade tem uma conta única, a Hope, que começa em 80 e vai de 0 a 100. Ela cai quando os monstros dominam mais condados ou tomam Roma, Constantinopla, Jerusalém, Meca ou Bagdá, e também com Tiamat, Zahhak, a Noite Eterna, o Fenrir e o Fimbulwinter. A decisão "Count the Candles" mostra o número e tudo o que está pesando naquele ano.
+- **Três fases, com aviso para todos:** crepúsculo, Noite (60 ou menos) e Última Hora (abaixo de 30). As ações dos jogadores mexem no máximo 4 pontos por ano, somando todos.
+- **Todas as fés abraâmicas entram:** cristãos, muçulmanos e judeus, com todas as heresias.
+- **Três caminhos para governantes humanos, com sete capítulos cada um:**
+  - **Arca:** guardar gente, comida e livros. Decisões "Dig a Refuge" e "Open the Gates".
+  - **Coroa:** retomar o mundo. Decisão "Silver for the Army" e a guerra nova "Reclaim from the Dark", que toma um ducado de um monstro com 1.000 voluntários.
+  - **Perdição:** presentes fortes na hora e uma dívida que cresce. Decisões "Go Down the Stairs" e "Ask for Something". No fim há uma cadeira vazia, e dá para sentar nela ou subir a escada de volta.
+- **O herdeiro continua** de onde o caminho parou, com parte do que foi juntado. São quatro linhagens novas.
+- **Governantes monstros** podem acalmar os homens com "Open the Cages" ou espalhar o medo com "Put Out a Light".
+- **Vigílias** e 14 eventos soltos para humanos, monstros e outras fés.
+- Não testado no jogo. Precisa de campanha nova.
+
 ### Fimbulwinter, etapa 6: Irminsul, o Último Blót e Gram
 
 - **Theoderic e o Irminsul, 769.** Ele escolhe como guardar o pilar: juntar as tribos, pedir aos deuses ou esconder na floresta. São dez capítulos, com Lebuin em Marklo, a carta de Karl, a prata dos francos e os guerreiros que chegam quando a guerra começa. Quanto mais tribos, mais tropas.
