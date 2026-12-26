@@ -2,6 +2,12 @@
 
 ## Em develop
 
+### Experiência de duelo visível (26/12/2026)
+
+- A experiência de duelo ganha em treinos e eventos agora também aparece na ficha, no modificador Duel Experience (+1 de combate por ponto), como já acontecia nos duelos. Antes ela contava, mas ficava escondida.
+- As decisões Train for the God e Stand at the Door e os eventos mostram quantos pontos o personagem já tem. A caçada a um deus pede 10.
+- Ainda não testado em jogo.
+
 ### Prepared Invasion com limite (26/12/2026)
 
 - Quem prepara uma invasão só recebe voluntários enquanto tiver menos de 1,25 vez a força do alvo. Antes o limite era de 4 vezes, e cada leva era calculada sobre o exército que já tinha crescido com as anteriores.
