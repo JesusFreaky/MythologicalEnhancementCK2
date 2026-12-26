@@ -3279,24 +3279,7 @@ increase_duel_exp_chivalry_modifier_effect = { #tweaked vanilla effect
 	hidden_effect = {
 		set_variable = { which = duel_experience_level_check which = duel_experience_level }
 		divide_variable = { which = duel_experience_level_check value = 5 }
-		remove_character_modifiers = { modifier = duelist_renown amount = 999 }
-		while = { 
-			limit = {
-				check_variable = { #can add " count = X " to keep looping instead of a limit variable
-					which = duel_experience_level_check
-					value >= 1
-				}
-			}
-			add_character_modifier = {
-				name = duelist_renown
-				duration = -1
-				stacking = yes
-			}
-			change_variable = {    
-				which = duel_experience_level_check
-				value = -1
-			}
-		}
+		me_renown_tier_effect = yes
 	}
 	#removed all of the other renown modifier and the bloodline check.
 }

@@ -4161,30 +4161,7 @@ increase_duel_exp_modifier_effect = {
 			value = 5
 		}
 
-		remove_character_modifiers = {
-			name = duelist_renown
-			amount = 999
-		}
-
-		while = {
-			limit = {
-				check_variable = {
-					which = duel_experience_level_check
-					value >= 1
-				}
-			}
-
-			add_character_modifier = {
-				name = duelist_renown
-				duration = -1
-				stacking = yes
-			}
-
-			change_variable = {
-				which = duel_experience_level_check
-				value = -1
-			}
-		}
+		me_renown_tier_effect = yes
 
 		# Ruthlessness (If particularly violent and non-discriminating)
 		set_variable = {
@@ -4461,10 +4438,10 @@ increase_battle_experience_effect = { # This effect is called from Duel Experien
 }
 
 add_one_battlefield_experience_modifier = {
-	add_character_modifier = {
-		name = battlefield_experience
-		duration = -1
-		stacking = yes
+	custom_tooltip = { text = increase_battle_exp_tt }
+	hidden_effect = {
+		change_variable = { which = me_battle_pts value = 1 }
+		me_battle_exp_tier_effect = yes
 	}
 }
 
@@ -4472,19 +4449,19 @@ small_chance_for_one_battlefield_experience_modifier = {
 	random = {
 		chance = 30
 
-		add_character_modifier = {
-			name = battlefield_experience
-			duration = -1
-			stacking = yes
+		custom_tooltip = { text = increase_battle_exp_tt }
+		hidden_effect = {
+			change_variable = { which = me_battle_pts value = 1 }
+			me_battle_exp_tier_effect = yes
 		}
 	}
 }
 
 add_one_duel_experience_modifier = {
-	add_character_modifier = {
-		name = duel_experience
-		duration = -1
-		stacking = yes
+	custom_tooltip = { text = increase_duel_exp_tt }
+	hidden_effect = {
+		change_variable = { which = me_duel_pts value = 1 }
+		me_duel_exp_tier_effect = yes
 	}
 }
 
@@ -4497,10 +4474,10 @@ small_chance_for_one_duel_experience_modifier = {
 			has_character_flag = mock_duel
 		}
 
-		add_character_modifier = {
-			name = duel_experience
-			duration = -1
-			stacking = yes
+		custom_tooltip = { text = increase_duel_exp_tt }
+		hidden_effect = {
+			change_variable = { which = me_duel_pts value = 1 }
+			me_duel_exp_tier_effect = yes
 		}
 	}
 }
@@ -4514,10 +4491,10 @@ big_chance_for_one_duel_experience_modifier = {
 			has_character_flag = mock_duel
 		}
 
-		add_character_modifier = {
-			name = duel_experience
-			duration = -1
-			stacking = yes
+		custom_tooltip = { text = increase_duel_exp_tt }
+		hidden_effect = {
+			change_variable = { which = me_duel_pts value = 1 }
+			me_duel_exp_tier_effect = yes
 		}
 	}
 }

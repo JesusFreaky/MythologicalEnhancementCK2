@@ -1,0 +1,1453 @@
+# Gerado por era-geradores/tidy_mods.py: um modificador por assunto, em degraus
+
+me_duel_exp_tier_effect = {
+	if = {
+		limit = { has_character_modifier = me_duel_exp_1 }
+		remove_character_modifier = me_duel_exp_1
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_2 }
+		remove_character_modifier = me_duel_exp_2
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_3 }
+		remove_character_modifier = me_duel_exp_3
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_4 }
+		remove_character_modifier = me_duel_exp_4
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_5 }
+		remove_character_modifier = me_duel_exp_5
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_10 }
+		remove_character_modifier = me_duel_exp_10
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_15 }
+		remove_character_modifier = me_duel_exp_15
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_20 }
+		remove_character_modifier = me_duel_exp_20
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_25 }
+		remove_character_modifier = me_duel_exp_25
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_30 }
+		remove_character_modifier = me_duel_exp_30
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_40 }
+		remove_character_modifier = me_duel_exp_40
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_50 }
+		remove_character_modifier = me_duel_exp_50
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_60 }
+		remove_character_modifier = me_duel_exp_60
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_80 }
+		remove_character_modifier = me_duel_exp_80
+	}
+	if = {
+		limit = { has_character_modifier = me_duel_exp_100 }
+		remove_character_modifier = me_duel_exp_100
+	}
+	if = {
+		limit = { check_variable = { which = me_duel_pts value >= 100 } }
+		add_character_modifier = { name = me_duel_exp_100 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 80 } }
+		add_character_modifier = { name = me_duel_exp_80 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 60 } }
+		add_character_modifier = { name = me_duel_exp_60 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 50 } }
+		add_character_modifier = { name = me_duel_exp_50 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 40 } }
+		add_character_modifier = { name = me_duel_exp_40 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 30 } }
+		add_character_modifier = { name = me_duel_exp_30 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 25 } }
+		add_character_modifier = { name = me_duel_exp_25 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 20 } }
+		add_character_modifier = { name = me_duel_exp_20 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 15 } }
+		add_character_modifier = { name = me_duel_exp_15 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 10 } }
+		add_character_modifier = { name = me_duel_exp_10 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 5 } }
+		add_character_modifier = { name = me_duel_exp_5 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 4 } }
+		add_character_modifier = { name = me_duel_exp_4 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 3 } }
+		add_character_modifier = { name = me_duel_exp_3 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 2 } }
+		add_character_modifier = { name = me_duel_exp_2 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_duel_pts value >= 1 } }
+		add_character_modifier = { name = me_duel_exp_1 duration = -1 }
+	}
+}
+
+me_battle_exp_tier_effect = {
+	if = {
+		limit = { has_character_modifier = me_battle_exp_1 }
+		remove_character_modifier = me_battle_exp_1
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_2 }
+		remove_character_modifier = me_battle_exp_2
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_3 }
+		remove_character_modifier = me_battle_exp_3
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_4 }
+		remove_character_modifier = me_battle_exp_4
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_5 }
+		remove_character_modifier = me_battle_exp_5
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_10 }
+		remove_character_modifier = me_battle_exp_10
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_15 }
+		remove_character_modifier = me_battle_exp_15
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_20 }
+		remove_character_modifier = me_battle_exp_20
+	}
+	if = {
+		limit = { has_character_modifier = me_battle_exp_30 }
+		remove_character_modifier = me_battle_exp_30
+	}
+	if = {
+		limit = { check_variable = { which = me_battle_pts value >= 30 } }
+		add_character_modifier = { name = me_battle_exp_30 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 20 } }
+		add_character_modifier = { name = me_battle_exp_20 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 15 } }
+		add_character_modifier = { name = me_battle_exp_15 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 10 } }
+		add_character_modifier = { name = me_battle_exp_10 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 5 } }
+		add_character_modifier = { name = me_battle_exp_5 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 4 } }
+		add_character_modifier = { name = me_battle_exp_4 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 3 } }
+		add_character_modifier = { name = me_battle_exp_3 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 2 } }
+		add_character_modifier = { name = me_battle_exp_2 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = me_battle_pts value >= 1 } }
+		add_character_modifier = { name = me_battle_exp_1 duration = -1 }
+	}
+}
+
+# A fama vem da experiencia de duelo: 1 nivel a cada 5 pontos
+me_renown_tier_effect = {
+	if = {
+		limit = { has_character_modifier = me_renown_1 }
+		remove_character_modifier = me_renown_1
+	}
+	if = {
+		limit = { has_character_modifier = me_renown_2 }
+		remove_character_modifier = me_renown_2
+	}
+	if = {
+		limit = { has_character_modifier = me_renown_3 }
+		remove_character_modifier = me_renown_3
+	}
+	if = {
+		limit = { has_character_modifier = me_renown_5 }
+		remove_character_modifier = me_renown_5
+	}
+	if = {
+		limit = { has_character_modifier = me_renown_10 }
+		remove_character_modifier = me_renown_10
+	}
+	if = {
+		limit = { has_character_modifier = me_renown_15 }
+		remove_character_modifier = me_renown_15
+	}
+	if = {
+		limit = { check_variable = { which = duel_experience_level value >= 75 } }
+		add_character_modifier = { name = me_renown_15 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = duel_experience_level value >= 50 } }
+		add_character_modifier = { name = me_renown_10 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = duel_experience_level value >= 25 } }
+		add_character_modifier = { name = me_renown_5 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = duel_experience_level value >= 15 } }
+		add_character_modifier = { name = me_renown_3 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = duel_experience_level value >= 10 } }
+		add_character_modifier = { name = me_renown_2 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = duel_experience_level value >= 5 } }
+		add_character_modifier = { name = me_renown_1 duration = -1 }
+	}
+}
+
+# Saves antigos: junta as copias repetidas num modificador so
+me_tidy_stacks_effect = {
+	if = {
+		limit = { has_character_modifier = duel_experience }
+		if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 60 } }
+			change_variable = { which = me_duel_pts value = 60 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 59 } }
+			change_variable = { which = me_duel_pts value = 59 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 58 } }
+			change_variable = { which = me_duel_pts value = 58 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 57 } }
+			change_variable = { which = me_duel_pts value = 57 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 56 } }
+			change_variable = { which = me_duel_pts value = 56 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 55 } }
+			change_variable = { which = me_duel_pts value = 55 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 54 } }
+			change_variable = { which = me_duel_pts value = 54 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 53 } }
+			change_variable = { which = me_duel_pts value = 53 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 52 } }
+			change_variable = { which = me_duel_pts value = 52 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 51 } }
+			change_variable = { which = me_duel_pts value = 51 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 50 } }
+			change_variable = { which = me_duel_pts value = 50 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 49 } }
+			change_variable = { which = me_duel_pts value = 49 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 48 } }
+			change_variable = { which = me_duel_pts value = 48 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 47 } }
+			change_variable = { which = me_duel_pts value = 47 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 46 } }
+			change_variable = { which = me_duel_pts value = 46 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 45 } }
+			change_variable = { which = me_duel_pts value = 45 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 44 } }
+			change_variable = { which = me_duel_pts value = 44 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 43 } }
+			change_variable = { which = me_duel_pts value = 43 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 42 } }
+			change_variable = { which = me_duel_pts value = 42 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 41 } }
+			change_variable = { which = me_duel_pts value = 41 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 40 } }
+			change_variable = { which = me_duel_pts value = 40 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 39 } }
+			change_variable = { which = me_duel_pts value = 39 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 38 } }
+			change_variable = { which = me_duel_pts value = 38 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 37 } }
+			change_variable = { which = me_duel_pts value = 37 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 36 } }
+			change_variable = { which = me_duel_pts value = 36 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 35 } }
+			change_variable = { which = me_duel_pts value = 35 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 34 } }
+			change_variable = { which = me_duel_pts value = 34 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 33 } }
+			change_variable = { which = me_duel_pts value = 33 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 32 } }
+			change_variable = { which = me_duel_pts value = 32 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 31 } }
+			change_variable = { which = me_duel_pts value = 31 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 30 } }
+			change_variable = { which = me_duel_pts value = 30 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 29 } }
+			change_variable = { which = me_duel_pts value = 29 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 28 } }
+			change_variable = { which = me_duel_pts value = 28 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 27 } }
+			change_variable = { which = me_duel_pts value = 27 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 26 } }
+			change_variable = { which = me_duel_pts value = 26 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 25 } }
+			change_variable = { which = me_duel_pts value = 25 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 24 } }
+			change_variable = { which = me_duel_pts value = 24 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 23 } }
+			change_variable = { which = me_duel_pts value = 23 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 22 } }
+			change_variable = { which = me_duel_pts value = 22 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 21 } }
+			change_variable = { which = me_duel_pts value = 21 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 20 } }
+			change_variable = { which = me_duel_pts value = 20 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 19 } }
+			change_variable = { which = me_duel_pts value = 19 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 18 } }
+			change_variable = { which = me_duel_pts value = 18 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 17 } }
+			change_variable = { which = me_duel_pts value = 17 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 16 } }
+			change_variable = { which = me_duel_pts value = 16 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 15 } }
+			change_variable = { which = me_duel_pts value = 15 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 14 } }
+			change_variable = { which = me_duel_pts value = 14 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 13 } }
+			change_variable = { which = me_duel_pts value = 13 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 12 } }
+			change_variable = { which = me_duel_pts value = 12 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 11 } }
+			change_variable = { which = me_duel_pts value = 11 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 10 } }
+			change_variable = { which = me_duel_pts value = 10 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 9 } }
+			change_variable = { which = me_duel_pts value = 9 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 8 } }
+			change_variable = { which = me_duel_pts value = 8 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 7 } }
+			change_variable = { which = me_duel_pts value = 7 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 6 } }
+			change_variable = { which = me_duel_pts value = 6 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 5 } }
+			change_variable = { which = me_duel_pts value = 5 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 4 } }
+			change_variable = { which = me_duel_pts value = 4 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 3 } }
+			change_variable = { which = me_duel_pts value = 3 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 2 } }
+			change_variable = { which = me_duel_pts value = 2 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = duel_experience amount >= 1 } }
+			change_variable = { which = me_duel_pts value = 1 }
+		}
+		remove_character_modifiers = { name = duel_experience amount = 999 }
+		me_duel_exp_tier_effect = yes
+	}
+	if = {
+		limit = { has_character_modifier = battlefield_experience }
+		if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 60 } }
+			change_variable = { which = me_battle_pts value = 60 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 59 } }
+			change_variable = { which = me_battle_pts value = 59 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 58 } }
+			change_variable = { which = me_battle_pts value = 58 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 57 } }
+			change_variable = { which = me_battle_pts value = 57 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 56 } }
+			change_variable = { which = me_battle_pts value = 56 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 55 } }
+			change_variable = { which = me_battle_pts value = 55 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 54 } }
+			change_variable = { which = me_battle_pts value = 54 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 53 } }
+			change_variable = { which = me_battle_pts value = 53 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 52 } }
+			change_variable = { which = me_battle_pts value = 52 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 51 } }
+			change_variable = { which = me_battle_pts value = 51 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 50 } }
+			change_variable = { which = me_battle_pts value = 50 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 49 } }
+			change_variable = { which = me_battle_pts value = 49 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 48 } }
+			change_variable = { which = me_battle_pts value = 48 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 47 } }
+			change_variable = { which = me_battle_pts value = 47 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 46 } }
+			change_variable = { which = me_battle_pts value = 46 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 45 } }
+			change_variable = { which = me_battle_pts value = 45 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 44 } }
+			change_variable = { which = me_battle_pts value = 44 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 43 } }
+			change_variable = { which = me_battle_pts value = 43 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 42 } }
+			change_variable = { which = me_battle_pts value = 42 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 41 } }
+			change_variable = { which = me_battle_pts value = 41 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 40 } }
+			change_variable = { which = me_battle_pts value = 40 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 39 } }
+			change_variable = { which = me_battle_pts value = 39 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 38 } }
+			change_variable = { which = me_battle_pts value = 38 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 37 } }
+			change_variable = { which = me_battle_pts value = 37 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 36 } }
+			change_variable = { which = me_battle_pts value = 36 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 35 } }
+			change_variable = { which = me_battle_pts value = 35 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 34 } }
+			change_variable = { which = me_battle_pts value = 34 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 33 } }
+			change_variable = { which = me_battle_pts value = 33 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 32 } }
+			change_variable = { which = me_battle_pts value = 32 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 31 } }
+			change_variable = { which = me_battle_pts value = 31 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 30 } }
+			change_variable = { which = me_battle_pts value = 30 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 29 } }
+			change_variable = { which = me_battle_pts value = 29 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 28 } }
+			change_variable = { which = me_battle_pts value = 28 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 27 } }
+			change_variable = { which = me_battle_pts value = 27 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 26 } }
+			change_variable = { which = me_battle_pts value = 26 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 25 } }
+			change_variable = { which = me_battle_pts value = 25 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 24 } }
+			change_variable = { which = me_battle_pts value = 24 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 23 } }
+			change_variable = { which = me_battle_pts value = 23 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 22 } }
+			change_variable = { which = me_battle_pts value = 22 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 21 } }
+			change_variable = { which = me_battle_pts value = 21 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 20 } }
+			change_variable = { which = me_battle_pts value = 20 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 19 } }
+			change_variable = { which = me_battle_pts value = 19 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 18 } }
+			change_variable = { which = me_battle_pts value = 18 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 17 } }
+			change_variable = { which = me_battle_pts value = 17 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 16 } }
+			change_variable = { which = me_battle_pts value = 16 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 15 } }
+			change_variable = { which = me_battle_pts value = 15 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 14 } }
+			change_variable = { which = me_battle_pts value = 14 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 13 } }
+			change_variable = { which = me_battle_pts value = 13 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 12 } }
+			change_variable = { which = me_battle_pts value = 12 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 11 } }
+			change_variable = { which = me_battle_pts value = 11 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 10 } }
+			change_variable = { which = me_battle_pts value = 10 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 9 } }
+			change_variable = { which = me_battle_pts value = 9 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 8 } }
+			change_variable = { which = me_battle_pts value = 8 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 7 } }
+			change_variable = { which = me_battle_pts value = 7 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 6 } }
+			change_variable = { which = me_battle_pts value = 6 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 5 } }
+			change_variable = { which = me_battle_pts value = 5 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 4 } }
+			change_variable = { which = me_battle_pts value = 4 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 3 } }
+			change_variable = { which = me_battle_pts value = 3 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 2 } }
+			change_variable = { which = me_battle_pts value = 2 }
+		}
+		else_if = {
+			limit = { has_instances_of_character_modifier = { name = battlefield_experience amount >= 1 } }
+			change_variable = { which = me_battle_pts value = 1 }
+		}
+		remove_character_modifiers = { name = battlefield_experience amount = 999 }
+		me_battle_exp_tier_effect = yes
+	}
+	if = {
+		limit = { has_character_modifier = duelist_renown }
+		remove_character_modifiers = { name = duelist_renown amount = 999 }
+		me_renown_tier_effect = yes
+	}
+}
+
+# Saves antigos: nivel do heroi vira traco
+me_tidy_hero_effect = {
+	if = {
+		limit = { has_character_modifier = cdl_h_sword_1 }
+		remove_character_modifier = cdl_h_sword_1
+		add_trait = cdl_h_sword_1
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_sword_2 }
+		remove_character_modifier = cdl_h_sword_2
+		add_trait = cdl_h_sword_2
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_sword_3 }
+		remove_character_modifier = cdl_h_sword_3
+		add_trait = cdl_h_sword_3
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_sword_4 }
+		remove_character_modifier = cdl_h_sword_4
+		add_trait = cdl_h_sword_4
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_sword_5 }
+		remove_character_modifier = cdl_h_sword_5
+		add_trait = cdl_h_sword_5
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_sword_6 }
+		remove_character_modifier = cdl_h_sword_6
+		add_trait = cdl_h_sword_6
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_grace_1 }
+		remove_character_modifier = cdl_h_grace_1
+		add_trait = cdl_h_grace_1
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_grace_2 }
+		remove_character_modifier = cdl_h_grace_2
+		add_trait = cdl_h_grace_2
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_grace_3 }
+		remove_character_modifier = cdl_h_grace_3
+		add_trait = cdl_h_grace_3
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_grace_4 }
+		remove_character_modifier = cdl_h_grace_4
+		add_trait = cdl_h_grace_4
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_grace_5 }
+		remove_character_modifier = cdl_h_grace_5
+		add_trait = cdl_h_grace_5
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_grace_6 }
+		remove_character_modifier = cdl_h_grace_6
+		add_trait = cdl_h_grace_6
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wise_1 }
+		remove_character_modifier = cdl_h_wise_1
+		add_trait = cdl_h_wise_1
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wise_2 }
+		remove_character_modifier = cdl_h_wise_2
+		add_trait = cdl_h_wise_2
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wise_3 }
+		remove_character_modifier = cdl_h_wise_3
+		add_trait = cdl_h_wise_3
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wise_4 }
+		remove_character_modifier = cdl_h_wise_4
+		add_trait = cdl_h_wise_4
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wise_5 }
+		remove_character_modifier = cdl_h_wise_5
+		add_trait = cdl_h_wise_5
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wise_6 }
+		remove_character_modifier = cdl_h_wise_6
+		add_trait = cdl_h_wise_6
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_folk_1 }
+		remove_character_modifier = cdl_h_folk_1
+		add_trait = cdl_h_folk_1
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_folk_2 }
+		remove_character_modifier = cdl_h_folk_2
+		add_trait = cdl_h_folk_2
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_folk_3 }
+		remove_character_modifier = cdl_h_folk_3
+		add_trait = cdl_h_folk_3
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_folk_4 }
+		remove_character_modifier = cdl_h_folk_4
+		add_trait = cdl_h_folk_4
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_folk_5 }
+		remove_character_modifier = cdl_h_folk_5
+		add_trait = cdl_h_folk_5
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_folk_6 }
+		remove_character_modifier = cdl_h_folk_6
+		add_trait = cdl_h_folk_6
+	}
+}
+
+# Saves antigos: bonus pequenos passam a ter prazo
+me_tidy_small_effect = {
+	if = {
+		limit = { has_character_modifier = cdl_ab_court }
+		remove_character_modifier = cdl_ab_court
+		add_character_modifier = { name = cdl_ab_court years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ab_name }
+		remove_character_modifier = cdl_ab_name
+		add_character_modifier = { name = cdl_ab_name years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ab_regret }
+		remove_character_modifier = cdl_ab_regret
+		add_character_modifier = { name = cdl_ab_regret years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ab_shadow }
+		remove_character_modifier = cdl_ab_shadow
+		add_character_modifier = { name = cdl_ab_shadow years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ab_silence }
+		remove_character_modifier = cdl_ab_silence
+		add_character_modifier = { name = cdl_ab_silence years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_alcuin }
+		remove_character_modifier = cdl_alcuin
+		add_character_modifier = { name = cdl_alcuin years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_an_broom }
+		remove_character_modifier = cdl_an_broom
+		add_character_modifier = { name = cdl_an_broom years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_an_lamp }
+		remove_character_modifier = cdl_an_lamp
+		add_character_modifier = { name = cdl_an_lamp years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_an_ready }
+		remove_character_modifier = cdl_an_ready
+		add_character_modifier = { name = cdl_an_ready years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_an_steady }
+		remove_character_modifier = cdl_an_steady
+		add_character_modifier = { name = cdl_an_steady years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_bargain }
+		remove_character_modifier = cdl_bargain
+		add_character_modifier = { name = cdl_bargain years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_barmak }
+		remove_character_modifier = cdl_barmak
+		add_character_modifier = { name = cdl_barmak years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_barns }
+		remove_character_modifier = cdl_barns
+		add_character_modifier = { name = cdl_barns years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_books }
+		remove_character_modifier = cdl_books
+		add_character_modifier = { name = cdl_books years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_buckets }
+		remove_character_modifier = cdl_buckets
+		add_character_modifier = { name = cdl_buckets years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_buried }
+		remove_character_modifier = cdl_buried
+		add_character_modifier = { name = cdl_buried years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_bw_books }
+		remove_character_modifier = cdl_bw_books
+		add_character_modifier = { name = cdl_bw_books years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_bw_city }
+		remove_character_modifier = cdl_bw_city
+		add_character_modifier = { name = cdl_bw_city years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_bw_jar }
+		remove_character_modifier = cdl_bw_jar
+		add_character_modifier = { name = cdl_bw_jar years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_cardinals }
+		remove_character_modifier = cdl_cardinals
+		add_character_modifier = { name = cdl_cardinals years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_children }
+		remove_character_modifier = cdl_children
+		add_character_modifier = { name = cdl_children years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_coat }
+		remove_character_modifier = cdl_coat
+		add_character_modifier = { name = cdl_coat years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ct_hammer }
+		remove_character_modifier = cdl_ct_hammer
+		add_character_modifier = { name = cdl_ct_hammer years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ct_other }
+		remove_character_modifier = cdl_ct_other
+		add_character_modifier = { name = cdl_ct_other years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ct_paint }
+		remove_character_modifier = cdl_ct_paint
+		add_character_modifier = { name = cdl_ct_paint years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_cup }
+		remove_character_modifier = cdl_cup
+		add_character_modifier = { name = cdl_cup years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_b_asm }
+		remove_character_modifier = cdl_d_b_asm
+		add_character_modifier = { name = cdl_d_b_asm years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_b_lil }
+		remove_character_modifier = cdl_d_b_lil
+		add_character_modifier = { name = cdl_d_b_lil years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_b_mam }
+		remove_character_modifier = cdl_d_b_mam
+		add_character_modifier = { name = cdl_d_b_mam years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_g_asm }
+		remove_character_modifier = cdl_d_g_asm
+		add_character_modifier = { name = cdl_d_g_asm years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_g_bee }
+		remove_character_modifier = cdl_d_g_bee
+		add_character_modifier = { name = cdl_d_g_bee years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_g_lil }
+		remove_character_modifier = cdl_d_g_lil
+		add_character_modifier = { name = cdl_d_g_lil years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_g_luc }
+		remove_character_modifier = cdl_d_g_luc
+		add_character_modifier = { name = cdl_d_g_luc years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_g_mam }
+		remove_character_modifier = cdl_d_g_mam
+		add_character_modifier = { name = cdl_d_g_mam years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_hers }
+		remove_character_modifier = cdl_d_hers
+		add_character_modifier = { name = cdl_d_hers years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_named }
+		remove_character_modifier = cdl_d_named
+		add_character_modifier = { name = cdl_d_named years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_slew }
+		remove_character_modifier = cdl_d_slew
+		add_character_modifier = { name = cdl_d_slew years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_d_temple }
+		remove_character_modifier = cdl_d_temple
+		add_character_modifier = { name = cdl_d_temple years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_djinn_free }
+		remove_character_modifier = cdl_djinn_free
+		add_character_modifier = { name = cdl_djinn_free years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_djinn_gold }
+		remove_character_modifier = cdl_djinn_gold
+		add_character_modifier = { name = cdl_djinn_gold years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_djinn_wall }
+		remove_character_modifier = cdl_djinn_wall
+		add_character_modifier = { name = cdl_djinn_wall years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_double }
+		remove_character_modifier = cdl_double
+		add_character_modifier = { name = cdl_double years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_drill }
+		remove_character_modifier = cdl_drill
+		add_character_modifier = { name = cdl_drill years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_elephant }
+		remove_character_modifier = cdl_elephant
+		add_character_modifier = { name = cdl_elephant years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_font }
+		remove_character_modifier = cdl_font
+		add_character_modifier = { name = cdl_font years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_guest }
+		remove_character_modifier = cdl_guest
+		add_character_modifier = { name = cdl_guest years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_bowed }
+		remove_character_modifier = cdl_h_bowed
+		add_character_modifier = { name = cdl_h_bowed years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_shadow }
+		remove_character_modifier = cdl_h_shadow
+		add_character_modifier = { name = cdl_h_shadow years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_h_wary }
+		remove_character_modifier = cdl_h_wary
+		add_character_modifier = { name = cdl_h_wary years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_home_girl }
+		remove_character_modifier = cdl_home_girl
+		add_character_modifier = { name = cdl_home_girl years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_irene }
+		remove_character_modifier = cdl_irene
+		add_character_modifier = { name = cdl_irene years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_k_key }
+		remove_character_modifier = cdl_k_key
+		add_character_modifier = { name = cdl_k_key years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_k_pen }
+		remove_character_modifier = cdl_k_pen
+		add_character_modifier = { name = cdl_k_pen years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_k_window }
+		remove_character_modifier = cdl_k_window
+		add_character_modifier = { name = cdl_k_window years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_key }
+		remove_character_modifier = cdl_key
+		add_character_modifier = { name = cdl_key years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_key_room }
+		remove_character_modifier = cdl_key_room
+		add_character_modifier = { name = cdl_key_room years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_khal }
+		remove_character_modifier = cdl_khal
+		add_character_modifier = { name = cdl_khal years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_knock }
+		remove_character_modifier = cdl_knock
+		add_character_modifier = { name = cdl_knock years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_kw_bell }
+		remove_character_modifier = cdl_kw_bell
+		add_character_modifier = { name = cdl_kw_bell years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_kw_price }
+		remove_character_modifier = cdl_kw_price
+		add_character_modifier = { name = cdl_kw_price years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_kw_sil }
+		remove_character_modifier = cdl_kw_sil
+		add_character_modifier = { name = cdl_kw_sil years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_bull }
+		remove_character_modifier = cdl_l_bull
+		add_character_modifier = { name = cdl_l_bull years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_debt }
+		remove_character_modifier = cdl_l_debt
+		add_character_modifier = { name = cdl_l_debt years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_heart }
+		remove_character_modifier = cdl_l_heart
+		add_character_modifier = { name = cdl_l_heart years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_hoard }
+		remove_character_modifier = cdl_l_hoard
+		add_character_modifier = { name = cdl_l_hoard years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_leash }
+		remove_character_modifier = cdl_l_leash
+		add_character_modifier = { name = cdl_l_leash years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_merlin }
+		remove_character_modifier = cdl_l_merlin
+		add_character_modifier = { name = cdl_l_merlin years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_noleash }
+		remove_character_modifier = cdl_l_noleash
+		add_character_modifier = { name = cdl_l_noleash years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_twice }
+		remove_character_modifier = cdl_l_twice
+		add_character_modifier = { name = cdl_l_twice years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_vlad }
+		remove_character_modifier = cdl_l_vlad
+		add_character_modifier = { name = cdl_l_vlad years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_l_vladno }
+		remove_character_modifier = cdl_l_vladno
+		add_character_modifier = { name = cdl_l_vladno years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_lions }
+		remove_character_modifier = cdl_lions
+		add_character_modifier = { name = cdl_lions years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_lists }
+		remove_character_modifier = cdl_lists
+		add_character_modifier = { name = cdl_lists years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_michael_nod }
+		remove_character_modifier = cdl_michael_nod
+		add_character_modifier = { name = cdl_michael_nod years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_nail }
+		remove_character_modifier = cdl_nail
+		add_character_modifier = { name = cdl_nail years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_neighbour }
+		remove_character_modifier = cdl_neighbour
+		add_character_modifier = { name = cdl_neighbour years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_nights }
+		remove_character_modifier = cdl_nights
+		add_character_modifier = { name = cdl_nights years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_no_tribute }
+		remove_character_modifier = cdl_no_tribute
+		add_character_modifier = { name = cdl_no_tribute years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_nobarmak }
+		remove_character_modifier = cdl_nobarmak
+		add_character_modifier = { name = cdl_nobarmak years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_oldpaper }
+		remove_character_modifier = cdl_oldpaper
+		add_character_modifier = { name = cdl_oldpaper years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pal_bayard }
+		remove_character_modifier = cdl_pal_bayard
+		add_character_modifier = { name = cdl_pal_bayard years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pal_deaf }
+		remove_character_modifier = cdl_pal_deaf
+		add_character_modifier = { name = cdl_pal_deaf years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pal_horn }
+		remove_character_modifier = cdl_pal_horn
+		add_character_modifier = { name = cdl_pal_horn years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pal_just }
+		remove_character_modifier = cdl_pal_just
+		add_character_modifier = { name = cdl_pal_just years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pal_late }
+		remove_character_modifier = cdl_pal_late
+		add_character_modifier = { name = cdl_pal_late years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pal_naimes }
+		remove_character_modifier = cdl_pal_naimes
+		add_character_modifier = { name = cdl_pal_naimes years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_paper }
+		remove_character_modifier = cdl_paper
+		add_character_modifier = { name = cdl_paper years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pilgrims }
+		remove_character_modifier = cdl_pilgrims
+		add_character_modifier = { name = cdl_pilgrims years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_bought }
+		remove_character_modifier = cdl_po_bought
+		add_character_modifier = { name = cdl_po_bought years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_bread }
+		remove_character_modifier = cdl_po_bread
+		add_character_modifier = { name = cdl_po_bread years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_crown }
+		remove_character_modifier = cdl_po_crown
+		add_character_modifier = { name = cdl_po_crown years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_ear }
+		remove_character_modifier = cdl_po_ear
+		add_character_modifier = { name = cdl_po_ear years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_giant }
+		remove_character_modifier = cdl_po_giant
+		add_character_modifier = { name = cdl_po_giant years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_kitchen }
+		remove_character_modifier = cdl_po_kitchen
+		add_character_modifier = { name = cdl_po_kitchen years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_lamp }
+		remove_character_modifier = cdl_po_lamp
+		add_character_modifier = { name = cdl_po_lamp years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_michael }
+		remove_character_modifier = cdl_po_michael
+		add_character_modifier = { name = cdl_po_michael years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_one }
+		remove_character_modifier = cdl_po_one
+		add_character_modifier = { name = cdl_po_one years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_paint }
+		remove_character_modifier = cdl_po_paint
+		add_character_modifier = { name = cdl_po_paint years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_road }
+		remove_character_modifier = cdl_po_road
+		add_character_modifier = { name = cdl_po_road years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_shep }
+		remove_character_modifier = cdl_po_shep
+		add_character_modifier = { name = cdl_po_shep years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_po_steel }
+		remove_character_modifier = cdl_po_steel
+		add_character_modifier = { name = cdl_po_steel years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pw_crown }
+		remove_character_modifier = cdl_pw_crown
+		add_character_modifier = { name = cdl_pw_crown years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pw_school }
+		remove_character_modifier = cdl_pw_school
+		add_character_modifier = { name = cdl_pw_school years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_pw_table }
+		remove_character_modifier = cdl_pw_table
+		add_character_modifier = { name = cdl_pw_table years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_ready }
+		remove_character_modifier = cdl_ready
+		add_character_modifier = { name = cdl_ready years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_road }
+		remove_character_modifier = cdl_road
+		add_character_modifier = { name = cdl_road years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_serpents }
+		remove_character_modifier = cdl_serpents
+		add_character_modifier = { name = cdl_serpents years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_seven }
+		remove_character_modifier = cdl_seven
+		add_character_modifier = { name = cdl_seven years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_siphon }
+		remove_character_modifier = cdl_siphon
+		add_character_modifier = { name = cdl_siphon years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_songs }
+		remove_character_modifier = cdl_songs
+		add_character_modifier = { name = cdl_songs years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_stayed }
+		remove_character_modifier = cdl_stayed
+		add_character_modifier = { name = cdl_stayed years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_truepaper }
+		remove_character_modifier = cdl_truepaper
+		add_character_modifier = { name = cdl_truepaper years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_veterans }
+		remove_character_modifier = cdl_veterans
+		add_character_modifier = { name = cdl_veterans years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_weeps }
+		remove_character_modifier = cdl_weeps
+		add_character_modifier = { name = cdl_weeps years = 15 }
+	}
+	if = {
+		limit = { has_character_modifier = cdl_white_beard }
+		remove_character_modifier = cdl_white_beard
+		add_character_modifier = { name = cdl_white_beard years = 15 }
+	}
+}

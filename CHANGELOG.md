@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Ficha mais limpa e níveis do herói como traços
+
+- **Níveis do herói:** cada nível agora é um traço, com o número no ícone, em vez de um modificador. Os bônus são os mesmos.
+- **Duel Experience, Battlefield Experience e Renowned Duelist** ocupam um ícone cada, com o total no nome, em vez de uma cópia a cada ponto. O bônus sobe em degraus.
+- **The Last Candle:** 115 bônus pequenos que ficavam para sempre agora duram 15 anos. Os caminhos, os finais e as grandes recompensas continuam permanentes.
+- Saves antigos devem ser convertidos ao carregar.
+- Ainda não testado em jogo.
+
 ### Duelo na caçada e Fenrir mais claro
 
 - **Hunt the Abomination** contra um jogador agora é um duelo interativo: vence quem ganhar duas rodadas. Em cada uma os dois escolhem Strike, Guard ou Feint, sem ver a escolha do outro. O golpe certo pesa mais, e o combate pessoal e as armas de caçador também contam. Contra a IA continua como antes.
