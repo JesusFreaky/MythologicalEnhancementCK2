@@ -8,7 +8,7 @@
 - **Roma, a segunda chave:** o Papa entrega a chave de ferro de São Pedro a Desiderius, rei dos lombardos. Ela abre uma porta debaixo da igreja, onde sete lâmpadas seguram o céu. São três caminhos, 13 capítulos, três histórias soltas e três finais.
   - **Truth** é o que você descobre e abre os finais. **Whispers** é o que vaza: com 6, todos ficam sabendo.
   - Decisões: The Second Key (mostra as contas e o próximo passo) e Call the Watch (tropa de um dos finais).
-- **Constantinopla, a Cidade:** Konstantinos V decide o que fazer com a parede vazia. São três caminhos, 14 capítulos, três histórias soltas e três finais.
+- **Constantinopla, a Cidade:** Konstantinos V decide o que fazer com a parede vazia. São três caminhos, 15 capítulos, três histórias soltas e três finais.
   - **Saints** e **Statues** são as duas metades da cidade. Se uma passar 6 à frente da outra, há revolta.
   - Decisões: The City, Dip the Robe in the Sea e Wake His Guard (as duas últimas, de finais diferentes).
 - **Tudo ligado:** Carlos Magno, Bagdá, Zeus, Kratos, Miguel, os mortos de Necrontyr e os demônios aparecem nas duas histórias, e as escolhas mexem com a Hope e o Fogo do mundo.
