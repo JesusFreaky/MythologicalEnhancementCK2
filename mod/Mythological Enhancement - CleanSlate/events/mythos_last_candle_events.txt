@@ -233,9 +233,6 @@ character_event = {
 				check_variable = { which = global_cdl_hope value >= 40 }
 			}
 			clr_global_flag = cdl_last
-			any_player = {
-				long_character_event = { id = CANDLE.14 days = 5 }
-			}
 		}
 		else_if = {
 			limit = {
@@ -244,9 +241,6 @@ character_event = {
 				check_variable = { which = global_cdl_hope value >= 70 }
 			}
 			clr_global_flag = cdl_night
-			any_player = {
-				long_character_event = { id = CANDLE.13 days = 5 }
-			}
 		}
 		character_event = { id = CANDLE.200 }
 		character_event = { id = CANDLE.363 }
@@ -1881,12 +1875,6 @@ long_character_event = {
 		hidden_effect = {
 			set_character_flag = cdl_end
 		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.107 days = 20 }
-			}
-		}
 		ai_chance = {
 			factor = 60
 			modifier = {
@@ -2731,12 +2719,6 @@ long_character_event = {
 		hidden_effect = {
 			set_character_flag = cdl_end
 		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.127 days = 20 }
-			}
-		}
 		ai_chance = {
 			factor = 60
 			modifier = {
@@ -2798,12 +2780,6 @@ long_character_event = {
 		}
 		hidden_effect = {
 			set_character_flag = cdl_end
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.127 days = 20 }
-			}
 		}
 		ai_chance = {
 			factor = 40
@@ -3607,12 +3583,6 @@ long_character_event = {
 		hidden_effect = {
 			set_global_flag = cdl_chair_guarded
 		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.118 days = 20 }
-			}
-		}
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -4335,7 +4305,7 @@ character_event = {
 
 	immediate = {
 		random_list = {
-			60 = { }
+			240 = { }
 			10 = {
 				modifier = {
 					factor = 0
@@ -7652,6 +7622,7 @@ character_event = {
 				}
 			}
 			any_player = {
+				limit = { cdl_home_burns_trigger = yes }
 				long_character_event = { id = CANDLE.206 days = 8 }
 			}
 		}
@@ -16268,12 +16239,6 @@ long_character_event = {
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
 		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
-		}
 		ai_chance = {
 			factor = 30
 		}
@@ -16306,12 +16271,6 @@ long_character_event = {
 			set_character_flag = cdl_h_burning
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
 		}
 		ai_chance = {
 			factor = 30
@@ -16346,12 +16305,6 @@ long_character_event = {
 			set_character_flag = cdl_h_burning
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
 		}
 		ai_chance = {
 			factor = 20
@@ -16392,12 +16345,6 @@ long_character_event = {
 			set_character_flag = cdl_h_burning
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
 		}
 		ai_chance = {
 			factor = 20
@@ -17307,9 +17254,6 @@ character_event = {
 				NOT = { check_variable = { which = global_cdl_age value >= 1 } }
 			}
 			cdl_age_clear_effect = yes
-			any_player = {
-				long_character_event = { id = CANDLE.367 days = 30 }
-			}
 		}
 	}
 }
@@ -30197,12 +30141,48 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
 		}
 		prestige = 100
+		custom_tooltip = { text = cdl_pal_j_oliver }
+		hidden_effect = {
+			create_character = {
+				name = "Oliver"
+				age = 26
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 12 martial = 17 stewardship = 11 intrigue = 6 learning = 12 }
+				trait = brave
+				trait = patient
+				trait = honest
+				trait = master_warrior
+				trait = skilled_tactician
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_oliver
+				save_global_event_target_as = cdl_p_oliver
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 100
+		hidden_effect = {
+			set_global_flag = cdl_pk_576
+		}
 		ai_chance = {
 			factor = 1
 		}
@@ -30256,12 +30236,48 @@ long_character_event = {
 			}
 			set_global_flag = cdl_pal_promise
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
 		}
 		custom_tooltip = { text = cdl_pal_prom_tt }
+		custom_tooltip = { text = cdl_pal_j_oliver }
+		hidden_effect = {
+			create_character = {
+				name = "Oliver"
+				age = 26
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 12 martial = 17 stewardship = 11 intrigue = 6 learning = 12 }
+				trait = brave
+				trait = patient
+				trait = honest
+				trait = master_warrior
+				trait = skilled_tactician
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_oliver
+				save_global_event_target_as = cdl_p_oliver
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 100
+		hidden_effect = {
+			set_global_flag = cdl_pk_576
+		}
 		ai_chance = {
 			factor = 1
 		}
@@ -31191,7 +31207,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -31207,6 +31223,114 @@ long_character_event = {
 		add_character_modifier = { name = cdl_pal_bayard duration = -1 }
 		prestige = -100
 		custom_tooltip = { text = cdl_pal_ren_tt }
+		custom_tooltip = { text = cdl_pal_j_maugris }
+		hidden_effect = {
+			create_character = {
+				name = "Maugris"
+				age = 37
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 8 stewardship = 9 intrigue = 20 learning = 19 }
+				trait = deceitful
+				trait = cynical
+				trait = mystic
+				trait = elusive_shadow
+				trait = kind
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_maugris
+				save_global_event_target_as = cdl_p_maugris
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_mau_tt }
+		change_intrigue = 1
+		custom_tooltip = { text = cdl_pal_j_fiera }
+		hidden_effect = {
+			create_character = {
+				name = "Fierabras"
+				age = 32
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = andalusian_arabic
+				attributes = { diplomacy = 8 martial = 20 stewardship = 7 intrigue = 6 learning = 7 }
+				trait = brave
+				trait = strong_1
+				trait = giant
+				trait = honest
+				trait = master_warrior
+				trait = tall
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_fiera
+				save_global_event_target_as = cdl_p_fiera
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_fie_tt }
+		piety = 100
+		add_artifact = cdl_balm
+		custom_tooltip = { text = cdl_pal_j_brada }
+		hidden_effect = {
+			create_character = {
+				name = "Bradamante"
+				age = 23
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 18 stewardship = 9 intrigue = 8 learning = 10 }
+				trait = brave
+				trait = just
+				trait = master_warrior
+				trait = attractive
+				trait = honest
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_brada
+				save_global_event_target_as = cdl_p_brada
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 150
+		hidden_effect = {
+			set_global_flag = cdl_pk_580
+			set_global_flag = cdl_pk_581
+			set_global_flag = cdl_pk_582
+		}
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -31246,7 +31370,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -31259,6 +31383,114 @@ long_character_event = {
 				who = ROOT
 				years = 40
 			}
+		}
+		custom_tooltip = { text = cdl_pal_j_maugris }
+		hidden_effect = {
+			create_character = {
+				name = "Maugris"
+				age = 37
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 8 stewardship = 9 intrigue = 20 learning = 19 }
+				trait = deceitful
+				trait = cynical
+				trait = mystic
+				trait = elusive_shadow
+				trait = kind
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_maugris
+				save_global_event_target_as = cdl_p_maugris
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_mau_tt }
+		change_intrigue = 1
+		custom_tooltip = { text = cdl_pal_j_fiera }
+		hidden_effect = {
+			create_character = {
+				name = "Fierabras"
+				age = 32
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = andalusian_arabic
+				attributes = { diplomacy = 8 martial = 20 stewardship = 7 intrigue = 6 learning = 7 }
+				trait = brave
+				trait = strong_1
+				trait = giant
+				trait = honest
+				trait = master_warrior
+				trait = tall
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_fiera
+				save_global_event_target_as = cdl_p_fiera
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_fie_tt }
+		piety = 100
+		add_artifact = cdl_balm
+		custom_tooltip = { text = cdl_pal_j_brada }
+		hidden_effect = {
+			create_character = {
+				name = "Bradamante"
+				age = 23
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 18 stewardship = 9 intrigue = 8 learning = 10 }
+				trait = brave
+				trait = just
+				trait = master_warrior
+				trait = attractive
+				trait = honest
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_brada
+				save_global_event_target_as = cdl_p_brada
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 150
+		hidden_effect = {
+			set_global_flag = cdl_pk_580
+			set_global_flag = cdl_pk_581
+			set_global_flag = cdl_pk_582
 		}
 		ai_chance = {
 			factor = 20
@@ -31275,9 +31507,14 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_CANDLE_579
-		custom_tooltip = { text = cdl_pal_empty_tt }
+		custom_tooltip = { text = cdl_pal_empty4_tt }
 		wealth = -100
 		change_martial = 2
+		hidden_effect = {
+			set_global_flag = cdl_pk_580
+			set_global_flag = cdl_pk_581
+			set_global_flag = cdl_pk_582
+		}
 		ai_chance = {
 			factor = 10
 			modifier = {
@@ -32902,12 +33139,6 @@ long_character_event = {
 		hidden_effect = {
 			cdl_pal_crown_effect = yes
 			set_global_flag = cdl_pal_xmas
-			any_player = {
-				limit = {
-					NOT = { character = ROOT }
-				}
-				long_character_event = { id = CANDLE.593 days = 8 }
-			}
 			if = {
 				limit = {
 					e_byzantium = {
@@ -32975,12 +33206,6 @@ long_character_event = {
 		hidden_effect = {
 			cdl_pal_crown_effect = yes
 			set_global_flag = cdl_pal_xmas
-			any_player = {
-				limit = {
-					NOT = { character = ROOT }
-				}
-				long_character_event = { id = CANDLE.593 days = 8 }
-			}
 			if = {
 				limit = {
 					e_byzantium = {
@@ -33040,12 +33265,6 @@ long_character_event = {
 		hidden_effect = {
 			set_global_flag = cdl_pal_xmas
 			set_global_flag = cdl_pal_hat
-			any_player = {
-				limit = {
-					NOT = { character = ROOT }
-				}
-				long_character_event = { id = CANDLE.593 days = 8 }
-			}
 		}
 		custom_tooltip = { text = cdl_hope_up_6_tt }
 		hidden_effect = {
@@ -33947,16 +34166,6 @@ character_event = {
 			}
 			set_global_flag = cdl_pk_585
 			long_character_event = { id = CANDLE.585 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_586 }
-				has_global_flag = cdl_pk_585
-			}
-			set_global_flag = cdl_pk_586
-			long_character_event = { id = CANDLE.586 days = 3 }
 		}
 		else_if = {
 			limit = {
@@ -45487,5 +45696,89 @@ long_character_event = {
 		ai_chance = {
 			factor = 20
 		}
+	}
+}
+
+# Painel de progresso
+character_event = {
+	id = CANDLE.751
+	title = EVTNAME_CANDLE_751
+	desc = EVTDESC_CANDLE_751
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = cdl_show which = global_cdl_hope }
+		set_variable = { which = cdl_show_t which = global_cdl_fire }
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_751
+		trigger = {
+			has_character_flag = cdl_w_crown NOT = { has_character_flag = cdl_end }
+		}
+		custom_tooltip = { text = cdl_prog_crown_tt }
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_751
+		trigger = {
+			has_character_flag = cdl_w_ark NOT = { has_character_flag = cdl_end }
+		}
+		custom_tooltip = { text = cdl_prog_ark_tt }
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_751
+		trigger = {
+			has_character_flag = cdl_w_abyss NOT = { has_character_flag = cdl_end }
+		}
+		custom_tooltip = { text = cdl_prog_abyss_tt }
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_751
+		trigger = {
+			OR = { has_character_flag = cdl_h_sword has_character_flag = cdl_h_grace has_character_flag = cdl_h_wise has_character_flag = cdl_h_folk } NOT = { check_variable = { which = cdl_h_step value >= 7 } }
+		}
+		custom_tooltip = { text = cdl_prog_hero_tt }
+	}
+
+	option = {
+		name = EVTOPTE_CANDLE_751
+		trigger = {
+			has_character_flag = is_charlemagne OR = { check_variable = { which = cdl_tw_drogo value >= 1 } check_variable = { which = cdl_tw_pepin value >= 1 } }
+		}
+		custom_tooltip = { text = cdl_prog_twins_tt }
+	}
+
+	option = {
+		name = EVTOPTF_CANDLE_751
+		trigger = {
+			check_variable = { which = cdl_souls value >= 1 }
+		}
+		custom_tooltip = { text = cdl_prog_souls_tt }
+	}
+
+	option = {
+		name = EVTOPTG_CANDLE_751
+		trigger = {
+			has_global_flag = cdl_on
+		}
+		custom_tooltip = { text = cdl_prog_hope_tt }
+	}
+
+	option = {
+		name = EVTOPTH_CANDLE_751
+		trigger = {
+			has_global_flag = cdl_fire_on
+		}
+		custom_tooltip = { text = cdl_prog_fire_tt }
+	}
+
+	option = {
+		name = EVTOPTI_CANDLE_751
 	}
 }

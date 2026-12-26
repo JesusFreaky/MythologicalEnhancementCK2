@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### The Last Candle mais fácil de acompanhar
+- Contadores com nome claro: Banners virou Crown points, Stores virou Ark points. Cada ganho mostra quantos pontos você tem e quantos precisa.
+- Nova decisão no Guide Menu, "Guide: My Progress": mostra num lugar só os contadores que valem para você.
+- Textos curtos e opções diretas nos eventos do mundo, dos três caminhos, do Fogo, dos heróis e dos anjos.
+- Menos janelas: saíram sete notícias que não pediam escolha, o aviso de região em chamas só chega a quem mora nela, e os eventos soltos do mundo ficaram bem mais raros.
+- Mesa dos Doze: a história caiu de até 20 eventos para cerca de 12. Roland e Oliver chegam juntos, Renaud, Maugris, Bradamante e Fierabras também, e as opções já dizem o resultado.
+- Ainda não testado em jogo.
+
 ### Desafios de alcateia rápidos (26/12/2026)
 
 - O desafio pelo título entre lobisomens é decidido numa luta só, em cerca de dez dias. O combate por turnos, com uma janela a cada golpe, saiu.
