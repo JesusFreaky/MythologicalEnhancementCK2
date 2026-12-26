@@ -1,6 +1,6 @@
 namespace = FIMBUL
 # Mythological Enhancement: Fimbulwinter, a trama germanica. Gerado por fimbulwinter-geradores
-# 1-9 relogios | 100-199 Ragnarr | 200-239 os filhos
+# 1-9 relogios | 100-219 Ragnarr | 220-299 os filhos | 300-399 Haraldr, Eirikr e Hakon
 
 # Comeco em 769: a escolha de rumo
 character_event = {
@@ -10213,6 +10213,3690 @@ long_character_event = {
 			modifier = {
 				factor = 4
 				trait = paranoid
+			}
+		}
+	}
+}
+
+# Haraldr em 867
+character_event = {
+	id = FIMBUL.302
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+		year >= 860
+		NOT = { has_global_flag = har_on }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = har_on
+		}
+		add_trait = har_wild
+		long_character_event = { id = FIMBUL.310 days = 14 }
+	}
+}
+
+# Escolhe o proximo rei pequeno
+character_event = {
+	id = FIMBUL.319
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					NOT = { character = ROOT }
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { trait = mythos_giant }
+					NOT = { religion = jotnar }
+					ROOT = { higher_tier_than = PREV }
+					NOT = { higher_real_tier_than = DUKE }
+					capital_scope = { kingdom = { title = k_norway } }
+					NOT = { war_with = ROOT }
+					NOT = { has_character_flag = har_asked }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { trait = mythos_giant }
+					NOT = { religion = jotnar }
+					ROOT = { higher_tier_than = PREV }
+					NOT = { higher_real_tier_than = DUKE }
+					capital_scope = { kingdom = { title = k_norway } }
+					NOT = { war_with = ROOT }
+					NOT = { has_character_flag = har_asked }
+				}
+				set_character_flag = har_asked
+				save_event_target_as = har_king
+			}
+			long_character_event = { id = FIMBUL.320 }
+		}
+	}
+}
+
+# Relogio anual do Haraldr: um capitulo por ano
+character_event = {
+	id = FIMBUL.301
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+		has_character_flag = har_way
+		prisoner = no
+		is_incapable = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_character_flag = har_k_cool }
+					had_character_flag = {
+						flag = har_k_cool
+						years = 2
+					}
+				}
+				NOT = { has_global_flag = har_fjord_done }
+				war = no
+				any_independent_ruler = {
+					NOT = { character = ROOT }
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { trait = mythos_giant }
+					NOT = { religion = jotnar }
+					ROOT = { higher_tier_than = PREV }
+					NOT = { higher_real_tier_than = DUKE }
+					capital_scope = { kingdom = { title = k_norway } }
+					NOT = { war_with = ROOT }
+					NOT = { has_character_flag = har_asked }
+				}
+			}
+			clr_character_flag = har_k_cool
+			set_character_flag = har_k_cool
+			character_event = { id = FIMBUL.319 days = 20 random = 60 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_fjord }
+				NOT = { has_global_flag = har_fjord_done }
+				war = no
+				OR = {
+					check_variable = { which = global_har_kings value >= 4 }
+					had_character_flag = {
+						flag = har_way
+						years = 8
+					}
+				}
+			}
+			set_character_flag = har_a_fjord
+			character_event = { id = FIMBUL.338 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_late }
+				has_landed_title = k_norway
+				has_global_flag = har_fjord_done
+				NOT = { has_global_flag = har_fjord_won }
+				war = no
+			}
+			set_character_flag = har_a_late
+			character_event = { id = FIMBUL.349 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_dofri }
+			}
+			set_character_flag = har_a_dofri
+			long_character_event = { id = FIMBUL.323 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_tax }
+				check_variable = { which = global_har_kings value >= 2 }
+			}
+			set_character_flag = har_a_tax
+			long_character_event = { id = FIMBUL.354 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_snae }
+				age >= 24
+				war = no
+			}
+			set_character_flag = har_a_snae
+			long_character_event = { id = FIMBUL.350 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_skald }
+				check_variable = { which = global_har_kings value >= 1 }
+			}
+			set_character_flag = har_a_skald
+			long_character_event = { id = FIMBUL.358 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_rollo }
+				has_global_flag = har_fjord_won
+			}
+			set_character_flag = har_a_rollo
+			long_character_event = { id = FIMBUL.356 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_skalla }
+				has_global_flag = har_fjord_won
+			}
+			set_character_flag = har_a_skalla
+			long_character_event = { id = FIMBUL.357 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_eirik }
+				has_global_flag = har_fjord_done
+				is_married = yes
+				age >= 26
+			}
+			set_character_flag = har_a_eirik
+			long_character_event = { id = FIMBUL.346 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_hakon }
+				has_character_flag = har_a_eirik
+				age >= 36
+			}
+			set_character_flag = har_a_hakon
+			long_character_event = { id = FIMBUL.347 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_sword }
+				has_character_flag = har_hakon_here
+				age >= 40
+			}
+			set_character_flag = har_a_sword
+			long_character_event = { id = FIMBUL.359 days = 20 random = 90 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = har_a_final }
+				age >= 48
+				has_landed_title = k_norway
+			}
+			set_character_flag = har_a_final
+			long_character_event = { id = FIMBUL.370 days = 20 random = 90 }
+		}
+	}
+}
+
+# Rumo do Haraldr
+long_character_event = {
+	id = FIMBUL.310
+	title = EVTNAME_FIMBUL_310
+	desc = EVTDESC_FIMBUL_310
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_310
+		hidden_effect = {
+			set_character_flag = har_way
+			set_character_flag = har_w_love
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_way_love
+				}
+				remove_character_modifier = har_way_love
+			}
+		}
+		add_character_modifier = { name = har_way_love duration = -1 }
+		custom_tooltip = { text = har_love_tt }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.311 days = 60 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_310
+		hidden_effect = {
+			set_character_flag = har_way
+			set_character_flag = har_w_crown
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_way_crown
+				}
+				remove_character_modifier = har_way_crown
+			}
+		}
+		add_character_modifier = { name = har_way_crown duration = -1 }
+		prestige = 100
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.311 days = 60 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 1
+				trait = ambitious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_310
+		hidden_effect = {
+			set_character_flag = har_way
+			set_character_flag = har_w_father
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_way_father
+				}
+				remove_character_modifier = har_way_father
+			}
+		}
+		add_character_modifier = { name = har_way_father duration = -1 }
+		wealth = 50
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.311 days = 60 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Gyda ri
+long_character_event = {
+	id = FIMBUL.311
+	title = EVTNAME_FIMBUL_311
+	desc = EVTDESC_FIMBUL_311
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_311
+		custom_tooltip = { text = har_oath_tt }
+		hidden_effect = {
+			set_character_flag = har_oath
+		}
+		prestige = 200
+		custom_tooltip = { text = har_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					c_166044 = {
+						is_alive = yes
+						is_married = no
+						is_ruler = no
+					}
+				}
+				c_166044 = { add_trait = har_waiting }
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_311
+		custom_tooltip = { text = har_noath_tt }
+		remove_trait = har_wild
+		give_nickname = nick_fairhair
+		custom_tooltip = { text = har_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					c_166044 = {
+						is_alive = yes
+						is_married = no
+						is_ruler = no
+					}
+				}
+				c_166044 = { add_trait = har_waiting }
+			}
+		}
+		change_stewardship = 1
+		wealth = 75
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_311
+		hidden_effect = {
+			set_character_flag = har_oath
+			set_character_flag = har_gyda_right
+		}
+		change_learning = 1
+		custom_tooltip = { text = har_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					c_166044 = {
+						is_alive = yes
+						is_married = no
+						is_ruler = no
+					}
+				}
+				c_166044 = { add_trait = har_waiting }
+			}
+		}
+		custom_tooltip = { text = har_right_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+}
+
+# Um rei pequeno
+long_character_event = {
+	id = FIMBUL.320
+	title = EVTNAME_FIMBUL_320
+	desc = EVTDESC_FIMBUL_320
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+		event_target:har_king = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_320
+		custom_tooltip = { text = har_ask_tt }
+		hidden_effect = {
+			event_target:har_king = { long_character_event = { id = FIMBUL.321 days = 10 } }
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_320
+		prestige = -75
+		custom_tooltip = { text = har_marry_tt }
+		hidden_effect = {
+			event_target:har_king = {
+				set_character_flag = har_family
+				opinion = {
+					modifier = har_kin
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			event_target:har_king = { long_character_event = { id = FIMBUL.321 days = 20 } }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				has_character_flag = har_w_father
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_320
+		wealth = -120
+		custom_tooltip = { text = har_buy_tt }
+		hidden_effect = {
+			event_target:har_king = {
+				wealth = 120
+				set_character_flag = har_paid
+			}
+		}
+		hidden_effect = {
+			event_target:har_king = { long_character_event = { id = FIMBUL.321 days = 10 } }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_320
+		prestige = 150
+		custom_tooltip = { text = har_threat_tt }
+		hidden_effect = {
+			event_target:har_king = {
+				set_character_flag = har_scared
+				opinion = {
+					modifier = har_threat
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			event_target:har_king = { long_character_event = { id = FIMBUL.321 days = 10 } }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = har_w_crown
+			}
+		}
+	}
+}
+
+# Haraldr pede que se ajoelhe
+long_character_event = {
+	id = FIMBUL.321
+	title = EVTNAME_FIMBUL_321
+	desc = {
+		text = EVTDESC_FIMBUL_321_gift
+		trigger = {
+			OR = {
+				has_character_flag = har_paid
+				has_character_flag = har_family
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_321_hard
+		trigger = {
+			has_character_flag = har_scared
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_321_ask
+		trigger = {
+			NOR = {
+				has_character_flag = har_paid
+				has_character_flag = har_family
+				has_character_flag = har_scared
+			}
+		}
+	}
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_321
+		trigger = {
+			FROM = {
+				higher_tier_than = ROOT
+				is_alive = yes
+			}
+			independent = yes
+		}
+		custom_tooltip = { text = har_kneel_tt }
+		set_defacto_liege = FROM
+		hidden_effect = {
+			change_variable = { which = global_har_kings value = 1 }
+		}
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.322 days = 5 } }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = har_paid
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = har_family
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = har_scared
+			}
+			modifier = {
+				factor = 1.5
+				FROM = { realm_size >= 10 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_321
+		prestige = 150
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_free_hall
+				}
+				remove_character_modifier = har_free_hall
+			}
+		}
+		add_character_modifier = { name = har_free_hall years = 15 }
+		custom_tooltip = { text = har_refuse_tt }
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.324 days = 5 } }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+			modifier = {
+				factor = 0.5
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_321
+		trigger = {
+			ai = yes
+			FROM = { is_alive = yes }
+		}
+		custom_tooltip = { text = har_leave_tt }
+		hidden_effect = {
+			change_variable = { which = global_har_kings value = 1 }
+			change_variable = { which = global_har_exiles value = 1 }
+		}
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.325 days = 10 } }
+		}
+		hidden_effect = {
+			any_demesne_title = {
+				limit = { tier = DUKE }
+				grant_title = FROM
+			}
+			any_demesne_title = {
+				limit = { tier = COUNT }
+				grant_title = FROM
+			}
+			c_vestisland = {
+				holder_scope = {
+					character_event = { id = FIMBUL.329 days = 60 }
+					if = {
+						limit = { ROOT = { is_landed = no } }
+						ROOT = { move_character = PREV }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 10
+				has_character_flag = har_scared
+			}
+		}
+	}
+}
+
+# Ele se ajoelhou
+long_character_event = {
+	id = FIMBUL.322
+	title = EVTNAME_FIMBUL_322
+	desc = EVTDESC_FIMBUL_322
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_322
+		custom_tooltip = { text = har_kings_up_1_tt }
+		prestige = 100
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_322
+		custom_tooltip = { text = har_kings_up_1_tt }
+		prestige = 200
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Ele recusou
+long_character_event = {
+	id = FIMBUL.324
+	title = EVTNAME_FIMBUL_324
+	desc = EVTDESC_FIMBUL_324
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_324
+		custom_tooltip = { text = har_claim_tt }
+		hidden_effect = {
+			FROM = {
+				any_demesne_title = {
+					limit = {
+						OR = {
+							tier = COUNT
+							tier = DUKE
+						}
+					}
+					ROOT = { add_claim = PREV }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_324
+		change_learning = 1
+		prestige = -50
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+		}
+	}
+}
+
+# O vale vazio
+long_character_event = {
+	id = FIMBUL.325
+	title = EVTNAME_FIMBUL_325
+	desc = EVTDESC_FIMBUL_325
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_325
+		custom_tooltip = { text = har_kings_up_1_tt }
+		prestige = 100
+		custom_tooltip = { text = har_exiles_up_1_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_325
+		custom_tooltip = { text = har_kings_up_1_tt }
+		custom_tooltip = { text = har_exiles_up_1_tt }
+		wealth = -40
+		change_diplomacy = 1
+		piety = 50
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+}
+
+# Chegam exilados a Islandia
+character_event = {
+	id = FIMBUL.329
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				check_variable = { which = global_har_exiles value >= 5 }
+				NOT = { has_global_flag = har_althing_on }
+			}
+			hidden_effect = {
+				set_global_flag = har_althing_on
+			}
+			long_character_event = { id = FIMBUL.331 days = 5 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = global_har_exiles value >= 1 }
+				NOT = { has_global_flag = har_iceland_on }
+			}
+			hidden_effect = {
+				set_global_flag = har_iceland_on
+			}
+			long_character_event = { id = FIMBUL.330 days = 5 }
+		}
+	}
+}
+
+# Pilares no mar
+long_character_event = {
+	id = FIMBUL.330
+	title = EVTNAME_FIMBUL_330
+	desc = EVTDESC_FIMBUL_330
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_330
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_island
+				}
+				remove_character_modifier = har_island
+			}
+		}
+		add_character_modifier = { name = har_island duration = -1 }
+		capital_scope = { add_province_modifier = { name = har_pillars years = 50 } }
+		prestige = 100
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_330
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_island
+				}
+				remove_character_modifier = har_island
+			}
+		}
+		add_character_modifier = { name = har_island duration = -1 }
+		change_stewardship = 2
+		wealth = 75
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# O Althing
+long_character_event = {
+	id = FIMBUL.331
+	title = EVTNAME_FIMBUL_331
+	desc = EVTDESC_FIMBUL_331
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_331
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_althing
+				}
+				remove_character_modifier = har_althing
+			}
+		}
+		add_character_modifier = { name = har_althing duration = -1 }
+		prestige = 500
+		custom_tooltip = { text = har_althing_tt }
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.332 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_331
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_althing
+				}
+				remove_character_modifier = har_althing
+			}
+		}
+		add_character_modifier = { name = har_althing duration = -1 }
+		change_learning = 3
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.332 days = 10 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Mundo: o Althing
+long_character_event = {
+	id = FIMBUL.332
+	title = EVTNAME_FIMBUL_332
+	desc = EVTDESC_FIMBUL_332
+	picture = GFX_evt_mountaintop_castle_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_332
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Dofri, o gigante
+long_character_event = {
+	id = FIMBUL.323
+	title = EVTNAME_FIMBUL_323
+	desc = EVTDESC_FIMBUL_323
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_323
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_dofri
+				}
+				remove_character_modifier = har_dofri
+			}
+		}
+		add_character_modifier = { name = har_dofri duration = -1 }
+		hidden_effect = {
+			set_character_flag = har_dofri_kept
+		}
+		hidden_effect = {
+			set_global_flag = har_dofri_friend
+		}
+		custom_tooltip = { text = har_dofri_tt }
+		hidden_effect = {
+			any_playable_ruler = {
+				limit = { religion = jotnar }
+				opinion = {
+					modifier = har_kin
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_323
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_dofri_shame
+				}
+				remove_character_modifier = har_dofri_shame
+			}
+		}
+		add_character_modifier = { name = har_dofri_shame years = 15 }
+		wealth = 40
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+			modifier = {
+				factor = 2
+				trait = arbitrary
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_323
+		change_martial = 2
+		add_trait = wounded
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_dofri
+				}
+				remove_character_modifier = har_dofri
+			}
+		}
+		add_character_modifier = { name = har_dofri years = 20 }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+}
+
+# O odal
+long_character_event = {
+	id = FIMBUL.354
+	title = EVTNAME_FIMBUL_354
+	desc = EVTDESC_FIMBUL_354
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_354
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_tax
+				}
+				remove_character_modifier = har_tax
+			}
+		}
+		add_character_modifier = { name = har_tax duration = -1 }
+		custom_tooltip = { text = har_exiles_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_har_exiles value = 2 }
+			c_vestisland = {
+				holder_scope = { character_event = { id = FIMBUL.329 days = 60 } }
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = har_w_crown
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_354
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_tax_fair
+				}
+				remove_character_modifier = har_tax_fair
+			}
+		}
+		add_character_modifier = { name = har_tax_fair duration = -1 }
+		change_stewardship = 1
+		custom_tooltip = { text = har_exiles_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_har_exiles value = 1 }
+			c_vestisland = {
+				holder_scope = { character_event = { id = FIMBUL.329 days = 60 } }
+			}
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_354
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_odal
+				}
+				remove_character_modifier = har_odal
+			}
+		}
+		add_character_modifier = { name = har_odal duration = -1 }
+		prestige = 100
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = just
+			}
+			modifier = {
+				factor = 3
+				trait = charitable
+			}
+		}
+	}
+}
+
+# Os quatro skalds
+long_character_event = {
+	id = FIMBUL.358
+	title = EVTNAME_FIMBUL_358
+	desc = EVTDESC_FIMBUL_358
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_358
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_skald
+				}
+				remove_character_modifier = har_skald
+			}
+		}
+		add_character_modifier = { name = har_skald duration = -1 }
+		prestige = 200
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_358
+		change_diplomacy = 1
+		prestige = -50
+		wealth = 60
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = humble
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_358
+		change_intrigue = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_skald
+				}
+				remove_character_modifier = har_skald
+			}
+		}
+		add_character_modifier = { name = har_skald years = 15 }
+		random_list = {
+			50 = {
+				prestige = 100
+			}
+			50 = {
+				prestige = -100
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+		}
+	}
+}
+
+# A flecha de guerra: quem lidera e quem ouve
+character_event = {
+	id = FIMBUL.338
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = har_fjord_done
+		}
+		if = {
+			limit = {
+				any_independent_ruler = {
+					NOT = { character = ROOT }
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { trait = mythos_giant }
+					NOT = { religion = jotnar }
+					ROOT = { higher_tier_than = PREV }
+					NOT = { higher_real_tier_than = DUKE }
+					capital_scope = { kingdom = { title = k_norway } }
+					NOT = { war_with = ROOT }
+					ai = yes
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { trait = mythos_giant }
+					NOT = { religion = jotnar }
+					ROOT = { higher_tier_than = PREV }
+					NOT = { higher_real_tier_than = DUKE }
+					capital_scope = { kingdom = { title = k_norway } }
+					NOT = { war_with = ROOT }
+					ai = yes
+				}
+				preferred_limit = {
+					realm_size >= 2
+				}
+				set_character_flag = har_fjord_foe
+				save_global_event_target_as = har_fjord_leader
+				character_event = { id = FIMBUL.341 days = 45 }
+			}
+			any_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					is_landed = yes
+					prisoner = no
+					is_adult = yes
+					NOT = { trait = mythos_giant }
+					NOT = { religion = jotnar }
+					ROOT = { higher_tier_than = PREV }
+					NOT = { higher_real_tier_than = DUKE }
+					capital_scope = { kingdom = { title = k_norway } }
+					NOT = { war_with = ROOT }
+					NOT = { has_character_flag = har_fjord_foe }
+				}
+				long_character_event = { id = FIMBUL.339 days = 5 }
+			}
+			long_character_event = { id = FIMBUL.340 days = 20 }
+		}
+		else = {
+			long_character_event = { id = FIMBUL.344 days = 20 }
+		}
+	}
+}
+
+# A flecha de guerra
+long_character_event = {
+	id = FIMBUL.339
+	title = EVTNAME_FIMBUL_339
+	desc = EVTDESC_FIMBUL_339
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_339
+		custom_tooltip = { text = har_join_tt }
+		hidden_effect = {
+			set_character_flag = har_fjord_foe
+		}
+		ai_chance = {
+			factor = 65
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 0.4
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_339
+		prestige = -50
+		custom_tooltip = { text = har_well_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_339
+		wealth = 75
+		custom_tooltip = { text = har_tell_tt }
+		hidden_effect = {
+			c_144000 = {
+				opinion = {
+					modifier = har_kin
+					who = ROOT
+				}
+				set_character_flag = har_warned
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+			modifier = {
+				factor = 2
+				trait = envious
+			}
+		}
+	}
+}
+
+# Os reis do oeste se juntam
+long_character_event = {
+	id = FIMBUL.340
+	title = EVTNAME_FIMBUL_340
+	desc = EVTDESC_FIMBUL_340
+	picture = GFX_evt_longships_at_sea_oldgods
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_340
+		custom_tooltip = { text = har_row_tt }
+		prestige = 200
+		hidden_effect = {
+			capital_scope = { save_event_target_as = har_muster }
+			spawn_unit = {
+				province = event_target:har_muster
+				home = event_target:har_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 750 750 }
+					heavy_infantry = { 500 500 }
+					archers = { 250 250 }
+				}
+				earmark = har_fjord
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_340
+		trigger = {
+			has_character_flag = har_dofri_kept
+		}
+		custom_tooltip = { text = har_dofri_war_tt }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = har_muster }
+			spawn_unit = {
+				province = event_target:har_muster
+				home = event_target:har_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 1100 1100 }
+					heavy_infantry = { 733 733 }
+					archers = { 366 366 }
+				}
+				earmark = har_fjord
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_340
+		trigger = {
+			has_character_flag = har_warned
+		}
+		custom_tooltip = { text = har_early_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_ready
+				}
+				remove_character_modifier = har_ready
+			}
+		}
+		add_character_modifier = { name = har_ready years = 3 }
+		hidden_effect = {
+			capital_scope = { save_event_target_as = har_muster }
+			spawn_unit = {
+				province = event_target:har_muster
+				home = event_target:har_muster
+				owner = THIS
+				troops = {
+					light_infantry = { 750 750 }
+					heavy_infantry = { 500 500 }
+					archers = { 250 250 }
+				}
+				earmark = har_fjord
+				reinforces = no
+				maintenance = no
+				cannot_inherit = yes
+				disband_on_peace = yes
+			}
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+}
+
+# O lider declara a guerra e os outros entram
+character_event = {
+	id = FIMBUL.341
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		c_144000 = {
+			is_alive = yes
+			is_landed = yes
+		}
+		is_landed = yes
+		independent = yes
+		NOT = { war_with = c_144000 }
+	}
+
+	immediate = {
+		war = {
+			target = c_144000
+			casus_belli = har_hafrsfjord
+		}
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = har_fjord_foe
+				NOT = { character = ROOT }
+				NOT = { war_with = ROOT }
+				NOT = { war_with = c_144000 }
+			}
+			join_attacker_wars = ROOT
+		}
+	}
+}
+
+# Perdeu no fiorde, mas uniu a Noruega depois
+character_event = {
+	id = FIMBUL.349
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = har_fjord_won
+		}
+		set_character_flag = har_was_late
+		long_character_event = { id = FIMBUL.343 days = 20 }
+	}
+}
+
+# Haraldr venceu em Hafrsfjord
+character_event = {
+	id = FIMBUL.342
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = har_fjord_won
+		}
+		if = {
+			limit = {
+				k_norway = { has_holder = no }
+			}
+			k_norway = { grant_title = ROOT }
+		}
+		else = {
+			add_claim = k_norway
+		}
+		any_independent_ruler = {
+			limit = {
+				has_character_flag = har_fjord_foe
+				NOT = { character = ROOT }
+			}
+			long_character_event = { id = FIMBUL.345 days = 5 }
+		}
+		long_character_event = { id = FIMBUL.343 days = 40 }
+	}
+}
+
+# Depois de Hafrsfjord
+long_character_event = {
+	id = FIMBUL.345
+	title = EVTNAME_FIMBUL_345
+	desc = EVTDESC_FIMBUL_345
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		independent = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_345
+		trigger = {
+			FROM = {
+				higher_tier_than = ROOT
+				is_alive = yes
+			}
+		}
+		custom_tooltip = { text = har_kneel_tt }
+		set_defacto_liege = FROM
+		hidden_effect = {
+			change_variable = { which = global_har_kings value = 1 }
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_345
+		trigger = {
+			ai = yes
+			FROM = { is_alive = yes }
+		}
+		custom_tooltip = { text = har_leave_tt }
+		hidden_effect = {
+			change_variable = { which = global_har_exiles value = 1 }
+			any_demesne_title = {
+				limit = { tier = DUKE }
+				grant_title = FROM
+			}
+			any_demesne_title = {
+				limit = { tier = COUNT }
+				grant_title = FROM
+			}
+			c_vestisland = {
+				holder_scope = {
+					character_event = { id = FIMBUL.329 days = 60 }
+					if = {
+						limit = { ROOT = { is_landed = no } }
+						ROOT = { move_character = PREV }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_345
+		add_trait = wounded
+		prestige = 200
+		custom_tooltip = { text = har_swim_tt }
+		hidden_effect = {
+			any_demesne_title = {
+				limit = {
+					OR = {
+						tier = COUNT
+						tier = DUKE
+					}
+				}
+				FROM = { add_claim = PREV }
+			}
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+		}
+	}
+}
+
+# Ninguem no fiorde
+long_character_event = {
+	id = FIMBUL.344
+	title = EVTNAME_FIMBUL_344
+	desc = EVTDESC_FIMBUL_344
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_344
+		custom_tooltip = { text = har_crown_tt }
+		hidden_effect = {
+			hidden_effect = {
+				set_global_flag = har_fjord_won
+			}
+			if = {
+				limit = {
+					k_norway = { has_holder = no }
+				}
+				k_norway = { grant_title = ROOT }
+			}
+			else = {
+				add_claim = k_norway
+			}
+		}
+		prestige = 500
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.343 days = 40 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O pente
+long_character_event = {
+	id = FIMBUL.343
+	title = EVTNAME_FIMBUL_343
+	desc = EVTDESC_FIMBUL_343
+	picture = GFX_evt_castle_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_343
+		trigger = {
+			has_character_flag = har_oath
+		}
+		custom_tooltip = { text = har_cut_tt }
+		remove_trait = har_wild
+		add_trait = har_fair
+		give_nickname = nick_fairhair
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_comb_day
+				}
+				remove_character_modifier = har_comb_day
+			}
+		}
+		add_character_modifier = { name = har_comb_day years = 15 }
+		if = {
+			limit = {
+				NOT = { has_character_flag = har_was_late }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = har_fjord_won
+					}
+					remove_character_modifier = har_fjord_won
+				}
+			}
+			add_character_modifier = { name = har_fjord_won duration = -1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = har_comb }
+			}
+			add_artifact = har_comb
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.348 days = 60 }
+		}
+		ai_chance = {
+			factor = 85
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_343
+		trigger = {
+			has_character_flag = har_oath
+		}
+		custom_tooltip = { text = har_keep_tt }
+		if = {
+			limit = {
+				NOT = { has_character_flag = har_was_late }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = har_fjord_won
+					}
+					remove_character_modifier = har_fjord_won
+				}
+			}
+			add_character_modifier = { name = har_fjord_won duration = -1 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_nest
+				}
+				remove_character_modifier = har_nest
+			}
+		}
+		add_character_modifier = { name = har_nest duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_artifact = har_comb }
+			}
+			add_artifact = har_comb
+		}
+		prestige = 300
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.348 days = 60 }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_343
+		trigger = {
+			NOT = { has_character_flag = har_oath }
+		}
+		if = {
+			limit = {
+				NOT = { has_character_flag = har_was_late }
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = har_fjord_won
+					}
+					remove_character_modifier = har_fjord_won
+				}
+			}
+			add_character_modifier = { name = har_fjord_won duration = -1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = har_comb }
+			}
+			add_artifact = har_comb
+		}
+		give_nickname = nick_fairhair
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.348 days = 60 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# A segunda carta a Gyda
+long_character_event = {
+	id = FIMBUL.348
+	title = EVTNAME_FIMBUL_348
+	desc = {
+		text = EVTDESC_FIMBUL_348_alive
+		trigger = {
+			c_166044 = { is_alive = yes }
+			NOT = { has_character_flag = har_gyda_right }
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_348_right
+		trigger = {
+			c_166044 = { is_alive = yes }
+			has_character_flag = har_gyda_right
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_348_dead
+		trigger = {
+			NOT = { c_166044 = { is_alive = yes } }
+		}
+	}
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_348
+		trigger = {
+			c_166044 = {
+				is_alive = yes
+				is_adult = yes
+				is_ruler = no
+				is_married = no
+				is_consort = no
+			}
+		}
+		custom_tooltip = { text = har_gyda_tt }
+		hidden_effect = {
+			c_166044 = {
+				remove_trait = har_waiting
+				if = {
+					limit = { NOT = { liege = { character = ROOT } } }
+					move_character = ROOT
+				}
+				if = {
+					limit = { ROOT = { is_married = no } }
+					ROOT = { add_spouse = PREV }
+				}
+				else = {
+					ROOT = { add_consort = PREV }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_gyda
+				}
+				remove_character_modifier = har_gyda
+			}
+		}
+		add_character_modifier = { name = har_gyda duration = -1 }
+		ai_chance = {
+			factor = 85
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_348
+		trigger = {
+			c_166044 = { is_alive = yes }
+		}
+		hidden_effect = {
+			c_166044 = { remove_trait = har_waiting }
+		}
+		prestige = 300
+		change_diplomacy = 1
+		piety = 100
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_348
+		trigger = {
+			NOT = { c_166044 = { is_alive = yes } }
+		}
+		prestige = 200
+		piety = 150
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_gyda
+				}
+				remove_character_modifier = har_gyda
+			}
+		}
+		add_character_modifier = { name = har_gyda years = 10 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Snaefridr
+long_character_event = {
+	id = FIMBUL.350
+	title = EVTNAME_FIMBUL_350
+	desc = EVTDESC_FIMBUL_350
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_350
+		custom_tooltip = { text = har_snae_tt }
+		hidden_effect = {
+			create_character = {
+				name = "Snæfríðr"
+				age = 19
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 10 martial = 2 stewardship = 4 intrigue = 12 learning = 11 }
+				trait = attractive
+				trait = mystic
+				trait = patient
+			}
+			new_character = {
+				save_global_event_target_as = har_snae
+				ROOT = {
+					set_character_flag = har_snae_here
+					if = {
+						limit = { is_married = yes }
+						add_consort = PREV
+					}
+					else = {
+						add_spouse = PREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_love
+				}
+				remove_character_modifier = har_snae_love
+			}
+		}
+		add_character_modifier = { name = har_snae_love years = 4 }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.351 days = 1200 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 2
+				trait = lustful
+			}
+			modifier = {
+				factor = 0.3
+				trait = chaste
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_350
+		change_learning = 1
+		prestige = 100
+		custom_tooltip = { text = har_half_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				trait = temperate
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_350
+		trigger = {
+			has_character_flag = har_dofri_kept
+		}
+		change_intrigue = 1
+		custom_tooltip = { text = har_dofri_says_tt }
+		wealth = 50
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_dofri
+				}
+				remove_character_modifier = har_dofri
+			}
+		}
+		add_character_modifier = { name = har_dofri years = 30 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Snaefridr morreu
+long_character_event = {
+	id = FIMBUL.351
+	title = EVTNAME_FIMBUL_351
+	desc = EVTDESC_FIMBUL_351
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	immediate = {
+		event_target:har_snae = {
+			if = {
+				limit = { is_alive = yes }
+				death = { death_reason = death_missing }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_351
+		custom_tooltip = { text = har_sit_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_sits
+				}
+				remove_character_modifier = har_snae_sits
+			}
+		}
+		add_character_modifier = { name = har_snae_sits years = 3 }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.352 days = 800 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_351
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_grave
+				}
+				remove_character_modifier = har_snae_grave
+			}
+		}
+		add_character_modifier = { name = har_snae_grave duration = -1 }
+		add_trait = depressed
+		piety = 100
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_351
+		trigger = {
+			has_character_flag = har_dofri_kept
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_wise
+				}
+				remove_character_modifier = har_snae_wise
+			}
+		}
+		add_character_modifier = { name = har_snae_wise duration = -1 }
+		prestige = -50
+		custom_tooltip = { text = har_dofri_lift_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+}
+
+# Torleifr o Sabio
+long_character_event = {
+	id = FIMBUL.352
+	title = EVTNAME_FIMBUL_352
+	desc = EVTDESC_FIMBUL_352
+	picture = GFX_evt_gravedigger_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_352
+		remove_character_modifier = har_snae_sits
+		custom_tooltip = { text = har_lift_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_wise
+				}
+				remove_character_modifier = har_snae_wise
+			}
+		}
+		add_character_modifier = { name = har_snae_wise duration = -1 }
+		change_learning = 1
+		prestige = 100
+		ai_chance = {
+			factor = 75
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_352
+		remove_character_modifier = har_snae_sits
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_wise
+				}
+				remove_character_modifier = har_snae_wise
+			}
+		}
+		add_character_modifier = { name = har_snae_wise years = 15 }
+		wealth = -60
+		add_trait = wroth
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_352
+		custom_tooltip = { text = har_stay_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_sits
+				}
+				remove_character_modifier = har_snae_sits
+			}
+		}
+		add_character_modifier = { name = har_snae_sits years = 1 }
+		health = -1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_snae_grave
+				}
+				remove_character_modifier = har_snae_grave
+			}
+		}
+		add_character_modifier = { name = har_snae_grave duration = -1 }
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Hrolfr, o andarilho
+long_character_event = {
+	id = FIMBUL.356
+	title = EVTNAME_FIMBUL_356
+	desc = EVTDESC_FIMBUL_356
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_356
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_rollo
+				}
+				remove_character_modifier = har_rollo
+			}
+		}
+		add_character_modifier = { name = har_rollo duration = -1 }
+		custom_tooltip = { text = har_rollo_tt }
+		hidden_effect = {
+			d_normandy = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { character = ROOT }
+							NOT = { culture = norse }
+						}
+						long_character_event = { id = FIMBUL.355 days = 200 }
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = har_exiles_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = global_har_exiles value = 1 }
+			c_vestisland = {
+				holder_scope = { character_event = { id = FIMBUL.329 days = 60 } }
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = just
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_356
+		wealth = -75
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_rollo_kept
+				}
+				remove_character_modifier = har_rollo_kept
+			}
+		}
+		add_character_modifier = { name = har_rollo_kept duration = -1 }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_356
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_rollo_kept
+				}
+				remove_character_modifier = har_rollo_kept
+			}
+		}
+		add_character_modifier = { name = har_rollo_kept duration = -1 }
+		change_intrigue = 1
+		prestige = -100
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = arbitrary
+			}
+		}
+	}
+}
+
+# Hrolfr chega ao Sena
+long_character_event = {
+	id = FIMBUL.355
+	title = EVTNAME_FIMBUL_355
+	desc = EVTDESC_FIMBUL_355
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_355
+		prestige = -200
+		capital_scope = { add_province_modifier = { name = har_harbours years = 30 } }
+		custom_tooltip = { text = har_foot_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_355
+		wealth = -150
+		capital_scope = { add_province_modifier = { name = har_walker years = 15 } }
+		change_martial = 1
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_355
+		wealth = -100
+		prestige = -50
+		change_intrigue = 1
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+}
+
+# Skallagrimr
+long_character_event = {
+	id = FIMBUL.357
+	title = EVTNAME_FIMBUL_357
+	desc = EVTDESC_FIMBUL_357
+	picture = GFX_evt_wolf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_357
+		wealth = -150
+		piety = 100
+		prestige = -100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_odal
+				}
+				remove_character_modifier = har_odal
+			}
+		}
+		add_character_modifier = { name = har_odal years = 10 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+			modifier = {
+				factor = 2
+				trait = just
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_357
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_skalla
+				}
+				remove_character_modifier = har_skalla
+			}
+		}
+		add_character_modifier = { name = har_skalla years = 5 }
+		custom_tooltip = { text = har_exiles_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = global_har_exiles value = 2 }
+			c_vestisland = {
+				holder_scope = { character_event = { id = FIMBUL.329 days = 60 } }
+			}
+		}
+		custom_tooltip = { text = har_skalla_tt }
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_357
+		random_list = {
+			50 = {
+				add_trait = wounded
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = har_skalla
+						}
+						remove_character_modifier = har_skalla
+					}
+				}
+				add_character_modifier = { name = har_skalla years = 8 }
+				custom_tooltip = { text = har_exiles_up_2_tt }
+				hidden_effect = {
+					change_variable = { which = global_har_exiles value = 2 }
+					c_vestisland = {
+						holder_scope = { character_event = { id = FIMBUL.329 days = 60 } }
+					}
+				}
+			}
+			50 = {
+				prestige = 400
+				change_martial = 1
+				custom_tooltip = { text = har_exiles_up_1_tt }
+				hidden_effect = {
+					change_variable = { which = global_har_exiles value = 1 }
+					c_vestisland = {
+						holder_scope = { character_event = { id = FIMBUL.329 days = 60 } }
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = har_gate_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = brave
+			}
+			modifier = {
+				factor = 0.2
+				trait = craven
+			}
+		}
+	}
+}
+
+# Nasce o Eirikr
+long_character_event = {
+	id = FIMBUL.346
+	title = EVTNAME_FIMBUL_346
+	desc = EVTDESC_FIMBUL_346
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_346
+		hidden_effect = {
+			if = {
+				limit = { is_married = yes }
+				random_spouse = { save_event_target_as = har_mother }
+			}
+			create_character = {
+				name = "Eirikr"
+				age = 0
+				female = no
+				dynasty = ROOT
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 4 martial = 10 stewardship = 5 intrigue = 8 learning = 3 }
+				trait = strong_1
+			}
+			new_character = {
+				set_father = ROOT
+				if = {
+					limit = { event_target:har_mother = { is_alive = yes } }
+					set_mother = event_target:har_mother
+				}
+				set_character_flag = har_son
+				set_character_flag = har_eirik
+				save_global_event_target_as = har_eirik
+			}
+			set_character_flag = har_eirik_here
+		}
+		custom_tooltip = { text = har_eirik_tt }
+		hidden_effect = {
+			set_character_flag = har_loves_eirik
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_346
+		hidden_effect = {
+			if = {
+				limit = { is_married = yes }
+				random_spouse = { save_event_target_as = har_mother }
+			}
+			create_character = {
+				name = "Eirikr"
+				age = 0
+				female = no
+				dynasty = ROOT
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 6 martial = 9 stewardship = 6 intrigue = 6 learning = 5 }
+				trait = strong_1
+			}
+			new_character = {
+				set_father = ROOT
+				if = {
+					limit = { event_target:har_mother = { is_alive = yes } }
+					set_mother = event_target:har_mother
+				}
+				set_character_flag = har_son
+				set_character_flag = har_eirik
+				save_global_event_target_as = har_eirik
+			}
+			set_character_flag = har_eirik_here
+		}
+		custom_tooltip = { text = har_eirik_tt }
+		change_learning = 1
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# Nasce o Hakon
+long_character_event = {
+	id = FIMBUL.347
+	title = EVTNAME_FIMBUL_347
+	desc = EVTDESC_FIMBUL_347
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_347
+		hidden_effect = {
+			if = {
+				limit = { is_married = yes }
+				random_spouse = { save_event_target_as = har_mother }
+			}
+			create_character = {
+				name = "Hakon"
+				age = 0
+				female = no
+				dynasty = ROOT
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 10 martial = 8 stewardship = 8 intrigue = 3 learning = 8 }
+				trait = quick_1
+			}
+			new_character = {
+				set_father = ROOT
+				if = {
+					limit = { event_target:har_mother = { is_alive = yes } }
+					set_mother = event_target:har_mother
+				}
+				set_character_flag = har_son
+				set_character_flag = har_hakon
+				save_global_event_target_as = har_hakon
+			}
+			set_character_flag = har_hakon_here
+		}
+		custom_tooltip = { text = har_hakon_tt }
+		hidden_effect = {
+			set_character_flag = har_hakon_here
+		}
+		wealth = -20
+		piety = 50
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_347
+		hidden_effect = {
+			if = {
+				limit = { is_married = yes }
+				random_spouse = { save_event_target_as = har_mother }
+			}
+			create_character = {
+				name = "Hakon"
+				age = 0
+				female = no
+				dynasty = ROOT
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 10 martial = 8 stewardship = 8 intrigue = 3 learning = 8 }
+				trait = quick_1
+			}
+			new_character = {
+				set_father = ROOT
+				if = {
+					limit = { event_target:har_mother = { is_alive = yes } }
+					set_mother = event_target:har_mother
+				}
+				set_character_flag = har_son
+				set_character_flag = har_hakon
+				save_global_event_target_as = har_hakon
+			}
+			set_character_flag = har_hakon_here
+		}
+		custom_tooltip = { text = har_hakon_tt }
+		hidden_effect = {
+			set_character_flag = har_hakon_here
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# A espada do rei da Inglaterra
+long_character_event = {
+	id = FIMBUL.359
+	title = EVTNAME_FIMBUL_359
+	desc = EVTDESC_FIMBUL_359
+	picture = GFX_evt_weaponsmith
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_359
+		if = {
+			limit = {
+				NOT = { has_artifact = har_quernbiter }
+			}
+			add_artifact = har_quernbiter
+		}
+		prestige = 500
+		custom_tooltip = { text = har_knee_tt }
+		hidden_effect = {
+			set_character_flag = har_england
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					event_target:har_hakon = { is_alive = yes }
+				}
+				event_target:har_hakon = {
+					set_character_flag = har_fostered
+					change_diplomacy = 2
+					change_learning = 2
+				}
+			}
+		}
+		ai_chance = {
+			factor = 75
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_359
+		if = {
+			limit = {
+				NOT = { has_artifact = har_quernbiter }
+			}
+			add_artifact = har_quernbiter
+		}
+		prestige = 200
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+}
+
+# O fim da saga do Haraldr
+long_character_event = {
+	id = FIMBUL.370
+	title = EVTNAME_FIMBUL_370
+	desc = EVTDESC_FIMBUL_370
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+		NOT = { has_global_flag = har_end }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_370
+		custom_tooltip = { text = har_end_one_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = har_line_one }
+			}
+			create_bloodline = { type = BL_har_line_one }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = har_line_one }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = har_line_one }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_one
+				}
+				remove_character_modifier = har_one
+			}
+		}
+		add_character_modifier = { name = har_one duration = -1 }
+		hidden_effect = {
+			set_global_flag = har_end
+			set_global_flag = har_end_one
+		}
+		prestige = 1000
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_flag = har_eirik_here
+				}
+				event_target:har_eirik = {
+					set_character_flag = har_heir
+					add_character_modifier = { name = har_axe duration = -1 }
+				}
+			}
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.371 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 3
+				has_character_flag = har_w_crown
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = har_loves_eirik
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_370
+		custom_tooltip = { text = har_end_many_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = har_line_many }
+			}
+			create_bloodline = { type = BL_har_line_many }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = har_line_many }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = har_line_many }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_many
+				}
+				remove_character_modifier = har_many
+			}
+		}
+		add_character_modifier = { name = har_many duration = -1 }
+		hidden_effect = {
+			set_global_flag = har_end
+			set_global_flag = har_end_many
+		}
+		prestige = 600
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					dynasty = ROOT
+				}
+				add_claim = k_norway
+				opinion = {
+					modifier = har_kin
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.372 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				has_character_flag = har_w_father
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_370
+		custom_tooltip = { text = har_end_comb_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = har_line_comb }
+			}
+			create_bloodline = { type = BL_har_line_comb }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = har_line_comb }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = har_line_comb }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_quiet
+				}
+				remove_character_modifier = har_quiet
+			}
+		}
+		add_character_modifier = { name = har_quiet duration = -1 }
+		hidden_effect = {
+			set_global_flag = har_end
+			set_global_flag = har_end_comb
+		}
+		prestige = 300
+		piety = 500
+		remove_trait = har_wild
+		remove_trait = har_fair
+		custom_tooltip = { text = har_bald_tt }
+		hidden_effect = {
+			any_vassal = {
+				opinion = {
+					modifier = har_gentle
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.373 days = 15 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = har_w_love
+			}
+		}
+	}
+}
+
+# Mundo: uma cadeira
+long_character_event = {
+	id = FIMBUL.371
+	title = EVTNAME_FIMBUL_371
+	desc = EVTDESC_FIMBUL_371
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_371
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Mundo: muitas coroas
+long_character_event = {
+	id = FIMBUL.372
+	title = EVTNAME_FIMBUL_372
+	desc = EVTDESC_FIMBUL_372
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_372
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Mundo: o cabelo
+long_character_event = {
+	id = FIMBUL.373
+	title = EVTNAME_FIMBUL_373
+	desc = EVTDESC_FIMBUL_373
+	picture = GFX_evt_castle_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_373
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Morre o Haraldr: Eirikr e Hakon recebem a historia
+character_event = {
+	id = FIMBUL.305
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144000
+		has_global_flag = har_on
+	}
+
+	immediate = {
+		c_166044 = { remove_trait = har_waiting }
+		if = {
+			limit = {
+				has_character_flag = har_eirik_here
+				event_target:har_eirik = {
+					is_alive = yes
+					is_adult = yes
+				}
+			}
+			event_target:har_eirik = { long_character_event = { id = FIMBUL.380 days = 60 } }
+		}
+		if = {
+			limit = {
+				has_character_flag = har_hakon_here
+				event_target:har_hakon = {
+					is_alive = yes
+					is_adult = yes
+				}
+			}
+			event_target:har_hakon = { long_character_event = { id = FIMBUL.381 days = 120 } }
+		}
+	}
+}
+
+# Os dois irmaos em 936
+character_event = {
+	id = FIMBUL.306
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 144001
+		year >= 930
+		NOT = { has_global_flag = har_two }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = har_two
+			set_global_flag = har_on
+		}
+		set_character_flag = har_hakon
+		set_character_flag = har_fostered
+		set_character_flag = har_son
+		save_global_event_target_as = har_hakon
+		add_artifact = har_quernbiter
+		long_character_event = { id = FIMBUL.381 days = 14 }
+		c_102507 = {
+			set_character_flag = har_eirik
+			set_character_flag = har_son
+			save_global_event_target_as = har_eirik
+			long_character_event = { id = FIMBUL.380 days = 20 }
+		}
+	}
+}
+
+# Eirikr escolhe
+long_character_event = {
+	id = FIMBUL.380
+	title = EVTNAME_FIMBUL_380
+	desc = EVTDESC_FIMBUL_380
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_eirik
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_380
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_axe
+				}
+				remove_character_modifier = har_axe
+			}
+		}
+		add_character_modifier = { name = har_axe duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_artifact = har_bloodaxe }
+			}
+			add_artifact = har_bloodaxe
+		}
+		custom_tooltip = { text = har_e1_tt }
+		hidden_effect = {
+			add_claim = k_norway
+			set_character_flag = har_uniter
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1
+				trait = ambitious
+			}
+			modifier = {
+				factor = 1
+				trait = envious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_380
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_york
+				}
+				remove_character_modifier = har_york
+			}
+		}
+		add_character_modifier = { name = har_york duration = -1 }
+		if = {
+			limit = {
+				NOT = { has_artifact = har_bloodaxe }
+			}
+			add_artifact = har_bloodaxe
+		}
+		custom_tooltip = { text = har_e2_tt }
+		hidden_effect = {
+			add_claim = d_york
+			add_claim = c_york
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_380
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_gunn
+				}
+				remove_character_modifier = har_gunn
+			}
+		}
+		add_character_modifier = { name = har_gunn duration = -1 }
+		hidden_effect = {
+			add_claim = k_norway
+			set_character_flag = har_uniter
+		}
+		custom_tooltip = { text = har_e3_tt }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.388 days = 200 }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Hakon escolhe
+long_character_event = {
+	id = FIMBUL.381
+	title = EVTNAME_FIMBUL_381
+	desc = {
+		text = EVTDESC_FIMBUL_381_west
+		trigger = {
+			has_character_flag = har_fostered
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_381_home
+		trigger = {
+			NOT = { has_character_flag = har_fostered }
+		}
+	}
+	picture = GFX_evt_throne_room_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_hakon
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_381
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_good
+				}
+				remove_character_modifier = har_good
+			}
+		}
+		add_character_modifier = { name = har_good duration = -1 }
+		custom_tooltip = { text = har_h1_tt }
+		hidden_effect = {
+			any_vassal = {
+				opinion = {
+					modifier = har_gentle
+					who = ROOT
+				}
+			}
+		}
+		give_nickname = nick_the_good
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.386 days = 600 }
+		}
+		ai_chance = {
+			factor = 55
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_381
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_helm
+				}
+				remove_character_modifier = har_helm
+			}
+		}
+		add_character_modifier = { name = har_helm duration = -1 }
+		change_martial = 1
+		custom_tooltip = { text = har_h2_tt }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.386 days = 600 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_381
+		trigger = {
+			event_target:har_eirik = { is_alive = yes }
+		}
+		custom_tooltip = { text = har_h3_tt }
+		hidden_effect = {
+			event_target:har_eirik = { long_character_event = { id = FIMBUL.385 days = 30 } }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.386 days = 600 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = trusting
+			}
+		}
+	}
+}
+
+# A carta do Hakon
+long_character_event = {
+	id = FIMBUL.385
+	title = EVTNAME_FIMBUL_385
+	desc = EVTDESC_FIMBUL_385
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_eirik
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_385
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_brothers
+				}
+				remove_character_modifier = har_brothers
+			}
+		}
+		add_character_modifier = { name = har_brothers duration = -1 }
+		custom_tooltip = { text = har_peace_tt }
+		set_truce = { who = FROM years = 20 }
+		hidden_effect = {
+			FROM = {
+				add_character_modifier = { name = har_brothers duration = -1 }
+				opinion = {
+					modifier = har_kin
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			set_global_flag = har_two_brothers
+		}
+		prestige = 300
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 0.4
+				trait = envious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_385
+		prestige = 100
+		custom_tooltip = { text = har_cake_tt }
+		hidden_effect = {
+			set_character_flag = har_uniter
+			FROM = {
+				opinion = {
+					modifier = har_threat
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_385
+		change_intrigue = 1
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.388 days = 30 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = deceitful
+			}
+		}
+	}
+}
+
+# O figado do cavalo
+long_character_event = {
+	id = FIMBUL.386
+	title = EVTNAME_FIMBUL_386
+	desc = EVTDESC_FIMBUL_386
+	picture = GFX_evt_midwinter_blot_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_hakon
+		is_ruler = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_386
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_liver
+				}
+				remove_character_modifier = har_liver
+			}
+		}
+		add_character_modifier = { name = har_liver duration = -1 }
+		prestige = 200
+		custom_tooltip = { text = har_liver_tt }
+		hidden_effect = {
+			set_global_flag = har_old_ways
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_386
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_cross_cup
+				}
+				remove_character_modifier = har_cross_cup
+			}
+		}
+		add_character_modifier = { name = har_cross_cup duration = -1 }
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_386
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_no_liver
+				}
+				remove_character_modifier = har_no_liver
+			}
+		}
+		add_character_modifier = { name = har_no_liver duration = -1 }
+		piety = 300
+		random_list = {
+			50 = {
+				prestige = -100
+				add_trait = wounded
+			}
+			50 = {
+				prestige = 200
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = har_good
+						}
+						remove_character_modifier = har_good
+					}
+				}
+				add_character_modifier = { name = har_good years = 10 }
+			}
+		}
+		custom_tooltip = { text = har_why_tt }
+		hidden_effect = {
+			set_global_flag = har_new_ways
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = zealous
+			}
+		}
+	}
+}
+
+# O bolo da Gunnhildr
+long_character_event = {
+	id = FIMBUL.388
+	title = EVTNAME_FIMBUL_388
+	desc = EVTDESC_FIMBUL_388
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_eirik
+		event_target:har_hakon = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_388
+		custom_tooltip = { text = har_poison_tt }
+		hidden_effect = {
+			random_list = {
+				35 = {
+					modifier = {
+						factor = 1.7
+						intrigue >= 12
+					}
+					long_character_event = { id = FIMBUL.390 days = 40 }
+				}
+				65 = {
+					long_character_event = { id = FIMBUL.391 days = 40 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+			modifier = {
+				factor = 0.2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_388
+		prestige = 300
+		change_martial = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_axe
+				}
+				remove_character_modifier = har_axe
+			}
+		}
+		add_character_modifier = { name = har_axe duration = -1 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_388
+		wealth = 50
+		change_intrigue = 1
+		prestige = -50
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = arbitrary
+			}
+		}
+	}
+}
+
+# O bolo chegou
+long_character_event = {
+	id = FIMBUL.390
+	title = EVTNAME_FIMBUL_390
+	desc = EVTDESC_FIMBUL_390
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_eirik
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_390
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_blood
+				}
+				remove_character_modifier = har_blood
+			}
+		}
+		add_character_modifier = { name = har_blood years = 20 }
+		add_trait = kinslayer
+		custom_tooltip = { text = har_dead_h_tt }
+		hidden_effect = {
+			event_target:har_hakon = {
+				if = {
+					limit = { is_alive = yes }
+					death = {
+						death_reason = death_murder
+						killer = ROOT
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# O cachorro comeu o bolo
+long_character_event = {
+	id = FIMBUL.391
+	title = EVTNAME_FIMBUL_391
+	desc = EVTDESC_FIMBUL_391
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = har_eirik
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_391
+		prestige = -400
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = har_blood
+				}
+				remove_character_modifier = har_blood
+			}
+		}
+		add_character_modifier = { name = har_blood years = 10 }
+		hidden_effect = {
+			event_target:har_hakon = {
+				opinion = {
+					modifier = har_burned
+					who = ROOT
+				}
+				any_vassal = {
+					opinion = {
+						modifier = har_gentle
+						who = PREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = har_dog_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_391
+		prestige = -150
+		change_diplomacy = 1
+		custom_tooltip = { text = har_puppy_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				trait = kind
 			}
 		}
 	}

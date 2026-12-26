@@ -153,3 +153,192 @@ ragn_great_army = {
 		}
 	}
 }
+
+har_one_norway = {
+	name = CB_NAME_HAR_NORWAY
+	war_name = WAR_NAME_HAR_NORWAY
+	sprite = 12
+	truce_days = 1825
+	hostile_against_others = yes
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	can_ask_to_join_war = yes
+	allowed_to_target_tributaries = no
+
+	can_use = {
+		ROOT = {
+			OR = {
+				has_character_flag = har_way
+				has_character_flag = har_uniter
+			}
+			independent = yes
+			NOT = { same_realm = FROM }
+		}
+	}
+
+	can_use_gui = {
+		ROOT = { prestige >= 200 }
+	}
+
+	can_use_title = {
+		de_jure_liege_or_above = k_norway
+		any_de_jure_vassal_title = {
+			real_tier = COUNT
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_vassal_or_below_of = FROM
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			NOT = { same_realm = FROM }
+		}
+	}
+
+	on_add = {
+		attacker = {
+			show_scope_change = no
+			prestige = -200
+			custom_tooltip = { text = har_cb_army_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = har_muster }
+				spawn_unit = {
+					province = event_target:har_muster
+					home = event_target:har_muster
+					owner = THIS
+					troops = {
+						light_infantry = { 500 500 }
+						heavy_infantry = { 333 333 }
+						archers = { 166 166 }
+					}
+					earmark = har_unite
+					reinforces = no
+					maintenance = no
+					cannot_inherit = yes
+					disband_on_peace = yes
+				}
+			}
+		}
+	}
+
+	on_success = {
+		custom_tooltip = { text = ragn_cb_win_tt }
+		attacker = {
+			show_scope_change = no
+			vassalize_or_take_under_title = {
+				title = thirdparty_title_scope
+				enemy = defender
+				type = invasion
+			}
+			prestige = 300
+		}
+		defender = {
+			show_scope_change = no
+			prestige = -100
+		}
+	}
+
+	on_fail = {
+		attacker = {
+			show_scope_change = no
+			prestige = -200
+		}
+		defender = {
+			show_scope_change = no
+			prestige = 200
+		}
+	}
+
+	on_reverse_demand = {
+		attacker = {
+			show_scope_change = no
+			prestige = -300
+			transfer_scaled_wealth = {
+				to = defender
+				value = 2
+			}
+		}
+		defender = {
+			show_scope_change = no
+			prestige = 300
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 3
+			has_character_flag = har_w_crown
+		}
+	}
+}
+
+har_hafrsfjord = {
+	name = CB_NAME_HAR_FJORD
+	war_name = WAR_NAME_HAR_FJORD
+	sprite = 12
+	truce_days = 1825
+	hostile_against_others = yes
+	can_ask_to_join_war = yes
+	allow_whitepeace = yes
+
+	can_use = {
+		ROOT = { has_character_flag = har_fjord_foe }
+		has_character_flag = har_way
+		NOT = { has_global_flag = har_fjord_won }
+		has_global_flag = har_fjord_done
+	}
+
+	on_success = {
+		custom_tooltip = { text = har_fj_lose_tt }
+		attacker = {
+			show_scope_change = no
+			prestige = 500
+		}
+		defender = {
+			show_scope_change = no
+			prestige = -500
+			add_character_modifier = { name = har_fjord_lost years = 8 }
+		}
+	}
+
+	on_fail = {
+		custom_tooltip = { text = har_fj_win_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 1000
+			hidden_effect = { character_event = { id = FIMBUL.342 days = 2 } }
+		}
+		attacker = {
+			show_scope_change = no
+			prestige = -200
+		}
+	}
+
+	on_reverse_demand = {
+		custom_tooltip = { text = har_fj_win_tt }
+		defender = {
+			show_scope_change = no
+			prestige = 1000
+			hidden_effect = { character_event = { id = FIMBUL.342 days = 2 } }
+		}
+		attacker = {
+			show_scope_change = no
+			prestige = -200
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0 }
+}

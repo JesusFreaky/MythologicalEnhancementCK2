@@ -2,6 +2,21 @@
 
 ## Em develop
 
+### Fimbulwinter, etapa 3: Haraldr Fairhair
+
+- **O juramento.** Em 867, Haraldr escolhe entre jurar por Gyda, pela coroa ou pelo pai. Ele promete não cortar nem pentear o cabelo até ter a Noruega toda, e o cabelo é um traço com bônus e problemas (Tanglehair, depois Fairhair).
+- **Os reis pequenos.** Um por vez, cada rei da Noruega pode ser chamado a se ajoelhar, virar família, ser comprado ou ser ameaçado. Ele decide: ajoelha, luta ou embarca para a Islândia.
+- **Hafrsfjord.** Com quatro reis resolvidos, ou depois de oito anos, os que sobraram se juntam e declaram guerra. Se Haraldr vencer, recebe a coroa da Noruega e os vencidos ajoelham, fogem ou nadam. Se perder, ainda pode unir a Noruega com a guerra "One Norway", que traz 1.000 guerreiros.
+- **Islândia.** Cada exilado deixa a ilha mais forte. Com cinco, ela funda o Althing.
+- **Capítulos:** o gigante Dofri, o odal, os quatro skalds, Snæfríðr (a esposa morta que não muda), Hrólfr, que vai parar na Normandia, Skallagrímr, a espada do rei da Inglaterra e a resposta de Gyda.
+- **Três finais,** cada um com linhagem própria: uma cadeira só, uma coroa para cada filho ou o rei que corta o próprio cabelo.
+- **Eirikr e Hákon.** Nascem por evento e assumem a história quando o pai morre. Em 936 ela já começa com os dois: o machado, York ou os conselhos de Gunnhildr de um lado, e as leis, os faróis ou uma carta de paz do outro.
+- **Decisões:** "How Much of Norway Is Mine" mostra o que falta, e "Build the Long Harbours" ergue os portos longos na capital de quem tem a Noruega.
+- **Artefatos:** Rögnvaldr's Comb, Kvernbítr e The Axe of the Seventh Brother.
+- **History:** Gyda nasce em 849, para ser adulta em 867. Haraldr começa 867 com o apelido Tanglehair e ganha Fairhair ao cortar o cabelo.
+- **Correção nas etapas 1 e 2:** as opiniões novas agora aparecem com nome.
+- Precisa de campanha nova. Ainda não testado em jogo.
+
 ### Fimbulwinter, etapa 2: os filhos do Ragnarr e o Grande Exército
 
 - **Cada irmão escolhe o seu rumo** no começo de 867: Ívarr (York, as Ilhas ou mandar nos irmãos), Halfdan (terra para arar, Mércia ou seguir Ívarr), Björn (o Mediterrâneo, a Suécia ou primeiro o pai), Sigurdr (Dinamarca, ficar com o exército ou East Anglia) e Ubbe (de quem ele fica ao lado). Também vale para os filhos nascidos em uma campanha de 769.
