@@ -124,7 +124,14 @@ character_event = {
 character_event = {
 	id = NECRON.7
 	title = EVTNAME_NECRON_7
-	desc = EVTDESC_NECRON_7
+	desc = {
+		text = EVTDESC_NECRON_7
+		trigger = { NOT = { has_character_flag = rd_tomb_lord } }
+	}
+	desc = {
+		text = EVTDESC_NECRON_7_RD
+		trigger = { has_character_flag = rd_tomb_lord }
+	}
 	picture = GFX_evt_desert
 	border = GFX_event_normal_frame_religion
 

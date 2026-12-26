@@ -777,6 +777,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		NOT = { cdl_world_at_war_trigger = yes }
 		necrom_marcher_trigger = yes
 		independent = yes
 		NOT = { has_character_flag = necrom_war }
@@ -945,6 +946,7 @@ character_event = {
 					}
 					add_character_modifier = { name = necrom_lamp_lit years = 5 }
 				}
+				cdl_great_war_effect = yes
 				unsafe_war = {
 					target = ROOT
 					casus_belli = necrom_war_of_the_living

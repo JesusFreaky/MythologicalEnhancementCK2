@@ -1920,7 +1920,7 @@ is_monster_to_root = {
 				NOR = {
 					trait = werewolf
 					trait = pup
-					culture = werewolf_culture
+					OR = { culture = werewolf_culture culture = lob_vilkas }
 				}
 			}
 		}
@@ -1933,7 +1933,7 @@ is_monster_to_root = {
 					trait = vampire
 					trait = demon_trait
 					religion = satanist
-					culture = vampire_culture
+					OR = { culture = vampire_culture culture = lob_vlad }
 					trait = necromancer
 				}
 			}
@@ -2076,7 +2076,7 @@ is_monster_to_prev = {
 				NOR = {
 					trait = werewolf
 					trait = pup
-					culture = werewolf_culture
+					OR = { culture = werewolf_culture culture = lob_vilkas }
 				}
 			}
 		}
@@ -2089,7 +2089,7 @@ is_monster_to_prev = {
 					trait = vampire
 					trait = demon_trait
 					religion = satanist
-					culture = vampire_culture
+					OR = { culture = vampire_culture culture = lob_vlad }
 					trait = necromancer
 				}
 			}
@@ -2231,7 +2231,7 @@ is_monster_to_from = {
 				NOR = {
 					trait = werewolf
 					trait = pup
-					culture = werewolf_culture
+					OR = { culture = werewolf_culture culture = lob_vilkas }
 				}
 			}
 		}
@@ -2244,7 +2244,7 @@ is_monster_to_from = {
 					trait = vampire
 					trait = demon_trait
 					religion = satanist
-					culture = vampire_culture
+					OR = { culture = vampire_culture culture = lob_vlad }
 					trait = necromancer
 				}
 			}
@@ -2633,6 +2633,8 @@ has_undead_building_tribal = {
 
 immune_to_infection = {
 	OR = {
+		has_character_flag = cdl_h_safe # The Last Candle: o heroi de uma era
+		trait = cdl_karl_devil
 		trait = god
 		trait = lich
 		trait = zombie
@@ -4007,7 +4009,7 @@ is_lord_of_dracula_trigger = {
 	trait = vampire
 	independent = yes
 	OR = {
-		character = 268286
+		is_vlad_story_trigger = yes
 		any_owned_bloodline = { has_bloodline_flag = house_of_dracula }
 	}
 }

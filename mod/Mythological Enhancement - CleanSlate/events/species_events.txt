@@ -447,27 +447,18 @@ character_event = {
 				}
 			}
 			# Handle gods
-			# Both parents are gods
+			# The Last Prayer: ninguem nasce deus, e o sangue divino acaba em duas geracoes
+			# Filho de dois deuses, ou de um pai deus com mortal: semideus, um vivo por dinastia
 			if = {
-				limit = {
-					event_target:true_father = { trait = god }
-					mother_even_if_dead = { trait = god }
-				}
-				add_trait = god
-				set_character_flag = gain_blood_of_the_gods
-				set_character_flag = ai_flag_refuse_conversion
-			}
-			# One parent is god, other is human, BotG, or Demigod
-			else_if = {
 				limit = {
 					OR = {
 						AND = {
 							event_target:true_father = { trait = god }
-							mother_even_if_dead = { NOT = { trait = god } }
+							mother_even_if_dead = { trait = god }
 						}
 						AND = {
-							mother_even_if_dead = { trait = god }
-							event_target:true_father = { NOT = { trait = god } }
+							event_target:true_father = { trait = god }
+							NOT = { any_dynasty_member = { trait = demi_god } }
 						}
 					}
 				}
@@ -475,234 +466,27 @@ character_event = {
 				set_character_flag = gain_blood_of_the_gods
 				set_character_flag = ai_flag_refuse_conversion
 			}
-			# Both parents are demigods
-			else_if = {
-				limit = {
-					event_target:true_father = { trait = demi_god }
-					mother_even_if_dead = { trait = demi_god }
-				}
-				random_list = {
-					1 = {
-						add_trait = demi_god
-						set_character_flag = gain_blood_of_the_gods
-						set_character_flag = ai_flag_refuse_conversion
-					}
-					1 = {
-						modifier = {
-							factor = 0.6
-							has_game_rule = { name = breeding value = strong }
-						}
-						modifier = {
-							factor = 1.5
-							has_game_rule = { name = breeding value = weak }
-						}
-						set_character_flag = gain_blood_of_the_gods
-					}
-				}
-			}
-			# Demigod and Human or Blood of the Gods
+			# Outro filho de um deus, ou filho de um semideus: so o sangue. Dois pais nao somam
 			else_if = {
 				limit = {
 					OR = {
-						AND = {
-							event_target:true_father = { trait = demi_god }
-							mother_even_if_dead = {
-								NOR = {
-									trait = god
-									trait = demi_god
-								}
+						event_target:true_father = {
+							OR = {
+								trait = god
+								trait = demi_god
 							}
 						}
-						AND = {
-							mother_even_if_dead = { trait = demi_god }
-							event_target:true_father = {
-								NOR = {
-									trait = god
-									trait = demi_god
-								}
+						mother_even_if_dead = {
+							OR = {
+								trait = god
+								trait = demi_god
 							}
 						}
 					}
 				}
 				set_character_flag = gain_blood_of_the_gods
 			}
-			# One has blood of the gods, other is human
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							event_target:true_father = {
-								any_owned_bloodline = { has_bloodline_flag = BOTG }
-							}
-							mother_even_if_dead = {
-								NOR = {
-									trait = god
-									trait = demi_god
-									any_owned_bloodline = { has_bloodline_flag = BOTG }
-								}
-							}
-						}
-						AND = {
-							mother_even_if_dead = {
-								any_owned_bloodline = { has_bloodline_flag = BOTG }
-							}
-							event_target:true_father = {
-								NOR = {
-									trait = god
-									trait = demi_god
-									any_owned_bloodline = { has_bloodline_flag = BOTG }
-								}
-							}
-						}
-					}
-				}
-				if = {
-					limit = { # Any grandparent is a god or demigod, 80%
-						OR = {
-							mother_even_if_dead = {
-								OR = {
-									mother = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-									true_father = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-								}
-							}
-							event_target:true_father = {
-								OR = {
-									mother = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-									true_father = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-								}
-							}
-						}
-					}
-					random_list = {
-						7 = {
-							set_character_flag = gain_blood_of_the_gods
-						}
-						3 = {
-							modifier = {
-								factor = 0.6
-								has_game_rule = { name = breeding value = strong }
-							}
-							modifier = {
-								factor = 1.5
-								has_game_rule = { name = breeding value = weak }
-							}
-						}
-					}
-				}
-				else = {
-					random_list = {
-						7 = {
-							set_character_flag = gain_blood_of_the_gods
-						}
-						3 = {
-							modifier = {
-								factor = 0.6
-								has_game_rule = { name = breeding value = strong }
-							}
-							modifier = {
-								factor = 1.5
-								has_game_rule = { name = breeding value = weak }
-							}
-						}
-					}
-				}
-			}
-			# Both have blood of the gods
-			else_if = {
-				limit = {
-					event_target:true_father = {
-						any_owned_bloodline = { has_bloodline_flag = BOTG }
-					}
-					mother_even_if_dead = {
-						any_owned_bloodline = { has_bloodline_flag = BOTG }
-					}
-				}
-				if = {
-					limit = { # Any grandparent is a god or demigod, 100%
-						OR = {
-							mother_even_if_dead = {
-								OR = {
-									mother = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-									true_father = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-								}
-							}
-							event_target:true_father = {
-								OR = {
-									mother = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-									true_father = {
-										OR = {
-											trait = god
-											trait = demi_god
-										}
-									}
-								}
-							}
-						}
-					}
-					set_character_flag = gain_blood_of_the_gods
-				}
-				else = {
-					random_list = {
-						9 = {
-							set_character_flag = gain_blood_of_the_gods
-						}
-						1 = {
-							modifier = {
-								factor = 0.6
-								has_game_rule = { name = breeding value = strong }
-							}
-							modifier = {
-								factor = 1.5
-								has_game_rule = { name = breeding value = weak }
-							}
-						}
-					}
-				}
-				if = { # Sanity check - Gods and demi-gods always have divine blood
-					limit = {
-						OR = {
-							trait = god
-							trait = demi_god
-						}
-					}
-					set_character_flag = gain_blood_of_the_gods
-				}
-			}
+			# Filho de quem so tem o sangue nasce humano comum
 			# Add bloodline
 			if = {
 				limit = { has_character_flag = gain_blood_of_the_gods }
@@ -1332,7 +1116,7 @@ character_event = {
 				limit = { event_target:parent = { trait = god } }
 				random_list = {
 					1 = {
-						add_trait = god
+						add_trait = demi_god
 						set_character_flag = ai_flag_refuse_conversion
 					}
 					1 = {

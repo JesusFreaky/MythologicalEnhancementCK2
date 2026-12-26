@@ -1,0 +1,1945 @@
+# Mythological Enhancement: a Ultima Vela, os reinos humanos. Gerado por last-candle-geradores
+decisions = {
+	cdl_candles_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			ai = no
+			has_global_flag = cdl_on
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.20 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_road_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			NOT = { has_character_flag = cdl_way }
+			is_ruler = yes
+			OR = {
+				ai = no
+				AND = {
+					has_global_flag = cdl_night
+					higher_tier_than = COUNT
+				}
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.30 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_turn_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_character_flag = cdl_way
+			NOT = { has_character_flag = cdl_w_abyss }
+			NOT = { has_character_flag = cdl_turned }
+			NOT = { has_character_flag = cdl_end }
+		}
+
+		allow = {
+			prestige >= 300
+			prisoner = no
+		}
+
+		effect = {
+			prestige = -300
+			hidden_effect = {
+				set_character_flag = cdl_turned
+			}
+			if = {
+				limit = {
+					has_character_flag = cdl_w_ark
+				}
+				custom_tooltip = { text = cdl_go_crown_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = cdl_crown
+						}
+						remove_character_modifier = cdl_crown
+					}
+				}
+				add_character_modifier = { name = cdl_crown duration = -1 }
+				hidden_effect = {
+					set_character_flag = cdl_way
+					set_character_flag = cdl_w_crown
+					clr_character_flag = cdl_w_ark
+					remove_character_modifier = cdl_ark
+					clr_character_flag = cdl_w_abyss
+					remove_character_modifier = cdl_abyss
+				}
+				hidden_effect = {
+					set_variable = { which = cdl_banners which = cdl_stores }
+					divide_variable = { which = cdl_banners value = 2 }
+					set_variable = { which = cdl_stores value = 0 }
+				}
+			}
+			else = {
+				custom_tooltip = { text = cdl_go_ark_tt }
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = cdl_ark
+						}
+						remove_character_modifier = cdl_ark
+					}
+				}
+				add_character_modifier = { name = cdl_ark duration = -1 }
+				hidden_effect = {
+					set_character_flag = cdl_way
+					set_character_flag = cdl_w_ark
+					clr_character_flag = cdl_w_crown
+					remove_character_modifier = cdl_crown
+					clr_character_flag = cdl_w_abyss
+					remove_character_modifier = cdl_abyss
+				}
+				hidden_effect = {
+					set_variable = { which = cdl_stores which = cdl_banners }
+					divide_variable = { which = cdl_stores value = 2 }
+					set_variable = { which = cdl_banners value = 0 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_down_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_character_flag = cdl_way
+			NOT = { has_character_flag = cdl_w_abyss }
+			NOT = { has_character_flag = cdl_end }
+		}
+
+		allow = {
+			prisoner = no
+			is_adult = yes
+		}
+
+		effect = {
+			custom_tooltip = { text = cdl_go_abyss_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_abyss
+					}
+					remove_character_modifier = cdl_abyss
+				}
+			}
+			add_character_modifier = { name = cdl_abyss duration = -1 }
+			hidden_effect = {
+				set_character_flag = cdl_way
+				set_character_flag = cdl_w_abyss
+				clr_character_flag = cdl_w_ark
+				remove_character_modifier = cdl_ark
+				clr_character_flag = cdl_w_crown
+				remove_character_modifier = cdl_crown
+			}
+			wealth = 500
+			custom_tooltip = { text = cdl_debts_up_2_tt }
+			hidden_effect = {
+				change_variable = { which = cdl_debts value = 2 }
+			}
+			custom_tooltip = { text = cdl_hope_down_2_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = -2 }
+				}
+			}
+			hidden_effect = {
+				set_variable = { which = cdl_stores value = 0 }
+				set_variable = { which = cdl_banners value = 0 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.002
+			modifier = {
+				factor = 5
+				trait = cynical
+			}
+			modifier = {
+				factor = 0
+				trait = zealous
+			}
+		}
+	}
+
+	cdl_ask_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_character_flag = cdl_w_abyss
+		}
+
+		allow = {
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_ask_cd }
+				had_character_flag = {
+					flag = cdl_ask_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_ask_cd
+				set_character_flag = cdl_ask_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.119 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.2
+		}
+	}
+
+	cdl_refuge_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_character_flag = cdl_w_ark
+			capital_scope = { NOT = { has_province_modifier = cdl_refuge } }
+		}
+
+		allow = {
+			wealth >= 250
+			war = no
+		}
+
+		effect = {
+			wealth = -250
+			capital_scope = { add_province_modifier = { name = cdl_refuge duration = -1 } }
+			custom_tooltip = { text = cdl_stores_up_2_tt }
+			hidden_effect = {
+				change_variable = { which = cdl_stores value = 2 }
+			}
+			custom_tooltip = { text = cdl_hope_up_1_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = 1 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	cdl_gates_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_character_flag = cdl_w_ark
+		}
+
+		allow = {
+			wealth >= 100
+			OR = {
+				NOT = { has_character_flag = cdl_gates_cd }
+				had_character_flag = {
+					flag = cdl_gates_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			wealth = -100
+			capital_scope = { add_province_modifier = { name = cdl_newcomers years = 10 } }
+			custom_tooltip = { text = cdl_stores_up_1_tt }
+			hidden_effect = {
+				change_variable = { which = cdl_stores value = 1 }
+			}
+			custom_tooltip = { text = cdl_hope_up_1_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = 1 }
+				}
+			}
+			hidden_effect = {
+				clr_character_flag = cdl_gates_cd
+				set_character_flag = cdl_gates_cd
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+
+	cdl_silver_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_character_flag = cdl_w_crown
+		}
+
+		allow = {
+			wealth >= 150
+			OR = {
+				NOT = { has_character_flag = cdl_silver_cd }
+				had_character_flag = {
+					flag = cdl_silver_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			wealth = -150
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_silver
+					}
+					remove_character_modifier = cdl_silver
+				}
+			}
+			add_character_modifier = { name = cdl_silver years = 5 }
+			custom_tooltip = { text = cdl_banners_up_1_tt }
+			hidden_effect = {
+				change_variable = { which = cdl_banners value = 1 }
+			}
+			hidden_effect = {
+				clr_character_flag = cdl_silver_cd
+				set_character_flag = cdl_silver_cd
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+
+	cdl_vigil_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_global_flag = cdl_on
+			ai = no
+		}
+
+		allow = {
+			piety >= 200
+			OR = {
+				NOT = { has_character_flag = cdl_vigil_cd }
+				had_character_flag = {
+					flag = cdl_vigil_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			piety = -200
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_vigil
+					}
+					remove_character_modifier = cdl_vigil
+				}
+			}
+			add_character_modifier = { name = cdl_vigil years = 5 }
+			custom_tooltip = { text = cdl_hope_up_1_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = 1 }
+				}
+			}
+			hidden_effect = {
+				clr_character_flag = cdl_vigil_cd
+				set_character_flag = cdl_vigil_cd
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_mercy_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			sm_creature_trigger = yes
+			has_global_flag = cdl_on
+			ai = no
+			is_ruler = yes
+		}
+
+		allow = {
+			wealth >= 150
+			prestige >= 100
+			OR = {
+				NOT = { has_character_flag = cdl_moon_cd }
+				had_character_flag = {
+					flag = cdl_moon_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			wealth = -150
+			prestige = -100
+			custom_tooltip = { text = cdl_hope_up_3_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = 3 }
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_moon_calm
+					}
+					remove_character_modifier = cdl_moon_calm
+				}
+			}
+			add_character_modifier = { name = cdl_moon_calm years = 5 }
+			hidden_effect = {
+				clr_character_flag = cdl_moon_cd
+				set_character_flag = cdl_moon_cd
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_dark_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			sm_creature_trigger = yes
+			has_global_flag = cdl_on
+			ai = no
+			is_ruler = yes
+		}
+
+		allow = {
+			prestige >= 100
+			OR = {
+				NOT = { has_character_flag = cdl_moon_cd }
+				had_character_flag = {
+					flag = cdl_moon_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			prestige = 150
+			custom_tooltip = { text = cdl_hope_down_3_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = -3 }
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_moon_dark
+					}
+					remove_character_modifier = cdl_moon_dark
+				}
+			}
+			add_character_modifier = { name = cdl_moon_dark years = 5 }
+			hidden_effect = {
+				clr_character_flag = cdl_moon_cd
+				set_character_flag = cdl_moon_cd
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_ledger_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			ai = no
+			has_global_flag = cdl_fire_on
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.210 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_douse_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_global_flag = cdl_fire_on
+			independent = yes
+			higher_tier_than = COUNT
+			cdl_home_burns_trigger = yes
+			NOT = {
+				has_character_flag = cdl_u
+			}
+		}
+
+		allow = {
+			wealth >= 250
+			prisoner = no
+			is_adult = yes
+			war = no
+			OR = {
+				NOT = { has_character_flag = cdl_douse_cd }
+				had_character_flag = {
+					flag = cdl_douse_cd
+					years = 3
+				}
+			}
+		}
+
+		effect = {
+			wealth = -250
+			hidden_effect = {
+				clr_character_flag = cdl_douse_cd
+				set_character_flag = cdl_douse_cd
+			}
+			random_list = {
+				65 = {
+					modifier = {
+						factor = 5
+						has_character_flag = cdl_t
+					}
+					custom_tooltip = { text = cdl_dou_win }
+					prestige = 200
+					piety = 100
+					custom_tooltip = { text = cdl_fire_down_3_tt }
+					hidden_effect = {
+						if = {
+							limit = {
+								ai = no
+							}
+							change_variable = { which = global_cdl_fire value = -3 }
+						}
+					}
+					custom_tooltip = { text = cdl_hope_up_1_tt }
+					hidden_effect = {
+						if = {
+							limit = {
+								ai = no
+							}
+							change_variable = { which = global_cdl_deeds value = 1 }
+						}
+					}
+					hidden_effect = {
+						if = {
+							limit = {
+								has_character_modifier = cdl_buckets
+							}
+							remove_character_modifier = cdl_buckets
+						}
+					}
+					add_character_modifier = { name = cdl_buckets years = 15 }
+					hidden_effect = {
+						cdl_douse_home_effect = yes
+					}
+				}
+				35 = {
+					custom_tooltip = { text = cdl_dou_lose }
+					prestige = -50
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.03
+			modifier = {
+				factor = 3
+				has_character_flag = cdl_t
+			}
+			modifier = {
+				factor = 0.3
+				sm_creature_trigger = yes
+			}
+		}
+	}
+
+	cdl_feed_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_global_flag = cdl_fire_on
+			independent = yes
+			higher_tier_than = COUNT
+			OR = {
+				sm_creature_trigger = yes
+				has_character_flag = cdl_u
+				has_character_flag = cdl_w_abyss
+			}
+			NOT = {
+				has_character_flag = cdl_t
+			}
+		}
+
+		allow = {
+			prestige >= 200
+			prisoner = no
+			is_adult = yes
+			OR = {
+				NOT = { has_character_flag = cdl_feed_cd }
+				had_character_flag = {
+					flag = cdl_feed_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			prestige = -200
+			custom_tooltip = { text = cdl_fire_up_3_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_fire value = 3 }
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_carries_fire
+					}
+					remove_character_modifier = cdl_carries_fire
+				}
+			}
+			add_character_modifier = { name = cdl_carries_fire years = 10 }
+			hidden_effect = {
+				cdl_feed_home_effect = yes
+			}
+			hidden_effect = {
+				clr_character_flag = cdl_feed_cd
+				set_character_flag = cdl_feed_cd
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 4
+				has_character_flag = cdl_u
+			}
+		}
+	}
+
+	cdl_h_call_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_global_flag = cdl_on
+			is_ruler = yes
+			is_adult = yes
+			NOT = { has_character_flag = cdl_h_way }
+			NOT = { has_character_modifier = cdl_h_shadow }
+			ai = no
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			NOT = { age = 60 }
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.300 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 4
+				has_global_flag = cdl_night
+			}
+			modifier = {
+				factor = 3
+				higher_tier_than = DUKE
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+			modifier = {
+				factor = 0
+				trait = craven
+			}
+		}
+	}
+
+	cdl_h_step_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = cdl_h_way
+			cdl_faithful_trigger = yes
+			NOT = { check_variable = { which = cdl_h_step value >= 6 } }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			OR = {
+				NOT = { has_character_flag = cdl_h_cd }
+				had_character_flag = {
+					flag = cdl_h_cd
+					years = 2
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_h_cd
+				set_character_flag = cdl_h_cd
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { which = cdl_h_step value >= 5 }
+					}
+					long_character_event = { id = CANDLE.340 }
+				}
+				else = {
+					if = {
+						limit = {
+							has_character_flag = cdl_h_sword
+						}
+						if = {
+							limit = {
+								NOT = { check_variable = { which = cdl_h_step value >= 1 } }
+							}
+							long_character_event = { id = CANDLE.301 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 1 }
+								NOT = { check_variable = { which = cdl_h_step value >= 2 } }
+							}
+							long_character_event = { id = CANDLE.302 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 2 }
+								NOT = { check_variable = { which = cdl_h_step value >= 3 } }
+							}
+							long_character_event = { id = CANDLE.303 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 3 }
+								NOT = { check_variable = { which = cdl_h_step value >= 4 } }
+							}
+							long_character_event = { id = CANDLE.304 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 4 }
+								NOT = { check_variable = { which = cdl_h_step value >= 5 } }
+							}
+							long_character_event = { id = CANDLE.305 }
+						}
+					}
+					else_if = {
+						limit = {
+							has_character_flag = cdl_h_grace
+						}
+						if = {
+							limit = {
+								NOT = { check_variable = { which = cdl_h_step value >= 1 } }
+							}
+							long_character_event = { id = CANDLE.311 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 1 }
+								NOT = { check_variable = { which = cdl_h_step value >= 2 } }
+							}
+							long_character_event = { id = CANDLE.312 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 2 }
+								NOT = { check_variable = { which = cdl_h_step value >= 3 } }
+							}
+							long_character_event = { id = CANDLE.313 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 3 }
+								NOT = { check_variable = { which = cdl_h_step value >= 4 } }
+							}
+							long_character_event = { id = CANDLE.314 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 4 }
+								NOT = { check_variable = { which = cdl_h_step value >= 5 } }
+							}
+							long_character_event = { id = CANDLE.315 }
+						}
+					}
+					else_if = {
+						limit = {
+							has_character_flag = cdl_h_wise
+						}
+						if = {
+							limit = {
+								NOT = { check_variable = { which = cdl_h_step value >= 1 } }
+							}
+							long_character_event = { id = CANDLE.321 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 1 }
+								NOT = { check_variable = { which = cdl_h_step value >= 2 } }
+							}
+							long_character_event = { id = CANDLE.322 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 2 }
+								NOT = { check_variable = { which = cdl_h_step value >= 3 } }
+							}
+							long_character_event = { id = CANDLE.323 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 3 }
+								NOT = { check_variable = { which = cdl_h_step value >= 4 } }
+							}
+							long_character_event = { id = CANDLE.324 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 4 }
+								NOT = { check_variable = { which = cdl_h_step value >= 5 } }
+							}
+							long_character_event = { id = CANDLE.325 }
+						}
+					}
+					else_if = {
+						limit = {
+							has_character_flag = cdl_h_folk
+						}
+						if = {
+							limit = {
+								NOT = { check_variable = { which = cdl_h_step value >= 1 } }
+							}
+							long_character_event = { id = CANDLE.331 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 1 }
+								NOT = { check_variable = { which = cdl_h_step value >= 2 } }
+							}
+							long_character_event = { id = CANDLE.332 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 2 }
+								NOT = { check_variable = { which = cdl_h_step value >= 3 } }
+							}
+							long_character_event = { id = CANDLE.333 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 3 }
+								NOT = { check_variable = { which = cdl_h_step value >= 4 } }
+							}
+							long_character_event = { id = CANDLE.334 }
+						}
+						else_if = {
+							limit = {
+								check_variable = { which = cdl_h_step value >= 4 }
+								NOT = { check_variable = { which = cdl_h_step value >= 5 } }
+							}
+							long_character_event = { id = CANDLE.335 }
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.5
+			modifier = {
+				factor = 0.2
+				age = 60
+			}
+		}
+	}
+
+	cdl_h_burn_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = cdl_h_way
+			check_variable = { which = cdl_h_step value >= 6 }
+			NOT = { has_character_flag = cdl_h_burning }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.350 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 10
+				age = 62
+			}
+			modifier = {
+				factor = 5
+				has_global_flag = cdl_last
+			}
+		}
+	}
+
+	cdl_h_power_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = cdl_h_way
+			check_variable = { which = cdl_h_step value >= 2 }
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			OR = {
+				NOT = { has_character_flag = cdl_h_pw_cd }
+				had_character_flag = {
+					flag = cdl_h_pw_cd
+					years = 4
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_h_pw_cd
+				set_character_flag = cdl_h_pw_cd
+			}
+			custom_tooltip = { text = cdl_h_cost_1_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_global_flag = cdl_last }
+					}
+					add_age = 1
+				}
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.370 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+	cdl_an_ask_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			cdl_faithful_trigger = yes
+			has_global_flag = cdl_on
+			is_ruler = yes
+			is_adult = yes
+		}
+
+		allow = {
+			piety = 400
+			prisoner = no
+			NOT = { has_global_flag = cdl_sky_0 }
+			OR = {
+				NOT = { has_character_flag = cdl_an_cd }
+				had_character_flag = {
+					flag = cdl_an_cd
+					years = 10
+				}
+			}
+		}
+
+		effect = {
+			piety = -400
+			hidden_effect = {
+				clr_character_flag = cdl_an_cd
+				set_character_flag = cdl_an_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.390 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.03
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+			modifier = {
+				factor = 0
+				trait = cynical
+			}
+		}
+	}
+
+	cdl_karl_home_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			OR = {
+				has_character_flag = is_charlemagne
+				OR = {
+					trait = cdl_karl_heir
+					trait = cdl_karl_back
+				}
+			}
+			any_close_relative = {
+				is_alive = yes
+				NOT = { has_character_flag = cdl_twin_dark }
+				OR = {
+					trait = cdl_karl_fallen
+					trait = cdl_karl_devil
+				}
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			is_adult = yes
+			OR = {
+				NOT = { has_character_flag = cdl_karl_home_cd }
+				had_character_flag = {
+					flag = cdl_karl_home_cd
+					years = 3
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_karl_home_cd
+				set_character_flag = cdl_karl_home_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.434 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.4
+		}
+	}
+
+	cdl_d_call_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_global_flag = cdl_d_2
+			is_ruler = yes
+			is_adult = yes
+			NOT = { trait = god }
+			NOT = { trait = cdl_angel }
+			NOT = { trait = cdl_demon }
+			OR = {
+				AND = {
+					has_global_flag = cdl_d_2
+					NOT = { has_global_flag = cdl_d_out_mam }
+					NOT = { has_character_flag = cdl_d_sig_mam }
+				}
+				AND = {
+					has_global_flag = cdl_d_2
+					NOT = { has_global_flag = cdl_d_out_asm }
+					NOT = { has_character_flag = cdl_d_sig_asm }
+				}
+				AND = {
+					has_global_flag = cdl_d_3
+					NOT = { has_global_flag = cdl_d_out_lil }
+					NOT = { has_character_flag = cdl_d_sig_lil }
+				}
+				AND = {
+					has_global_flag = cdl_d_3
+					NOT = { has_global_flag = cdl_d_out_bee }
+					NOT = { has_character_flag = cdl_d_sig_bee }
+				}
+				AND = {
+					has_global_flag = cdl_d_hat
+					NOT = { has_global_flag = cdl_d_out_luc }
+					NOT = { has_character_flag = cdl_d_sig_luc }
+				}
+			}
+		}
+
+		allow = {
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_d_call_cd }
+				had_character_flag = {
+					flag = cdl_d_call_cd
+					years = 5
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_d_call_cd
+				set_character_flag = cdl_d_call_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.470 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_d_name_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_global_flag = cdl_d_2
+			is_ruler = yes
+			is_adult = yes
+			NOT = { trait = god }
+			NOT = { trait = cdl_angel }
+			NOT = { trait = cdl_demon }
+			OR = {
+				AND = {
+					has_global_flag = cdl_d_2
+					NOT = { has_global_flag = cdl_d_out_mam }
+				}
+				AND = {
+					has_global_flag = cdl_d_2
+					NOT = { has_global_flag = cdl_d_out_asm }
+				}
+				AND = {
+					has_global_flag = cdl_d_3
+					NOT = { has_global_flag = cdl_d_out_lil }
+				}
+				AND = {
+					has_global_flag = cdl_d_3
+					NOT = { has_global_flag = cdl_d_out_bee }
+				}
+				AND = {
+					has_global_flag = cdl_d_hat
+					NOT = { has_global_flag = cdl_d_out_luc }
+				}
+			}
+		}
+
+		allow = {
+			wealth >= 150
+			piety = 150
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_d_name_cd }
+				had_character_flag = {
+					flag = cdl_d_name_cd
+					years = 4
+				}
+			}
+		}
+
+		effect = {
+			wealth = -150
+			piety = -150
+			hidden_effect = {
+				clr_character_flag = cdl_d_name_cd
+				set_character_flag = cdl_d_name_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.490 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 3
+				learning = 15
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = cdl_h_way
+			}
+			modifier = {
+				factor = 0.2
+				sm_creature_trigger = yes
+			}
+		}
+	}
+
+	cdl_d_relic_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_global_flag = cdl_d_2
+			is_ruler = yes
+			is_adult = yes
+			NOT = { trait = god }
+			NOT = { trait = cdl_angel }
+			NOT = { trait = cdl_demon }
+			OR = {
+				NOT = { has_global_flag = cdl_d_got_mam }
+				NOT = { has_global_flag = cdl_d_got_asm }
+				NOT = { has_global_flag = cdl_d_got_lil }
+				NOT = { has_global_flag = cdl_d_got_bee }
+				NOT = { has_global_flag = cdl_d_got_luc }
+				NOT = { has_global_flag = cdl_d_got_ring }
+			}
+		}
+
+		allow = {
+			wealth >= 200
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_d_relic_cd }
+				had_character_flag = {
+					flag = cdl_d_relic_cd
+					years = 4
+				}
+			}
+		}
+
+		effect = {
+			wealth = -200
+			hidden_effect = {
+				clr_character_flag = cdl_d_relic_cd
+				set_character_flag = cdl_d_relic_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.500 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 2
+				learning = 15
+			}
+		}
+	}
+
+	cdl_k_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			trait = cdl_clerk
+			NOT = { has_character_flag = cdl_k_end }
+		}
+
+		allow = {
+			prisoner = no
+			is_adult = yes
+			OR = {
+				NOT = { has_character_flag = cdl_k_cd }
+				had_character_flag = {
+					flag = cdl_k_cd
+					years = 2
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_k_cd
+				set_character_flag = cdl_k_cd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.530 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.4
+		}
+	}
+
+	cdl_k_join_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_global_flag = cdl_d_2
+			NOT = { trait = cdl_clerk }
+			NOT = { trait = god }
+			NOT = { trait = cdl_angel }
+			NOT = { trait = cdl_demon }
+			NOT = { trait = cdl_prophet_evil }
+			OR = {
+				has_character_flag = cdl_w_abyss
+				trait = cdl_karl_devil
+				religion = satanist
+			}
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			prestige = 500
+		}
+
+		effect = {
+			prestige = -500
+			hidden_effect = {
+				character_event = { id = CANDLE.522 days = 2 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+	cdl_pal_raven_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			has_character_flag = cdl_pal_holder
+			has_global_flag = cdl_pal_sleeps
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			OR = {
+				NOT = { has_character_flag = cdl_pal_rcd }
+				had_character_flag = {
+					flag = cdl_pal_rcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_pal_rcd
+				set_character_flag = cdl_pal_rcd
+			}
+			hidden_effect = {
+				long_character_event = { id = CANDLE.600 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	cdl_pal_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_karl_story_trigger = yes
+			has_global_flag = cdl_pal_on
+			NOT = { has_global_flag = cdl_pal_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.605 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_bag_coat_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_baghdad_story_trigger = yes
+			has_global_flag = cdl_bag_on
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+			war = no
+			OR = {
+				OR = {
+					NOT = { has_character_flag = cdl_bag_ccd }
+					had_character_flag = {
+						flag = cdl_bag_ccd
+						years = 2
+					}
+				}
+				AND = {
+					has_character_flag = cdl_har_coat
+					OR = {
+						NOT = { has_character_flag = cdl_bag_ccd }
+						had_character_flag = {
+							flag = cdl_bag_ccd
+							years = 1
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_bag_ccd
+				set_character_flag = cdl_bag_ccd
+			}
+			hidden_effect = {
+				random_list = {
+					10 = { long_character_event = { id = CANDLE.650 } }
+					10 = { long_character_event = { id = CANDLE.651 } }
+					10 = { long_character_event = { id = CANDLE.652 } }
+					10 = { long_character_event = { id = CANDLE.653 } }
+					10 = { long_character_event = { id = CANDLE.654 } }
+					10 = { long_character_event = { id = CANDLE.655 } }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.3
+		}
+	}
+
+	cdl_bag_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_baghdad_story_trigger = yes
+			has_global_flag = cdl_bag_on
+			NOT = { has_global_flag = cdl_bag_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.642 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_bag_djinn_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_baghdad_story_trigger = yes
+			has_global_flag = cdl_bag_end_seal
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_bag_dcd }
+				had_character_flag = {
+					flag = cdl_bag_dcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_bag_dcd
+				set_character_flag = cdl_bag_dcd
+			}
+			custom_tooltip = { text = cdl_bag_dj_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_bag_gate }
+				spawn_unit = {
+					province = event_target:cdl_bag_gate
+					home = event_target:cdl_bag_gate
+					owner = THIS
+					troops = {
+						heavy_infantry = { 500 500 }
+						light_cavalry = { 300 300 }
+						archers = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_bag_djinn
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_key_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_rome_story_trigger = yes
+			has_global_flag = cdl_key_on
+			NOT = { has_global_flag = cdl_key_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.678 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_key_watch_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_rome_story_trigger = yes
+			has_global_flag = cdl_key_end_watch
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_key_wcd }
+				had_character_flag = {
+					flag = cdl_key_wcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_key_wcd
+				set_character_flag = cdl_key_wcd
+			}
+			custom_tooltip = { text = cdl_key_wa_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_key_gate }
+				spawn_unit = {
+					province = event_target:cdl_key_gate
+					home = event_target:cdl_key_gate
+					owner = THIS
+					troops = {
+						heavy_infantry = { 500 500 }
+						knights = { 100 100 }
+						archers = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_key_watch
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_cty_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_city_story_trigger = yes
+			has_global_flag = cdl_cty_on
+			NOT = { has_global_flag = cdl_cty_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.723 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_cty_robe_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_city_story_trigger = yes
+			has_global_flag = cdl_cty_end_robe
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_cty_rcd }
+				had_character_flag = {
+					flag = cdl_cty_rcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_cty_rcd
+				set_character_flag = cdl_cty_rcd
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_character_modifier = cdl_robe_wet
+					}
+					remove_character_modifier = cdl_robe_wet
+				}
+			}
+			add_character_modifier = { name = cdl_robe_wet years = 2 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_cty_marble_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_city_story_trigger = yes
+			has_global_flag = cdl_cty_end_marble
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_cty_mcd }
+				had_character_flag = {
+					flag = cdl_cty_mcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_cty_mcd
+				set_character_flag = cdl_cty_mcd
+			}
+			custom_tooltip = { text = cdl_cty_ma_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_cty_yard }
+				spawn_unit = {
+					province = event_target:cdl_cty_yard
+					home = event_target:cdl_cty_yard
+					owner = THIS
+					troops = {
+						knights = { 600 600 }
+						light_cavalry = { 200 200 }
+						heavy_infantry = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_cty_guard
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_pop_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_pope_story_trigger = yes
+			has_global_flag = cdl_pop_on
+			NOT = { has_global_flag = cdl_pop_end }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			hidden_effect = {
+				long_character_event = { id = CANDLE.746 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	cdl_pop_crown_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_pope_story_trigger = yes
+			has_global_flag = cdl_pop_end_crown
+		}
+
+		allow = {
+			war = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				NOT = { has_character_flag = cdl_po_ccd }
+				had_character_flag = {
+					flag = cdl_po_ccd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_po_ccd
+				set_character_flag = cdl_po_ccd
+			}
+			custom_tooltip = { text = cdl_po_ca_tt }
+			hidden_effect = {
+				capital_scope = { save_event_target_as = cdl_po_gate }
+				spawn_unit = {
+					province = event_target:cdl_po_gate
+					home = event_target:cdl_po_gate
+					owner = THIS
+					troops = {
+						knights = { 700 700 }
+						heavy_infantry = { 600 600 }
+						archers = { 200 200 }
+					}
+					attrition = 0.25
+					maintenance_multiplier = 0
+					reinforces = no
+					disband_on_peace = yes
+					cannot_inherit = yes
+					earmark = cdl_po_guard
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	cdl_pop_basket_dec = {
+		only_playable = yes
+		ai_check_interval = 12
+
+		potential = {
+			is_pope_story_trigger = yes
+			has_global_flag = cdl_pop_end_shep
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			piety = 500
+			OR = {
+				NOT = { has_character_flag = cdl_po_bcd }
+				had_character_flag = {
+					flag = cdl_po_bcd
+					years = 15
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				clr_character_flag = cdl_po_bcd
+				set_character_flag = cdl_po_bcd
+			}
+			piety = -500
+			custom_tooltip = { text = cdl_hope_up_6_tt }
+			hidden_effect = {
+				if = {
+					limit = {
+						ai = no
+					}
+					change_variable = { which = global_cdl_deeds value = 6 }
+				}
+			}
+			prestige = 200
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

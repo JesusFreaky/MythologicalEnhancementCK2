@@ -37,7 +37,10 @@ title_cardinal = {
 
 	allow = {
 		religion = catholic
-		is_theocracy = yes
+		OR = {
+			is_theocracy = yes
+			government = see_government
+		}
 
 		rightful_religious_head_scope = {
 			controls_religion = yes # Not in a realm with an anti-pope
@@ -83,7 +86,10 @@ title_fraticelli_cardinal = {
 
 	allow = {
 		religion = fraticelli
-		is_theocracy = yes
+		OR = {
+			is_theocracy = yes
+			government = see_government
+		}
 
 		rightful_religious_head_scope = {
 			controls_religion = yes # Not in a realm with an anti-pope

@@ -441,7 +441,14 @@ character_event = {
 long_character_event = {
 	id = GARSH.101
 	title = EVTNAME_GARSH_101
-	desc = EVTDESC_GARSH_101
+	desc = {
+		text = EVTDESC_GARSH_101
+		trigger = { NOT = { has_character_flag = rd_mace } }
+	}
+	desc = {
+		text = EVTDESC_GARSH_101_RD
+		trigger = { has_character_flag = rd_mace }
+	}
 	picture = GFX_evt_moonlit_mountains_hf
 	border = GFX_event_long_frame_religion
 
@@ -3060,6 +3067,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		NOT = { cdl_world_at_war_trigger = yes }
 		has_character_flag = garsh_bearer
 		is_landed = yes
 		NOT = { has_global_flag = garsh_zahhak_out }
@@ -3132,6 +3140,7 @@ character_event = {
 					earmark = garsh_lie
 				}
 			}
+			cdl_great_war_effect = yes
 			war = {
 				target = event_target:garsh_foe
 				casus_belli = garsh_thousand_years

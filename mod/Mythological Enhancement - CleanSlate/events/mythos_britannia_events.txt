@@ -244,6 +244,7 @@ character_event = {
 			NOT = { has_character_flag = arthur_claimed_england }
 			had_character_flag = { flag = arthur_claimed_england years >= 3 }
 		}
+		NOT = { has_global_flag = pendragon_tide_on }
 		NOT = { has_global_flag = saxon_coalition_done }
 		NOT = { has_character_flag = saxon_coalition_pending }
 		NOT = { has_landed_title = k_england }
@@ -905,6 +906,10 @@ character_event = {
 		independent = yes
 		prisoner = no
 		realm_size >= 20
+		OR = {
+			NOT = { has_global_flag = pendragon_tide_on }
+			has_landed_title = e_britannia
+		}
 		NOT = { has_global_flag = morgana_arrived }
 	}
 

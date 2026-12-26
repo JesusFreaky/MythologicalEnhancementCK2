@@ -57,7 +57,14 @@ character_event = {
 long_character_event = {
 	id = DBORN.2
 	title = EVTNAME_DBORN_2
-	desc = EVTDESC_DBORN_2
+	desc = {
+		text = EVTDESC_DBORN_2
+		trigger = { NOT = { has_character_flag = rd_dragonborn } }
+	}
+	desc = {
+		text = EVTDESC_DBORN_2_RD
+		trigger = { has_character_flag = rd_dragonborn }
+	}
 	picture = GFX_evt_monastery_monks
 	border = GFX_event_long_frame_religion
 
@@ -2541,6 +2548,10 @@ long_character_event = {
 		event_target:dborn_foe = {
 			clr_character_flag = tiamat_host
 			clr_character_flag = tiamat_avatar
+			if = {
+				limit = { character = 268302 }
+				set_graphical_culture = face_davakonus
+			}
 			if = {
 				limit = {
 					independent = yes

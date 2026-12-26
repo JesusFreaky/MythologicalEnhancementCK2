@@ -11,6 +11,7 @@ character_event = {
 
 	trigger = {
 		character = 268452
+		NOT = { has_global_flag = rd_pharaoh_taken }
 		NOT = { has_character_flag = pharaoh_king }
 	}
 
@@ -27,7 +28,14 @@ character_event = {
 long_character_event = {
 	id = PHARAOH.3
 	title = EVTNAME_PHARAOH_3
-	desc = EVTDESC_PHARAOH_3
+	desc = {
+		text = EVTDESC_PHARAOH_3
+		trigger = { NOT = { has_character_flag = rd_pharaoh } }
+	}
+	desc = {
+		text = EVTDESC_PHARAOH_3_RD
+		trigger = { has_character_flag = rd_pharaoh }
+	}
 	picture = GFX_evt_ancient_egypt
 	border = GFX_event_long_frame_religion
 

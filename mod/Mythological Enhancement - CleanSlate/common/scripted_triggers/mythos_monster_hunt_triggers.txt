@@ -12,14 +12,14 @@ hidden_monster_suspect_trigger = {
 			ROOT = {
 				NOR = {
 					trait = vampire
-					culture = vampire_culture
+					OR = { culture = vampire_culture culture = lob_vlad }
 				}
 			}
 
 			PREV = {
 				NOR = {
 					trait = known_vampire
-					culture = vampire_culture
+					OR = { culture = vampire_culture culture = lob_vlad }
 				}
 			}
 		}
@@ -31,14 +31,14 @@ hidden_monster_suspect_trigger = {
 			ROOT = {
 				NOR = {
 					trait = werewolf
-					culture = werewolf_culture
+					OR = { culture = werewolf_culture culture = lob_vilkas }
 				}
 			}
 
 			PREV = {
 				NOR = {
 					trait = known_werewolf
-					culture = werewolf_culture
+					OR = { culture = werewolf_culture culture = lob_vilkas }
 				}
 			}
 		}
@@ -139,8 +139,8 @@ province_revolts_against_monster_trigger = {
 			}
 
 			NOR = {
-				culture = werewolf_culture
-				culture = vampire_culture
+				OR = { culture = werewolf_culture culture = lob_vilkas }
+				OR = { culture = vampire_culture culture = lob_vlad }
 				culture_group = undead_culture_group
 				religion = satanist
 			}

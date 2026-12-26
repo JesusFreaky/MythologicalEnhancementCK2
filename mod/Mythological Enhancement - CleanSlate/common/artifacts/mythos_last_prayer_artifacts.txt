@@ -1,0 +1,850 @@
+# Mythological Enhancement: The Last Prayer
+lp_unforged = {
+	combat_rating = 35
+	martial = 1
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { combat_weapon sword unique fantasy }
+	picture = "GFX_sword_T3_glow_purple"
+	active = { is_adult = yes }
+}
+
+# Os artefatos dos deuses. So respondem ao dono, e adormecem quando ninguem mais reza
+lp_keraunos = {
+	combat_rating = 27
+	martial = 3
+	vassal_opinion = 10
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_lightning"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_gungnir = {
+	combat_rating = 22
+	martial = 3
+	learning = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_spear_of_destiny"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_mjolnir = {
+	combat_rating = 16
+	martial = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_mjolnir"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_ares_spear = {
+	combat_rating = 40
+	martial = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_serpent_spear"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_tyr_sword = {
+	combat_rating = 30
+	martial = 2
+	diplomacy = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_sword_T3_glow_purple"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_trident = {
+	combat_rating = 50
+	martial = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_the_trident"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_helm_hades = {
+	combat_rating = 50
+	intrigue = 4
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = mask
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_crown_winged_helmet"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_artemis_bow = {
+	combat_rating = 40
+	martial = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_recurve_bow"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_athena_spear = {
+	combat_rating = 20
+	martial = 2
+	learning = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_spear"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_laevateinn = {
+	combat_rating = 40
+	intrigue = 4
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_inscriped_dagger"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_hunger = {
+	combat_rating = 30
+	learning = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_simple_dagger"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_gjallarhorn = {
+	combat_rating = 50
+	martial = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_gjallarhorn"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_caduceus = {
+	combat_rating = 30
+	diplomacy = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_royal_scepter"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_perun_axe = {
+	combat_rating = 12
+	martial = 3
+	vassal_opinion = 5
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_axe_of_perun"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_svetovit_horn = {
+	combat_rating = 50
+	stewardship = 3
+	martial = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_cup_fancy"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_veles_staff = {
+	combat_rating = 64
+	stewardship = 3
+	intrigue = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = scepter
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_scepter_african_1"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_mokosh_spindle = {
+	combat_rating = 10
+	stewardship = 3
+	health = 1
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_weeping_statue"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_svarog_hammer = {
+	combat_rating = 47
+	stewardship = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_hammer"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_morana_sickle = {
+	combat_rating = 27
+	intrigue = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_simple_dagger"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_claiomh = {
+	combat_rating = 20
+	martial = 2
+	diplomacy = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_sword_T3_glow_green"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_lugh_spear = {
+	combat_rating = 40
+	martial = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_spear_of_destiny"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_crow_cloak = {
+	combat_rating = 84
+	intrigue = 3
+	martial = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_torso
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_fur_cloak"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_dagda_club = {
+	combat_rating = 75
+	martial = 2
+	health = 1
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_mace"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_ra_disc = {
+	combat_rating = 45
+	learning = 3
+	vassal_opinion = 5
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = crown
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_crown_gold_fancy"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_sekhmet_knives = {
+	combat_rating = 54
+	martial = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_recurve_bow"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_set_was = {
+	combat_rating = 60
+	martial = 3
+	intrigue = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_serpent_spear"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_thoth_pen = {
+	combat_rating = 10
+	learning = 4
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = scepter
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_royal_scepter"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+
+# Presentes que um mortal pode ganhar, e deixar para os filhos
+lp_svarog_blade = {
+	combat_rating = 25
+	martial = 1
+	quality = 4
+	stacking = no
+	slot = weapon
+	flags = { unique fantasy combat_weapon sword }
+	picture = "GFX_sword_T3_glow_red"
+	active = { is_adult = yes }
+}
+lp_firebird = {
+	diplomacy = 2
+	monthly_character_prestige = 0.5
+	quality = 4
+	stacking = no
+	slot = ceremonial_torso
+	flags = { unique fantasy }
+	picture = "GFX_reindeer_cloak"
+	active = { is_adult = yes }
+}
+lp_fern_flower = {
+	intrigue = 2
+	global_tax_modifier = 0.03
+	quality = 4
+	stacking = no
+	slot = neck
+	flags = { unique fantasy }
+	picture = "GFX_celestial_necklace"
+	active = { is_adult = yes }
+}
+lp_veles_horn = {
+	stewardship = 2
+	intrigue = 1
+	quality = 4
+	stacking = no
+	slot = ceremonial_weapon
+	flags = { unique fantasy }
+	picture = "GFX_gjallarhorn"
+	active = { is_adult = yes }
+}
+lp_dagda_bowl = {
+	health = 0.5
+	vassal_opinion = 3
+	quality = 4
+	stacking = no
+	slot = VIET_clutter
+	flags = { unique fantasy }
+	picture = "GFX_VIET_wooden_bowl"
+	active = { is_adult = yes }
+}
+lp_silver_branch = {
+	diplomacy = 2
+	learning = 1
+	quality = 4
+	stacking = no
+	slot = scepter
+	flags = { unique fantasy }
+	picture = "GFX_scepter_emerald"
+	active = { is_adult = yes }
+}
+lp_fourth_oar = {
+	martial = 1
+	learning = 1
+	monthly_character_piety = 0.3
+	quality = 4
+	stacking = no
+	slot = ceremonial_weapon
+	flags = { unique fantasy }
+	picture = "GFX_royal_scepter"
+	active = { is_adult = yes }
+}
+lp_thoth_page = {
+	learning = 2
+	quality = 4
+	stacking = no
+	slot = library
+	flags = { unique fantasy }
+	picture = "GFX_book_eye_01"
+	active = { is_adult = yes }
+}
+lp_olive_crown = {
+	monthly_character_prestige = 0.7
+	vassal_opinion = 3
+	quality = 4
+	stacking = no
+	slot = crown
+	flags = { unique fantasy }
+	picture = "GFX_crown_silver"
+	active = { is_adult = yes }
+}
+lp_pandora = {
+	health = 0.5
+	land_morale = 0.03
+	quality = 4
+	stacking = no
+	slot = VIET_clutter
+	flags = { unique fantasy }
+	picture = "GFX_relic_box_simple"
+	active = { is_adult = yes }
+}
+lp_delphi_leaf = {
+	learning = 2
+	intrigue = 1
+	quality = 4
+	stacking = no
+	slot = library
+	flags = { unique fantasy }
+	picture = "GFX_cbs_ancient_learning"
+	active = { is_adult = yes }
+}
+lp_shut_apple = {
+	intrigue = 2
+	sex_appeal_opinion = 5
+	quality = 4
+	stacking = no
+	slot = wrist
+	flags = { unique fantasy }
+	picture = "GFX_gem_diamond"
+	active = { is_adult = yes }
+}
+lp_raven_feather = {
+	intrigue = 2
+	learning = 1
+	quality = 4
+	stacking = no
+	slot = neck
+	flags = { unique fantasy }
+	picture = "GFX_necklace_of_radiance"
+	active = { is_adult = yes }
+}
+lp_apple_core = {
+	health = 1
+	quality = 4
+	stacking = no
+	slot = wrist
+	flags = { unique fantasy }
+	picture = "GFX_gem_emerald"
+	active = { is_adult = yes }
+}
+lp_bench_horn = {
+	land_morale = 0.05
+	martial = 1
+	quality = 4
+	stacking = no
+	slot = ceremonial_weapon
+	flags = { unique fantasy }
+	picture = "GFX_gjallarhorn"
+	active = { is_adult = yes }
+}
+lp_whetstone = {
+	combat_rating = 10
+	martial = 1
+	quality = 4
+	stacking = no
+	slot = VIET_clutter
+	flags = { unique fantasy }
+	picture = "GFX_VIET_prehistoric_bone_flute"
+	active = { is_adult = yes }
+}
+
+# Os que faltavam (force.py)
+lp_rhea_stone = {
+	combat_rating = 10
+	intrigue = 3
+	stewardship = 3
+	fertility = 0.2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_celtic_stone_head"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_kestos = {
+	combat_rating = 10
+	diplomacy = 5
+	sex_appeal_opinion = 40
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_bracelet_jeweled_gold"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_hera_crown = {
+	combat_rating = 10
+	diplomacy = 4
+	stewardship = 3
+	vassal_opinion = 5
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = crown
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_crown_gold_fancy"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_syrinx = {
+	combat_rating = 10
+	diplomacy = 3
+	health = 1
+	fertility = 0.2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_prehistoric_bone_flute"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_delos_palm = {
+	combat_rating = 10
+	stewardship = 3
+	health = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = scepter
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_branch_of_the_cypress_of_keshmar"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_apollo_lyre = {
+	combat_rating = 10
+	learning = 4
+	diplomacy = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_king_davids_harp"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_first_fire = {
+	combat_rating = 10
+	stewardship = 5
+	vassal_opinion = 5
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_bracelet_silver"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_frigg_keys = {
+	combat_rating = 10
+	stewardship = 4
+	learning = 3
+	intrigue = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_seal_of_solomon"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_brisingamen = {
+	combat_rating = 10
+	diplomacy = 4
+	martial = 3
+	sex_appeal_opinion = 30
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = neck
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_celestial_necklace"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_draupnir = {
+	combat_rating = 10
+	diplomacy = 4
+	global_tax_modifier = 0.15
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = wrist
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_bracelet_gold"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_nanna_robe = {
+	combat_rating = 10
+	diplomacy = 3
+	learning = 2
+	health = 1
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_torso
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_silk_shroud"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_bragi_harp = {
+	combat_rating = 10
+	learning = 4
+	diplomacy = 3
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = ceremonial_weapon
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_VIET_decorative_lute"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}
+lp_sif_hair = {
+	combat_rating = 10
+	stewardship = 4
+	fertility = 0.2
+	diplomacy = 2
+	quality = 5
+	stacking = no
+	indestructible = yes
+	slot = crown
+	flags = { mythic unique fantasy lp_divine_arm }
+	picture = "GFX_crown_silver"
+	active = {
+		is_adult = yes
+		has_character_flag = lp_true_god
+		NOT = { has_character_modifier = lp_divine_0 }
+	}
+	allowed_gift = { always = no }
+}

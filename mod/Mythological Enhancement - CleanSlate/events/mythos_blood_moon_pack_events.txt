@@ -970,11 +970,11 @@ character_event = {
 		is_adult = yes
 		trait = werewolf
 		OR = {
-			character = 268952
+			is_vilkas_story_trigger = yes
 			AND = {
 				has_character_flag = bm_wolf_king
 				NOT = {
-					any_independent_ruler = { character = 268952 }
+					any_independent_ruler = { is_vilkas_story_trigger = yes }
 				}
 			}
 		}
@@ -1114,7 +1114,7 @@ character_event = {
 	border = GFX_event_normal_frame_diplomacy
 	is_triggered_only = yes
 	trigger = {
-		character = 268952
+		is_vilkas_story_trigger = yes
 	}
 	immediate = {
 		set_character_flag = bm_fl_220
@@ -1152,7 +1152,7 @@ character_event = {
 	border = GFX_event_normal_frame_intrigue
 	is_triggered_only = yes
 	trigger = {
-		character = 268952
+		is_vilkas_story_trigger = yes
 	}
 	immediate = {
 		set_character_flag = bm_fl_221
@@ -1190,7 +1190,7 @@ character_event = {
 	border = GFX_event_normal_frame_diplomacy
 	is_triggered_only = yes
 	trigger = {
-		character = 268952
+		is_vilkas_story_trigger = yes
 	}
 	immediate = {
 		set_character_flag = bm_fl_222
@@ -1230,7 +1230,7 @@ character_event = {
 	border = GFX_event_normal_frame_diplomacy
 	is_triggered_only = yes
 	trigger = {
-		character = 268952
+		is_vilkas_story_trigger = yes
 	}
 	immediate = {
 		set_character_flag = bm_fl_223
@@ -1266,7 +1266,7 @@ character_event = {
 	border = GFX_event_normal_frame_intrigue
 	is_triggered_only = yes
 	trigger = {
-		character = 268952
+		is_vilkas_story_trigger = yes
 		any_courtier = { character = 269001 }
 		any_courtier = { character = 269002 }
 	}
@@ -1499,7 +1499,7 @@ character_event = {
 				set_character_flag = bm_wlife
 				if = {
 					limit = {
-						character = 268952
+						is_vilkas_story_trigger = yes
 					}
 					random_list = {
 						65 = {
@@ -1621,7 +1621,7 @@ character_event = {
 					modifier = {
 						factor = 2
 						OR = {
-							character = 268952
+							is_vilkas_story_trigger = yes
 							has_landed_title = d_vladimir
 						}
 					}

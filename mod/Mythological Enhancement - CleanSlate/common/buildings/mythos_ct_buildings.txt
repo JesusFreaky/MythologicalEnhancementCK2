@@ -199,7 +199,7 @@ city = {
 				holder_scope = {
 					OR = {
 						trait = werewolf
-						culture = werewolf_culture
+						OR = { culture = werewolf_culture culture = lob_vilkas }
 					}
 					OR = {
 						government = draconic_merchant_republic_government
@@ -226,7 +226,7 @@ city = {
 		trigger = {
 			TECH_CITY_CONSTRUCTION = 1
 			holder_scope = {
-				culture = werewolf_culture
+				OR = { culture = werewolf_culture culture = lob_vilkas }
 				trait = known_werewolf
 			}
 			owner = {
@@ -239,7 +239,7 @@ city = {
 		is_active_trigger = {
 			holder_scope = {
 				trait = known_werewolf
-				culture = werewolf_culture
+				OR = { culture = werewolf_culture culture = lob_vilkas }
 				OR = {
 					government = draconic_merchant_republic_government
 					government = merchant_republic_government
@@ -268,7 +268,7 @@ city = {
 	ct_werewolf_guards = {
 		desc = ct_werewolf_guards_desc
 		
-		potential = { culture = werewolf_culture }
+		potential = { OR = { culture = werewolf_culture culture = lob_vilkas } }
 		trigger = {
 			owner = {
 				NOR = {
@@ -380,7 +380,7 @@ city = {
 	ct_vampire_noble_captains = {
 		desc = ct_vampire_noble_captains_desc
 		
-		potential = { culture = vampire_culture }
+		potential = { OR = { culture = vampire_culture culture = lob_vlad } }
 		trigger = {
 			owner = {
 				NOR = {

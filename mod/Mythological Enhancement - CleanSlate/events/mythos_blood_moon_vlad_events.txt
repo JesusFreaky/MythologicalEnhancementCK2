@@ -10,7 +10,7 @@ character_event = {
 	is_triggered_only = yes
 	only_rulers = yes
 	trigger = {
-		character = 268286
+		is_vlad_story_trigger = yes
 		trait = vampire
 		independent = yes
 		is_landed = yes
@@ -783,7 +783,7 @@ character_event = {
 				chance = 20
 				any_independent_ruler = {
 					limit = {
-						character = 268286
+						is_vlad_story_trigger = yes
 					}
 					character_event = { id = BLOODMOON.324 days = 10 }
 				}
@@ -951,7 +951,7 @@ long_character_event = {
 		hidden_effect = {
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				save_event_target_as = bm_vlad
 			}
@@ -1573,7 +1573,7 @@ character_event = {
 		hidden_effect = {
 			random_independent_ruler = {
 				limit = {
-					character = 268286
+					is_vlad_story_trigger = yes
 				}
 				save_event_target_as = bm_vlad
 			}
@@ -1731,7 +1731,7 @@ character_event = {
 	hide_window = yes
 	is_triggered_only = yes
 	trigger = {
-		character = 268286
+		is_vlad_story_trigger = yes
 	}
 	immediate = {
 		c_targoviste = {
@@ -2074,21 +2074,21 @@ long_character_event = {
 		text = EVTDESC_BLOODMOON_370_A
 		trigger = {
 			NOT = {
-				any_independent_ruler = { character = 268286 }
+				any_independent_ruler = { is_vlad_story_trigger = yes }
 			}
 		}
 	}
 	desc = {
 		text = EVTDESC_BLOODMOON_370_B
 		trigger = {
-			any_independent_ruler = { character = 268286 }
+			any_independent_ruler = { is_vlad_story_trigger = yes }
 			has_global_flag = bm_endless_night
 		}
 	}
 	desc = {
 		text = EVTDESC_BLOODMOON_370_C
 		trigger = {
-			any_independent_ruler = { character = 268286 }
+			any_independent_ruler = { is_vlad_story_trigger = yes }
 			NOT = { has_global_flag = bm_endless_night }
 			c_targoviste = {
 				location = {
@@ -2100,7 +2100,7 @@ long_character_event = {
 	desc = {
 		text = EVTDESC_BLOODMOON_370_D
 		trigger = {
-			any_independent_ruler = { character = 268286 }
+			any_independent_ruler = { is_vlad_story_trigger = yes }
 			NOT = { has_global_flag = bm_endless_night }
 			NOT = {
 				c_targoviste = {

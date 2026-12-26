@@ -30,3 +30,40 @@ pendragon_summons_target_trigger = {
 		}
 	}
 }
+
+# So ha IA na Britannia: nenhum player vive na ilha nem tem terra nela
+pendragon_no_player_trigger = {
+	NOT = {
+		any_player = {
+			OR = {
+				capital_scope = { region = world_europe_west_british_isles }
+				any_realm_province = { region = world_europe_west_british_isles }
+			}
+		}
+	}
+}
+
+# Quem carrega a mare: o proprio Arthur ou, depois dele, o herdeiro que tem Gales
+pendragon_tide_bearer_trigger = {
+	ai = yes
+	is_landed = yes
+	independent = yes
+	higher_tier_than = COUNT
+	OR = {
+		has_character_flag = is_arthur_pendragon
+		AND = {
+			any_owned_bloodline = { has_bloodline_flag = pendragon }
+			has_landed_title = k_wales
+		}
+	}
+	capital_scope = { region = world_europe_west_british_isles }
+}
+
+# Escopo: alvo. ROOT: Pendragon
+pendragon_tide_target_trigger = {
+	ai = yes
+	independent = yes
+	is_landed = yes
+	NOT = { character = ROOT }
+	NOT = { war_with = ROOT }
+}

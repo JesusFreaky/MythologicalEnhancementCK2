@@ -265,6 +265,20 @@ character_event = {
 			}
 		}
 
+		# The Last Prayer: o imperador bizantino patrocina o helenismo
+		mult_modifier = {
+			factor = 20.0
+
+			liege = { trait = lp_patron }
+
+			location = {
+				OR = {
+					religion = hellenic_pagan
+					religion = hellenic_pagan_reformed
+				}
+			}
+		}
+
 		# Hindus and Buddhists have a hard time converting other Indian religions
 		mult_modifier = {
 			factor = 3.0

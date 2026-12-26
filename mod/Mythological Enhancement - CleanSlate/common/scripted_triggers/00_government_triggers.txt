@@ -15,6 +15,9 @@ feudal_group_potential_trigger = {
 	NOR = { # Mythological Enhancement
 		is_government_potential = blood_court_government
 		is_government_potential = draconic_feudal_government
+		is_government_potential = see_government
+		is_government_potential = cdl_heaven_government
+		is_government_potential = cdl_pit_government
 		is_government_potential = zombie_horde
 		is_government_potential = lichdom_government
 		is_government_potential = eternal_dynasty_government
@@ -83,7 +86,7 @@ order_government_allow_trigger = {}
 # Imperial Roman
 roman_imperial_government_potential_trigger = {
 	could_be_temporal_religious_head_trigger = yes # If holder is a religion head, makes sure they shouldn't be a theocracy instead
-	NOT = { culture = vampire_culture } # Mythological Enhancement: corte de sangue
+	NOT = { OR = { culture = vampire_culture culture = lob_vlad } } # Mythological Enhancement: corte de sangue
 	primary_title = {
 		OR = {
 			title = e_byzantium
@@ -134,6 +137,9 @@ nomadic_group_potential_trigger = {
 	holy_order = no
 
 	NOR = { # Mythological Enhancement
+		is_government_potential = see_government
+		is_government_potential = cdl_heaven_government
+		is_government_potential = cdl_pit_government
 		is_government_potential = zombie_horde
 		is_government_potential = lichdom_government
 		is_government_potential = eternal_dynasty_government
@@ -221,6 +227,9 @@ merchant_republic_government_potential_trigger = {
 
 	NOR = { # Mythological Enhancement
 		is_government_potential = draconic_merchant_republic_government
+		is_government_potential = see_government
+		is_government_potential = cdl_heaven_government
+		is_government_potential = cdl_pit_government
 		is_government_potential = zombie_horde
 		is_government_potential = lichdom_government
 		is_government_potential = eternal_dynasty_government
@@ -243,6 +252,9 @@ republic_government_potential_trigger = {
 	NOR = { # Mythological Enhancement
 		is_government_potential = draconic_merchant_republic_government
 		is_government_potential = draconic_governorship
+		is_government_potential = see_government
+		is_government_potential = cdl_heaven_government
+		is_government_potential = cdl_pit_government
 		is_government_potential = zombie_horde
 		is_government_potential = lichdom_government
 		is_government_potential = eternal_dynasty_government
@@ -306,6 +318,9 @@ tribal_group_potential_trigger = {
 
 	NOR = { # Mythological Enhancement
 		is_government_potential = draconic_tribal_government
+		is_government_potential = see_government
+		is_government_potential = cdl_heaven_government
+		is_government_potential = cdl_pit_government
 		is_government_potential = zombie_horde
 		is_government_potential = lichdom_government
 		is_government_potential = eternal_dynasty_government

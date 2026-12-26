@@ -1,0 +1,693 @@
+# Mythological Enhancement: trava das culturas da selecao do mapa. Gerado por era-geradores/lobby.py
+namespace = LOBBY
+
+character_event = {
+	id = LOBBY.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = lobby_face
+	}
+
+	immediate = {
+		clr_character_flag = lobby_face
+		if = {
+			limit = { character = 6392 }
+			if = {
+				limit = { culture = lob_karl }
+				culture = frankish
+				set_graphical_culture = face_karl
+			}
+			any_courtier = {
+				limit = { culture = lob_karl }
+				culture = frankish
+			}
+		}
+		if = {
+			limit = { character = 268286 }
+			if = {
+				limit = { culture = lob_vlad }
+				culture = vampire_culture
+				set_graphical_culture = face_vlad
+			}
+			any_courtier = {
+				limit = { culture = lob_vlad }
+				culture = vampire_culture
+			}
+		}
+		if = {
+			limit = { character = 268302 }
+			if = {
+				limit = { culture = lob_davakonus }
+				culture = helscale
+				set_graphical_culture = face_davakonus
+			}
+			any_courtier = {
+				limit = { culture = lob_davakonus }
+				culture = helscale
+			}
+		}
+		if = {
+			limit = { character = 268400 }
+			if = {
+				limit = { culture = lob_uranus }
+				culture = greek
+				set_graphical_culture = face_uranus
+			}
+			any_courtier = {
+				limit = { culture = lob_uranus }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268401 }
+			if = {
+				limit = { culture = lob_kronos }
+				culture = greek
+				set_graphical_culture = face_kronos
+			}
+			any_courtier = {
+				limit = { culture = lob_kronos }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268452 }
+			if = {
+				limit = { culture = lob_ramesses }
+				culture = old_egyptian
+				set_graphical_culture = face_ramesses
+			}
+			any_courtier = {
+				limit = { culture = lob_ramesses }
+				culture = old_egyptian
+			}
+		}
+		if = {
+			limit = { character = 268472 }
+			if = {
+				limit = { culture = lob_rhea }
+				culture = greek
+				set_graphical_culture = face_rhea
+			}
+			any_courtier = {
+				limit = { culture = lob_rhea }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268473 }
+			if = {
+				limit = { culture = lob_hades }
+				culture = greek
+				set_graphical_culture = face_hades
+			}
+			any_courtier = {
+				limit = { culture = lob_hades }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268474 }
+			if = {
+				limit = { culture = lob_poseidon }
+				culture = greek
+				set_graphical_culture = face_poseidon
+			}
+			any_courtier = {
+				limit = { culture = lob_poseidon }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268475 }
+			if = {
+				limit = { culture = lob_aphrodite }
+				culture = greek
+				set_graphical_culture = face_aphrodite
+			}
+			any_courtier = {
+				limit = { culture = lob_aphrodite }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268476 }
+			if = {
+				limit = { culture = lob_hera }
+				culture = greek
+				set_graphical_culture = face_hera
+			}
+			any_courtier = {
+				limit = { culture = lob_hera }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268477 }
+			if = {
+				limit = { culture = lob_zeus }
+				culture = greek
+				set_graphical_culture = face_zeus
+			}
+			any_courtier = {
+				limit = { culture = lob_zeus }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268478 }
+			if = {
+				limit = { culture = lob_athena }
+				culture = greek
+				set_graphical_culture = face_athena
+			}
+			any_courtier = {
+				limit = { culture = lob_athena }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268479 }
+			if = {
+				limit = { culture = lob_ares }
+				culture = greek
+				set_graphical_culture = face_ares
+			}
+			any_courtier = {
+				limit = { culture = lob_ares }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268480 }
+			if = {
+				limit = { culture = lob_hermes }
+				culture = greek
+				set_graphical_culture = face_hermes
+			}
+			any_courtier = {
+				limit = { culture = lob_hermes }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268481 }
+			if = {
+				limit = { culture = lob_pan }
+				culture = greek
+				set_graphical_culture = face_pan
+			}
+			any_courtier = {
+				limit = { culture = lob_pan }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268482 }
+			if = {
+				limit = { culture = lob_leto }
+				culture = greek
+				set_graphical_culture = face_leto
+			}
+			any_courtier = {
+				limit = { culture = lob_leto }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268483 }
+			if = {
+				limit = { culture = lob_apollo }
+				culture = greek
+				set_graphical_culture = face_apollo
+			}
+			any_courtier = {
+				limit = { culture = lob_apollo }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268484 }
+			if = {
+				limit = { culture = lob_artemis }
+				culture = greek
+				set_graphical_culture = face_artemis
+			}
+			any_courtier = {
+				limit = { culture = lob_artemis }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268485 }
+			if = {
+				limit = { culture = lob_odin }
+				culture = norse
+				set_graphical_culture = face_odin
+			}
+			any_courtier = {
+				limit = { culture = lob_odin }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268486 }
+			if = {
+				limit = { culture = lob_thor }
+				culture = norse
+				set_graphical_culture = face_thor
+			}
+			any_courtier = {
+				limit = { culture = lob_thor }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268487 }
+			if = {
+				limit = { culture = lob_loki }
+				culture = norse
+				set_graphical_culture = face_loki
+			}
+			any_courtier = {
+				limit = { culture = lob_loki }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268489 }
+			if = {
+				limit = { culture = lob_frigg }
+				culture = norse
+				set_graphical_culture = face_frigg
+			}
+			any_courtier = {
+				limit = { culture = lob_frigg }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268490 }
+			if = {
+				limit = { culture = lob_freyja }
+				culture = norse
+				set_graphical_culture = face_freyja
+			}
+			any_courtier = {
+				limit = { culture = lob_freyja }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268491 }
+			if = {
+				limit = { culture = lob_heimdallr }
+				culture = norse
+				set_graphical_culture = face_heimdallr
+			}
+			any_courtier = {
+				limit = { culture = lob_heimdallr }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268492 }
+			if = {
+				limit = { culture = lob_baldr }
+				culture = norse
+				set_graphical_culture = face_baldr
+			}
+			any_courtier = {
+				limit = { culture = lob_baldr }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268493 }
+			if = {
+				limit = { culture = lob_nanna }
+				culture = norse
+				set_graphical_culture = face_nanna
+			}
+			any_courtier = {
+				limit = { culture = lob_nanna }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268494 }
+			if = {
+				limit = { culture = lob_bragi }
+				culture = norse
+				set_graphical_culture = face_bragi
+			}
+			any_courtier = {
+				limit = { culture = lob_bragi }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268495 }
+			if = {
+				limit = { culture = lob_sif }
+				culture = norse
+				set_graphical_culture = face_sif
+			}
+			any_courtier = {
+				limit = { culture = lob_sif }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268496 }
+			if = {
+				limit = { culture = lob_tyr }
+				culture = norse
+				set_graphical_culture = face_tyr
+			}
+			any_courtier = {
+				limit = { culture = lob_tyr }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268498 }
+			if = {
+				limit = { culture = lob_hel }
+				culture = norse
+				set_graphical_culture = face_hel
+			}
+			any_courtier = {
+				limit = { culture = lob_hel }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 268499 }
+			if = {
+				limit = { culture = lob_hestia }
+				culture = greek
+				set_graphical_culture = face_hestia
+			}
+			any_courtier = {
+				limit = { culture = lob_hestia }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268589 }
+			if = {
+				limit = { culture = lob_garshasp }
+				culture = persian
+				set_graphical_culture = face_garshasp
+			}
+			any_courtier = {
+				limit = { culture = lob_garshasp }
+				culture = persian
+			}
+		}
+		if = {
+			limit = { character = 268910 }
+			if = {
+				limit = { culture = lob_kratos }
+				culture = greek
+				set_graphical_culture = face_kratos
+			}
+			any_courtier = {
+				limit = { culture = lob_kratos }
+				culture = greek
+			}
+		}
+		if = {
+			limit = { character = 268952 }
+			if = {
+				limit = { culture = lob_vilkas }
+				culture = werewolf_culture
+				set_graphical_culture = face_vilkas
+			}
+			any_courtier = {
+				limit = { culture = lob_vilkas }
+				culture = werewolf_culture
+			}
+		}
+		if = {
+			limit = { character = 268957 }
+			if = {
+				limit = { culture = lob_tiber }
+				culture = dragonborn_culture
+				set_graphical_culture = face_tiber
+			}
+			any_courtier = {
+				limit = { culture = lob_tiber }
+				culture = dragonborn_culture
+			}
+		}
+		if = {
+			limit = { character = 269013 }
+			if = {
+				limit = { culture = lob_perun }
+				culture = volhynian
+				set_graphical_culture = face_perun
+			}
+			any_courtier = {
+				limit = { culture = lob_perun }
+				culture = volhynian
+			}
+		}
+		if = {
+			limit = { character = 269014 }
+			if = {
+				limit = { culture = lob_svetovit }
+				culture = volhynian
+				set_graphical_culture = face_svetovit
+			}
+			any_courtier = {
+				limit = { culture = lob_svetovit }
+				culture = volhynian
+			}
+		}
+		if = {
+			limit = { character = 269015 }
+			if = {
+				limit = { culture = lob_veles }
+				culture = volhynian
+				set_graphical_culture = face_veles
+			}
+			any_courtier = {
+				limit = { culture = lob_veles }
+				culture = volhynian
+			}
+		}
+		if = {
+			limit = { character = 269016 }
+			if = {
+				limit = { culture = lob_mokosh }
+				culture = volhynian
+				set_graphical_culture = face_mokosh
+			}
+			any_courtier = {
+				limit = { culture = lob_mokosh }
+				culture = volhynian
+			}
+		}
+		if = {
+			limit = { character = 269017 }
+			if = {
+				limit = { culture = lob_svarog }
+				culture = volhynian
+				set_graphical_culture = face_svarog
+			}
+			any_courtier = {
+				limit = { culture = lob_svarog }
+				culture = volhynian
+			}
+		}
+		if = {
+			limit = { character = 269018 }
+			if = {
+				limit = { culture = lob_morana }
+				culture = volhynian
+				set_graphical_culture = face_morana
+			}
+			any_courtier = {
+				limit = { culture = lob_morana }
+				culture = volhynian
+			}
+		}
+		if = {
+			limit = { character = 269019 }
+			if = {
+				limit = { culture = lob_nuada }
+				culture = irish
+				set_graphical_culture = face_nuada
+			}
+			any_courtier = {
+				limit = { culture = lob_nuada }
+				culture = irish
+			}
+		}
+		if = {
+			limit = { character = 269020 }
+			if = {
+				limit = { culture = lob_lugh }
+				culture = irish
+				set_graphical_culture = face_lugh
+			}
+			any_courtier = {
+				limit = { culture = lob_lugh }
+				culture = irish
+			}
+		}
+		if = {
+			limit = { character = 269021 }
+			if = {
+				limit = { culture = lob_morrigan }
+				culture = irish
+				set_graphical_culture = face_morrigan
+			}
+			any_courtier = {
+				limit = { culture = lob_morrigan }
+				culture = irish
+			}
+		}
+		if = {
+			limit = { character = 269022 }
+			if = {
+				limit = { culture = lob_dagda }
+				culture = irish
+				set_graphical_culture = face_dagda
+			}
+			any_courtier = {
+				limit = { culture = lob_dagda }
+				culture = irish
+			}
+		}
+		if = {
+			limit = { character = 269023 }
+			if = {
+				limit = { culture = lob_ra }
+				culture = old_egyptian
+				set_graphical_culture = face_ra
+			}
+			any_courtier = {
+				limit = { culture = lob_ra }
+				culture = old_egyptian
+			}
+		}
+		if = {
+			limit = { character = 269024 }
+			if = {
+				limit = { culture = lob_sekhmet }
+				culture = old_egyptian
+				set_graphical_culture = face_sekhmet
+			}
+			any_courtier = {
+				limit = { culture = lob_sekhmet }
+				culture = old_egyptian
+			}
+		}
+		if = {
+			limit = { character = 269025 }
+			if = {
+				limit = { culture = lob_set }
+				culture = old_egyptian
+				set_graphical_culture = face_set
+			}
+			any_courtier = {
+				limit = { culture = lob_set }
+				culture = old_egyptian
+			}
+		}
+		if = {
+			limit = { character = 269026 }
+			if = {
+				limit = { culture = lob_thoth }
+				culture = old_egyptian
+				set_graphical_culture = face_thoth
+			}
+			any_courtier = {
+				limit = { culture = lob_thoth }
+				culture = old_egyptian
+			}
+		}
+		if = {
+			limit = { character = 269033 }
+			if = {
+				limit = { culture = lob_luc }
+				culture = cdl_infernal
+				set_graphical_culture = face_luc
+			}
+			any_courtier = {
+				limit = { culture = lob_luc }
+				culture = cdl_infernal
+			}
+		}
+		if = {
+			limit = { character = 269034 }
+			if = {
+				limit = { culture = lob_bee }
+				culture = cdl_infernal
+				set_graphical_culture = face_bee
+			}
+			any_courtier = {
+				limit = { culture = lob_bee }
+				culture = cdl_infernal
+			}
+		}
+		if = {
+			limit = { character = 269035 }
+			if = {
+				limit = { culture = lob_asm }
+				culture = cdl_infernal
+				set_graphical_culture = face_asm
+			}
+			any_courtier = {
+				limit = { culture = lob_asm }
+				culture = cdl_infernal
+			}
+		}
+		if = {
+			limit = { character = 269036 }
+			if = {
+				limit = { culture = lob_lil }
+				culture = cdl_infernal
+				set_graphical_culture = face_lil
+			}
+			any_courtier = {
+				limit = { culture = lob_lil }
+				culture = cdl_infernal
+			}
+		}
+		if = {
+			limit = { character = 269037 }
+			if = {
+				limit = { culture = lob_mam }
+				culture = cdl_infernal
+				set_graphical_culture = face_mam
+			}
+			any_courtier = {
+				limit = { culture = lob_mam }
+				culture = cdl_infernal
+			}
+		}
+		if = {
+			limit = { character = 163109 }
+			if = {
+				limit = { culture = lob_ragnarr }
+				culture = norse
+				set_graphical_culture = face_ragnarr
+			}
+			any_courtier = {
+				limit = { culture = lob_ragnarr }
+				culture = norse
+			}
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}

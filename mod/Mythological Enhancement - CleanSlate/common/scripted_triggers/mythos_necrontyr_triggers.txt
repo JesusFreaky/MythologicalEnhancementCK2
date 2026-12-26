@@ -2,8 +2,13 @@
 necron_lord_trigger = {
 	trait = lich
 	is_landed = yes
-	higher_tier_than = COUNT
-	capital_scope = { region = custom_necrontyr }
+	OR = {
+		has_character_flag = rd_tomb_lord # Origem do Ruler Designer: em qualquer terra
+		AND = {
+			higher_tier_than = COUNT
+			capital_scope = { region = custom_necrontyr }
+		}
+	}
 }
 
 necron_has_path_trigger = {
@@ -45,6 +50,14 @@ necron_can_betray_trigger = {
 
 necron_crown_ready_trigger = {
 	OR = {
+		AND = {
+			has_character_flag = rd_tomb_lord
+			realm_size >= 30
+			OR = {
+				has_character_flag = necron_path_war
+				has_character_flag = necron_path_gold
+			}
+		}
 		AND = {
 			has_character_flag = necron_path_oath
 			any_vassal = {

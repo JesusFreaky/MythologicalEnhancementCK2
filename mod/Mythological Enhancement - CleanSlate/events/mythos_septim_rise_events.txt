@@ -816,7 +816,13 @@ long_character_event = {
 		e_septim = { grant_title = ROOT }
 		prestige = 2000
 		add_character_modifier = { name = septim_emperor duration = -1 }
-		hidden_effect = { set_global_flag = septim_dominion_founded }
+		hidden_effect = {
+			set_global_flag = septim_dominion_founded
+			if = {
+				limit = { character = 268957 }
+				set_graphical_culture = face_tiberemp
+			}
+		}
 		custom_tooltip = { text = septim_dominion_tt }
 		ai_chance = {
 			factor = 100
@@ -849,6 +855,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_SEPTIM_101
+		hidden_effect = { set_global_flag = lr_games_open }
 		custom_tooltip = { text = dborn_soul1_tt }
 		hidden_effect = {
 			change_variable = { which = dborn_souls value = 1 }
@@ -861,6 +868,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTB_SEPTIM_101
+		hidden_effect = { set_global_flag = lr_games_open }
 		custom_tooltip = { text = dborn_soul1_tt }
 		hidden_effect = {
 			change_variable = { which = dborn_souls value = 1 }
@@ -873,6 +881,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_SEPTIM_101
+		hidden_effect = { set_global_flag = lr_games_open }
 		custom_tooltip = { text = dborn_soul1_tt }
 		hidden_effect = {
 			change_variable = { which = dborn_souls value = 1 }
@@ -1005,6 +1014,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTA_SEPTIM_104
+		add_artifact = lr_windcaller
 		if = {
 			limit = {
 				NOT = { trait = skilled_warrior }
@@ -1028,6 +1038,7 @@ character_event = {
 
 	option = {
 		name = EVTOPTB_SEPTIM_104
+		add_artifact = lr_windcaller
 		change_intrigue = 2
 		piety = 200
 		custom_tooltip = { text = dborn_soul1_tt }
@@ -1056,6 +1067,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_SEPTIM_105
+		add_artifact = lr_priest_mask
 		if = {
 			limit = { NOT = { trait = brilliant_strategist } }
 			if = {
@@ -1079,6 +1091,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTB_SEPTIM_105
+		add_artifact = lr_priest_mask
 		change_intrigue = 3
 		change_diplomacy = 1
 		scaled_wealth = 0.5
@@ -1104,6 +1117,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_SEPTIM_106
+		add_artifact = lr_scroll
 		if = {
 			limit = { NOT = { trait = genius_1 } }
 			if = {
@@ -1143,6 +1157,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTB_SEPTIM_106
+		add_artifact = lr_scroll
 		if = {
 			limit = { has_character_modifier = dborn_fall_1 }
 			remove_character_modifier = dborn_fall_1
@@ -1294,6 +1309,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_SEPTIM_109
+		add_artifact = lr_ysgramor
 		change_martial = 2
 		remove_character_modifier = septim_act_2
 		add_character_modifier = { name = septim_act_3 duration = -1 }
@@ -1306,6 +1322,7 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTB_SEPTIM_109
+		add_artifact = lr_ysgramor
 		change_diplomacy = 2
 		custom_tooltip = { text = dborn_soul3_tt }
 		hidden_effect = {

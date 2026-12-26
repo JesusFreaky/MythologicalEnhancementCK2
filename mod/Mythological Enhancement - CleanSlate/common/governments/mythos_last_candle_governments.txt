@@ -1,0 +1,60 @@
+# Mythological Enhancement: a Ultima Vela. Gerado por last-candle-geradores/realm.py
+feudal_governments = {
+	cdl_heaven_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = { CASTLE TEMPLE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = { cdl_heaven_government }
+		potential = {
+			trait = cdl_angel
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+		}
+
+		color = { 236 226 190 }
+
+		dukes_called_kings = yes
+		uses_piety_for_law_change = yes
+		can_build_tribal = no
+		free_retract_vassalage = yes
+		can_demand_religious_conversion = no
+		capital_move_delay = 600
+
+		character_modifier = {
+			monthly_character_piety = 3
+			garrison_size = 0.5
+			levy_size = 0.25
+			vassal_opinion = 20
+		}
+	}
+
+	cdl_pit_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = { CASTLE TEMPLE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = { cdl_pit_government }
+		potential = {
+			trait = cdl_demon
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+		}
+
+		color = { 110 16 30 }
+
+		dukes_called_kings = yes
+		uses_piety_for_law_change = yes
+		can_build_tribal = no
+		free_retract_vassalage = yes
+		can_demand_religious_conversion = no
+		capital_move_delay = 600
+
+		character_modifier = {
+			global_tax_modifier = 0.25
+			levy_size = 0.25
+			plot_power_modifier = 0.25
+			vassal_opinion = -10
+		}
+	}
+}

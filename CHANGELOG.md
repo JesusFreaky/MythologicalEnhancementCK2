@@ -2,6 +2,314 @@
 
 ## Em develop
 
+## The Last Prayer, Fimbulwinter e The Last Candle (26/12/2026)
+
+### Tela de escolha de era: textos e personagens (26/12/2026)
+
+- **Quatro eras com nome próprio**: The Last Candle (769), The Wolf Winter (867), The Iron Crowns (936) e The Blood Moon (1066). O título, a frase do topo e o texto de cada era contam o mundo do mod, e 769 é a campanha recomendada para começar.
+- **Personagens principais de cada era**: 769 com Davakonus, Carlos Magno, Vlad, Ragnarr, Ramesses e Garshasp; 867 com Haraldr, Halfdan, Velnias, Vlad, Davakonus e Basileios; 936 com Hakon, Otto, Tarasque, Ramesses, Vlad e al-Qa'im; 1066 com Guilherme, Vseslav, Ramesses, Siq, Balor e Davakonus. Cada um explica quem é e o que a campanha dele oferece. Os outros continuam na seleção normal.
+- **Rostos próprios** também para Ramesses, Garshasp e Kratos.
+- **Rosto próprio já na seleção do mapa** para os 56 personagens que têm um: mortais, deuses e príncipes do Inferno. No Play, cada um volta para a cultura de verdade, e uma trava no primeiro dia confere o personagem e a corte dele.
+- **Construções próprias dos vampiros, lobisomens, francos e nórdicos** aceitam também a cultura usada na seleção. No teste com o Vlad, o jogo tinha removido as catacumbas dele ao começar.
+
+### Segunda rodada do teste em 769: Arthur, mortos-vivos e ícones (26/12/2026)
+
+- **Arthur inevitável, só entre a IA**: quando nenhum player vive na Britânia nem tem terra nela, o Arthur da IA (ou o herdeiro com a coroa de Gales) segue até unir as ilhas. Todo ano um senhor pequeno pode ceder sem guerra, e a cada dois anos ele marcha contra um rival, na ordem Gales, Inglaterra, Escócia e Irlanda, mesmo que o dono venha de fora. O exército dele acompanha o tamanho do rival.
+- Quando ninguém mais tem terra nas quatro coroas, nasce o Império da Britânia, e os players recebem a notícia.
+- Enquanto isso corre, a Coalizão Saxã não se forma, e Morgana só chega depois do império. Se um player entrar na Britânia, tudo volta ao normal.
+- **Exércitos da IA morta-viva**: os exércitos erguidos por evento deixam de se empilhar. A cada três a seis anos eles dão lugar a um só, do tamanho do reino, de 2.300 a 16.400 homens. O player não é afetado.
+- **Ícones dos modificadores**: 1.511 modificadores do mod ganham um ícone de acordo com o que fazem. Antes, muitos bônus apareciam com símbolo vermelho de outra coisa, como a engrenagem de tecnologia nos da Tiamat, que agora usam o dragão.
+- **Ícones de traços**: Hel Dragon, os quatro níveis de escudeiro e os quatro de guerreiro passam a mostrar a arte nova, que arquivos antigos escondiam.
+
+### Correções do primeiro teste em 769: Papa, retratos, deuses, anjos e demônios (26/12/2026)
+
+- **Papa e bispos jogáveis**: a condição da teocracia jogável passa a valer desde a juventude do personagem, e o governo, na véspera do começo da campanha. Vale para os 121 bispos das quatro datas.
+- **Retratos únicos com recorte redondo**: não saem mais para fora da moldura.
+- **Retratos próprios** para Ragnarr (jovem e, a partir dos 45 anos, grisalho), Lúcifer, Beelzebub, Asmodeus, Lilith e Mammon.
+- **Força dos deuses, anjos e príncipes do Inferno**: a maior parte do combate passa para os traços, que a ficha sempre soma. Zeus e Óðinn 600, Perun 580, Nuada e Rá 560, Þórr 500, Ares 473. Lúcifer e Miguel 600, Metatron 550, Beelzebub e Uriel 500, Gabriel 480, Azrael 460, Asmodeus e Rafael 420, Lilith 400, Mammon 360.
+- **Onze traços novos de ofício**, um para cada anjo e príncipe, com atributos altos na área de cada um. Todos têm educação de nível máximo.
+- **Penalidades menores** para anjos, príncipes e deuses quando a Hope, o Fogo ou a fé estão baixos.
+- **13 artefatos e 11 linhagens novos** para os deuses gregos e nórdicos que ainda não tinham os seus.
+- **Vilkas** da IA não entra mais nos duelos de alcateia com lobos da IA. Um jogador ainda pode desafiá-lo, e o jogador que for o Vilkas ainda pode ser desafiado.
+- **Garshasp** começa com 10 pontos a menos de marcial.
+- **Religiões novas**: The Host (anjos) e The Refusal (príncipes). Ninguém pode ser convertido para elas ou a partir delas.
+- **Governos novos**: Celestial Choir e Court of the Pit, com ícones próprios.
+- **Culturas Angelic e Infernal** com bônus próprios.
+
+### Colégio dos Cardeais e teocracias jogáveis
+
+- Com um Papa da IA, o Colégio elege o próximo Papa como sempre. Com um Papa jogador, os cardeais continuam no cargo, mas quem assume é o mais velho da Casa, para a campanha seguir.
+- Se o jogador deixa uma teocracia e a IA fica com ela por mais de um ano, ela volta a ser uma teocracia comum. No Papado, isso devolve a eleição aos cardeais. Antes, o trono ficava hereditário para sempre.
+- O cardeal eleito Papa pela decisão de se candidatar agora deixa a vaga dele no Colégio.
+
+### Tecnologia inicial: 50 valores que tinham ficado para trás
+
+- A subida de 0,7 na tecnologia inicial só tinha mudado o valor geral de cada grupo (militar, economia e cultura). Cinquenta tecnologias com valor próprio continuavam no número antigo, abaixo do grupo. Em 769, por exemplo, a Europa Ocidental tinha 1,7 no geral, mas Infantaria e Castelos ainda em 1,0.
+- Agora nenhuma tecnologia começa abaixo do seu grupo, em nenhuma data. As que já estavam acima não mudaram. Só vale em campanha nova.
+
+### Teocracias jogáveis e a play do Papa
+
+- **Teocracias jogáveis.** Governo novo, Principado Episcopal (Prince-Bishopric), para 121 bispos e sacerdotes governantes nas datas de 769, 867, 936 e 1066, incluindo o Papa. Ele aparece no lobby como qualquer outro governante. Quem fica com a IA volta a ser uma teocracia comum no primeiro dia, com a eleição papal e a investidura de sempre.
+- **Sucessão.** O reino pertence ao altar e segue o mais velho da Casa. A corte tem sempre dois sucessores, um homem feito e um mais novo, com boa educação e bons traços. Se um deles morre, a Sé acha outro. Quando o governante morre, o jogo continua com o sucessor.
+- **Prepare the Successor.** Decisão para mandar o sucessor aprender: livros, pessoas, fronteira ou contas. Uma vez por sucessor, 150 de piedade.
+- **Prelados cristãos não se casam** (traço Ordained). Bispos jogáveis podem ser cardeais.
+- **Stand in the Conclave.** Um bispo católico jogador pode se candidatar. Na próxima eleição ele fala, paga ou desiste; se vence, recebe o Papado e as terras do rival e continua jogando como Papa.
+- **Seis eventos soltos** da vida de quem governa um altar.
+- **The Chair of the Fisherman, a play do Papa.** Três caminhos (as duas espadas, o pastor, as sete lâmpadas), duas contagens (Sword e Flock), treze capítulos, quatro eventos soltos e três finais. A história é da cadeira: o Papa seguinte continua de onde o outro parou, ou muda de rumo. Liga com Desiderius e a segunda chave, Carlos Magno e a coroação, Constantinopla, Bagdá, os demônios, o Fogo e a Hope. Três artefatos novos. A IA também joga.
+- **Ruler Designer:** origem The Mitre, para abrir uma teocracia em qualquer lugar do mapa, com qualquer fé que não seja muçulmana.
+- **Correção:** o Balm of Fierabras usava um espaço de artefato que não existe e agora pode ser equipado.
+
+### The Last Candle, etapa 5: Roma, Constantinopla e Papas à altura do cargo (769)
+
+- **Papas preparados:** todo Papa assume com educação alta, sem vícios nem traços que o atrapalhem, e com bons traços. Vale para o Papa do começo da campanha e para cada eleito depois dele.
+- **Roma, a segunda chave:** o Papa entrega a chave de ferro de São Pedro a Desiderius, rei dos lombardos. Ela abre uma porta debaixo da igreja, onde sete lâmpadas seguram o céu. São três caminhos, 13 capítulos, três histórias soltas e três finais.
+  - **Truth** é o que você descobre e abre os finais. **Whispers** é o que vaza: com 6, todos ficam sabendo.
+  - Decisões: The Second Key (mostra as contas e o próximo passo) e Call the Watch (tropa de um dos finais).
+- **Constantinopla, a Cidade:** Konstantinos V decide o que fazer com a parede vazia. São três caminhos, 15 capítulos, três histórias soltas e três finais.
+  - **Saints** e **Statues** são as duas metades da cidade. Se uma passar 6 à frente da outra, há revolta.
+  - Decisões: The City, Dip the Robe in the Sea e Wake His Guard (as duas últimas, de finais diferentes).
+- **Tudo ligado:** Carlos Magno, Bagdá, Zeus, Kratos, Miguel, os mortos de Necrontyr e os demônios aparecem nas duas histórias, e as escolhas mexem com a Hope e o Fogo do mundo.
+- **Herança:** as duas histórias, com artefatos e linhagens próprias, passam para o herdeiro.
+- **Ruler Designer:** duas origens novas, sem custo, para cristãos em qualquer lugar do mapa: The Second Key e The Purple Room.
+
+### The Last Candle, etapa 5: Carlos Magno e Bagdá em 769
+
+- **Carlos Magno e os Doze Pares:** a história começa com uma mesa redonda de doze cadeiras, e o rei escolhe entre três caminhos: The Table, The Slate ou The Map. Roland, Oliver, Turpin, Ogier, Bradamante e os outros chegam cerca de um por ano, cada um com um preço, até Ganelon pedir o lugar dele.
+- **Roncesvales:** a sorte de Roland aparece antes da escolha e depende do que foi feito até ali. Depois vêm a capela de Aachen, o Papa em fuga, o Natal de 800 e três finais: o rei sob a montanha, a coroa única ou a escola.
+- **Bagdá:** Al-Mansur (769) constrói a Cidade Redonda e reúne livros na Casa da Sabedoria. Os djinn dão desejos e cobram a dívida. Seguem os Barmakids, a Cidade de Bronze, Shahrazad e o reinado de Harun, que pode sair à noite disfarçado, com seis noites diferentes. São três finais.
+- **Ligação entre os dois:** Bagdá pode mandar um elefante para o Carlos Magno, com amizade entre os dois reinos e efeito no Fogo do mundo. As escolhas também pesam na Hope e na guerra final.
+- **Herdeiros:** as duas histórias passam para o herdeiro e continuam de onde pararam. Se o herdeiro da mesa for o Profeta do Inferno, ela vai para outro filho que governe.
+- **Artefatos e linhagens:** nove artefatos, como Durendal, Joyeuse, o Olifante, a garrafa do djinn e o tapete, e duas linhagens novas.
+- **Ruler Designer:** duas origens novas sem custo, The King of the Table (cristãos) e The Round City (muçulmanos), em qualquer lugar do mapa.
+- Al-Mansur, Al-Mahdi, Al-Hadi e Harun têm atributos e traços fixos.
+- Falta testar em jogo; precisa de campanha nova.
+
+### Retratos únicos, segunda leva: os 42 deuses e Davakonus dragão
+
+- Cada um dos 42 deuses tem rosto próprio: 16 gregos, 12 nórdicos, 6 eslavos, 4 irlandeses e 4 egípcios. Rá, Sekhmet, Set e Thoth têm cabeça de animal, como nas pinturas do Egito.
+- Davakonus agora aparece como dragão de verdade, sem traço humano, com três rostos: o tirano, tomado pela Tiamat e deus depois de devorá-la.
+- Falta testar em jogo; precisa de campanha nova.
+
+### Retratos únicos, primeira leva: os mortais
+
+- Vlad, Vilkas, Davakonus, Tiber, Carlos Magno, Drogo e Pepin têm rosto próprio, no estilo do CK2 mas diferente de qualquer outro personagem.
+- **Rostos que mudam com a história:** Davakonus ganha outro quando a Tiamat o toma; Tiber, quando funda o Domínio; Carlos Magno, quando é imperador e passa dos 50 anos; Drogo e Pepin, aos 16 anos.
+- Os outros filhos e filhas do Carlos Magno ganham um rosto de família aos 16 anos.
+- Falta testar em jogo; precisa de campanha nova.
+
+### Correções do primeiro teste com a Última Vela
+
+- O jogo abriu e carregou 1066 com tudo o que entrou desde 25/12. Corrigidos os avisos nossos que apareceram no log.
+- Bandeira própria para o título do Inferno, imagem que faltava na origem Ashes of Sparta e um traço vazio no history.
+- Três bônus que o jogo não reconhecia foram trocados por outros que funcionam: um em uma relíquia dos dragões, um na linhagem irlandesa e um na conta do contrato com Asmodeu.
+- 39 títulos dracônicos da Ibéria (baronatos, condados e ducados) tinham dono antes de ele nascer; agora a posse começa em 751.
+
+### The Last Candle, etapa 4: os demônios
+
+- **Cinco príncipes do Inferno**, que chegam aos poucos e nunca começam com terra em 769: Lúcifer (o Estranho, que um dia tira o chapéu), Belzebu, Asmodeu, Lilith e Mammon. Cada um tem artefato, linhagem e contratos: o presente vem na hora, e a conta chega de 10 a 14 anos depois. Dá para procurar o nome verdadeiro de cada um e o Anel de Salomão.
+- **Drogo e Pepin:** o destino dos gêmeos agora é fixo. Drogo é o herói que carrega a tocha; Pepin cai, prega contra o mundo e vira o Profeta do Inferno. As escolhas do Carlos Magno e dos dois irmãos não mudam quem cai: mudam o tamanho do exército que o Pepin traz de volta e a força do Drogo.
+- **Evento global:** a transformação do Pepin chega a todos os jogadores, com texto próprio para fiéis, monstros e as outras fés, e mexe com o Fogo e a Hope. Anos depois ele volta para buscar a metade da coroa, com guerra, duelo ou o próprio Carlos Magno no meio.
+- **Clerk of the Pit:** play nova, por decisão ou por origem do Ruler Designer: escrever contratos, quatro promoções e três finais para o arquivo do Inferno.
+- **Ligações:** os príncipes têm história própria com Vlad, Vilkas, Merlin, os gigantes, os liches, os dragões, Garshasp, Ramesses, o Dragonborn, a Tiamat, os chefes de fé e os Carolíngios caídos.
+- **Traço de demônio refeito:** era forte demais. Combate de 125 para 50, intriga de 30 para 8, marcial de 20 para 5, aprendizado de 15 para 3 e vida de 10 para 4, sem bônus de diplomacia ou administração, com menos filhos e vassalos desconfiados. O ódio das outras fés caiu de 200 para 60.
+- **Traços novos:** demônio, Profeta do Inferno, portador da tocha, filho de anjo, filho de demônio e Clerk of the Pit, todos com ícone.
+- **Retratos próprios** para os seis anjos, os cinco príncipes, o Pepin transformado e os Carolíngios caídos.
+- Falta testar em jogo. Precisa de campanha nova.
+
+### Mais heróis, a linhagem do Carlos Magno e o Dragonborn
+
+- **Heróis da IA:** quatro ao mesmo tempo no começo: Carlos Magno, Arthur (aos 16 anos) e mais dois, com pelo menos um muçulmano. São cinco com o Fogo no grau 4 e seis no grau 5. Quando um morre, outro é chamado em até um ano. Os heróis de players não entram na conta.
+- **Protegidos até queimar:** nenhuma conspiração mata um herói e nenhuma doença o toca, e ele aguenta muito mais ferimentos. A proteção de saúde acaba por volta dos 56 anos para quem subiu cinco ou seis degraus, 62 com três ou quatro e 70 com menos. Batalha e duelo ainda podem matar.
+- **Sangue de Carlos Magno:** todo filho da linhagem é perguntado aos 16 anos. Quem diz sim vira Blood of Karl. Quem não aguenta, ou escolhe o mal, vira Fallen Carolingian e, em alguns anos, Demon of the House of Karl, que conta como monstro. O peso volta a ser cobrado mais tarde.
+- **Os gêmeos Pepin e Drogo, 769:** quatro eventos na infância, com pontos visíveis para cada um, decidem quem cai aos 16. Dá para salvar os dois ou perder os dois. O que caiu volta anos depois, e o pai escolhe entre duelo, perdão, metade do reino ou ficar no meio.
+- **Fetch Him Home:** decisão da linhagem para trazer um parente de volta, pela conversa ou pela espada.
+- **Dragonborn:** é o herói dos dragões, e continua com a fé dele. Depois da Tiamat, ele diz por quem lutou, e os reis abraâmicos votam se ele também é um herói para os homens.
+- **Ruler Designer:** Blood of Karl e Fallen Carolingian são traços sem custo.
+- **Correção:** a trama do Ragnarr do Ruler Designer dava recompensas repetidas aos filhos em um evento.
+
+### Ruler Designer: nascer dentro das histórias
+
+- **12 traços de origem, sem custo.** Quem cria o próprio personagem escolhe uma origem e recebe a história completa, em qualquer lugar do mapa: o outro Faraó, o nono lorde de Necrontyr, o outro Pendragon, o último Dragonborn, a voz da Tiamat, o Senhor da Noite, o primeiro lobo livre, o nono gigante, o portador da maça contra Zahhak, o Ragnarr, o Haraldr e as cinzas de Esparta.
+- **O personagem do mapa cede a vez.** Vlad, Vilkas, Ramesses, Kratos e os outros continuam vivos, agora como rivais, e a história passa a ser sua. O Pendragon, o gigante e o lorde de Necrontyr dividem o mundo com os originais.
+- **Aberturas próprias:** textos novos para quem começa longe da terra de origem. O traço dá a raça e a fé que a história pede, e a descrição avisa antes.
+- **Limites:** só um governante por vez carrega cada história única. O Ragnarr pede um homem adulto antes de 800, e o Haraldr um homem entre 860 e 900. Se a porta estiver fechada, um evento avisa e dá uma compensação.
+- **Camelot** pode ser erguida na capital de quem tem a origem Pendragon, onde for.
+- **12 traços especiais novos:** Dragonslayer, Old Soul, Born under the Comet, Beast Friend, Honeyed Tongue, Relic Hunter, Exiled Prince, Blade Dancer, War Poet, Plague Walker, Walker in Shadows e Golden Hand.
+- **7 traços que já existiam foram liberados:** Storm-Born, Grave-Touched, Silver Voice, Green Blood, Spirit-Touched, Renowned Physician e Varangian.
+
+### A Última Vela, etapa 3: o herói de uma era e o Céu
+
+- **O chamado:** qualquer governante cristão, muçulmano ou judeu, de conde para cima, pode responder pela decisão "Answer the Call". São quatro caminhos: a Espada, o Milagre, a Sabedoria e o Povo.
+- **Seis degraus até o nível de um deus:** cada degrau é uma história, com relíquia, monstro, um senhor de cachimbo que oferece atalho e um anjo. Cada um custa anos de vida (1, 1, 2, 2, 3 e 4).
+- **O sexto degrau:** o herói escolhe quem enfrentar, de Zeus e Óðinn a Vlad, Vilkas, Davakonus, Ramesses e Zahhak. A chance aparece antes, e dá para voltar para casa. O adversário não morre, mas fica mais fraco por 15 anos.
+- **A vela inteira:** quem chega ao topo pode queimar tudo de uma vez. Ganha um ano de poder imenso, faz um grande feito e morre no fim dele.
+- **A era leva o nome dele:** na morte, todos os condados dos fiéis ganham um bônus de 15 a 60 anos, conforme o degrau. Quem aceitou o atalho tem uma era pela metade, e o herdeiro recebe a conta.
+- **Herdeiros:** recebem a relíquia, a linhagem e uma promessa antiga para cumprir, mas ficam 15 anos à sombra dele antes de poder ser chamados.
+- **Oito relíquias**, duas por caminho, e um poder próprio que pode ser usado a cada quatro anos.
+- **Para os monstros:** jogadores de criaturas são avisados quando um herói cresce e escolhem o que fazer.
+- **O Céu:** Miguel, Metatron, Uriel, Gabriel, Azrael e Rafael agora existem, com artefato próprio e força no nível dos panteões. A luz deles acompanha a Hope do mundo. A decisão "Ask Who Is Awake" chama um deles a cada dez anos.
+- **Ruler Designer:** os quatro chamados aparecem como traços, sem custo. Quem nasce com um deles já começa chamado, em qualquer lugar do mapa; os degraus pedem uma fé cristã, muçulmana ou judaica.
+- Não testado em jogo. Precisa de campanha nova.
+
+### A Última Vela, etapa 2: o Fogo que liga todas as tramas
+
+- **O Fogo.** O mundo tem doze regiões que podem queimar. Uma região pega fogo quando a trama dali acaba mal e passa para as vizinhas. Condados atingidos perdem impostos e ficam mais rebeldes.
+- **Cinco graus, com aviso para todos:** brasa, faísca, chama, incêndio e o mundo em chamas. Alimentado, o Fogo chega ao último grau em uns 80 anos. Apagado sempre que dá, demora até 230, perto do ano 1000 numa campanha de 769.
+- **Todas as tramas contam.** Trinta e oito acontecimentos que o mod já tinha, da Távola Redonda ao Ragnarök, somam ou tiram Fogo. A decisão "The Ledger" abre o livro com tudo o que já pesou na campanha, as regiões que queimam e quem está de que lado.
+- **O Estranho** visita os governantes do mundo, com um texto próprio para cada tipo de personagem, de Tiamat ao Papa. Cada um escolhe: ajudar quem quer um mundo sem dono, ficar de fora, defender a convivência ou jurar de um lado e contar tudo ao outro. Quando o incêndio chega, ele volta, e dá para manter a palavra ou trair.
+- **Os panteões escolhem o próprio lado:** guerra contra o Céu, neutralidade ou convivência. O que aconteceu na campanha pesa, e o jogador que reza para eles também. Podem mudar de ideia uma vez no fim.
+- **Decisões novas:** "Put Out the Fire", para qualquer governante independente cuja região queima, inclusive monstros, e "Feed the Fire", para monstros e aliados do Estranho.
+- **Uma guerra enorme por vez.** Conselho das Asas, mundo contra Tiamat, Longa Noite, Guerra dos Vivos, Guerra do Crescente, os Mil Anos de Zahhak e o Fimbulwinter esperam a vez uma da outra.
+- **Perdição:** a cadeira vazia agora é uma mentira contada ao rei. O Céu nunca ficou sem dono.
+- Oito eventos soltos conforme o Fogo cresce. A Hope também cai quando quatro ou oito regiões queimam.
+
+### A Última Vela, etapa 1: a humanidade perto do fim
+
+- **As velas do mundo.** A humanidade tem uma conta única, a Hope, que começa em 80 e vai de 0 a 100. Ela cai quando os monstros dominam mais condados ou tomam Roma, Constantinopla, Jerusalém, Meca ou Bagdá, e também com Tiamat, Zahhak, a Noite Eterna, o Fenrir e o Fimbulwinter. A decisão "Count the Candles" mostra o número e tudo o que está pesando naquele ano.
+- **Três fases, com aviso para todos:** crepúsculo, Noite (60 ou menos) e Última Hora (abaixo de 30). As ações dos jogadores mexem no máximo 4 pontos por ano, somando todos.
+- **Todas as fés abraâmicas entram:** cristãos, muçulmanos e judeus, com todas as heresias.
+- **Três caminhos para governantes humanos, com sete capítulos cada um:**
+  - **Arca:** guardar gente, comida e livros. Decisões "Dig a Refuge" e "Open the Gates".
+  - **Coroa:** retomar o mundo. Decisão "Silver for the Army" e a guerra nova "Reclaim from the Dark", que toma um ducado de um monstro com 1.000 voluntários.
+  - **Perdição:** presentes fortes na hora e uma dívida que cresce. Decisões "Go Down the Stairs" e "Ask for Something". No fim há uma cadeira vazia, e dá para sentar nela ou subir a escada de volta.
+- **O herdeiro continua** de onde o caminho parou, com parte do que foi juntado. São quatro linhagens novas.
+- **Governantes monstros** podem acalmar os homens com "Open the Cages" ou espalhar o medo com "Put Out a Light".
+- **Vigílias** e 14 eventos soltos para humanos, monstros e outras fés.
+- Não testado no jogo. Precisa de campanha nova.
+
+### Fimbulwinter, etapa 6: Irminsul, o Último Blót e Gram
+
+- **Theoderic e o Irminsul, 769.** Ele escolhe como guardar o pilar: juntar as tribos, pedir aos deuses ou esconder na floresta. São dez capítulos, com Lebuin em Marklo, a carta de Karl, a prata dos francos e os guerreiros que chegam quando a guerra começa. Quanto mais tribos, mais tropas.
+- **Widukind** pode entrar na corte do Theoderic como comandante. Se ele não for chamado, a revolta do jogo base continua como antes.
+- **Carlos Magno** tem uma quarta opção no Irminsul, levar o tronco para Aachen, e a escolha dele agora mexe na fé de Asgard.
+- **A muda do Irminsul** passa para os herdeiros. A decisão "Plant the Sapling" faz crescer um novo pilar do mundo na capital de um governante nórdico.
+- **Gorm, 936.** O muro de Þyra, o padre do ferro quente, o salão de preto e a pedra de Jelling, com três finais. Haraldr herda a escolha.
+- **Erik, 1066.** Os convites para o último blót em Uppsala, Sven, o bispo com a tocha e a igreja com dragões no telhado. São três finais, e um deles permite chamar o Fimbulwinter.
+- **Gram,** a espada que matou Fáfnir, pode ser buscada por qualquer governante nórdico com 14 de Marcial, inclusive do Ruler Designer. Só existe uma.
+- **O Grande Salão de Uppsala** pode ser reconstruído por quem tem Uppland, com bônus permanente no condado.
+- **Também:** três linhagens, atributos e traços fixos para Theoderic, Gorm e Erik, e quatro opiniões antigas do mod que apareciam sem nome.
+
+### Fimbulwinter, etapa 5: os três invernos e o Ragnarök
+
+- **Quem chama o inverno.** Pela decisão "Call the Winter": um gigante com a Conta em 12 ou mais, o rei dos lobos com a corrente de Fenrir em 80 ou mais, ou um player nórdico com 5 dos 6 sinais prontos. A IA chama raramente.
+- **Três invernos.** Vento (Escandinávia), Espada (mais Inglaterra, Alemanha e Báltico) e Lobo (Europa, menos o sul quente e a Ibéria). Todos os players são avisados antes de cada um, e o aviso diz como parar.
+- **Como parar.** Fogueiras nos morros, três relíquias dos Nove Mundos juntas ou a guerra "Break the Winter" contra quem chamou. Com o Frio abaixo de 10, a primavera volta, e ninguém chama outro por 25 anos.
+- **Os seis sinais.** A decisão "The Seeress's Words" mostra ao governante nórdico o que está pronto e o que falta para o final perfeito. Nórdicos com 12 de Marcial que morrem durante uma guerra enchem o Valhalla.
+- **Ragnarök.** Uma vez por campanha. Cada player luta pelos deuses, pelos gigantes ou fica em casa, e escolhe um dos quatro duelos. Fé de Asgard, sinais, lados e combate pessoal mudam as chances.
+- **Quatro finais.** No perfeito, Baldr volta como rei dos deuses, e a fé nórdica ganha autoridade e piedade para ser reformada. Nos outros, os deuses seguram, o norte congela por 25 anos ou todos os deuses nórdicos morrem e a fé se desfaz.
+- **Também:** seis eventos dos dias escuros, quatro linhagens e três artefatos.
+
+### Fimbulwinter, etapa 4: os oito gigantes de Jotunheim
+
+- **O que os deuses devem.** Nas quatro datas, Thrym, Hrungnir, Thjazi, Geirrod, Hymir, Suttung, Hyrrokkin e Jarnsaxa escolhem um rumo: cobrar sozinho, juntar os oito ou viver em paz.
+- **A cobrança de cada um.** São três capítulos próprios por gigante: o martelo e a noiva de barba, a corrida e o duelo na fronteira, as maçãs, o ferro em brasa, o caldeirão, o hidromel dos poetas, o navio de Baldr e o filho de Þórr. Mais oito eventos de estrada para todos.
+- **A mesa dos oito.** A decisão "Call a Giant to the Table" chama outro gigante com duelo, ouro ou sangue. Ele decide (player ou IA) e vira vassalo. Na primeira vez, quem chama recebe um ducado vazio do norte. Com três gigantes à mesa, assume a coroa de Jotunheim.
+- **Guerra "The Ice Moves".** O rei de Jotunheim pode tomar ducados da Escandinávia, com 1.500 guerreiros, ou 3.000 depois do Longo Inverno.
+- **A Conta.** Cresce com o que os gigantes cobram e diminui com o que perdoam. "Read the Bill" mostra a conta, a mesa e o que falta. As escolhas também mexem com a fé de Asgard.
+- **Três finais,** com linhagem própria: cobrar tudo de uma vez, receber em ouro ou rasgar a conta.
+- **Mundo e herdeiros:** Loki visita o rei, os vizinhos pagam, se armam ou fazem comércio, e quem herda de um gigante herda também a conta.
+- **Também:** seis artefatos, a decisão do muro de gelo, e gigantes de fé Jotnar já podem buscar as relíquias perdidas dos Nove Mundos.
+
+### Fimbulwinter, etapa 3: Haraldr Fairhair
+
+- **O juramento.** Em 867, Haraldr escolhe entre jurar por Gyda, pela coroa ou pelo pai. Ele promete não cortar nem pentear o cabelo até ter a Noruega toda, e o cabelo é um traço com bônus e problemas (Tanglehair, depois Fairhair).
+- **Os reis pequenos.** Um por vez, cada rei da Noruega pode ser chamado a se ajoelhar, virar família, ser comprado ou ser ameaçado. Ele decide: ajoelha, luta ou embarca para a Islândia.
+- **Hafrsfjord.** Com quatro reis resolvidos, ou depois de oito anos, os que sobraram se juntam e declaram guerra. Se Haraldr vencer, recebe a coroa da Noruega e os vencidos ajoelham, fogem ou nadam. Se perder, ainda pode unir a Noruega com a guerra "One Norway", que traz 1.000 guerreiros.
+- **Islândia.** Cada exilado deixa a ilha mais forte. Com cinco, ela funda o Althing.
+- **Capítulos:** o gigante Dofri, o odal, os quatro skalds, Snæfríðr (a esposa morta que não muda), Hrólfr, que vai parar na Normandia, Skallagrímr, a espada do rei da Inglaterra e a resposta de Gyda.
+- **Três finais,** cada um com linhagem própria: uma cadeira só, uma coroa para cada filho ou o rei que corta o próprio cabelo.
+- **Eirikr e Hákon.** Nascem por evento e assumem a história quando o pai morre. Em 936 ela já começa com os dois: o machado, York ou os conselhos de Gunnhildr de um lado, e as leis, os faróis ou uma carta de paz do outro.
+- **Decisões:** "How Much of Norway Is Mine" mostra o que falta, e "Build the Long Harbours" ergue os portos longos na capital de quem tem a Noruega.
+- **Artefatos:** Rögnvaldr's Comb, Kvernbítr e The Axe of the Seventh Brother.
+- **History:** Gyda nasce em 849, para ser adulta em 867. Haraldr começa 867 com o apelido Tanglehair e ganha Fairhair ao cortar o cabelo.
+- **Correção nas etapas 1 e 2:** as opiniões novas agora aparecem com nome.
+- Precisa de campanha nova. Ainda não testado em jogo.
+
+### Fimbulwinter, etapa 2: os filhos do Ragnarr e o Grande Exército
+
+- **Cada irmão escolhe o seu rumo** no começo de 867: Ívarr (York, as Ilhas ou mandar nos irmãos), Halfdan (terra para arar, Mércia ou seguir Ívarr), Björn (o Mediterrâneo, a Suécia ou primeiro o pai), Sigurdr (Dinamarca, ficar com o exército ou East Anglia) e Ubbe (de quem ele fica ao lado). Também vale para os filhos nascidos em uma campanha de 769.
+- **Irmandade.** Uma conta só para os cinco, que sobe quando se ajudam e cai quando se traem. Em guerra, a decisão "Write to My Brothers" pede ajuda a cada irmão que governa, e ele escolhe: manda 1.200 homens, dá desculpa ou vende você ao inimigo. "How My Brothers Are Getting On" mostra a conta e o que falta.
+- **O Grande Exército.** Guerra nova por um ducado das Ilhas Britânicas, com 2.000 guerreiros até a paz, ou 3.000 com a Irmandade em 18 ou mais. Capítulos: o poço em York, o couro de boi, os cavalos de East Anglia, o inverno em Repton, a terra repartida e o portão de Ubbe.
+- **Os ingleses respondem.** East Anglia dá cavalos, paga ou recusa; Wessex junta forças no pântano, ergue muralhas ou compra a paz; e a Távola Redonda se levanta, traça uma linha ou convida para o jantar. Quem responde por Camelot é Arthur, um descendente dele ou Rhodric, em 867.
+- **A viagem de Björn.** O estreito dos dragões, o mar quente, a cidade que não era Roma, um inverno com Ramesses ou com Garshasp e a volta para casa.
+- **Repartir o mundo.** Dez anos depois do rumo, os irmãos se sentam à mesa: uma mesa só (Irmandade 18 ou mais), a faca ou cada um na sua praia. A primeira funda uma linhagem.
+- **Os netos.** O herdeiro de cada irmão decide se quer provar que é o neto de verdade, na casa da cobra, procurar os primos ou fazer o próprio nome.
+- **Artefato:** The Bell of Luna.
+- Precisa de campanha nova. Ainda não testado em jogo.
+
+### Fimbulwinter, etapa 1: Ragnarr em 769
+
+- **A saga do Ragnarr.** Quem joga com ele em 769 (ou a IA) escolhe o rumo logo no começo: fama, terra para os filhos ou o outro lado do mar. A história segue um capítulo por vez, com 12 encontros de estrada no caminho.
+- **Capítulos:** a serpente em volta da casa de Þóra e as calças fervidas em piche; Lagertha como comandante, senhora da casa ou ex-esposa; o enigma de Áslaug, filha de Sigurd; a bandeira do corvo; a subida do Sena até Paris, onde o rei de lá decide a resposta; e Ælla, o homem que coleciona cobras em York.
+- **Os filhos.** Björn, Ívarr, Halfdan, Ubbe e Sigurdr nascem por evento entre 771 e 786, cada um com o seu sinal. Aos dez anos você decide como criar cada um, e aos dezesseis ele vira o homem da lenda. Ragnarr precisa estar casado.
+- **Duas contas.** Fama e Amor dos Filhos. O amor decide se os irmãos ficam unidos ou brigam depois da morte do pai. A decisão "How the Song Goes So Far" mostra as duas contas e o que ainda falta.
+- **Os finais.** O poço das cobras, cantando; a velhice no banco junto ao fogo; ou a conta de Hel. Dá para escapar do poço. Cada final principal funda uma linhagem.
+- **A decisão "Two Ships to England"** abre em 795, depois que Ælla aparece.
+- **Os herdeiros.** Cada filho reage de um jeito à morte do pai. Quem jura vingança ganha direito sobre York e Northumberland, e o dono de York escolhe entre se preparar, entregar Ælla ou pagar.
+- **Hel.** A segunda opção do convite dela, em "The Cold Guest", agora tem um preço no futuro.
+- **Artefatos:** The Hairy Breeches, The Raven Banner e Áslaug's Shirt.
+- Precisa de campanha nova. Ainda não testado em jogo.
+
+### The Last Prayer: Olimpo e Asgard
+
+- **Quem joga de helênico** escolhe entre o louro, os mistérios e a soberba, e vive até 19 histórias com os doze: Zeus à porta, a maçã, Ártemis, o cavalo de Poseidon, a caixa de Pandora, Sísifo, Prometeu e outras. O favor abre o fim da história. A soberba acumulada traz Nêmesis.
+- **Jogos Olímpicos** a cada quatro anos, **Oráculo de Delfos** com quatro perguntas por vida e lâmpadas permanentes nos cinco grandes templos (Atenas, Tessalônica, Siracusa, Roma e Alexandria). Três finais, com linhagem própria.
+- **Kratos** tem trama própria: Ares, Atena, o encontro com Zeus e a cadeira vazia no alto do Olimpo. Os filhos dele recebem uma visita.
+- **Quem joga de nórdico** escolhe entre Óðinn, Freyja e Þórr, e vive até 19 histórias: o hóspede de um olho, os bodes de Thor, Loki no telhado, a valquíria, a völva, Iduna, Naglfar e outras. A saga abre o fim da história. Os presságios acumulados fazem o galo cantar.
+- **Blót de Uppsala** a cada nove anos, corte de runas e três finais, com linhagem própria. Dois deles abençoam todos os nórdicos por 15 anos.
+- **12 relíquias perdidas**, seis gregas e seis nórdicas, para qualquer governante dessas fés em qualquer lugar do mapa, inclusive do Ruler Designer. Com três delas, a capital ganha a Casa das Musas ou o Salão dos Nove Mundos.
+- Ainda não testado em jogo.
+
+### Relíquias perdidas
+
+- **32 relíquias para buscar ou ganhar e 3 artefatos iniciais.** Cada uma existe uma vez só no mundo. A decisão de busca segue um rumor, e o jogador escolhe ir em pessoa (Martial), pagar alguém ou estudar (Learning), vendo a chance antes. Uma busca a cada três anos (dez para a IA).
+- **Dragões da Ibéria:** oito relíquias escondidas na península. Entram no roubo e no duelo que já existiam. Quem junta três pode voltá-las contra outro senhor da Ibéria por dez anos: -40 de combate, ou -100 se for a Tiamat, com queda de moral e de opinião dos vassalos.
+- **Egito:** oito relíquias, para qualquer governante kemetic em qualquer lugar do mapa, inclusive criado no Ruler Designer. Com três delas, a capital ganha a Casa da Vida e adota a religião, com três histórias depois.
+- **Eslavos e irlandeses:** quatro e três relíquias, com o bosque e a colina de luz para quem junta três.
+- **Roubo e duelo por relíquia da própria fé**, também para egípcios, eslavos e irlandeses. Uma decisão mostra quem tem cada uma.
+- **Tiber Septim:** Horn of the Windcaller, máscara do nono sacerdote, um Elder Scroll e o escudo dos Quinhentos nos capítulos 4, 5, 6 e 9. Depois do capítulo 1, ele e os herdeiros podem buscar Dawnbreaker, Azura's Star, Spellbreaker, Auriel's Bow e Ebony Mail.
+- **Merlin** começa com o Staff of the First Oak, que passa para o Arthur se ele morrer. **Ramesses** começa com a Khopesh of Kadesh. **Carlos Magno** começa só com a armadura do arcanjo.
+
+### The Last Prayer: os panteões eslavo, irlandês e egípcio
+
+- **14 deuses novos:** Perun, Svetovit, Veles, Mokosh, Svarog e Morana. Nuada, Lugh, Morrígan e Dagda. Rá, Sekhmet, Set e Thoth. Cada um tem domínio, artefato próprio e linhagem própria, que adormecem quando o panteão é esquecido.
+- **Três níveis:** Olimpo e Asgard no topo, eslavos no meio, irlandeses e egípcios embaixo, em número de deuses, eventos, força e frequência dos atos divinos. Combate dos reis: Zeus e Óðinn 600, Perun 580, Nuada e Rá 560. Deuses da guerra: Svetovit 440, Lugh e Sekhmet 430. Veles e Set chegam a 350.
+- **A caçada vale para os cinco panteões**, com segredo, porta, vitória e mundo sem cada um dos 14.
+- **Eslavos:** escolha entre Perun, Veles ou os dois, 17 histórias, bosque sagrado, noite de Kupala e o fim da briga, com três resultados que mudam toda a fé eslava por dez anos. Vampiros ou lobisomens do mundo inteiro também sentem.
+- **Kiev e Rügen:** quem tem Kiev decide o destino dos ídolos. Quem tem Rügen consulta o cavalo branco e vive a história do último templo, com três finais.
+- **Irlanda:** tudo o que as colinas dão vira dívida, e o cobrador vem. Nove histórias, Samhain e a decisão sobre a porta.
+- **Egito:** remar a barca do sol por três portões, oito histórias, a festa do rio e o amanhecer. Ramesses entra depois das Duas Coroas, e os deuses que ele acordou contam para os outros governantes.
+- **Para os mortais:** oito artefatos e seis linhagens que se conquistam jogando. Nenhuma dá sangue divino.
+- **Herdeiros:** podem seguir o caminho, com metade do que foi construído e das dívidas, ou começar do zero.
+- **Leve:** as histórias saem da conta anual da Fé, para jogadores e para duques e reis da IA dessas religiões.
+- Ainda sem teste em jogo. Precisa de campanha nova.
+
+### The Last Prayer: a caçada a um deus e a Grécia helênica
+
+- **Força dos deuses refeita:** reis dos panteões em 600 de combate (Zeus e Óðinn), deuses da guerra de 400 a 500 (Þórr 490, Ares 461, Týr 408), os outros de 200 a 350. O número soma o traço God, o domínio, um artefato único e, para reis e deuses da guerra, uma linhagem própria.
+- **Artefatos dos deuses:** 13 armas com nome, como Keraunos, Gungnir, Mjölnir e o Elmo das Trevas. Só respondem ao próprio deus. As linhagens novas não passam para os filhos.
+- **A queda da fé tira a força:** com o panteão minguante, cada deus perde 80 de combate. Esquecido, perde 150, e o artefato e a linhagem adormecem. Zeus cai de 600 para 293, Ares de 461 para 171.
+- **Davakonus:** como avatar da Tiamat fica um pouco abaixo dos reis dos deuses. Se a devora e vira deus, fica quase igual ao Óðinn.
+- **A caçada a um deus:** decisão nova, Swear to Fight a God, contra 12 deuses do Olimpo e de Asgard. São quatro etapas: ficar formidável (treino e experiência em duelos), descobrir o segredo do deus, conseguir uma arma que o corte e deixá-lo sozinho. O duelo mostra as chances antes de cada golpe. Zeus e Óðinn exigem duas vitórias sobre deuses do mesmo panteão, 350 de combate e o deus isolado.
+- **Depois do duelo:** dá para poupar o deus, que fica devendo um favor, ou matá-lo de vez. Sem ele, o mundo inteiro sente por dez anos, e o herdeiro do matador recebe a cobrança. Quem perde fica mutilado ou morre. A IA poupa sempre e não caça os reis.
+- **Kratos em Esparta:** em 769 ele governa o Peloponeso inteiro, com a capital na Lacônia. Hellas passa para Theagenes de Atenas, helênico, com a esposa Hypatia e o filho Lykos.
+- **Creta e Chipre helênicos:** Idomeneus em Creta e Kinyras em Chipre, com herdeiros. O povo das duas ilhas e da Lacônia segue helênico nas quatro datas, e o de Corinto até o ano 1000.
+- **Patrono dos deuses antigos:** todo imperador bizantino, de qualquer dinastia, ganha o traço Patron of the Old Gods. Ele e os pagãos se toleram, o bispo dele quase nunca converte províncias helênicas e o Olimpo ganha Fé. O imperador escolhe quanto paga, o patriarca pode descobrir, e os senhores helênicos do império recebem uma remessa a cada dez anos.
+- **Hermes:** domínio próprio, The Open Road.
+- Ainda sem teste em jogo. Precisa de campanha nova.
+
+### The Last Prayer, etapa 1: a base dos panteões
+
+- **Fé:** Olimpo, Asgard, os deuses eslavos, os Tuatha e a Enéade têm Fé de 0 a 100, refeita uma vez por ano. Condados, lugares sagrados e escolhas dos jogadores contam. Os estados são Esquecido, Minguante, Desperto e Glorioso.
+- **Os deuses vivem no próprio plano:** não dá para casar, seduzir, tramar contra ou chamar para a corte. O que chega ao mundo é sonho, voz ou avatar, conforme a Fé.
+- **20 atos divinos que mexem com o mundo:** a cada poucos anos um deus age no seu campo. Zeus julga reis, Ares traz guerra, Poseidon afoga portos, Hel visita os hospitais. Todo duque ou acima e todo jogador escolhe entre honrar, aguentar ou desafiar, e o jogo mostra o resultado de cada opção. Com Fé minguante, o ato só alcança o próprio povo.
+- **Domínios:** 14 traços novos, um por deus, cada um absoluto no seu campo, com ícone próprio. Ares e Þórr ficam acima de qualquer outro deus em combate.
+- **Reis dos panteões:** Zeus e Óðinn têm o traço King of the Gods. Só dá para enfrentar os dois depois de uma jornada inteira.
+- **O Livro dos Deuses:** decisão que mostra a Fé de cada panteão e o que cada estado muda.
+- **Sem eugenia divina:** ninguém nasce deus. Filho de um pai deus é semideus, um vivo por dinastia. Filho de semideus tem só Blood of the Gods, e o filho desse nasce humano. Dois pais com sangue divino não somam.
+- **Balanceamento:** God, Blood of the Gods, Preternatural e Messianic dão menos atributos e combate. O Davakonus que devora a Tiamat mantém a força que tinha.
+- Ainda sem teste em jogo. Precisa de campanha nova.
+
 ## Zoroastrismo, Ramesses, Necrontyr, Tiber Septim e IA (24/12/2026, noite)
 
 - **Ritmo da tecnologia:** um arquivo antigo de ajustes anulava o ritmo que tínhamos combinado. O nível 0 "ideal" volta para 500 e o nível 8 para 1250 (estava em 850 e 1600), e cada nível adiantado encarece 60% em vez de 200%. A difusão entre vizinhos fica em 0,05 (estava em 0,10), como planejado.
