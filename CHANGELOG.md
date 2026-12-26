@@ -2,12 +2,18 @@
 
 ## Em develop
 
+### Retratos únicos, segunda leva: os 42 deuses e Davakonus dragão
+
+- Cada um dos 42 deuses tem rosto próprio: 16 gregos, 12 nórdicos, 6 eslavos, 4 irlandeses e 4 egípcios. Rá, Sekhmet, Set e Thoth têm cabeça de animal, como nas pinturas do Egito.
+- Davakonus agora aparece como dragão de verdade, sem traço humano, com três rostos: o tirano, tomado pela Tiamat e deus depois de devorá-la.
+- Falta testar em jogo; precisa de campanha nova.
+
 ### Retratos únicos, primeira leva: os mortais
 
 - Vlad, Vilkas, Davakonus, Tiber, Carlos Magno, Drogo e Pepin têm rosto próprio, no estilo do CK2 mas diferente de qualquer outro personagem.
 - **Rostos que mudam com a história:** Davakonus ganha outro quando a Tiamat o toma; Tiber, quando funda o Domínio; Carlos Magno, quando é imperador e passa dos 50 anos; Drogo e Pepin, aos 16 anos.
 - Os outros filhos e filhas do Carlos Magno ganham um rosto de família aos 16 anos.
-- Os deuses vêm na segunda leva. Falta testar em jogo; precisa de campanha nova.
+- Falta testar em jogo; precisa de campanha nova.
 
 ### Correções do primeiro teste com a Última Vela
 
