@@ -2,6 +2,10 @@
 
 ## Em develop
 
+### Decisões de convidar gente para a corte
+- Durante o isolamento por epidemia, as decisões de convidar espião, comandante, diplomata, nobre, religioso e debutante não somem mais da lista: ficam apagadas, com o motivo.
+- Ainda não testado em jogo.
+
 ### Os gêmeos de Carlos Magno, mais simples
 - A história caiu de dez para cinco eventos: quem você cria, a resposta aos 16 anos, Drogo contra o Profeta, o ataque de Pepin e o fim da guerra.
 - Os pontos de confiança de Drogo e Pepin saíram do caminho do jogador. Uma escolha no começo decide: criar Drogo (ele fica mais forte) ou Pepin (metade do exército dele vai embora na guerra).

@@ -3,7 +3,6 @@ decisions = {
 	employ_soldier = {
 		ai_check_interval = 12
 		potential = {
-			in_seclusion = no
 			NOT = { government = zombie_horde }
 			# IA: so duque para cima, com ouro sobrando
 			trigger_if = {
@@ -30,6 +29,7 @@ decisions = {
 			}
 		}
 		allow = {
+			in_seclusion = no
 			prestige >= 15
 			scaled_wealth >= 0.25
 		}
@@ -84,7 +84,6 @@ decisions = {
 	employ_priest = {
 		ai_check_interval = 12
 		potential = {
-			in_seclusion = no
 			religion_allows_male_temple_holders = yes
 			NOT = { government = zombie_horde }
 			# IA: so duque para cima, com ouro sobrando
@@ -102,6 +101,7 @@ decisions = {
 			}
 		}
 		allow = {
+			in_seclusion = no
 			piety >= 15
 			wealth >= 10
 		}
@@ -196,7 +196,7 @@ decisions = {
 		ai_check_interval = 12
 
 		potential = {
-			NOT = { government = zombie_horde } in_seclusion = no
+			NOT = { government = zombie_horde }
 			religion_allows_female_temple_holders = yes
 			# IA: so duque para cima, com ouro sobrando
 			trigger_if = {
@@ -214,6 +214,7 @@ decisions = {
 		}
 
 		allow = {
+			in_seclusion = no
 			piety >= 15
 			wealth >= 10
 		}
@@ -310,7 +311,6 @@ decisions = {
 	employ_steward = {
 		ai_check_interval = 12
 		potential = {
-			in_seclusion = no
 			OR = {
 				has_law = true_cognatic_succession
 				has_law = cognatic_succession
@@ -332,6 +332,7 @@ decisions = {
 			}
 		}
 		allow = {
+			in_seclusion = no
 			prestige >= 15
 			scaled_wealth >= 0.25
 		}
@@ -395,7 +396,7 @@ decisions = {
 		ai_check_interval = 12
 
 		potential = {
-			NOT = { government = zombie_horde } in_seclusion = no
+			NOT = { government = zombie_horde }
 
 			OR = {
 				has_law = true_cognatic_succession
@@ -419,6 +420,7 @@ decisions = {
 		}
 
 		allow = {
+			in_seclusion = no
 			prestige >= 15
 			scaled_wealth >= 0.25
 		}
@@ -491,7 +493,6 @@ decisions = {
 	employ_diplomat = {
 		ai_check_interval = 12
 		potential = {
-			in_seclusion = no
 			NOT = { government = zombie_horde }
 			# IA: so duque para cima, com ouro sobrando
 			trigger_if = {
@@ -508,6 +509,7 @@ decisions = {
 			}
 		}
 		allow = {
+			in_seclusion = no
 			prestige >= 15
 			scaled_wealth >= 0.25
 		}
@@ -605,7 +607,6 @@ decisions = {
 	employ_spy = {
 		ai_check_interval = 12
 		potential = {
-			in_seclusion = no
 			NOT = { government = zombie_horde }
 			# IA: so duque para cima, com ouro sobrando
 			trigger_if = {
@@ -622,6 +623,7 @@ decisions = {
 			}
 		}
 		allow = {
+			in_seclusion = no
 			prestige >= 15
 			scaled_wealth >= 0.25
 		}
@@ -720,7 +722,6 @@ decisions = {
 		ai_check_interval = 12
 
 		potential = {
-			in_seclusion = no
 
 			NOR = {
 				has_law = enatic_cognatic_succession
@@ -747,6 +748,7 @@ decisions = {
 		}
 
 		allow = {
+			in_seclusion = no
 			scaled_wealth >= 0.20
 		}
 
