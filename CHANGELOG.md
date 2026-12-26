@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Drogo à frente do Pepin
+- Os traços do Pepin somavam bem mais combate que os do Drogo em todas as fases. Agora o Drogo fica à frente nas duas.
+- Aos 16 anos: Drogo ganha 40 de combate e 2 de marcial; Pepin, 30 e 2.
+- Portador da Tocha contra o Profeta: os traços do Drogo somam 220 de combate e 10 de marcial (250 e 13 se você o criou); os do Pepin, 180 e 9.
+- Os traços Blood of Karl e Fallen Carolingian valem o mesmo para o resto da família.
+- Em campanhas novas, o Drogo também nasce com atributos iniciais um pouco melhores que os do Pepin, menos em intriga.
+- Ainda não testado em jogo.
+
 ### Dracônicos menos invasores
 - A religião dracônica não pode mais usar Prepared Invasion, nem a IA nem os jogadores. Guerras desse tipo já começadas seguem até o fim.
 - Em saves antigos, os voluntários de invasões dracônicas em preparo vão embora ao carregar.
