@@ -2,6 +2,11 @@
 
 ## Em develop
 
+### Deuses sem defeitos de nascença
+- Deuses, semideuses e filhos de deuses não ficam mais com Inbred nem com outros defeitos de nascença, como Slow, Imbecile, Weak, Ugly, Clubfooted, Hunchback e Stutter.
+- Quem já nasceu com um deles é corrigido ao carregar o save.
+- Ainda não testado em jogo.
+
 ### Decisões de convidar gente para a corte
 - Durante o isolamento por epidemia, as decisões de convidar espião, comandante, diplomata, nobre, religioso e debutante não somem mais da lista: ficam apagadas, com o motivo.
 - Ainda não testado em jogo.

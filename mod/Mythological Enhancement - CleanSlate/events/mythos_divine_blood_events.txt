@@ -1,0 +1,46 @@
+# The Last Prayer: deuses imunes a consanguinidade e defeitos de nascenca. Gerado por last-prayer-geradores/divine_blood.py
+namespace = DIVBLOOD
+
+# Nascimento, maioridade e carregamento
+character_event = {
+	id = DIVBLOOD.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		divine_blood_flawed_trigger = yes
+	}
+
+	immediate = {
+		divine_blood_clean_effect = yes
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+# Ao carregar: a corte de cada governante
+character_event = {
+	id = DIVBLOOD.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ruler = yes
+		any_courtier = { divine_blood_flawed_trigger = yes }
+	}
+
+	immediate = {
+		any_courtier = {
+			limit = { divine_blood_flawed_trigger = yes }
+			divine_blood_clean_effect = yes
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
