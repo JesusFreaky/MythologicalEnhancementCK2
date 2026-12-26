@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## The Last Prayer, Fimbulwinter e The Last Candle (26/12/2026)
+
 ### Tela de escolha de era: textos e personagens (26/12/2026)
 
 - **Quatro eras com nome próprio**: The Last Candle (769), The Wolf Winter (867), The Iron Crowns (936) e The Blood Moon (1066). O título, a frase do topo e o texto de cada era contam o mundo do mod, e 769 é a campanha recomendada para começar.
