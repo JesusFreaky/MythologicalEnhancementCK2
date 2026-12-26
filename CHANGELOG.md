@@ -2,6 +2,19 @@
 
 ## Em develop
 
+### Fimbulwinter, etapa 1: Ragnarr em 769
+
+- **A saga do Ragnarr.** Quem joga com ele em 769 (ou a IA) escolhe o rumo logo no começo: fama, terra para os filhos ou o outro lado do mar. A história segue um capítulo por vez, com 12 encontros de estrada no caminho.
+- **Capítulos:** a serpente em volta da casa de Þóra e as calças fervidas em piche; Lagertha como comandante, senhora da casa ou ex-esposa; o enigma de Áslaug, filha de Sigurd; a bandeira do corvo; a subida do Sena até Paris, onde o rei de lá decide a resposta; e Ælla, o homem que coleciona cobras em York.
+- **Os filhos.** Björn, Ívarr, Halfdan, Ubbe e Sigurdr nascem por evento entre 771 e 786, cada um com o seu sinal. Aos dez anos você decide como criar cada um, e aos dezesseis ele vira o homem da lenda. Ragnarr precisa estar casado.
+- **Duas contas.** Fama e Amor dos Filhos. O amor decide se os irmãos ficam unidos ou brigam depois da morte do pai. A decisão "How the Song Goes So Far" mostra as duas contas e o que ainda falta.
+- **Os finais.** O poço das cobras, cantando; a velhice no banco junto ao fogo; ou a conta de Hel. Dá para escapar do poço. Cada final principal funda uma linhagem.
+- **A decisão "Two Ships to England"** abre em 795, depois que Ælla aparece.
+- **Os herdeiros.** Cada filho reage de um jeito à morte do pai. Quem jura vingança ganha direito sobre York e Northumberland, e o dono de York escolhe entre se preparar, entregar Ælla ou pagar.
+- **Hel.** A segunda opção do convite dela, em "The Cold Guest", agora tem um preço no futuro.
+- **Artefatos:** The Hairy Breeches, The Raven Banner e Áslaug's Shirt.
+- Precisa de campanha nova. Ainda não testado em jogo.
+
 ### The Last Prayer: Olimpo e Asgard
 
 - **Quem joga de helênico** escolhe entre o louro, os mistérios e a soberba, e vive até 19 histórias com os doze: Zeus à porta, a maçã, Ártemis, o cavalo de Poseidon, a caixa de Pandora, Sísifo, Prometeu e outras. O favor abre o fim da história. A soberba acumulada traz Nêmesis.

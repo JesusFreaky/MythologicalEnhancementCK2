@@ -1,0 +1,6738 @@
+namespace = FIMBUL
+# Mythological Enhancement: Fimbulwinter, a trama germanica. Gerado por fimbulwinter-geradores
+# 1-9 relogios | 100-199 Ragnarr | 200-239 os filhos
+
+# Comeco em 769: a escolha de rumo
+character_event = {
+	id = FIMBUL.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		year < 775
+		NOT = { has_character_flag = ragn_saga }
+	}
+
+	immediate = {
+		long_character_event = { id = FIMBUL.101 days = 18 }
+	}
+}
+
+# Relogio anual do Ragnarr: um capitulo por ano e, as vezes, uma historia de estrada
+character_event = {
+	id = FIMBUL.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		is_adult = yes
+		OR = {
+			religion = norse_pagan
+			religion = norse_pagan_reformed
+		}
+	}
+
+	immediate = {
+		save_global_event_target_as = ragn_ragnarr
+		if = {
+			limit = { ai = yes }
+			if = {
+				limit = { prisoner = yes }
+				imprison = no
+			}
+			if = {
+				limit = { trait = maimed }
+				remove_trait = maimed
+			}
+			if = {
+				limit = { trait = wounded }
+				remove_trait = wounded
+			}
+			if = {
+				limit = { wealth < 0 }
+				wealth = 100
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_character_flag = ragn_saga }
+				NOT = { year >= 800 }
+			}
+			long_character_event = { id = FIMBUL.101 days = 5 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = ragn_saga
+				prisoner = no
+				is_incapable = no
+			}
+			if = {
+				limit = {
+					year >= 770
+					NOT = { has_character_flag = ragn_c_lagertha }
+					c_268909 = {
+						is_alive = yes
+						is_married = ROOT
+					}
+				}
+				set_character_flag = ragn_c_lagertha
+				long_character_event = { id = FIMBUL.102 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 771
+					NOT = { has_character_flag = ragn_c_bjorn }
+					any_spouse = { is_alive = yes }
+				}
+				set_character_flag = ragn_c_bjorn
+				long_character_event = { id = FIMBUL.130 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 772
+					NOT = { has_character_flag = ragn_c_snake }
+				}
+				set_character_flag = ragn_c_snake
+				long_character_event = { id = FIMBUL.110 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 776
+					NOT = { has_character_flag = ragn_c_aslaug }
+				}
+				set_character_flag = ragn_c_aslaug
+				long_character_event = { id = FIMBUL.120 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 779
+					NOT = { has_character_flag = ragn_c_ivar }
+					is_married = yes
+				}
+				set_character_flag = ragn_c_ivar
+				long_character_event = { id = FIMBUL.131 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 781
+					NOT = { has_character_flag = ragn_c_halfdan }
+					is_married = yes
+				}
+				set_character_flag = ragn_c_halfdan
+				long_character_event = { id = FIMBUL.132 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 782
+					NOT = { has_character_flag = ragn_c_banner }
+				}
+				set_character_flag = ragn_c_banner
+				long_character_event = { id = FIMBUL.140 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 783
+					NOT = { has_character_flag = ragn_c_ubbe }
+					is_married = yes
+				}
+				set_character_flag = ragn_c_ubbe
+				long_character_event = { id = FIMBUL.133 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 784
+					NOT = { has_character_flag = ragn_c_paris }
+					war = no
+					is_landed = yes
+					c_paris = {
+						holder_scope = {
+							top_liege = { NOT = { character = ROOT } }
+						}
+					}
+				}
+				set_character_flag = ragn_c_paris
+				long_character_event = { id = FIMBUL.150 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 786
+					NOT = { has_character_flag = ragn_c_sigurd }
+					is_married = yes
+				}
+				set_character_flag = ragn_c_sigurd
+				long_character_event = { id = FIMBUL.134 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 788
+					NOT = { has_character_flag = ragn_c_aella }
+					c_york = {
+						holder_scope = { NOT = { character = ROOT } }
+					}
+				}
+				set_character_flag = ragn_c_aella
+				long_character_event = { id = FIMBUL.160 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 797
+					NOT = { has_character_flag = ragn_c_hel }
+					has_character_flag = ragn_hel_deal
+				}
+				set_character_flag = ragn_c_hel
+				long_character_event = { id = FIMBUL.165 days = 15 random = 60 }
+			}
+			else_if = {
+				limit = {
+					year >= 812
+					NOT = { has_character_flag = ragn_c_old }
+					NOT = { has_character_flag = ragn_end_set }
+				}
+				set_character_flag = ragn_c_old
+				long_character_event = { id = FIMBUL.170 days = 15 random = 60 }
+			}
+			random = {
+				chance = 45
+				character_event = { id = FIMBUL.4 days = 150 random = 60 }
+			}
+			# A IA parte para a Inglaterra depois de ouvir falar do poco
+			if = {
+				limit = {
+					ai = yes
+					year >= 800
+					has_character_flag = ragn_c_aella
+					NOT = { has_character_flag = ragn_end_set }
+					NOT = { has_character_flag = ragn_sailed }
+					war = no
+				}
+				random = {
+					chance = 20
+					set_character_flag = ragn_sailed
+					long_character_event = { id = FIMBUL.161 days = 100 }
+				}
+			}
+		}
+	}
+}
+
+# Historias de estrada do Ragnarr: uma vez cada
+character_event = {
+	id = FIMBUL.4
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		prisoner = no
+		is_alive = yes
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_181 }
+						war = no
+					}
+				}
+				set_character_flag = ragn_r_181
+				long_character_event = { id = FIMBUL.181 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_182 }
+						has_character_flag = ragn_has_bjorn
+						year >= 783
+					}
+				}
+				set_character_flag = ragn_r_182
+				long_character_event = { id = FIMBUL.182 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_183 }
+					}
+				}
+				set_character_flag = ragn_r_183
+				long_character_event = { id = FIMBUL.183 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_184 }
+					}
+				}
+				set_character_flag = ragn_r_184
+				long_character_event = { id = FIMBUL.184 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_185 }
+						war = no
+					}
+				}
+				set_character_flag = ragn_r_185
+				long_character_event = { id = FIMBUL.185 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_186 }
+					}
+				}
+				set_character_flag = ragn_r_186
+				long_character_event = { id = FIMBUL.186 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_187 }
+					}
+				}
+				set_character_flag = ragn_r_187
+				long_character_event = { id = FIMBUL.187 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_188 }
+						has_character_flag = ragn_lagertha_left
+						c_268909 = { is_alive = yes }
+					}
+				}
+				set_character_flag = ragn_r_188
+				long_character_event = { id = FIMBUL.188 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_189 }
+					}
+				}
+				set_character_flag = ragn_r_189
+				long_character_event = { id = FIMBUL.189 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_190 }
+						has_artifact = ragn_breeches
+					}
+				}
+				set_character_flag = ragn_r_190
+				long_character_event = { id = FIMBUL.190 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_191 }
+						year >= 794
+						has_character_flag = ragn_has_bjorn
+					}
+				}
+				set_character_flag = ragn_r_191
+				long_character_event = { id = FIMBUL.191 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NAND = {
+						NOT = { has_character_flag = ragn_r_192 }
+						has_character_flag = ragn_aslaug_here
+						event_target:ragn_aslaug = { is_alive = yes }
+					}
+				}
+				set_character_flag = ragn_r_192
+				long_character_event = { id = FIMBUL.192 }
+			}
+			5 = {
+			}
+		}
+	}
+}
+
+# Ragnarr: a escolha de rumo
+long_character_event = {
+	id = FIMBUL.101
+	title = EVTNAME_FIMBUL_101
+	desc = EVTDESC_FIMBUL_101
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		NOT = { has_character_flag = ragn_saga }
+	}
+
+	immediate = {
+		set_character_flag = ragn_saga
+		set_global_flag = ragn_saga_on
+		save_global_event_target_as = ragn_ragnarr
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_101
+		custom_tooltip = { text = ragn_how_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_way_fame_mod
+				}
+				remove_character_modifier = ragn_way_fame_mod
+			}
+		}
+		add_character_modifier = { name = ragn_way_fame_mod duration = -1 }
+		hidden_effect = {
+			set_character_flag = ragn_way_fame
+		}
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		ai_chance = {
+			factor = 45
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_101
+		custom_tooltip = { text = ragn_how_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_way_land_mod
+				}
+				remove_character_modifier = ragn_way_land_mod
+			}
+		}
+		add_character_modifier = { name = ragn_way_land_mod duration = -1 }
+		hidden_effect = {
+			set_character_flag = ragn_way_land
+		}
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_101
+		custom_tooltip = { text = ragn_how_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_way_sea_mod
+				}
+				remove_character_modifier = ragn_way_sea_mod
+			}
+		}
+		add_character_modifier = { name = ragn_way_sea_mod duration = -1 }
+		hidden_effect = {
+			set_character_flag = ragn_way_sea
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+# Lagertha, o urso e o cao
+long_character_event = {
+	id = FIMBUL.102
+	title = EVTNAME_FIMBUL_102
+	desc = EVTDESC_FIMBUL_102
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		c_268909 = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_102
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_wing
+				}
+				remove_character_modifier = ragn_wing
+			}
+		}
+		add_character_modifier = { name = ragn_wing duration = -1 }
+		hidden_effect = {
+			set_character_flag = ragn_lagertha_wing
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			c_268909 = { add_trait = shieldmaiden }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_102
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_hearth
+				}
+				remove_character_modifier = ragn_hearth
+			}
+		}
+		add_character_modifier = { name = ragn_hearth duration = -1 }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_102
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_bear_scar
+				}
+				remove_character_modifier = ragn_bear_scar
+			}
+		}
+		add_character_modifier = { name = ragn_bear_scar years = 10 }
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 200
+		hidden_effect = {
+			c_268909 = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A serpente em volta da casa de Thora
+long_character_event = {
+	id = FIMBUL.110
+	title = EVTNAME_FIMBUL_110
+	desc = EVTDESC_FIMBUL_110
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_110
+		custom_tooltip = { text = ragn_snake_tt }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.111 days = 20 }
+		}
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_110
+		wealth = -75
+		custom_tooltip = { text = ragn_snake_men_tt }
+		wealth = 200
+		prestige = -50
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 0
+				NOT = { wealth = 75 }
+			}
+			modifier = {
+				factor = 5
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_110
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_burned
+				}
+				remove_character_modifier = ragn_burned
+			}
+		}
+		add_character_modifier = { name = ragn_burned years = 10 }
+		wealth = 100
+		custom_tooltip = { text = ragn_fame_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -2 }
+		}
+		add_trait = cruel
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				trait = cruel
+			}
+		}
+	}
+}
+
+# A luta com a serpente
+long_character_event = {
+	id = FIMBUL.111
+	title = EVTNAME_FIMBUL_111
+	desc = EVTDESC_FIMBUL_111
+	picture = GFX_evt_dragon_meeting
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_111
+		random_list = {
+			65 = {
+				modifier = {
+					factor = 2
+					combat_rating >= 100
+				}
+				if = {
+					limit = {
+						NOT = { has_artifact = ragn_breeches }
+					}
+					add_artifact = ragn_breeches
+				}
+				custom_tooltip = { text = ragn_fame_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 3 }
+				}
+				prestige = 500
+				hidden_effect = {
+					set_character_flag = ragn_snake_dead
+				}
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.112 days = 5 }
+				}
+			}
+			35 = {
+				add_trait = wounded
+				custom_tooltip = { text = ragn_fame_up_1_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 1 }
+				}
+				hidden_effect = {
+					set_character_flag = ragn_snake_again
+				}
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.113 days = 60 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_111
+		random_list = {
+			75 = {
+				if = {
+					limit = {
+						NOT = { has_artifact = ragn_breeches }
+					}
+					add_artifact = ragn_breeches
+				}
+				custom_tooltip = { text = ragn_fame_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 3 }
+				}
+				prestige = 500
+				hidden_effect = {
+					set_character_flag = ragn_snake_dead
+				}
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.112 days = 5 }
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_bear_scar
+						}
+						remove_character_modifier = ragn_bear_scar
+					}
+				}
+				add_character_modifier = { name = ragn_bear_scar years = 3 }
+			}
+			25 = {
+				add_trait = wounded
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.113 days = 60 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = patient
+			}
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+		}
+	}
+}
+
+# A segunda tentativa
+long_character_event = {
+	id = FIMBUL.113
+	title = EVTNAME_FIMBUL_113
+	desc = EVTDESC_FIMBUL_113
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_113
+		if = {
+			limit = {
+				NOT = { has_artifact = ragn_breeches }
+			}
+			add_artifact = ragn_breeches
+		}
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 300
+		add_trait = scarred
+		hidden_effect = {
+			set_character_flag = ragn_snake_dead
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.112 days = 20 }
+		}
+		ai_chance = {
+			factor = 9
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_113
+		custom_tooltip = { text = ragn_fame_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -2 }
+		}
+		prestige = -200
+		hidden_effect = {
+			remove_trait = wounded
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 8
+				trait = craven
+			}
+		}
+	}
+}
+
+# O premio: Thora e o ouro
+long_character_event = {
+	id = FIMBUL.112
+	title = EVTNAME_FIMBUL_112
+	desc = EVTDESC_FIMBUL_112
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_112
+		wealth = 300
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_thora_gold
+				}
+				remove_character_modifier = ragn_thora_gold
+			}
+		}
+		add_character_modifier = { name = ragn_thora_gold years = 10 }
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_thora_tt }
+		hidden_effect = {
+			create_character = {
+				name = "Þóra"
+				age = 19
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 9 martial = 3 stewardship = 8 intrigue = 4 learning = 7 }
+				trait = attractive
+				trait = kind
+				trait = patient
+				trait = gregarious
+			}
+			new_character = {
+				save_global_event_target_as = ragn_thora
+				ROOT = { add_consort = PREV }
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					c_268909 = {
+						is_alive = yes
+						is_married = ROOT
+					}
+				}
+				long_character_event = { id = FIMBUL.114 days = 30 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				trait = lustful
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_112
+		wealth = 400
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = 100
+		hidden_effect = {
+			if = {
+				limit = {
+					c_268909 = { is_alive = yes }
+				}
+				c_268909 = {
+					opinion = {
+						modifier = ragn_kept_word
+						who = ROOT
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				trait = chaste
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_112
+		prestige = 500
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		piety = 100
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 4
+				trait = charitable
+			}
+		}
+	}
+}
+
+# Lagertha faz as malas
+long_character_event = {
+	id = FIMBUL.114
+	title = EVTNAME_FIMBUL_114
+	desc = EVTDESC_FIMBUL_114
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		c_268909 = {
+			is_alive = yes
+			is_married = ROOT
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_114
+		random_list = {
+			60 = {
+				modifier = {
+					factor = 2
+					diplomacy >= 10
+				}
+				prestige = -150
+				custom_tooltip = { text = ragn_sons_up_2_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_sons value = 2 }
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_quiet_house
+						}
+						remove_character_modifier = ragn_quiet_house
+					}
+				}
+				add_character_modifier = { name = ragn_quiet_house years = 5 }
+			}
+			40 = {
+				hidden_effect = {
+					set_character_flag = ragn_lagertha_left
+				}
+				custom_tooltip = { text = ragn_left_tt }
+				hidden_effect = {
+					c_268909 = {
+						ROOT = { remove_spouse = PREV }
+					}
+				}
+				hidden_effect = {
+					remove_character_modifier = ragn_wing
+					remove_character_modifier = ragn_hearth
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_114
+		wealth = -50
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_lagertha_left
+			set_character_flag = ragn_lagertha_friend
+		}
+		custom_tooltip = { text = ragn_left_ok_tt }
+		hidden_effect = {
+			c_268909 = {
+				ROOT = { remove_spouse = PREV }
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+			remove_character_modifier = ragn_wing
+			remove_character_modifier = ragn_hearth
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_114
+		custom_tooltip = { text = ragn_fame_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -1 }
+		}
+		custom_tooltip = { text = ragn_sons_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -2 }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_lagertha_left
+		}
+		hidden_effect = {
+			c_268909 = {
+				ROOT = { remove_spouse = PREV }
+				opinion = {
+					modifier = ragn_left_her
+					who = ROOT
+				}
+			}
+			remove_character_modifier = ragn_wing
+			remove_character_modifier = ragn_hearth
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+		}
+	}
+}
+
+# O pao queimado
+long_character_event = {
+	id = FIMBUL.120
+	title = EVTNAME_FIMBUL_120
+	desc = EVTDESC_FIMBUL_120
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_120
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.121 days = 10 }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_120
+		wealth = -20
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_kraka
+				}
+				remove_character_modifier = ragn_kraka
+			}
+		}
+		add_character_modifier = { name = ragn_kraka years = 5 }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.121 days = 10 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_120
+		prestige = 50
+		custom_tooltip = { text = ragn_noaslaug_tt }
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# Nem vestida nem nua
+long_character_event = {
+	id = FIMBUL.121
+	title = EVTNAME_FIMBUL_121
+	desc = EVTDESC_FIMBUL_121
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_121
+		custom_tooltip = { text = ragn_aslaug_tt }
+		hidden_effect = {
+			create_character = {
+				name = "Áslaug"
+				age = 20
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 11 martial = 9 stewardship = 10 intrigue = 9 learning = 14 }
+				trait = genius_1
+				trait = attractive
+				trait = patient
+				trait = proud
+				trait = mystic
+			}
+			new_character = {
+				save_global_event_target_as = ragn_aslaug
+				set_character_flag = ragn_aslaug
+				ROOT = {
+					set_character_flag = ragn_aslaug_here
+					if = {
+						limit = { is_married = yes }
+						add_consort = PREV
+					}
+					else = {
+						add_spouse = PREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_kraka
+				}
+				remove_character_modifier = ragn_kraka
+			}
+		}
+		add_character_modifier = { name = ragn_kraka years = 5 }
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.122 days = 700 }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_121
+		custom_tooltip = { text = ragn_aslaug_c_tt }
+		hidden_effect = {
+			create_character = {
+				name = "Áslaug"
+				age = 20
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = ROOT
+				attributes = { diplomacy = 11 martial = 9 stewardship = 10 intrigue = 9 learning = 14 }
+				trait = genius_1
+				trait = attractive
+				trait = patient
+				trait = proud
+				trait = mystic
+			}
+			new_character = {
+				save_global_event_target_as = ragn_aslaug
+				set_character_flag = ragn_aslaug
+				ROOT = {
+					set_character_flag = ragn_aslaug_here
+				}
+			}
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		change_learning = 1
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.122 days = 700 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 4
+				trait = chaste
+			}
+		}
+	}
+}
+
+# A filha de Sigurd
+long_character_event = {
+	id = FIMBUL.122
+	title = EVTNAME_FIMBUL_122
+	desc = EVTDESC_FIMBUL_122
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_aslaug_here
+		event_target:ragn_aslaug = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_122
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_aslaug_mod
+				}
+				remove_character_modifier = ragn_aslaug_mod
+			}
+		}
+		add_character_modifier = { name = ragn_aslaug_mod duration = -1 }
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_aslaug_true
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = ragn_shirt }
+			}
+			add_artifact = ragn_shirt
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_122
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_aslaug_mod
+				}
+				remove_character_modifier = ragn_aslaug_mod
+			}
+		}
+		add_character_modifier = { name = ragn_aslaug_mod duration = -1 }
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_aslaug_true
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_122
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_aslaug_mod
+				}
+				remove_character_modifier = ragn_aslaug_mod
+			}
+		}
+		add_character_modifier = { name = ragn_aslaug_mod duration = -1 }
+		hidden_effect = {
+			set_character_flag = ragn_aslaug_true
+			set_character_flag = ragn_sigurd_known
+		}
+		prestige = 300
+		custom_tooltip = { text = ragn_spain_tt }
+		hidden_effect = {
+			any_playable_ruler = {
+				limit = { trait = dragon }
+				opinion = {
+					modifier = ragn_laughed
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# Nasce o Bjorn
+long_character_event = {
+	id = FIMBUL.130
+	title = EVTNAME_FIMBUL_130
+	desc = EVTDESC_FIMBUL_130
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				c_268909 = {
+					is_alive = yes
+					is_married = ROOT
+				}
+			}
+			c_268909 = { save_event_target_as = ragn_mother }
+		}
+		else_if = {
+			limit = { is_married = yes }
+			random_spouse = { save_event_target_as = ragn_mother }
+		}
+		create_character = {
+			name = "Björn"
+			age = 0
+			female = no
+			dynasty = ROOT
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 5 martial = 9 stewardship = 4 intrigue = 3 learning = 5 }
+			trait = strong_1
+		}
+		new_character = {
+			set_father = ROOT
+			if = {
+				limit = { event_target:ragn_mother = { is_alive = yes } }
+				set_mother = event_target:ragn_mother
+			}
+			set_character_flag = ragn_son
+			set_character_flag = ragn_son_bjorn
+			save_global_event_target_as = ragn_bjorn
+			character_event = { id = FIMBUL.11 days = 5850 }
+		}
+		set_character_flag = ragn_has_bjorn
+		long_character_event = { id = FIMBUL.141 days = 3650 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_130
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_130
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = 50
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_130
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		custom_tooltip = { text = ragn_bjorn_iron_tt }
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				set_character_flag = ragn_told
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+}
+
+# Nasce o Ivarr
+long_character_event = {
+	id = FIMBUL.131
+	title = EVTNAME_FIMBUL_131
+	desc = {
+		text = EVTDESC_FIMBUL_131_a
+		trigger = {
+			has_character_flag = ragn_aslaug_here
+			event_target:ragn_aslaug = { is_alive = yes }
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_131_b
+		trigger = {
+			NOT = {
+				AND = {
+					has_character_flag = ragn_aslaug_here
+					event_target:ragn_aslaug = { is_alive = yes }
+				}
+			}
+		}
+	}
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = ragn_aslaug_here
+				event_target:ragn_aslaug = { is_alive = yes }
+				event_target:ragn_aslaug = {
+					OR = {
+						is_married = ROOT
+						is_consort = ROOT
+					}
+				}
+			}
+			event_target:ragn_aslaug = { save_event_target_as = ragn_mother }
+		}
+		else_if = {
+			limit = { is_married = yes }
+			random_spouse = { save_event_target_as = ragn_mother }
+		}
+		create_character = {
+			name = "Ívarr"
+			age = 0
+			female = no
+			dynasty = ROOT
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 5 martial = 8 stewardship = 6 intrigue = 9 learning = 6 }
+			trait = genius_1
+			trait = clubfooted
+		}
+		new_character = {
+			set_father = ROOT
+			if = {
+				limit = { event_target:ragn_mother = { is_alive = yes } }
+				set_mother = event_target:ragn_mother
+			}
+			set_character_flag = ragn_son
+			set_character_flag = ragn_son_ivar
+			save_global_event_target_as = ragn_ivar
+			character_event = { id = FIMBUL.12 days = 5850 }
+		}
+		set_character_flag = ragn_has_ivar
+		long_character_event = { id = FIMBUL.142 days = 3650 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_131
+		custom_tooltip = { text = ragn_sons_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 3 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_131
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		change_learning = 1
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				change_learning = 2
+				change_intrigue = 1
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 3
+				trait = scholar
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_131
+		custom_tooltip = { text = ragn_sons_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -3 }
+		}
+		prestige = 50
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				set_character_flag = ragn_hidden
+				change_intrigue = 3
+			}
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+		}
+	}
+}
+
+# Nasce o Halfdan
+long_character_event = {
+	id = FIMBUL.132
+	title = EVTNAME_FIMBUL_132
+	desc = EVTDESC_FIMBUL_132
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = ragn_aslaug_here
+				event_target:ragn_aslaug = { is_alive = yes }
+				event_target:ragn_aslaug = {
+					OR = {
+						is_married = ROOT
+						is_consort = ROOT
+					}
+				}
+			}
+			event_target:ragn_aslaug = { save_event_target_as = ragn_mother }
+		}
+		else_if = {
+			limit = { is_married = yes }
+			random_spouse = { save_event_target_as = ragn_mother }
+		}
+		create_character = {
+			name = "Halfdan"
+			age = 0
+			female = no
+			dynasty = ROOT
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 5 martial = 7 stewardship = 8 intrigue = 4 learning = 4 }
+			trait = quick_1
+		}
+		new_character = {
+			set_father = ROOT
+			if = {
+				limit = { event_target:ragn_mother = { is_alive = yes } }
+				set_mother = event_target:ragn_mother
+			}
+			set_character_flag = ragn_son
+			set_character_flag = ragn_son_halfdan
+			save_global_event_target_as = ragn_halfdan
+			character_event = { id = FIMBUL.13 days = 5850 }
+		}
+		set_character_flag = ragn_has_halfdan
+		long_character_event = { id = FIMBUL.143 days = 3650 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_132
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		piety = 25
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_132
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_halfdan_tt }
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				change_stewardship = 2
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_132
+		prestige = 50
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Nasce o Ubbe
+long_character_event = {
+	id = FIMBUL.133
+	title = EVTNAME_FIMBUL_133
+	desc = EVTDESC_FIMBUL_133
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = ragn_aslaug_here
+				event_target:ragn_aslaug = { is_alive = yes }
+				event_target:ragn_aslaug = {
+					OR = {
+						is_married = ROOT
+						is_consort = ROOT
+					}
+				}
+			}
+			event_target:ragn_aslaug = { save_event_target_as = ragn_mother }
+		}
+		else_if = {
+			limit = { is_married = yes }
+			random_spouse = { save_event_target_as = ragn_mother }
+		}
+		create_character = {
+			name = "Ubbe"
+			age = 0
+			female = no
+			dynasty = ROOT
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 4 martial = 8 stewardship = 4 intrigue = 3 learning = 3 }
+			trait = strong_1
+		}
+		new_character = {
+			set_father = ROOT
+			if = {
+				limit = { event_target:ragn_mother = { is_alive = yes } }
+				set_mother = event_target:ragn_mother
+			}
+			set_character_flag = ragn_son
+			set_character_flag = ragn_son_ubbe
+			save_global_event_target_as = ragn_ubbe
+			character_event = { id = FIMBUL.14 days = 5850 }
+		}
+		set_character_flag = ragn_has_ubbe
+		long_character_event = { id = FIMBUL.144 days = 3400 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_133
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 8 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_133
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				change_martial = 2
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+}
+
+# Nasce o Sigurdr
+long_character_event = {
+	id = FIMBUL.134
+	title = EVTNAME_FIMBUL_134
+	desc = {
+		text = EVTDESC_FIMBUL_134_a
+		trigger = {
+			has_character_flag = ragn_aslaug_true
+			has_character_flag = ragn_aslaug_here
+			event_target:ragn_aslaug = { is_alive = yes }
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_134_b
+		trigger = {
+			NOT = {
+				AND = {
+					has_character_flag = ragn_aslaug_true
+					has_character_flag = ragn_aslaug_here
+					event_target:ragn_aslaug = { is_alive = yes }
+				}
+			}
+		}
+	}
+	picture = GFX_evt_birth
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_character_flag = ragn_aslaug_here
+				event_target:ragn_aslaug = { is_alive = yes }
+				event_target:ragn_aslaug = {
+					OR = {
+						is_married = ROOT
+						is_consort = ROOT
+					}
+				}
+			}
+			event_target:ragn_aslaug = { save_event_target_as = ragn_mother }
+		}
+		else_if = {
+			limit = { is_married = yes }
+			random_spouse = { save_event_target_as = ragn_mother }
+		}
+		create_character = {
+			name = "Sigurdr"
+			age = 0
+			female = no
+			dynasty = ROOT
+			random_traits = no
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 7 martial = 6 stewardship = 7 intrigue = 5 learning = 7 }
+			trait = quick_1
+		}
+		new_character = {
+			set_father = ROOT
+			if = {
+				limit = { event_target:ragn_mother = { is_alive = yes } }
+				set_mother = event_target:ragn_mother
+			}
+			set_character_flag = ragn_son
+			set_character_flag = ragn_son_sigurd
+			save_global_event_target_as = ragn_sigurd
+			character_event = { id = FIMBUL.15 days = 5850 }
+		}
+		set_character_flag = ragn_has_sigurd
+		long_character_event = { id = FIMBUL.145 days = 3650 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_134
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 200
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_134
+		custom_tooltip = { text = ragn_fame_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 3 }
+		}
+		custom_tooltip = { text = ragn_sigurd_tt }
+		hidden_effect = {
+			any_playable_ruler = {
+				limit = { trait = dragon }
+				opinion = {
+					modifier = ragn_laughed
+					who = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_134
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		piety = 50
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Criacao do Bjorn
+long_character_event = {
+	id = FIMBUL.141
+	title = EVTNAME_FIMBUL_141
+	desc = EVTDESC_FIMBUL_141
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_bjorn
+		event_target:ragn_bjorn = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_141
+		custom_tooltip = { text = ragn_near_tt }
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				add_character_modifier = { name = ragn_near duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_141
+		custom_tooltip = { text = ragn_proud_tt }
+		custom_tooltip = { text = ragn_sons_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				add_character_modifier = { name = ragn_proud duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_141
+		custom_tooltip = { text = ragn_ship_tt }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		wealth = -50
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				add_character_modifier = { name = ragn_ship duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# Criacao do Ivarr
+long_character_event = {
+	id = FIMBUL.142
+	title = EVTNAME_FIMBUL_142
+	desc = EVTDESC_FIMBUL_142
+	picture = GFX_evt_war_planning
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_ivar
+		event_target:ragn_ivar = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_142
+		custom_tooltip = { text = ragn_near_tt }
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				add_character_modifier = { name = ragn_near duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_142
+		custom_tooltip = { text = ragn_proud_tt }
+		custom_tooltip = { text = ragn_sons_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				add_character_modifier = { name = ragn_proud duration = -1 }
+			}
+		}
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				change_martial = 1
+				change_intrigue = 1
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_142
+		custom_tooltip = { text = ragn_ship_tt }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		wealth = -50
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				add_character_modifier = { name = ragn_ship duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# Criacao do Halfdan
+long_character_event = {
+	id = FIMBUL.143
+	title = EVTNAME_FIMBUL_143
+	desc = EVTDESC_FIMBUL_143
+	picture = GFX_evt_castle_garden
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_halfdan
+		event_target:ragn_halfdan = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_143
+		custom_tooltip = { text = ragn_near_tt }
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				add_character_modifier = { name = ragn_near duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_143
+		custom_tooltip = { text = ragn_proud_tt }
+		custom_tooltip = { text = ragn_sons_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				add_character_modifier = { name = ragn_proud duration = -1 }
+			}
+		}
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				change_martial = 1
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_143
+		custom_tooltip = { text = ragn_ship_tt }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		wealth = -50
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				add_character_modifier = { name = ragn_ship duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# Criacao do Ubbe
+long_character_event = {
+	id = FIMBUL.144
+	title = EVTNAME_FIMBUL_144
+	desc = EVTDESC_FIMBUL_144
+	picture = GFX_evt_child_sword
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_ubbe
+		event_target:ragn_ubbe = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_144
+		custom_tooltip = { text = ragn_near_tt }
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				add_character_modifier = { name = ragn_near duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_144
+		custom_tooltip = { text = ragn_proud_tt }
+		custom_tooltip = { text = ragn_sons_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				add_character_modifier = { name = ragn_proud duration = -1 }
+			}
+		}
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				change_martial = 1
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_144
+		custom_tooltip = { text = ragn_ship_tt }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		wealth = -50
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				add_character_modifier = { name = ragn_ship duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# Criacao do Sigurdr
+long_character_event = {
+	id = FIMBUL.145
+	title = EVTNAME_FIMBUL_145
+	desc = EVTDESC_FIMBUL_145
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_sigurd
+		event_target:ragn_sigurd = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_145
+		custom_tooltip = { text = ragn_near_tt }
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				add_character_modifier = { name = ragn_near duration = -1 }
+			}
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_145
+		custom_tooltip = { text = ragn_proud_tt }
+		custom_tooltip = { text = ragn_sons_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				add_character_modifier = { name = ragn_proud duration = -1 }
+			}
+		}
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				change_intrigue = 1
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_145
+		custom_tooltip = { text = ragn_ship_tt }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		wealth = -50
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				add_character_modifier = { name = ragn_ship duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# Bjorn faz 16 anos
+character_event = {
+	id = FIMBUL.11
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son_bjorn
+	}
+
+	immediate = {
+		add_trait = brave
+		add_trait = viking
+		add_character_modifier = { name = ragn_bjorn_iron duration = -1 }
+		give_nickname = nick_ironside
+		if = {
+			limit = {
+				has_character_flag = ragn_told
+			}
+			change_martial = 2
+		}
+		if = {
+			limit = {
+				c_163109 = { is_alive = yes }
+				c_163109 = { has_character_flag = ragn_saga }
+			}
+			c_163109 = { long_character_event = { id = FIMBUL.146 days = 20 } }
+		}
+	}
+}
+
+# Ivarr faz 16 anos
+character_event = {
+	id = FIMBUL.12
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son_ivar
+	}
+
+	immediate = {
+		add_trait = brave
+		add_trait = ambitious
+		add_trait = viking
+		add_character_modifier = { name = ragn_ivar_shield duration = -1 }
+		give_nickname = nick_the_boneless
+		if = {
+			limit = {
+				has_character_flag = ragn_hidden
+			}
+			add_trait = cruel
+		}
+		if = {
+			limit = {
+				c_163109 = { is_alive = yes }
+				c_163109 = { has_character_flag = ragn_saga }
+			}
+			c_163109 = { long_character_event = { id = FIMBUL.147 days = 20 } }
+		}
+	}
+}
+
+# Halfdan faz 16 anos
+character_event = {
+	id = FIMBUL.13
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son_halfdan
+	}
+
+	immediate = {
+		add_trait = diligent
+		add_trait = viking
+		add_character_modifier = { name = ragn_halfdan_plough duration = -1 }
+		give_nickname = nick_whiteshirt
+		if = {
+			limit = {
+				c_163109 = { is_alive = yes }
+				c_163109 = { has_character_flag = ragn_saga }
+			}
+			c_163109 = { long_character_event = { id = FIMBUL.148 days = 20 } }
+		}
+	}
+}
+
+# Ubbe faz 16 anos
+character_event = {
+	id = FIMBUL.14
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son_ubbe
+	}
+
+	immediate = {
+		add_trait = brave
+		add_trait = wroth
+		add_trait = viking
+		add_character_modifier = { name = ragn_ubbe_axe duration = -1 }
+		give_nickname = nick_ironfist
+		if = {
+			limit = {
+				c_163109 = { is_alive = yes }
+				c_163109 = { has_character_flag = ragn_saga }
+			}
+			c_163109 = { long_character_event = { id = FIMBUL.149 days = 20 } }
+		}
+	}
+}
+
+# Sigurdr faz 16 anos
+character_event = {
+	id = FIMBUL.15
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son_sigurd
+	}
+
+	immediate = {
+		add_trait = gregarious
+		add_trait = diligent
+		add_trait = viking
+		add_character_modifier = { name = ragn_sigurd_eye duration = -1 }
+		give_nickname = nick_snake_in_the_eye
+		if = {
+			limit = {
+				c_163109 = { is_alive = yes }
+				c_163109 = { has_character_flag = ragn_saga }
+			}
+			c_163109 = { long_character_event = { id = FIMBUL.135 days = 20 } }
+		}
+	}
+}
+
+# bjorn: homem feito
+long_character_event = {
+	id = FIMBUL.146
+	title = EVTNAME_FIMBUL_146
+	desc = EVTDESC_FIMBUL_146
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_bjorn
+		event_target:ragn_bjorn = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_146
+		wealth = -100
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_gave_ship_tt }
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				wealth = 100
+				prestige = 300
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_146
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = -50
+		custom_tooltip = { text = ragn_gave_word_tt }
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 3 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_146
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				set_character_flag = ragn_south
+				change_learning = 1
+			}
+		}
+		custom_tooltip = { text = ragn_south_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+}
+
+# ivar: homem feito
+long_character_event = {
+	id = FIMBUL.147
+	title = EVTNAME_FIMBUL_147
+	desc = EVTDESC_FIMBUL_147
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_ivar
+		event_target:ragn_ivar = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_147
+		wealth = -100
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_gave_ship_tt }
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				wealth = 100
+				prestige = 300
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_147
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = -50
+		custom_tooltip = { text = ragn_gave_word_tt }
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 3 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_147
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		change_intrigue = 1
+		hidden_effect = {
+			event_target:ragn_ivar = {
+				change_diplomacy = 1
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# halfdan: homem feito
+long_character_event = {
+	id = FIMBUL.148
+	title = EVTNAME_FIMBUL_148
+	desc = EVTDESC_FIMBUL_148
+	picture = GFX_evt_peasants
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_halfdan
+		event_target:ragn_halfdan = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_148
+		wealth = -100
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_gave_ship_tt }
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				wealth = 100
+				prestige = 300
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_148
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = -50
+		custom_tooltip = { text = ragn_gave_word_tt }
+		hidden_effect = {
+			event_target:ragn_halfdan = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 3 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_148
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		change_stewardship = 1
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+}
+
+# ubbe: homem feito
+long_character_event = {
+	id = FIMBUL.149
+	title = EVTNAME_FIMBUL_149
+	desc = EVTDESC_FIMBUL_149
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_ubbe
+		event_target:ragn_ubbe = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_149
+		wealth = -100
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_gave_ship_tt }
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				wealth = 100
+				prestige = 300
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_149
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = -50
+		custom_tooltip = { text = ragn_gave_word_tt }
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 3 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_149
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		prestige = 50
+		hidden_effect = {
+			event_target:ragn_ubbe = {
+				change_learning = 1
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# sigurd: homem feito
+long_character_event = {
+	id = FIMBUL.135
+	title = EVTNAME_FIMBUL_135
+	desc = EVTDESC_FIMBUL_135
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_has_sigurd
+		event_target:ragn_sigurd = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_135
+		wealth = -100
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_gave_ship_tt }
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				wealth = 100
+				prestige = 300
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_135
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		prestige = -50
+		custom_tooltip = { text = ragn_gave_word_tt }
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 3 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_135
+		change_diplomacy = 1
+		hidden_effect = {
+			event_target:ragn_sigurd = {
+				prestige = 200
+				change_diplomacy = 1
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+}
+
+# A bandeira do corvo
+long_character_event = {
+	id = FIMBUL.140
+	title = EVTNAME_FIMBUL_140
+	desc = EVTDESC_FIMBUL_140
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_140
+		if = {
+			limit = {
+				NOT = { has_artifact = ragn_banner }
+			}
+			add_artifact = ragn_banner
+		}
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_140
+		if = {
+			limit = {
+				NOT = { has_artifact = ragn_banner }
+			}
+			add_artifact = ragn_banner
+		}
+		change_learning = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_raven_down
+				}
+				remove_character_modifier = ragn_raven_down
+			}
+		}
+		add_character_modifier = { name = ragn_raven_down years = 3 }
+		custom_tooltip = { text = ragn_raven_ask_tt }
+		hidden_effect = {
+			set_character_flag = ragn_warned
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A frota no Sena
+long_character_event = {
+	id = FIMBUL.150
+	title = EVTNAME_FIMBUL_150
+	desc = EVTDESC_FIMBUL_150
+	picture = GFX_evt_longships_at_sea_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		c_paris = {
+			holder_scope = {
+				top_liege = { NOT = { character = ROOT } }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_150
+		wealth = -100
+		custom_tooltip = { text = ragn_paris_tt }
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.151 days = 40 }
+		}
+		ai_chance = {
+			factor = 75
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_150
+		wealth = 150
+		prestige = 100
+		custom_tooltip = { text = ragn_paris_mon_tt }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_150
+		custom_tooltip = { text = ragn_fame_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 4
+				trait = craven
+			}
+		}
+	}
+}
+
+# Diante das muralhas
+long_character_event = {
+	id = FIMBUL.151
+	title = EVTNAME_FIMBUL_151
+	desc = EVTDESC_FIMBUL_151
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		c_paris = {
+			holder_scope = {
+				top_liege = { NOT = { character = ROOT } }
+			}
+		}
+	}
+
+	immediate = {
+		c_paris = {
+			holder_scope = {
+				top_liege = { save_event_target_as = ragn_king }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_151
+		custom_tooltip = { text = ragn_coffin_tt }
+		random_list = {
+			55 = {
+				modifier = {
+					factor = 2
+					intrigue >= 10
+				}
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.155 days = 6 }
+				}
+			}
+			45 = {
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.156 days = 6 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_151
+		custom_tooltip = { text = ragn_ask_silver_tt }
+		hidden_effect = {
+			event_target:ragn_king = { long_character_event = { id = FIMBUL.152 days = 5 } }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_151
+		custom_tooltip = { text = ragn_ladder_tt }
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 2
+					martial >= 20
+				}
+				wealth = 350
+				custom_tooltip = { text = ragn_fame_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 3 }
+				}
+				prestige = 700
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_paris
+						}
+						remove_character_modifier = ragn_paris
+					}
+				}
+				add_character_modifier = { name = ragn_paris duration = -1 }
+				hidden_effect = {
+					event_target:ragn_king = { long_character_event = { id = FIMBUL.157 days = 10 } }
+				}
+			}
+			60 = {
+				add_trait = wounded
+				prestige = -200
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_raven_down
+						}
+						remove_character_modifier = ragn_raven_down
+					}
+				}
+				add_character_modifier = { name = ragn_raven_down years = 2 }
+				hidden_effect = {
+					event_target:ragn_king = { long_character_event = { id = FIMBUL.154 days = 10 } }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# O rei da Francia responde
+long_character_event = {
+	id = FIMBUL.152
+	title = EVTNAME_FIMBUL_152
+	desc = EVTDESC_FIMBUL_152
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_152
+		trigger = {
+			wealth >= 250
+		}
+		wealth = -250
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_paid
+				}
+				remove_character_modifier = ragn_paid
+			}
+		}
+		add_character_modifier = { name = ragn_paid years = 5 }
+		custom_tooltip = { text = ragn_pay_tt }
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.153 days = 5 } }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 0
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_152
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_stood
+				}
+				remove_character_modifier = ragn_stood
+			}
+		}
+		add_character_modifier = { name = ragn_stood years = 10 }
+		custom_tooltip = { text = ragn_nopay_tt }
+		random_list = {
+			55 = {
+				modifier = {
+					factor = 2
+					martial >= 15
+				}
+				prestige = 500
+				hidden_effect = {
+					FROM = { long_character_event = { id = FIMBUL.154 days = 5 } }
+				}
+			}
+			45 = {
+				c_paris = {
+					location = { add_province_modifier = { name = ragn_paris_fear years = 5 } }
+				}
+				prestige = -200
+				hidden_effect = {
+					FROM = { long_character_event = { id = FIMBUL.153 days = 5 } }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_152
+		wealth = -60
+		prestige = 50
+		custom_tooltip = { text = ragn_feast_tt }
+		hidden_effect = {
+			FROM = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+			FROM = { long_character_event = { id = FIMBUL.158 days = 5 } }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+			modifier = {
+				factor = 3
+				trait = gregarious
+			}
+		}
+	}
+}
+
+# A prata de Paris
+long_character_event = {
+	id = FIMBUL.153
+	title = EVTNAME_FIMBUL_153
+	desc = EVTDESC_FIMBUL_153
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_153
+		wealth = 250
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 300
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_153
+		wealth = 300
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_paris_silver
+				}
+				remove_character_modifier = ragn_paris_silver
+			}
+		}
+		add_character_modifier = { name = ragn_paris_silver years = 10 }
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				trait = greedy
+			}
+		}
+	}
+}
+
+# O Sena fechou
+long_character_event = {
+	id = FIMBUL.154
+	title = EVTNAME_FIMBUL_154
+	desc = {
+		text = EVTDESC_FIMBUL_154_r
+		trigger = {
+			character = 163109
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_154_k
+		trigger = {
+			NOT = { character = 163109 }
+		}
+	}
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_154
+		trigger = {
+			character = 163109
+		}
+		custom_tooltip = { text = ragn_fame_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -1 }
+		}
+		prestige = -100
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_154
+		trigger = {
+			NOT = { character = 163109 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_stood
+				}
+				remove_character_modifier = ragn_stood
+			}
+		}
+		add_character_modifier = { name = ragn_stood years = 10 }
+		prestige = 300
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Dentro do caixao
+long_character_event = {
+	id = FIMBUL.155
+	title = EVTNAME_FIMBUL_155
+	desc = EVTDESC_FIMBUL_155
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_155
+		wealth = 400
+		custom_tooltip = { text = ragn_fame_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 5 }
+		}
+		prestige = 1500
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_paris
+				}
+				remove_character_modifier = ragn_paris
+			}
+		}
+		add_character_modifier = { name = ragn_paris duration = -1 }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_paris_up_tt }
+		hidden_effect = {
+			c_paris = {
+				holder_scope = {
+					top_liege = { save_event_target_as = ragn_king }
+				}
+			}
+			event_target:ragn_king = {
+				opinion = {
+					modifier = ragn_paris_grudge
+					who = ROOT
+				}
+				long_character_event = { id = FIMBUL.157 days = 5 }
+			}
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.199 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_155
+		wealth = 250
+		custom_tooltip = { text = ragn_fame_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 3 }
+		}
+		prestige = 800
+		piety = 200
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_paris
+				}
+				remove_character_modifier = ragn_paris
+			}
+		}
+		add_character_modifier = { name = ragn_paris duration = -1 }
+		hidden_effect = {
+			c_paris = {
+				holder_scope = {
+					top_liege = { save_event_target_as = ragn_king }
+				}
+			}
+			event_target:ragn_king = { long_character_event = { id = FIMBUL.157 days = 5 } }
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.199 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = honest
+			}
+		}
+	}
+}
+
+# O espirro
+long_character_event = {
+	id = FIMBUL.156
+	title = EVTNAME_FIMBUL_156
+	desc = EVTDESC_FIMBUL_156
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_156
+		wealth = 100
+		custom_tooltip = { text = ragn_fame_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 3 }
+		}
+		prestige = 200
+		random_list = {
+			50 = {
+				add_trait = wounded
+			}
+			50 = {
+				prestige = 50
+			}
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.199 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_156
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 300
+		piety = 50
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.199 days = 20 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# O dono de Paris descobre
+long_character_event = {
+	id = FIMBUL.157
+	title = EVTNAME_FIMBUL_157
+	desc = EVTDESC_FIMBUL_157
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_157
+		c_paris = {
+			location = { add_province_modifier = { name = ragn_paris_fear years = 8 } }
+		}
+		change_intrigue = 1
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_157
+		wealth = -150
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_stood
+				}
+				remove_character_modifier = ragn_stood
+			}
+		}
+		add_character_modifier = { name = ragn_stood years = 10 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				NOT = { wealth = 150 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_157
+		prestige = -50
+		hidden_effect = {
+			FROM = {
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = cynical
+			}
+		}
+	}
+}
+
+# Um jantar na Francia
+long_character_event = {
+	id = FIMBUL.158
+	title = EVTNAME_FIMBUL_158
+	desc = EVTDESC_FIMBUL_158
+	picture = GFX_evt_feast
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_158
+		wealth = 150
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_158
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		prestige = 200
+		piety = 50
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_158
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 100
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Aella, o homem do jardim
+long_character_event = {
+	id = FIMBUL.160
+	title = EVTNAME_FIMBUL_160
+	desc = EVTDESC_FIMBUL_160
+	picture = GFX_evt_hooded_figure_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { event_target:ragn_aella = { is_alive = yes } }
+			}
+			c_york = {
+				holder_scope = {
+					create_character = {
+						name = "Ælla"
+						age = 26
+						female = no
+						dynasty = NONE
+						random_traits = no
+						religion = THIS
+						culture = THIS
+						attributes = { diplomacy = 6 martial = 9 stewardship = 8 intrigue = 15 learning = 9 }
+						trait = deceitful
+						trait = cruel
+						trait = paranoid
+						trait = patient
+						trait = proud
+					}
+					new_character = {
+						save_global_event_target_as = ragn_aella
+						set_character_flag = ragn_aella
+						set_character_flag = plot_immune
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_160
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		custom_tooltip = { text = ragn_aella_tt }
+		hidden_effect = {
+			set_character_flag = ragn_aella_known
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_160
+		wealth = -10
+		prestige = 200
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_aella_known
+			set_character_flag = ragn_hedgehog
+		}
+		custom_tooltip = { text = ragn_hedgehog_tt }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = shrewd
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_160
+		piety = 25
+		hidden_effect = {
+			set_character_flag = ragn_aella_known
+		}
+		custom_tooltip = { text = ragn_aella2_tt }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+		}
+	}
+}
+
+# Dois navios para a Inglaterra
+long_character_event = {
+	id = FIMBUL.161
+	title = EVTNAME_FIMBUL_161
+	desc = {
+		text = EVTDESC_FIMBUL_161_a
+		trigger = {
+			has_character_flag = ragn_aslaug_here
+			event_target:ragn_aslaug = { is_alive = yes }
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_161_b
+		trigger = {
+			NOT = {
+				AND = {
+					has_character_flag = ragn_aslaug_here
+					event_target:ragn_aslaug = { is_alive = yes }
+				}
+			}
+		}
+	}
+	picture = GFX_evt_longships_at_sea_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		NOT = { has_character_flag = ragn_end_set }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_161
+		trigger = {
+			has_character_flag = ragn_aslaug_here
+			event_target:ragn_aslaug = { is_alive = yes }
+		}
+		if = {
+			limit = {
+				NOT = { has_artifact = ragn_shirt }
+			}
+			add_artifact = ragn_shirt
+		}
+		hidden_effect = {
+			set_character_flag = ragn_shirt_on
+			set_character_flag = ragn_sailed
+		}
+		custom_tooltip = { text = ragn_two_shirt_tt }
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.162 days = 60 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_161
+		hidden_effect = {
+			set_character_flag = ragn_sailed
+		}
+		custom_tooltip = { text = ragn_two_tt }
+		custom_tooltip = { text = ragn_fame_up_4_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 4 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.162 days = 60 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_161
+		wealth = -200
+		hidden_effect = {
+			set_character_flag = ragn_sailed
+		}
+		custom_tooltip = { text = ragn_fleet_tt }
+		custom_tooltip = { text = ragn_fame_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -1 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.163 days = 60 }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				NOT = { wealth = 200 }
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_161
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		custom_tooltip = { text = ragn_unpack_tt }
+		hidden_effect = {
+			clr_character_flag = ragn_sailed
+		}
+		ai_chance = {
+			factor = 8
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+}
+
+# O poco das cobras
+long_character_event = {
+	id = FIMBUL.162
+	title = EVTNAME_FIMBUL_162
+	desc = EVTDESC_FIMBUL_162
+	picture = GFX_evt_dark_tunnel
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		NOT = { has_character_flag = ragn_end_set }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { event_target:ragn_aella = { is_alive = yes } }
+			}
+			c_york = {
+				holder_scope = {
+					create_character = {
+						name = "Ælla"
+						age = 26
+						female = no
+						dynasty = NONE
+						random_traits = no
+						religion = THIS
+						culture = THIS
+						attributes = { diplomacy = 6 martial = 9 stewardship = 8 intrigue = 15 learning = 9 }
+						trait = deceitful
+						trait = cruel
+						trait = paranoid
+						trait = patient
+						trait = proud
+					}
+					new_character = {
+						save_global_event_target_as = ragn_aella
+						set_character_flag = ragn_aella
+						set_character_flag = plot_immune
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_162
+		custom_tooltip = { text = ragn_pit_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = ragn_line_pit }
+			}
+			create_bloodline = { type = BL_ragn_line_pit }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = ragn_line_pit }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = ragn_line_pit }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		prestige = 3000
+		hidden_effect = {
+			set_global_flag = ragn_end_pit
+			set_global_flag = ragn_einherjar
+		}
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.198 days = 20 }
+			}
+		}
+		death = {
+			death_reason = death_execution_snake_pit
+			killer = event_target:ragn_aella
+		}
+		ai_chance = {
+			factor = 75
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_162
+		custom_tooltip = { text = ragn_climb_odds_tt }
+		random_list = {
+			25 = {
+				modifier = {
+					factor = 2
+					combat_rating >= 120
+				}
+				modifier = {
+					factor = 1.5
+					has_character_flag = ragn_hedgehog
+				}
+				modifier = {
+					factor = 1.5
+					has_character_flag = ragn_warned
+				}
+				hidden_effect = {
+					set_character_flag = ragn_end_set
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_out_of_pit
+						}
+						remove_character_modifier = ragn_out_of_pit
+					}
+				}
+				add_character_modifier = { name = ragn_out_of_pit duration = -1 }
+				add_trait = scarred
+				custom_tooltip = { text = ragn_fame_up_5_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 5 }
+				}
+				prestige = 2000
+				custom_tooltip = { text = ragn_climb_tt }
+				hidden_effect = {
+					any_player = {
+						limit = { NOT = { character = ROOT } }
+						long_character_event = { id = FIMBUL.197 days = 20 }
+					}
+				}
+				hidden_effect = {
+					long_character_event = { id = FIMBUL.170 days = 1500 }
+				}
+			}
+			75 = {
+				custom_tooltip = { text = ragn_pit_tt }
+				if = {
+					limit = {
+						NOT = { has_bloodline_flag = ragn_line_pit }
+					}
+					create_bloodline = { type = BL_ragn_line_pit }
+				}
+				hidden_effect = {
+					any_child = {
+						limit = {
+							is_female = no
+							NOT = { has_bloodline_flag = ragn_line_pit }
+						}
+						ROOT = {
+							any_owned_bloodline = {
+								limit = { has_bloodline_flag = ragn_line_pit }
+								add_bloodline_member = PREVPREV
+							}
+						}
+					}
+				}
+				prestige = 3000
+				hidden_effect = {
+					set_global_flag = ragn_end_pit
+					set_global_flag = ragn_einherjar
+				}
+				hidden_effect = {
+					set_character_flag = ragn_end_set
+				}
+				hidden_effect = {
+					any_player = {
+						limit = { NOT = { character = ROOT } }
+						long_character_event = { id = FIMBUL.198 days = 20 }
+					}
+				}
+				death = {
+					death_reason = death_execution_snake_pit
+					killer = event_target:ragn_aella
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_162
+		trigger = {
+			has_character_flag = ragn_shirt_on
+		}
+		custom_tooltip = { text = ragn_shirt_tt }
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		wealth = -400
+		prestige = -300
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_out_of_pit
+				}
+				remove_character_modifier = ragn_out_of_pit
+			}
+		}
+		add_character_modifier = { name = ragn_out_of_pit years = 5 }
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.170 days = 900 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_162
+		trigger = {
+			has_character_flag = ragn_hel_deal
+		}
+		custom_tooltip = { text = ragn_hel_pit_tt }
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		hidden_effect = {
+			clr_character_flag = ragn_hel_even
+		}
+		hidden_effect = {
+			set_global_flag = ragn_end_hel
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_hel_hand
+				}
+				remove_character_modifier = ragn_hel_hand
+			}
+		}
+		add_character_modifier = { name = ragn_hel_hand duration = -1 }
+		custom_tooltip = { text = ragn_fame_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -2 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.165 days = 800 }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.170 days = 1600 }
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Uma viagem sensata
+long_character_event = {
+	id = FIMBUL.163
+	title = EVTNAME_FIMBUL_163
+	desc = EVTDESC_FIMBUL_163
+	picture = GFX_evt_viking_battle_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		NOT = { has_character_flag = ragn_end_set }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_163
+		wealth = 500
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_sensible
+				}
+				remove_character_modifier = ragn_sensible
+			}
+		}
+		add_character_modifier = { name = ragn_sensible duration = -1 }
+		prestige = 200
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.170 days = 1200 }
+		}
+		c_york = {
+			location = { add_province_modifier = { name = ragn_york_hit years = 8 } }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_163
+		wealth = 300
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		custom_tooltip = { text = ragn_goback_tt }
+		c_york = {
+			location = { add_province_modifier = { name = ragn_york_hit years = 8 } }
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.162 days = 60 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+}
+
+# A conta de Hel
+long_character_event = {
+	id = FIMBUL.165
+	title = EVTNAME_FIMBUL_165
+	desc = EVTDESC_FIMBUL_165
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_hel_deal
+		NOT = { has_character_flag = ragn_hel_even }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_165
+		custom_tooltip = { text = ragn_hel_me_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = ragn_line_hel }
+			}
+			create_bloodline = { type = BL_ragn_line_hel }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = ragn_line_hel }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = ragn_line_hel }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = ragn_sons_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 5 }
+		}
+		prestige = 500
+		hidden_effect = {
+			set_global_flag = ragn_end_hel
+		}
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		hidden_effect = {
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = FIMBUL.196 days = 20 }
+			}
+		}
+		death = { death_reason = death_dragged_to_hell }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_165
+		custom_tooltip = { text = ragn_hel_riddle_tt }
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 2
+					learning >= 15
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_hel_cheated
+						}
+						remove_character_modifier = ragn_hel_cheated
+					}
+				}
+				add_character_modifier = { name = ragn_hel_cheated duration = -1 }
+				custom_tooltip = { text = ragn_fame_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 3 }
+				}
+				hidden_effect = {
+					set_character_flag = ragn_hel_even
+				}
+			}
+			60 = {
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_hel_took
+						}
+						remove_character_modifier = ragn_hel_took
+					}
+				}
+				add_character_modifier = { name = ragn_hel_took years = 10 }
+				random_child = {
+					limit = {
+						is_alive = yes
+						NOR = {
+							has_character_flag = ragn_son
+							is_ruler = yes
+						}
+						ai = yes
+					}
+					death = { death_reason = death_vanished }
+				}
+				custom_tooltip = { text = ragn_sons_down_2_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_sons value = -2 }
+				}
+				hidden_effect = {
+					set_character_flag = ragn_hel_even
+				}
+			}
+		}
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_165
+		custom_tooltip = { text = ragn_hel_look_tt }
+		custom_tooltip = { text = ragn_sons_down_6_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -6 }
+		}
+		custom_tooltip = { text = ragn_fame_down_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -3 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_hel_took
+				}
+				remove_character_modifier = ragn_hel_took
+			}
+		}
+		add_character_modifier = { name = ragn_hel_took years = 20 }
+		random_child = {
+			limit = {
+				is_alive = yes
+				NOR = {
+					has_character_flag = ragn_son
+					is_ruler = yes
+				}
+				ai = yes
+			}
+			death = { death_reason = death_vanished }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_hel_even
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+		}
+	}
+}
+
+# O banco junto ao fogo
+long_character_event = {
+	id = FIMBUL.170
+	title = EVTNAME_FIMBUL_170
+	desc = EVTDESC_FIMBUL_170
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_170
+		custom_tooltip = { text = ragn_bench_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = ragn_line_bench }
+			}
+			create_bloodline = { type = BL_ragn_line_bench }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = ragn_line_bench }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = ragn_line_bench }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_old_home
+				}
+				remove_character_modifier = ragn_old_home
+			}
+		}
+		add_character_modifier = { name = ragn_old_home duration = -1 }
+		custom_tooltip = { text = ragn_sons_up_5_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 5 }
+		}
+		hidden_effect = {
+			set_global_flag = ragn_end_home
+		}
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		prestige = 500
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_170
+		custom_tooltip = { text = ragn_earn_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = ragn_line_bench }
+			}
+			create_bloodline = { type = BL_ragn_line_bench }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = ragn_line_bench }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = ragn_line_bench }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_old_home
+				}
+				remove_character_modifier = ragn_old_home
+			}
+		}
+		add_character_modifier = { name = ragn_old_home duration = -1 }
+		custom_tooltip = { text = ragn_fame_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 3 }
+		}
+		custom_tooltip = { text = ragn_sons_down_4_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -4 }
+		}
+		hidden_effect = {
+			set_global_flag = ragn_end_home
+		}
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_170
+		custom_tooltip = { text = ragn_away_tt }
+		if = {
+			limit = {
+				NOT = { has_bloodline_flag = ragn_line_bench }
+			}
+			create_bloodline = { type = BL_ragn_line_bench }
+		}
+		hidden_effect = {
+			any_child = {
+				limit = {
+					is_female = no
+					NOT = { has_bloodline_flag = ragn_line_bench }
+				}
+				ROOT = {
+					any_owned_bloodline = {
+						limit = { has_bloodline_flag = ragn_line_bench }
+						add_bloodline_member = PREVPREV
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_gave_all
+				}
+				remove_character_modifier = ragn_gave_all
+			}
+		}
+		add_character_modifier = { name = ragn_gave_all duration = -1 }
+		wealth = -300
+		piety = 1000
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		hidden_effect = {
+			set_global_flag = ragn_end_home
+		}
+		hidden_effect = {
+			set_character_flag = ragn_end_set
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { wealth = 300 }
+			}
+			modifier = {
+				factor = 4
+				trait = charitable
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTD_FIMBUL_170
+		trigger = {
+			NOT = { has_character_flag = ragn_end_set }
+		}
+		hidden_effect = {
+			set_character_flag = ragn_sailed
+		}
+		hidden_effect = {
+			long_character_event = { id = FIMBUL.161 days = 20 }
+		}
+		custom_tooltip = { text = ragn_still_tt }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+}
+
+# Mundo: Paris
+long_character_event = {
+	id = FIMBUL.199
+	title = EVTNAME_FIMBUL_199
+	desc = EVTDESC_FIMBUL_199
+	picture = GFX_evt_emissary
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_199
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Mundo: morreu no poco
+long_character_event = {
+	id = FIMBUL.198
+	title = EVTNAME_FIMBUL_198
+	desc = EVTDESC_FIMBUL_198
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_198
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Mundo: saiu do poco
+long_character_event = {
+	id = FIMBUL.197
+	title = EVTNAME_FIMBUL_197
+	desc = EVTDESC_FIMBUL_197
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_197
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Mundo: foi com Hel
+long_character_event = {
+	id = FIMBUL.196
+	title = EVTNAME_FIMBUL_196
+	desc = EVTDESC_FIMBUL_196
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_FIMBUL_196
+		custom_tooltip = { text = ragn_news_tt }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# A vaca Sibilja
+long_character_event = {
+	id = FIMBUL.181
+	title = EVTNAME_FIMBUL_181
+	desc = EVTDESC_FIMBUL_181
+	picture = GFX_evt_horse_friend
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_181
+		custom_tooltip = { text = ragn_cow_tt }
+		random_list = {
+			55 = {
+				modifier = {
+					factor = 2
+					intrigue >= 8
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_character_modifier = ragn_cow
+						}
+						remove_character_modifier = ragn_cow
+					}
+				}
+				add_character_modifier = { name = ragn_cow years = 8 }
+				custom_tooltip = { text = ragn_fame_up_3_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 3 }
+				}
+				prestige = 400
+			}
+			45 = {
+				add_trait = wounded
+				prestige = -100
+				custom_tooltip = { text = ragn_fame_up_1_tt }
+				hidden_effect = {
+					change_variable = { which = ragn_fame value = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_181
+		wealth = -30
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		prestige = 150
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = shrewd
+			}
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_181
+		custom_tooltip = { text = ragn_fame_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -1 }
+		}
+		piety = 25
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				trait = craven
+			}
+		}
+	}
+}
+
+# O ferro que nao morde
+long_character_event = {
+	id = FIMBUL.182
+	title = EVTNAME_FIMBUL_182
+	desc = EVTDESC_FIMBUL_182
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		event_target:ragn_bjorn = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_182
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_182
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		custom_tooltip = { text = ragn_bjorn_mail_tt }
+		hidden_effect = {
+			event_target:ragn_bjorn = {
+				change_martial = 1
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Bragi e o escudo
+long_character_event = {
+	id = FIMBUL.183
+	title = EVTNAME_FIMBUL_183
+	desc = EVTDESC_FIMBUL_183
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_183
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_shield_song
+				}
+				remove_character_modifier = ragn_shield_song
+			}
+		}
+		add_character_modifier = { name = ragn_shield_song duration = -1 }
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		wealth = -50
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0
+				NOT = { wealth = 50 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_183
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		prestige = 150
+		change_diplomacy = 1
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = gregarious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_183
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		change_learning = 1
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = scholar
+			}
+		}
+	}
+}
+
+# Harald sem reino
+long_character_event = {
+	id = FIMBUL.184
+	title = EVTNAME_FIMBUL_184
+	desc = EVTDESC_FIMBUL_184
+	picture = GFX_evt_emissary_norse_pagan
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_184
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_harald
+				}
+				remove_character_modifier = ragn_harald
+			}
+		}
+		add_character_modifier = { name = ragn_harald years = 10 }
+		wealth = -30
+		prestige = 100
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 30 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_184
+		wealth = -100
+		prestige = 200
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_184
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		prestige = 150
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+		}
+	}
+}
+
+# O povo dos esquis
+long_character_event = {
+	id = FIMBUL.185
+	title = EVTNAME_FIMBUL_185
+	desc = EVTDESC_FIMBUL_185
+	picture = GFX_evt_norse_tempest
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_185
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_skis_learned
+				}
+				remove_character_modifier = ragn_skis_learned
+			}
+		}
+		add_character_modifier = { name = ragn_skis_learned duration = -1 }
+		wealth = -20
+		custom_tooltip = { text = ragn_ski_tt }
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				trait = diligent
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_185
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_skis
+				}
+				remove_character_modifier = ragn_skis
+			}
+		}
+		add_character_modifier = { name = ragn_skis years = 5 }
+		add_trait = wounded
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = stubborn
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_185
+		prestige = -50
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Os navios grandes demais
+long_character_event = {
+	id = FIMBUL.186
+	title = EVTNAME_FIMBUL_186
+	desc = EVTDESC_FIMBUL_186
+	picture = GFX_evt_ship_voyage_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_186
+		wealth = -120
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_two_knarrs
+				}
+				remove_character_modifier = ragn_two_knarrs
+			}
+		}
+		add_character_modifier = { name = ragn_two_knarrs duration = -1 }
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				NOT = { wealth = 120 }
+			}
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_sea
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_186
+		wealth = -60
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 10 }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_186
+		prestige = -50
+		change_stewardship = 1
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O velho do barco
+long_character_event = {
+	id = FIMBUL.187
+	title = EVTNAME_FIMBUL_187
+	desc = EVTDESC_FIMBUL_187
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_187
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_one_eye
+				}
+				remove_character_modifier = ragn_one_eye
+			}
+		}
+		add_character_modifier = { name = ragn_one_eye duration = -1 }
+		custom_tooltip = { text = ragn_fame_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 3 }
+		}
+		custom_tooltip = { text = ragn_laugh_tt }
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_187
+		piety = 100
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_one_eye
+				}
+				remove_character_modifier = ragn_one_eye
+			}
+		}
+		add_character_modifier = { name = ragn_one_eye years = 10 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_187
+		prestige = 300
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_wolf_tt }
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 2
+				trait = proud
+			}
+		}
+	}
+}
+
+# Os navios da Lagertha
+long_character_event = {
+	id = FIMBUL.188
+	title = EVTNAME_FIMBUL_188
+	desc = EVTDESC_FIMBUL_188
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		c_268909 = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_188
+		prestige = 400
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 2 }
+		}
+		hidden_effect = {
+			remove_trait = wounded
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_wing
+				}
+				remove_character_modifier = ragn_wing
+			}
+		}
+		add_character_modifier = { name = ragn_wing years = 10 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_188
+		custom_tooltip = { text = ragn_sons_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 3 }
+		}
+		wealth = -30
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0
+				NOT = { wealth = 30 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_188
+		prestige = -100
+		custom_tooltip = { text = ragn_fame_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = -1 }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 4
+				trait = proud
+			}
+		}
+	}
+}
+
+# O monge no barril
+long_character_event = {
+	id = FIMBUL.189
+	title = EVTNAME_FIMBUL_189
+	desc = EVTDESC_FIMBUL_189
+	picture = GFX_evt_monk
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_189
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_monk
+				}
+				remove_character_modifier = ragn_monk
+			}
+		}
+		add_character_modifier = { name = ragn_monk duration = -1 }
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_189
+		prestige = 100
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = cynical
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_189
+		piety = 50
+		wealth = 20
+		custom_tooltip = { text = ragn_wine_tt }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# As calcas precisam de banho
+long_character_event = {
+	id = FIMBUL.190
+	title = EVTNAME_FIMBUL_190
+	desc = EVTDESC_FIMBUL_190
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_artifact = ragn_breeches
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_190
+		wealth = -20
+		custom_tooltip = { text = ragn_fame_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 1 }
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_190
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_new_breeches
+				}
+				remove_character_modifier = ragn_new_breeches
+			}
+		}
+		add_character_modifier = { name = ragn_new_breeches years = 5 }
+		prestige = 200
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = gregarious
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_190
+		wealth = -60
+		prestige = 150
+		piety = 50
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				NOT = { wealth = 60 }
+			}
+			modifier = {
+				factor = 3
+				trait = kind
+			}
+		}
+	}
+}
+
+# Os meninos tomaram uma cidade
+long_character_event = {
+	id = FIMBUL.191
+	title = EVTNAME_FIMBUL_191
+	desc = EVTDESC_FIMBUL_191
+	picture = GFX_evt_pleasing_letter
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_191
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_boys_raid
+				}
+				remove_character_modifier = ragn_boys_raid
+			}
+		}
+		add_character_modifier = { name = ragn_boys_raid duration = -1 }
+		custom_tooltip = { text = ragn_sons_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 3 }
+		}
+		wealth = 100
+		ai_chance = {
+			factor = 65
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_191
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_boys_shamed
+				}
+				remove_character_modifier = ragn_boys_shamed
+			}
+		}
+		add_character_modifier = { name = ragn_boys_shamed years = 8 }
+		custom_tooltip = { text = ragn_fame_up_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_fame value = 2 }
+		}
+		custom_tooltip = { text = ragn_sons_down_2_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -2 }
+		}
+		wealth = 150
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				trait = proud
+			}
+			modifier = {
+				factor = 1.5
+				has_character_flag = ragn_way_fame
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_191
+		custom_tooltip = { text = ragn_sons_down_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = -1 }
+		}
+		prestige = 50
+		change_stewardship = 1
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# O sonho da Aslaug
+long_character_event = {
+	id = FIMBUL.192
+	title = EVTNAME_FIMBUL_192
+	desc = EVTDESC_FIMBUL_192
+	picture = GFX_evt_nightmare
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_aslaug_here
+		event_target:ragn_aslaug = { is_alive = yes }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_192
+		change_learning = 1
+		hidden_effect = {
+			set_character_flag = ragn_warned
+		}
+		custom_tooltip = { text = ragn_sons_up_1_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 1 }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_192
+		custom_tooltip = { text = ragn_sons_up_3_tt }
+		hidden_effect = {
+			change_variable = { which = ragn_sons value = 3 }
+		}
+		custom_tooltip = { text = ragn_apples_tt }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				has_character_flag = ragn_way_land
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_192
+		prestige = 25
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 5 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# A morte do Ragnarr: os filhos recebem a noticia e a heranca
+character_event = {
+	id = FIMBUL.5
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		character = 163109
+		has_character_flag = ragn_saga
+	}
+
+	immediate = {
+		set_global_flag = ragn_dead
+		set_variable = { which = global_ragn_brothers which = ragn_sons }
+		set_variable = { which = global_ragn_fame which = ragn_fame }
+		if = {
+			limit = {
+				NOT = { has_global_flag = ragn_end_pit }
+				NOT = { has_global_flag = ragn_end_hel }
+				NOT = { has_global_flag = ragn_end_home }
+			}
+			set_global_flag = ragn_end_early
+		}
+		any_child = {
+			limit = {
+				has_character_flag = ragn_son
+				is_alive = yes
+				is_adult = yes
+				NOT = { has_global_flag = ragn_end_pit }
+			}
+			long_character_event = { id = FIMBUL.206 days = 20 }
+			long_character_event = { id = FIMBUL.210 days = 400 }
+		}
+		if = {
+			limit = {
+				has_global_flag = ragn_end_pit
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son_bjorn
+					is_alive = yes
+					is_adult = yes
+				}
+				long_character_event = { id = FIMBUL.201 days = 18 }
+				long_character_event = { id = FIMBUL.210 days = 400 }
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son_ivar
+					is_alive = yes
+					is_adult = yes
+				}
+				long_character_event = { id = FIMBUL.202 days = 21 }
+				long_character_event = { id = FIMBUL.210 days = 400 }
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son_halfdan
+					is_alive = yes
+					is_adult = yes
+				}
+				long_character_event = { id = FIMBUL.203 days = 24 }
+				long_character_event = { id = FIMBUL.210 days = 400 }
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son_sigurd
+					is_alive = yes
+					is_adult = yes
+				}
+				long_character_event = { id = FIMBUL.204 days = 27 }
+				long_character_event = { id = FIMBUL.210 days = 400 }
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son_ubbe
+					is_alive = yes
+					is_adult = yes
+				}
+				long_character_event = { id = FIMBUL.205 days = 30 }
+				long_character_event = { id = FIMBUL.210 days = 400 }
+			}
+			c_york = {
+				holder_scope = { long_character_event = { id = FIMBUL.209 days = 60 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { which = ragn_sons value >= 18 }
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son
+					is_alive = yes
+				}
+				add_character_modifier = { name = ragn_brothers_one years = 20 }
+				any_sibling = {
+					limit = { has_character_flag = ragn_son }
+					opinion = {
+						modifier = ragn_dish
+						who = PREV
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { which = ragn_sons value >= 8 } }
+			}
+			any_child = {
+				limit = {
+					has_character_flag = ragn_son
+					is_alive = yes
+				}
+				add_character_modifier = { name = ragn_brothers_split years = 10 }
+				any_sibling = {
+					limit = { has_character_flag = ragn_son }
+					opinion = {
+						modifier = ragn_rooms
+						who = PREV
+					}
+				}
+			}
+		}
+	}
+}
+
+# Bjorn recebe a noticia do poco
+long_character_event = {
+	id = FIMBUL.201
+	title = EVTNAME_FIMBUL_201
+	desc = EVTDESC_FIMBUL_201
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_201
+		custom_tooltip = { text = ragn_claim_tt }
+		hidden_effect = {
+			add_claim = c_york
+			add_claim = d_northumberland
+			set_character_flag = ragn_sworn
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_oath
+				}
+				remove_character_modifier = ragn_oath
+			}
+		}
+		add_character_modifier = { name = ragn_oath years = 12 }
+		prestige = 500
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_fame value >= 18 }
+				}
+				prestige = 500
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_201
+		custom_tooltip = { text = ragn_heir_south_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_ship
+				}
+				remove_character_modifier = ragn_ship
+			}
+		}
+		add_character_modifier = { name = ragn_ship duration = -1 }
+		prestige = 300
+		hidden_effect = {
+			set_character_flag = ragn_south
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_201
+		piety = 150
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_brothers_one
+				}
+				remove_character_modifier = ragn_brothers_one
+			}
+		}
+		add_character_modifier = { name = ragn_brothers_one years = 10 }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Ivarr recebe a noticia do poco
+long_character_event = {
+	id = FIMBUL.202
+	title = EVTNAME_FIMBUL_202
+	desc = EVTDESC_FIMBUL_202
+	picture = GFX_evt_war_planning
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_202
+		custom_tooltip = { text = ragn_claim_tt }
+		hidden_effect = {
+			add_claim = c_york
+			add_claim = d_northumberland
+			set_character_flag = ragn_sworn
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_oath
+				}
+				remove_character_modifier = ragn_oath
+			}
+		}
+		add_character_modifier = { name = ragn_oath years = 12 }
+		prestige = 500
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_fame value >= 18 }
+				}
+				prestige = 500
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_202
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_plans
+				}
+				remove_character_modifier = ragn_plans
+			}
+		}
+		add_character_modifier = { name = ragn_plans duration = -1 }
+		custom_tooltip = { text = ragn_wait_tt }
+		hidden_effect = {
+			add_claim = c_york
+			set_character_flag = ragn_sworn
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_202
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_wergild
+				}
+				remove_character_modifier = ragn_wergild
+			}
+		}
+		add_character_modifier = { name = ragn_wergild years = 10 }
+		wealth = 300
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 4
+				trait = greedy
+			}
+		}
+	}
+}
+
+# Halfdan recebe a noticia do poco
+long_character_event = {
+	id = FIMBUL.203
+	title = EVTNAME_FIMBUL_203
+	desc = EVTDESC_FIMBUL_203
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_203
+		custom_tooltip = { text = ragn_claim_tt }
+		hidden_effect = {
+			add_claim = c_york
+			add_claim = d_northumberland
+			set_character_flag = ragn_sworn
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_oath
+				}
+				remove_character_modifier = ragn_oath
+			}
+		}
+		add_character_modifier = { name = ragn_oath years = 12 }
+		prestige = 500
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_fame value >= 18 }
+				}
+				prestige = 500
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_203
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_wergild
+				}
+				remove_character_modifier = ragn_wergild
+			}
+		}
+		add_character_modifier = { name = ragn_wergild years = 10 }
+		wealth = 300
+		change_stewardship = 1
+		ai_chance = {
+			factor = 15
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_203
+		piety = 100
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_quiet_heir
+				}
+				remove_character_modifier = ragn_quiet_heir
+			}
+		}
+		add_character_modifier = { name = ragn_quiet_heir years = 10 }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Sigurdr recebe a noticia do poco
+long_character_event = {
+	id = FIMBUL.204
+	title = EVTNAME_FIMBUL_204
+	desc = EVTDESC_FIMBUL_204
+	picture = GFX_evt_viking_throneroom_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_204
+		custom_tooltip = { text = ragn_claim_tt }
+		hidden_effect = {
+			add_claim = c_york
+			add_claim = d_northumberland
+			set_character_flag = ragn_sworn
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_oath
+				}
+				remove_character_modifier = ragn_oath
+			}
+		}
+		add_character_modifier = { name = ragn_oath years = 12 }
+		prestige = 500
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_fame value >= 18 }
+				}
+				prestige = 500
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_204
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_quiet_heir
+				}
+				remove_character_modifier = ragn_quiet_heir
+			}
+		}
+		add_character_modifier = { name = ragn_quiet_heir duration = -1 }
+		change_diplomacy = 1
+		custom_tooltip = { text = ragn_dk_tt }
+		hidden_effect = {
+			add_claim = k_denmark
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_204
+		change_learning = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_plans
+				}
+				remove_character_modifier = ragn_plans
+			}
+		}
+		add_character_modifier = { name = ragn_plans duration = -1 }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Ubbe recebe a noticia do poco
+long_character_event = {
+	id = FIMBUL.205
+	title = EVTNAME_FIMBUL_205
+	desc = EVTDESC_FIMBUL_205
+	picture = GFX_evt_coast_night
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_205
+		custom_tooltip = { text = ragn_claim_tt }
+		hidden_effect = {
+			add_claim = c_york
+			add_claim = d_northumberland
+			set_character_flag = ragn_sworn
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_oath
+				}
+				remove_character_modifier = ragn_oath
+			}
+		}
+		add_character_modifier = { name = ragn_oath years = 12 }
+		prestige = 500
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = global_ragn_fame value >= 18 }
+				}
+				prestige = 500
+			}
+		}
+		ai_chance = {
+			factor = 70
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_205
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_near
+				}
+				remove_character_modifier = ragn_near
+			}
+		}
+		add_character_modifier = { name = ragn_near duration = -1 }
+		custom_tooltip = { text = ragn_claim_tt }
+		hidden_effect = {
+			add_claim = c_york
+			add_claim = d_northumberland
+			set_character_flag = ragn_sworn
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_oath
+				}
+				remove_character_modifier = ragn_oath
+			}
+		}
+		add_character_modifier = { name = ragn_oath years = 8 }
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_205
+		add_trait = wounded
+		prestige = 100
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+# Heranca sem poco
+long_character_event = {
+	id = FIMBUL.206
+	title = EVTNAME_FIMBUL_206
+	desc = {
+		text = EVTDESC_FIMBUL_206_hel
+		trigger = {
+			has_global_flag = ragn_end_hel
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_206_early
+		trigger = {
+			has_global_flag = ragn_end_early
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_206_home
+		trigger = {
+			has_global_flag = ragn_end_home
+			NOT = { has_global_flag = ragn_end_hel }
+		}
+	}
+	picture = GFX_evt_viking_funeral_oldgods
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_206
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_quiet_heir
+				}
+				remove_character_modifier = ragn_quiet_heir
+			}
+		}
+		add_character_modifier = { name = ragn_quiet_heir duration = -1 }
+		prestige = 200
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_206
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_envy
+				}
+				remove_character_modifier = ragn_envy
+			}
+		}
+		add_character_modifier = { name = ragn_envy years = 15 }
+		prestige = 100
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_206
+		trigger = {
+			has_global_flag = ragn_end_hel
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_hel_debt
+				}
+				remove_character_modifier = ragn_hel_debt
+			}
+		}
+		add_character_modifier = { name = ragn_hel_debt years = 10 }
+		change_learning = 1
+		prestige = 200
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# O dono de York
+long_character_event = {
+	id = FIMBUL.209
+	title = EVTNAME_FIMBUL_209
+	desc = EVTDESC_FIMBUL_209
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_long_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_209
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_piglets_ready
+				}
+				remove_character_modifier = ragn_piglets_ready
+			}
+		}
+		add_character_modifier = { name = ragn_piglets_ready years = 12 }
+		custom_tooltip = { text = ragn_ready_tt }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_209
+		prestige = -200
+		custom_tooltip = { text = ragn_handed_tt }
+		hidden_effect = {
+			if = {
+				limit = {
+					event_target:ragn_aella = { is_alive = yes }
+				}
+				event_target:ragn_aella = {
+					death = { death_reason = death_execution_blood_eagle }
+				}
+			}
+		}
+		hidden_effect = {
+			c_163109 = {
+				any_child = {
+					limit = {
+						has_character_flag = ragn_son
+						is_alive = yes
+					}
+					opinion = {
+						modifier = ragn_kept_word
+						who = ROOT
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 3
+				trait = just
+			}
+			modifier = {
+				factor = 2
+				trait = craven
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_209
+		trigger = {
+			wealth >= 400
+		}
+		wealth = -400
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_piglets_paid
+				}
+				remove_character_modifier = ragn_piglets_paid
+			}
+		}
+		add_character_modifier = { name = ragn_piglets_paid years = 8 }
+		custom_tooltip = { text = ragn_paidsons_tt }
+		hidden_effect = {
+			c_163109 = {
+				any_child = {
+					limit = {
+						has_character_flag = ragn_son
+						is_alive = yes
+					}
+					wealth = 80
+					if = {
+						limit = { NOT = { has_character_flag = ragn_son_ivar } }
+						remove_character_modifier = ragn_oath
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOT = { wealth = 400 }
+			}
+		}
+	}
+}
+
+# O primeiro Yule sem ele
+long_character_event = {
+	id = FIMBUL.210
+	title = EVTNAME_FIMBUL_210
+	desc = {
+		text = EVTDESC_FIMBUL_210_one
+		trigger = {
+			check_variable = { which = global_ragn_brothers value >= 18 }
+		}
+	}
+	desc = {
+		text = EVTDESC_FIMBUL_210_two
+		trigger = {
+			NOT = { check_variable = { which = global_ragn_brothers value >= 18 } }
+		}
+	}
+	picture = GFX_evt_feast_hf
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+		is_adult = yes
+		prisoner = no
+	}
+
+	immediate = {
+		character_event = { id = FIMBUL.6 days = 1200 random = 900 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_210
+		piety = 50
+		prestige = 100
+		hidden_effect = {
+			any_sibling = {
+				limit = { has_character_flag = ragn_son }
+				opinion = {
+					modifier = ragn_kept_word
+					who = ROOT
+				}
+			}
+		}
+		custom_tooltip = { text = ragn_toast_tt }
+		ai_chance = {
+			factor = 60
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_210
+		if = {
+			limit = {
+				NOT = { any_sibling = { has_artifact = ragn_banner } }
+			}
+			if = {
+				limit = {
+					NOT = { has_artifact = ragn_banner }
+				}
+				add_artifact = ragn_banner
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_raven_up
+				}
+				remove_character_modifier = ragn_raven_up
+			}
+		}
+		add_character_modifier = { name = ragn_raven_up years = 10 }
+		hidden_effect = {
+			any_sibling = {
+				limit = { has_character_flag = ragn_son }
+				opinion = {
+					modifier = ragn_laughed
+					who = ROOT
+				}
+			}
+		}
+		custom_tooltip = { text = ragn_grab_tt }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 2
+				trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				trait = greedy
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_210
+		change_diplomacy = 1
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_loud_house
+				}
+				remove_character_modifier = ragn_loud_house
+			}
+		}
+		add_character_modifier = { name = ragn_loud_house years = 5 }
+		ai_chance = {
+			factor = 15
+		}
+	}
+}
+
+# Um neto pergunta pela cobra
+character_event = {
+	id = FIMBUL.6
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ragn_son
+		any_child = { age = 5 }
+	}
+
+	immediate = {
+		long_character_event = { id = FIMBUL.211 }
+	}
+}
+
+# O neto e a cobra
+long_character_event = {
+	id = FIMBUL.211
+	title = EVTNAME_FIMBUL_211
+	desc = EVTDESC_FIMBUL_211
+	picture = GFX_evt_child_talking
+	border = GFX_event_long_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_child = { age = 5 }
+	}
+
+	option = {
+		name = EVTOPTA_FIMBUL_211
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_grandson
+				}
+				remove_character_modifier = ragn_grandson
+			}
+		}
+		add_character_modifier = { name = ragn_grandson years = 20 }
+		prestige = 100
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = EVTOPTB_FIMBUL_211
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_grandson
+				}
+				remove_character_modifier = ragn_grandson
+			}
+		}
+		add_character_modifier = { name = ragn_grandson years = 20 }
+		custom_tooltip = { text = ragn_grand_tt }
+		hidden_effect = {
+			random_child = {
+				limit = { age = 5 }
+				set_character_flag = ragn_grandchild
+				add_character_modifier = { name = ragn_near duration = -1 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+
+	option = {
+		name = EVTOPTC_FIMBUL_211
+		prestige = 50
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character_modifier = ragn_quiet_house
+				}
+				remove_character_modifier = ragn_quiet_house
+			}
+		}
+		add_character_modifier = { name = ragn_quiet_house years = 1 }
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
