@@ -2,6 +2,14 @@
 
 ## Em develop
 
+### Os gêmeos de Carlos Magno, mais simples
+- A história caiu de dez para cinco eventos: quem você cria, a resposta aos 16 anos, Drogo contra o Profeta, o ataque de Pepin e o fim da guerra.
+- Os pontos de confiança de Drogo e Pepin saíram do caminho do jogador. Uma escolha no começo decide: criar Drogo (ele fica mais forte) ou Pepin (metade do exército dele vai embora na guerra).
+- Falar com Pepin antes da guerra agora sempre funciona, para quem ganhou esse direito.
+- Menos janelas: só a família é avisada quando um parente vira demônio, e o pai só é avisado quando um filho cai.
+- "Fetch Him Home" agora se chama "Save a Fallen Relative".
+- Ainda não testado em jogo.
+
 ### Heróis de uma era: decisões diretas
 - "The Next Step" agora se chama "Hero: Level Up", e mostra o próximo nível, os bônus que ele dá e quantos anos de vida custa.
 - As outras decisões do herói seguiram o mesmo estilo: "Hero: Become a Hero", "Hero: Use Your Power" e "Hero: Final Sacrifice".

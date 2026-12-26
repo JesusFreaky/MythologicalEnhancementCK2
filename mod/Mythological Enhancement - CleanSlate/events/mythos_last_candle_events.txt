@@ -20230,7 +20230,7 @@ character_event = {
 			}
 			father = {
 				if = {
-					limit = { ai = no }
+					limit = { ai = no ROOT = { trait = cdl_karl_fallen } }
 					long_character_event = { id = CANDLE.422 days = 3 }
 				}
 			}
@@ -20644,6 +20644,7 @@ long_character_event = {
 			any_player = {
 				limit = {
 					NOT = { character = ROOT }
+					dynasty = ROOT
 				}
 				long_character_event = { id = CANDLE.431 days = 10 }
 			}
@@ -21483,11 +21484,7 @@ character_event = {
 			add_character_modifier = { name = cdl_tw_guard duration = -1 }
 		}
 		c_90094 = { set_character_flag = cdl_twin_dark }
-		long_character_event = { id = CANDLE.440 days = 500 random = 200 }
-		long_character_event = { id = CANDLE.441 days = 1500 random = 200 }
-		long_character_event = { id = CANDLE.442 days = 2700 random = 200 }
-		long_character_event = { id = CANDLE.443 days = 3600 random = 200 }
-		long_character_event = { id = CANDLE.550 days = 4200 random = 200 }
+		long_character_event = { id = CANDLE.550 days = 500 random = 200 }
 	}
 }
 
@@ -21502,6 +21499,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21577,6 +21575,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21656,6 +21655,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21734,6 +21734,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21819,19 +21820,23 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_CANDLE_550
-		custom_tooltip = { text = cdl_tw_pepin_up_3_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 3 }
-		}
-		add_trait = stressed
-		custom_tooltip = { text = cdl_tw_yes_tt }
-		custom_tooltip = { text = cdl_tw_tt }
+		custom_tooltip = { text = cdl_tw_pick_d_tt }
+		hidden_effect = { set_variable = { which = cdl_tw_drogo value = 5 } }
 		ai_chance = {
-			factor = 40
+			factor = 45
 			modifier = {
-				factor = 3
-				trait = honest
+				factor = 2
+				trait = ambitious
 			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_550
+		custom_tooltip = { text = cdl_tw_pick_p_tt }
+		hidden_effect = { set_global_flag = cdl_tw_soft }
+		ai_chance = {
+			factor = 35
 			modifier = {
 				factor = 2
 				trait = kind
@@ -21840,43 +21845,12 @@ long_character_event = {
 	}
 
 	option = {
-		name = EVTOPTB_CANDLE_550
-		custom_tooltip = { text = cdl_tw_pepin_down_1_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = -1 }
-		}
-		prestige = 100
-		custom_tooltip = { text = cdl_tw_no_tt }
-		custom_tooltip = { text = cdl_tw_tt }
-		ai_chance = {
-			factor = 35
-			modifier = {
-				factor = 2
-				trait = craven
-			}
-		}
-	}
-
-	option = {
 		name = EVTOPTC_CANDLE_550
-		custom_tooltip = { text = cdl_tw_drogo_up_2_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_drogo value = 2 }
-		}
+		custom_tooltip = { text = cdl_tw_pick_n_tt }
 		prestige = 300
-		change_martial = 1
-		custom_tooltip = { text = cdl_tw_conq_tt }
-		custom_tooltip = { text = cdl_tw_tt }
+		change_stewardship = 1
 		ai_chance = {
-			factor = 25
-			modifier = {
-				factor = 2
-				trait = proud
-			}
-			modifier = {
-				factor = 2
-				trait = brave
-			}
+			factor = 20
 		}
 	}
 }
@@ -21961,48 +21935,22 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_CANDLE_445
-		custom_tooltip = { text = cdl_tw_pepin_up_1_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 1 }
-		}
-		piety = 150
-		custom_tooltip = { text = cdl_tw_tt }
+		custom_tooltip = { text = cdl_tw_later_tt }
+		prestige = 300
 		ai_chance = {
 			factor = 50
-			modifier = {
-				factor = 2
-				trait = kind
-			}
 		}
 	}
 
 	option = {
 		name = EVTOPTB_CANDLE_445
-		custom_tooltip = { text = cdl_tw_drogo_up_1_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_drogo value = 1 }
-		}
-		prestige = 300
-		custom_tooltip = { text = cdl_tw_tt }
+		custom_tooltip = { text = cdl_tw_later_tt }
+		piety = 200
 		ai_chance = {
-			factor = 30
-		}
-	}
-
-	option = {
-		name = EVTOPTC_CANDLE_445
-		custom_tooltip = { text = cdl_tw_pepin_up_2_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 2 }
-		}
-		add_trait = depressed
-		custom_tooltip = { text = cdl_tw_rode_tt }
-		custom_tooltip = { text = cdl_tw_tt }
-		ai_chance = {
-			factor = 20
+			factor = 50
 			modifier = {
 				factor = 2
-				trait = brave
+				trait = zealous
 			}
 		}
 	}
@@ -22113,19 +22061,6 @@ character_event = {
 	immediate = {
 		set_global_flag = cdl_prophet_1
 		change_variable = { which = global_cdl_fire value = 2 }
-		any_player = {
-			limit = {
-				NOT = { character = c_90094 }
-				NOT = { character = c_6392 }
-			}
-			long_character_event = { id = CANDLE.552 days = 8 }
-		}
-		if = {
-			limit = {
-				c_6392 = { is_alive = yes }
-			}
-			c_6392 = { long_character_event = { id = CANDLE.553 days = 4 } }
-		}
 		character_event = { id = CANDLE.554 days = 1300 random = 400 }
 	}
 }
@@ -22241,6 +22176,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 	}
 
@@ -22358,12 +22294,6 @@ character_event = {
 				add_character_modifier = { name = cdl_tw_glad years = 10 }
 			}
 		}
-		if = {
-			limit = {
-				c_6392 = { is_alive = yes }
-			}
-			c_6392 = { long_character_event = { id = CANDLE.555 days = 1 } }
-		}
 		any_player = {
 			limit = {
 				NOT = { character = c_90094 }
@@ -22381,7 +22311,7 @@ character_event = {
 			limit = {
 				c_194169 = { is_alive = yes }
 			}
-			c_194169 = { character_event = { id = CANDLE.558 days = 200 } }
+			c_194169 = { character_event = { id = CANDLE.558 days = 5 } }
 		}
 		character_event = { id = CANDLE.560 days = 1000 random = 500 }
 	}
@@ -22398,6 +22328,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 	}
 
@@ -22762,16 +22693,19 @@ long_character_event = {
 				}
 			}
 		}
+		custom_tooltip = { text = cdl_tw_blade_tt }
+		hidden_effect = { c_194169 = { change_martial = 2 } }
 		prestige = 300
-		change_martial = -1
-		c_194169 = { change_martial = 2 }
 		ai_chance = {
-			factor = 45
+			factor = 40
 		}
 	}
 
 	option = {
 		name = EVTOPTB_CANDLE_559
+		trigger = {
+			c_194169 = { NOT = { has_character_modifier = cdl_tw_grew } }
+		}
 		custom_tooltip = { text = cdl_tw_torch_tt }
 		hidden_effect = {
 			c_194169 = {
@@ -22782,10 +22716,15 @@ long_character_event = {
 				}
 			}
 		}
-		c_194169 = {
-			add_character_modifier = { name = cdl_tw_grew duration = -1 }
-		}
 		custom_tooltip = { text = cdl_tw_shield_tt }
+		hidden_effect = {
+			c_194169 = {
+				if = {
+					limit = { NOT = { has_character_modifier = cdl_tw_grew } }
+					add_character_modifier = { name = cdl_tw_grew duration = -1 }
+				}
+			}
+		}
 		health = -0.5
 		ai_chance = {
 			factor = 35
@@ -22798,6 +22737,9 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_CANDLE_559
+		trigger = {
+			NOT = { has_global_flag = cdl_tw_soft }
+		}
 		custom_tooltip = { text = cdl_tw_torch_tt }
 		hidden_effect = {
 			c_194169 = {
@@ -22808,16 +22750,12 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_tw_pepin_up_2_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 2 }
-		}
-		piety = 300
-		custom_tooltip = { text = cdl_tw_bring_tt }
+		custom_tooltip = { text = cdl_tw_soft_tt }
+		hidden_effect = { set_global_flag = cdl_tw_soft }
 		ai_chance = {
-			factor = 20
+			factor = 25
 			modifier = {
-				factor = 3
+				factor = 2
 				trait = kind
 			}
 		}
@@ -22971,11 +22909,6 @@ long_character_event = {
 						}
 					}
 				}
-				modifier = {
-					factor = 1.5
-					check_variable = { which = cdl_tw_pepin value >= 5 }
-					has_character_flag = is_charlemagne
-				}
 				custom_tooltip = { text = cdl_tw_g_tt }
 				custom_tooltip = { text = cdl_tw_h1_tt }
 				hidden_effect = {
@@ -23014,45 +22947,21 @@ long_character_event = {
 	option = {
 		name = EVTOPTB_CANDLE_447
 		trigger = {
-			has_character_flag = is_charlemagne
-		}
-		custom_tooltip = { text = cdl_tw_between_tt }
-		add_trait = wounded
-		hidden_effect = {
-			add_age = 5
-		}
-		if = {
-			limit = {
+			OR = {
+				has_global_flag = cdl_tw_soft
 				check_variable = { which = cdl_tw_pepin value >= 5 }
 			}
-			custom_tooltip = { text = cdl_tw_h1_tt }
-			hidden_effect = {
-				set_character_flag = cdl_tw_h1
-			}
 		}
-		else = {
-			random_list = {
-				40 = {
-					custom_tooltip = { text = cdl_tw_h1_tt }
-					hidden_effect = {
-						set_character_flag = cdl_tw_h1
-					}
-				}
-				60 = {
-					prestige = 100
-				}
-			}
+		custom_tooltip = { text = cdl_tw_h1_tt }
+		hidden_effect = {
+			set_character_flag = cdl_tw_h1
 		}
 		hidden_effect = {
 			c_90094 = { character_event = { id = CANDLE.561 days = 60 } character_event = { id = CANDLE.570 days = 200 } }
 		}
 		custom_tooltip = { text = cdl_tw_come_tt }
 		ai_chance = {
-			factor = 25
-			modifier = {
-				factor = 2
-				trait = kind
-			}
+			factor = 200
 		}
 	}
 
@@ -32145,9 +32054,14 @@ long_character_event = {
 			}
 		}
 		custom_tooltip = { text = cdl_pal_dro_tt }
-		custom_tooltip = { text = cdl_tw_drogo_up_2_tt }
+		custom_tooltip = { text = cdl_tw_grew_tt }
 		hidden_effect = {
-			change_variable = { which = cdl_tw_drogo value = 2 }
+			c_194169 = {
+				if = {
+					limit = { NOT = { has_character_modifier = cdl_tw_grew } }
+					add_character_modifier = { name = cdl_tw_grew duration = -1 }
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -45752,21 +45666,13 @@ character_event = {
 	option = {
 		name = EVTOPTE_CANDLE_751
 		trigger = {
-			has_character_flag = is_charlemagne NOT = { has_global_flag = cdl_tw_over } OR = { check_variable = { which = cdl_tw_drogo value >= 1 } check_variable = { which = cdl_tw_pepin value >= 1 } }
-		}
-		custom_tooltip = { text = cdl_prog_twins_tt }
-	}
-
-	option = {
-		name = EVTOPTF_CANDLE_751
-		trigger = {
 			check_variable = { which = cdl_souls value >= 1 }
 		}
 		custom_tooltip = { text = cdl_prog_souls_tt }
 	}
 
 	option = {
-		name = EVTOPTG_CANDLE_751
+		name = EVTOPTF_CANDLE_751
 		trigger = {
 			has_global_flag = cdl_on
 		}
@@ -45774,7 +45680,7 @@ character_event = {
 	}
 
 	option = {
-		name = EVTOPTH_CANDLE_751
+		name = EVTOPTG_CANDLE_751
 		trigger = {
 			has_global_flag = cdl_fire_on
 		}
@@ -45782,6 +45688,6 @@ character_event = {
 	}
 
 	option = {
-		name = EVTOPTI_CANDLE_751
+		name = EVTOPTH_CANDLE_751
 	}
 }
