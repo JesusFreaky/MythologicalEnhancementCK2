@@ -2,6 +2,8 @@
 
 ## Em develop
 
+## Teste em multiplayer, Kratos contra o Olimpo e tela de eras (26/12/2026, noite)
+
 ### Tela de eras: pinturas novas e 12 rostos próprios
 
 - As quatro eras ganharam pinturas próprias: a vela entre o rei franco e o dragão (769), os navios presos no gelo e os lobos (867), o rei de ferro e a sombra do faraó (936) e a lua de sangue (1066).
