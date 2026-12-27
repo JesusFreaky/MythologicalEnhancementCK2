@@ -213,8 +213,10 @@ character_event = {
 			}
 			set_global_flag = cdl_night
 			any_player = {
+				limit = { NOT = { has_global_flag = cdl_told_11 } }
 				long_character_event = { id = CANDLE.11 days = 5 }
 			}
+			set_global_flag = cdl_told_11
 		}
 		else_if = {
 			limit = {
@@ -224,8 +226,10 @@ character_event = {
 			}
 			set_global_flag = cdl_last
 			any_player = {
+				limit = { NOT = { has_global_flag = cdl_told_12 } }
 				long_character_event = { id = CANDLE.12 days = 5 }
 			}
+			set_global_flag = cdl_told_12
 		}
 		else_if = {
 			limit = {
@@ -4298,6 +4302,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		mw_quiet_trigger = yes
 		has_global_flag = cdl_on
 		prisoner = no
 		is_adult = yes
@@ -4319,6 +4324,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_140
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.140 }
 			}
 			10 = {
@@ -4334,6 +4341,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_141
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.141 }
 			}
 			10 = {
@@ -4349,6 +4358,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_142
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.142 }
 			}
 			10 = {
@@ -4365,6 +4376,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_143
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.143 }
 			}
 			10 = {
@@ -4381,6 +4394,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_144
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.144 }
 			}
 			10 = {
@@ -4397,6 +4412,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_145
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.145 }
 			}
 			10 = {
@@ -4413,6 +4430,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_146
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.146 }
 			}
 			10 = {
@@ -4428,6 +4447,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_147
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.147 }
 			}
 			10 = {
@@ -4443,6 +4464,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_160
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.160 }
 			}
 			10 = {
@@ -4458,6 +4481,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_161
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.161 }
 			}
 			10 = {
@@ -4474,6 +4499,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_162
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.162 }
 			}
 			10 = {
@@ -4490,6 +4517,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_163
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.163 }
 			}
 			10 = {
@@ -4506,6 +4535,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_170
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.170 }
 			}
 			10 = {
@@ -4523,6 +4554,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_171
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.171 }
 			}
 			10 = {
@@ -4539,6 +4572,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_400
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.400 }
 			}
 			10 = {
@@ -4555,6 +4590,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_401
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.401 }
 			}
 			10 = {
@@ -4571,6 +4608,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_402
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.402 }
 			}
 			10 = {
@@ -4587,6 +4626,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_403
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.403 }
 			}
 			10 = {
@@ -4603,6 +4644,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_404
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.404 }
 			}
 			10 = {
@@ -4619,6 +4662,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_405
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.405 }
 			}
 			10 = {
@@ -4635,6 +4680,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_542
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.542 }
 			}
 			10 = {
@@ -4651,6 +4698,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_543
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.543 }
 			}
 			10 = {
@@ -4667,6 +4716,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_544
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.544 }
 			}
 			10 = {
@@ -4683,6 +4734,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_545
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.545 }
 			}
 			10 = {
@@ -4699,6 +4752,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_546
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.546 }
 			}
 			10 = {
@@ -4715,6 +4770,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_547
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.547 }
 			}
 			10 = {
@@ -4732,6 +4789,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_548
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.548 }
 			}
 			10 = {
@@ -4749,6 +4808,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_549
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.549 }
 			}
 		}
@@ -7622,7 +7683,7 @@ character_event = {
 				}
 			}
 			any_player = {
-				limit = { cdl_home_burns_trigger = yes }
+				limit = { mw_new_home_trigger = yes }
 				long_character_event = { id = CANDLE.206 days = 8 }
 			}
 		}
@@ -7674,6 +7735,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		mw_quiet_trigger = yes
 		is_ruler = yes
 		prisoner = no
 	}
@@ -7689,6 +7751,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_240
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.240 }
 			}
 			10 = {
@@ -7700,6 +7764,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_241
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.241 }
 			}
 			10 = {
@@ -7711,6 +7777,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_242
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.242 }
 			}
 			10 = {
@@ -7722,6 +7790,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_243
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.243 }
 			}
 			10 = {
@@ -7733,6 +7803,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_244
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.244 }
 			}
 			10 = {
@@ -7744,6 +7816,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_245
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.245 }
 			}
 			10 = {
@@ -7755,6 +7829,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_246
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.246 }
 			}
 			10 = {
@@ -7766,6 +7842,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_247
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.247 }
 			}
 		}
@@ -15821,7 +15899,7 @@ long_character_event = {
 		}
 		hidden_effect = {
 			any_player = {
-				limit = { NOT = { character = ROOT } }
+				limit = { is_within_diplo_range = ROOT NOT = { character = ROOT } }
 				long_character_event = { id = CANDLE.347 days = 10 }
 			}
 		}
@@ -16032,7 +16110,7 @@ long_character_event = {
 		}
 		hidden_effect = {
 			any_player = {
-				limit = { NOT = { character = ROOT } }
+				limit = { is_within_diplo_range = ROOT NOT = { character = ROOT } }
 				long_character_event = { id = CANDLE.347 days = 10 }
 			}
 		}
@@ -16836,6 +16914,7 @@ character_event = {
 				change_variable = { which = global_cdl_fire value = -3 }
 			}
 			any_player = {
+				limit = { is_within_diplo_range = ROOT }
 				long_character_event = { id = CANDLE.361 days = 20 }
 			}
 		}
@@ -29168,6 +29247,7 @@ long_character_event = {
 			long_character_event = { id = CANDLE.541 days = 1500 }
 			any_player = {
 				limit = {
+					cdl_faithful_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.539 days = 15 }
@@ -29247,6 +29327,7 @@ long_character_event = {
 			long_character_event = { id = CANDLE.541 days = 1500 }
 			any_player = {
 				limit = {
+					cdl_faithful_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.539 days = 15 }
@@ -29307,6 +29388,7 @@ long_character_event = {
 			long_character_event = { id = CANDLE.541 days = 1500 }
 			any_player = {
 				limit = {
+					cdl_faithful_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.539 days = 15 }
@@ -36450,6 +36532,7 @@ long_character_event = {
 			set_global_flag = cdl_bag_end_open
 			any_player = {
 				limit = {
+					mw_hears_baghdad_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.634 days = 10 }
@@ -36527,6 +36610,7 @@ long_character_event = {
 			set_global_flag = cdl_bag_end_seal
 			any_player = {
 				limit = {
+					mw_hears_baghdad_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.634 days = 10 }
@@ -36589,6 +36673,7 @@ long_character_event = {
 			set_global_flag = cdl_bag_end_gold
 			any_player = {
 				limit = {
+					mw_hears_baghdad_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.634 days = 10 }
@@ -39335,6 +39420,7 @@ long_character_event = {
 			set_global_flag = cdl_key_end_watch
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.674 days = 10 }
@@ -39412,6 +39498,7 @@ long_character_event = {
 			set_global_flag = cdl_key_end_tell
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.674 days = 10 }
@@ -39494,6 +39581,7 @@ long_character_event = {
 			set_global_flag = cdl_key_end_empty
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.674 days = 10 }
@@ -41961,6 +42049,7 @@ long_character_event = {
 			set_global_flag = cdl_cty_end_robe
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.719 days = 10 }
@@ -42042,6 +42131,7 @@ long_character_event = {
 			set_global_flag = cdl_cty_end_gods
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.719 days = 10 }
@@ -42124,6 +42214,7 @@ long_character_event = {
 			set_global_flag = cdl_cty_end_marble
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.719 days = 10 }
@@ -44547,6 +44638,7 @@ long_character_event = {
 			set_global_flag = cdl_pop_end_crown
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.744 days = 10 }
@@ -44593,6 +44685,7 @@ long_character_event = {
 			set_global_flag = cdl_pop_end_shep
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.744 days = 10 }
@@ -44646,6 +44739,7 @@ long_character_event = {
 			set_global_flag = cdl_pop_end_lamp
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.744 days = 10 }
@@ -45626,6 +45720,7 @@ character_event = {
 	immediate = {
 		set_variable = { which = cdl_show which = global_cdl_hope }
 		set_variable = { which = cdl_show_t which = global_cdl_fire }
+		set_variable = { which = cdl_show_c which = global_fim_cold }
 		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } }
 		change_variable = { which = cdl_banners value = 0 }
 		change_variable = { which = cdl_stores value = 0 }
@@ -45691,12 +45786,20 @@ character_event = {
 	option = {
 		name = EVTOPTH_CANDLE_751
 		trigger = {
+			has_global_flag = fim_on
+		}
+		custom_tooltip = { text = cdl_prog_cold_tt }
+	}
+
+	option = {
+		name = EVTOPTI_CANDLE_751
+		trigger = {
 			trait = werewolf OR = { is_vilkas_story_trigger = yes has_character_flag = bm_wolf_king }
 		}
 		custom_tooltip = { text = cdl_prog_fenrir_tt }
 	}
 
 	option = {
-		name = EVTOPTI_CANDLE_751
+		name = EVTOPTJ_CANDLE_751
 	}
 }

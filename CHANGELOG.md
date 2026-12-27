@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Menos janelas globais, e contadores claros
+
+- As notícias do mundo só aparecem para quem elas afetam: a história do norte para nórdicos e para o norte da Europa, Bagdá para o mundo muçulmano, Roma e Constantinopla para os cristãos, e assim por diante.
+- O ano de um deus e as notícias de cada panteão só abrem janela para o povo daquele panteão. Um deus agora age no mundo com pelo menos 7 anos de intervalo (eram 3).
+- Os eventos soltos de Hope, Fire e Cold dividem um intervalo comum: no máximo um a cada 3 anos por jogador.
+- Os avisos do Fimbulwinter só vão para quem está no caminho da neve, com textos curtos que dizem o que vai acontecer e como parar.
+- "A Region Is Burning" só aparece quando é a sua região que começa a queimar.
+- Hope, Fire e Cold têm o mesmo nome em toda parte (World counter), e cada ganho ou perda diz o que significa. O Cold entrou no Guide: My Progress.
+- Ainda não testado em jogo.
+
 ### Ficha mais limpa e níveis do herói como traços
 
 - **Níveis do herói:** cada nível agora é um traço, com o número no ícone, em vez de um modificador. Os bônus são os mesmos.

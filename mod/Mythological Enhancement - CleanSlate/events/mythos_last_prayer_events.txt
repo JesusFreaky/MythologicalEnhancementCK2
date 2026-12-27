@@ -68,6 +68,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_olympus_trigger = yes }
 					long_character_event = { id = PRAYER.21 days = 5 }
 				}
 			}
@@ -101,6 +102,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_asgard_trigger = yes }
 					long_character_event = { id = PRAYER.22 days = 5 }
 				}
 			}
@@ -134,6 +136,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_perun_trigger = yes }
 					long_character_event = { id = PRAYER.23 days = 5 }
 				}
 			}
@@ -167,6 +170,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_tuatha_trigger = yes }
 					long_character_event = { id = PRAYER.24 days = 5 }
 				}
 			}
@@ -200,6 +204,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_kemet_trigger = yes }
 					long_character_event = { id = PRAYER.25 days = 5 }
 				}
 			}
@@ -288,7 +293,7 @@ character_event = {
 				limit = {
 					OR = {
 						NOT = { has_global_flag = lp_last_act }
-						had_global_flag = { flag = lp_last_act days >= 1080 }
+						had_global_flag = { flag = lp_last_act days >= 2520 }
 					}
 				}
 				random = {
@@ -325,8 +330,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -337,7 +342,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -381,8 +386,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -393,7 +398,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -437,8 +442,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -462,7 +467,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -506,8 +511,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -518,7 +523,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -562,8 +567,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -574,7 +579,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -618,8 +623,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -630,7 +635,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -674,8 +679,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -686,7 +691,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -730,8 +735,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -742,7 +747,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -786,8 +791,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -798,7 +803,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -842,8 +847,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -854,7 +859,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -898,8 +903,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -910,7 +915,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -954,8 +959,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -966,7 +971,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1010,8 +1015,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1022,7 +1027,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1066,8 +1071,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1078,7 +1083,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1122,8 +1127,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_perun_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1147,7 +1152,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_perun_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1191,8 +1196,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_perun_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1216,7 +1221,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_perun_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1260,8 +1265,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1272,7 +1277,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1316,8 +1321,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1328,7 +1333,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1372,8 +1377,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1384,7 +1389,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1428,8 +1433,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1440,7 +1445,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -10038,7 +10043,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_perun } }
 				set_global_flag = lp_end_seen_perun
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_perun_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.341 days = 10 }
 				}
 			}
@@ -10103,7 +10108,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_perun } }
 				set_global_flag = lp_end_seen_perun
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_perun_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.341 days = 10 }
 				}
 			}
@@ -10158,7 +10163,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_perun } }
 				set_global_flag = lp_end_seen_perun
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_perun_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.341 days = 10 }
 				}
 			}
@@ -12048,7 +12053,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_tuatha } }
 				set_global_flag = lp_end_seen_tuatha
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_tuatha_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.342 days = 10 }
 				}
 			}
@@ -13313,7 +13318,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_kemet } }
 				set_global_flag = lp_end_seen_kemet
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_kemet_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.343 days = 10 }
 				}
 			}
@@ -15990,7 +15995,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_olympus } }
 				set_global_flag = lp_end_seen_olympus
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_olympus_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.457 days = 10 }
 				}
 			}
@@ -18981,7 +18986,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_asgard } }
 				set_global_flag = lp_end_seen_asgard
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_north_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.497 days = 10 }
 				}
 			}
@@ -19033,7 +19038,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_asgard } }
 				set_global_flag = lp_end_seen_asgard
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_north_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.497 days = 10 }
 				}
 			}
