@@ -2,6 +2,13 @@
 
 ## Em develop
 
+### Tela de eras: pinturas novas e 12 rostos próprios
+
+- As quatro eras ganharam pinturas próprias: a vela entre o rei franco e o dragão (769), os navios presos no gelo e os lobos (867), o rei de ferro e a sombra do faraó (936) e a lua de sangue (1066).
+- Retratos próprios para Haraldr, Halfdan, Velnias, Basileios, Hakon, Otto, Tarasque, al-Qa'im, Guilherme, Vseslav, Siq e Balor, na tela de eras, na seleção do mapa e no jogo.
+- Os rostos novos aparecem em campanhas novas. Em saves antigos, os personagens continuam com o retrato anterior.
+- Ainda não testado em jogo.
+
 ### Kratos: a guerra contra o Olimpo em eventos
 
 - Nova decisão "Kratos: War on Olympus": seis deuses, um depois do outro (Ares, Poseidon, Hades, Hera, Athena e Zeus), sem precisar da caça a um deus. Também começa se o Kratos disser a Zeus que vai destruir o Olimpo.

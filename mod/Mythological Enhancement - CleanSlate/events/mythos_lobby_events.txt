@@ -10,12 +10,18 @@ character_event = {
 	trigger = {
 		NOT = { has_character_flag = lobby_ok }
 		OR = {
+			character = 32901
 			character = 6392
+			character = 1282
+			character = 1700
 			character = 268286
+			character = 268287
 			character = 268302
 			character = 268400
 			character = 268401
 			character = 268452
+			character = 268455
+			character = 268465
 			character = 268472
 			character = 268473
 			character = 268474
@@ -43,6 +49,7 @@ character_event = {
 			character = 268498
 			character = 268499
 			character = 268589
+			character = 268470
 			character = 268910
 			character = 268952
 			character = 268957
@@ -65,13 +72,38 @@ character_event = {
 			character = 269035
 			character = 269036
 			character = 269037
+			character = 140
+			character = 144000
+			character = 144001
 			character = 163109
+			character = 163112
+			character = 650
 		}
 	}
 
 	immediate = {
 		set_character_flag = lobby_ok
 		clr_character_flag = lobby_face
+		if = {
+			limit = { character = 32901 }
+			if = {
+				limit = { culture = lob_qaim }
+				culture = bedouin
+				set_graphical_culture = face_qaim
+			}
+			any_realm_character = {
+				limit = { culture = lob_qaim }
+				culture = bedouin
+			}
+			any_vassal = {
+				limit = { culture = lob_qaim }
+				culture = bedouin
+			}
+			any_courtier = {
+				limit = { culture = lob_qaim }
+				culture = bedouin
+			}
+		}
 		if = {
 			limit = { character = 6392 }
 			if = {
@@ -93,6 +125,46 @@ character_event = {
 			}
 		}
 		if = {
+			limit = { character = 1282 }
+			if = {
+				limit = { culture = lob_otto }
+				culture = german
+				set_graphical_culture = face_otto
+			}
+			any_realm_character = {
+				limit = { culture = lob_otto }
+				culture = german
+			}
+			any_vassal = {
+				limit = { culture = lob_otto }
+				culture = german
+			}
+			any_courtier = {
+				limit = { culture = lob_otto }
+				culture = german
+			}
+		}
+		if = {
+			limit = { character = 1700 }
+			if = {
+				limit = { culture = lob_basileios }
+				culture = greek
+				set_graphical_culture = face_basileios
+			}
+			any_realm_character = {
+				limit = { culture = lob_basileios }
+				culture = greek
+			}
+			any_vassal = {
+				limit = { culture = lob_basileios }
+				culture = greek
+			}
+			any_courtier = {
+				limit = { culture = lob_basileios }
+				culture = greek
+			}
+		}
+		if = {
 			limit = { character = 268286 }
 			if = {
 				limit = { culture = lob_vlad }
@@ -110,6 +182,26 @@ character_event = {
 			any_courtier = {
 				limit = { culture = lob_vlad }
 				culture = vampire_culture
+			}
+		}
+		if = {
+			limit = { character = 268287 }
+			if = {
+				limit = { culture = lob_velnias }
+				culture = werewolf_culture
+				set_graphical_culture = face_velnias
+			}
+			any_realm_character = {
+				limit = { culture = lob_velnias }
+				culture = werewolf_culture
+			}
+			any_vassal = {
+				limit = { culture = lob_velnias }
+				culture = werewolf_culture
+			}
+			any_courtier = {
+				limit = { culture = lob_velnias }
+				culture = werewolf_culture
 			}
 		}
 		if = {
@@ -190,6 +282,46 @@ character_event = {
 			any_courtier = {
 				limit = { culture = lob_ramesses }
 				culture = old_egyptian
+			}
+		}
+		if = {
+			limit = { character = 268455 }
+			if = {
+				limit = { culture = lob_siq }
+				culture = bedouin
+				set_graphical_culture = face_siq
+			}
+			any_realm_character = {
+				limit = { culture = lob_siq }
+				culture = bedouin
+			}
+			any_vassal = {
+				limit = { culture = lob_siq }
+				culture = bedouin
+			}
+			any_courtier = {
+				limit = { culture = lob_siq }
+				culture = bedouin
+			}
+		}
+		if = {
+			limit = { character = 268465 }
+			if = {
+				limit = { culture = lob_balor }
+				culture = irish
+				set_graphical_culture = face_balor
+			}
+			any_realm_character = {
+				limit = { culture = lob_balor }
+				culture = irish
+			}
+			any_vassal = {
+				limit = { culture = lob_balor }
+				culture = irish
+			}
+			any_courtier = {
+				limit = { culture = lob_balor }
+				culture = irish
 			}
 		}
 		if = {
@@ -733,6 +865,26 @@ character_event = {
 			}
 		}
 		if = {
+			limit = { character = 268470 }
+			if = {
+				limit = { culture = lob_tarasque }
+				culture = helscale
+				set_graphical_culture = face_tarasque
+			}
+			any_realm_character = {
+				limit = { culture = lob_tarasque }
+				culture = helscale
+			}
+			any_vassal = {
+				limit = { culture = lob_tarasque }
+				culture = helscale
+			}
+			any_courtier = {
+				limit = { culture = lob_tarasque }
+				culture = helscale
+			}
+		}
+		if = {
 			limit = { character = 268910 }
 			if = {
 				limit = { culture = lob_kratos }
@@ -1173,6 +1325,66 @@ character_event = {
 			}
 		}
 		if = {
+			limit = { character = 140 }
+			if = {
+				limit = { culture = lob_william }
+				culture = norman
+				set_graphical_culture = face_william
+			}
+			any_realm_character = {
+				limit = { culture = lob_william }
+				culture = norman
+			}
+			any_vassal = {
+				limit = { culture = lob_william }
+				culture = norman
+			}
+			any_courtier = {
+				limit = { culture = lob_william }
+				culture = norman
+			}
+		}
+		if = {
+			limit = { character = 144000 }
+			if = {
+				limit = { culture = lob_haraldr }
+				culture = norse
+				set_graphical_culture = face_haraldr
+			}
+			any_realm_character = {
+				limit = { culture = lob_haraldr }
+				culture = norse
+			}
+			any_vassal = {
+				limit = { culture = lob_haraldr }
+				culture = norse
+			}
+			any_courtier = {
+				limit = { culture = lob_haraldr }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 144001 }
+			if = {
+				limit = { culture = lob_hakon }
+				culture = norse
+				set_graphical_culture = face_hakon
+			}
+			any_realm_character = {
+				limit = { culture = lob_hakon }
+				culture = norse
+			}
+			any_vassal = {
+				limit = { culture = lob_hakon }
+				culture = norse
+			}
+			any_courtier = {
+				limit = { culture = lob_hakon }
+				culture = norse
+			}
+		}
+		if = {
 			limit = { character = 163109 }
 			if = {
 				limit = { culture = lob_ragnarr }
@@ -1190,6 +1402,46 @@ character_event = {
 			any_courtier = {
 				limit = { culture = lob_ragnarr }
 				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 163112 }
+			if = {
+				limit = { culture = lob_halfdan }
+				culture = norse
+				set_graphical_culture = face_halfdan
+			}
+			any_realm_character = {
+				limit = { culture = lob_halfdan }
+				culture = norse
+			}
+			any_vassal = {
+				limit = { culture = lob_halfdan }
+				culture = norse
+			}
+			any_courtier = {
+				limit = { culture = lob_halfdan }
+				culture = norse
+			}
+		}
+		if = {
+			limit = { character = 650 }
+			if = {
+				limit = { culture = lob_vseslav }
+				culture = russian
+				set_graphical_culture = face_vseslav
+			}
+			any_realm_character = {
+				limit = { culture = lob_vseslav }
+				culture = russian
+			}
+			any_vassal = {
+				limit = { culture = lob_vseslav }
+				culture = russian
+			}
+			any_courtier = {
+				limit = { culture = lob_vseslav }
+				culture = russian
 			}
 		}
 	}
