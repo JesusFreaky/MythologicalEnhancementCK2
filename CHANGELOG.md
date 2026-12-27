@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Kratos: a guerra contra o Olimpo em eventos
+
+- Nova decisão "Kratos: War on Olympus": seis deuses, um depois do outro (Ares, Poseidon, Hades, Hera, Athena e Zeus), sem precisar da caça a um deus. Também começa se o Kratos disser a Zeus que vai destruir o Olimpo.
+- Duas janelas por deus: a luta, em que o texto dá a pista do golpe certo, e o resultado, em que se mata ou se poupa o deus. Há cerca de dois anos entre uma luta e outra, e dá para treinar antes.
+- Cada vitória dá um nível do traço novo Ghost of Sparta (de 1 a 6), com 25 de combate por nível.
+- Na primeira derrota o Kratos volta do submundo, ferido. Depois disso, perder pode matar.
+- Deuses vencidos antes, pela caça, já contam. O progresso aparece em Guide: My Progress.
+- Os cinco eventos antigos da história do Kratos ganharam textos curtos.
+- Ainda não testado em jogo.
+
 ### Menos janelas globais, e contadores claros
 
 - As notícias do mundo só aparecem para quem elas afetam: a história do norte para nórdicos e para o norte da Europa, Bagdá para o mundo muçulmano, Roma e Constantinopla para os cristãos, e assim por diante.

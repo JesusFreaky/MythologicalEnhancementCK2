@@ -1,0 +1,29 @@
+# Kratos contra o Olimpo. Gerado por kratos_war.py
+decisions = {
+	kr_war_dec = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			is_kratos_story_trigger = yes
+			NOT = { has_character_flag = kr_war }
+			NOT = { has_character_flag = kr_over }
+			c_268477 = { is_alive = yes }
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			is_incapable = no
+		}
+
+		effect = {
+			custom_tooltip = { text = kr_start_tt }
+			hidden_effect = { kr_start_effect = yes }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

@@ -19,3 +19,1170 @@ character_event = {
 		capital = c_monemvasia
 	}
 }
+
+# ==== guerra contra o Olimpo (gerado por era-geradores/kratos_war.py) ====
+
+character_event = {
+	id = KRATOS.10
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_kratos_story_trigger = yes
+		has_character_flag = kr_war
+	}
+
+	immediate = {
+		if = {
+			limit = { prisoner = yes }
+			character_event = { id = KRATOS.10 days = 180 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = kr_beat_1 }
+				c_268479 = { is_alive = yes }
+			}
+			long_character_event = { id = KRATOS.11 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = kr_beat_2 }
+				c_268474 = { is_alive = yes }
+			}
+			long_character_event = { id = KRATOS.12 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = kr_beat_3 }
+				c_268473 = { is_alive = yes }
+			}
+			long_character_event = { id = KRATOS.13 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = kr_beat_4 }
+				c_268476 = { is_alive = yes }
+			}
+			long_character_event = { id = KRATOS.14 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = kr_beat_5 }
+				c_268478 = { is_alive = yes }
+			}
+			long_character_event = { id = KRATOS.15 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = kr_beat_6 }
+				c_268477 = { is_alive = yes }
+			}
+			long_character_event = { id = KRATOS.16 }
+		}
+		else = {
+			clr_character_flag = kr_war
+			set_character_flag = kr_over
+			long_character_event = { id = PRAYER.463 }
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.11
+	title = kr_t_1
+	desc = kr_d_1
+	picture = GFX_evt_battle_hellenic_pagan
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		export_to_variable = { which = kr_score value = combat_rating who = ROOT }
+		change_variable = { which = kr_score value = -250 }
+		change_variable = { which = kr_score which = kr_prep }
+	}
+
+	option = {
+		name = kr_strike
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_strike_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.21 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_guard
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_guard_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = 60 }
+			character_event = { id = KRATOS.21 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_feint
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_feint_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.21 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_wait
+		custom_tooltip = { text = kr_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { check_variable = { which = kr_prep value >= 80 } } }
+				change_variable = { which = kr_prep value = 40 }
+			}
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = KRATOS.21
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { check_variable = { which = kr_score value >= 100 } }
+			random_list = {
+				85 = { long_character_event = { id = KRATOS.31 } }
+				15 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 50 } }
+			random_list = {
+				70 = { long_character_event = { id = KRATOS.31 } }
+				30 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 0 } }
+			random_list = {
+				50 = { long_character_event = { id = KRATOS.31 } }
+				50 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -50 } }
+			random_list = {
+				30 = { long_character_event = { id = KRATOS.31 } }
+				70 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -100 } }
+			random_list = {
+				12 = { long_character_event = { id = KRATOS.31 } }
+				88 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else = {
+			random_list = {
+				5 = { long_character_event = { id = KRATOS.31 } }
+				95 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.31
+	title = kr_w_1
+	desc = kr_v_1
+	picture = GFX_evt_duel_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_kill
+		prestige = 3000
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_kill_tt }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_godslayer } }
+			add_character_modifier = { name = lp_godslayer duration = -1 }
+		}
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+			set_character_flag = lp_slew_god
+			set_global_flag = lp_dead_1
+			set_variable = { which = global_lp_last_dead value = 1 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						higher_real_tier_than = COUNT
+						ai = no
+					}
+				}
+				add_character_modifier = { name = lp_without_1 years = 10 }
+			}
+			any_player = {
+				limit = { mw_hears_olympus_trigger = yes NOT = { character = ROOT } }
+				long_character_event = { id = PRAYER.250 days = 3 }
+			}
+			c_268479 = { death = { death_reason = death_duel killer = ROOT } }
+			set_character_flag = kr_beat_1
+			set_character_flag = lp_beat_1
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = kr_spare
+		prestige = 1500
+		piety = 500
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_spare_tt }
+		hidden_effect = {
+			set_character_flag = kr_beat_1
+			set_character_flag = lp_beat_1
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = KRATOS.12
+	title = kr_t_2
+	desc = kr_d_2
+	picture = GFX_evt_rainstorm
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		export_to_variable = { which = kr_score value = combat_rating who = ROOT }
+		change_variable = { which = kr_score value = -270 }
+		change_variable = { which = kr_score which = kr_prep }
+	}
+
+	option = {
+		name = kr_strike
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_strike_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.22 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_guard
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_guard_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.22 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_feint
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_feint_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = 60 }
+			character_event = { id = KRATOS.22 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_wait
+		custom_tooltip = { text = kr_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { check_variable = { which = kr_prep value >= 80 } } }
+				change_variable = { which = kr_prep value = 40 }
+			}
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = KRATOS.22
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { check_variable = { which = kr_score value >= 100 } }
+			random_list = {
+				85 = { long_character_event = { id = KRATOS.32 } }
+				15 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 50 } }
+			random_list = {
+				70 = { long_character_event = { id = KRATOS.32 } }
+				30 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 0 } }
+			random_list = {
+				50 = { long_character_event = { id = KRATOS.32 } }
+				50 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -50 } }
+			random_list = {
+				30 = { long_character_event = { id = KRATOS.32 } }
+				70 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -100 } }
+			random_list = {
+				12 = { long_character_event = { id = KRATOS.32 } }
+				88 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else = {
+			random_list = {
+				5 = { long_character_event = { id = KRATOS.32 } }
+				95 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.32
+	title = kr_w_2
+	desc = kr_v_2
+	picture = GFX_evt_duel_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_kill
+		prestige = 3000
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_kill_tt }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_godslayer } }
+			add_character_modifier = { name = lp_godslayer duration = -1 }
+		}
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+			set_character_flag = lp_slew_god
+			set_global_flag = lp_dead_2
+			set_variable = { which = global_lp_last_dead value = 2 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						higher_real_tier_than = COUNT
+						ai = no
+					}
+				}
+				add_character_modifier = { name = lp_without_2 years = 10 }
+			}
+			any_player = {
+				limit = { mw_hears_olympus_trigger = yes NOT = { character = ROOT } }
+				long_character_event = { id = PRAYER.250 days = 3 }
+			}
+			c_268474 = { death = { death_reason = death_duel killer = ROOT } }
+			set_character_flag = kr_beat_2
+			set_character_flag = lp_beat_2
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = kr_spare
+		prestige = 1500
+		piety = 500
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_spare_tt }
+		hidden_effect = {
+			set_character_flag = kr_beat_2
+			set_character_flag = lp_beat_2
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = KRATOS.13
+	title = kr_t_3
+	desc = kr_d_3
+	picture = GFX_evt_hades_forest
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		export_to_variable = { which = kr_score value = combat_rating who = ROOT }
+		change_variable = { which = kr_score value = -290 }
+		change_variable = { which = kr_score which = kr_prep }
+	}
+
+	option = {
+		name = kr_strike
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_strike_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = 60 }
+			character_event = { id = KRATOS.23 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_guard
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_guard_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.23 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_feint
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_feint_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.23 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_wait
+		custom_tooltip = { text = kr_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { check_variable = { which = kr_prep value >= 80 } } }
+				change_variable = { which = kr_prep value = 40 }
+			}
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = KRATOS.23
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { check_variable = { which = kr_score value >= 100 } }
+			random_list = {
+				85 = { long_character_event = { id = KRATOS.33 } }
+				15 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 50 } }
+			random_list = {
+				70 = { long_character_event = { id = KRATOS.33 } }
+				30 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 0 } }
+			random_list = {
+				50 = { long_character_event = { id = KRATOS.33 } }
+				50 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -50 } }
+			random_list = {
+				30 = { long_character_event = { id = KRATOS.33 } }
+				70 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -100 } }
+			random_list = {
+				12 = { long_character_event = { id = KRATOS.33 } }
+				88 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else = {
+			random_list = {
+				5 = { long_character_event = { id = KRATOS.33 } }
+				95 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.33
+	title = kr_w_3
+	desc = kr_v_3
+	picture = GFX_evt_duel_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_kill
+		prestige = 3000
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_kill_tt }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_godslayer } }
+			add_character_modifier = { name = lp_godslayer duration = -1 }
+		}
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+			set_character_flag = lp_slew_god
+			set_global_flag = lp_dead_3
+			set_variable = { which = global_lp_last_dead value = 3 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						higher_real_tier_than = COUNT
+						ai = no
+					}
+				}
+				add_character_modifier = { name = lp_without_3 years = 10 }
+			}
+			any_player = {
+				limit = { mw_hears_olympus_trigger = yes NOT = { character = ROOT } }
+				long_character_event = { id = PRAYER.250 days = 3 }
+			}
+			c_268473 = { death = { death_reason = death_duel killer = ROOT } }
+			set_character_flag = kr_beat_3
+			set_character_flag = lp_beat_3
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = kr_spare
+		prestige = 1500
+		piety = 500
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_spare_tt }
+		hidden_effect = {
+			set_character_flag = kr_beat_3
+			set_character_flag = lp_beat_3
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = KRATOS.14
+	title = kr_t_4
+	desc = kr_d_4
+	picture = GFX_evt_garden
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		export_to_variable = { which = kr_score value = combat_rating who = ROOT }
+		change_variable = { which = kr_score value = -310 }
+		change_variable = { which = kr_score which = kr_prep }
+	}
+
+	option = {
+		name = kr_strike
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_strike_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.24 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_guard
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_guard_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.24 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_feint
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_feint_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = 60 }
+			character_event = { id = KRATOS.24 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_wait
+		custom_tooltip = { text = kr_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { check_variable = { which = kr_prep value >= 80 } } }
+				change_variable = { which = kr_prep value = 40 }
+			}
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = KRATOS.24
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { check_variable = { which = kr_score value >= 100 } }
+			random_list = {
+				85 = { long_character_event = { id = KRATOS.34 } }
+				15 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 50 } }
+			random_list = {
+				70 = { long_character_event = { id = KRATOS.34 } }
+				30 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 0 } }
+			random_list = {
+				50 = { long_character_event = { id = KRATOS.34 } }
+				50 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -50 } }
+			random_list = {
+				30 = { long_character_event = { id = KRATOS.34 } }
+				70 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -100 } }
+			random_list = {
+				12 = { long_character_event = { id = KRATOS.34 } }
+				88 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else = {
+			random_list = {
+				5 = { long_character_event = { id = KRATOS.34 } }
+				95 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.34
+	title = kr_w_4
+	desc = kr_v_4
+	picture = GFX_evt_duel_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_kill
+		prestige = 3000
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_kill2_tt }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_godslayer } }
+			add_character_modifier = { name = lp_godslayer duration = -1 }
+		}
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+			set_character_flag = lp_slew_god
+			c_268476 = { death = { death_reason = death_duel killer = ROOT } }
+			set_character_flag = kr_beat_4
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = kr_spare
+		prestige = 1500
+		piety = 500
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_spare_tt }
+		hidden_effect = {
+			set_character_flag = kr_beat_4
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = KRATOS.15
+	title = kr_t_5
+	desc = kr_d_5
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		export_to_variable = { which = kr_score value = combat_rating who = ROOT }
+		change_variable = { which = kr_score value = -340 }
+		change_variable = { which = kr_score which = kr_prep }
+	}
+
+	option = {
+		name = kr_strike
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_strike_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = 60 }
+			character_event = { id = KRATOS.25 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_guard
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_guard_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.25 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_feint
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_feint_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.25 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_wait
+		custom_tooltip = { text = kr_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { check_variable = { which = kr_prep value >= 80 } } }
+				change_variable = { which = kr_prep value = 40 }
+			}
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = KRATOS.25
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { check_variable = { which = kr_score value >= 100 } }
+			random_list = {
+				85 = { long_character_event = { id = KRATOS.35 } }
+				15 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 50 } }
+			random_list = {
+				70 = { long_character_event = { id = KRATOS.35 } }
+				30 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 0 } }
+			random_list = {
+				50 = { long_character_event = { id = KRATOS.35 } }
+				50 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -50 } }
+			random_list = {
+				30 = { long_character_event = { id = KRATOS.35 } }
+				70 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -100 } }
+			random_list = {
+				12 = { long_character_event = { id = KRATOS.35 } }
+				88 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else = {
+			random_list = {
+				5 = { long_character_event = { id = KRATOS.35 } }
+				95 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.35
+	title = kr_w_5
+	desc = kr_v_5
+	picture = GFX_evt_duel_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_kill
+		prestige = 3000
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_kill_tt }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_godslayer } }
+			add_character_modifier = { name = lp_godslayer duration = -1 }
+		}
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+			set_character_flag = lp_slew_god
+			set_global_flag = lp_dead_5
+			set_variable = { which = global_lp_last_dead value = 5 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						higher_real_tier_than = COUNT
+						ai = no
+					}
+				}
+				add_character_modifier = { name = lp_without_5 years = 10 }
+			}
+			any_player = {
+				limit = { mw_hears_olympus_trigger = yes NOT = { character = ROOT } }
+				long_character_event = { id = PRAYER.250 days = 3 }
+			}
+			c_268478 = { death = { death_reason = death_duel killer = ROOT } }
+			set_character_flag = kr_beat_5
+			set_character_flag = lp_beat_5
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = kr_spare
+		prestige = 1500
+		piety = 500
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_spare_tt }
+		hidden_effect = {
+			set_character_flag = kr_beat_5
+			set_character_flag = lp_beat_5
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = KRATOS.16
+	title = kr_t_6
+	desc = kr_d_6
+	picture = GFX_evt_zeus_on_throne
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	immediate = {
+		export_to_variable = { which = kr_score value = combat_rating who = ROOT }
+		change_variable = { which = kr_score value = -380 }
+		change_variable = { which = kr_score which = kr_prep }
+	}
+
+	option = {
+		name = kr_strike
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_strike_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.26 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_guard
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_guard_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = 60 }
+			character_event = { id = KRATOS.26 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_feint
+		kr_odds_effect = yes
+		custom_tooltip = { text = kr_feint_tt }
+		hidden_effect = {
+			change_variable = { which = kr_score value = -40 }
+			character_event = { id = KRATOS.26 days = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = kr_wait
+		custom_tooltip = { text = kr_wait_tt }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { check_variable = { which = kr_prep value >= 80 } } }
+				change_variable = { which = kr_prep value = 40 }
+			}
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = KRATOS.26
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { check_variable = { which = kr_score value >= 100 } }
+			random_list = {
+				85 = { long_character_event = { id = KRATOS.36 } }
+				15 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 50 } }
+			random_list = {
+				70 = { long_character_event = { id = KRATOS.36 } }
+				30 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= 0 } }
+			random_list = {
+				50 = { long_character_event = { id = KRATOS.36 } }
+				50 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -50 } }
+			random_list = {
+				30 = { long_character_event = { id = KRATOS.36 } }
+				70 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = kr_score value >= -100 } }
+			random_list = {
+				12 = { long_character_event = { id = KRATOS.36 } }
+				88 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+		else = {
+			random_list = {
+				5 = { long_character_event = { id = KRATOS.36 } }
+				95 = { long_character_event = { id = KRATOS.40 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = KRATOS.36
+	title = kr_w_6
+	desc = kr_v_6
+	picture = GFX_evt_duel_scene
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_kill
+		prestige = 3000
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_kill_tt }
+		if = {
+			limit = { NOT = { has_character_modifier = lp_godslayer } }
+			add_character_modifier = { name = lp_godslayer duration = -1 }
+		}
+		hidden_effect = {
+			change_variable = { which = global_lp_deeds_olympus value = -20 }
+			set_character_flag = lp_slew_god
+			set_global_flag = lp_dead_6
+			set_variable = { which = global_lp_last_dead value = 6 }
+			any_playable_ruler = {
+				limit = {
+					OR = {
+						higher_real_tier_than = COUNT
+						ai = no
+					}
+				}
+				add_character_modifier = { name = lp_without_6 years = 10 }
+			}
+			any_player = {
+				limit = { NOT = { character = ROOT } }
+				long_character_event = { id = PRAYER.250 days = 3 }
+			}
+			lp_succeed_olympus_effect = yes
+			c_268477 = { death = { death_reason = death_duel killer = ROOT } }
+			set_character_flag = kr_beat_6
+			set_character_flag = lp_beat_6
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = kr_spare
+		prestige = 1500
+		piety = 500
+		kr_level_effect = yes
+		custom_tooltip = { text = kr_spare_tt }
+		hidden_effect = {
+			set_character_flag = kr_beat_6
+			set_character_flag = lp_beat_6
+			change_variable = { which = lp_beaten_olympus value = 1 }
+			change_variable = { which = lp_gods_beaten value = 1 }
+			change_variable = { which = global_lp_deeds_olympus value = -8 }
+			character_event = { id = KRATOS.10 days = 720 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = KRATOS.40
+	title = kr_lost
+	desc = kr_lost_d
+	picture = GFX_evt_death_duel
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = kr_climb
+		trigger = { NOT = { has_character_flag = kr_returned } }
+		add_trait = wounded
+		add_character_modifier = { name = lp_broken_by_god years = 3 }
+		custom_tooltip = { text = kr_climb_tt }
+		hidden_effect = {
+			set_character_flag = kr_returned
+			character_event = { id = KRATOS.10 days = 730 }
+		}
+		ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = kr_fight_on
+		trigger = { has_character_flag = kr_returned }
+		random_list = {
+			50 = {
+				add_trait = maimed
+				add_character_modifier = { name = lp_broken_by_god years = 5 }
+				custom_tooltip = { text = kr_alive_tt }
+				hidden_effect = { character_event = { id = KRATOS.10 days = 730 } }
+			}
+			50 = {
+				custom_tooltip = { text = lp_die_tt }
+				death = { death_reason = death_duel }
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}

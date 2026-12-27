@@ -16268,6 +16268,13 @@ long_character_event = {
 		custom_tooltip = { text = lp_kr_climb_tt }
 		hidden_effect = {
 			set_character_flag = lp_ash_3
+			if = {
+				limit = {
+					NOT = { has_character_flag = kr_war }
+					NOT = { has_character_flag = kr_over }
+				}
+				kr_start_effect = yes
+			}
 		}
 		ai_chance = {
 			factor = 3
@@ -19506,6 +19513,7 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_1 }
+					NOR = { has_character_flag = kr_war has_character_flag = kr_over }
 					c_268479 = { is_alive = yes }
 					NOT = { has_character_flag = lp_s_460 }
 				}
@@ -19516,6 +19524,7 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_2 }
+					NOR = { has_character_flag = kr_war has_character_flag = kr_over }
 					c_268478 = { is_alive = yes }
 					OR = {
 						has_character_flag = lp_ash_1
@@ -19530,6 +19539,8 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_done }
+					NOT = { has_character_flag = kr_war }
+					NOT = { has_character_flag = kr_over }
 					c_268477 = { is_alive = no }
 					NOT = { has_character_flag = lp_s_463 }
 				}
@@ -19540,6 +19551,7 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_3 }
+					NOR = { has_character_flag = kr_war has_character_flag = kr_over }
 					c_268477 = { is_alive = yes }
 					OR = {
 						has_character_flag = lp_ash_2
