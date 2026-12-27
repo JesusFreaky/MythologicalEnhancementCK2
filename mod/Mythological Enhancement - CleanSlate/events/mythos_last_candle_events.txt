@@ -213,8 +213,10 @@ character_event = {
 			}
 			set_global_flag = cdl_night
 			any_player = {
+				limit = { NOT = { has_global_flag = cdl_told_11 } }
 				long_character_event = { id = CANDLE.11 days = 5 }
 			}
+			set_global_flag = cdl_told_11
 		}
 		else_if = {
 			limit = {
@@ -224,8 +226,10 @@ character_event = {
 			}
 			set_global_flag = cdl_last
 			any_player = {
+				limit = { NOT = { has_global_flag = cdl_told_12 } }
 				long_character_event = { id = CANDLE.12 days = 5 }
 			}
+			set_global_flag = cdl_told_12
 		}
 		else_if = {
 			limit = {
@@ -233,9 +237,6 @@ character_event = {
 				check_variable = { which = global_cdl_hope value >= 40 }
 			}
 			clr_global_flag = cdl_last
-			any_player = {
-				long_character_event = { id = CANDLE.14 days = 5 }
-			}
 		}
 		else_if = {
 			limit = {
@@ -244,9 +245,6 @@ character_event = {
 				check_variable = { which = global_cdl_hope value >= 70 }
 			}
 			clr_global_flag = cdl_night
-			any_player = {
-				long_character_event = { id = CANDLE.13 days = 5 }
-			}
 		}
 		character_event = { id = CANDLE.200 }
 		character_event = { id = CANDLE.363 }
@@ -1188,7 +1186,7 @@ long_character_event = {
 				remove_character_modifier = cdl_children
 			}
 		}
-		add_character_modifier = { name = cdl_children duration = -1 }
+		add_character_modifier = { name = cdl_children years = 15 }
 		piety = 50
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
@@ -1406,7 +1404,7 @@ long_character_event = {
 				remove_character_modifier = cdl_barns
 			}
 		}
-		add_character_modifier = { name = cdl_barns duration = -1 }
+		add_character_modifier = { name = cdl_barns years = 15 }
 		custom_tooltip = { text = cdl_bowl_tt }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
@@ -1634,7 +1632,7 @@ long_character_event = {
 				remove_character_modifier = cdl_books
 			}
 		}
-		add_character_modifier = { name = cdl_books duration = -1 }
+		add_character_modifier = { name = cdl_books years = 15 }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
 		}
@@ -1657,7 +1655,7 @@ long_character_event = {
 				remove_character_modifier = cdl_books
 			}
 		}
-		add_character_modifier = { name = cdl_books duration = -1 }
+		add_character_modifier = { name = cdl_books years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -1703,7 +1701,7 @@ long_character_event = {
 				remove_character_modifier = cdl_books
 			}
 		}
-		add_character_modifier = { name = cdl_books duration = -1 }
+		add_character_modifier = { name = cdl_books years = 15 }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
 		}
@@ -1755,7 +1753,7 @@ long_character_event = {
 				remove_character_modifier = cdl_children
 			}
 		}
-		add_character_modifier = { name = cdl_children duration = -1 }
+		add_character_modifier = { name = cdl_children years = 15 }
 		prestige = 100
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
@@ -1784,7 +1782,7 @@ long_character_event = {
 				remove_character_modifier = cdl_key
 			}
 		}
-		add_character_modifier = { name = cdl_key duration = -1 }
+		add_character_modifier = { name = cdl_key years = 15 }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
 		}
@@ -1807,7 +1805,7 @@ long_character_event = {
 				remove_character_modifier = cdl_key
 			}
 		}
-		add_character_modifier = { name = cdl_key duration = -1 }
+		add_character_modifier = { name = cdl_key years = 15 }
 		prestige = -50
 		add_trait = paranoid
 		hidden_effect = {
@@ -1880,12 +1878,6 @@ long_character_event = {
 		prestige = 1000
 		hidden_effect = {
 			set_character_flag = cdl_end
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.107 days = 20 }
-			}
 		}
 		ai_chance = {
 			factor = 60
@@ -2090,7 +2082,7 @@ long_character_event = {
 				remove_character_modifier = cdl_drill
 			}
 		}
-		add_character_modifier = { name = cdl_drill duration = -1 }
+		add_character_modifier = { name = cdl_drill years = 15 }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
 		}
@@ -2244,7 +2236,7 @@ long_character_event = {
 				remove_character_modifier = cdl_no_tribute
 			}
 		}
-		add_character_modifier = { name = cdl_no_tribute duration = -1 }
+		add_character_modifier = { name = cdl_no_tribute years = 15 }
 		prestige = 100
 		hidden_effect = {
 			if = {
@@ -2610,7 +2602,7 @@ long_character_event = {
 				remove_character_modifier = cdl_veterans
 			}
 		}
-		add_character_modifier = { name = cdl_veterans duration = -1 }
+		add_character_modifier = { name = cdl_veterans years = 15 }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
 		}
@@ -2637,7 +2629,7 @@ long_character_event = {
 				remove_character_modifier = cdl_veterans
 			}
 		}
-		add_character_modifier = { name = cdl_veterans duration = -1 }
+		add_character_modifier = { name = cdl_veterans years = 15 }
 		piety = 75
 		custom_tooltip = { text = cdl_sit_tt }
 		hidden_effect = {
@@ -2731,12 +2723,6 @@ long_character_event = {
 		hidden_effect = {
 			set_character_flag = cdl_end
 		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.127 days = 20 }
-			}
-		}
 		ai_chance = {
 			factor = 60
 			modifier = {
@@ -2798,12 +2784,6 @@ long_character_event = {
 		}
 		hidden_effect = {
 			set_character_flag = cdl_end
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.127 days = 20 }
-			}
 		}
 		ai_chance = {
 			factor = 40
@@ -2915,7 +2895,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ab_silence
 			}
 		}
-		add_character_modifier = { name = cdl_ab_silence duration = -1 }
+		add_character_modifier = { name = cdl_ab_silence years = 15 }
 		custom_tooltip = { text = cdl_man_tt }
 		hidden_effect = {
 			character_event = { id = CANDLE.3 days = 500 random = 220 }
@@ -2990,7 +2970,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ab_name
 			}
 		}
-		add_character_modifier = { name = cdl_ab_name duration = -1 }
+		add_character_modifier = { name = cdl_ab_name years = 15 }
 		change_intrigue = 1
 		custom_tooltip = { text = cdl_hope_down_1_tt }
 		hidden_effect = {
@@ -3079,7 +3059,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ab_court
 			}
 		}
-		add_character_modifier = { name = cdl_ab_court duration = -1 }
+		add_character_modifier = { name = cdl_ab_court years = 15 }
 		wealth = 300
 		custom_tooltip = { text = cdl_hope_down_1_tt }
 		hidden_effect = {
@@ -3239,7 +3219,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ab_shadow
 			}
 		}
-		add_character_modifier = { name = cdl_ab_shadow duration = -1 }
+		add_character_modifier = { name = cdl_ab_shadow years = 15 }
 		change_martial = 2
 		custom_tooltip = { text = cdl_hope_down_2_tt }
 		hidden_effect = {
@@ -3332,7 +3312,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ab_regret
 			}
 		}
-		add_character_modifier = { name = cdl_ab_regret duration = -1 }
+		add_character_modifier = { name = cdl_ab_regret years = 15 }
 		custom_tooltip = { text = cdl_hope_up_1_tt }
 		hidden_effect = {
 			if = {
@@ -3384,7 +3364,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ab_name
 			}
 		}
-		add_character_modifier = { name = cdl_ab_name duration = -1 }
+		add_character_modifier = { name = cdl_ab_name years = 15 }
 		custom_tooltip = { text = cdl_hope_down_2_tt }
 		hidden_effect = {
 			if = {
@@ -3606,12 +3586,6 @@ long_character_event = {
 		}
 		hidden_effect = {
 			set_global_flag = cdl_chair_guarded
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.118 days = 20 }
-			}
 		}
 		ai_chance = {
 			factor = 40
@@ -4328,6 +4302,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		mw_quiet_trigger = yes
 		has_global_flag = cdl_on
 		prisoner = no
 		is_adult = yes
@@ -4335,7 +4310,7 @@ character_event = {
 
 	immediate = {
 		random_list = {
-			60 = { }
+			240 = { }
 			10 = {
 				modifier = {
 					factor = 0
@@ -4349,6 +4324,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_140
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.140 }
 			}
 			10 = {
@@ -4364,6 +4341,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_141
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.141 }
 			}
 			10 = {
@@ -4379,6 +4358,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_142
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.142 }
 			}
 			10 = {
@@ -4395,6 +4376,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_143
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.143 }
 			}
 			10 = {
@@ -4411,6 +4394,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_144
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.144 }
 			}
 			10 = {
@@ -4427,6 +4412,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_145
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.145 }
 			}
 			10 = {
@@ -4443,6 +4430,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_146
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.146 }
 			}
 			10 = {
@@ -4458,6 +4447,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_147
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.147 }
 			}
 			10 = {
@@ -4473,6 +4464,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_160
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.160 }
 			}
 			10 = {
@@ -4488,6 +4481,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_161
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.161 }
 			}
 			10 = {
@@ -4504,6 +4499,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_162
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.162 }
 			}
 			10 = {
@@ -4520,6 +4517,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_163
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.163 }
 			}
 			10 = {
@@ -4536,6 +4535,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_170
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.170 }
 			}
 			10 = {
@@ -4553,6 +4554,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_171
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.171 }
 			}
 			10 = {
@@ -4569,6 +4572,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_400
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.400 }
 			}
 			10 = {
@@ -4585,6 +4590,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_401
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.401 }
 			}
 			10 = {
@@ -4601,6 +4608,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_402
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.402 }
 			}
 			10 = {
@@ -4617,6 +4626,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_403
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.403 }
 			}
 			10 = {
@@ -4633,6 +4644,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_404
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.404 }
 			}
 			10 = {
@@ -4649,6 +4662,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_405
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.405 }
 			}
 			10 = {
@@ -4665,6 +4680,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_542
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.542 }
 			}
 			10 = {
@@ -4681,6 +4698,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_543
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.543 }
 			}
 			10 = {
@@ -4697,6 +4716,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_544
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.544 }
 			}
 			10 = {
@@ -4713,6 +4734,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_545
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.545 }
 			}
 			10 = {
@@ -4729,6 +4752,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_546
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.546 }
 			}
 			10 = {
@@ -4745,6 +4770,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_547
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.547 }
 			}
 			10 = {
@@ -4762,6 +4789,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_548
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.548 }
 			}
 			10 = {
@@ -4779,6 +4808,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_p_549
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.549 }
 			}
 		}
@@ -7652,6 +7683,7 @@ character_event = {
 				}
 			}
 			any_player = {
+				limit = { mw_new_home_trigger = yes }
 				long_character_event = { id = CANDLE.206 days = 8 }
 			}
 		}
@@ -7703,6 +7735,7 @@ character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		mw_quiet_trigger = yes
 		is_ruler = yes
 		prisoner = no
 	}
@@ -7718,6 +7751,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_240
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.240 }
 			}
 			10 = {
@@ -7729,6 +7764,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_241
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.241 }
 			}
 			10 = {
@@ -7740,6 +7777,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_242
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.242 }
 			}
 			10 = {
@@ -7751,6 +7790,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_243
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.243 }
 			}
 			10 = {
@@ -7762,6 +7803,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_244
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.244 }
 			}
 			10 = {
@@ -7773,6 +7816,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_245
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.245 }
 			}
 			10 = {
@@ -7784,6 +7829,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_246
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.246 }
 			}
 			10 = {
@@ -7795,6 +7842,8 @@ character_event = {
 					}
 				}
 				set_character_flag = cdl_l_247
+				clr_character_flag = mw_heard
+				set_character_flag = mw_heard
 				long_character_event = { id = CANDLE.247 }
 			}
 		}
@@ -10018,7 +10067,7 @@ long_character_event = {
 				remove_character_modifier = cdl_double
 			}
 		}
-		add_character_modifier = { name = cdl_double duration = -1 }
+		add_character_modifier = { name = cdl_double years = 15 }
 		hidden_effect = {
 			set_character_flag = cdl_spy
 		}
@@ -10090,7 +10139,7 @@ long_character_event = {
 				remove_character_modifier = cdl_stayed
 			}
 		}
-		add_character_modifier = { name = cdl_stayed duration = -1 }
+		add_character_modifier = { name = cdl_stayed years = 15 }
 		custom_tooltip = { text = cdl_fire_up_3_tt }
 		hidden_effect = {
 			if = {
@@ -10256,7 +10305,7 @@ long_character_event = {
 				remove_character_modifier = cdl_stayed
 			}
 		}
-		add_character_modifier = { name = cdl_stayed duration = -1 }
+		add_character_modifier = { name = cdl_stayed years = 15 }
 		ai_chance = {
 			factor = 65
 		}
@@ -10310,7 +10359,7 @@ long_character_event = {
 				remove_character_modifier = cdl_stayed
 			}
 		}
-		add_character_modifier = { name = cdl_stayed duration = -1 }
+		add_character_modifier = { name = cdl_stayed years = 15 }
 		custom_tooltip = { text = cdl_fire_down_3_tt }
 		hidden_effect = {
 			if = {
@@ -10548,7 +10597,7 @@ long_character_event = {
 				remove_character_modifier = cdl_stayed
 			}
 		}
-		add_character_modifier = { name = cdl_stayed duration = -1 }
+		add_character_modifier = { name = cdl_stayed years = 15 }
 		ai_chance = {
 			factor = 40
 		}
@@ -11277,7 +11326,7 @@ long_character_event = {
 				remove_character_modifier = cdl_stayed
 			}
 		}
-		add_character_modifier = { name = cdl_stayed duration = -1 }
+		add_character_modifier = { name = cdl_stayed years = 15 }
 		custom_tooltip = { text = cdl_fire_down_1_tt }
 		hidden_effect = {
 			if = {
@@ -11735,12 +11784,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_1
+					trait = cdl_h_sword_1
 				}
-				remove_character_modifier = cdl_h_sword_1
+				remove_trait = cdl_h_sword_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_1 duration = -1 }
+		add_trait = cdl_h_sword_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -11773,12 +11822,12 @@ long_character_event = {
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_1
+							trait = cdl_h_sword_1
 						}
-						remove_character_modifier = cdl_h_sword_1
+						remove_trait = cdl_h_sword_1
 					}
 				}
-				add_character_modifier = { name = cdl_h_sword_1 duration = -1 }
+				add_trait = cdl_h_sword_1
 				hidden_effect = {
 					set_variable = { which = cdl_h_step value = 1 }
 					if = {
@@ -11827,18 +11876,18 @@ long_character_event = {
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_2
+							trait = cdl_h_sword_2
 						}
-						remove_character_modifier = cdl_h_sword_2
+						remove_trait = cdl_h_sword_2
 					}
 				}
-				add_character_modifier = { name = cdl_h_sword_2 duration = -1 }
+				add_trait = cdl_h_sword_2
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_1
+							trait = cdl_h_sword_1
 						}
-						remove_character_modifier = cdl_h_sword_1
+						remove_trait = cdl_h_sword_1
 					}
 					set_variable = { which = cdl_h_step value = 2 }
 					if = {
@@ -11895,18 +11944,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_2
+					trait = cdl_h_sword_2
 				}
-				remove_character_modifier = cdl_h_sword_2
+				remove_trait = cdl_h_sword_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_2 duration = -1 }
+		add_trait = cdl_h_sword_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_1
+					trait = cdl_h_sword_1
 				}
-				remove_character_modifier = cdl_h_sword_1
+				remove_trait = cdl_h_sword_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -11965,18 +12014,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_2
+					trait = cdl_h_sword_2
 				}
-				remove_character_modifier = cdl_h_sword_2
+				remove_trait = cdl_h_sword_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_2 duration = -1 }
+		add_trait = cdl_h_sword_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_1
+					trait = cdl_h_sword_1
 				}
-				remove_character_modifier = cdl_h_sword_1
+				remove_trait = cdl_h_sword_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -12068,18 +12117,18 @@ long_character_event = {
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_3
+							trait = cdl_h_sword_3
 						}
-						remove_character_modifier = cdl_h_sword_3
+						remove_trait = cdl_h_sword_3
 					}
 				}
-				add_character_modifier = { name = cdl_h_sword_3 duration = -1 }
+				add_trait = cdl_h_sword_3
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_2
+							trait = cdl_h_sword_2
 						}
-						remove_character_modifier = cdl_h_sword_2
+						remove_trait = cdl_h_sword_2
 					}
 					set_variable = { which = cdl_h_step value = 3 }
 					if = {
@@ -12121,18 +12170,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_3
+					trait = cdl_h_sword_3
 				}
-				remove_character_modifier = cdl_h_sword_3
+				remove_trait = cdl_h_sword_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_3 duration = -1 }
+		add_trait = cdl_h_sword_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_2
+					trait = cdl_h_sword_2
 				}
-				remove_character_modifier = cdl_h_sword_2
+				remove_trait = cdl_h_sword_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -12179,18 +12228,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_3
+					trait = cdl_h_sword_3
 				}
-				remove_character_modifier = cdl_h_sword_3
+				remove_trait = cdl_h_sword_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_3 duration = -1 }
+		add_trait = cdl_h_sword_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_2
+					trait = cdl_h_sword_2
 				}
-				remove_character_modifier = cdl_h_sword_2
+				remove_trait = cdl_h_sword_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -12257,18 +12306,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_4
+					trait = cdl_h_sword_4
 				}
-				remove_character_modifier = cdl_h_sword_4
+				remove_trait = cdl_h_sword_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_4 duration = -1 }
+		add_trait = cdl_h_sword_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_3
+					trait = cdl_h_sword_3
 				}
-				remove_character_modifier = cdl_h_sword_3
+				remove_trait = cdl_h_sword_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -12315,18 +12364,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_4
+					trait = cdl_h_sword_4
 				}
-				remove_character_modifier = cdl_h_sword_4
+				remove_trait = cdl_h_sword_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_4 duration = -1 }
+		add_trait = cdl_h_sword_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_3
+					trait = cdl_h_sword_3
 				}
-				remove_character_modifier = cdl_h_sword_3
+				remove_trait = cdl_h_sword_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -12372,18 +12421,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_4
+					trait = cdl_h_sword_4
 				}
-				remove_character_modifier = cdl_h_sword_4
+				remove_trait = cdl_h_sword_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_4 duration = -1 }
+		add_trait = cdl_h_sword_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_3
+					trait = cdl_h_sword_3
 				}
-				remove_character_modifier = cdl_h_sword_3
+				remove_trait = cdl_h_sword_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -12446,18 +12495,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_5
+					trait = cdl_h_sword_5
 				}
-				remove_character_modifier = cdl_h_sword_5
+				remove_trait = cdl_h_sword_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_5 duration = -1 }
+		add_trait = cdl_h_sword_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_4
+					trait = cdl_h_sword_4
 				}
-				remove_character_modifier = cdl_h_sword_4
+				remove_trait = cdl_h_sword_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -12501,18 +12550,18 @@ long_character_event = {
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_5
+							trait = cdl_h_sword_5
 						}
-						remove_character_modifier = cdl_h_sword_5
+						remove_trait = cdl_h_sword_5
 					}
 				}
-				add_character_modifier = { name = cdl_h_sword_5 duration = -1 }
+				add_trait = cdl_h_sword_5
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_sword_4
+							trait = cdl_h_sword_4
 						}
-						remove_character_modifier = cdl_h_sword_4
+						remove_trait = cdl_h_sword_4
 					}
 					set_variable = { which = cdl_h_step value = 5 }
 					if = {
@@ -12552,18 +12601,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_5
+					trait = cdl_h_sword_5
 				}
-				remove_character_modifier = cdl_h_sword_5
+				remove_trait = cdl_h_sword_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_sword_5 duration = -1 }
+		add_trait = cdl_h_sword_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_sword_4
+					trait = cdl_h_sword_4
 				}
-				remove_character_modifier = cdl_h_sword_4
+				remove_trait = cdl_h_sword_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -12621,12 +12670,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_1
+					trait = cdl_h_grace_1
 				}
-				remove_character_modifier = cdl_h_grace_1
+				remove_trait = cdl_h_grace_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_1 duration = -1 }
+		add_trait = cdl_h_grace_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -12661,12 +12710,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_1
+					trait = cdl_h_grace_1
 				}
-				remove_character_modifier = cdl_h_grace_1
+				remove_trait = cdl_h_grace_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_1 duration = -1 }
+		add_trait = cdl_h_grace_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -12718,12 +12767,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_1
+					trait = cdl_h_grace_1
 				}
-				remove_character_modifier = cdl_h_grace_1
+				remove_trait = cdl_h_grace_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_1 duration = -1 }
+		add_trait = cdl_h_grace_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -12774,18 +12823,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_2
+					trait = cdl_h_grace_2
 				}
-				remove_character_modifier = cdl_h_grace_2
+				remove_trait = cdl_h_grace_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_2 duration = -1 }
+		add_trait = cdl_h_grace_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_1
+					trait = cdl_h_grace_1
 				}
-				remove_character_modifier = cdl_h_grace_1
+				remove_trait = cdl_h_grace_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -12840,18 +12889,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_2
+					trait = cdl_h_grace_2
 				}
-				remove_character_modifier = cdl_h_grace_2
+				remove_trait = cdl_h_grace_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_2 duration = -1 }
+		add_trait = cdl_h_grace_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_1
+					trait = cdl_h_grace_1
 				}
-				remove_character_modifier = cdl_h_grace_1
+				remove_trait = cdl_h_grace_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -12942,18 +12991,18 @@ long_character_event = {
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_grace_3
+							trait = cdl_h_grace_3
 						}
-						remove_character_modifier = cdl_h_grace_3
+						remove_trait = cdl_h_grace_3
 					}
 				}
-				add_character_modifier = { name = cdl_h_grace_3 duration = -1 }
+				add_trait = cdl_h_grace_3
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_grace_2
+							trait = cdl_h_grace_2
 						}
-						remove_character_modifier = cdl_h_grace_2
+						remove_trait = cdl_h_grace_2
 					}
 					set_variable = { which = cdl_h_step value = 3 }
 					if = {
@@ -13004,18 +13053,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_3
+					trait = cdl_h_grace_3
 				}
-				remove_character_modifier = cdl_h_grace_3
+				remove_trait = cdl_h_grace_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_3 duration = -1 }
+		add_trait = cdl_h_grace_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_2
+					trait = cdl_h_grace_2
 				}
-				remove_character_modifier = cdl_h_grace_2
+				remove_trait = cdl_h_grace_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -13082,18 +13131,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_4
+					trait = cdl_h_grace_4
 				}
-				remove_character_modifier = cdl_h_grace_4
+				remove_trait = cdl_h_grace_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_4 duration = -1 }
+		add_trait = cdl_h_grace_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_3
+					trait = cdl_h_grace_3
 				}
-				remove_character_modifier = cdl_h_grace_3
+				remove_trait = cdl_h_grace_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -13141,18 +13190,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_4
+					trait = cdl_h_grace_4
 				}
-				remove_character_modifier = cdl_h_grace_4
+				remove_trait = cdl_h_grace_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_4 duration = -1 }
+		add_trait = cdl_h_grace_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_3
+					trait = cdl_h_grace_3
 				}
-				remove_character_modifier = cdl_h_grace_3
+				remove_trait = cdl_h_grace_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -13198,18 +13247,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_4
+					trait = cdl_h_grace_4
 				}
-				remove_character_modifier = cdl_h_grace_4
+				remove_trait = cdl_h_grace_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_4 duration = -1 }
+		add_trait = cdl_h_grace_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_3
+					trait = cdl_h_grace_3
 				}
-				remove_character_modifier = cdl_h_grace_3
+				remove_trait = cdl_h_grace_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -13275,18 +13324,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_5
+					trait = cdl_h_grace_5
 				}
-				remove_character_modifier = cdl_h_grace_5
+				remove_trait = cdl_h_grace_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_5 duration = -1 }
+		add_trait = cdl_h_grace_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_4
+					trait = cdl_h_grace_4
 				}
-				remove_character_modifier = cdl_h_grace_4
+				remove_trait = cdl_h_grace_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -13324,18 +13373,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_5
+					trait = cdl_h_grace_5
 				}
-				remove_character_modifier = cdl_h_grace_5
+				remove_trait = cdl_h_grace_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_5 duration = -1 }
+		add_trait = cdl_h_grace_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_4
+					trait = cdl_h_grace_4
 				}
-				remove_character_modifier = cdl_h_grace_4
+				remove_trait = cdl_h_grace_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -13385,18 +13434,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_5
+					trait = cdl_h_grace_5
 				}
-				remove_character_modifier = cdl_h_grace_5
+				remove_trait = cdl_h_grace_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_grace_5 duration = -1 }
+		add_trait = cdl_h_grace_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_grace_4
+					trait = cdl_h_grace_4
 				}
-				remove_character_modifier = cdl_h_grace_4
+				remove_trait = cdl_h_grace_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -13449,12 +13498,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_1
+					trait = cdl_h_wise_1
 				}
-				remove_character_modifier = cdl_h_wise_1
+				remove_trait = cdl_h_wise_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_1 duration = -1 }
+		add_trait = cdl_h_wise_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -13503,12 +13552,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_1
+					trait = cdl_h_wise_1
 				}
-				remove_character_modifier = cdl_h_wise_1
+				remove_trait = cdl_h_wise_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_1 duration = -1 }
+		add_trait = cdl_h_wise_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -13543,12 +13592,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_1
+					trait = cdl_h_wise_1
 				}
-				remove_character_modifier = cdl_h_wise_1
+				remove_trait = cdl_h_wise_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_1 duration = -1 }
+		add_trait = cdl_h_wise_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -13599,18 +13648,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_2
+					trait = cdl_h_wise_2
 				}
-				remove_character_modifier = cdl_h_wise_2
+				remove_trait = cdl_h_wise_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_2 duration = -1 }
+		add_trait = cdl_h_wise_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_1
+					trait = cdl_h_wise_1
 				}
-				remove_character_modifier = cdl_h_wise_1
+				remove_trait = cdl_h_wise_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -13669,18 +13718,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_2
+					trait = cdl_h_wise_2
 				}
-				remove_character_modifier = cdl_h_wise_2
+				remove_trait = cdl_h_wise_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_2 duration = -1 }
+		add_trait = cdl_h_wise_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_1
+					trait = cdl_h_wise_1
 				}
-				remove_character_modifier = cdl_h_wise_1
+				remove_trait = cdl_h_wise_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -13793,18 +13842,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_3
+					trait = cdl_h_wise_3
 				}
-				remove_character_modifier = cdl_h_wise_3
+				remove_trait = cdl_h_wise_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_3 duration = -1 }
+		add_trait = cdl_h_wise_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_2
+					trait = cdl_h_wise_2
 				}
-				remove_character_modifier = cdl_h_wise_2
+				remove_trait = cdl_h_wise_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -13848,18 +13897,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_3
+					trait = cdl_h_wise_3
 				}
-				remove_character_modifier = cdl_h_wise_3
+				remove_trait = cdl_h_wise_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_3 duration = -1 }
+		add_trait = cdl_h_wise_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_2
+					trait = cdl_h_wise_2
 				}
-				remove_character_modifier = cdl_h_wise_2
+				remove_trait = cdl_h_wise_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -13908,18 +13957,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_3
+					trait = cdl_h_wise_3
 				}
-				remove_character_modifier = cdl_h_wise_3
+				remove_trait = cdl_h_wise_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_3 duration = -1 }
+		add_trait = cdl_h_wise_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_2
+					trait = cdl_h_wise_2
 				}
-				remove_character_modifier = cdl_h_wise_2
+				remove_trait = cdl_h_wise_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -13984,18 +14033,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_4
+					trait = cdl_h_wise_4
 				}
-				remove_character_modifier = cdl_h_wise_4
+				remove_trait = cdl_h_wise_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_4 duration = -1 }
+		add_trait = cdl_h_wise_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_3
+					trait = cdl_h_wise_3
 				}
-				remove_character_modifier = cdl_h_wise_3
+				remove_trait = cdl_h_wise_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -14046,18 +14095,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_4
+					trait = cdl_h_wise_4
 				}
-				remove_character_modifier = cdl_h_wise_4
+				remove_trait = cdl_h_wise_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_4 duration = -1 }
+		add_trait = cdl_h_wise_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_3
+					trait = cdl_h_wise_3
 				}
-				remove_character_modifier = cdl_h_wise_3
+				remove_trait = cdl_h_wise_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -14104,18 +14153,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_4
+					trait = cdl_h_wise_4
 				}
-				remove_character_modifier = cdl_h_wise_4
+				remove_trait = cdl_h_wise_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_4 duration = -1 }
+		add_trait = cdl_h_wise_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_3
+					trait = cdl_h_wise_3
 				}
-				remove_character_modifier = cdl_h_wise_3
+				remove_trait = cdl_h_wise_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -14182,18 +14231,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_5
+					trait = cdl_h_wise_5
 				}
-				remove_character_modifier = cdl_h_wise_5
+				remove_trait = cdl_h_wise_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_5 duration = -1 }
+		add_trait = cdl_h_wise_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_4
+					trait = cdl_h_wise_4
 				}
-				remove_character_modifier = cdl_h_wise_4
+				remove_trait = cdl_h_wise_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -14231,18 +14280,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_5
+					trait = cdl_h_wise_5
 				}
-				remove_character_modifier = cdl_h_wise_5
+				remove_trait = cdl_h_wise_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_5 duration = -1 }
+		add_trait = cdl_h_wise_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_4
+					trait = cdl_h_wise_4
 				}
-				remove_character_modifier = cdl_h_wise_4
+				remove_trait = cdl_h_wise_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -14281,18 +14330,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_5
+					trait = cdl_h_wise_5
 				}
-				remove_character_modifier = cdl_h_wise_5
+				remove_trait = cdl_h_wise_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_wise_5 duration = -1 }
+		add_trait = cdl_h_wise_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_wise_4
+					trait = cdl_h_wise_4
 				}
-				remove_character_modifier = cdl_h_wise_4
+				remove_trait = cdl_h_wise_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -14350,12 +14399,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_1
+					trait = cdl_h_folk_1
 				}
-				remove_character_modifier = cdl_h_folk_1
+				remove_trait = cdl_h_folk_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_1 duration = -1 }
+		add_trait = cdl_h_folk_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -14390,12 +14439,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_1
+					trait = cdl_h_folk_1
 				}
-				remove_character_modifier = cdl_h_folk_1
+				remove_trait = cdl_h_folk_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_1 duration = -1 }
+		add_trait = cdl_h_folk_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -14439,12 +14488,12 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_1
+					trait = cdl_h_folk_1
 				}
-				remove_character_modifier = cdl_h_folk_1
+				remove_trait = cdl_h_folk_1
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_1 duration = -1 }
+		add_trait = cdl_h_folk_1
 		hidden_effect = {
 			set_variable = { which = cdl_h_step value = 1 }
 			if = {
@@ -14499,18 +14548,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_2
+					trait = cdl_h_folk_2
 				}
-				remove_character_modifier = cdl_h_folk_2
+				remove_trait = cdl_h_folk_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_2 duration = -1 }
+		add_trait = cdl_h_folk_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_1
+					trait = cdl_h_folk_1
 				}
-				remove_character_modifier = cdl_h_folk_1
+				remove_trait = cdl_h_folk_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -14566,18 +14615,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_2
+					trait = cdl_h_folk_2
 				}
-				remove_character_modifier = cdl_h_folk_2
+				remove_trait = cdl_h_folk_2
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_2 duration = -1 }
+		add_trait = cdl_h_folk_2
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_1
+					trait = cdl_h_folk_1
 				}
-				remove_character_modifier = cdl_h_folk_1
+				remove_trait = cdl_h_folk_1
 			}
 			set_variable = { which = cdl_h_step value = 2 }
 			if = {
@@ -14662,18 +14711,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_3
+					trait = cdl_h_folk_3
 				}
-				remove_character_modifier = cdl_h_folk_3
+				remove_trait = cdl_h_folk_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_3 duration = -1 }
+		add_trait = cdl_h_folk_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_2
+					trait = cdl_h_folk_2
 				}
-				remove_character_modifier = cdl_h_folk_2
+				remove_trait = cdl_h_folk_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -14722,18 +14771,18 @@ long_character_event = {
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_folk_3
+							trait = cdl_h_folk_3
 						}
-						remove_character_modifier = cdl_h_folk_3
+						remove_trait = cdl_h_folk_3
 					}
 				}
-				add_character_modifier = { name = cdl_h_folk_3 duration = -1 }
+				add_trait = cdl_h_folk_3
 				hidden_effect = {
 					if = {
 						limit = {
-							has_character_modifier = cdl_h_folk_2
+							trait = cdl_h_folk_2
 						}
-						remove_character_modifier = cdl_h_folk_2
+						remove_trait = cdl_h_folk_2
 					}
 					set_variable = { which = cdl_h_step value = 3 }
 					if = {
@@ -14779,18 +14828,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_3
+					trait = cdl_h_folk_3
 				}
-				remove_character_modifier = cdl_h_folk_3
+				remove_trait = cdl_h_folk_3
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_3 duration = -1 }
+		add_trait = cdl_h_folk_3
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_2
+					trait = cdl_h_folk_2
 				}
-				remove_character_modifier = cdl_h_folk_2
+				remove_trait = cdl_h_folk_2
 			}
 			set_variable = { which = cdl_h_step value = 3 }
 			if = {
@@ -14848,18 +14897,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_4
+					trait = cdl_h_folk_4
 				}
-				remove_character_modifier = cdl_h_folk_4
+				remove_trait = cdl_h_folk_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_4 duration = -1 }
+		add_trait = cdl_h_folk_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_3
+					trait = cdl_h_folk_3
 				}
-				remove_character_modifier = cdl_h_folk_3
+				remove_trait = cdl_h_folk_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -14906,18 +14955,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_4
+					trait = cdl_h_folk_4
 				}
-				remove_character_modifier = cdl_h_folk_4
+				remove_trait = cdl_h_folk_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_4 duration = -1 }
+		add_trait = cdl_h_folk_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_3
+					trait = cdl_h_folk_3
 				}
-				remove_character_modifier = cdl_h_folk_3
+				remove_trait = cdl_h_folk_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -14963,18 +15012,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_4
+					trait = cdl_h_folk_4
 				}
-				remove_character_modifier = cdl_h_folk_4
+				remove_trait = cdl_h_folk_4
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_4 duration = -1 }
+		add_trait = cdl_h_folk_4
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_3
+					trait = cdl_h_folk_3
 				}
-				remove_character_modifier = cdl_h_folk_3
+				remove_trait = cdl_h_folk_3
 			}
 			set_variable = { which = cdl_h_step value = 4 }
 			if = {
@@ -15037,18 +15086,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_5
+					trait = cdl_h_folk_5
 				}
-				remove_character_modifier = cdl_h_folk_5
+				remove_trait = cdl_h_folk_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_5 duration = -1 }
+		add_trait = cdl_h_folk_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_4
+					trait = cdl_h_folk_4
 				}
-				remove_character_modifier = cdl_h_folk_4
+				remove_trait = cdl_h_folk_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -15086,18 +15135,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_5
+					trait = cdl_h_folk_5
 				}
-				remove_character_modifier = cdl_h_folk_5
+				remove_trait = cdl_h_folk_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_5 duration = -1 }
+		add_trait = cdl_h_folk_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_4
+					trait = cdl_h_folk_4
 				}
-				remove_character_modifier = cdl_h_folk_4
+				remove_trait = cdl_h_folk_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -15147,18 +15196,18 @@ long_character_event = {
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_5
+					trait = cdl_h_folk_5
 				}
-				remove_character_modifier = cdl_h_folk_5
+				remove_trait = cdl_h_folk_5
 			}
 		}
-		add_character_modifier = { name = cdl_h_folk_5 duration = -1 }
+		add_trait = cdl_h_folk_5
 		hidden_effect = {
 			if = {
 				limit = {
-					has_character_modifier = cdl_h_folk_4
+					trait = cdl_h_folk_4
 				}
-				remove_character_modifier = cdl_h_folk_4
+				remove_trait = cdl_h_folk_4
 			}
 			set_variable = { which = cdl_h_step value = 5 }
 			if = {
@@ -15681,14 +15730,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_sword_6
+						trait = cdl_h_sword_6
 					}
-					remove_character_modifier = cdl_h_sword_6
+					remove_trait = cdl_h_sword_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_sword_6 duration = -1 }
+			add_trait = cdl_h_sword_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_sword_5
+				remove_trait = cdl_h_sword_5
 			}
 			if = {
 				limit = {
@@ -15718,14 +15767,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_grace_6
+						trait = cdl_h_grace_6
 					}
-					remove_character_modifier = cdl_h_grace_6
+					remove_trait = cdl_h_grace_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_grace_6 duration = -1 }
+			add_trait = cdl_h_grace_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_grace_5
+				remove_trait = cdl_h_grace_5
 			}
 			if = {
 				limit = {
@@ -15755,14 +15804,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_wise_6
+						trait = cdl_h_wise_6
 					}
-					remove_character_modifier = cdl_h_wise_6
+					remove_trait = cdl_h_wise_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_wise_6 duration = -1 }
+			add_trait = cdl_h_wise_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_wise_5
+				remove_trait = cdl_h_wise_5
 			}
 			if = {
 				limit = {
@@ -15792,14 +15841,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_folk_6
+						trait = cdl_h_folk_6
 					}
-					remove_character_modifier = cdl_h_folk_6
+					remove_trait = cdl_h_folk_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_folk_6 duration = -1 }
+			add_trait = cdl_h_folk_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_folk_5
+				remove_trait = cdl_h_folk_5
 			}
 			if = {
 				limit = {
@@ -15850,7 +15899,7 @@ long_character_event = {
 		}
 		hidden_effect = {
 			any_player = {
-				limit = { NOT = { character = ROOT } }
+				limit = { is_within_diplo_range = ROOT NOT = { character = ROOT } }
 				long_character_event = { id = CANDLE.347 days = 10 }
 			}
 		}
@@ -15892,14 +15941,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_sword_6
+						trait = cdl_h_sword_6
 					}
-					remove_character_modifier = cdl_h_sword_6
+					remove_trait = cdl_h_sword_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_sword_6 duration = -1 }
+			add_trait = cdl_h_sword_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_sword_5
+				remove_trait = cdl_h_sword_5
 			}
 			if = {
 				limit = {
@@ -15929,14 +15978,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_grace_6
+						trait = cdl_h_grace_6
 					}
-					remove_character_modifier = cdl_h_grace_6
+					remove_trait = cdl_h_grace_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_grace_6 duration = -1 }
+			add_trait = cdl_h_grace_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_grace_5
+				remove_trait = cdl_h_grace_5
 			}
 			if = {
 				limit = {
@@ -15966,14 +16015,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_wise_6
+						trait = cdl_h_wise_6
 					}
-					remove_character_modifier = cdl_h_wise_6
+					remove_trait = cdl_h_wise_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_wise_6 duration = -1 }
+			add_trait = cdl_h_wise_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_wise_5
+				remove_trait = cdl_h_wise_5
 			}
 			if = {
 				limit = {
@@ -16003,14 +16052,14 @@ long_character_event = {
 			hidden_effect = {
 				if = {
 					limit = {
-						has_character_modifier = cdl_h_folk_6
+						trait = cdl_h_folk_6
 					}
-					remove_character_modifier = cdl_h_folk_6
+					remove_trait = cdl_h_folk_6
 				}
 			}
-			add_character_modifier = { name = cdl_h_folk_6 duration = -1 }
+			add_trait = cdl_h_folk_6
 			hidden_effect = {
-				remove_character_modifier = cdl_h_folk_5
+				remove_trait = cdl_h_folk_5
 			}
 			if = {
 				limit = {
@@ -16061,7 +16110,7 @@ long_character_event = {
 		}
 		hidden_effect = {
 			any_player = {
-				limit = { NOT = { character = ROOT } }
+				limit = { is_within_diplo_range = ROOT NOT = { character = ROOT } }
 				long_character_event = { id = CANDLE.347 days = 10 }
 			}
 		}
@@ -16268,12 +16317,6 @@ long_character_event = {
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
 		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
-		}
 		ai_chance = {
 			factor = 30
 		}
@@ -16306,12 +16349,6 @@ long_character_event = {
 			set_character_flag = cdl_h_burning
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
 		}
 		ai_chance = {
 			factor = 30
@@ -16346,12 +16383,6 @@ long_character_event = {
 			set_character_flag = cdl_h_burning
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
 		}
 		ai_chance = {
 			factor = 20
@@ -16392,12 +16423,6 @@ long_character_event = {
 			set_character_flag = cdl_h_burning
 			set_variable = { which = cdl_h_step value = 7 }
 			character_event = { id = CANDLE.351 days = 365 }
-		}
-		hidden_effect = {
-			any_player = {
-				limit = { NOT = { character = ROOT } }
-				long_character_event = { id = CANDLE.352 days = 10 }
-			}
 		}
 		ai_chance = {
 			factor = 20
@@ -16889,6 +16914,7 @@ character_event = {
 				change_variable = { which = global_cdl_fire value = -3 }
 			}
 			any_player = {
+				limit = { is_within_diplo_range = ROOT }
 				long_character_event = { id = CANDLE.361 days = 20 }
 			}
 		}
@@ -17307,9 +17333,6 @@ character_event = {
 				NOT = { check_variable = { which = global_cdl_age value >= 1 } }
 			}
 			cdl_age_clear_effect = yes
-			any_player = {
-				long_character_event = { id = CANDLE.367 days = 30 }
-			}
 		}
 	}
 }
@@ -18834,7 +18857,7 @@ long_character_event = {
 				remove_character_modifier = cdl_an_steady
 			}
 		}
-		add_character_modifier = { name = cdl_an_steady duration = -1 }
+		add_character_modifier = { name = cdl_an_steady years = 15 }
 		ai_chance = {
 			factor = 30
 			modifier = {
@@ -18854,7 +18877,7 @@ long_character_event = {
 				remove_character_modifier = cdl_an_broom
 			}
 		}
-		add_character_modifier = { name = cdl_an_broom duration = -1 }
+		add_character_modifier = { name = cdl_an_broom years = 15 }
 		piety = 200
 		custom_tooltip = { text = cdl_an_broom_tt }
 		ai_chance = {
@@ -19036,7 +19059,7 @@ long_character_event = {
 				remove_character_modifier = cdl_an_lamp
 			}
 		}
-		add_character_modifier = { name = cdl_an_lamp duration = -1 }
+		add_character_modifier = { name = cdl_an_lamp years = 15 }
 		ai_chance = {
 			factor = 35
 		}
@@ -19130,7 +19153,7 @@ long_character_event = {
 				remove_character_modifier = cdl_an_ready
 			}
 		}
-		add_character_modifier = { name = cdl_an_ready duration = -1 }
+		add_character_modifier = { name = cdl_an_ready years = 15 }
 		change_stewardship = 1
 		ai_chance = {
 			factor = 20
@@ -20286,7 +20309,7 @@ character_event = {
 			}
 			father = {
 				if = {
-					limit = { ai = no }
+					limit = { ai = no ROOT = { trait = cdl_karl_fallen } }
 					long_character_event = { id = CANDLE.422 days = 3 }
 				}
 			}
@@ -20700,6 +20723,7 @@ long_character_event = {
 			any_player = {
 				limit = {
 					NOT = { character = ROOT }
+					dynasty = ROOT
 				}
 				long_character_event = { id = CANDLE.431 days = 10 }
 			}
@@ -21539,11 +21563,7 @@ character_event = {
 			add_character_modifier = { name = cdl_tw_guard duration = -1 }
 		}
 		c_90094 = { set_character_flag = cdl_twin_dark }
-		long_character_event = { id = CANDLE.440 days = 500 random = 200 }
-		long_character_event = { id = CANDLE.441 days = 1500 random = 200 }
-		long_character_event = { id = CANDLE.442 days = 2700 random = 200 }
-		long_character_event = { id = CANDLE.443 days = 3600 random = 200 }
-		long_character_event = { id = CANDLE.550 days = 4200 random = 200 }
+		long_character_event = { id = CANDLE.550 days = 500 random = 200 }
 	}
 }
 
@@ -21558,6 +21578,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21633,6 +21654,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21712,6 +21734,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21790,6 +21813,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 		c_90094 = { is_alive = yes }
 		c_194169 = { is_alive = yes }
@@ -21875,19 +21899,23 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_CANDLE_550
-		custom_tooltip = { text = cdl_tw_pepin_up_3_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 3 }
-		}
-		add_trait = stressed
-		custom_tooltip = { text = cdl_tw_yes_tt }
-		custom_tooltip = { text = cdl_tw_tt }
+		custom_tooltip = { text = cdl_tw_pick_d_tt }
+		hidden_effect = { set_variable = { which = cdl_tw_drogo value = 5 } }
 		ai_chance = {
-			factor = 40
+			factor = 45
 			modifier = {
-				factor = 3
-				trait = honest
+				factor = 2
+				trait = ambitious
 			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_550
+		custom_tooltip = { text = cdl_tw_pick_p_tt }
+		hidden_effect = { set_global_flag = cdl_tw_soft }
+		ai_chance = {
+			factor = 35
 			modifier = {
 				factor = 2
 				trait = kind
@@ -21896,43 +21924,12 @@ long_character_event = {
 	}
 
 	option = {
-		name = EVTOPTB_CANDLE_550
-		custom_tooltip = { text = cdl_tw_pepin_down_1_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = -1 }
-		}
-		prestige = 100
-		custom_tooltip = { text = cdl_tw_no_tt }
-		custom_tooltip = { text = cdl_tw_tt }
-		ai_chance = {
-			factor = 35
-			modifier = {
-				factor = 2
-				trait = craven
-			}
-		}
-	}
-
-	option = {
 		name = EVTOPTC_CANDLE_550
-		custom_tooltip = { text = cdl_tw_drogo_up_2_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_drogo value = 2 }
-		}
+		custom_tooltip = { text = cdl_tw_pick_n_tt }
 		prestige = 300
-		change_martial = 1
-		custom_tooltip = { text = cdl_tw_conq_tt }
-		custom_tooltip = { text = cdl_tw_tt }
+		change_stewardship = 1
 		ai_chance = {
-			factor = 25
-			modifier = {
-				factor = 2
-				trait = proud
-			}
-			modifier = {
-				factor = 2
-				trait = brave
-			}
+			factor = 20
 		}
 	}
 }
@@ -21998,12 +21995,6 @@ character_event = {
 			}
 			c_6392 = { long_character_event = { id = CANDLE.445 days = 2 } }
 		}
-		any_player = {
-			limit = {
-				NOT = { character = c_6392 }
-			}
-			long_character_event = { id = CANDLE.448 days = 15 }
-		}
 	}
 }
 
@@ -22023,48 +22014,22 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTA_CANDLE_445
-		custom_tooltip = { text = cdl_tw_pepin_up_1_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 1 }
-		}
-		piety = 150
-		custom_tooltip = { text = cdl_tw_tt }
+		custom_tooltip = { text = cdl_tw_later_tt }
+		prestige = 300
 		ai_chance = {
 			factor = 50
-			modifier = {
-				factor = 2
-				trait = kind
-			}
 		}
 	}
 
 	option = {
 		name = EVTOPTB_CANDLE_445
-		custom_tooltip = { text = cdl_tw_drogo_up_1_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_drogo value = 1 }
-		}
-		prestige = 300
-		custom_tooltip = { text = cdl_tw_tt }
+		custom_tooltip = { text = cdl_tw_later_tt }
+		piety = 200
 		ai_chance = {
-			factor = 30
-		}
-	}
-
-	option = {
-		name = EVTOPTC_CANDLE_445
-		custom_tooltip = { text = cdl_tw_pepin_up_2_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 2 }
-		}
-		add_trait = depressed
-		custom_tooltip = { text = cdl_tw_rode_tt }
-		custom_tooltip = { text = cdl_tw_tt }
-		ai_chance = {
-			factor = 20
+			factor = 50
 			modifier = {
 				factor = 2
-				trait = brave
+				trait = zealous
 			}
 		}
 	}
@@ -22175,19 +22140,6 @@ character_event = {
 	immediate = {
 		set_global_flag = cdl_prophet_1
 		change_variable = { which = global_cdl_fire value = 2 }
-		any_player = {
-			limit = {
-				NOT = { character = c_90094 }
-				NOT = { character = c_6392 }
-			}
-			long_character_event = { id = CANDLE.552 days = 8 }
-		}
-		if = {
-			limit = {
-				c_6392 = { is_alive = yes }
-			}
-			c_6392 = { long_character_event = { id = CANDLE.553 days = 4 } }
-		}
 		character_event = { id = CANDLE.554 days = 1300 random = 400 }
 	}
 }
@@ -22303,6 +22255,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 	}
 
@@ -22420,12 +22373,6 @@ character_event = {
 				add_character_modifier = { name = cdl_tw_glad years = 10 }
 			}
 		}
-		if = {
-			limit = {
-				c_6392 = { is_alive = yes }
-			}
-			c_6392 = { long_character_event = { id = CANDLE.555 days = 1 } }
-		}
 		any_player = {
 			limit = {
 				NOT = { character = c_90094 }
@@ -22443,7 +22390,7 @@ character_event = {
 			limit = {
 				c_194169 = { is_alive = yes }
 			}
-			c_194169 = { character_event = { id = CANDLE.558 days = 200 } }
+			c_194169 = { character_event = { id = CANDLE.558 days = 5 } }
 		}
 		character_event = { id = CANDLE.560 days = 1000 random = 500 }
 	}
@@ -22460,6 +22407,7 @@ long_character_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		always = no
 		has_character_flag = is_charlemagne
 	}
 
@@ -22824,16 +22772,19 @@ long_character_event = {
 				}
 			}
 		}
+		custom_tooltip = { text = cdl_tw_blade_tt }
+		hidden_effect = { c_194169 = { change_martial = 2 } }
 		prestige = 300
-		change_martial = -1
-		c_194169 = { change_martial = 2 }
 		ai_chance = {
-			factor = 45
+			factor = 40
 		}
 	}
 
 	option = {
 		name = EVTOPTB_CANDLE_559
+		trigger = {
+			c_194169 = { NOT = { has_character_modifier = cdl_tw_grew } }
+		}
 		custom_tooltip = { text = cdl_tw_torch_tt }
 		hidden_effect = {
 			c_194169 = {
@@ -22844,10 +22795,15 @@ long_character_event = {
 				}
 			}
 		}
-		c_194169 = {
-			add_character_modifier = { name = cdl_tw_grew duration = -1 }
-		}
 		custom_tooltip = { text = cdl_tw_shield_tt }
+		hidden_effect = {
+			c_194169 = {
+				if = {
+					limit = { NOT = { has_character_modifier = cdl_tw_grew } }
+					add_character_modifier = { name = cdl_tw_grew duration = -1 }
+				}
+			}
+		}
 		health = -0.5
 		ai_chance = {
 			factor = 35
@@ -22860,6 +22816,9 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_CANDLE_559
+		trigger = {
+			NOT = { has_global_flag = cdl_tw_soft }
+		}
 		custom_tooltip = { text = cdl_tw_torch_tt }
 		hidden_effect = {
 			c_194169 = {
@@ -22870,16 +22829,12 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_tw_pepin_up_2_tt }
-		hidden_effect = {
-			change_variable = { which = cdl_tw_pepin value = 2 }
-		}
-		piety = 300
-		custom_tooltip = { text = cdl_tw_bring_tt }
+		custom_tooltip = { text = cdl_tw_soft_tt }
+		hidden_effect = { set_global_flag = cdl_tw_soft }
 		ai_chance = {
-			factor = 20
+			factor = 25
 			modifier = {
-				factor = 3
+				factor = 2
 				trait = kind
 			}
 		}
@@ -23033,11 +22988,6 @@ long_character_event = {
 						}
 					}
 				}
-				modifier = {
-					factor = 1.5
-					check_variable = { which = cdl_tw_pepin value >= 5 }
-					has_character_flag = is_charlemagne
-				}
 				custom_tooltip = { text = cdl_tw_g_tt }
 				custom_tooltip = { text = cdl_tw_h1_tt }
 				hidden_effect = {
@@ -23076,45 +23026,21 @@ long_character_event = {
 	option = {
 		name = EVTOPTB_CANDLE_447
 		trigger = {
-			has_character_flag = is_charlemagne
-		}
-		custom_tooltip = { text = cdl_tw_between_tt }
-		add_trait = wounded
-		hidden_effect = {
-			add_age = 5
-		}
-		if = {
-			limit = {
+			OR = {
+				has_global_flag = cdl_tw_soft
 				check_variable = { which = cdl_tw_pepin value >= 5 }
 			}
-			custom_tooltip = { text = cdl_tw_h1_tt }
-			hidden_effect = {
-				set_character_flag = cdl_tw_h1
-			}
 		}
-		else = {
-			random_list = {
-				40 = {
-					custom_tooltip = { text = cdl_tw_h1_tt }
-					hidden_effect = {
-						set_character_flag = cdl_tw_h1
-					}
-				}
-				60 = {
-					prestige = 100
-				}
-			}
+		custom_tooltip = { text = cdl_tw_h1_tt }
+		hidden_effect = {
+			set_character_flag = cdl_tw_h1
 		}
 		hidden_effect = {
 			c_90094 = { character_event = { id = CANDLE.561 days = 60 } character_event = { id = CANDLE.570 days = 200 } }
 		}
 		custom_tooltip = { text = cdl_tw_come_tt }
 		ai_chance = {
-			factor = 25
-			modifier = {
-				factor = 2
-				trait = kind
-			}
+			factor = 200
 		}
 	}
 
@@ -23282,12 +23208,6 @@ character_event = {
 		change_variable = { which = global_cdl_deeds value = -3 }
 		change_variable = { which = global_cdl_fire value = 3 }
 		long_character_event = { id = CANDLE.566 days = 5 }
-		any_player = {
-			limit = {
-				NOT = { character = ROOT }
-			}
-			long_character_event = { id = CANDLE.567 days = 12 }
-		}
 	}
 }
 
@@ -23309,12 +23229,6 @@ character_event = {
 		change_variable = { which = global_cdl_deeds value = 3 }
 		change_variable = { which = global_cdl_fire value = -4 }
 		long_character_event = { id = CANDLE.566 days = 5 }
-		any_player = {
-			limit = {
-				NOT = { character = ROOT }
-			}
-			long_character_event = { id = CANDLE.567 days = 12 }
-		}
 	}
 }
 
@@ -23503,18 +23417,6 @@ character_event = {
 					}
 					long_character_event = { id = CANDLE.565 days = 20 }
 				}
-			}
-		}
-		if = {
-			limit = {
-				c_194169 = { is_alive = yes }
-				has_global_flag = cdl_prophet
-			}
-			any_player = {
-				limit = {
-					NOT = { character = c_194169 }
-				}
-				long_character_event = { id = CANDLE.569 days = 30 }
 			}
 		}
 	}
@@ -25543,7 +25445,7 @@ character_event = {
 	}
 
 	immediate = {
-		add_character_modifier = { name = cdl_d_hers duration = -1 }
+		add_character_modifier = { name = cdl_d_hers years = 15 }
 		mother = {
 			if = {
 				limit = { is_alive = yes }
@@ -26494,7 +26396,7 @@ long_character_event = {
 				remove_character_modifier = cdl_d_named
 			}
 		}
-		add_character_modifier = { name = cdl_d_named duration = -1 }
+		add_character_modifier = { name = cdl_d_named years = 15 }
 		prestige = 300
 		hidden_effect = {
 			clr_character_flag = cdl_d_sk_mam
@@ -26599,7 +26501,7 @@ long_character_event = {
 				}
 				add_character_modifier = { name = cdl_h_wary years = 10 }
 				prestige = 1500
-				add_character_modifier = { name = cdl_d_slew duration = -1 }
+				add_character_modifier = { name = cdl_d_slew years = 15 }
 				hidden_effect = {
 					if = {
 						limit = {
@@ -27500,7 +27402,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_vlad
 			}
 		}
-		add_character_modifier = { name = cdl_l_vlad duration = -1 }
+		add_character_modifier = { name = cdl_l_vlad years = 15 }
 		custom_tooltip = { text = cdl_fire_up_1_tt }
 		hidden_effect = {
 			if = {
@@ -27525,7 +27427,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_vladno
 			}
 		}
-		add_character_modifier = { name = cdl_l_vladno duration = -1 }
+		add_character_modifier = { name = cdl_l_vladno years = 15 }
 		prestige = 500
 		ai_chance = {
 			factor = 40
@@ -27586,7 +27488,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_noleash
 			}
 		}
-		add_character_modifier = { name = cdl_l_noleash duration = -1 }
+		add_character_modifier = { name = cdl_l_noleash years = 15 }
 		add_trait = wounded
 		custom_tooltip = { text = cdl_fire_down_2_tt }
 		hidden_effect = {
@@ -27625,7 +27527,7 @@ long_character_event = {
 						remove_character_modifier = cdl_l_noleash
 					}
 				}
-				add_character_modifier = { name = cdl_l_noleash duration = -1 }
+				add_character_modifier = { name = cdl_l_noleash years = 15 }
 				change_learning = 2
 			}
 			50 = {
@@ -27637,7 +27539,7 @@ long_character_event = {
 						remove_character_modifier = cdl_l_leash
 					}
 				}
-				add_character_modifier = { name = cdl_l_leash duration = -1 }
+				add_character_modifier = { name = cdl_l_leash years = 15 }
 			}
 		}
 		ai_chance = {
@@ -27655,7 +27557,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_leash
 			}
 		}
-		add_character_modifier = { name = cdl_l_leash duration = -1 }
+		add_character_modifier = { name = cdl_l_leash years = 15 }
 		custom_tooltip = { text = cdl_fire_up_2_tt }
 		hidden_effect = {
 			if = {
@@ -27714,7 +27616,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_merlin
 			}
 		}
-		add_character_modifier = { name = cdl_l_merlin duration = -1 }
+		add_character_modifier = { name = cdl_l_merlin years = 15 }
 		event_target:cdl_merlin = { add_trait = cdl_cambion }
 		custom_tooltip = { text = cdl_hope_up_2_tt }
 		hidden_effect = {
@@ -27782,7 +27684,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_twice
 			}
 		}
-		add_character_modifier = { name = cdl_l_twice duration = -1 }
+		add_character_modifier = { name = cdl_l_twice years = 15 }
 		ai_chance = {
 			factor = 10
 			modifier = {
@@ -27819,7 +27721,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_debt
 			}
 		}
-		add_character_modifier = { name = cdl_l_debt duration = -1 }
+		add_character_modifier = { name = cdl_l_debt years = 15 }
 		custom_tooltip = { text = cdl_fire_up_2_tt }
 		hidden_effect = {
 			if = {
@@ -27865,7 +27767,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_twice
 			}
 		}
-		add_character_modifier = { name = cdl_l_twice duration = -1 }
+		add_character_modifier = { name = cdl_l_twice years = 15 }
 		custom_tooltip = { text = cdl_l_513c }
 		ai_chance = {
 			factor = 25
@@ -27903,7 +27805,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_twice
 			}
 		}
-		add_character_modifier = { name = cdl_l_twice duration = -1 }
+		add_character_modifier = { name = cdl_l_twice years = 15 }
 		prestige = 400
 		custom_tooltip = { text = cdl_l_514a }
 		ai_chance = {
@@ -27984,7 +27886,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_hoard
 			}
 		}
-		add_character_modifier = { name = cdl_l_hoard duration = -1 }
+		add_character_modifier = { name = cdl_l_hoard years = 15 }
 		prestige = 300
 		custom_tooltip = { text = cdl_l_515a }
 		ai_chance = {
@@ -28076,7 +27978,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_debt
 			}
 		}
-		add_character_modifier = { name = cdl_l_debt duration = -1 }
+		add_character_modifier = { name = cdl_l_debt years = 15 }
 		custom_tooltip = { text = cdl_fire_down_3_tt }
 		hidden_effect = {
 			if = {
@@ -28126,7 +28028,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_twice
 			}
 		}
-		add_character_modifier = { name = cdl_l_twice duration = -1 }
+		add_character_modifier = { name = cdl_l_twice years = 15 }
 		custom_tooltip = { text = cdl_l_516c }
 		add_trait = stressed
 		ai_chance = {
@@ -28171,7 +28073,7 @@ long_character_event = {
 						remove_character_modifier = cdl_l_heart
 					}
 				}
-				add_character_modifier = { name = cdl_l_heart duration = -1 }
+				add_character_modifier = { name = cdl_l_heart years = 15 }
 				custom_tooltip = { text = cdl_hope_up_2_tt }
 				hidden_effect = {
 					if = {
@@ -28202,7 +28104,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_heart
 			}
 		}
-		add_character_modifier = { name = cdl_l_heart duration = -1 }
+		add_character_modifier = { name = cdl_l_heart years = 15 }
 		prestige = -500
 		piety = 300
 		custom_tooltip = { text = cdl_l_517b }
@@ -28320,7 +28222,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_twice
 			}
 		}
-		add_character_modifier = { name = cdl_l_twice duration = -1 }
+		add_character_modifier = { name = cdl_l_twice years = 15 }
 		ai_chance = {
 			factor = 20
 		}
@@ -28353,7 +28255,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_bull
 			}
 		}
-		add_character_modifier = { name = cdl_l_bull duration = -1 }
+		add_character_modifier = { name = cdl_l_bull years = 15 }
 		prestige = -500
 		custom_tooltip = { text = cdl_hope_up_4_tt }
 		hidden_effect = {
@@ -28466,7 +28368,7 @@ long_character_event = {
 				remove_character_modifier = cdl_l_debt
 			}
 		}
-		add_character_modifier = { name = cdl_l_debt duration = -1 }
+		add_character_modifier = { name = cdl_l_debt years = 15 }
 		custom_tooltip = { text = cdl_fire_up_4_tt }
 		hidden_effect = {
 			if = {
@@ -29134,7 +29036,7 @@ long_character_event = {
 				remove_character_modifier = cdl_k_pen
 			}
 		}
-		add_character_modifier = { name = cdl_k_pen duration = -1 }
+		add_character_modifier = { name = cdl_k_pen years = 15 }
 		prestige = 300
 		ai_chance = {
 			factor = 60
@@ -29151,7 +29053,7 @@ long_character_event = {
 				remove_character_modifier = cdl_k_pen
 			}
 		}
-		add_character_modifier = { name = cdl_k_pen duration = -1 }
+		add_character_modifier = { name = cdl_k_pen years = 15 }
 		change_learning = 1
 		hidden_effect = {
 			change_variable = { which = cdl_k_mercy value = 1 }
@@ -29191,7 +29093,7 @@ long_character_event = {
 				remove_character_modifier = cdl_k_window
 			}
 		}
-		add_character_modifier = { name = cdl_k_window duration = -1 }
+		add_character_modifier = { name = cdl_k_window years = 15 }
 		custom_tooltip = { text = cdl_souls_up_1_tt }
 		hidden_effect = {
 			change_variable = { which = cdl_souls value = 1 }
@@ -29215,7 +29117,7 @@ long_character_event = {
 				remove_character_modifier = cdl_k_window
 			}
 		}
-		add_character_modifier = { name = cdl_k_window duration = -1 }
+		add_character_modifier = { name = cdl_k_window years = 15 }
 		custom_tooltip = { text = cdl_hope_up_1_tt }
 		hidden_effect = {
 			if = {
@@ -29263,7 +29165,7 @@ long_character_event = {
 				remove_character_modifier = cdl_k_key
 			}
 		}
-		add_character_modifier = { name = cdl_k_key duration = -1 }
+		add_character_modifier = { name = cdl_k_key years = 15 }
 		prestige = 300
 		ai_chance = {
 			factor = 50
@@ -29280,7 +29182,7 @@ long_character_event = {
 				remove_character_modifier = cdl_k_key
 			}
 		}
-		add_character_modifier = { name = cdl_k_key duration = -1 }
+		add_character_modifier = { name = cdl_k_key years = 15 }
 		change_learning = 3
 		hidden_effect = {
 			change_variable = { which = cdl_k_mercy value = 1 }
@@ -29345,6 +29247,7 @@ long_character_event = {
 			long_character_event = { id = CANDLE.541 days = 1500 }
 			any_player = {
 				limit = {
+					cdl_faithful_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.539 days = 15 }
@@ -29424,6 +29327,7 @@ long_character_event = {
 			long_character_event = { id = CANDLE.541 days = 1500 }
 			any_player = {
 				limit = {
+					cdl_faithful_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.539 days = 15 }
@@ -29484,6 +29388,7 @@ long_character_event = {
 			long_character_event = { id = CANDLE.541 days = 1500 }
 			any_player = {
 				limit = {
+					cdl_faithful_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.539 days = 15 }
@@ -30076,7 +29981,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pw_table
 			}
 		}
-		add_character_modifier = { name = cdl_pw_table duration = -1 }
+		add_character_modifier = { name = cdl_pw_table years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_pw_table
 			set_global_flag = cdl_pal_on
@@ -30108,7 +30013,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pw_school
 			}
 		}
-		add_character_modifier = { name = cdl_pw_school duration = -1 }
+		add_character_modifier = { name = cdl_pw_school years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_pw_school
 			set_global_flag = cdl_pal_on
@@ -30136,7 +30041,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pw_crown
 			}
 		}
-		add_character_modifier = { name = cdl_pw_crown duration = -1 }
+		add_character_modifier = { name = cdl_pw_crown years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_pw_crown
 			set_global_flag = cdl_pal_on
@@ -30227,12 +30132,48 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
 		}
 		prestige = 100
+		custom_tooltip = { text = cdl_pal_j_oliver }
+		hidden_effect = {
+			create_character = {
+				name = "Oliver"
+				age = 26
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 12 martial = 17 stewardship = 11 intrigue = 6 learning = 12 }
+				trait = brave
+				trait = patient
+				trait = honest
+				trait = master_warrior
+				trait = skilled_tactician
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_oliver
+				save_global_event_target_as = cdl_p_oliver
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 100
+		hidden_effect = {
+			set_global_flag = cdl_pk_576
+		}
 		ai_chance = {
 			factor = 1
 		}
@@ -30286,12 +30227,48 @@ long_character_event = {
 			}
 			set_global_flag = cdl_pal_promise
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
 		}
 		custom_tooltip = { text = cdl_pal_prom_tt }
+		custom_tooltip = { text = cdl_pal_j_oliver }
+		hidden_effect = {
+			create_character = {
+				name = "Oliver"
+				age = 26
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 12 martial = 17 stewardship = 11 intrigue = 6 learning = 12 }
+				trait = brave
+				trait = patient
+				trait = honest
+				trait = master_warrior
+				trait = skilled_tactician
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_oliver
+				save_global_event_target_as = cdl_p_oliver
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 100
+		hidden_effect = {
+			set_global_flag = cdl_pk_576
+		}
 		ai_chance = {
 			factor = 1
 		}
@@ -30342,7 +30319,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -30355,7 +30332,128 @@ long_character_event = {
 				remove_character_modifier = cdl_pal_naimes
 			}
 		}
-		add_character_modifier = { name = cdl_pal_naimes duration = -1 }
+		add_character_modifier = { name = cdl_pal_naimes years = 15 }
+		custom_tooltip = { text = cdl_pal_j_ogier }
+		hidden_effect = {
+			if = {
+				limit = {
+					any_courtier_or_vassal = { has_character_flag = is_ogier }
+				}
+				random_courtier_or_vassal = {
+					limit = { has_character_flag = is_ogier }
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					save_global_event_target_as = cdl_p_ogier
+				}
+			}
+			else = {
+				set_global_flag = ogier_spawned
+				create_character = {
+					name = "Ogier"
+					age = 33
+					female = no
+					dynasty = NONE
+					random_traits = no
+					religion = ROOT
+					culture = norse
+					attributes = { diplomacy = 9 martial = 18 stewardship = 8 intrigue = 5 learning = 8 }
+					trait = honest
+					trait = zealous
+					trait = strong
+					trait = brave
+					trait = skilled_tactician
+					trait = tall
+				}
+				new_character = {
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					set_character_flag = is_ogier
+					save_global_event_target_as = cdl_p_ogier
+					opinion = {
+						modifier = opinion_loyal_servant
+						who = ROOT
+						years = 100
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 50
+		custom_tooltip = { text = cdl_pal_j_turpin }
+		hidden_effect = {
+			create_character = {
+				name = "Turpin"
+				age = 44
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 11 martial = 15 stewardship = 10 intrigue = 7 learning = 17 }
+				trait = zealous
+				trait = brave
+				trait = wroth
+				trait = strong
+				trait = scholar
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_turpin
+				save_global_event_target_as = cdl_p_turpin
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 100
+		custom_tooltip = { text = cdl_pal_j_astolfo }
+		hidden_effect = {
+			create_character = {
+				name = "Astolfo"
+				age = 28
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = saxon
+				attributes = { diplomacy = 17 martial = 10 stewardship = 8 intrigue = 8 learning = 13 }
+				trait = attractive
+				trait = charitable
+				trait = proud
+				trait = brave
+				trait = gregarious
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_astolfo
+				save_global_event_target_as = cdl_p_astolfo
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_ast_tt }
+		change_learning = 2
+		hidden_effect = {
+			set_global_flag = cdl_pk_575
+			set_global_flag = cdl_pk_577
+			set_global_flag = cdl_pk_578
+		}
 		ai_chance = {
 			factor = 75
 		}
@@ -30391,7 +30489,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -30399,6 +30497,127 @@ long_character_event = {
 		change_stewardship = 2
 		custom_tooltip = { text = cdl_pal_naim_tt }
 		prestige = -50
+		custom_tooltip = { text = cdl_pal_j_ogier }
+		hidden_effect = {
+			if = {
+				limit = {
+					any_courtier_or_vassal = { has_character_flag = is_ogier }
+				}
+				random_courtier_or_vassal = {
+					limit = { has_character_flag = is_ogier }
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					save_global_event_target_as = cdl_p_ogier
+				}
+			}
+			else = {
+				set_global_flag = ogier_spawned
+				create_character = {
+					name = "Ogier"
+					age = 33
+					female = no
+					dynasty = NONE
+					random_traits = no
+					religion = ROOT
+					culture = norse
+					attributes = { diplomacy = 9 martial = 18 stewardship = 8 intrigue = 5 learning = 8 }
+					trait = honest
+					trait = zealous
+					trait = strong
+					trait = brave
+					trait = skilled_tactician
+					trait = tall
+				}
+				new_character = {
+					set_character_flag = cdl_peer
+					set_character_flag = cdl_peer_ogier
+					set_character_flag = is_ogier
+					save_global_event_target_as = cdl_p_ogier
+					opinion = {
+						modifier = opinion_loyal_servant
+						who = ROOT
+						years = 100
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 50
+		custom_tooltip = { text = cdl_pal_j_turpin }
+		hidden_effect = {
+			create_character = {
+				name = "Turpin"
+				age = 44
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = frankish
+				attributes = { diplomacy = 11 martial = 15 stewardship = 10 intrigue = 7 learning = 17 }
+				trait = zealous
+				trait = brave
+				trait = wroth
+				trait = strong
+				trait = scholar
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_turpin
+				save_global_event_target_as = cdl_p_turpin
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		piety = 100
+		custom_tooltip = { text = cdl_pal_j_astolfo }
+		hidden_effect = {
+			create_character = {
+				name = "Astolfo"
+				age = 28
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = saxon
+				attributes = { diplomacy = 17 martial = 10 stewardship = 8 intrigue = 8 learning = 13 }
+				trait = attractive
+				trait = charitable
+				trait = proud
+				trait = brave
+				trait = gregarious
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_astolfo
+				save_global_event_target_as = cdl_p_astolfo
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_ast_tt }
+		change_learning = 2
+		hidden_effect = {
+			set_global_flag = cdl_pk_575
+			set_global_flag = cdl_pk_577
+			set_global_flag = cdl_pk_578
+		}
 		ai_chance = {
 			factor = 25
 			modifier = {
@@ -30410,8 +30629,13 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_CANDLE_574
-		custom_tooltip = { text = cdl_pal_empty_tt }
+		custom_tooltip = { text = cdl_pal_empty4_tt }
 		prestige = 150
+		hidden_effect = {
+			set_global_flag = cdl_pk_575
+			set_global_flag = cdl_pk_577
+			set_global_flag = cdl_pk_578
+		}
 		ai_chance = {
 			factor = 5
 			modifier = {
@@ -30974,7 +31198,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -30987,9 +31211,117 @@ long_character_event = {
 				remove_character_modifier = cdl_pal_bayard
 			}
 		}
-		add_character_modifier = { name = cdl_pal_bayard duration = -1 }
+		add_character_modifier = { name = cdl_pal_bayard years = 15 }
 		prestige = -100
 		custom_tooltip = { text = cdl_pal_ren_tt }
+		custom_tooltip = { text = cdl_pal_j_maugris }
+		hidden_effect = {
+			create_character = {
+				name = "Maugris"
+				age = 37
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 8 stewardship = 9 intrigue = 20 learning = 19 }
+				trait = deceitful
+				trait = cynical
+				trait = mystic
+				trait = elusive_shadow
+				trait = kind
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_maugris
+				save_global_event_target_as = cdl_p_maugris
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_mau_tt }
+		change_intrigue = 1
+		custom_tooltip = { text = cdl_pal_j_fiera }
+		hidden_effect = {
+			create_character = {
+				name = "Fierabras"
+				age = 32
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = andalusian_arabic
+				attributes = { diplomacy = 8 martial = 20 stewardship = 7 intrigue = 6 learning = 7 }
+				trait = brave
+				trait = strong_1
+				trait = giant
+				trait = honest
+				trait = master_warrior
+				trait = tall
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_fiera
+				save_global_event_target_as = cdl_p_fiera
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_fie_tt }
+		piety = 100
+		add_artifact = cdl_balm
+		custom_tooltip = { text = cdl_pal_j_brada }
+		hidden_effect = {
+			create_character = {
+				name = "Bradamante"
+				age = 23
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 18 stewardship = 9 intrigue = 8 learning = 10 }
+				trait = brave
+				trait = just
+				trait = master_warrior
+				trait = attractive
+				trait = honest
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_brada
+				save_global_event_target_as = cdl_p_brada
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 150
+		hidden_effect = {
+			set_global_flag = cdl_pk_580
+			set_global_flag = cdl_pk_581
+			set_global_flag = cdl_pk_582
+		}
 		ai_chance = {
 			factor = 50
 			modifier = {
@@ -31029,7 +31361,7 @@ long_character_event = {
 				}
 			}
 		}
-		custom_tooltip = { text = cdl_pal_seat_tt }
+		custom_tooltip = { text = cdl_pal_seat4_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_pal value = 1 }
 			cdl_pal_count_effect = yes
@@ -31042,6 +31374,114 @@ long_character_event = {
 				who = ROOT
 				years = 40
 			}
+		}
+		custom_tooltip = { text = cdl_pal_j_maugris }
+		hidden_effect = {
+			create_character = {
+				name = "Maugris"
+				age = 37
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 8 stewardship = 9 intrigue = 20 learning = 19 }
+				trait = deceitful
+				trait = cynical
+				trait = mystic
+				trait = elusive_shadow
+				trait = kind
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_maugris
+				save_global_event_target_as = cdl_p_maugris
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_mau_tt }
+		change_intrigue = 1
+		custom_tooltip = { text = cdl_pal_j_fiera }
+		hidden_effect = {
+			create_character = {
+				name = "Fierabras"
+				age = 32
+				female = no
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = andalusian_arabic
+				attributes = { diplomacy = 8 martial = 20 stewardship = 7 intrigue = 6 learning = 7 }
+				trait = brave
+				trait = strong_1
+				trait = giant
+				trait = honest
+				trait = master_warrior
+				trait = tall
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_fiera
+				save_global_event_target_as = cdl_p_fiera
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		custom_tooltip = { text = cdl_pal_fie_tt }
+		piety = 100
+		add_artifact = cdl_balm
+		custom_tooltip = { text = cdl_pal_j_brada }
+		hidden_effect = {
+			create_character = {
+				name = "Bradamante"
+				age = 23
+				female = yes
+				dynasty = NONE
+				random_traits = no
+				religion = ROOT
+				culture = occitan
+				attributes = { diplomacy = 11 martial = 18 stewardship = 9 intrigue = 8 learning = 10 }
+				trait = brave
+				trait = just
+				trait = master_warrior
+				trait = attractive
+				trait = honest
+			}
+			new_character = {
+				set_character_flag = cdl_peer
+				set_character_flag = cdl_peer_brada
+				save_global_event_target_as = cdl_p_brada
+				opinion = {
+					modifier = opinion_loyal_servant
+					who = ROOT
+					years = 100
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = global_cdl_pal value = 1 }
+			cdl_pal_count_effect = yes
+		}
+		prestige = 150
+		hidden_effect = {
+			set_global_flag = cdl_pk_580
+			set_global_flag = cdl_pk_581
+			set_global_flag = cdl_pk_582
 		}
 		ai_chance = {
 			factor = 20
@@ -31058,9 +31498,14 @@ long_character_event = {
 
 	option = {
 		name = EVTOPTC_CANDLE_579
-		custom_tooltip = { text = cdl_pal_empty_tt }
+		custom_tooltip = { text = cdl_pal_empty4_tt }
 		wealth = -100
 		change_martial = 2
+		hidden_effect = {
+			set_global_flag = cdl_pk_580
+			set_global_flag = cdl_pk_581
+			set_global_flag = cdl_pk_582
+		}
 		ai_chance = {
 			factor = 10
 			modifier = {
@@ -31691,9 +32136,14 @@ long_character_event = {
 			}
 		}
 		custom_tooltip = { text = cdl_pal_dro_tt }
-		custom_tooltip = { text = cdl_tw_drogo_up_2_tt }
+		custom_tooltip = { text = cdl_tw_grew_tt }
 		hidden_effect = {
-			change_variable = { which = cdl_tw_drogo value = 2 }
+			c_194169 = {
+				if = {
+					limit = { NOT = { has_character_modifier = cdl_tw_grew } }
+					add_character_modifier = { name = cdl_tw_grew duration = -1 }
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -31864,7 +32314,7 @@ long_character_event = {
 						remove_character_modifier = cdl_pal_horn
 					}
 				}
-				add_character_modifier = { name = cdl_pal_horn duration = -1 }
+				add_character_modifier = { name = cdl_pal_horn years = 15 }
 			}
 		}
 		hidden_effect = {
@@ -31875,7 +32325,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pal_late
 			}
 		}
-		add_character_modifier = { name = cdl_pal_late duration = -1 }
+		add_character_modifier = { name = cdl_pal_late years = 15 }
 		ai_chance = {
 			factor = 75
 			modifier = {
@@ -31971,7 +32421,7 @@ long_character_event = {
 						remove_character_modifier = cdl_pal_horn
 					}
 				}
-				add_character_modifier = { name = cdl_pal_horn duration = -1 }
+				add_character_modifier = { name = cdl_pal_horn years = 15 }
 			}
 		}
 		add_trait = wounded
@@ -32073,7 +32523,7 @@ long_character_event = {
 						remove_character_modifier = cdl_pal_horn
 					}
 				}
-				add_character_modifier = { name = cdl_pal_horn duration = -1 }
+				add_character_modifier = { name = cdl_pal_horn years = 15 }
 			}
 		}
 		hidden_effect = {
@@ -32084,7 +32534,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pal_deaf
 			}
 		}
-		add_character_modifier = { name = cdl_pal_deaf duration = -1 }
+		add_character_modifier = { name = cdl_pal_deaf years = 15 }
 		custom_tooltip = { text = cdl_pal_ron4_tt }
 		wealth = 400
 		ai_chance = {
@@ -32224,7 +32674,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pal_just
 			}
 		}
-		add_character_modifier = { name = cdl_pal_just duration = -1 }
+		add_character_modifier = { name = cdl_pal_just years = 15 }
 		prestige = 200
 		custom_tooltip = { text = cdl_pal_g1_tt }
 		ai_chance = {
@@ -32514,7 +32964,7 @@ long_character_event = {
 				remove_character_modifier = cdl_alcuin
 			}
 		}
-		add_character_modifier = { name = cdl_alcuin duration = -1 }
+		add_character_modifier = { name = cdl_alcuin years = 15 }
 		change_learning = 3
 		if = {
 			limit = {
@@ -32537,7 +32987,7 @@ long_character_event = {
 				remove_character_modifier = cdl_alcuin
 			}
 		}
-		add_character_modifier = { name = cdl_alcuin duration = -1 }
+		add_character_modifier = { name = cdl_alcuin years = 15 }
 		change_stewardship = 2
 		custom_tooltip = { text = cdl_pal_oven_tt }
 		hidden_effect = {
@@ -32574,7 +33024,7 @@ long_character_event = {
 				remove_character_modifier = cdl_alcuin
 			}
 		}
-		add_character_modifier = { name = cdl_alcuin duration = -1 }
+		add_character_modifier = { name = cdl_alcuin years = 15 }
 		wealth = -200
 		set_global_flag = cdl_pal_benches
 		custom_tooltip = { text = cdl_hope_up_3_tt }
@@ -32685,12 +33135,6 @@ long_character_event = {
 		hidden_effect = {
 			cdl_pal_crown_effect = yes
 			set_global_flag = cdl_pal_xmas
-			any_player = {
-				limit = {
-					NOT = { character = ROOT }
-				}
-				long_character_event = { id = CANDLE.593 days = 8 }
-			}
 			if = {
 				limit = {
 					e_byzantium = {
@@ -32758,12 +33202,6 @@ long_character_event = {
 		hidden_effect = {
 			cdl_pal_crown_effect = yes
 			set_global_flag = cdl_pal_xmas
-			any_player = {
-				limit = {
-					NOT = { character = ROOT }
-				}
-				long_character_event = { id = CANDLE.593 days = 8 }
-			}
 			if = {
 				limit = {
 					e_byzantium = {
@@ -32823,12 +33261,6 @@ long_character_event = {
 		hidden_effect = {
 			set_global_flag = cdl_pal_xmas
 			set_global_flag = cdl_pal_hat
-			any_player = {
-				limit = {
-					NOT = { character = ROOT }
-				}
-				long_character_event = { id = CANDLE.593 days = 8 }
-			}
 		}
 		custom_tooltip = { text = cdl_hope_up_6_tt }
 		hidden_effect = {
@@ -33221,7 +33653,7 @@ long_character_event = {
 				remove_character_modifier = cdl_elephant
 			}
 		}
-		add_character_modifier = { name = cdl_elephant duration = -1 }
+		add_character_modifier = { name = cdl_elephant years = 15 }
 		custom_tooltip = { text = cdl_pal_el_tt }
 		hidden_effect = {
 			set_global_flag = cdl_elephant
@@ -33260,7 +33692,7 @@ long_character_event = {
 				remove_character_modifier = cdl_elephant
 			}
 		}
-		add_character_modifier = { name = cdl_elephant duration = -1 }
+		add_character_modifier = { name = cdl_elephant years = 15 }
 		custom_tooltip = { text = cdl_pal_el_tt }
 		hidden_effect = {
 			set_global_flag = cdl_elephant
@@ -33735,16 +34167,6 @@ character_event = {
 			limit = {
 				prisoner = no
 				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_586 }
-				has_global_flag = cdl_pk_585
-			}
-			set_global_flag = cdl_pk_586
-			long_character_event = { id = CANDLE.586 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
 				NOT = { has_global_flag = cdl_pk_587 }
 				has_global_flag = cdl_pk_585
 				has_global_flag = cdl_pal_gan
@@ -33847,42 +34269,6 @@ character_event = {
 			}
 			set_global_flag = cdl_pk_595
 			long_character_event = { id = CANDLE.595 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_601 }
-			}
-			set_global_flag = cdl_pk_601
-			long_character_event = { id = CANDLE.601 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_602 }
-			}
-			set_global_flag = cdl_pk_602
-			long_character_event = { id = CANDLE.602 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_603 }
-			}
-			set_global_flag = cdl_pk_603
-			long_character_event = { id = CANDLE.603 days = 3 }
-		}
-		else_if = {
-			limit = {
-				prisoner = no
-				is_adult = yes
-				NOT = { has_global_flag = cdl_pk_604 }
-			}
-			set_global_flag = cdl_pk_604
-			long_character_event = { id = CANDLE.604 days = 3 }
 		}
 	}
 }
@@ -34042,7 +34428,7 @@ long_character_event = {
 				remove_character_modifier = cdl_alcuin
 			}
 		}
-		add_character_modifier = { name = cdl_alcuin duration = -1 }
+		add_character_modifier = { name = cdl_alcuin years = 15 }
 		if = {
 			limit = {
 				has_global_flag = cdl_pal_benches
@@ -34400,7 +34786,7 @@ long_character_event = {
 				remove_character_modifier = cdl_bw_city
 			}
 		}
-		add_character_modifier = { name = cdl_bw_city duration = -1 }
+		add_character_modifier = { name = cdl_bw_city years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_bw_city
 			set_global_flag = cdl_bag_on
@@ -34427,7 +34813,7 @@ long_character_event = {
 				remove_character_modifier = cdl_bw_books
 			}
 		}
-		add_character_modifier = { name = cdl_bw_books duration = -1 }
+		add_character_modifier = { name = cdl_bw_books years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_bw_books
 			set_global_flag = cdl_bag_on
@@ -34464,7 +34850,7 @@ long_character_event = {
 				remove_character_modifier = cdl_bw_jar
 			}
 		}
-		add_character_modifier = { name = cdl_bw_jar duration = -1 }
+		add_character_modifier = { name = cdl_bw_jar years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_bw_jar
 			set_global_flag = cdl_bag_on
@@ -34587,7 +34973,7 @@ long_character_event = {
 				remove_character_modifier = cdl_paper
 			}
 		}
-		add_character_modifier = { name = cdl_paper duration = -1 }
+		add_character_modifier = { name = cdl_paper years = 15 }
 		ai_chance = {
 			factor = 65
 		}
@@ -34741,7 +35127,7 @@ long_character_event = {
 				remove_character_modifier = cdl_buried
 			}
 		}
-		add_character_modifier = { name = cdl_buried duration = -1 }
+		add_character_modifier = { name = cdl_buried years = 15 }
 		piety = 400
 		custom_tooltip = { text = cdl_hope_up_2_tt }
 		hidden_effect = {
@@ -34785,7 +35171,7 @@ long_character_event = {
 				remove_character_modifier = cdl_key_room
 			}
 		}
-		add_character_modifier = { name = cdl_key_room duration = -1 }
+		add_character_modifier = { name = cdl_key_room years = 15 }
 		prestige = 200
 		ai_chance = {
 			factor = 45
@@ -34832,7 +35218,7 @@ long_character_event = {
 				remove_character_modifier = cdl_djinn_free
 			}
 		}
-		add_character_modifier = { name = cdl_djinn_free duration = -1 }
+		add_character_modifier = { name = cdl_djinn_free years = 15 }
 		capital_scope = { add_province_modifier = { name = cdl_bag_cool duration = -1 } }
 		set_global_flag = cdl_djinn_friend
 		custom_tooltip = { text = cdl_hope_up_2_tt }
@@ -34914,7 +35300,7 @@ long_character_event = {
 				remove_character_modifier = cdl_djinn_gold
 			}
 		}
-		add_character_modifier = { name = cdl_djinn_gold duration = -1 }
+		add_character_modifier = { name = cdl_djinn_gold years = 15 }
 		wealth = 500
 		custom_tooltip = { text = global_cdl_smoke_up_3_tt }
 		hidden_effect = {
@@ -34940,7 +35326,7 @@ long_character_event = {
 				remove_character_modifier = cdl_djinn_wall
 			}
 		}
-		add_character_modifier = { name = cdl_djinn_wall duration = -1 }
+		add_character_modifier = { name = cdl_djinn_wall years = 15 }
 		custom_tooltip = { text = global_cdl_smoke_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_smoke value = 2 }
@@ -35007,7 +35393,7 @@ long_character_event = {
 				remove_character_modifier = cdl_djinn_free
 			}
 		}
-		add_character_modifier = { name = cdl_djinn_free duration = -1 }
+		add_character_modifier = { name = cdl_djinn_free years = 15 }
 		capital_scope = { add_province_modifier = { name = cdl_bag_cool duration = -1 } }
 		set_global_flag = cdl_djinn_friend
 		piety = 200
@@ -35049,7 +35435,7 @@ long_character_event = {
 				remove_character_modifier = cdl_barmak
 			}
 		}
-		add_character_modifier = { name = cdl_barmak duration = -1 }
+		add_character_modifier = { name = cdl_barmak years = 15 }
 		set_global_flag = cdl_bag_barmak
 		custom_tooltip = { text = global_cdl_books_up_1_tt }
 		hidden_effect = {
@@ -35077,7 +35463,7 @@ long_character_event = {
 				remove_character_modifier = cdl_nobarmak
 			}
 		}
-		add_character_modifier = { name = cdl_nobarmak duration = -1 }
+		add_character_modifier = { name = cdl_nobarmak years = 15 }
 		custom_tooltip = { text = global_cdl_books_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_books value = 2 }
@@ -35104,7 +35490,7 @@ long_character_event = {
 				remove_character_modifier = cdl_nobarmak
 			}
 		}
-		add_character_modifier = { name = cdl_nobarmak duration = -1 }
+		add_character_modifier = { name = cdl_nobarmak years = 15 }
 		change_intrigue = 1
 		wealth = 100
 		ai_chance = {
@@ -35145,7 +35531,7 @@ long_character_event = {
 				remove_character_modifier = cdl_road
 			}
 		}
-		add_character_modifier = { name = cdl_road duration = -1 }
+		add_character_modifier = { name = cdl_road years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_pil_mecca
 		}
@@ -35456,7 +35842,7 @@ long_character_event = {
 				remove_character_modifier = cdl_nights
 			}
 		}
-		add_character_modifier = { name = cdl_nights duration = -1 }
+		add_character_modifier = { name = cdl_nights years = 15 }
 		set_global_flag = cdl_bag_nights
 		ai_chance = {
 			factor = 85
@@ -35533,7 +35919,7 @@ long_character_event = {
 				remove_character_modifier = cdl_khal
 			}
 		}
-		add_character_modifier = { name = cdl_khal duration = -1 }
+		add_character_modifier = { name = cdl_khal years = 15 }
 		ai_chance = {
 			factor = 60
 		}
@@ -35573,7 +35959,7 @@ long_character_event = {
 				remove_character_modifier = cdl_khal
 			}
 		}
-		add_character_modifier = { name = cdl_khal duration = -1 }
+		add_character_modifier = { name = cdl_khal years = 15 }
 		add_character_modifier = { name = cdl_nobarmak years = 10 }
 		custom_tooltip = { text = cdl_hope_up_1_tt }
 		hidden_effect = {
@@ -35619,7 +36005,7 @@ long_character_event = {
 				remove_character_modifier = cdl_coat
 			}
 		}
-		add_character_modifier = { name = cdl_coat duration = -1 }
+		add_character_modifier = { name = cdl_coat years = 15 }
 		give_nickname = nick_cdl_rashid
 		custom_tooltip = { text = cdl_bag_coat_tt }
 		set_character_flag = cdl_har_coat
@@ -35638,7 +36024,7 @@ long_character_event = {
 				remove_character_modifier = cdl_coat
 			}
 		}
-		add_character_modifier = { name = cdl_coat duration = -1 }
+		add_character_modifier = { name = cdl_coat years = 15 }
 		give_nickname = nick_cdl_rashid
 		custom_tooltip = { text = cdl_bag_coat_tt }
 		set_character_flag = cdl_har_coat
@@ -35695,7 +36081,7 @@ long_character_event = {
 				remove_character_modifier = cdl_white_beard
 			}
 		}
-		add_character_modifier = { name = cdl_white_beard duration = -1 }
+		add_character_modifier = { name = cdl_white_beard years = 15 }
 		add_artifact = cdl_automaton
 		custom_tooltip = { text = cdl_bag_ele_tt }
 		hidden_effect = {
@@ -35720,7 +36106,7 @@ long_character_event = {
 				remove_character_modifier = cdl_white_beard
 			}
 		}
-		add_character_modifier = { name = cdl_white_beard duration = -1 }
+		add_character_modifier = { name = cdl_white_beard years = 15 }
 		prestige = 100
 		custom_tooltip = { text = cdl_hope_up_1_tt }
 		hidden_effect = {
@@ -35876,7 +36262,7 @@ long_character_event = {
 				remove_character_modifier = cdl_nobarmak
 			}
 		}
-		add_character_modifier = { name = cdl_nobarmak duration = -1 }
+		add_character_modifier = { name = cdl_nobarmak years = 15 }
 		wealth = 600
 		change_stewardship = 2
 		custom_tooltip = { text = cdl_bag_jaf3_tt }
@@ -35953,7 +36339,7 @@ long_character_event = {
 				remove_character_modifier = cdl_djinn_wall
 			}
 		}
-		add_character_modifier = { name = cdl_djinn_wall duration = -1 }
+		add_character_modifier = { name = cdl_djinn_wall years = 15 }
 		custom_tooltip = { text = global_cdl_books_up_1_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_books value = 1 }
@@ -36146,6 +36532,7 @@ long_character_event = {
 			set_global_flag = cdl_bag_end_open
 			any_player = {
 				limit = {
+					mw_hears_baghdad_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.634 days = 10 }
@@ -36223,6 +36610,7 @@ long_character_event = {
 			set_global_flag = cdl_bag_end_seal
 			any_player = {
 				limit = {
+					mw_hears_baghdad_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.634 days = 10 }
@@ -36285,6 +36673,7 @@ long_character_event = {
 			set_global_flag = cdl_bag_end_gold
 			any_player = {
 				limit = {
+					mw_hears_baghdad_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.634 days = 10 }
@@ -36980,7 +37369,7 @@ long_character_event = {
 				remove_character_modifier = cdl_buried
 			}
 		}
-		add_character_modifier = { name = cdl_buried duration = -1 }
+		add_character_modifier = { name = cdl_buried years = 15 }
 		piety = 300
 		custom_tooltip = { text = cdl_hope_up_1_tt }
 		hidden_effect = {
@@ -37010,7 +37399,7 @@ long_character_event = {
 				remove_character_modifier = cdl_key_room
 			}
 		}
-		add_character_modifier = { name = cdl_key_room duration = -1 }
+		add_character_modifier = { name = cdl_key_room years = 15 }
 		add_trait = depressed
 		ai_chance = {
 			factor = 30
@@ -37027,7 +37416,7 @@ long_character_event = {
 				remove_character_modifier = cdl_buried
 			}
 		}
-		add_character_modifier = { name = cdl_buried duration = -1 }
+		add_character_modifier = { name = cdl_buried years = 15 }
 		piety = 600
 		custom_tooltip = { text = cdl_hope_up_3_tt }
 		hidden_effect = {
@@ -37660,7 +38049,7 @@ long_character_event = {
 				remove_character_modifier = cdl_kw_sil
 			}
 		}
-		add_character_modifier = { name = cdl_kw_sil duration = -1 }
+		add_character_modifier = { name = cdl_kw_sil years = 15 }
 		add_artifact = cdl_iron_key
 		hidden_effect = {
 			set_global_flag = cdl_kw_sil
@@ -37699,7 +38088,7 @@ long_character_event = {
 				remove_character_modifier = cdl_kw_bell
 			}
 		}
-		add_character_modifier = { name = cdl_kw_bell duration = -1 }
+		add_character_modifier = { name = cdl_kw_bell years = 15 }
 		add_artifact = cdl_iron_key
 		hidden_effect = {
 			set_global_flag = cdl_kw_bell
@@ -37746,7 +38135,7 @@ long_character_event = {
 				remove_character_modifier = cdl_kw_price
 			}
 		}
-		add_character_modifier = { name = cdl_kw_price duration = -1 }
+		add_character_modifier = { name = cdl_kw_price years = 15 }
 		add_artifact = cdl_iron_key
 		hidden_effect = {
 			set_global_flag = cdl_kw_price
@@ -37809,7 +38198,7 @@ long_character_event = {
 				remove_character_modifier = cdl_seven
 			}
 		}
-		add_character_modifier = { name = cdl_seven duration = -1 }
+		add_character_modifier = { name = cdl_seven years = 15 }
 		custom_tooltip = { text = cdl_key_l1_tt }
 		ai_chance = {
 			factor = 50
@@ -37904,7 +38293,7 @@ long_character_event = {
 				remove_character_modifier = cdl_home_girl
 			}
 		}
-		add_character_modifier = { name = cdl_home_girl duration = -1 }
+		add_character_modifier = { name = cdl_home_girl years = 15 }
 		custom_tooltip = { text = global_cdl_truth_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_truth value = 2 }
@@ -38000,7 +38389,7 @@ long_character_event = {
 				remove_character_modifier = cdl_oldpaper
 			}
 		}
-		add_character_modifier = { name = cdl_oldpaper duration = -1 }
+		add_character_modifier = { name = cdl_oldpaper years = 15 }
 		add_artifact = cdl_donation
 		custom_tooltip = { text = global_cdl_whisper_down_2_tt }
 		hidden_effect = {
@@ -38026,7 +38415,7 @@ long_character_event = {
 				remove_character_modifier = cdl_truepaper
 			}
 		}
-		add_character_modifier = { name = cdl_truepaper duration = -1 }
+		add_character_modifier = { name = cdl_truepaper years = 15 }
 		custom_tooltip = { text = global_cdl_truth_up_1_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_truth value = 1 }
@@ -38085,7 +38474,7 @@ long_character_event = {
 				remove_character_modifier = cdl_cardinals
 			}
 		}
-		add_character_modifier = { name = cdl_cardinals duration = -1 }
+		add_character_modifier = { name = cdl_cardinals years = 15 }
 		custom_tooltip = { text = global_cdl_truth_up_1_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_truth value = 1 }
@@ -38195,7 +38584,7 @@ long_character_event = {
 				remove_character_modifier = cdl_kw_sil
 			}
 		}
-		add_character_modifier = { name = cdl_kw_sil duration = -1 }
+		add_character_modifier = { name = cdl_kw_sil years = 15 }
 		wealth = 150
 		custom_tooltip = { text = global_cdl_whisper_down_2_tt }
 		hidden_effect = {
@@ -38341,7 +38730,7 @@ long_character_event = {
 				remove_character_modifier = cdl_nail
 			}
 		}
-		add_character_modifier = { name = cdl_nail duration = -1 }
+		add_character_modifier = { name = cdl_nail years = 15 }
 		custom_tooltip = { text = global_cdl_truth_up_1_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_truth value = 1 }
@@ -38440,7 +38829,7 @@ long_character_event = {
 				remove_character_modifier = cdl_pilgrims
 			}
 		}
-		add_character_modifier = { name = cdl_pilgrims duration = -1 }
+		add_character_modifier = { name = cdl_pilgrims years = 15 }
 		piety = 300
 		custom_tooltip = { text = global_cdl_truth_up_1_tt }
 		hidden_effect = {
@@ -38631,7 +39020,7 @@ long_character_event = {
 				remove_character_modifier = cdl_michael_nod
 			}
 		}
-		add_character_modifier = { name = cdl_michael_nod duration = -1 }
+		add_character_modifier = { name = cdl_michael_nod years = 15 }
 		custom_tooltip = { text = global_cdl_truth_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_truth value = 2 }
@@ -38718,7 +39107,7 @@ long_character_event = {
 				remove_character_modifier = cdl_knock
 			}
 		}
-		add_character_modifier = { name = cdl_knock duration = -1 }
+		add_character_modifier = { name = cdl_knock years = 15 }
 		custom_tooltip = { text = global_cdl_truth_up_3_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_truth value = 3 }
@@ -39031,6 +39420,7 @@ long_character_event = {
 			set_global_flag = cdl_key_end_watch
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.674 days = 10 }
@@ -39108,6 +39498,7 @@ long_character_event = {
 			set_global_flag = cdl_key_end_tell
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.674 days = 10 }
@@ -39190,6 +39581,7 @@ long_character_event = {
 			set_global_flag = cdl_key_end_empty
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.674 days = 10 }
@@ -40026,7 +40418,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ct_hammer
 			}
 		}
-		add_character_modifier = { name = cdl_ct_hammer duration = -1 }
+		add_character_modifier = { name = cdl_ct_hammer years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_ct_way_hammer
 			set_global_flag = cdl_cty_on
@@ -40061,7 +40453,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ct_paint
 			}
 		}
-		add_character_modifier = { name = cdl_ct_paint duration = -1 }
+		add_character_modifier = { name = cdl_ct_paint years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_ct_way_paint
 			set_global_flag = cdl_cty_on
@@ -40104,7 +40496,7 @@ long_character_event = {
 				remove_character_modifier = cdl_ct_other
 			}
 		}
-		add_character_modifier = { name = cdl_ct_other duration = -1 }
+		add_character_modifier = { name = cdl_ct_other years = 15 }
 		hidden_effect = {
 			set_global_flag = cdl_ct_way_other
 			set_global_flag = cdl_cty_on
@@ -40183,7 +40575,7 @@ long_character_event = {
 				remove_character_modifier = cdl_font
 			}
 		}
-		add_character_modifier = { name = cdl_font duration = -1 }
+		add_character_modifier = { name = cdl_font years = 15 }
 		custom_tooltip = { text = cdl_cty_f2_tt }
 		ai_chance = {
 			factor = 35
@@ -40206,7 +40598,7 @@ long_character_event = {
 				remove_character_modifier = cdl_font
 			}
 		}
-		add_character_modifier = { name = cdl_font duration = -1 }
+		add_character_modifier = { name = cdl_font years = 15 }
 		ai_chance = {
 			factor = 20
 			modifier = {
@@ -40276,7 +40668,7 @@ long_character_event = {
 				remove_character_modifier = cdl_siphon
 			}
 		}
-		add_character_modifier = { name = cdl_siphon duration = -1 }
+		add_character_modifier = { name = cdl_siphon years = 15 }
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -40300,7 +40692,7 @@ long_character_event = {
 				remove_character_modifier = cdl_siphon
 			}
 		}
-		add_character_modifier = { name = cdl_siphon duration = -1 }
+		add_character_modifier = { name = cdl_siphon years = 15 }
 		change_martial = 1
 		custom_tooltip = { text = cdl_fire_up_1_tt }
 		hidden_effect = {
@@ -40352,7 +40744,7 @@ long_character_event = {
 				remove_character_modifier = cdl_irene
 			}
 		}
-		add_character_modifier = { name = cdl_irene duration = -1 }
+		add_character_modifier = { name = cdl_irene years = 15 }
 		custom_tooltip = { text = cdl_cty_i1_tt }
 		ai_chance = {
 			factor = 40
@@ -40398,7 +40790,7 @@ long_character_event = {
 				remove_character_modifier = cdl_irene
 			}
 		}
-		add_character_modifier = { name = cdl_irene duration = -1 }
+		add_character_modifier = { name = cdl_irene years = 15 }
 		change_stewardship = 1
 		wealth = 200
 		custom_tooltip = { text = cdl_cty_i3_tt }
@@ -40443,7 +40835,7 @@ long_character_event = {
 				remove_character_modifier = cdl_weeps
 			}
 		}
-		add_character_modifier = { name = cdl_weeps duration = -1 }
+		add_character_modifier = { name = cdl_weeps years = 15 }
 		custom_tooltip = { text = cdl_hope_up_2_tt }
 		hidden_effect = {
 			if = {
@@ -40567,7 +40959,7 @@ long_character_event = {
 				remove_character_modifier = cdl_lions
 			}
 		}
-		add_character_modifier = { name = cdl_lions duration = -1 }
+		add_character_modifier = { name = cdl_lions years = 15 }
 		custom_tooltip = { text = cdl_cty_l1_tt }
 		ai_chance = {
 			factor = 50
@@ -40588,7 +40980,7 @@ long_character_event = {
 				remove_character_modifier = cdl_lions
 			}
 		}
-		add_character_modifier = { name = cdl_lions duration = -1 }
+		add_character_modifier = { name = cdl_lions years = 15 }
 		prestige = 300
 		add_artifact = cdl_singing_bird
 		ai_chance = {
@@ -40641,7 +41033,7 @@ long_character_event = {
 				remove_character_modifier = cdl_serpents
 			}
 		}
-		add_character_modifier = { name = cdl_serpents duration = -1 }
+		add_character_modifier = { name = cdl_serpents years = 15 }
 		custom_tooltip = { text = cdl_cty_s1_tt }
 		ai_chance = {
 			factor = 45
@@ -40735,7 +41127,7 @@ long_character_event = {
 				remove_character_modifier = cdl_guest
 			}
 		}
-		add_character_modifier = { name = cdl_guest duration = -1 }
+		add_character_modifier = { name = cdl_guest years = 15 }
 		custom_tooltip = { text = cdl_hope_up_1_tt }
 		hidden_effect = {
 			if = {
@@ -40834,7 +41226,7 @@ long_character_event = {
 				remove_character_modifier = cdl_neighbour
 			}
 		}
-		add_character_modifier = { name = cdl_neighbour duration = -1 }
+		add_character_modifier = { name = cdl_neighbour years = 15 }
 		prestige = 50
 		hidden_effect = {
 			c_268910 = { opinion = { modifier = cdl_friend_far who = ROOT } }
@@ -40867,7 +41259,7 @@ long_character_event = {
 				remove_character_modifier = cdl_neighbour
 			}
 		}
-		add_character_modifier = { name = cdl_neighbour duration = -1 }
+		add_character_modifier = { name = cdl_neighbour years = 15 }
 		ai_chance = {
 			factor = 30
 		}
@@ -40935,7 +41327,7 @@ long_character_event = {
 				remove_character_modifier = cdl_cup
 			}
 		}
-		add_character_modifier = { name = cdl_cup duration = -1 }
+		add_character_modifier = { name = cdl_cup years = 15 }
 		custom_tooltip = { text = cdl_cty_b1_tt }
 		ai_chance = {
 			factor = 45
@@ -40962,7 +41354,7 @@ long_character_event = {
 				remove_character_modifier = cdl_cup
 			}
 		}
-		add_character_modifier = { name = cdl_cup duration = -1 }
+		add_character_modifier = { name = cdl_cup years = 15 }
 		ai_chance = {
 			factor = 40
 			modifier = {
@@ -41431,7 +41823,7 @@ long_character_event = {
 				remove_character_modifier = cdl_siphon
 			}
 		}
-		add_character_modifier = { name = cdl_siphon duration = -1 }
+		add_character_modifier = { name = cdl_siphon years = 15 }
 		prestige = 300
 		change_martial = 1
 		custom_tooltip = { text = cdl_fire_up_1_tt }
@@ -41657,6 +42049,7 @@ long_character_event = {
 			set_global_flag = cdl_cty_end_robe
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.719 days = 10 }
@@ -41738,6 +42131,7 @@ long_character_event = {
 			set_global_flag = cdl_cty_end_gods
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.719 days = 10 }
@@ -41820,6 +42214,7 @@ long_character_event = {
 			set_global_flag = cdl_cty_end_marble
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.719 days = 10 }
@@ -42674,7 +43069,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_crown
 			}
 		}
-		add_character_modifier = { name = cdl_po_crown duration = -1 }
+		add_character_modifier = { name = cdl_po_crown years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -42730,7 +43125,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_shep
 			}
 		}
-		add_character_modifier = { name = cdl_po_shep duration = -1 }
+		add_character_modifier = { name = cdl_po_shep years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -42786,7 +43181,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_lamp
 			}
 		}
-		add_character_modifier = { name = cdl_po_lamp duration = -1 }
+		add_character_modifier = { name = cdl_po_lamp years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -42951,7 +43346,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_steel
 			}
 		}
-		add_character_modifier = { name = cdl_po_steel duration = -1 }
+		add_character_modifier = { name = cdl_po_steel years = 15 }
 		custom_tooltip = { text = global_cdl_sword_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_sword value = 2 }
@@ -43054,7 +43449,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_kitchen
 			}
 		}
-		add_character_modifier = { name = cdl_po_kitchen duration = -1 }
+		add_character_modifier = { name = cdl_po_kitchen years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -43144,7 +43539,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_paint
 			}
 		}
-		add_character_modifier = { name = cdl_po_paint duration = -1 }
+		add_character_modifier = { name = cdl_po_paint years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -43246,7 +43641,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_road
 			}
 		}
-		add_character_modifier = { name = cdl_po_road duration = -1 }
+		add_character_modifier = { name = cdl_po_road years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -43287,7 +43682,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_road
 			}
 		}
-		add_character_modifier = { name = cdl_po_road duration = -1 }
+		add_character_modifier = { name = cdl_po_road years = 15 }
 		wealth = 200
 		custom_tooltip = { text = global_cdl_sword_up_1_tt }
 		hidden_effect = {
@@ -43421,7 +43816,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_bought
 			}
 		}
-		add_character_modifier = { name = cdl_po_bought duration = -1 }
+		add_character_modifier = { name = cdl_po_bought years = 15 }
 		wealth = 300
 		custom_tooltip = { text = cdl_hope_down_3_tt }
 		hidden_effect = {
@@ -43483,7 +43878,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_ear
 			}
 		}
-		add_character_modifier = { name = cdl_po_ear duration = -1 }
+		add_character_modifier = { name = cdl_po_ear years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -43584,7 +43979,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_giant
 			}
 		}
-		add_character_modifier = { name = cdl_po_giant duration = -1 }
+		add_character_modifier = { name = cdl_po_giant years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -43618,7 +44013,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_giant
 			}
 		}
-		add_character_modifier = { name = cdl_po_giant duration = -1 }
+		add_character_modifier = { name = cdl_po_giant years = 15 }
 		custom_tooltip = { text = global_cdl_sword_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_sword value = 2 }
@@ -43790,7 +44185,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_one
 			}
 		}
-		add_character_modifier = { name = cdl_po_one duration = -1 }
+		add_character_modifier = { name = cdl_po_one years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -43868,7 +44263,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_michael
 			}
 		}
-		add_character_modifier = { name = cdl_po_michael duration = -1 }
+		add_character_modifier = { name = cdl_po_michael years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_2_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 2 }
@@ -44097,7 +44492,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_bread
 			}
 		}
-		add_character_modifier = { name = cdl_po_bread duration = -1 }
+		add_character_modifier = { name = cdl_po_bread years = 15 }
 		custom_tooltip = { text = global_cdl_flock_up_3_tt }
 		hidden_effect = {
 			change_variable = { which = global_cdl_flock value = 3 }
@@ -44243,6 +44638,7 @@ long_character_event = {
 			set_global_flag = cdl_pop_end_crown
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.744 days = 10 }
@@ -44289,6 +44685,7 @@ long_character_event = {
 			set_global_flag = cdl_pop_end_shep
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.744 days = 10 }
@@ -44342,6 +44739,7 @@ long_character_event = {
 			set_global_flag = cdl_pop_end_lamp
 			any_player = {
 				limit = {
+					mw_hears_church_trigger = yes
 					NOT = { character = ROOT }
 				}
 				long_character_event = { id = CANDLE.744 days = 10 }
@@ -44563,7 +44961,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_crown
 			}
 		}
-		add_character_modifier = { name = cdl_po_crown duration = -1 }
+		add_character_modifier = { name = cdl_po_crown years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -44611,7 +45009,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_shep
 			}
 		}
-		add_character_modifier = { name = cdl_po_shep duration = -1 }
+		add_character_modifier = { name = cdl_po_shep years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -44659,7 +45057,7 @@ long_character_event = {
 				remove_character_modifier = cdl_po_lamp
 			}
 		}
-		add_character_modifier = { name = cdl_po_lamp duration = -1 }
+		add_character_modifier = { name = cdl_po_lamp years = 15 }
 		hidden_effect = {
 			if = {
 				limit = {
@@ -45306,5 +45704,110 @@ long_character_event = {
 		ai_chance = {
 			factor = 20
 		}
+	}
+}
+
+# Painel de progresso
+character_event = {
+	id = CANDLE.751
+	title = EVTNAME_CANDLE_751
+	desc = EVTDESC_CANDLE_751
+	picture = GFX_evt_village_at_night
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = cdl_show which = global_cdl_hope }
+		set_variable = { which = cdl_show_t which = global_cdl_fire }
+		set_variable = { which = cdl_show_c which = global_fim_cold }
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } }
+		change_variable = { which = cdl_banners value = 0 }
+		change_variable = { which = cdl_stores value = 0 }
+		change_variable = { which = cdl_debts value = 0 }
+	}
+
+	option = {
+		name = EVTOPTA_CANDLE_751
+		trigger = {
+			has_character_flag = cdl_w_crown NOT = { has_character_flag = cdl_end }
+		}
+		custom_tooltip = { text = cdl_prog_crown_tt }
+	}
+
+	option = {
+		name = EVTOPTB_CANDLE_751
+		trigger = {
+			has_character_flag = cdl_w_ark NOT = { has_character_flag = cdl_end }
+		}
+		custom_tooltip = { text = cdl_prog_ark_tt }
+	}
+
+	option = {
+		name = EVTOPTC_CANDLE_751
+		trigger = {
+			has_character_flag = cdl_w_abyss NOT = { has_character_flag = cdl_end }
+		}
+		custom_tooltip = { text = cdl_prog_abyss_tt }
+	}
+
+	option = {
+		name = EVTOPTD_CANDLE_751
+		trigger = {
+			OR = { has_character_flag = cdl_h_sword has_character_flag = cdl_h_grace has_character_flag = cdl_h_wise has_character_flag = cdl_h_folk } NOT = { check_variable = { which = cdl_h_step value >= 7 } }
+		}
+		custom_tooltip = { text = cdl_prog_hero_tt }
+	}
+
+	option = {
+		name = EVTOPTE_CANDLE_751
+		trigger = {
+			check_variable = { which = cdl_souls value >= 1 }
+		}
+		custom_tooltip = { text = cdl_prog_souls_tt }
+	}
+
+	option = {
+		name = EVTOPTF_CANDLE_751
+		trigger = {
+			has_global_flag = cdl_on
+		}
+		custom_tooltip = { text = cdl_prog_hope_tt }
+	}
+
+	option = {
+		name = EVTOPTG_CANDLE_751
+		trigger = {
+			has_global_flag = cdl_fire_on
+		}
+		custom_tooltip = { text = cdl_prog_fire_tt }
+	}
+
+	option = {
+		name = EVTOPTH_CANDLE_751
+		trigger = {
+			has_global_flag = fim_on
+		}
+		custom_tooltip = { text = cdl_prog_cold_tt }
+	}
+
+	option = {
+		name = EVTOPTI_CANDLE_751
+		trigger = {
+			has_character_flag = kr_war
+		}
+		custom_tooltip = { text = cdl_prog_kratos_tt }
+	}
+
+	option = {
+		name = EVTOPTJ_CANDLE_751
+		trigger = {
+			trait = werewolf OR = { is_vilkas_story_trigger = yes has_character_flag = bm_wolf_king }
+		}
+		custom_tooltip = { text = cdl_prog_fenrir_tt }
+	}
+
+	option = {
+		name = EVTOPTK_CANDLE_751
 	}
 }

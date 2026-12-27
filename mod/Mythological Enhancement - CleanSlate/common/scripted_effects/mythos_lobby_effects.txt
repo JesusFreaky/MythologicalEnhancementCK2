@@ -1,0 +1,214 @@
+# Mythological Enhancement: quem e criado com a raca de um personagem de rosto proprio nao copia o rosto dele.
+# Gerado por era-geradores/lobby.py
+face_copy_fix_effect = {
+	if = {
+		limit = {
+			OR = {
+				race = face_qaim
+				race = face_siq
+			}
+		}
+		set_graphical_culture = bedouin
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_luc
+				race = face_bee
+				race = face_asm
+				race = face_lil
+				race = face_mam
+			}
+		}
+		set_graphical_culture = cdl_infernal
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_tiber
+				race = face_tiberemp
+			}
+		}
+		set_graphical_culture = dragonborn_culture
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_karl
+				race = face_karlemp
+				race = face_karling
+				race = face_drogo
+				race = face_pepin
+			}
+		}
+		set_graphical_culture = frankish
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_otto
+			}
+		}
+		set_graphical_culture = german
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_basileios
+				race = face_uranus
+				race = face_kronos
+				race = face_rhea
+				race = face_hades
+				race = face_poseidon
+				race = face_aphrodite
+				race = face_hera
+				race = face_zeus
+				race = face_athena
+				race = face_ares
+				race = face_hermes
+				race = face_pan
+				race = face_leto
+				race = face_apollo
+				race = face_artemis
+				race = face_hestia
+				race = face_kratos
+			}
+		}
+		set_graphical_culture = greek
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_davakonus
+				race = face_tarasque
+				race = face_davatiamat
+				race = face_davagod
+			}
+		}
+		set_graphical_culture = helscale
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_balor
+				race = face_nuada
+				race = face_lugh
+				race = face_morrigan
+				race = face_dagda
+			}
+		}
+		set_graphical_culture = irish
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_william
+			}
+		}
+		set_graphical_culture = norman
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_odin
+				race = face_thor
+				race = face_loki
+				race = face_frigg
+				race = face_freyja
+				race = face_heimdallr
+				race = face_baldr
+				race = face_nanna
+				race = face_bragi
+				race = face_sif
+				race = face_tyr
+				race = face_hel
+				race = face_haraldr
+				race = face_hakon
+				race = face_ragnarr
+				race = face_halfdan
+				race = face_ragnarrold
+			}
+		}
+		set_graphical_culture = norse
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_ramesses
+				race = face_ra
+				race = face_sekhmet
+				race = face_set
+				race = face_thoth
+			}
+		}
+		set_graphical_culture = old_egyptian
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_garshasp
+			}
+		}
+		set_graphical_culture = persian
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_vseslav
+			}
+		}
+		set_graphical_culture = russian
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_vlad
+			}
+		}
+		set_graphical_culture = vampire_culture
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_perun
+				race = face_svetovit
+				race = face_veles
+				race = face_mokosh
+				race = face_svarog
+				race = face_morana
+			}
+		}
+		set_graphical_culture = volhynian
+	}
+	else_if = {
+		limit = {
+			OR = {
+				race = face_velnias
+				race = face_vilkas
+			}
+		}
+		set_graphical_culture = werewolf_culture
+	}
+}
+
+# Limpeza de quem ja existe: filhos, conjuges e cortesaos
+face_copy_clean_effect = {
+	if = {
+		limit = { face_copied_trigger = yes }
+		if = {
+			limit = {
+				OR = {
+					race = face_davakonus
+					race = face_davatiamat
+					race = face_davagod
+					race = face_tarasque
+				}
+				NOT = { trait = dragon }
+			}
+			set_graphical_culture = dragonborn_culture
+		}
+		else = {
+			face_copy_fix_effect = yes
+		}
+	}
+}

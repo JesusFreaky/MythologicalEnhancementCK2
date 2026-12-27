@@ -272,6 +272,22 @@ character_event = {
 			character_event = { id = SMICHAEL.34 }
 			break = yes
 		}
+		if = { # Presa jogadora: comeca o duelo (se outro cacador ja luta com ela, vale a conta antiga)
+			limit = {
+				event_target:sm_prey = {
+					ai = no
+					OR = {
+						NOT = { has_character_flag = sm_in_duel }
+						had_character_flag = { flag = sm_in_duel days = 200 }
+					}
+				}
+			}
+			save_event_target_as = sm_hunter
+			sm_duel_clear_effect = yes
+			event_target:sm_prey = { set_character_flag = sm_in_duel }
+			character_event = { id = SMICHAEL.36 }
+			break = yes
+		}
 		export_to_variable = { which = sm_score value = combat_rating who = ROOT }
 		export_to_variable = { which = sm_score_foe value = combat_rating who = event_target:sm_prey }
 		subtract_variable = { which = sm_score which = sm_score_foe }
@@ -410,6 +426,244 @@ character_event = {
 		name = EVTOPTA_SMICHAEL.35
 	}
 }
+
+# --- Duelo contra um monstro jogador: melhor de tres rodadas. Gerado por era-geradores/hunt_duel.py
+# SMICHAEL.36 - O cacador escolhe
+character_event = {
+	id = SMICHAEL.36
+	title = EVTNAME_SMICHAEL.36
+	desc = {
+		text = EVTDESC_SMICHAEL.36_start
+		trigger = { NOR = { has_character_flag = sm_rd_won has_character_flag = sm_rd_lost } }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.36_won
+		trigger = { has_character_flag = sm_rd_won }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.36_lost
+		trigger = { has_character_flag = sm_rd_lost }
+	}
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	portrait = event_target:sm_prey
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.36
+		custom_tooltip = { text = sm_st_strike_tt }
+		hidden_effect = {
+			set_character_flag = sm_st_strike
+			event_target:sm_prey = { character_event = { id = SMICHAEL.37 } }
+		}
+		ai_chance = { factor = 33 }
+	}
+
+	option = {
+		name = EVTOPTB_SMICHAEL.36
+		custom_tooltip = { text = sm_st_guard_tt }
+		hidden_effect = {
+			set_character_flag = sm_st_guard
+			event_target:sm_prey = { character_event = { id = SMICHAEL.37 } }
+		}
+		ai_chance = { factor = 33 }
+	}
+
+	option = {
+		name = EVTOPTC_SMICHAEL.36
+		custom_tooltip = { text = sm_st_feint_tt }
+		hidden_effect = {
+			set_character_flag = sm_st_feint
+			event_target:sm_prey = { character_event = { id = SMICHAEL.37 } }
+		}
+		ai_chance = { factor = 33 }
+	}
+}
+
+# SMICHAEL.37 - O monstro escolhe, sem saber o que o cacador escolheu
+character_event = {
+	id = SMICHAEL.37
+	title = EVTNAME_SMICHAEL.37
+	desc = {
+		text = EVTDESC_SMICHAEL.37_start
+		trigger = { NOR = { has_character_flag = sm_rd_won has_character_flag = sm_rd_lost } }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.37_won
+		trigger = { has_character_flag = sm_rd_won }
+	}
+	desc = {
+		text = EVTDESC_SMICHAEL.37_lost
+		trigger = { has_character_flag = sm_rd_lost }
+	}
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	portrait = event_target:sm_hunter
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.37
+		custom_tooltip = { text = sm_st_strike_tt }
+		hidden_effect = {
+			set_character_flag = sm_st_strike
+			event_target:sm_hunter = { character_event = { id = SMICHAEL.38 } }
+		}
+		ai_chance = { factor = 33 }
+	}
+
+	option = {
+		name = EVTOPTB_SMICHAEL.37
+		custom_tooltip = { text = sm_st_guard_tt }
+		hidden_effect = {
+			set_character_flag = sm_st_guard
+			event_target:sm_hunter = { character_event = { id = SMICHAEL.38 } }
+		}
+		ai_chance = { factor = 33 }
+	}
+
+	option = {
+		name = EVTOPTC_SMICHAEL.37
+		custom_tooltip = { text = sm_st_feint_tt }
+		hidden_effect = {
+			set_character_flag = sm_st_feint
+			event_target:sm_hunter = { character_event = { id = SMICHAEL.38 } }
+		}
+		ai_chance = { factor = 33 }
+	}
+}
+
+# SMICHAEL.38 - Resolve a rodada
+character_event = {
+	id = SMICHAEL.38
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { event_target:sm_prey = { is_alive = no } }
+			sm_duel_clear_effect = yes
+			character_event = { id = SMICHAEL.34 }
+			break = yes
+		}
+		clr_character_flag = sm_rd_won
+		clr_character_flag = sm_rd_lost
+		event_target:sm_prey = {
+			clr_character_flag = sm_rd_won
+			clr_character_flag = sm_rd_lost
+		}
+		random_list = {
+			50 = {
+				modifier = {
+					factor = 3
+					OR = {
+						AND = { has_character_flag = sm_st_strike event_target:sm_prey = { has_character_flag = sm_st_feint } }
+						AND = { has_character_flag = sm_st_guard event_target:sm_prey = { has_character_flag = sm_st_strike } }
+						AND = { has_character_flag = sm_st_feint event_target:sm_prey = { has_character_flag = sm_st_guard } }
+					}
+				}
+				modifier = {
+					factor = 1.3
+					combat_rating_diff = { who = event_target:sm_prey value >= 15 }
+				}
+				modifier = {
+					factor = 1.4
+					combat_rating_diff = { who = event_target:sm_prey value >= 40 }
+				}
+				modifier = {
+					factor = 1.5
+					combat_rating_diff = { who = event_target:sm_prey value >= 80 }
+				}
+				modifier = {
+					factor = 1.5
+					combat_rating_diff = { who = event_target:sm_prey value >= 150 }
+				}
+				modifier = {
+					factor = 1.3
+					OR = {
+						AND = { has_artifact = sm_silver_chain_whip event_target:sm_prey = { trait = vampire } }
+						AND = { has_artifact = sm_sunsteel_crossbow event_target:sm_prey = { sm_undead_trigger = yes } }
+						AND = { has_artifact = sm_blessed_silver_sword event_target:sm_prey = { trait = werewolf } }
+						AND = { has_artifact = sm_dawnbreaker_bow event_target:sm_prey = { OR = { sm_undead_trigger = yes trait = vampire } } }
+						has_artifact = sm_morning_star_benedict
+					}
+				}
+				set_character_flag = sm_rd_won
+				change_variable = { which = sm_duel_mine value = 1 }
+				event_target:sm_prey = {
+					set_character_flag = sm_rd_lost
+					change_variable = { which = sm_duel_theirs value = 1 }
+				}
+			}
+			50 = {
+				modifier = {
+					factor = 3
+					OR = {
+						AND = { has_character_flag = sm_st_feint event_target:sm_prey = { has_character_flag = sm_st_strike } }
+						AND = { has_character_flag = sm_st_strike event_target:sm_prey = { has_character_flag = sm_st_guard } }
+						AND = { has_character_flag = sm_st_guard event_target:sm_prey = { has_character_flag = sm_st_feint } }
+					}
+				}
+				modifier = {
+					factor = 1.3
+					event_target:sm_prey = { combat_rating_diff = { who = ROOT value >= 15 } }
+				}
+				modifier = {
+					factor = 1.4
+					event_target:sm_prey = { combat_rating_diff = { who = ROOT value >= 40 } }
+				}
+				modifier = {
+					factor = 1.5
+					event_target:sm_prey = { combat_rating_diff = { who = ROOT value >= 80 } }
+				}
+				modifier = {
+					factor = 1.5
+					event_target:sm_prey = { combat_rating_diff = { who = ROOT value >= 150 } }
+				}
+				set_character_flag = sm_rd_lost
+				change_variable = { which = sm_duel_theirs value = 1 }
+				event_target:sm_prey = {
+					set_character_flag = sm_rd_won
+					change_variable = { which = sm_duel_mine value = 1 }
+				}
+			}
+		}
+		sm_stance_clear_effect = yes
+		if = {
+			limit = { check_variable = { which = sm_duel_mine value >= 2 } }
+			sm_duel_clear_effect = yes
+			character_event = { id = SMICHAEL.32 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sm_duel_theirs value >= 2 } }
+			sm_duel_clear_effect = yes
+			character_event = { id = SMICHAEL.33 }
+			event_target:sm_prey = { character_event = { id = SMICHAEL.39 } }
+		}
+		else = {
+			character_event = { id = SMICHAEL.36 }
+		}
+	}
+}
+
+# SMICHAEL.39 - O monstro jogador venceu
+character_event = {
+	id = SMICHAEL.39
+	title = EVTNAME_SMICHAEL.37
+	desc = EVTDESC_SMICHAEL.39
+	picture = GFX_evt_nightmare
+	border = GFX_event_normal_frame_war
+	portrait = event_target:sm_hunter
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_SMICHAEL.39
+	}
+}
+# --- fim do duelo
 
 # SMICHAEL.40 - Forja: escolher a arma
 character_event = {

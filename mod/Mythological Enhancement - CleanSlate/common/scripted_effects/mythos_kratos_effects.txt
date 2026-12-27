@@ -1,0 +1,99 @@
+# Guerra do Kratos contra o Olimpo. Gerado por kratos_war.py
+# Mostra a chance antes do golpe
+kr_odds_effect = {
+	if = {
+		limit = { check_variable = { which = kr_score value >= 100 } }
+		custom_tooltip = { text = lp_odds_0 }
+	}
+	else_if = {
+		limit = { check_variable = { which = kr_score value >= 50 } NOT = { check_variable = { which = kr_score value >= 100 } } }
+		custom_tooltip = { text = lp_odds_1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = kr_score value >= 0 } NOT = { check_variable = { which = kr_score value >= 50 } } }
+		custom_tooltip = { text = lp_odds_2 }
+	}
+	else_if = {
+		limit = { check_variable = { which = kr_score value >= -50 } NOT = { check_variable = { which = kr_score value >= 0 } } }
+		custom_tooltip = { text = lp_odds_3 }
+	}
+	else_if = {
+		limit = { check_variable = { which = kr_score value >= -100 } NOT = { check_variable = { which = kr_score value >= -50 } } }
+		custom_tooltip = { text = lp_odds_4 }
+	}
+	else = {
+		custom_tooltip = { text = lp_odds_5 }
+	}
+}
+# Um nivel por deus vencido
+kr_level_effect = {
+	if = {
+		limit = { trait = kr_ghost_5 }
+		remove_trait = kr_ghost_5
+		add_trait = kr_ghost_6
+	}
+	else_if = {
+		limit = { trait = kr_ghost_4 }
+		remove_trait = kr_ghost_4
+		add_trait = kr_ghost_5
+	}
+	else_if = {
+		limit = { trait = kr_ghost_3 }
+		remove_trait = kr_ghost_3
+		add_trait = kr_ghost_4
+	}
+	else_if = {
+		limit = { trait = kr_ghost_2 }
+		remove_trait = kr_ghost_2
+		add_trait = kr_ghost_3
+	}
+	else_if = {
+		limit = { trait = kr_ghost_1 }
+		remove_trait = kr_ghost_1
+		add_trait = kr_ghost_2
+	}
+	else_if = {
+		limit = { NOR = { trait = kr_ghost_1 trait = kr_ghost_2 trait = kr_ghost_3 trait = kr_ghost_4 trait = kr_ghost_5 trait = kr_ghost_6 } }
+		add_trait = kr_ghost_1
+	}
+	hidden_effect = {
+		change_variable = { which = kr_gods value = 1 }
+	}
+}
+# Comeca (ou recomeca) a guerra. Deuses ja vencidos na caca antiga contam
+kr_start_effect = {
+	set_character_flag = kr_war
+	lp_end_hunt_effect = yes
+	if = {
+		limit = { NOT = { has_character_flag = kr_counted } }
+		set_character_flag = kr_counted
+		set_variable = { which = kr_gods value = 0 }
+		set_variable = { which = kr_prep value = 0 }
+		if = {
+			limit = { has_character_flag = lp_beat_1 }
+			set_character_flag = kr_beat_1
+			kr_level_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = lp_beat_2 }
+			set_character_flag = kr_beat_2
+			kr_level_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = lp_beat_3 }
+			set_character_flag = kr_beat_3
+			kr_level_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = lp_beat_5 }
+			set_character_flag = kr_beat_5
+			kr_level_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = lp_beat_6 }
+			set_character_flag = kr_beat_6
+			kr_level_effect = yes
+		}
+	}
+	character_event = { id = KRATOS.10 days = 30 }
+}

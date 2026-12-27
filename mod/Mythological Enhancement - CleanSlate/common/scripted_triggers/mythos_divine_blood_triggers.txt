@@ -1,0 +1,34 @@
+# The Last Prayer: quem tem sangue de deus nao nasce com defeito
+divine_blood_trigger = {
+	OR = {
+		trait = god
+		trait = demi_god
+		father_even_if_dead = { trait = god }
+		mother_even_if_dead = { trait = god }
+	}
+}
+
+divine_blood_flawed_trigger = {
+	divine_blood_trigger = yes
+	OR = {
+		trait = inbred
+		trait = slow
+		trait = imbecile
+		trait = minus_1
+		trait = minus_2
+		trait = weak
+		trait = weak_1
+		trait = dwarf
+		trait = short
+		trait = ugly
+		trait = negative_fair_1
+		trait = negative_fair_2
+		trait = clubfooted
+		trait = harelip
+		trait = cleft_lip
+		trait = hunchback
+		trait = lisp
+		trait = stutter
+		trait = mute
+	}
+}

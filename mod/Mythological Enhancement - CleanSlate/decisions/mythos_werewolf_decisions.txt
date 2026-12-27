@@ -33,6 +33,11 @@ decisions = {
 					}
 				}
 			}
+			# A IA desafia o mesmo senhor no maximo uma vez a cada 10 anos
+			OR = {
+				ai = no
+				liege = { NOT = { has_character_modifier = pack_calm } }
+			}
 			age = 16
 		}
 		allow = {
@@ -81,6 +86,7 @@ decisions = {
 			}
 		}
 		effect = {
+			custom_tooltip = { text = TT_pack_fight }
 			add_character_modifier = { name = facing_challenge months = 6 } # Time limit in case something breaks the challenge
 			# Modifier to stop ai from challenging while other challenges are ongoing. For stability reasons
 			#set_global_flag = ongoing_werewolf_challenge
@@ -90,6 +96,7 @@ decisions = {
 			#}
 			liege = {
 				character_event = { id = CHALLENGE.1 tooltip = TT_issue_challenge }
+				hidden_tooltip = { add_character_modifier = { name = pack_calm years = 10 } }
 				add_character_modifier = { name = facing_challenge months = 6 } # Time limit in case something breaks the challenge
 			}
 			if = {

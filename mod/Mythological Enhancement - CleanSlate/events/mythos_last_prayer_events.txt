@@ -68,6 +68,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_olympus_trigger = yes }
 					long_character_event = { id = PRAYER.21 days = 5 }
 				}
 			}
@@ -101,6 +102,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_asgard_trigger = yes }
 					long_character_event = { id = PRAYER.22 days = 5 }
 				}
 			}
@@ -134,6 +136,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_perun_trigger = yes }
 					long_character_event = { id = PRAYER.23 days = 5 }
 				}
 			}
@@ -167,6 +170,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_tuatha_trigger = yes }
 					long_character_event = { id = PRAYER.24 days = 5 }
 				}
 			}
@@ -200,6 +204,7 @@ character_event = {
 					}
 				}
 				any_player = {
+					limit = { mw_hears_kemet_trigger = yes }
 					long_character_event = { id = PRAYER.25 days = 5 }
 				}
 			}
@@ -288,7 +293,7 @@ character_event = {
 				limit = {
 					OR = {
 						NOT = { has_global_flag = lp_last_act }
-						had_global_flag = { flag = lp_last_act days >= 1080 }
+						had_global_flag = { flag = lp_last_act days >= 2520 }
 					}
 				}
 				random = {
@@ -325,8 +330,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -337,7 +342,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -381,8 +386,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -393,7 +398,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -437,8 +442,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -462,7 +467,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -506,8 +511,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -518,7 +523,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -562,8 +567,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -574,7 +579,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -618,8 +623,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -630,7 +635,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -674,8 +679,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -686,7 +691,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -730,8 +735,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -742,7 +747,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_olympus_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -786,8 +791,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -798,7 +803,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -842,8 +847,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -854,7 +859,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -898,8 +903,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -910,7 +915,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -954,8 +959,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -966,7 +971,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1010,8 +1015,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1022,7 +1027,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1066,8 +1071,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1078,7 +1083,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_asgard_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1122,8 +1127,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_perun_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1147,7 +1152,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_perun_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1191,8 +1196,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_perun_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1216,7 +1221,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_perun_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1260,8 +1265,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1272,7 +1277,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1316,8 +1321,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1328,7 +1333,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_tuatha_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1372,8 +1377,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1384,7 +1389,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -1428,8 +1433,8 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											higher_real_tier_than = COUNT
-											ai = no
+											AND = { ai = yes higher_real_tier_than = COUNT }
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 										}
 										prisoner = no
 									}
@@ -1440,7 +1445,7 @@ character_event = {
 								any_playable_ruler = {
 									limit = {
 										OR = {
-											ai = no
+											AND = { ai = no mw_hears_kemet_trigger = yes }
 											AND = {
 												higher_real_tier_than = COUNT
 												OR = {
@@ -5108,6 +5113,10 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_4_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 4 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		random_list = {
 			70 = {
@@ -5189,6 +5198,7 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_1_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 1 }
+					add_one_duel_experience_modifier = yes
 				}
 			}
 		}
@@ -6473,6 +6483,16 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_10_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 10 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		add_character_modifier = { name = lp_oath_of_god years = 15 }
 		hidden_effect = {
@@ -6726,6 +6746,16 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_10_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 10 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		add_character_modifier = { name = lp_godslayer duration = -1 }
 		hidden_effect = {
@@ -7709,6 +7739,8 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_2_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 2 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		ai_chance = {
 			factor = 1
@@ -8366,6 +8398,8 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_2_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 2 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 			}
 			45 = {
@@ -8460,6 +8494,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		ai_chance = {
 			factor = 0.5
@@ -10008,7 +10043,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_perun } }
 				set_global_flag = lp_end_seen_perun
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_perun_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.341 days = 10 }
 				}
 			}
@@ -10073,7 +10108,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_perun } }
 				set_global_flag = lp_end_seen_perun
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_perun_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.341 days = 10 }
 				}
 			}
@@ -10128,7 +10163,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_perun } }
 				set_global_flag = lp_end_seen_perun
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_perun_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.341 days = 10 }
 				}
 			}
@@ -10907,6 +10942,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		ai_chance = {
 			factor = 2
@@ -11830,6 +11866,8 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_2_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 2 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		custom_tooltip = { text = lpv_lp_debt_p1 }
 		hidden_effect = {
@@ -12015,7 +12053,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_tuatha } }
 				set_global_flag = lp_end_seen_tuatha
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_tuatha_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.342 days = 10 }
 				}
 			}
@@ -12413,6 +12451,8 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_2_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 2 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		prestige = 100
 		ai_chance = {
@@ -13278,7 +13318,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_kemet } }
 				set_global_flag = lp_end_seen_kemet
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_kemet_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.343 days = 10 }
 				}
 			}
@@ -13431,6 +13471,8 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_2_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 2 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		ai_chance = {
 			factor = 2
@@ -13605,6 +13647,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		custom_tooltip = { text = lpv_lp_oly_p1 }
 		hidden_effect = {
@@ -14753,6 +14796,8 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_2_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 2 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 			}
 			55 = {
@@ -14791,6 +14836,9 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_3_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 3 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 				custom_tooltip = { text = lpv_lp_oly_p2 }
 				hidden_effect = {
@@ -14802,6 +14850,7 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_1_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 1 }
+					add_one_duel_experience_modifier = yes
 				}
 			}
 		}
@@ -15130,6 +15179,8 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_2_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 2 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 				custom_tooltip = { text = lpv_lp_hub_p1 }
 				hidden_effect = {
@@ -15334,6 +15385,10 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_4_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 4 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 				custom_tooltip = { text = lp_hub_zero_tt }
 				hidden_effect = {
@@ -15449,6 +15504,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		ai_chance = {
 			factor = 1
@@ -15526,6 +15582,8 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_2_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 2 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 				custom_tooltip = { text = lpv_lp_oly_p2 }
 				hidden_effect = {
@@ -15937,7 +15995,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_olympus } }
 				set_global_flag = lp_end_seen_olympus
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_olympus_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.457 days = 10 }
 				}
 			}
@@ -16070,6 +16128,9 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_3_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 3 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		prestige = 500
 		hidden_effect = {
@@ -16112,6 +16173,11 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_5_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 5 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		hidden_effect = {
 			if = {
@@ -16141,6 +16207,8 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_2_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 2 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		custom_tooltip = { text = lpv_lp_hub_p1 }
 		hidden_effect = {
@@ -16193,10 +16261,20 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_3_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 3 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		custom_tooltip = { text = lp_kr_climb_tt }
 		hidden_effect = {
 			set_character_flag = lp_ash_3
+			if = {
+				limit = {
+					NOT = { has_character_flag = kr_war }
+					NOT = { has_character_flag = kr_over }
+				}
+				kr_start_effect = yes
+			}
 		}
 		ai_chance = {
 			factor = 3
@@ -16379,6 +16457,9 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_3_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 3 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		random_list = {
 			60 = {
@@ -16708,6 +16789,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		ai_chance = {
 			factor = 0.4
@@ -17245,6 +17327,8 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_2_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 2 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 				custom_tooltip = { text = lpv_lp_saga_p2 }
 				hidden_effect = {
@@ -17256,6 +17340,7 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_1_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 1 }
+					add_one_duel_experience_modifier = yes
 				}
 			}
 		}
@@ -17435,6 +17520,9 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_3_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 3 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 				custom_tooltip = { text = lpv_lp_saga_p2 }
 				hidden_effect = {
@@ -17711,6 +17799,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		custom_tooltip = { text = lpv_lp_saga_p1 }
 		hidden_effect = {
@@ -17987,6 +18076,8 @@ long_character_event = {
 				custom_tooltip = { text = lp_dexp_2_tt }
 				hidden_effect = {
 					change_variable = { which = duel_experience_level value = 2 }
+					add_one_duel_experience_modifier = yes
+					add_one_duel_experience_modifier = yes
 				}
 			}
 			45 = {
@@ -18154,6 +18245,7 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_1_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 1 }
+			add_one_duel_experience_modifier = yes
 		}
 		random_list = {
 			60 = {
@@ -18408,6 +18500,8 @@ long_character_event = {
 		custom_tooltip = { text = lp_dexp_2_tt }
 		hidden_effect = {
 			change_variable = { which = duel_experience_level value = 2 }
+			add_one_duel_experience_modifier = yes
+			add_one_duel_experience_modifier = yes
 		}
 		hidden_effect = {
 			if = {
@@ -18899,7 +18993,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_asgard } }
 				set_global_flag = lp_end_seen_asgard
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_north_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.497 days = 10 }
 				}
 			}
@@ -18951,7 +19045,7 @@ long_character_event = {
 				limit = { NOT = { has_global_flag = lp_end_seen_asgard } }
 				set_global_flag = lp_end_seen_asgard
 				any_player = {
-					limit = { NOT = { character = ROOT } }
+					limit = { mw_hears_north_trigger = yes NOT = { character = ROOT } }
 					long_character_event = { id = PRAYER.497 days = 10 }
 				}
 			}
@@ -19419,6 +19513,7 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_1 }
+					NOR = { has_character_flag = kr_war has_character_flag = kr_over }
 					c_268479 = { is_alive = yes }
 					NOT = { has_character_flag = lp_s_460 }
 				}
@@ -19429,6 +19524,7 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_2 }
+					NOR = { has_character_flag = kr_war has_character_flag = kr_over }
 					c_268478 = { is_alive = yes }
 					OR = {
 						has_character_flag = lp_ash_1
@@ -19443,6 +19539,8 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_done }
+					NOT = { has_character_flag = kr_war }
+					NOT = { has_character_flag = kr_over }
 					c_268477 = { is_alive = no }
 					NOT = { has_character_flag = lp_s_463 }
 				}
@@ -19453,6 +19551,7 @@ character_event = {
 				limit = {
 					is_kratos_story_trigger = yes
 					NOT = { has_character_flag = lp_ash_3 }
+					NOR = { has_character_flag = kr_war has_character_flag = kr_over }
 					c_268477 = { is_alive = yes }
 					OR = {
 						has_character_flag = lp_ash_2

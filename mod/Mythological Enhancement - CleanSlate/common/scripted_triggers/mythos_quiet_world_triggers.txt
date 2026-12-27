@@ -1,0 +1,127 @@
+# Quem recebe as janelas do mundo (so jogadores). Gerado por quiet_world.py
+mw_hears_north_trigger = {
+	OR = {
+		religion = norse_pagan
+		religion = norse_pagan_reformed
+		religion = jotnar
+		religion = jotnar_reformed
+		capital_scope = {
+			OR = {
+				region = world_europe_north
+				region = world_europe_west_british_isles
+			}
+		}
+	}
+}
+mw_hears_france_trigger = {
+	OR = {
+		mw_hears_north_trigger = yes
+		capital_scope = { region = world_europe_west_gaul }
+	}
+}
+mw_hears_italy_trigger = {
+	OR = {
+		mw_hears_north_trigger = yes
+		capital_scope = { region = world_europe_south }
+	}
+}
+mw_hears_winter_trigger = {
+	OR = {
+		mw_hears_north_trigger = yes
+		has_character_flag = gia_eight
+		capital_scope = {
+			region = world_europe
+			NOT = { region = world_europe_south }
+			NOT = { region = world_europe_west_iberia }
+		}
+	}
+}
+mw_hears_winter_2_trigger = {
+	OR = {
+		mw_hears_north_trigger = yes
+		has_character_flag = gia_eight
+		capital_scope = {
+			OR = {
+				region = world_europe_west_germania
+				region = world_europe_east_baltic
+			}
+		}
+	}
+}
+mw_hears_baghdad_trigger = {
+	OR = {
+		religion_group = muslim
+		capital_scope = { region = world_middle_east }
+	}
+}
+mw_hears_church_trigger = {
+	religion_group = christian
+}
+mw_hears_niger_trigger = {
+	OR = {
+		religion_group = muslim
+		capital_scope = {
+			OR = {
+				region = world_africa
+				region = world_middle_east
+				region = world_europe_west_iberia
+			}
+		}
+	}
+}
+mw_hears_olympus_trigger = {
+	OR = {
+		cdl_of_olympus_trigger = yes
+		trait = god
+		is_kratos_story_trigger = yes
+	}
+}
+mw_hears_asgard_trigger = {
+	OR = {
+		cdl_of_asgard_trigger = yes
+		trait = god
+	}
+}
+mw_hears_perun_trigger = {
+	OR = {
+		cdl_of_perun_trigger = yes
+		trait = god
+	}
+}
+mw_hears_tuatha_trigger = {
+	OR = {
+		cdl_of_tuatha_trigger = yes
+		trait = god
+		capital_scope = { region = world_europe_west_ireland }
+	}
+}
+mw_hears_kemet_trigger = {
+	OR = {
+		cdl_of_kemet_trigger = yes
+		trait = god
+	}
+}
+# A regiao que acabou de pegar fogo e a de quem le
+mw_new_home_trigger = {
+	OR = {
+		AND = { has_global_flag = cdl_new_brit cdl_in_brit_trigger = yes }
+		AND = { has_global_flag = cdl_new_iber cdl_in_iber_trigger = yes }
+		AND = { has_global_flag = cdl_new_gaul cdl_in_gaul_trigger = yes }
+		AND = { has_global_flag = cdl_new_germ cdl_in_germ_trigger = yes }
+		AND = { has_global_flag = cdl_new_ital cdl_in_ital_trigger = yes }
+		AND = { has_global_flag = cdl_new_hell cdl_in_hell_trigger = yes }
+		AND = { has_global_flag = cdl_new_north cdl_in_north_trigger = yes }
+		AND = { has_global_flag = cdl_new_east cdl_in_east_trigger = yes }
+		AND = { has_global_flag = cdl_new_levt cdl_in_levt_trigger = yes }
+		AND = { has_global_flag = cdl_new_pers cdl_in_pers_trigger = yes }
+		AND = { has_global_flag = cdl_new_nile cdl_in_nile_trigger = yes }
+		AND = { has_global_flag = cdl_new_sand cdl_in_sand_trigger = yes }
+	}
+}
+# Uma janela solta do mundo a cada tres anos, no maximo, somando todas as historias
+mw_quiet_trigger = {
+	OR = {
+		NOT = { has_character_flag = mw_heard }
+		had_character_flag = { flag = mw_heard days >= 1080 }
+	}
+}

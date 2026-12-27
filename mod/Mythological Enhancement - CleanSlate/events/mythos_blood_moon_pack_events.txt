@@ -482,6 +482,7 @@ long_character_event = {
 	border = GFX_event_long_frame_religion
 	is_triggered_only = yes
 	immediate = {
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } } # para mostrar no texto
 		set_character_flag = bm_dream_1
 	}
 	option = {
@@ -538,6 +539,7 @@ long_character_event = {
 	border = GFX_event_long_frame_religion
 	is_triggered_only = yes
 	immediate = {
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } } # para mostrar no texto
 		set_character_flag = bm_dream_2
 	}
 	option = {
@@ -631,6 +633,7 @@ long_character_event = {
 	border = GFX_event_long_frame_religion
 	is_triggered_only = yes
 	immediate = {
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } } # para mostrar no texto
 		set_character_flag = bm_dream_3
 		clr_character_flag = bm_path_free
 		clr_character_flag = bm_path_use
@@ -745,6 +748,7 @@ long_character_event = {
 	border = GFX_event_long_frame_religion
 	is_triggered_only = yes
 	immediate = {
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } } # para mostrar no texto
 		set_character_flag = bm_dream_4
 	}
 	option = {
@@ -904,6 +908,9 @@ character_event = {
 	picture = GFX_evt_norse_tempest
 	border = GFX_event_normal_frame_religion
 	is_triggered_only = yes
+	immediate = {
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } } # para mostrar no texto
+	}
 	option = {
 		name = EVTOPTA_BLOODMOON_215
 		custom_tooltip = { text = bm_chain_tight_12 }
@@ -1012,14 +1019,6 @@ character_event = {
 			character_event = { id = BLOODMOON.212 days = 20 random = 100 }
 			any_independent_ruler = {
 				limit = {
-					ai = no
-					trait = werewolf
-					NOT = { character = ROOT }
-				}
-				character_event = { id = BLOODMOON.214 days = 10 }
-			}
-			any_independent_ruler = {
-				limit = {
 					has_landed_title = e_asgard
 				}
 				character_event = { id = BLOODMOON.215 days = 15 }
@@ -1036,14 +1035,6 @@ character_event = {
 				}
 			}
 			character_event = { id = BLOODMOON.213 days = 20 random = 100 }
-			any_independent_ruler = {
-				limit = {
-					ai = no
-					trait = werewolf
-					NOT = { character = ROOT }
-				}
-				character_event = { id = BLOODMOON.214 days = 10 }
-			}
 			any_independent_ruler = {
 				limit = {
 					has_landed_title = e_asgard
@@ -1769,6 +1760,9 @@ long_character_event = {
 	picture = GFX_evt_open_book_hf
 	border = GFX_event_long_frame_diplomacy
 	is_triggered_only = yes
+	immediate = {
+		c_targoviste = { location = { ROOT = { set_variable = { which = fenrir_chain which = PREV } } } } # para mostrar no texto
+	}
 	option = {
 		name = EVTOPTA_BLOODMOON_240
 		long_character_event = { id = BLOODMOON.575 }

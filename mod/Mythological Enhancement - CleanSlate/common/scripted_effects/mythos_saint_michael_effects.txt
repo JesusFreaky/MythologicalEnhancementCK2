@@ -171,3 +171,31 @@ sm_wound_effect = {
 		}
 	}
 }
+
+# Duelo do cacador com um jogador: limpa a escolha de cada rodada
+sm_stance_clear_effect = {
+	clr_character_flag = sm_st_strike
+	clr_character_flag = sm_st_guard
+	clr_character_flag = sm_st_feint
+	event_target:sm_prey = {
+		clr_character_flag = sm_st_strike
+		clr_character_flag = sm_st_guard
+		clr_character_flag = sm_st_feint
+	}
+}
+
+# Limpa tudo, no comeco e no fim do duelo. ROOT e o cacador
+sm_duel_clear_effect = {
+	sm_stance_clear_effect = yes
+	clr_character_flag = sm_rd_won
+	clr_character_flag = sm_rd_lost
+	set_variable = { which = sm_duel_mine value = 0 }
+	set_variable = { which = sm_duel_theirs value = 0 }
+	event_target:sm_prey = {
+		clr_character_flag = sm_in_duel
+		clr_character_flag = sm_rd_won
+		clr_character_flag = sm_rd_lost
+		set_variable = { which = sm_duel_mine value = 0 }
+		set_variable = { which = sm_duel_theirs value = 0 }
+	}
+}

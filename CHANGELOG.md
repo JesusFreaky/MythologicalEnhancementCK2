@@ -2,6 +2,151 @@
 
 ## Em develop
 
+## Teste em multiplayer, Kratos contra o Olimpo e tela de eras (26/12/2026, noite)
+
+### Tela de eras: pinturas novas e 12 rostos próprios
+
+- As quatro eras ganharam pinturas próprias: a vela entre o rei franco e o dragão (769), os navios presos no gelo e os lobos (867), o rei de ferro e a sombra do faraó (936) e a lua de sangue (1066).
+- Retratos próprios para Haraldr, Halfdan, Velnias, Basileios, Hakon, Otto, Tarasque, al-Qa'im, Guilherme, Vseslav, Siq e Balor, na tela de eras, na seleção do mapa e no jogo.
+- Os rostos novos aparecem em campanhas novas. Em saves antigos, os personagens continuam com o retrato anterior.
+- Ainda não testado em jogo.
+
+### Kratos: a guerra contra o Olimpo em eventos
+
+- Nova decisão "Kratos: War on Olympus": seis deuses, um depois do outro (Ares, Poseidon, Hades, Hera, Athena e Zeus), sem precisar da caça a um deus. Também começa se o Kratos disser a Zeus que vai destruir o Olimpo.
+- Duas janelas por deus: a luta, em que o texto dá a pista do golpe certo, e o resultado, em que se mata ou se poupa o deus. Há cerca de dois anos entre uma luta e outra, e dá para treinar antes.
+- Cada vitória dá um nível do traço novo Ghost of Sparta (de 1 a 6), com 25 de combate por nível.
+- Na primeira derrota o Kratos volta do submundo, ferido. Depois disso, perder pode matar.
+- Deuses vencidos antes, pela caça, já contam. O progresso aparece em Guide: My Progress.
+- Os cinco eventos antigos da história do Kratos ganharam textos curtos.
+- Ainda não testado em jogo.
+
+### Menos janelas globais, e contadores claros
+
+- As notícias do mundo só aparecem para quem elas afetam: a história do norte para nórdicos e para o norte da Europa, Bagdá para o mundo muçulmano, Roma e Constantinopla para os cristãos, e assim por diante.
+- O ano de um deus e as notícias de cada panteão só abrem janela para o povo daquele panteão. Um deus agora age no mundo com pelo menos 7 anos de intervalo (eram 3).
+- Os eventos soltos de Hope, Fire e Cold dividem um intervalo comum: no máximo um a cada 3 anos por jogador.
+- Os avisos do Fimbulwinter só vão para quem está no caminho da neve, com textos curtos que dizem o que vai acontecer e como parar.
+- "A Region Is Burning" só aparece quando é a sua região que começa a queimar.
+- Hope, Fire e Cold têm o mesmo nome em toda parte (World counter), e cada ganho ou perda diz o que significa. O Cold entrou no Guide: My Progress.
+- Ainda não testado em jogo.
+
+### Ficha mais limpa e níveis do herói como traços
+
+- **Níveis do herói:** cada nível agora é um traço, com o número no ícone, em vez de um modificador. Os bônus são os mesmos.
+- **Duel Experience, Battlefield Experience e Renowned Duelist** ocupam um ícone cada, com o total no nome, em vez de uma cópia a cada ponto. O bônus sobe em degraus.
+- **The Last Candle:** 115 bônus pequenos que ficavam para sempre agora duram 15 anos. Os caminhos, os finais e as grandes recompensas continuam permanentes.
+- Saves antigos devem ser convertidos ao carregar.
+- Ainda não testado em jogo.
+
+### Duelo na caçada e Fenrir mais claro
+
+- **Hunt the Abomination** contra um jogador agora é um duelo interativo: vence quem ganhar duas rodadas. Em cada uma os dois escolhem Strike, Guard ou Feint, sem ver a escolha do outro. O golpe certo pesa mais, e o combate pessoal e as armas de caçador também contam. Contra a IA continua como antes.
+- **Fenrir:** os sonhos têm textos curtos, dizem quem ele é e mostram a corrente (de 0 a 90) e o que acontece em cada ponto. As opções dizem o que fazem.
+- A corrente também aparece em **Guide: My Progress** para o Vilkas ou o rei dos lobos, e o guia virou **Guide: Werewolf Packs and Fenrir**.
+- Os outros lobisomens jogadores não recebem mais a janela dos cães uivando.
+- Ainda não testado em jogo.
+
+### Drogo à frente do Pepin
+- Os traços do Pepin somavam bem mais combate que os do Drogo em todas as fases. Agora o Drogo fica à frente nas duas.
+- Aos 16 anos: Drogo ganha 40 de combate e 2 de marcial; Pepin, 30 e 2.
+- Portador da Tocha contra o Profeta: os traços do Drogo somam 220 de combate e 10 de marcial (250 e 13 se você o criou); os do Pepin, 180 e 9.
+- Os traços Blood of Karl e Fallen Carolingian valem o mesmo para o resto da família.
+- Em campanhas novas, o Drogo também nasce com atributos iniciais um pouco melhores que os do Pepin, menos em intriga.
+- Ainda não testado em jogo.
+
+### Dracônicos menos invasores
+- A religião dracônica não pode mais usar Prepared Invasion, nem a IA nem os jogadores. Guerras desse tipo já começadas seguem até o fim.
+- Em saves antigos, os voluntários de invasões dracônicas em preparo vão embora ao carregar.
+- A IA dracônica declara menos guerras: a agressividade caiu de 3 (acima dos nórdicos, que têm 2) para 1,5. A fé reformada caiu de 2 para 1,5.
+- Ainda não testado em jogo.
+
+### Deuses sem defeitos de nascença
+- Deuses, semideuses e filhos de deuses não ficam mais com Inbred nem com outros defeitos de nascença, como Slow, Imbecile, Weak, Ugly, Clubfooted, Hunchback e Stutter.
+- Quem já nasceu com um deles é corrigido ao carregar o save.
+- Ainda não testado em jogo.
+
+### Decisões de convidar gente para a corte
+- Durante o isolamento por epidemia, as decisões de convidar espião, comandante, diplomata, nobre, religioso e debutante não somem mais da lista: ficam apagadas, com o motivo.
+- Ainda não testado em jogo.
+
+### Os gêmeos de Carlos Magno, mais simples
+- A história caiu de dez para cinco eventos: quem você cria, a resposta aos 16 anos, Drogo contra o Profeta, o ataque de Pepin e o fim da guerra.
+- Os pontos de confiança de Drogo e Pepin saíram do caminho do jogador. Uma escolha no começo decide: criar Drogo (ele fica mais forte) ou Pepin (metade do exército dele vai embora na guerra).
+- Falar com Pepin antes da guerra agora sempre funciona, para quem ganhou esse direito.
+- Menos janelas: só a família é avisada quando um parente vira demônio, e o pai só é avisado quando um filho cai.
+- "Fetch Him Home" agora se chama "Save a Fallen Relative".
+- Ainda não testado em jogo.
+
+### Heróis de uma era: decisões diretas
+- "The Next Step" agora se chama "Hero: Level Up", e mostra o próximo nível, os bônus que ele dá e quantos anos de vida custa.
+- As outras decisões do herói seguiram o mesmo estilo: "Hero: Become a Hero", "Hero: Use Your Power" e "Hero: Final Sacrifice".
+- Os modificadores e traços do herói mostram o caminho e o nível, como "Hero of the Sword: Level 2".
+- Ainda não testado em jogo.
+
+### The Last Candle mais fácil de acompanhar
+- Contadores com nome claro: Banners virou Crown points, Stores virou Ark points. Cada ganho mostra quantos pontos você tem e quantos precisa.
+- Nova decisão no Guide Menu, "Guide: My Progress": mostra num lugar só os contadores que valem para você.
+- Textos curtos e opções diretas nos eventos do mundo, dos três caminhos, do Fogo, dos heróis e dos anjos.
+- Menos janelas: saíram sete notícias que não pediam escolha, o aviso de região em chamas só chega a quem mora nela, e os eventos soltos do mundo ficaram bem mais raros.
+- Mesa dos Doze: a história caiu de até 20 eventos para cerca de 12. Roland e Oliver chegam juntos, Renaud, Maugris, Bradamante e Fierabras também, e as opções já dizem o resultado.
+- Ainda não testado em jogo.
+
+### Desafios de alcateia rápidos (26/12/2026)
+
+- O desafio pelo título entre lobisomens é decidido numa luta só, em cerca de dez dias. O combate por turnos, com uma janela a cada golpe, saiu.
+- Quem é desafiado recebe o aviso e o resultado. Quem só assiste não recebe mais janelas durante o desafio.
+- A chance depende da diferença de combate pessoal, com 3 pontos por vassalo que apoiar cada lado e menos 20 para quem não consegue lutar em forma de lobo.
+- A IA só pode desafiar o mesmo governante uma vez a cada 10 anos. Quem acaba de tomar o título ganha a mesma trégua. Jogadores seguem a lei de desafios do reino.
+- Corrigido: quando vários vassalos disputavam o título de um senhor incapaz, o jogo abria várias lutas ao mesmo tempo.
+- Ainda não testado em jogo.
+
+### Menu de guias e eventos do Carlos Magno mais curtos (26/12/2026)
+
+- Nova decisão Guide Menu: Open. Os 28 guias e telas de história ficam escondidos até ela ser usada, e Guide Menu: Close esconde tudo de novo. O estado é de cada jogador.
+- Os guias têm nomes diretos, como Guide: Iberia and the Dragons, Guide: Special Traits e Story: Charlemagne and the Twelve Peers.
+- Carlos Magno não vê mais o guia da Ibéria, a não ser que tenha a capital lá.
+- Todos os eventos da história do Carlos Magno, dos gêmeos e da linhagem dele foram reescritos: textos curtos, opções que dizem o que fazem e dicas só com o resultado.
+- Menos janelas: Naimes, Ogier, Turpin e Astolfo chegam num evento só, quatro eventos soltos saíram e três notícias não abrem mais para os outros jogadores.
+- Ainda não testado em jogo.
+
+### Experiência de duelo visível (26/12/2026)
+
+- A experiência de duelo ganha em treinos e eventos agora também aparece na ficha, no modificador Duel Experience (+1 de combate por ponto), como já acontecia nos duelos. Antes ela contava, mas ficava escondida.
+- As decisões Train for the God e Stand at the Door e os eventos mostram quantos pontos o personagem já tem. A caçada a um deus pede 10.
+- Ainda não testado em jogo.
+
+### Prepared Invasion com limite (26/12/2026)
+
+- Quem prepara uma invasão só recebe voluntários enquanto tiver menos de 1,25 vez a força do alvo. Antes o limite era de 4 vezes, e cada leva era calculada sobre o exército que já tinha crescido com as anteriores.
+- Vale para todos os governantes que podem preparar invasões, inclusive jogadores.
+- Em campanhas já começadas, se o Davakonus da IA estiver nessa guerra, os voluntários dele vão embora uma vez, ao carregar o save.
+- Ainda não testado em jogo.
+
+### Ninguém mais herda o rosto único (26/12/2026)
+
+- Filhos, debutantes, cônjuges e cortesãos copiavam o rosto único do pai ou do governante (Carlos Magno, Vlad e outros). Agora recebem o rosto comum da cultura ao nascer, ao serem contratados e ao chegar à maioridade.
+- Em campanhas já começadas, os rostos copiados são corrigidos ao carregar o save.
+- Os filhos diretos do Carlos Magno que ganham retrato próprio na história continuam com ele.
+- Ainda não testado em jogo.
+
+### Preço fixo do Sacro Império (26/12/2026)
+
+- Formar o Holy Roman Empire agora custa sempre 1.000 de ouro, nas duas decisões. Antes custava dois anos de renda e subia junto com o reino.
+- Ainda não testado em jogo.
+
+### Davakonus volta a ser dragão (26/12/2026)
+
+- Davakonus perdia os traços Dragon e Hel Dragon ao carregar o jogo, porque eles só aceitavam as raças antigas de dragão e não reconheciam o rosto próprio dele. Agora reconhecem os três rostos.
+- Em campanhas já começadas sem os traços, eles voltam uma vez, ao carregar o save.
+- Comandantes, sacerdotes, espiões e outros personagens criados para um governante com rosto próprio não copiam mais o rosto dele.
+- Ainda não testado em jogo.
+
+### Vassalos com o rosto do senhor e números de nível (26/12/2026)
+
+- **Vassalos com o rosto do senhor**: prefeitos, bispos e barões gerados no começo da campanha copiavam o rosto de quem tem retrato próprio, como Kratos, Davakonus e Carlos Magno. Agora o primeiro dia devolve a cultura e o rosto certos ao reino inteiro, não só à corte. A correção também roda ao carregar uma campanha já começada.
+- **Número do nível** no ícone e no nome dos quatro traços de guerreiro e dos quatro de escudeiro. Djinn Fire também mostra o nível no nome.
+
 ## The Last Prayer, Fimbulwinter e The Last Candle (26/12/2026)
 
 ### Tela de escolha de era: textos e personagens (26/12/2026)

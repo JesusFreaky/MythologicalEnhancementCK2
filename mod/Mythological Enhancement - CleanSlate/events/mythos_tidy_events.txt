@@ -1,0 +1,208 @@
+namespace = METIDY
+
+# Ao comecar ou carregar: converte modificadores antigos. Gerado por era-geradores/tidy_mods.py
+character_event = {
+	id = METIDY.1
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_modifier = duel_experience
+			has_character_modifier = battlefield_experience
+			has_character_modifier = duelist_renown
+		}
+	}
+
+	immediate = {
+		me_tidy_stacks_effect = yes
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+character_event = {
+	id = METIDY.2
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_modifier = cdl_h_sword_1
+			has_character_modifier = cdl_h_sword_2
+			has_character_modifier = cdl_h_sword_3
+			has_character_modifier = cdl_h_sword_4
+			has_character_modifier = cdl_h_sword_5
+			has_character_modifier = cdl_h_sword_6
+			has_character_modifier = cdl_h_grace_1
+			has_character_modifier = cdl_h_grace_2
+			has_character_modifier = cdl_h_grace_3
+			has_character_modifier = cdl_h_grace_4
+			has_character_modifier = cdl_h_grace_5
+			has_character_modifier = cdl_h_grace_6
+			has_character_modifier = cdl_h_wise_1
+			has_character_modifier = cdl_h_wise_2
+			has_character_modifier = cdl_h_wise_3
+			has_character_modifier = cdl_h_wise_4
+			has_character_modifier = cdl_h_wise_5
+			has_character_modifier = cdl_h_wise_6
+			has_character_modifier = cdl_h_folk_1
+			has_character_modifier = cdl_h_folk_2
+			has_character_modifier = cdl_h_folk_3
+			has_character_modifier = cdl_h_folk_4
+			has_character_modifier = cdl_h_folk_5
+			has_character_modifier = cdl_h_folk_6
+		}
+	}
+
+	immediate = {
+		me_tidy_hero_effect = yes
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+character_event = {
+	id = METIDY.3
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ruler = yes
+		NOT = { has_character_flag = me_tidy_done }
+		OR = {
+			has_character_modifier = cdl_ab_court
+			has_character_modifier = cdl_ab_name
+			has_character_modifier = cdl_ab_regret
+			has_character_modifier = cdl_ab_shadow
+			has_character_modifier = cdl_ab_silence
+			has_character_modifier = cdl_alcuin
+			has_character_modifier = cdl_an_broom
+			has_character_modifier = cdl_an_lamp
+			has_character_modifier = cdl_an_ready
+			has_character_modifier = cdl_an_steady
+			has_character_modifier = cdl_bargain
+			has_character_modifier = cdl_barmak
+			has_character_modifier = cdl_barns
+			has_character_modifier = cdl_books
+			has_character_modifier = cdl_buckets
+			has_character_modifier = cdl_buried
+			has_character_modifier = cdl_bw_books
+			has_character_modifier = cdl_bw_city
+			has_character_modifier = cdl_bw_jar
+			has_character_modifier = cdl_cardinals
+			has_character_modifier = cdl_children
+			has_character_modifier = cdl_coat
+			has_character_modifier = cdl_ct_hammer
+			has_character_modifier = cdl_ct_other
+			has_character_modifier = cdl_ct_paint
+			has_character_modifier = cdl_cup
+			has_character_modifier = cdl_d_b_asm
+			has_character_modifier = cdl_d_b_lil
+			has_character_modifier = cdl_d_b_mam
+			has_character_modifier = cdl_d_g_asm
+			has_character_modifier = cdl_d_g_bee
+			has_character_modifier = cdl_d_g_lil
+			has_character_modifier = cdl_d_g_luc
+			has_character_modifier = cdl_d_g_mam
+			has_character_modifier = cdl_d_hers
+			has_character_modifier = cdl_d_named
+			has_character_modifier = cdl_d_slew
+			has_character_modifier = cdl_d_temple
+			has_character_modifier = cdl_djinn_free
+			has_character_modifier = cdl_djinn_gold
+			has_character_modifier = cdl_djinn_wall
+			has_character_modifier = cdl_double
+			has_character_modifier = cdl_drill
+			has_character_modifier = cdl_elephant
+			has_character_modifier = cdl_font
+			has_character_modifier = cdl_guest
+			has_character_modifier = cdl_h_bowed
+			has_character_modifier = cdl_h_shadow
+			has_character_modifier = cdl_h_wary
+			has_character_modifier = cdl_home_girl
+			has_character_modifier = cdl_irene
+			has_character_modifier = cdl_k_key
+			has_character_modifier = cdl_k_pen
+			has_character_modifier = cdl_k_window
+			has_character_modifier = cdl_key
+			has_character_modifier = cdl_key_room
+			has_character_modifier = cdl_khal
+			has_character_modifier = cdl_knock
+			has_character_modifier = cdl_kw_bell
+			has_character_modifier = cdl_kw_price
+			has_character_modifier = cdl_kw_sil
+			has_character_modifier = cdl_l_bull
+			has_character_modifier = cdl_l_debt
+			has_character_modifier = cdl_l_heart
+			has_character_modifier = cdl_l_hoard
+			has_character_modifier = cdl_l_leash
+			has_character_modifier = cdl_l_merlin
+			has_character_modifier = cdl_l_noleash
+			has_character_modifier = cdl_l_twice
+			has_character_modifier = cdl_l_vlad
+			has_character_modifier = cdl_l_vladno
+			has_character_modifier = cdl_lions
+			has_character_modifier = cdl_lists
+			has_character_modifier = cdl_michael_nod
+			has_character_modifier = cdl_nail
+			has_character_modifier = cdl_neighbour
+			has_character_modifier = cdl_nights
+			has_character_modifier = cdl_no_tribute
+			has_character_modifier = cdl_nobarmak
+			has_character_modifier = cdl_oldpaper
+			has_character_modifier = cdl_pal_bayard
+			has_character_modifier = cdl_pal_deaf
+			has_character_modifier = cdl_pal_horn
+			has_character_modifier = cdl_pal_just
+			has_character_modifier = cdl_pal_late
+			has_character_modifier = cdl_pal_naimes
+			has_character_modifier = cdl_paper
+			has_character_modifier = cdl_pilgrims
+			has_character_modifier = cdl_po_bought
+			has_character_modifier = cdl_po_bread
+			has_character_modifier = cdl_po_crown
+			has_character_modifier = cdl_po_ear
+			has_character_modifier = cdl_po_giant
+			has_character_modifier = cdl_po_kitchen
+			has_character_modifier = cdl_po_lamp
+			has_character_modifier = cdl_po_michael
+			has_character_modifier = cdl_po_one
+			has_character_modifier = cdl_po_paint
+			has_character_modifier = cdl_po_road
+			has_character_modifier = cdl_po_shep
+			has_character_modifier = cdl_po_steel
+			has_character_modifier = cdl_pw_crown
+			has_character_modifier = cdl_pw_school
+			has_character_modifier = cdl_pw_table
+			has_character_modifier = cdl_ready
+			has_character_modifier = cdl_road
+			has_character_modifier = cdl_serpents
+			has_character_modifier = cdl_seven
+			has_character_modifier = cdl_siphon
+			has_character_modifier = cdl_songs
+			has_character_modifier = cdl_stayed
+			has_character_modifier = cdl_truepaper
+			has_character_modifier = cdl_veterans
+			has_character_modifier = cdl_weeps
+			has_character_modifier = cdl_white_beard
+		}
+	}
+
+	immediate = {
+		set_character_flag = me_tidy_done
+		me_tidy_small_effect = yes
+	}
+
+	option = {
+		name = OK
+	}
+}
+

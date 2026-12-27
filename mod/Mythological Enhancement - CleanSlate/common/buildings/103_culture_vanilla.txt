@@ -642,8 +642,8 @@ castle = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				FROMFROM = { has_building = ca_culture_frank_norman_german_1 }
@@ -654,8 +654,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -667,8 +667,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -691,8 +691,8 @@ castle = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				FROMFROM = { has_building = ca_culture_frank_norman_german_2 }
@@ -703,8 +703,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -716,8 +716,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -740,8 +740,8 @@ castle = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				FROMFROM = { has_building = ca_culture_frank_norman_german_3 }
@@ -752,8 +752,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -765,8 +765,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -789,8 +789,8 @@ castle = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				FROMFROM = { has_building = ca_culture_frank_norman_german_4 }
@@ -801,8 +801,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -814,8 +814,8 @@ castle = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -1555,7 +1555,7 @@ castle = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				FROMFROM = { has_building = ca_culture_group_arabic_1 }
@@ -1564,7 +1564,7 @@ castle = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -1574,7 +1574,7 @@ castle = {
 			TECH_CASTLE_CONSTRUCTION >= 0
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = ca_werewolf_lodge_1 has_building = ca_werewolf_soldiers_1 has_building = ca_vampire_citadel_1 has_building = ca_vampire_catacomb_1 has_building = ca_dragon_tower_1 has_building = ca_culture_group_altaic_1 has_building = ca_culture_group_byzantine_1 has_building = ca_culture_indian_1 has_building = ca_culture_moors_1 has_building = ca_ritual_crypts_1 } } } } owner = { NOR = { government = zombie_horde trait = zombie }
@@ -1595,7 +1595,7 @@ castle = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				FROMFROM = { has_building = ca_culture_group_arabic_2 }
@@ -1604,7 +1604,7 @@ castle = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -1614,7 +1614,7 @@ castle = {
 			TECH_CASTLE_CONSTRUCTION >= 1
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = ca_werewolf_lodge_1 has_building = ca_werewolf_soldiers_1 has_building = ca_vampire_citadel_1 has_building = ca_vampire_catacomb_1 has_building = ca_dragon_tower_1 has_building = ca_culture_group_altaic_1 has_building = ca_culture_group_byzantine_1 has_building = ca_culture_indian_1 has_building = ca_culture_moors_1 has_building = ca_ritual_crypts_1 } } } } owner = { NOR = { government = zombie_horde trait = zombie }
@@ -1635,7 +1635,7 @@ castle = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				FROMFROM = { has_building = ca_culture_group_arabic_3 }
@@ -1644,7 +1644,7 @@ castle = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -1654,7 +1654,7 @@ castle = {
 			TECH_CASTLE_CONSTRUCTION >= 2
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = ca_werewolf_lodge_1 has_building = ca_werewolf_soldiers_1 has_building = ca_vampire_citadel_1 has_building = ca_vampire_catacomb_1 has_building = ca_dragon_tower_1 has_building = ca_culture_group_altaic_1 has_building = ca_culture_group_byzantine_1 has_building = ca_culture_indian_1 has_building = ca_culture_moors_1 has_building = ca_ritual_crypts_1 } } } } owner = { NOR = { government = zombie_horde trait = zombie }
@@ -1675,7 +1675,7 @@ castle = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				FROMFROM = { has_building = ca_culture_group_arabic_4 }
@@ -1684,7 +1684,7 @@ castle = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -1694,7 +1694,7 @@ castle = {
 			TECH_CASTLE_CONSTRUCTION >= 4
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = ca_werewolf_lodge_1 has_building = ca_werewolf_soldiers_1 has_building = ca_vampire_citadel_1 has_building = ca_vampire_catacomb_1 has_building = ca_dragon_tower_1 has_building = ca_culture_group_altaic_1 has_building = ca_culture_group_byzantine_1 has_building = ca_culture_indian_1 has_building = ca_culture_moors_1 has_building = ca_ritual_crypts_1 } } } } owner = { NOR = { government = zombie_horde trait = zombie }
@@ -5558,8 +5558,8 @@ tribal = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				has_building = tb_culture_frank_norman_german_1
@@ -5570,8 +5570,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5583,8 +5583,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5607,8 +5607,8 @@ tribal = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				has_building = tb_culture_frank_norman_german_1
@@ -5620,8 +5620,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5633,8 +5633,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5659,8 +5659,8 @@ tribal = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				has_building = tb_culture_frank_norman_german_1
@@ -5673,8 +5673,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5686,8 +5686,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5711,8 +5711,8 @@ tribal = {
 			OR = {
 				culture = french
 				culture = occitan
-				culture = norman
-				culture = german
+				OR = { culture = norman culture = lob_william }
+				OR = { culture = german culture = lob_otto }
 				culture = breton
 				culture = outremer
 				has_building = tb_culture_frank_norman_german_1
@@ -5726,8 +5726,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -5739,8 +5739,8 @@ tribal = {
 				OR = {
 					culture = french
 					culture = occitan
-					culture = norman
-					culture = german
+					OR = { culture = norman culture = lob_william }
+					OR = { culture = german culture = lob_otto }
 					culture = breton
 					culture = outremer
 				}
@@ -6501,7 +6501,7 @@ tribal = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				has_building = tb_culture_group_arabic_1
@@ -6510,7 +6510,7 @@ tribal = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -6520,7 +6520,7 @@ tribal = {
 			TECH_CASTLE_CONSTRUCTION >= 0
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -6541,7 +6541,7 @@ tribal = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				has_building = tb_culture_group_arabic_1
@@ -6551,7 +6551,7 @@ tribal = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -6561,7 +6561,7 @@ tribal = {
 			TECH_CASTLE_CONSTRUCTION >= 0
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = tb_werewolf_lodge_1 has_building = tb_vampire_citadel_1 has_building = tb_werewolf_soldiers_1 has_building = tb_vampire_catacomb_1 has_building = tb_dragon_militia_1 has_building = tb_culture_group_altaic_1 has_building = tb_culture_group_byzantine_1 has_building = tb_culture_indian_1 has_building = tb_culture_moors_1 has_building = tb_ritual_crypts_1 } } }
@@ -6584,7 +6584,7 @@ tribal = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				has_building = tb_culture_group_arabic_1
@@ -6595,7 +6595,7 @@ tribal = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -6605,7 +6605,7 @@ tribal = {
 			TECH_CASTLE_CONSTRUCTION >= 1
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = tb_werewolf_lodge_1 has_building = tb_vampire_citadel_1 has_building = tb_werewolf_soldiers_1 has_building = tb_vampire_catacomb_1 has_building = tb_dragon_militia_1 has_building = tb_culture_group_altaic_1 has_building = tb_culture_group_byzantine_1 has_building = tb_culture_indian_1 has_building = tb_culture_moors_1 has_building = tb_ritual_crypts_1 } } }
@@ -6626,7 +6626,7 @@ tribal = {
 		desc = ca_culture_group_arabic_1_desc
 		potential = {
 			OR = {
-				culture = bedouin
+				OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 				culture = levantine
 				culture = egyptian
 				has_building = tb_culture_group_arabic_1
@@ -6638,7 +6638,7 @@ tribal = {
 		is_active_trigger = {
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				}
@@ -6648,7 +6648,7 @@ tribal = {
 			TECH_CASTLE_CONSTRUCTION >= 1
 			ROOT = {
 				OR = {
-					culture = bedouin
+					OR = { culture = bedouin culture = lob_qaim culture = lob_siq }
 					culture = levantine
 					culture = egyptian
 				} } custom_tooltip = { text = tt_no_other_special_troop hidden_tooltip = { FROMFROM = { NOR = { has_building = tb_werewolf_lodge_1 has_building = tb_vampire_citadel_1 has_building = tb_werewolf_soldiers_1 has_building = tb_vampire_catacomb_1 has_building = tb_dragon_militia_1 has_building = tb_culture_group_altaic_1 has_building = tb_culture_group_byzantine_1 has_building = tb_culture_indian_1 has_building = tb_culture_moors_1 has_building = tb_ritual_crypts_1 } } }
