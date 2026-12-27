@@ -2,6 +2,16 @@
 
 ## Em develop
 
+### Textos curtos em Bagdá, Roma, Constantinopla, Papa e Pit
+
+- Cerca de 150 eventos de The Last Candle reescritos: título direto, uma a três frases, e opções que dizem o que fazem.
+- Dicas só com o resultado. As que eram apenas enfeite saíram, porque o jogo já mostra o efeito.
+- Uns 100 modificadores com nome claro, como **Contract: Mammon**, **Bill: Mammon** e **Path of the City**.
+- Decisões do Pit com nomes diretos: **Pit: Sign a Contract**, **Pit: Banish a Prince**, **Pit: Search for a Relic**, **Pit: Become a Clerk** e **Clerk: Write a Contract**.
+- O Clerk of the Pit agora vê quais escolhas contam como Mercy. São 4 para sair do Pit em paz.
+- Efeitos, chances e recompensas não mudaram.
+- Ainda não testado em jogo.
+
 ## Teste em multiplayer, Kratos contra o Olimpo e tela de eras (26/12/2026, noite)
 
 ### Tela de eras: pinturas novas e 12 rostos próprios
